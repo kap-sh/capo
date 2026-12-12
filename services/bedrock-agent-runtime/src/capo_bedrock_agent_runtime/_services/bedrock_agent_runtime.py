@@ -787,9 +787,10 @@ class BedrockAgentRuntimeClient:
             _page = _resolve_path(_response, ("flow_execution_events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_flow_executions(
         self,
@@ -885,9 +886,10 @@ class BedrockAgentRuntimeClient:
             _page = _resolve_path(_response, ("flow_execution_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_flow_execution(
         self,
@@ -1876,9 +1878,10 @@ class BedrockAgentRuntimeClient:
             _page = _resolve_path(_response, ("memory_contents",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     @contextmanager
     def optimize_prompt(
@@ -2069,9 +2072,10 @@ class BedrockAgentRuntimeClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def retrieve_and_generate(
         self,
@@ -2415,9 +2419,10 @@ class BedrockAgentRuntimeClient:
             _page = _resolve_path(_response, ("retrieval_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_session(
         self,
@@ -2719,9 +2724,10 @@ class BedrockAgentRuntimeClient:
             _page = _resolve_path(_response, ("session_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def end_session(
         self,
@@ -2918,9 +2924,10 @@ class BedrockAgentRuntimeClient:
             _page = _resolve_path(_response, ("invocation_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_invocation_step(
         self,
@@ -3157,9 +3164,10 @@ class BedrockAgentRuntimeClient:
             _page = _resolve_path(_response, ("invocation_step_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

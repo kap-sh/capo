@@ -1070,9 +1070,10 @@ class AsyncCleanRoomsClient:
             _page = _resolve_path(_response, ("analysis_template_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_collaboration(
         self,
@@ -1443,9 +1444,10 @@ class AsyncCleanRoomsClient:
             _page = _resolve_path(_response, ("collaboration_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def batch_get_collaboration_analysis_template(
         self,
@@ -2197,9 +2199,10 @@ class AsyncCleanRoomsClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_collaboration_change_requests(
         self,
@@ -2294,9 +2297,10 @@ class AsyncCleanRoomsClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_collaboration_configured_audience_model_associations(
         self,
@@ -2385,9 +2389,10 @@ class AsyncCleanRoomsClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_collaboration_id_namespace_associations(
         self,
@@ -2473,9 +2478,10 @@ class AsyncCleanRoomsClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_collaboration_privacy_budgets(
         self,
@@ -2575,9 +2581,10 @@ class AsyncCleanRoomsClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_collaboration_privacy_budget_templates(
         self,
@@ -2663,9 +2670,10 @@ class AsyncCleanRoomsClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_members(
         self,
@@ -2748,9 +2756,10 @@ class AsyncCleanRoomsClient:
             _page = _resolve_path(_response, ("member_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_schemas(
         self,
@@ -2839,9 +2848,10 @@ class AsyncCleanRoomsClient:
             _page = _resolve_path(_response, ("schema_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_collaboration_change_request(
         self,
@@ -3229,9 +3239,10 @@ class AsyncCleanRoomsClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_configured_table_association(
         self,
@@ -3558,9 +3569,10 @@ class AsyncCleanRoomsClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_configured_table_association_analysis_rule(
         self,
@@ -4138,9 +4150,10 @@ class AsyncCleanRoomsClient:
             _page = _resolve_path(_response, ("configured_table_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_configured_table_analysis_rule(
         self,
@@ -4689,9 +4702,10 @@ class AsyncCleanRoomsClient:
             _page = _resolve_path(_response, ("id_mapping_table_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def populate_id_mapping_table(
         self,
@@ -5084,9 +5098,10 @@ class AsyncCleanRoomsClient:
             _page = _resolve_path(_response, ("id_namespace_association_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_intermediate_table(
         self,
@@ -5472,9 +5487,10 @@ class AsyncCleanRoomsClient:
             _page = _resolve_path(_response, ("intermediate_table_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_intermediate_table_analysis_rule(
         self,
@@ -5736,9 +5752,10 @@ class AsyncCleanRoomsClient:
             _page = _resolve_path(_response, ("intermediate_table_version_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def populate_intermediate_table(
         self,
@@ -6240,9 +6257,10 @@ class AsyncCleanRoomsClient:
             _page = _resolve_path(_response, ("membership_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def disallow_intermediate_table(
         self,
@@ -6578,9 +6596,10 @@ class AsyncCleanRoomsClient:
             _page = _resolve_path(_response, ("analysis_log_exports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_privacy_budgets(
         self,
@@ -6678,9 +6697,10 @@ class AsyncCleanRoomsClient:
             _page = _resolve_path(_response, ("privacy_budget_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_protected_jobs(
         self,
@@ -6775,9 +6795,10 @@ class AsyncCleanRoomsClient:
             _page = _resolve_path(_response, ("protected_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_protected_queries(
         self,
@@ -6872,9 +6893,10 @@ class AsyncCleanRoomsClient:
             _page = _resolve_path(_response, ("protected_queries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def preview_privacy_impact(
         self,
@@ -7641,9 +7663,10 @@ class AsyncCleanRoomsClient:
             _page = _resolve_path(_response, ("privacy_budget_template_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

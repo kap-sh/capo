@@ -1254,9 +1254,10 @@ class AsyncGreengrassV2Client:
             _page = _resolve_path(_response, ("associated_client_devices",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_components(
         self,
@@ -1347,9 +1348,10 @@ class AsyncGreengrassV2Client:
             _page = _resolve_path(_response, ("components",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_component_versions(
         self,
@@ -1436,9 +1438,10 @@ class AsyncGreengrassV2Client:
             _page = _resolve_path(_response, ("component_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_core_devices(
         self,
@@ -1548,9 +1551,10 @@ class AsyncGreengrassV2Client:
             _page = _resolve_path(_response, ("core_devices",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_deployments(
         self,
@@ -1656,9 +1660,10 @@ class AsyncGreengrassV2Client:
             _page = _resolve_path(_response, ("deployments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_effective_deployments(
         self,
@@ -1745,9 +1750,10 @@ class AsyncGreengrassV2Client:
             _page = _resolve_path(_response, ("effective_deployments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_installed_components(
         self,
@@ -1846,9 +1852,10 @@ class AsyncGreengrassV2Client:
             _page = _resolve_path(_response, ("installed_components",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

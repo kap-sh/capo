@@ -2036,9 +2036,10 @@ class TextractClient:
             _page = _resolve_path(_response, ("adapters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_adapter_versions(
         self,
@@ -2149,9 +2150,10 @@ class TextractClient:
             _page = _resolve_path(_response, ("adapter_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_blueprints(
         self,
@@ -2269,9 +2271,10 @@ class TextractClient:
             _page = _resolve_path(_response, ("blueprints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_projects(
         self,
@@ -2369,9 +2372,10 @@ class TextractClient:
             _page = _resolve_path(_response, ("projects",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

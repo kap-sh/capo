@@ -567,9 +567,10 @@ class AsyncDataPipelineClient:
             _page = _resolve_path(_response, ("pipeline_objects",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_pipelines(
         self,
@@ -791,9 +792,10 @@ class AsyncDataPipelineClient:
             _page = _resolve_path(_response, ("pipeline_id_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def poll_for_task(
         self,
@@ -1004,9 +1006,10 @@ class AsyncDataPipelineClient:
             _page = _resolve_path(_response, ("ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def remove_tags(
         self,

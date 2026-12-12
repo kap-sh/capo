@@ -2137,9 +2137,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("partitions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_topic_reassignment(
         self,
@@ -2493,9 +2494,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("findings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_assessments(
         self,
@@ -2581,9 +2583,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("assessments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_channels(
         self,
@@ -2724,9 +2727,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("client_vpc_connections",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_cluster_operations(
         self,
@@ -2803,9 +2807,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("cluster_operation_info_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_cluster_operations_v2(
         self,
@@ -2885,9 +2890,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("cluster_operation_info_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_clusters(
         self,
@@ -2964,9 +2970,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("cluster_info_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_clusters_v2(
         self,
@@ -3049,9 +3056,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("cluster_info_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_configuration_revisions(
         self,
@@ -3130,9 +3138,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("revisions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_configurations(
         self,
@@ -3204,9 +3213,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_kafka_versions(
         self,
@@ -3277,9 +3287,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("kafka_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_nodes(
         self,
@@ -3354,9 +3365,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("node_info_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_replicators(
         self,
@@ -3436,9 +3448,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("replicators",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_scram_secrets(
         self,
@@ -3518,9 +3531,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("secret_arn_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -3653,9 +3667,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("reassignments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_topics(
         self,
@@ -3739,9 +3754,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("topics",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_vpc_connections(
         self,
@@ -3813,9 +3829,10 @@ class KafkaClient:
             _page = _resolve_path(_response, ("vpc_connections",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_cluster_policy(
         self,

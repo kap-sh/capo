@@ -1838,9 +1838,10 @@ class LookoutEquipmentClient:
                 status=status,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_datasets(
         self,
@@ -1923,9 +1924,10 @@ class LookoutEquipmentClient:
                 dataset_name_begins_with=dataset_name_begins_with,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_inference_events(
         self,
@@ -2015,9 +2017,10 @@ class LookoutEquipmentClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_inference_executions(
         self,
@@ -2127,9 +2130,10 @@ class LookoutEquipmentClient:
                 status=status,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_inference_schedulers(
         self,
@@ -2230,9 +2234,10 @@ class LookoutEquipmentClient:
                 status=status,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_label_groups(
         self,
@@ -2317,9 +2322,10 @@ class LookoutEquipmentClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_labels(
         self,
@@ -2432,9 +2438,10 @@ class LookoutEquipmentClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_models(
         self,
@@ -2535,9 +2542,10 @@ class LookoutEquipmentClient:
                 dataset_name_begins_with=dataset_name_begins_with,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_model_versions(
         self,
@@ -2677,9 +2685,10 @@ class LookoutEquipmentClient:
                 min_model_version=min_model_version,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_retraining_schedulers(
         self,
@@ -2777,9 +2786,10 @@ class LookoutEquipmentClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_sensor_statistics(
         self,
@@ -2869,9 +2879,10 @@ class LookoutEquipmentClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

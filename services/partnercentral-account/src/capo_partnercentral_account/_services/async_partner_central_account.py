@@ -901,9 +901,10 @@ class AsyncPartnerCentralAccountClient:
             _page = _resolve_path(_response, ("connection_invitation_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def accept_connection_invitation(
         self,
@@ -1397,9 +1398,10 @@ class AsyncPartnerCentralAccountClient:
             _page = _resolve_path(_response, ("connection_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def cancel_connection(
         self,
@@ -1721,9 +1723,10 @@ class AsyncPartnerCentralAccountClient:
             _page = _resolve_path(_response, ("partner_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def associate_aws_training_certification_email_domain(
         self,

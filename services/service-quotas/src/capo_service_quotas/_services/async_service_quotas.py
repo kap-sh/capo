@@ -885,9 +885,10 @@ class AsyncServiceQuotasClient:
             _page = _resolve_path(_response, ("quotas",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_requested_service_quota_change_history(
         self,
@@ -995,9 +996,10 @@ class AsyncServiceQuotasClient:
             _page = _resolve_path(_response, ("requested_quotas",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_requested_service_quota_change_history_by_quota(
         self,
@@ -1107,9 +1109,10 @@ class AsyncServiceQuotasClient:
             _page = _resolve_path(_response, ("requested_quotas",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_service_quota_increase_requests_in_template(
         self,
@@ -1208,9 +1211,10 @@ class AsyncServiceQuotasClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_service_quotas(
         self,
@@ -1310,9 +1314,10 @@ class AsyncServiceQuotasClient:
             _page = _resolve_path(_response, ("quotas",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_services(
         self,
@@ -1389,9 +1394,10 @@ class AsyncServiceQuotasClient:
             _page = _resolve_path(_response, ("services",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

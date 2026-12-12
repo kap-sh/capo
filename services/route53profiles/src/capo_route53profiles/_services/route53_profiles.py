@@ -786,9 +786,10 @@ class Route53ProfilesClient:
             _page = _resolve_path(_response, ("profile_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_profile_resource_associations(
         self,
@@ -884,9 +885,10 @@ class Route53ProfilesClient:
             _page = _resolve_path(_response, ("profile_resource_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_profiles(
         self,
@@ -962,9 +964,10 @@ class Route53ProfilesClient:
             _page = _resolve_path(_response, ("profile_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

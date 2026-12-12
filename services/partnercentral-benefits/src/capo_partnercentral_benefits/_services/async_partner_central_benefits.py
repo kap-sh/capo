@@ -858,9 +858,10 @@ class AsyncPartnerCentralBenefitsClient:
             _page = _resolve_path(_response, ("benefit_allocation_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_benefit_applications(
         self,
@@ -1001,9 +1002,10 @@ class AsyncPartnerCentralBenefitsClient:
             _page = _resolve_path(_response, ("benefit_application_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_benefits(
         self,
@@ -1112,9 +1114,10 @@ class AsyncPartnerCentralBenefitsClient:
             _page = _resolve_path(_response, ("benefit_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

@@ -3599,9 +3599,10 @@ class AppStreamClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_app_block_builders(
         self,
@@ -3685,9 +3686,10 @@ class AppStreamClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_app_blocks(
         self,
@@ -4455,9 +4457,10 @@ class AppStreamClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_images(
         self,
@@ -4557,9 +4560,10 @@ class AppStreamClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_sessions(
         self,

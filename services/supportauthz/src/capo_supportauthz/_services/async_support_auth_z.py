@@ -496,9 +496,10 @@ class AsyncSupportAuthZClient:
             _page = _resolve_path(_response, ("action_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_support_permit_requests(
         self,
@@ -580,9 +581,10 @@ class AsyncSupportAuthZClient:
             _page = _resolve_path(_response, ("support_permit_requests",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_support_permits(
         self,
@@ -664,9 +666,10 @@ class AsyncSupportAuthZClient:
             _page = _resolve_path(_response, ("support_permits",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

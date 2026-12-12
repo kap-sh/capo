@@ -1371,9 +1371,10 @@ class SSMContactsClient:
             _page = _resolve_path(_response, ("contact_channels",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_contacts(
         self,
@@ -1464,9 +1465,10 @@ class SSMContactsClient:
             _page = _resolve_path(_response, ("contacts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_engagements(
         self,
@@ -1557,9 +1559,10 @@ class SSMContactsClient:
             _page = _resolve_path(_response, ("engagements",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_page_receipts(
         self,
@@ -1641,9 +1644,10 @@ class SSMContactsClient:
             _page = _resolve_path(_response, ("receipts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_page_resolutions(
         self,
@@ -1721,9 +1725,10 @@ class SSMContactsClient:
             _page = _resolve_path(_response, ("page_resolutions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_pages_by_contact(
         self,
@@ -1807,9 +1812,10 @@ class SSMContactsClient:
             _page = _resolve_path(_response, ("pages",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_pages_by_engagement(
         self,
@@ -1891,9 +1897,10 @@ class SSMContactsClient:
             _page = _resolve_path(_response, ("pages",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_preview_rotation_shifts(
         self,
@@ -2015,9 +2022,10 @@ class SSMContactsClient:
             _page = _resolve_path(_response, ("rotation_shifts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_rotation_overrides(
         self,
@@ -2109,9 +2117,10 @@ class SSMContactsClient:
             _page = _resolve_path(_response, ("rotation_overrides",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_rotations(
         self,
@@ -2197,9 +2206,10 @@ class SSMContactsClient:
             _page = _resolve_path(_response, ("rotations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_rotation_shifts(
         self,
@@ -2293,9 +2303,10 @@ class SSMContactsClient:
             _page = _resolve_path(_response, ("rotation_shifts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

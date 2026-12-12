@@ -441,9 +441,10 @@ class AsyncHealthClient:
             _page = _resolve_path(_response, ("affected_accounts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_affected_entities(
         self,
@@ -541,9 +542,10 @@ class AsyncHealthClient:
             _page = _resolve_path(_response, ("entities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_affected_entities_for_organization(
         self,
@@ -658,9 +660,10 @@ class AsyncHealthClient:
             _page = _resolve_path(_response, ("entities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_entity_aggregates(
         self,
@@ -886,9 +889,10 @@ class AsyncHealthClient:
             _page = _resolve_path(_response, ("event_aggregates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_event_details(
         self,
@@ -1112,9 +1116,10 @@ class AsyncHealthClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_events_for_organization(
         self,
@@ -1216,9 +1221,10 @@ class AsyncHealthClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_event_types(
         self,
@@ -1312,9 +1318,10 @@ class AsyncHealthClient:
             _page = _resolve_path(_response, ("event_types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_health_service_status_for_organization(
         self, *, config_overrides: Optional[AsyncHealthClientConfig] = None
@@ -1464,9 +1471,10 @@ class AsyncHealthClient:
             _page = _resolve_path(_response, ("service_lifecycles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_tag_keys(
         self, *, config_overrides: Optional[AsyncHealthClientConfig] = None
@@ -1647,9 +1655,10 @@ class AsyncHealthClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_tags_for_organization(
         self,
@@ -1744,9 +1753,10 @@ class AsyncHealthClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_tags_onboarding_status(
         self, *, config_overrides: Optional[AsyncHealthClientConfig] = None

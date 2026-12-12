@@ -342,9 +342,10 @@ class NetworkFlowMonitorClient:
             _page = _resolve_path(_response, ("accounts_to_add",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -837,9 +838,10 @@ class NetworkFlowMonitorClient:
             _page = _resolve_path(_response, ("monitors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_query_results_monitor_top_contributors(
         self,
@@ -923,9 +925,10 @@ class NetworkFlowMonitorClient:
             _page = _resolve_path(_response, ("top_contributors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_query_status_monitor_top_contributors(
         self,
@@ -1426,9 +1429,10 @@ class NetworkFlowMonitorClient:
             _page = _resolve_path(_response, ("monitors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_query_results_performance_monitor(
         self,
@@ -1516,9 +1520,10 @@ class NetworkFlowMonitorClient:
             _page = _resolve_path(_response, ("data",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_query_status_performance_monitor(
         self,
@@ -1994,9 +1999,10 @@ class NetworkFlowMonitorClient:
             _page = _resolve_path(_response, ("scopes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_query_results_workload_insights_top_contributors(
         self,
@@ -2081,9 +2087,10 @@ class NetworkFlowMonitorClient:
             _page = _resolve_path(_response, ("top_contributors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_query_results_workload_insights_top_contributors_data(
         self,
@@ -2168,9 +2175,10 @@ class NetworkFlowMonitorClient:
             _page = _resolve_path(_response, ("datapoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_query_status_workload_insights_top_contributors(
         self,

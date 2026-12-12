@@ -783,9 +783,10 @@ class CodeGuruReviewerClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_recommendation_feedback(
         self,
@@ -885,9 +886,10 @@ class CodeGuruReviewerClient:
                 recommendation_ids=recommendation_ids,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_recommendations(
         self,
@@ -971,9 +973,10 @@ class CodeGuruReviewerClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_repository_associations(
         self,
@@ -1083,9 +1086,10 @@ class CodeGuruReviewerClient:
             _page = _resolve_path(_response, ("repository_association_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

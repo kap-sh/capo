@@ -1702,9 +1702,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("topic_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_chat_response_configuration(
         self,
@@ -2148,9 +2149,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("attachments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_chat_response_configurations(
         self,
@@ -2228,9 +2230,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("chat_response_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_conversations(
         self,
@@ -2319,9 +2322,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("conversations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_data_source_sync_jobs(
         self,
@@ -2436,9 +2440,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("history",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_documents(
         self,
@@ -2535,9 +2540,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("document_detail_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_groups(
         self,
@@ -2640,9 +2646,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_messages(
         self,
@@ -2736,9 +2743,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("messages",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_plugin_actions(
         self,
@@ -2825,9 +2833,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_plugin_type_actions(
         self,
@@ -2908,9 +2917,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_plugin_type_metadata(
         self,
@@ -2985,9 +2995,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_subscriptions(
         self,
@@ -3070,9 +3081,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("subscriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -3358,9 +3370,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("relevant_content",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_data_source_sync_job(
         self,
@@ -4279,9 +4292,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("applications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_data_accessor(
         self,
@@ -4661,9 +4675,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("data_accessors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_index(
         self,
@@ -5005,9 +5020,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("indices",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_data_source(
         self,
@@ -5406,9 +5422,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("data_sources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_plugin(
         self,
@@ -5775,9 +5792,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("plugins",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_retriever(
         self,
@@ -6105,9 +6123,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("retrievers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_web_experience(
         self,
@@ -6519,9 +6538,10 @@ class QBusinessClient:
             _page = _resolve_path(_response, ("web_experiences",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

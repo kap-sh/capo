@@ -961,9 +961,10 @@ class AsyncInvoicingClient:
             _page = _resolve_path(_response, ("invoice_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_invoice_units(
         self,
@@ -1069,9 +1070,10 @@ class AsyncInvoicingClient:
             _page = _resolve_path(_response, ("invoice_units",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_procurement_portal_preferences(
         self,
@@ -1157,9 +1159,10 @@ class AsyncInvoicingClient:
             _page = _resolve_path(_response, ("procurement_portal_preferences",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_procurement_portals(
         self,
@@ -1240,9 +1243,10 @@ class AsyncInvoicingClient:
             _page = _resolve_path(_response, ("procurement_portals",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_procurement_portal_suppliers(
         self,
@@ -1330,9 +1334,10 @@ class AsyncInvoicingClient:
             _page = _resolve_path(_response, ("procurement_portal_suppliers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

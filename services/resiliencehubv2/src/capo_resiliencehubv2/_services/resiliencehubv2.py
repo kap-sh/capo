@@ -2553,9 +2553,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("assertions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_dependencies(
         self,
@@ -2657,9 +2658,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("dependency_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_failure_mode_assessments(
         self,
@@ -2775,9 +2777,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("assessment_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_failure_mode_assessment_success(
         self,
@@ -2974,9 +2977,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("findings_summary",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_input_sources(
         self,
@@ -3076,9 +3080,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("input_source_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_policies(
         self,
@@ -3156,9 +3161,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("policy_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_policy_events(
         self,
@@ -3258,9 +3264,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_reports(
         self,
@@ -3359,9 +3366,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("report_generation_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_report_succeeded(
         self,
@@ -3525,9 +3533,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("resolved_target_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resources(
         self,
@@ -3637,9 +3646,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("service_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_service_events(
         self,
@@ -3739,9 +3749,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_service_functions(
         self,
@@ -3817,9 +3828,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("service_functions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_services(
         self,
@@ -3933,9 +3945,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("service_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_service_topology_edges(
         self,
@@ -4010,9 +4023,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("service_topology_edge_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_system_events(
         self,
@@ -4112,9 +4126,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_systems(
         self,
@@ -4192,9 +4207,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("system_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -4334,9 +4350,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("dependencies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_test_run_events(
         self,
@@ -4432,9 +4449,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_test_runs(
         self,
@@ -4519,9 +4537,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("test_runs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_test_run_source_events(
         self,
@@ -4612,9 +4631,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("test_run_source_events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_test_run_sources(
         self,
@@ -4708,9 +4728,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("test_run_sources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tests(
         self,
@@ -4789,9 +4810,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("tests",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_test_sources(
         self,
@@ -4887,9 +4909,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("test_sources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_test_templates(
         self,
@@ -4962,9 +4985,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("test_templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_user_journeys(
         self,
@@ -5040,9 +5064,10 @@ class resiliencehubv2Client:
             _page = _resolve_path(_response, ("user_journey_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_test_sources(
         self,

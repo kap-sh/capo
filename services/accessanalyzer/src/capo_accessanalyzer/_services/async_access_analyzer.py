@@ -1035,9 +1035,10 @@ class AsyncAccessAnalyzerClient:
             _page = _resolve_path(_response, ("recommended_steps",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_findings_statistics(
         self,
@@ -1171,9 +1172,10 @@ class AsyncAccessAnalyzerClient:
             _page = _resolve_path(_response, ("finding_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_generated_policy(
         self,
@@ -1325,9 +1327,10 @@ class AsyncAccessAnalyzerClient:
             _page = _resolve_path(_response, ("findings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_access_previews(
         self,
@@ -1406,9 +1409,10 @@ class AsyncAccessAnalyzerClient:
             _page = _resolve_path(_response, ("access_previews",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_analyzed_resources(
         self,
@@ -1497,9 +1501,10 @@ class AsyncAccessAnalyzerClient:
             _page = _resolve_path(_response, ("analyzed_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_findings(
         self,
@@ -1594,9 +1599,10 @@ class AsyncAccessAnalyzerClient:
             _page = _resolve_path(_response, ("findings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_findings_v2(
         self,
@@ -1690,9 +1696,10 @@ class AsyncAccessAnalyzerClient:
             _page = _resolve_path(_response, ("findings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_policy_generations(
         self,
@@ -1774,9 +1781,10 @@ class AsyncAccessAnalyzerClient:
             _page = _resolve_path(_response, ("policy_generations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -2214,9 +2222,10 @@ class AsyncAccessAnalyzerClient:
             _page = _resolve_path(_response, ("findings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_analyzer(
         self,
@@ -2528,9 +2537,10 @@ class AsyncAccessAnalyzerClient:
             _page = _resolve_path(_response, ("analyzers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def delete_service_linked_analyzer(
         self,
@@ -2893,9 +2903,10 @@ class AsyncAccessAnalyzerClient:
             _page = _resolve_path(_response, ("archive_rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

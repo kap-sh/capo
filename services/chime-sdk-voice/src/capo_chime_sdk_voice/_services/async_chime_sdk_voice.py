@@ -3871,9 +3871,10 @@ class AsyncChimeSDKVoiceClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_phone_numbers(
         self,
@@ -3990,9 +3991,10 @@ class AsyncChimeSDKVoiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_proxy_sessions(
         self,
@@ -4095,9 +4097,10 @@ class AsyncChimeSDKVoiceClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_sip_media_applications(
         self,
@@ -4185,9 +4188,10 @@ class AsyncChimeSDKVoiceClient:
             _page = _resolve_path(_response, ("sip_media_applications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_sip_rules(
         self,
@@ -4276,9 +4280,10 @@ class AsyncChimeSDKVoiceClient:
             _page = _resolve_path(_response, ("sip_rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_supported_phone_number_countries(
         self,
@@ -4476,9 +4481,10 @@ class AsyncChimeSDKVoiceClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_voice_connectors(
         self,
@@ -4550,9 +4556,10 @@ class AsyncChimeSDKVoiceClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_voice_connector_termination_credentials(
         self,
@@ -4699,9 +4706,10 @@ class AsyncChimeSDKVoiceClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_voice_profiles(
         self,
@@ -4790,9 +4798,10 @@ class AsyncChimeSDKVoiceClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_sip_media_application_alexa_skill_configuration(
         self,
@@ -5722,9 +5731,10 @@ class AsyncChimeSDKVoiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_speaker_search_task(
         self,

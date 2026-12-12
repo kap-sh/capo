@@ -1594,9 +1594,10 @@ class MemoryDBClient:
             _page = _resolve_path(_response, ("ac_ls",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_clusters(
         self,
@@ -1698,9 +1699,10 @@ class MemoryDBClient:
             _page = _resolve_path(_response, ("clusters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_engine_versions(
         self,
@@ -1809,9 +1811,10 @@ class MemoryDBClient:
             _page = _resolve_path(_response, ("engine_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_events(
         self,
@@ -1930,9 +1933,10 @@ class MemoryDBClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_multi_region_clusters(
         self,
@@ -2034,9 +2038,10 @@ class MemoryDBClient:
             _page = _resolve_path(_response, ("multi_region_clusters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_multi_region_parameter_groups(
         self,
@@ -2274,9 +2279,10 @@ class MemoryDBClient:
             _page = _resolve_path(_response, ("parameter_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_parameters(
         self,
@@ -2368,9 +2374,10 @@ class MemoryDBClient:
             _page = _resolve_path(_response, ("parameters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_reserved_nodes(
         self,
@@ -2490,9 +2497,10 @@ class MemoryDBClient:
             _page = _resolve_path(_response, ("reserved_nodes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_reserved_nodes_offerings(
         self,
@@ -2606,9 +2614,10 @@ class MemoryDBClient:
             _page = _resolve_path(_response, ("reserved_nodes_offerings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_service_updates(
         self,
@@ -2718,9 +2727,10 @@ class MemoryDBClient:
             _page = _resolve_path(_response, ("service_updates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_snapshots(
         self,
@@ -2834,9 +2844,10 @@ class MemoryDBClient:
             _page = _resolve_path(_response, ("snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_subnet_groups(
         self,
@@ -2926,9 +2937,10 @@ class MemoryDBClient:
             _page = _resolve_path(_response, ("subnet_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_users(
         self,
@@ -3024,9 +3036,10 @@ class MemoryDBClient:
             _page = _resolve_path(_response, ("users",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def failover_shard(
         self,

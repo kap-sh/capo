@@ -393,9 +393,10 @@ class m2Client:
             _page = _resolve_path(_response, ("engine_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -872,9 +873,10 @@ class m2Client:
             _page = _resolve_path(_response, ("applications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def cancel_batch_job_execution(
         self,
@@ -1565,9 +1567,10 @@ class m2Client:
             _page = _resolve_path(_response, ("application_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_batch_job_definitions(
         self,
@@ -1651,9 +1654,10 @@ class m2Client:
             _page = _resolve_path(_response, ("batch_job_definitions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_batch_job_executions(
         self,
@@ -1765,9 +1769,10 @@ class m2Client:
             _page = _resolve_path(_response, ("batch_job_executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_batch_job_restart_points(
         self,
@@ -1904,9 +1909,10 @@ class m2Client:
             _page = _resolve_path(_response, ("data_set_export_tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_data_set_import_history(
         self,
@@ -1984,9 +1990,10 @@ class m2Client:
             _page = _resolve_path(_response, ("data_set_import_tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_data_sets(
         self,
@@ -2079,9 +2086,10 @@ class m2Client:
             _page = _resolve_path(_response, ("data_sets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_deployments(
         self,
@@ -2159,9 +2167,10 @@ class m2Client:
             _page = _resolve_path(_response, ("deployments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_application(
         self,
@@ -2701,9 +2710,10 @@ class m2Client:
             _page = _resolve_path(_response, ("environments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

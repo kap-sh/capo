@@ -852,9 +852,10 @@ class AsyncAmplifyUIBuilderClient:
             _page = _resolve_path(_response, ("entities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_component(
         self,
@@ -1173,9 +1174,10 @@ class AsyncAmplifyUIBuilderClient:
             _page = _resolve_path(_response, ("entities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def export_components(
         self,
@@ -1250,9 +1252,10 @@ class AsyncAmplifyUIBuilderClient:
             _page = _resolve_path(_response, ("entities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_form(
         self,
@@ -1565,9 +1568,10 @@ class AsyncAmplifyUIBuilderClient:
             _page = _resolve_path(_response, ("entities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def export_forms(
         self,
@@ -1642,9 +1646,10 @@ class AsyncAmplifyUIBuilderClient:
             _page = _resolve_path(_response, ("entities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_theme(
         self,
@@ -1957,9 +1962,10 @@ class AsyncAmplifyUIBuilderClient:
             _page = _resolve_path(_response, ("entities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def export_themes(
         self,
@@ -2034,9 +2040,10 @@ class AsyncAmplifyUIBuilderClient:
             _page = _resolve_path(_response, ("entities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

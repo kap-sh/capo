@@ -1460,9 +1460,10 @@ class AsyncCodePipelineClient:
             _page = _resolve_path(_response, ("action_execution_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_action_types(
         self,
@@ -1558,9 +1559,10 @@ class AsyncCodePipelineClient:
             _page = _resolve_path(_response, ("action_types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_deploy_action_execution_targets(
         self,
@@ -1670,9 +1672,10 @@ class AsyncCodePipelineClient:
             _page = _resolve_path(_response, ("targets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_pipeline_executions(
         self,
@@ -1771,9 +1774,10 @@ class AsyncCodePipelineClient:
             _page = _resolve_path(_response, ("pipeline_execution_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_pipelines(
         self,
@@ -1859,9 +1863,10 @@ class AsyncCodePipelineClient:
             _page = _resolve_path(_response, ("pipelines",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_rule_executions(
         self,
@@ -1961,9 +1966,10 @@ class AsyncCodePipelineClient:
             _page = _resolve_path(_response, ("rule_execution_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_rule_types(
         self,
@@ -2120,9 +2126,10 @@ class AsyncCodePipelineClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_webhooks(
         self,
@@ -2204,9 +2211,10 @@ class AsyncCodePipelineClient:
             _page = _resolve_path(_response, ("webhooks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def override_stage_condition(
         self,

@@ -3415,9 +3415,10 @@ class NetworkFirewallClient:
             _page = _resolve_path(_response, ("analysis_report_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_analysis_reports(
         self,
@@ -3527,9 +3528,10 @@ class NetworkFirewallClient:
             _page = _resolve_path(_response, ("analysis_reports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_container_associations(
         self,
@@ -3618,9 +3620,10 @@ class NetworkFirewallClient:
             _page = _resolve_path(_response, ("container_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_context_stores(
         self,
@@ -3709,9 +3712,10 @@ class NetworkFirewallClient:
             _page = _resolve_path(_response, ("context_stores",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_firewall_policies(
         self,
@@ -3800,9 +3804,10 @@ class NetworkFirewallClient:
             _page = _resolve_path(_response, ("firewall_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_firewall_policies_v2(
         self,
@@ -3891,9 +3896,10 @@ class NetworkFirewallClient:
             _page = _resolve_path(_response, ("firewall_policies_v2",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_firewalls(
         self,
@@ -3998,9 +4004,10 @@ class NetworkFirewallClient:
             _page = _resolve_path(_response, ("firewalls",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_flow_operation_results(
         self,
@@ -4141,9 +4148,10 @@ class NetworkFirewallClient:
             _page = _resolve_path(_response, ("flows",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_flow_operations(
         self,
@@ -4289,9 +4297,10 @@ class NetworkFirewallClient:
             _page = _resolve_path(_response, ("flow_operations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resources_in_context_store(
         self,
@@ -4397,9 +4406,10 @@ class NetworkFirewallClient:
             _page = _resolve_path(_response, ("resource_contexts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_rule_groups(
         self,
@@ -4528,9 +4538,10 @@ class NetworkFirewallClient:
             _page = _resolve_path(_response, ("rule_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -4626,9 +4637,10 @@ class NetworkFirewallClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tls_inspection_configurations(
         self,
@@ -4717,9 +4729,10 @@ class NetworkFirewallClient:
             _page = _resolve_path(_response, ("tls_inspection_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_vpc_endpoint_associations(
         self,
@@ -4818,9 +4831,10 @@ class NetworkFirewallClient:
             _page = _resolve_path(_response, ("vpc_endpoint_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_resource_policy(
         self,

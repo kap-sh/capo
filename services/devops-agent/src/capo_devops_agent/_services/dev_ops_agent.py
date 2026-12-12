@@ -1440,9 +1440,10 @@ class DevOpsAgentClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_assets(
         self,
@@ -1542,9 +1543,10 @@ class DevOpsAgentClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_asset_types(
         self,
@@ -1620,9 +1622,10 @@ class DevOpsAgentClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_asset_versions(
         self,
@@ -1713,9 +1716,10 @@ class DevOpsAgentClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_backlog_tasks(
         self,
@@ -1819,9 +1823,10 @@ class DevOpsAgentClient:
             _page = _resolve_path(_response, ("tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_chats(
         self,
@@ -1979,9 +1984,10 @@ class DevOpsAgentClient:
             _page = _resolve_path(_response, ("executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_goals(
         self,
@@ -2075,9 +2081,10 @@ class DevOpsAgentClient:
             _page = _resolve_path(_response, ("goals",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_journal_records(
         self,
@@ -2176,9 +2183,10 @@ class DevOpsAgentClient:
             _page = _resolve_path(_response, ("records",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_pending_messages(
         self,
@@ -2455,9 +2463,10 @@ class DevOpsAgentClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     @contextmanager
     def send_message(
@@ -3924,9 +3933,10 @@ class DevOpsAgentClient:
             _page = _resolve_path(_response, ("agent_spaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def associate_service(
         self,
@@ -4380,9 +4390,10 @@ class DevOpsAgentClient:
             _page = _resolve_path(_response, ("associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def validate_aws_associations(
         self,
@@ -5007,9 +5018,10 @@ class DevOpsAgentClient:
             _page = _resolve_path(_response, ("services",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

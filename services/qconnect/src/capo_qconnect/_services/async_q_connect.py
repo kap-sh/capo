@@ -855,9 +855,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("assistant_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_recommendations(
         self,
@@ -1038,9 +1039,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("model_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def notify_recommendations_received(
         self,
@@ -1292,9 +1294,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def register_assistant_replica_key(
         self,
@@ -1571,9 +1574,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("session_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_assistant_ai_agent(
         self,
@@ -2029,9 +2033,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("ai_agent_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_ai_agent_version(
         self,
@@ -2264,9 +2269,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("ai_agent_version_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_ai_guardrail(
         self,
@@ -2739,9 +2745,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("ai_guardrail_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_ai_guardrail_version(
         self,
@@ -2966,9 +2973,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("ai_guardrail_version_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_ai_prompt(
         self,
@@ -3385,9 +3393,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("ai_prompt_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_ai_prompt_version(
         self,
@@ -3610,9 +3619,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("ai_prompt_version_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_assistant_association(
         self,
@@ -3858,9 +3868,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("assistant_association_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_session(
         self,
@@ -4248,9 +4259,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("messages",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_spans(
         self,
@@ -4340,9 +4352,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("spans",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def send_message(
         self,
@@ -4853,9 +4866,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("knowledge_base_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def delete_import_job(
         self,
@@ -5047,9 +5061,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("import_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def register_knowledge_base_replica_key(
         self,
@@ -5251,9 +5266,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("content_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_message_templates(
         self,
@@ -5349,9 +5365,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_quick_responses(
         self,
@@ -5472,9 +5489,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_content_upload(
         self,
@@ -6060,9 +6078,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("content_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_content_summary(
         self,
@@ -6377,9 +6396,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("content_association_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_message_template(
         self,
@@ -6806,9 +6826,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("message_template_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def activate_message_template(
         self,
@@ -7234,9 +7255,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("message_template_version_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def render_message_template(
         self,
@@ -7878,9 +7900,10 @@ class AsyncQConnectClient:
             _page = _resolve_path(_response, ("quick_response_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

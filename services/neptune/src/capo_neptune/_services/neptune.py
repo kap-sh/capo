@@ -2252,9 +2252,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("db_cluster_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_cluster_parameter_groups(
         self,
@@ -2342,9 +2343,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("db_cluster_parameter_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_cluster_parameters(
         self,
@@ -2438,9 +2440,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("parameters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_clusters(
         self,
@@ -2524,9 +2527,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("db_clusters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_cluster_snapshot_attributes(
         self,
@@ -2685,9 +2689,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("db_cluster_snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_engine_versions(
         self,
@@ -2808,9 +2813,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("db_engine_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_instances(
         self,
@@ -2894,9 +2900,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("db_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_db_instance_available(
         self,
@@ -3181,9 +3188,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("db_parameter_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_parameters(
         self,
@@ -3273,9 +3281,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("parameters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_subnet_groups(
         self,
@@ -3359,9 +3368,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("db_subnet_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_engine_default_cluster_parameters(
         self,
@@ -3502,9 +3512,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("engine_defaults", "parameters"))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("engine_defaults", "marker"))
-            if not _token:
+            _next_token = _resolve_path(_response, ("engine_defaults", "marker"))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_event_categories(
         self,
@@ -3671,9 +3682,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_event_subscriptions(
         self,
@@ -3757,9 +3769,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("event_subscriptions_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_global_clusters(
         self,
@@ -3841,9 +3854,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("global_clusters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_orderable_db_instance_options(
         self,
@@ -3950,9 +3964,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("orderable_db_instance_options",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_pending_maintenance_actions(
         self,
@@ -4036,9 +4051,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("pending_maintenance_actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_serverless_v2_platform_versions(
         self,
@@ -4151,9 +4167,10 @@ class NeptuneClient:
             _page = _resolve_path(_response, ("serverless_v2_platform_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_valid_db_instance_modifications(
         self,

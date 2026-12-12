@@ -1261,9 +1261,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_account_association_refresh(
         self,
@@ -1697,9 +1698,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_connector_destination(
         self,
@@ -2051,9 +2053,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("connector_destination_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_credential_locker(
         self,
@@ -2329,9 +2332,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_destination(
         self,
@@ -2605,9 +2609,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("destination_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_destination(
         self,
@@ -2972,9 +2977,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_discovered_devices(
         self,
@@ -3073,9 +3079,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_event_log_configuration(
         self,
@@ -3320,9 +3327,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("event_log_configuration_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_event_log_configuration(
         self,
@@ -3725,9 +3733,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def register_account_association(
         self,
@@ -4450,9 +4459,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_managed_thing_capabilities(
         self,
@@ -4774,9 +4784,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_managed_thing_state(
         self,
@@ -5104,9 +5115,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("notification_configuration_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_notification_configuration(
         self,
@@ -5436,9 +5448,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_ota_task(
         self,
@@ -5808,9 +5821,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_ota_task_executions(
         self,
@@ -5897,9 +5911,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("execution_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_provisioning_profile(
         self,
@@ -6199,9 +6214,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_runtime_log_configuration(
         self,
@@ -6561,9 +6577,10 @@ class AsyncIoTManagedIntegrationsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

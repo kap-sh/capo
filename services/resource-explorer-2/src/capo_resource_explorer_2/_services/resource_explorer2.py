@@ -726,9 +726,10 @@ class ResourceExplorer2Client:
             _page = _resolve_path(_response, ("regions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_service_index(
         self, *, config_overrides: Optional[ResourceExplorer2ClientConfig] = None
@@ -908,9 +909,10 @@ class ResourceExplorer2Client:
             _page = _resolve_path(_response, ("indexes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_managed_views(
         self,
@@ -988,9 +990,10 @@ class ResourceExplorer2Client:
             _page = _resolve_path(_response, ("managed_views",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resources(
         self,
@@ -1089,9 +1092,10 @@ class ResourceExplorer2Client:
             _page = _resolve_path(_response, ("resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_service_indexes(
         self,
@@ -1172,9 +1176,10 @@ class ResourceExplorer2Client:
             _page = _resolve_path(_response, ("indexes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_service_views(
         self,
@@ -1245,9 +1250,10 @@ class ResourceExplorer2Client:
             _page = _resolve_path(_response, ("service_views",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_streaming_access_for_services(
         self,
@@ -1317,9 +1323,10 @@ class ResourceExplorer2Client:
             _page = _resolve_path(_response, ("streaming_access_for_services",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_supported_resource_types(
         self,
@@ -1390,9 +1397,10 @@ class ResourceExplorer2Client:
             _page = _resolve_path(_response, ("resource_types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -1544,9 +1552,10 @@ class ResourceExplorer2Client:
             _page = _resolve_path(_response, ("resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def tag_resource(
         self,
@@ -1929,9 +1938,10 @@ class ResourceExplorer2Client:
             _page = _resolve_path(_response, ("indexes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_view(
         self,
@@ -2291,9 +2301,10 @@ class ResourceExplorer2Client:
             _page = _resolve_path(_response, ("views",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def associate_default_view(
         self,

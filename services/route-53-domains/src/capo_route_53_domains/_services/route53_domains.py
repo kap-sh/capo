@@ -1435,9 +1435,10 @@ class Route53DomainsClient:
             _page = _resolve_path(_response, ("domains",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_operations(
         self,
@@ -1566,9 +1567,10 @@ class Route53DomainsClient:
             _page = _resolve_path(_response, ("operations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_prices(
         self,
@@ -1658,9 +1660,10 @@ class Route53DomainsClient:
             _page = _resolve_path(_response, ("prices",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_domain(
         self,
@@ -2928,9 +2931,10 @@ class Route53DomainsClient:
             _page = _resolve_path(_response, ("billing_records",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

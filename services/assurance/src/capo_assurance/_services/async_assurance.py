@@ -2811,9 +2811,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("messages",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_comment(
         self,
@@ -3637,9 +3638,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_task(
         self,
@@ -3831,9 +3833,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("annotations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_assessment_journal_records(
         self,
@@ -3947,9 +3950,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("records",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_assessment_outcomes(
         self,
@@ -4115,9 +4119,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("assessment_outcomes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_assessments(
         self,
@@ -4221,9 +4226,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("assessments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_chat_sessions(
         self,
@@ -4312,9 +4318,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("sessions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_comments(
         self,
@@ -4433,9 +4440,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("comments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_connection_items(
         self,
@@ -4577,9 +4585,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_control_groups(
         self,
@@ -4680,9 +4689,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("control_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_control_resources(
         self,
@@ -4794,9 +4804,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_controls(
         self,
@@ -4900,9 +4911,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("controls",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_discovered_resources(
         self,
@@ -5003,9 +5015,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("resource_identifiers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_enabled_frameworks(
         self,
@@ -5110,9 +5123,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("enabled_frameworks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_environment_connections(
         self,
@@ -5215,9 +5229,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_environments(
         self,
@@ -5299,9 +5314,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("environments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_evidence(
         self,
@@ -5413,9 +5429,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("evidence",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_evidence_annotations(
         self,
@@ -5519,9 +5536,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("annotations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_frameworks(
         self,
@@ -5616,9 +5634,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("frameworks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_inbound_invitations(
         self,
@@ -5710,9 +5729,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("invitation_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_outbound_invitations(
         self,
@@ -5811,9 +5831,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("invitation_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_permission_set_assignments(
         self,
@@ -5902,9 +5923,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("assignments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_permission_sets(
         self,
@@ -5993,9 +6015,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("permission_sets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_projects(
         self,
@@ -6084,9 +6107,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("projects",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -6266,9 +6290,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("history",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tasks(
         self,
@@ -6372,9 +6397,10 @@ class AsyncAssuranceClient:
             _page = _resolve_path(_response, ("tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def publish_framework(
         self,

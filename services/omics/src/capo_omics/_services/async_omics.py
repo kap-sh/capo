@@ -1069,9 +1069,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("annotation_import_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_annotation_store(
         self,
@@ -1509,9 +1510,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("annotation_stores",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_annotation_store_version(
         self,
@@ -1898,9 +1900,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("annotation_store_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def delete_annotation_store_versions(
         self,
@@ -2213,9 +2216,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_reference_store(
         self,
@@ -2474,9 +2478,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("reference_stores",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_reference_import_job(
         self,
@@ -2704,9 +2709,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("import_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_reference_import_job(
         self,
@@ -2965,9 +2971,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("references",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     @asynccontextmanager
     async def get_reference(
@@ -3304,9 +3311,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def cancel_run_batch(
         self,
@@ -3516,9 +3524,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("runs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_run_cache(
         self,
@@ -3845,9 +3854,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_run_group(
         self,
@@ -4183,9 +4193,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_run(
         self,
@@ -4701,9 +4712,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def cancel_run(
         self,
@@ -5036,9 +5048,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_sequence_store(
         self,
@@ -5403,9 +5416,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("sequence_stores",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def abort_multipart_read_set_upload(
         self,
@@ -6109,9 +6123,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("uploads",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_read_set_activation_jobs(
         self,
@@ -6201,9 +6216,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("activation_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_read_set_export_jobs(
         self,
@@ -6293,9 +6309,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("export_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_read_set_import_jobs(
         self,
@@ -6387,9 +6404,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("import_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_read_set_upload_parts(
         self,
@@ -6491,9 +6509,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("parts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_read_set_activation_job(
         self,
@@ -6895,9 +6914,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("read_sets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     @asynccontextmanager
     async def get_read_set(
@@ -7327,9 +7347,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("shares",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -7816,9 +7837,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("variant_import_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_variant_store(
         self,
@@ -8242,9 +8264,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("variant_stores",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_workflow(
         self,
@@ -8750,9 +8773,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_workflow_version(
         self,
@@ -9282,9 +9306,10 @@ class AsyncOmicsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

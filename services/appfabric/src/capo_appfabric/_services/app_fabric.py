@@ -1131,9 +1131,10 @@ class AppFabricClient:
             _page = _resolve_path(_response, ("app_authorization_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_app_bundles(
         self,
@@ -1204,9 +1205,10 @@ class AppFabricClient:
             _page = _resolve_path(_response, ("app_bundle_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_ingestion_destinations(
         self,
@@ -1289,9 +1291,10 @@ class AppFabricClient:
             _page = _resolve_path(_response, ("ingestion_destinations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_ingestions(
         self,
@@ -1369,9 +1372,10 @@ class AppFabricClient:
             _page = _resolve_path(_response, ("ingestions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

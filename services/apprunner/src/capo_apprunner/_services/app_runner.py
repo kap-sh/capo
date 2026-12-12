@@ -1143,9 +1143,10 @@ class AppRunnerClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_observability_configuration(
         self,
@@ -1477,9 +1478,10 @@ class AppRunnerClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_connections(
         self,
@@ -1556,9 +1558,10 @@ class AppRunnerClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_observability_configurations(
         self,
@@ -1643,9 +1646,10 @@ class AppRunnerClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_operations(
         self,
@@ -1725,9 +1729,10 @@ class AppRunnerClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_services(
         self,
@@ -1798,9 +1803,10 @@ class AppRunnerClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_services_for_auto_scaling_configuration(
         self,
@@ -1875,9 +1881,10 @@ class AppRunnerClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -1992,9 +1999,10 @@ class AppRunnerClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_vpc_ingress_connections(
         self,
@@ -2071,9 +2079,10 @@ class AppRunnerClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def pause_service(
         self,

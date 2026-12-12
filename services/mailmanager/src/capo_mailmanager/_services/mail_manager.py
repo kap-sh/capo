@@ -1102,9 +1102,10 @@ class MailManagerClient:
             _page = _resolve_path(_response, ("import_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_archive_exports(
         self,
@@ -1196,9 +1197,10 @@ class MailManagerClient:
             _page = _resolve_path(_response, ("exports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_archive_searches(
         self,
@@ -1290,9 +1292,10 @@ class MailManagerClient:
             _page = _resolve_path(_response, ("searches",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_members_of_address_list(
         self,
@@ -1417,9 +1420,10 @@ class MailManagerClient:
             _page = _resolve_path(_response, ("addresses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -2342,9 +2346,10 @@ class MailManagerClient:
             _page = _resolve_path(_response, ("addon_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_addon_subscription(
         self,
@@ -2611,9 +2616,10 @@ class MailManagerClient:
             _page = _resolve_path(_response, ("addon_subscriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_address_list(
         self,
@@ -2891,9 +2897,10 @@ class MailManagerClient:
             _page = _resolve_path(_response, ("address_lists",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_archive(
         self,
@@ -3250,9 +3257,10 @@ class MailManagerClient:
             _page = _resolve_path(_response, ("archives",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_ingress_point(
         self,
@@ -3721,9 +3729,10 @@ class MailManagerClient:
             _page = _resolve_path(_response, ("ingress_points",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_relay(
         self,
@@ -4079,9 +4088,10 @@ class MailManagerClient:
             _page = _resolve_path(_response, ("relays",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_rule_set(
         self,
@@ -4446,9 +4456,10 @@ class MailManagerClient:
             _page = _resolve_path(_response, ("rule_sets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_traffic_policy(
         self,
@@ -4846,9 +4857,10 @@ class MailManagerClient:
             _page = _resolve_path(_response, ("traffic_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

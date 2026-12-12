@@ -924,9 +924,10 @@ class LambdaClient:
             _page = _resolve_path(_response, ("function_event_invoke_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags(
         self,
@@ -1836,9 +1837,10 @@ class LambdaClient:
             _page = _resolve_path(_response, ("capacity_providers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_function_versions_by_capacity_provider(
         self,
@@ -1919,9 +1921,10 @@ class LambdaClient:
             _page = _resolve_path(_response, ("function_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_code_signing_config(
         self,
@@ -2050,9 +2053,10 @@ class LambdaClient:
             _page = _resolve_path(_response, ("code_signing_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def delete_code_signing_config(
         self,
@@ -2223,9 +2227,10 @@ class LambdaClient:
             _page = _resolve_path(_response, ("function_arns",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def update_code_signing_config(
         self,
@@ -2604,9 +2609,10 @@ class LambdaClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_durable_execution_state(
         self,
@@ -2703,9 +2709,10 @@ class LambdaClient:
             _page = _resolve_path(_response, ("operations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def pause_durable_execution(
         self,
@@ -3512,9 +3519,10 @@ class LambdaClient:
             _page = _resolve_path(_response, ("event_source_mappings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_function(
         self,
@@ -3833,9 +3841,10 @@ class LambdaClient:
             _page = _resolve_path(_response, ("functions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def delete_function_concurrency(
         self,
@@ -4029,9 +4038,10 @@ class LambdaClient:
             _page = _resolve_path(_response, ("provisioned_concurrency_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_function_concurrency(
         self,
@@ -5927,9 +5937,10 @@ class LambdaClient:
             _page = _resolve_path(_response, ("durable_executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_function_url_configs(
         self,
@@ -6006,9 +6017,10 @@ class LambdaClient:
             _page = _resolve_path(_response, ("function_url_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_function_code_signing_config(
         self,
@@ -6661,9 +6673,10 @@ class LambdaClient:
             _page = _resolve_path(_response, ("aliases",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def publish_version(
         self,
@@ -6842,9 +6855,10 @@ class LambdaClient:
             _page = _resolve_path(_response, ("versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_layers(
         self,
@@ -6940,9 +6954,10 @@ class LambdaClient:
             _page = _resolve_path(_response, ("layers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_layer_versions(
         self,
@@ -7045,9 +7060,10 @@ class LambdaClient:
             _page = _resolve_path(_response, ("layer_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def add_layer_version_permission(
         self,

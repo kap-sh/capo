@@ -399,9 +399,10 @@ class AsyncgrafanaClient:
             _page = _resolve_path(_response, ("grafana_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def tag_resource(
         self,
@@ -1120,9 +1121,10 @@ class AsyncgrafanaClient:
             _page = _resolve_path(_response, ("permissions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_permissions(
         self,
@@ -1371,9 +1373,10 @@ class AsyncgrafanaClient:
             _page = _resolve_path(_response, ("service_accounts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_workspace_service_account_token(
         self,
@@ -1592,9 +1595,10 @@ class AsyncgrafanaClient:
             _page = _resolve_path(_response, ("service_account_tokens",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_workspace(
         self,
@@ -2125,9 +2129,10 @@ class AsyncgrafanaClient:
             _page = _resolve_path(_response, ("workspaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

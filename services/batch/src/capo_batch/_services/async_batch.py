@@ -1352,9 +1352,10 @@ class AsyncBatchClient:
             _page = _resolve_path(_response, ("compute_environments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_consumable_resource(
         self,
@@ -1501,9 +1502,10 @@ class AsyncBatchClient:
             _page = _resolve_path(_response, ("job_definitions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_job_queues(
         self,
@@ -1585,9 +1587,10 @@ class AsyncBatchClient:
             _page = _resolve_path(_response, ("job_queues",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_jobs(
         self,
@@ -1814,9 +1817,10 @@ class AsyncBatchClient:
             _page = _resolve_path(_response, ("service_environments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_service_job(
         self,
@@ -1996,9 +2000,10 @@ class AsyncBatchClient:
             _page = _resolve_path(_response, ("consumable_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_jobs(
         self,
@@ -2112,9 +2117,10 @@ class AsyncBatchClient:
             _page = _resolve_path(_response, ("job_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_jobs_by_consumable_resource(
         self,
@@ -2206,9 +2212,10 @@ class AsyncBatchClient:
             _page = _resolve_path(_response, ("jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_quota_shares(
         self,
@@ -2284,9 +2291,10 @@ class AsyncBatchClient:
             _page = _resolve_path(_response, ("quota_shares",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_scheduling_policies(
         self,
@@ -2356,9 +2364,10 @@ class AsyncBatchClient:
             _page = _resolve_path(_response, ("scheduling_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_service_jobs(
         self,
@@ -2454,9 +2463,10 @@ class AsyncBatchClient:
             _page = _resolve_path(_response, ("job_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

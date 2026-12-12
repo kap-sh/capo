@@ -390,9 +390,10 @@ class ResourceGroupsTaggingAPIClient:
             _page = _resolve_path(_response, ("summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("pagination_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("pagination_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_resources(
         self,
@@ -544,9 +545,10 @@ class ResourceGroupsTaggingAPIClient:
             _page = _resolve_path(_response, ("resource_tag_mapping_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("pagination_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("pagination_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_tag_keys(
         self,
@@ -626,9 +628,10 @@ class ResourceGroupsTaggingAPIClient:
             _page = _resolve_path(_response, ("tag_keys",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("pagination_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("pagination_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_tag_values(
         self,
@@ -714,9 +717,10 @@ class ResourceGroupsTaggingAPIClient:
             _page = _resolve_path(_response, ("tag_values",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("pagination_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("pagination_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_required_tags(
         self,
@@ -806,9 +810,10 @@ class ResourceGroupsTaggingAPIClient:
             _page = _resolve_path(_response, ("required_tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_report_creation(
         self,

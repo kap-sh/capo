@@ -1050,9 +1050,10 @@ class EFSClient:
             _page = _resolve_path(_response, ("access_points",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_account_preferences(
         self,
@@ -1280,9 +1281,10 @@ class EFSClient:
             _page = _resolve_path(_response, ("file_systems",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_lifecycle_configuration(
         self,
@@ -1439,9 +1441,10 @@ class EFSClient:
             _page = _resolve_path(_response, ("mount_targets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_mount_target_security_groups(
         self,
@@ -1573,9 +1576,10 @@ class EFSClient:
             _page = _resolve_path(_response, ("replications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_tags(
         self,
@@ -1657,9 +1661,10 @@ class EFSClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -1734,9 +1739,10 @@ class EFSClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def modify_mount_target_security_groups(
         self,

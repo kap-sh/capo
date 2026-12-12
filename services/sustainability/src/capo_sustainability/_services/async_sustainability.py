@@ -301,9 +301,10 @@ class AsyncSustainabilityClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_estimated_carbon_emissions_dimension_values(
         self,
@@ -396,9 +397,10 @@ class AsyncSustainabilityClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_estimated_water_allocation(
         self,
@@ -525,9 +527,10 @@ class AsyncSustainabilityClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_estimated_water_allocation_dimension_values(
         self,
@@ -620,9 +623,10 @@ class AsyncSustainabilityClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

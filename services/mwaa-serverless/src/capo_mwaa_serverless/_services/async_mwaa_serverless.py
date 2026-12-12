@@ -593,9 +593,10 @@ class AsyncMWAAServerlessClient:
             _page = _resolve_path(_response, ("task_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_workflow(
         self,
@@ -1038,9 +1039,10 @@ class AsyncMWAAServerlessClient:
             _page = _resolve_path(_response, ("workflows",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_workflow_run(
         self,
@@ -1335,9 +1337,10 @@ class AsyncMWAAServerlessClient:
             _page = _resolve_path(_response, ("workflow_runs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_workflow_versions(
         self,
@@ -1416,9 +1419,10 @@ class AsyncMWAAServerlessClient:
             _page = _resolve_path(_response, ("workflow_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

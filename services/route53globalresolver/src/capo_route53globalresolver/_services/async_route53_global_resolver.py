@@ -462,9 +462,10 @@ class AsyncRoute53GlobalResolverClient:
             _page = _resolve_path(_response, ("dns_views",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -980,9 +981,10 @@ class AsyncRoute53GlobalResolverClient:
             _page = _resolve_path(_response, ("access_sources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_access_token(
         self,
@@ -1320,9 +1322,10 @@ class AsyncRoute53GlobalResolverClient:
             _page = _resolve_path(_response, ("access_tokens",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_core_network_endpoint(
         self,
@@ -1640,9 +1643,10 @@ class AsyncRoute53GlobalResolverClient:
             _page = _resolve_path(_response, ("core_network_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_dns_view(
         self,
@@ -1994,9 +1998,10 @@ class AsyncRoute53GlobalResolverClient:
             _page = _resolve_path(_response, ("dns_views",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def disable_dns_view(
         self,
@@ -2358,9 +2363,10 @@ class AsyncRoute53GlobalResolverClient:
             _page = _resolve_path(_response, ("firewall_domain_lists",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def import_firewall_domains(
         self,
@@ -2497,9 +2503,10 @@ class AsyncRoute53GlobalResolverClient:
             _page = _resolve_path(_response, ("domains",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_firewall_domains(
         self,
@@ -2983,9 +2990,10 @@ class AsyncRoute53GlobalResolverClient:
             _page = _resolve_path(_response, ("firewall_rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def batch_create_firewall_rule(
         self,
@@ -3480,9 +3488,10 @@ class AsyncRoute53GlobalResolverClient:
             _page = _resolve_path(_response, ("global_resolvers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def associate_hosted_zone(
         self,
@@ -3731,9 +3740,10 @@ class AsyncRoute53GlobalResolverClient:
             _page = _resolve_path(_response, ("hosted_zone_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_managed_firewall_domain_list(
         self,
@@ -3861,9 +3871,10 @@ class AsyncRoute53GlobalResolverClient:
             _page = _resolve_path(_response, ("managed_firewall_domain_lists",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

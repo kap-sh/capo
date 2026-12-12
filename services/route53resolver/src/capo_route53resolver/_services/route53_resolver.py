@@ -2785,9 +2785,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("firewall_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_firewall_domain_lists(
         self,
@@ -2862,9 +2863,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("firewall_domain_lists",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_firewall_domains(
         self,
@@ -2946,9 +2948,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("domains",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_firewall_rule_domains(
         self,
@@ -3060,9 +3063,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("domains",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_firewall_rule_group_associations(
         self,
@@ -3169,9 +3173,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("firewall_rule_group_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_firewall_rule_groups(
         self,
@@ -3246,9 +3251,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("firewall_rule_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_firewall_rules(
         self,
@@ -3342,9 +3348,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("firewall_rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_firewall_rule_types(
         self,
@@ -3429,9 +3436,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("firewall_rule_types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_outpost_resolvers(
         self,
@@ -3517,9 +3525,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("outpost_resolvers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resolver_configs(
         self,
@@ -3597,9 +3606,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("resolver_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resolver_dnssec_configs(
         self,
@@ -3682,9 +3692,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("resolver_dnssec_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resolver_endpoint_ip_addresses(
         self,
@@ -3767,9 +3778,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("ip_addresses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resolver_endpoints(
         self,
@@ -3852,9 +3864,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("resolver_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resolver_query_log_config_associations(
         self,
@@ -3951,9 +3964,10 @@ class Route53ResolverClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resolver_query_log_configs(
         self,
@@ -4048,9 +4062,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("resolver_query_log_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resolver_rule_associations(
         self,
@@ -4133,9 +4148,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("resolver_rule_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resolver_rules(
         self,
@@ -4218,9 +4234,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("resolver_rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -4304,9 +4321,10 @@ class Route53ResolverClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_firewall_rule_group_policy(
         self,

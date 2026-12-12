@@ -1002,9 +1002,10 @@ class GroundStationClient:
             _page = _resolve_path(_response, ("config_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def reserve_contact(
         self,
@@ -1427,9 +1428,10 @@ class GroundStationClient:
             _page = _resolve_path(_response, ("contact_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_contact_version(
         self,
@@ -1619,9 +1621,10 @@ class GroundStationClient:
             _page = _resolve_path(_response, ("contact_versions_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_dataflow_endpoint_group(
         self,
@@ -1860,9 +1863,10 @@ class GroundStationClient:
             _page = _resolve_path(_response, ("dataflow_endpoint_group_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_dataflow_endpoint_group_v2(
         self,
@@ -2281,9 +2285,10 @@ class GroundStationClient:
             _page = _resolve_path(_response, ("ephemerides",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_ground_stations(
         self,
@@ -2367,9 +2372,10 @@ class GroundStationClient:
             _page = _resolve_path(_response, ("ground_station_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_antennas(
         self,
@@ -2452,9 +2458,10 @@ class GroundStationClient:
             _page = _resolve_path(_response, ("antenna_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_ground_station_reservations(
         self,
@@ -2557,9 +2564,10 @@ class GroundStationClient:
             _page = _resolve_path(_response, ("reservation_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_mission_profile(
         self,
@@ -2928,9 +2936,10 @@ class GroundStationClient:
             _page = _resolve_path(_response, ("mission_profile_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_satellite(
         self,
@@ -3055,9 +3064,10 @@ class GroundStationClient:
             _page = _resolve_path(_response, ("satellites",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

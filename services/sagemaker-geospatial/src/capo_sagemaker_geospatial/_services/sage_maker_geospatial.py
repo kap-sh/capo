@@ -714,9 +714,10 @@ class SageMakerGeospatialClient:
             _page = _resolve_path(_response, ("earth_observation_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def export_earth_observation_job(
         self,
@@ -1084,9 +1085,10 @@ class SageMakerGeospatialClient:
             _page = _resolve_path(_response, ("raster_data_collection_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_raster_data_collection(
         self,
@@ -1188,9 +1190,10 @@ class SageMakerGeospatialClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_vector_enrichment_job(
         self,
@@ -1483,9 +1486,10 @@ class SageMakerGeospatialClient:
             _page = _resolve_path(_response, ("vector_enrichment_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def export_vector_enrichment_job(
         self,

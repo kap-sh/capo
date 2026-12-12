@@ -2267,9 +2267,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("scans",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_organization_configuration(
         self,
@@ -2343,9 +2344,10 @@ class AsyncGuardDutyClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_publishing_destination(
         self,
@@ -3923,9 +3925,10 @@ class AsyncGuardDutyClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def invite_members(
         self,
@@ -4082,9 +4085,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_custom_detection_rule_associations(
         self,
@@ -4171,9 +4175,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("rule_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_custom_detection_rule_org_configurations(
         self,
@@ -4259,9 +4264,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_custom_detection_rules(
         self,
@@ -4346,9 +4352,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_detectors(
         self,
@@ -4418,9 +4425,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("detector_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_filters(
         self,
@@ -4496,9 +4504,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("filter_names",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_findings(
         self,
@@ -4594,9 +4603,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("finding_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_investigation_records(
         self,
@@ -4700,9 +4710,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("records",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_investigations(
         self,
@@ -4801,9 +4812,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("investigations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_invitations(
         self,
@@ -4873,9 +4885,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("invitations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_ip_sets(
         self,
@@ -4951,9 +4964,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("ip_set_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_malware_protection_plans(
         self,
@@ -5091,9 +5105,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("scans",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_members(
         self,
@@ -5183,9 +5198,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("members",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_organization_admin_accounts(
         self,
@@ -5255,9 +5271,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("admin_accounts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_publishing_destinations(
         self,
@@ -5331,9 +5348,10 @@ class AsyncGuardDutyClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -5457,9 +5475,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("threat_entity_set_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_threat_intel_sets(
         self,
@@ -5535,9 +5554,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("threat_intel_set_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_trusted_entity_sets(
         self,
@@ -5613,9 +5633,10 @@ class AsyncGuardDutyClient:
             _page = _resolve_path(_response, ("trusted_entity_set_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def send_object_malware_scan(
         self,

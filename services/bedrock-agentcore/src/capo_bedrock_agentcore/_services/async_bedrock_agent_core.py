@@ -3388,9 +3388,10 @@ class AsyncBedrockAgentCoreClient:
             _page = _resolve_path(_response, ("ab_tests",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_agent_insights(
         self,
@@ -3506,9 +3507,10 @@ class AsyncBedrockAgentCoreClient:
             _page = _resolve_path(_response, ("agent_insights",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_batch_evaluations(
         self,
@@ -3581,9 +3583,10 @@ class AsyncBedrockAgentCoreClient:
             _page = _resolve_path(_response, ("batch_evaluations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_dataset_generations(
         self,
@@ -3663,9 +3666,10 @@ class AsyncBedrockAgentCoreClient:
             _page = _resolve_path(_response, ("dataset_generations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_recommendations(
         self,
@@ -3751,9 +3755,10 @@ class AsyncBedrockAgentCoreClient:
             _page = _resolve_path(_response, ("recommendation_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_batch_evaluation(
         self,
@@ -5005,9 +5010,10 @@ class AsyncBedrockAgentCoreClient:
             _page = _resolve_path(_response, ("actor_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_events(
         self,
@@ -5132,9 +5138,10 @@ class AsyncBedrockAgentCoreClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_memory_extraction_jobs(
         self,
@@ -5228,9 +5235,10 @@ class AsyncBedrockAgentCoreClient:
             _page = _resolve_path(_response, ("jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_memory_records(
         self,
@@ -5365,9 +5373,10 @@ class AsyncBedrockAgentCoreClient:
             _page = _resolve_path(_response, ("memory_record_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_sessions(
         self,
@@ -5471,9 +5480,10 @@ class AsyncBedrockAgentCoreClient:
             _page = _resolve_path(_response, ("session_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def retrieve_memory_records(
         self,
@@ -5606,9 +5616,10 @@ class AsyncBedrockAgentCoreClient:
             _page = _resolve_path(_response, ("memory_record_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_memory_extraction_job(
         self,
@@ -6016,9 +6027,10 @@ class AsyncBedrockAgentCoreClient:
             _page = _resolve_path(_response, ("payment_instruments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_payment_instrument_balance(
         self,
@@ -6927,9 +6939,10 @@ class AsyncBedrockAgentCoreClient:
             _page = _resolve_path(_response, ("payment_sessions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def process_payment(
         self,

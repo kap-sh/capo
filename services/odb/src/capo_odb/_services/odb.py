@@ -780,9 +780,10 @@ class odbClient:
             _page = _resolve_path(_response, ("autonomous_database_character_sets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_autonomous_database_versions(
         self,
@@ -859,9 +860,10 @@ class odbClient:
             _page = _resolve_path(_response, ("autonomous_database_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_db_system_shapes(
         self,
@@ -950,9 +952,10 @@ class odbClient:
             _page = _resolve_path(_response, ("db_system_shapes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_flex_components(
         self,
@@ -1029,9 +1032,10 @@ class odbClient:
             _page = _resolve_path(_response, ("flex_components",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_gi_minor_versions(
         self,
@@ -1126,9 +1130,10 @@ class odbClient:
             _page = _resolve_path(_response, ("gi_minor_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_gi_versions(
         self,
@@ -1205,9 +1210,10 @@ class odbClient:
             _page = _resolve_path(_response, ("gi_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_system_versions(
         self,
@@ -1290,9 +1296,10 @@ class odbClient:
             _page = _resolve_path(_response, ("system_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -1755,9 +1762,10 @@ class odbClient:
             _page = _resolve_path(_response, ("autonomous_database_backups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_autonomous_database(
         self,
@@ -2507,9 +2515,10 @@ class odbClient:
             _page = _resolve_path(_response, ("autonomous_databases",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_autonomous_database_wallet(
         self,
@@ -2807,9 +2816,10 @@ class odbClient:
             _page = _resolve_path(_response, ("autonomous_database_clones",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_autonomous_database_peers(
         self,
@@ -2887,9 +2897,10 @@ class odbClient:
             _page = _resolve_path(_response, ("autonomous_database_peers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_autonomous_database_refreshable_clones(
         self,
@@ -2970,9 +2981,10 @@ class odbClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def reboot_autonomous_database(
         self,
@@ -3717,9 +3729,10 @@ class odbClient:
             _page = _resolve_path(_response, ("cloud_autonomous_vm_clusters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_autonomous_virtual_machines(
         self,
@@ -3797,9 +3810,10 @@ class odbClient:
             _page = _resolve_path(_response, ("autonomous_virtual_machines",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_cloud_exadata_infrastructure(
         self,
@@ -4181,9 +4195,10 @@ class odbClient:
             _page = _resolve_path(_response, ("cloud_exadata_infrastructures",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_cloud_exadata_infrastructure_unallocated_resources(
         self,
@@ -4365,9 +4380,10 @@ class odbClient:
             _page = _resolve_path(_response, ("db_servers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def update_cloud_exadata_infrastructure_storage_capacity(
         self,
@@ -4918,9 +4934,10 @@ class odbClient:
             _page = _resolve_path(_response, ("cloud_vm_clusters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def associate_virtual_machines_to_cloud_vm_cluster(
         self,
@@ -5163,9 +5180,10 @@ class odbClient:
             _page = _resolve_path(_response, ("db_nodes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def reboot_db_node(
         self,
@@ -5735,9 +5753,10 @@ class odbClient:
             _page = _resolve_path(_response, ("exadb_vm_clusters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def associate_virtual_machines_to_exadb_vm_cluster(
         self,
@@ -6218,9 +6237,10 @@ class odbClient:
             _page = _resolve_path(_response, ("exascale_db_storage_vaults",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_odb_network(
         self,
@@ -6636,9 +6656,10 @@ class odbClient:
             _page = _resolve_path(_response, ("odb_networks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_odb_peering_connection(
         self,
@@ -6972,9 +6993,10 @@ class odbClient:
             _page = _resolve_path(_response, ("odb_peering_connections",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

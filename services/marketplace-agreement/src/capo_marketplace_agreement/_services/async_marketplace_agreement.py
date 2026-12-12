@@ -1507,9 +1507,10 @@ class AsyncMarketplaceAgreementClient:
             _page = _resolve_path(_response, ("agreement_entitlements",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_agreement_payment_request(
         self,
@@ -1769,9 +1770,10 @@ class AsyncMarketplaceAgreementClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_agreement_request_terms(
         self,
@@ -1875,9 +1877,10 @@ class AsyncMarketplaceAgreementClient:
             _page = _resolve_path(_response, ("terms",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_agreement_terms(
         self,
@@ -1976,9 +1979,10 @@ class AsyncMarketplaceAgreementClient:
             _page = _resolve_path(_response, ("accepted_terms",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_billing_adjustment_request(
         self,
@@ -2187,9 +2191,10 @@ class AsyncMarketplaceAgreementClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_agreement_cancellation_requests(
         self,
@@ -2328,9 +2333,10 @@ class AsyncMarketplaceAgreementClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_agreement_charges(
         self,
@@ -2448,9 +2454,10 @@ class AsyncMarketplaceAgreementClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_agreement_invoice_line_items(
         self,
@@ -2611,9 +2618,10 @@ class AsyncMarketplaceAgreementClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_agreement_payment_requests(
         self,
@@ -2747,9 +2755,10 @@ class AsyncMarketplaceAgreementClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_agreement_requests(
         self,
@@ -2872,9 +2881,10 @@ class AsyncMarketplaceAgreementClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_billing_adjustment_requests(
         self,
@@ -3027,9 +3037,10 @@ class AsyncMarketplaceAgreementClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def reject_agreement_approval(
         self,
@@ -3401,9 +3412,10 @@ class AsyncMarketplaceAgreementClient:
             _page = _resolve_path(_response, ("agreement_view_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def send_agreement_cancellation_request(
         self,

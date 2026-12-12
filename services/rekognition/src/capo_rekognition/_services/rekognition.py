@@ -1836,9 +1836,10 @@ class RekognitionClient:
             _page = _resolve_path(_response, ("project_descriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_project_versions(
         self,
@@ -1936,9 +1937,10 @@ class RekognitionClient:
             _page = _resolve_path(_response, ("project_version_descriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_project_version_running(
         self,
@@ -2802,9 +2804,10 @@ class RekognitionClient:
                 sort_by=sort_by,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_content_moderation(
         self,
@@ -2906,9 +2909,10 @@ class RekognitionClient:
                 aggregate_by=aggregate_by,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_face_detection(
         self,
@@ -2990,9 +2994,10 @@ class RekognitionClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_face_liveness_session_results(
         self,
@@ -3146,9 +3151,10 @@ class RekognitionClient:
                 sort_by=sort_by,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_label_detection(
         self,
@@ -3252,9 +3258,10 @@ class RekognitionClient:
                 aggregate_by=aggregate_by,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_media_analysis_job(
         self,
@@ -3398,9 +3405,10 @@ class RekognitionClient:
                 sort_by=sort_by,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_segment_detection(
         self,
@@ -3482,9 +3490,10 @@ class RekognitionClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_text_detection(
         self,
@@ -3566,9 +3575,10 @@ class RekognitionClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def index_faces(
         self,
@@ -3739,9 +3749,10 @@ class RekognitionClient:
             _page = _resolve_path(_response, ("collection_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_dataset_entries(
         self,
@@ -3869,9 +3880,10 @@ class RekognitionClient:
             _page = _resolve_path(_response, ("dataset_entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_dataset_labels(
         self,
@@ -3969,9 +3981,10 @@ class RekognitionClient:
             _page = _resolve_path(_response, ("dataset_label_descriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_faces(
         self,
@@ -4073,9 +4086,10 @@ class RekognitionClient:
             _page = _resolve_path(_response, ("faces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_media_analysis_jobs(
         self,
@@ -4154,9 +4168,10 @@ class RekognitionClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_project_policies(
         self,
@@ -4244,9 +4259,10 @@ class RekognitionClient:
             _page = _resolve_path(_response, ("project_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_stream_processors(
         self,
@@ -4321,9 +4337,10 @@ class RekognitionClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -4467,9 +4484,10 @@ class RekognitionClient:
             _page = _resolve_path(_response, ("users",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_project_policy(
         self,

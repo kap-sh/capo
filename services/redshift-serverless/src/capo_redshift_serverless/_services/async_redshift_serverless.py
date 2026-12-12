@@ -1046,9 +1046,10 @@ class AsyncRedshiftServerlessClient:
             _page = _resolve_path(_response, ("associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_role_associations(
         self,
@@ -1232,9 +1233,10 @@ class AsyncRedshiftServerlessClient:
             _page = _resolve_path(_response, ("tracks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_resource_policy(
         self,
@@ -1710,9 +1712,10 @@ class AsyncRedshiftServerlessClient:
             _page = _resolve_path(_response, ("endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_endpoint_access(
         self,
@@ -1956,9 +1959,10 @@ class AsyncRedshiftServerlessClient:
             _page = _resolve_path(_response, ("managed_workgroups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_namespace(
         self,
@@ -2455,9 +2459,10 @@ class AsyncRedshiftServerlessClient:
             _page = _resolve_path(_response, ("namespaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_lakehouse_configuration(
         self,
@@ -2742,9 +2747,10 @@ class AsyncRedshiftServerlessClient:
             _page = _resolve_path(_response, ("recovery_points",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def restore_from_recovery_point(
         self,
@@ -3130,9 +3136,10 @@ class AsyncRedshiftServerlessClient:
             _page = _resolve_path(_response, ("reservation_offerings_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_reservations(
         self,
@@ -3207,9 +3214,10 @@ class AsyncRedshiftServerlessClient:
             _page = _resolve_path(_response, ("reservations_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_scheduled_action(
         self,
@@ -3467,9 +3475,10 @@ class AsyncRedshiftServerlessClient:
             _page = _resolve_path(_response, ("scheduled_actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_scheduled_action(
         self,
@@ -3968,9 +3977,10 @@ class AsyncRedshiftServerlessClient:
             _page = _resolve_path(_response, ("snapshot_copy_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_snapshots(
         self,
@@ -4071,9 +4081,10 @@ class AsyncRedshiftServerlessClient:
             _page = _resolve_path(_response, ("snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_table_restore_status(
         self,
@@ -4160,9 +4171,10 @@ class AsyncRedshiftServerlessClient:
             _page = _resolve_path(_response, ("table_restore_statuses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def restore_from_snapshot(
         self,
@@ -4705,9 +4717,10 @@ class AsyncRedshiftServerlessClient:
             _page = _resolve_path(_response, ("usage_limits",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_usage_limit(
         self,
@@ -5179,9 +5192,10 @@ class AsyncRedshiftServerlessClient:
             _page = _resolve_path(_response, ("workgroups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

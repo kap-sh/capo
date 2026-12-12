@@ -4907,9 +4907,14 @@ class AsyncIAMClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def get_account_password_policy(
         self, *, config_overrides: Optional[AsyncIAMClientConfig] = None
@@ -5303,9 +5308,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("users",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def get_group_policy(
         self,
@@ -6917,9 +6927,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("access_key_metadata",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_account_aliases(
         self,
@@ -6994,9 +7009,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("account_aliases",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_attached_group_policies(
         self,
@@ -7079,9 +7099,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("attached_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_attached_role_policies(
         self,
@@ -7164,9 +7189,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("attached_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_attached_user_policies(
         self,
@@ -7249,9 +7279,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("attached_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_delegation_requests(
         self,
@@ -7406,9 +7441,14 @@ class AsyncIAMClient:
                 max_items=max_items,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_group_policies(
         self,
@@ -7490,9 +7530,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("policy_names",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_groups(
         self,
@@ -7573,9 +7618,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_groups_for_user(
         self,
@@ -7657,9 +7707,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_instance_profiles(
         self,
@@ -7734,9 +7789,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("instance_profiles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_instance_profiles_for_role(
         self,
@@ -7812,9 +7872,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("instance_profiles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_instance_profile_tags(
         self,
@@ -7890,9 +7955,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_mfa_devices(
         self,
@@ -7972,9 +8042,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("mfa_devices",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_mfa_device_tags(
         self,
@@ -8051,9 +8126,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_open_id_connect_providers(
         self, *, config_overrides: Optional[AsyncIAMClientConfig] = None
@@ -8174,9 +8254,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_organizations_features(
         self, *, config_overrides: Optional[AsyncIAMClientConfig] = None
@@ -8320,9 +8405,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_policies_granting_service_access(
         self,
@@ -8459,9 +8549,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_policy_versions(
         self,
@@ -8538,9 +8633,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_role_policies(
         self,
@@ -8616,9 +8716,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("policy_names",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_roles(
         self,
@@ -8693,9 +8798,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("roles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_role_tags(
         self,
@@ -8777,9 +8887,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_saml_providers(
         self, *, config_overrides: Optional[AsyncIAMClientConfig] = None
@@ -8900,9 +9015,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_server_certificates(
         self,
@@ -8977,9 +9097,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("server_certificate_metadata_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_server_certificate_tags(
         self,
@@ -9055,9 +9180,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_service_specific_credentials(
         self,
@@ -9206,9 +9336,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("certificates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_ssh_public_keys(
         self,
@@ -9283,9 +9418,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("ssh_public_keys",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_user_policies(
         self,
@@ -9361,9 +9501,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("policy_names",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_users(
         self,
@@ -9444,9 +9589,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("users",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_user_tags(
         self,
@@ -9528,9 +9678,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_virtual_mfa_devices(
         self,
@@ -9626,9 +9781,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("virtual_mfa_devices",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_workload_identity_provider_outbound_signers(
         self,
@@ -9706,9 +9866,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("outbound_signers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_workload_identity_providers(
         self,
@@ -9788,9 +9953,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("workload_identity_providers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_workload_identity_provider_tags(
         self,
@@ -9867,9 +10037,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_workload_identity_templates(
         self,
@@ -9966,9 +10141,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("workload_identity_templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_workload_identity_template_tags(
         self,
@@ -10045,9 +10225,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def put_account_properties(
         self,
@@ -11128,9 +11313,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("evaluation_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def simulate_principal_policy(
         self,
@@ -11304,9 +11494,14 @@ class AsyncIAMClient:
             _page = _resolve_path(_response, ("evaluation_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def tag_instance_profile(
         self,

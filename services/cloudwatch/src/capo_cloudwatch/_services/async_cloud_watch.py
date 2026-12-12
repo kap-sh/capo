@@ -1327,9 +1327,10 @@ class AsyncCloudWatchClient:
             _page = _resolve_path(_response, ("alarm_history_items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_alarms(
         self,
@@ -1475,9 +1476,10 @@ class AsyncCloudWatchClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_alarm_exists(
         self,
@@ -1944,9 +1946,10 @@ class AsyncCloudWatchClient:
             _page = _resolve_path(_response, ("anomaly_detectors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_insight_rules(
         self,
@@ -2040,9 +2043,10 @@ class AsyncCloudWatchClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def disable_alarm_actions(
         self,
@@ -2865,9 +2869,10 @@ class AsyncCloudWatchClient:
                 label_options=label_options,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_metric_data_query_definition(
         self,
@@ -3429,9 +3434,10 @@ class AsyncCloudWatchClient:
             _page = _resolve_path(_response, ("alarm_mute_rule_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_dashboards(
         self,
@@ -3526,9 +3532,10 @@ class AsyncCloudWatchClient:
             _page = _resolve_path(_response, ("dashboard_entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_managed_insight_rules(
         self,
@@ -3632,9 +3639,10 @@ class AsyncCloudWatchClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_metric_data_query_definitions(
         self,
@@ -3727,9 +3735,10 @@ class AsyncCloudWatchClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_metrics(
         self,
@@ -3860,9 +3869,10 @@ class AsyncCloudWatchClient:
                 owning_account=owning_account,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_metric_streams(
         self,
@@ -3957,9 +3967,10 @@ class AsyncCloudWatchClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

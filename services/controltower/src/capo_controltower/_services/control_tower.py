@@ -508,9 +508,10 @@ class ControlTowerClient:
             _page = _resolve_path(_response, ("baselines",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_control_operation(
         self,
@@ -650,9 +651,10 @@ class ControlTowerClient:
             _page = _resolve_path(_response, ("control_operations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def enable_baseline(
         self,
@@ -974,9 +976,10 @@ class ControlTowerClient:
             _page = _resolve_path(_response, ("enabled_baselines",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def reset_enabled_baseline(
         self,
@@ -1294,9 +1297,10 @@ class ControlTowerClient:
             _page = _resolve_path(_response, ("enabled_controls",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def reset_enabled_control(
         self,
@@ -1483,9 +1487,10 @@ class ControlTowerClient:
             _page = _resolve_path(_response, ("landing_zone_operations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_landing_zone(
         self,
@@ -1785,9 +1790,10 @@ class ControlTowerClient:
             _page = _resolve_path(_response, ("landing_zones",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def reset_landing_zone(
         self,

@@ -984,9 +984,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def stop_advanced_prompt_optimization_job(
         self,
@@ -1529,9 +1530,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("automated_reasoning_policy_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def cancel_automated_reasoning_policy_build_workflow(
         self,
@@ -2408,9 +2410,10 @@ class BedrockClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_automated_reasoning_policy_test_cases(
         self,
@@ -2504,9 +2507,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("test_cases",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_automated_reasoning_policy_test_results(
         self,
@@ -2606,9 +2610,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("test_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_automated_reasoning_policy_build_workflow(
         self,
@@ -3223,9 +3228,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("marketplace_model_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def register_marketplace_model_endpoint(
         self,
@@ -3638,9 +3644,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("model_deployment_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def update_custom_model_deployment(
         self,
@@ -4024,9 +4031,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("model_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_account_data_retention(
         self, *, config_overrides: Optional[BedrockClientConfig] = None
@@ -4709,9 +4717,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("guardrails_config",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_enforced_guardrail_configuration(
         self,
@@ -5153,9 +5162,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def stop_evaluation_job(
         self,
@@ -5690,9 +5700,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("guardrails",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_guardrail_version(
         self,
@@ -6072,9 +6083,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("inference_profile_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def delete_model_invocation_logging_configuration(
         self, *, config_overrides: Optional[BedrockClientConfig] = None
@@ -6456,9 +6468,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("model_copy_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_model_import_job(
         self,
@@ -6802,9 +6815,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("model_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_model_import_jobs(
         self,
@@ -6921,9 +6935,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("model_import_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_model_invocation_job(
         self,
@@ -7205,9 +7220,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("invocation_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def stop_model_invocation_job(
         self,
@@ -7676,9 +7692,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("project_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def update_project(
         self,
@@ -8044,9 +8061,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("prompt_router_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_provisioned_model_throughput(
         self,
@@ -8350,9 +8368,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("provisioned_model_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def update_provisioned_model_throughput(
         self,
@@ -9224,9 +9243,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("model_customization_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def stop_model_customization_job(
         self,
@@ -9570,9 +9590,10 @@ class BedrockClient:
             _page = _resolve_path(_response, ("program_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_trusted_access_program_account_enrollment(
         self,

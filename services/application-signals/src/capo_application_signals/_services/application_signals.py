@@ -777,9 +777,10 @@ class ApplicationSignalsClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_service(
         self,
@@ -998,9 +999,10 @@ class ApplicationSignalsClient:
             _page = _resolve_path(_response, ("change_events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_grouping_attribute_definitions(
         self,
@@ -1155,9 +1157,10 @@ class ApplicationSignalsClient:
             _page = _resolve_path(_response, ("latest_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_service_dependencies(
         self,
@@ -1252,9 +1255,10 @@ class ApplicationSignalsClient:
             _page = _resolve_path(_response, ("service_dependencies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_service_dependents(
         self,
@@ -1347,9 +1351,10 @@ class ApplicationSignalsClient:
             _page = _resolve_path(_response, ("service_dependents",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_service_level_objective_exclusion_windows(
         self,
@@ -1434,9 +1439,10 @@ class ApplicationSignalsClient:
             _page = _resolve_path(_response, ("exclusion_windows",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_service_operations(
         self,
@@ -1529,9 +1535,10 @@ class ApplicationSignalsClient:
             _page = _resolve_path(_response, ("service_operations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_services(
         self,
@@ -1635,9 +1642,10 @@ class ApplicationSignalsClient:
             _page = _resolve_path(_response, ("service_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_service_states(
         self,
@@ -1751,9 +1759,10 @@ class ApplicationSignalsClient:
             _page = _resolve_path(_response, ("service_states",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -2442,9 +2451,10 @@ class ApplicationSignalsClient:
             _page = _resolve_path(_response, ("slo_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

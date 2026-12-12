@@ -406,9 +406,10 @@ class AsyncNovaActClient:
             _page = _resolve_path(_response, ("act_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def invoke_act_step(
         self,
@@ -768,9 +769,10 @@ class AsyncNovaActClient:
             _page = _resolve_path(_response, ("session_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_workflow_definition(
         self,
@@ -1041,9 +1043,10 @@ class AsyncNovaActClient:
             _page = _resolve_path(_response, ("workflow_definition_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_workflow_run(
         self,
@@ -1362,9 +1365,10 @@ class AsyncNovaActClient:
             _page = _resolve_path(_response, ("workflow_run_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

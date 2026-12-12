@@ -1499,9 +1499,10 @@ class AsyncApplicationInsightsClient:
                 account_id=account_id,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_components(
         self,
@@ -1606,9 +1607,10 @@ class AsyncApplicationInsightsClient:
                 account_id=account_id,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_configuration_history(
         self,
@@ -1743,9 +1745,10 @@ class AsyncApplicationInsightsClient:
                 account_id=account_id,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_log_patterns(
         self,
@@ -1860,9 +1863,10 @@ class AsyncApplicationInsightsClient:
                 account_id=account_id,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_log_pattern_sets(
         self,
@@ -1967,9 +1971,10 @@ class AsyncApplicationInsightsClient:
                 account_id=account_id,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_problems(
         self,
@@ -2114,9 +2119,10 @@ class AsyncApplicationInsightsClient:
                 visibility=visibility,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -2287,9 +2293,10 @@ class AsyncApplicationInsightsClient:
                 account_id=account_id,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def remove_workload(
         self,

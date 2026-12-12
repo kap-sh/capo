@@ -1075,9 +1075,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("access_controls",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_api_keys(
         self,
@@ -1162,9 +1163,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("api_keys",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_domain_associations_for_account(
         self,
@@ -1236,9 +1238,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("domain_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_git_branches(
         self,
@@ -1337,9 +1340,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("branches",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_git_connections(
         self,
@@ -1411,9 +1415,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("git_connections",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_integration_types(
         self,
@@ -1485,9 +1490,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("integration_types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_plan_violations(
         self,
@@ -1565,9 +1571,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("violations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_repositories(
         self,
@@ -1651,9 +1658,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("repositories",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -2544,9 +2552,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("apps",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def accept_fork_pull_request_deployment(
         self,
@@ -2814,9 +2823,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("deployments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def resume_backend(
         self,
@@ -3112,9 +3122,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("domain_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_domain_association(
         self,
@@ -3529,9 +3540,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("environments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_environment(
         self,
@@ -3772,9 +3784,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("deployments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_environment_variables(
         self,
@@ -3868,9 +3881,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("environment_variables",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_environment_variables(
         self,
@@ -4200,9 +4214,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("aliases",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def cancel_gradual_rollout(
         self,
@@ -4456,9 +4471,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("branches",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_deployment(
         self,
@@ -5027,9 +5043,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("integration_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_integration_connection(
         self,
@@ -5275,9 +5292,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("integration_connections",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_network_connector(
         self,
@@ -5529,9 +5547,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("network_connectors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_network_connector(
         self,
@@ -5674,9 +5693,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("connector_references",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_source_upload(
         self,
@@ -5919,9 +5939,10 @@ class AsyncAmplifyGen3Client:
             _page = _resolve_path(_response, ("source_uploads",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

@@ -778,9 +778,10 @@ class PartnerCentralRevenueMeasurementClient:
             _page = _resolve_path(_response, ("marketplace_revenue_share_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_marketplace_revenue_share_allocation(
         self,
@@ -1125,9 +1126,10 @@ class PartnerCentralRevenueMeasurementClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def update_marketplace_revenue_share_allocation(
         self,
@@ -1585,9 +1587,10 @@ class PartnerCentralRevenueMeasurementClient:
             _page = _resolve_path(_response, ("revenue_attribution_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_revenue_attribution_allocation(
         self,
@@ -1961,9 +1964,10 @@ class PartnerCentralRevenueMeasurementClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_revenue_attribution_allocations_task(
         self,

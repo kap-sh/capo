@@ -1566,9 +1566,10 @@ class AsyncElasticLoadBalancingv2Client:
             _page = _resolve_path(_response, ("limits",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_capacity_reservation(
         self,
@@ -1753,9 +1754,10 @@ class AsyncElasticLoadBalancingv2Client:
             _page = _resolve_path(_response, ("certificates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_listeners(
         self,
@@ -1856,9 +1858,10 @@ class AsyncElasticLoadBalancingv2Client:
             _page = _resolve_path(_response, ("listeners",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_load_balancer_attributes(
         self,
@@ -2013,9 +2016,10 @@ class AsyncElasticLoadBalancingv2Client:
             _page = _resolve_path(_response, ("load_balancers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_load_balancer_available(
         self,
@@ -2319,9 +2323,10 @@ class AsyncElasticLoadBalancingv2Client:
             _page = _resolve_path(_response, ("rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_ssl_policies(
         self,
@@ -2613,9 +2618,10 @@ class AsyncElasticLoadBalancingv2Client:
             _page = _resolve_path(_response, ("target_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_target_health(
         self,
@@ -2898,9 +2904,10 @@ class AsyncElasticLoadBalancingv2Client:
             _page = _resolve_path(_response, ("trust_store_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_trust_store_revocations(
         self,
@@ -2994,9 +3001,10 @@ class AsyncElasticLoadBalancingv2Client:
             _page = _resolve_path(_response, ("trust_store_revocations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_trust_stores(
         self,
@@ -3089,9 +3097,10 @@ class AsyncElasticLoadBalancingv2Client:
             _page = _resolve_path(_response, ("trust_stores",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_resource_policy(
         self,

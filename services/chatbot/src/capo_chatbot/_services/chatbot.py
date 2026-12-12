@@ -1088,9 +1088,10 @@ class chatbotClient:
             _page = _resolve_path(_response, ("webhook_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_slack_channel_configurations(
         self,
@@ -1186,9 +1187,10 @@ class chatbotClient:
             _page = _resolve_path(_response, ("slack_channel_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_slack_user_identities(
         self,
@@ -1272,9 +1274,10 @@ class chatbotClient:
             _page = _resolve_path(_response, ("slack_user_identities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_slack_workspaces(
         self,
@@ -1348,9 +1351,10 @@ class chatbotClient:
             _page = _resolve_path(_response, ("slack_workspaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def disassociate_from_configuration(
         self,
@@ -1582,9 +1586,10 @@ class chatbotClient:
             _page = _resolve_path(_response, ("associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_microsoft_teams_channel_configurations(
         self,
@@ -1676,9 +1681,10 @@ class chatbotClient:
             _page = _resolve_path(_response, ("team_channel_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_microsoft_teams_configured_teams(
         self,
@@ -1752,9 +1758,10 @@ class chatbotClient:
             _page = _resolve_path(_response, ("configured_teams",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_microsoft_teams_user_identities(
         self,
@@ -1838,9 +1845,10 @@ class chatbotClient:
             _page = _resolve_path(_response, ("teams_user_identities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -2695,9 +2703,10 @@ class chatbotClient:
             _page = _resolve_path(_response, ("custom_actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

@@ -2119,9 +2119,10 @@ class codeartifactClient:
             _page = _resolve_path(_response, ("allowed_repositories",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_associated_packages(
         self,
@@ -2227,9 +2228,10 @@ class codeartifactClient:
             _page = _resolve_path(_response, ("packages",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_domains(
         self,
@@ -2308,9 +2310,10 @@ class codeartifactClient:
             _page = _resolve_path(_response, ("domains",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_package_groups(
         self,
@@ -2412,9 +2415,10 @@ class codeartifactClient:
             _page = _resolve_path(_response, ("package_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_packages(
         self,
@@ -2553,9 +2557,10 @@ class codeartifactClient:
             _page = _resolve_path(_response, ("packages",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_package_version_assets(
         self,
@@ -2677,9 +2682,10 @@ class codeartifactClient:
             _page = _resolve_path(_response, ("assets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_package_version_dependencies(
         self,
@@ -2905,9 +2911,10 @@ class codeartifactClient:
             _page = _resolve_path(_response, ("versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_repositories(
         self,
@@ -2996,9 +3003,10 @@ class codeartifactClient:
             _page = _resolve_path(_response, ("repositories",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_repositories_in_domain(
         self,
@@ -3110,9 +3118,10 @@ class codeartifactClient:
             _page = _resolve_path(_response, ("repositories",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_sub_package_groups(
         self,
@@ -3209,9 +3218,10 @@ class codeartifactClient:
             _page = _resolve_path(_response, ("package_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

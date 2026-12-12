@@ -1413,9 +1413,10 @@ class AsyncKMSClient:
             _page = _resolve_path(_response, ("custom_key_stores",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_key(
         self,
@@ -2941,9 +2942,10 @@ class AsyncKMSClient:
             _page = _resolve_path(_response, ("aliases",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_grants(
         self,
@@ -3050,9 +3052,10 @@ class AsyncKMSClient:
             _page = _resolve_path(_response, ("grants",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_key_policies(
         self,
@@ -3141,9 +3144,10 @@ class AsyncKMSClient:
             _page = _resolve_path(_response, ("policy_names",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_key_rotations(
         self,
@@ -3233,9 +3237,10 @@ class AsyncKMSClient:
             _page = _resolve_path(_response, ("rotations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_keys(
         self,
@@ -3326,9 +3331,10 @@ class AsyncKMSClient:
             _page = _resolve_path(_response, ("keys",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resource_tags(
         self,
@@ -3412,9 +3418,10 @@ class AsyncKMSClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_retirable_grants(
         self,
@@ -3507,9 +3514,10 @@ class AsyncKMSClient:
             _page = _resolve_path(_response, ("grants",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_key_policy(
         self,

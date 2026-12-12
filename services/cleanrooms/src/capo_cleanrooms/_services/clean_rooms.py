@@ -1060,9 +1060,10 @@ class CleanRoomsClient:
             _page = _resolve_path(_response, ("analysis_template_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_collaboration(
         self,
@@ -1428,9 +1429,10 @@ class CleanRoomsClient:
             _page = _resolve_path(_response, ("collaboration_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def batch_get_collaboration_analysis_template(
         self,
@@ -2169,9 +2171,10 @@ class CleanRoomsClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_collaboration_change_requests(
         self,
@@ -2265,9 +2268,10 @@ class CleanRoomsClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_collaboration_configured_audience_model_associations(
         self,
@@ -2353,9 +2357,10 @@ class CleanRoomsClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_collaboration_id_namespace_associations(
         self,
@@ -2440,9 +2445,10 @@ class CleanRoomsClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_collaboration_privacy_budgets(
         self,
@@ -2541,9 +2547,10 @@ class CleanRoomsClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_collaboration_privacy_budget_templates(
         self,
@@ -2628,9 +2635,10 @@ class CleanRoomsClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_members(
         self,
@@ -2712,9 +2720,10 @@ class CleanRoomsClient:
             _page = _resolve_path(_response, ("member_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_schemas(
         self,
@@ -2802,9 +2811,10 @@ class CleanRoomsClient:
             _page = _resolve_path(_response, ("schema_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def update_collaboration_change_request(
         self,
@@ -3186,9 +3196,10 @@ class CleanRoomsClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_configured_table_association(
         self,
@@ -3510,9 +3521,10 @@ class CleanRoomsClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_configured_table_association_analysis_rule(
         self,
@@ -4081,9 +4093,10 @@ class CleanRoomsClient:
             _page = _resolve_path(_response, ("configured_table_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_configured_table_analysis_rule(
         self,
@@ -4625,9 +4638,10 @@ class CleanRoomsClient:
             _page = _resolve_path(_response, ("id_mapping_table_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def populate_id_mapping_table(
         self,
@@ -5014,9 +5028,10 @@ class CleanRoomsClient:
             _page = _resolve_path(_response, ("id_namespace_association_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_intermediate_table(
         self,
@@ -5397,9 +5412,10 @@ class CleanRoomsClient:
             _page = _resolve_path(_response, ("intermediate_table_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_intermediate_table_analysis_rule(
         self,
@@ -5657,9 +5673,10 @@ class CleanRoomsClient:
             _page = _resolve_path(_response, ("intermediate_table_version_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def populate_intermediate_table(
         self,
@@ -6154,9 +6171,10 @@ class CleanRoomsClient:
             _page = _resolve_path(_response, ("membership_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def disallow_intermediate_table(
         self,
@@ -6487,9 +6505,10 @@ class CleanRoomsClient:
             _page = _resolve_path(_response, ("analysis_log_exports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_privacy_budgets(
         self,
@@ -6586,9 +6605,10 @@ class CleanRoomsClient:
             _page = _resolve_path(_response, ("privacy_budget_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_protected_jobs(
         self,
@@ -6680,9 +6700,10 @@ class CleanRoomsClient:
             _page = _resolve_path(_response, ("protected_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_protected_queries(
         self,
@@ -6778,9 +6799,10 @@ class CleanRoomsClient:
             _page = _resolve_path(_response, ("protected_queries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def preview_privacy_impact(
         self,
@@ -7536,9 +7558,10 @@ class CleanRoomsClient:
             _page = _resolve_path(_response, ("privacy_budget_template_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

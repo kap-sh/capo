@@ -1727,9 +1727,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("topic_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_chat_response_configuration(
         self,
@@ -2180,9 +2181,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("attachments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_chat_response_configurations(
         self,
@@ -2261,9 +2263,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("chat_response_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_conversations(
         self,
@@ -2353,9 +2356,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("conversations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_source_sync_jobs(
         self,
@@ -2471,9 +2475,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("history",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_documents(
         self,
@@ -2571,9 +2576,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("document_detail_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_groups(
         self,
@@ -2677,9 +2683,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_messages(
         self,
@@ -2774,9 +2781,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("messages",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_plugin_actions(
         self,
@@ -2864,9 +2872,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_plugin_type_actions(
         self,
@@ -2948,9 +2957,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_plugin_type_metadata(
         self,
@@ -3026,9 +3036,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_subscriptions(
         self,
@@ -3112,9 +3123,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("subscriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -3404,9 +3416,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("relevant_content",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_data_source_sync_job(
         self,
@@ -4338,9 +4351,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("applications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_data_accessor(
         self,
@@ -4725,9 +4739,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("data_accessors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_index(
         self,
@@ -5074,9 +5089,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("indices",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_data_source(
         self,
@@ -5480,9 +5496,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("data_sources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_plugin(
         self,
@@ -5854,9 +5871,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("plugins",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_retriever(
         self,
@@ -6189,9 +6207,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("retrievers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_web_experience(
         self,
@@ -6608,9 +6627,10 @@ class AsyncQBusinessClient:
             _page = _resolve_path(_response, ("web_experiences",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

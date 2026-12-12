@@ -1168,9 +1168,10 @@ class NeptuneGraphClient:
             _page = _resolve_path(_response, ("graphs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def reset_graph(
         self,
@@ -1839,9 +1840,10 @@ class NeptuneGraphClient:
             _page = _resolve_path(_response, ("private_graph_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_graph_snapshot(
         self,
@@ -2195,9 +2197,10 @@ class NeptuneGraphClient:
             _page = _resolve_path(_response, ("graph_snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def cancel_export_task(
         self,
@@ -2850,9 +2853,10 @@ class NeptuneGraphClient:
             _page = _resolve_path(_response, ("tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_import_tasks(
         self,
@@ -2937,9 +2941,10 @@ class NeptuneGraphClient:
             _page = _resolve_path(_response, ("tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_export_task(
         self,

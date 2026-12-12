@@ -1858,9 +1858,10 @@ class AsyncRekognitionClient:
             _page = _resolve_path(_response, ("project_descriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_project_versions(
         self,
@@ -1959,9 +1960,10 @@ class AsyncRekognitionClient:
             _page = _resolve_path(_response, ("project_version_descriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_project_version_running(
         self,
@@ -2836,9 +2838,10 @@ class AsyncRekognitionClient:
                 sort_by=sort_by,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_content_moderation(
         self,
@@ -2941,9 +2944,10 @@ class AsyncRekognitionClient:
                 aggregate_by=aggregate_by,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_face_detection(
         self,
@@ -3026,9 +3030,10 @@ class AsyncRekognitionClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_face_liveness_session_results(
         self,
@@ -3184,9 +3189,10 @@ class AsyncRekognitionClient:
                 sort_by=sort_by,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_label_detection(
         self,
@@ -3291,9 +3297,10 @@ class AsyncRekognitionClient:
                 aggregate_by=aggregate_by,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_media_analysis_job(
         self,
@@ -3439,9 +3446,10 @@ class AsyncRekognitionClient:
                 sort_by=sort_by,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_segment_detection(
         self,
@@ -3524,9 +3532,10 @@ class AsyncRekognitionClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_text_detection(
         self,
@@ -3609,9 +3618,10 @@ class AsyncRekognitionClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def index_faces(
         self,
@@ -3784,9 +3794,10 @@ class AsyncRekognitionClient:
             _page = _resolve_path(_response, ("collection_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_dataset_entries(
         self,
@@ -3915,9 +3926,10 @@ class AsyncRekognitionClient:
             _page = _resolve_path(_response, ("dataset_entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_dataset_labels(
         self,
@@ -4016,9 +4028,10 @@ class AsyncRekognitionClient:
             _page = _resolve_path(_response, ("dataset_label_descriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_faces(
         self,
@@ -4121,9 +4134,10 @@ class AsyncRekognitionClient:
             _page = _resolve_path(_response, ("faces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_media_analysis_jobs(
         self,
@@ -4203,9 +4217,10 @@ class AsyncRekognitionClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_project_policies(
         self,
@@ -4294,9 +4309,10 @@ class AsyncRekognitionClient:
             _page = _resolve_path(_response, ("project_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_stream_processors(
         self,
@@ -4372,9 +4388,10 @@ class AsyncRekognitionClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -4520,9 +4537,10 @@ class AsyncRekognitionClient:
             _page = _resolve_path(_response, ("users",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_project_policy(
         self,

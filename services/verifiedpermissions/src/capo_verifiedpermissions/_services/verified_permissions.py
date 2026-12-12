@@ -850,9 +850,10 @@ class VerifiedPermissionsClient:
             _page = _resolve_path(_response, ("policy_stores",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def batch_is_authorized(
         self,
@@ -1901,9 +1902,10 @@ class VerifiedPermissionsClient:
             _page = _resolve_path(_response, ("identity_sources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_policy(
         self,
@@ -2352,9 +2354,10 @@ class VerifiedPermissionsClient:
             _page = _resolve_path(_response, ("policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_policy_template(
         self,
@@ -2765,9 +2768,10 @@ class VerifiedPermissionsClient:
             _page = _resolve_path(_response, ("policy_templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_policy_store_alias(
         self,
@@ -3046,9 +3050,10 @@ class VerifiedPermissionsClient:
             _page = _resolve_path(_response, ("policy_store_aliases",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

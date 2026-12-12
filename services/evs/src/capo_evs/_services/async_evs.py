@@ -838,9 +838,10 @@ class AsyncevsClient:
             _page = _resolve_path(_response, ("environment_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def associate_eip_to_vlan(
         self,
@@ -1446,9 +1447,10 @@ class AsyncevsClient:
             _page = _resolve_path(_response, ("connectors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_environment_hosts(
         self,
@@ -1524,9 +1526,10 @@ class AsyncevsClient:
             _page = _resolve_path(_response, ("environment_hosts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_environment_vlans(
         self,
@@ -1602,9 +1605,10 @@ class AsyncevsClient:
             _page = _resolve_path(_response, ("environment_vlans",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_vm_entitlements(
         self,
@@ -1690,9 +1694,10 @@ class AsyncevsClient:
             _page = _resolve_path(_response, ("entitlements",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_environment_connector(
         self,

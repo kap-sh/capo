@@ -487,9 +487,10 @@ class AsyncARCRegionswitchClient:
             _page = _resolve_path(_response, ("warnings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_plan_evaluation_status_passed(
         self,
@@ -667,9 +668,10 @@ class AsyncARCRegionswitchClient:
             _page = _resolve_path(_response, ("step_states",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_plan_execution_completed(
         self,
@@ -931,9 +933,10 @@ class AsyncARCRegionswitchClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_plan_executions(
         self,
@@ -1035,9 +1038,10 @@ class AsyncARCRegionswitchClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_plans_in_region(
         self,
@@ -1126,9 +1130,10 @@ class AsyncARCRegionswitchClient:
             _page = _resolve_path(_response, ("plans",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_route53_health_checks(
         self,
@@ -1246,9 +1251,10 @@ class AsyncARCRegionswitchClient:
             _page = _resolve_path(_response, ("health_checks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_route53_health_checks_in_region(
         self,
@@ -1371,9 +1377,10 @@ class AsyncARCRegionswitchClient:
             _page = _resolve_path(_response, ("health_checks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_service_quota_warnings(
         self,
@@ -1473,9 +1480,10 @@ class AsyncARCRegionswitchClient:
             _page = _resolve_path(_response, ("service_quota_warning_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_plan_execution(
         self,
@@ -2170,9 +2178,10 @@ class AsyncARCRegionswitchClient:
             _page = _resolve_path(_response, ("plans",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

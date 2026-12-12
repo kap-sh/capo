@@ -3002,9 +3002,10 @@ class FSxClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_cluster_peers(
         self,
@@ -3093,9 +3094,10 @@ class FSxClient:
             _page = _resolve_path(_response, ("cluster_peers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_data_repository_associations(
         self,
@@ -3183,9 +3185,10 @@ class FSxClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_data_repository_tasks(
         self,
@@ -3268,9 +3271,10 @@ class FSxClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_file_caches(
         self,
@@ -3342,9 +3346,10 @@ class FSxClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_file_system_aliases(
         self,
@@ -3428,9 +3433,10 @@ class FSxClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_file_systems(
         self,
@@ -3518,9 +3524,10 @@ class FSxClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_s3_access_point_attachments(
         self,
@@ -3609,9 +3616,10 @@ class FSxClient:
             _page = _resolve_path(_response, ("s3_access_point_attachments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_shared_vpc_configuration(
         self, *, config_overrides: Optional[FSxClientConfig] = None
@@ -3737,9 +3745,10 @@ class FSxClient:
             _page = _resolve_path(_response, ("snapmirror_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_snapmirror_relationships(
         self,
@@ -3828,9 +3837,10 @@ class FSxClient:
             _page = _resolve_path(_response, ("snapmirror_relationships",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_snapshot_policies(
         self,
@@ -3918,9 +3928,10 @@ class FSxClient:
             _page = _resolve_path(_response, ("snapshot_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_snapshots(
         self,
@@ -4014,9 +4025,10 @@ class FSxClient:
             _page = _resolve_path(_response, ("snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_storage_virtual_machine_peers(
         self,
@@ -4108,9 +4120,10 @@ class FSxClient:
             _page = _resolve_path(_response, ("storage_virtual_machine_peers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_storage_virtual_machines(
         self,
@@ -4198,9 +4211,10 @@ class FSxClient:
             _page = _resolve_path(_response, ("storage_virtual_machines",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_volumes(
         self,
@@ -4288,9 +4302,10 @@ class FSxClient:
             _page = _resolve_path(_response, ("volumes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def detach_and_delete_s3_access_point(
         self,
@@ -4488,9 +4503,10 @@ class FSxClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def release_file_system_nfs_v3_locks(
         self,

@@ -431,9 +431,10 @@ class AsyncSecretsManagerClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def cancel_rotate_secret(
         self,
@@ -1192,9 +1193,10 @@ class AsyncSecretsManagerClient:
             _page = _resolve_path(_response, ("resource_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_secrets(
         self,
@@ -1314,9 +1316,10 @@ class AsyncSecretsManagerClient:
                 sort_by=sort_by,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_secret_version_ids(
         self,
@@ -1416,9 +1419,10 @@ class AsyncSecretsManagerClient:
                 include_deprecated=include_deprecated,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_resource_policy(
         self,

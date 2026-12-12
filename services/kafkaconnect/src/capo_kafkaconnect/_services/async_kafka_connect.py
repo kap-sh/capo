@@ -965,9 +965,10 @@ class AsyncKafkaConnectClient:
             _page = _resolve_path(_response, ("connector_operations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_connectors(
         self,
@@ -1052,9 +1053,10 @@ class AsyncKafkaConnectClient:
             _page = _resolve_path(_response, ("connectors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_custom_plugins(
         self,
@@ -1137,9 +1139,10 @@ class AsyncKafkaConnectClient:
             _page = _resolve_path(_response, ("custom_plugins",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -1272,9 +1275,10 @@ class AsyncKafkaConnectClient:
             _page = _resolve_path(_response, ("worker_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def pause_connector(
         self,

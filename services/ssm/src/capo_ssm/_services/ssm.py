@@ -2981,9 +2981,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("activation_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_association(
         self,
@@ -3140,9 +3141,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("association_executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_association_execution_targets(
         self,
@@ -3234,9 +3236,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("association_execution_targets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_automation_executions(
         self,
@@ -3317,9 +3320,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("automation_execution_metadata_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_automation_step_executions(
         self,
@@ -3413,9 +3417,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("step_executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_available_patches(
         self,
@@ -3497,9 +3502,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("patches",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_document(
         self,
@@ -3700,9 +3706,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_effective_patches_for_patch_baseline(
         self,
@@ -3784,9 +3791,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("effective_patches",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_instance_associations_status(
         self,
@@ -3862,9 +3870,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("instance_association_status_infos",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_instance_information(
         self,
@@ -3974,9 +3983,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("instance_information_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_instance_patches(
         self,
@@ -4069,9 +4079,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("patches",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_instance_patch_states(
         self,
@@ -4164,9 +4175,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("instance_patch_states",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_instance_patch_states_for_patch_group(
         self,
@@ -4268,9 +4280,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("instance_patch_states",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_instance_properties(
         self,
@@ -4380,9 +4393,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("instance_properties",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_inventory_deletions(
         self,
@@ -4458,9 +4472,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("inventory_deletions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_maintenance_window_executions(
         self,
@@ -4548,9 +4563,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("window_executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_maintenance_window_execution_task_invocations(
         self,
@@ -4659,9 +4675,10 @@ class SSMClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_maintenance_window_execution_tasks(
         self,
@@ -4751,9 +4768,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("window_execution_task_identities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_maintenance_windows(
         self,
@@ -4849,9 +4867,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("window_identities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_maintenance_window_schedule(
         self,
@@ -4960,9 +4979,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("scheduled_window_executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_maintenance_windows_for_target(
         self,
@@ -5045,9 +5065,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("window_identities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_maintenance_window_targets(
         self,
@@ -5148,9 +5169,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("targets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_maintenance_window_tasks(
         self,
@@ -5251,9 +5273,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_ops_items(
         self,
@@ -5335,9 +5358,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("ops_item_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_parameters(
         self,
@@ -5433,9 +5457,10 @@ class SSMClient:
                 shared=shared,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_patch_baselines(
         self,
@@ -5517,9 +5542,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("baseline_identities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_patch_groups(
         self,
@@ -5601,9 +5627,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("mappings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_patch_group_state(
         self,
@@ -5738,9 +5765,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("properties",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_sessions(
         self,
@@ -5830,9 +5858,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("sessions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def disassociate_ops_item_related_item(
         self,
@@ -6616,9 +6645,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("entities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_inventory_schema(
         self,
@@ -6718,9 +6748,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("schemas",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_maintenance_window(
         self,
@@ -7222,9 +7253,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("entities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_parameter(
         self,
@@ -7373,9 +7405,10 @@ class SSMClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_parameters(
         self,
@@ -7544,9 +7577,10 @@ class SSMClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_patch_baseline(
         self,
@@ -7732,9 +7766,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_service_setting(
         self,
@@ -7917,9 +7952,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_association_versions(
         self,
@@ -8007,9 +8043,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("association_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_cloud_connectors(
         self,
@@ -8091,9 +8128,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("cloud_connectors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_command_invocations(
         self,
@@ -8197,9 +8235,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("command_invocations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_commands(
         self,
@@ -8305,9 +8344,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("commands",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_compliance_items(
         self,
@@ -8409,9 +8449,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("compliance_items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_compliance_summaries(
         self,
@@ -8493,9 +8534,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("compliance_summary_items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_document_metadata_history(
         self,
@@ -8650,9 +8692,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("document_identifiers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_document_versions(
         self,
@@ -8728,9 +8771,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("document_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_inventory_entries(
         self,
@@ -8890,9 +8934,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("nodes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_nodes_summary(
         self,
@@ -8993,9 +9038,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("summary",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_ops_item_events(
         self,
@@ -9080,9 +9126,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_ops_item_related_items(
         self,
@@ -9171,9 +9218,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_ops_metadata(
         self,
@@ -9256,9 +9304,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("ops_metadata_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resource_compliance_summaries(
         self,
@@ -9338,9 +9387,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("resource_compliance_summary_items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resource_data_sync(
         self,
@@ -9420,9 +9470,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("resource_data_sync_items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -12661,9 +12712,10 @@ class SSMClient:
             _page = _resolve_path(_response, ("validation_findings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

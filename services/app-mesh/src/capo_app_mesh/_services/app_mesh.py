@@ -340,9 +340,10 @@ class AppMeshClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def tag_resource(
         self,
@@ -752,9 +753,10 @@ class AppMeshClient:
             _page = _resolve_path(_response, ("meshes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_virtual_gateway(
         self,
@@ -1096,9 +1098,10 @@ class AppMeshClient:
             _page = _resolve_path(_response, ("virtual_gateways",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_gateway_route(
         self,
@@ -1457,9 +1460,10 @@ class AppMeshClient:
             _page = _resolve_path(_response, ("gateway_routes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_virtual_node(
         self,
@@ -1801,9 +1805,10 @@ class AppMeshClient:
             _page = _resolve_path(_response, ("virtual_nodes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_virtual_router(
         self,
@@ -2147,9 +2152,10 @@ class AppMeshClient:
             _page = _resolve_path(_response, ("virtual_routers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_route(
         self,
@@ -2504,9 +2510,10 @@ class AppMeshClient:
             _page = _resolve_path(_response, ("routes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_virtual_service(
         self,
@@ -2848,9 +2855,10 @@ class AppMeshClient:
             _page = _resolve_path(_response, ("virtual_services",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

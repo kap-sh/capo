@@ -449,9 +449,10 @@ class AsyncComputeOptimizerClient:
             _page = _resolve_path(_response, ("recommendation_export_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def export_auto_scaling_group_recommendations(
         self,
@@ -1971,9 +1972,10 @@ class AsyncComputeOptimizerClient:
             _page = _resolve_path(_response, ("account_enrollment_statuses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_idle_recommendations(
         self,
@@ -2194,9 +2196,10 @@ class AsyncComputeOptimizerClient:
             _page = _resolve_path(_response, ("lambda_function_recommendations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_license_recommendations(
         self,
@@ -2574,9 +2577,10 @@ class AsyncComputeOptimizerClient:
             _page = _resolve_path(_response, ("recommendation_preferences_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_recommendation_summaries(
         self,
@@ -2681,9 +2685,10 @@ class AsyncComputeOptimizerClient:
             _page = _resolve_path(_response, ("recommendation_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_recommendation_preferences(
         self,

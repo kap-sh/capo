@@ -3935,9 +3935,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("backup_access_points",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_backup_access_points_by_recovery_point(
         self,
@@ -4028,9 +4029,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("backup_access_points",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_backup_access_points_by_resource(
         self,
@@ -4121,9 +4123,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("backup_access_points",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_backup_jobs(
         self,
@@ -4266,9 +4269,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("backup_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_backup_job_summaries(
         self,
@@ -4373,9 +4377,10 @@ class BackupClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_backup_plans(
         self,
@@ -4452,9 +4457,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("backup_plans_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_backup_plan_templates(
         self,
@@ -4525,9 +4531,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("backup_plan_templates_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_backup_plan_versions(
         self,
@@ -4604,9 +4611,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("backup_plan_versions_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_backup_selections(
         self,
@@ -4683,9 +4691,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("backup_selections_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_backup_vaults(
         self,
@@ -4768,9 +4777,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("backup_vault_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_copy_jobs(
         self,
@@ -4919,9 +4929,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("copy_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_copy_job_summaries(
         self,
@@ -5026,9 +5037,10 @@ class BackupClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_frameworks(
         self,
@@ -5099,9 +5111,10 @@ class BackupClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_indexed_recovery_points(
         self,
@@ -5201,9 +5214,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("indexed_recovery_points",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_legal_holds(
         self,
@@ -5272,9 +5286,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("legal_holds",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_protected_resources(
         self,
@@ -5345,9 +5360,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_protected_resources_by_backup_vault(
         self,
@@ -5433,9 +5449,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_recovery_points_by_backup_vault(
         self,
@@ -5562,9 +5579,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("recovery_points",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_recovery_points_by_legal_hold(
         self,
@@ -5640,9 +5658,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("recovery_points",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_recovery_points_by_resource(
         self,
@@ -5731,9 +5750,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("recovery_points",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_report_jobs(
         self,
@@ -5829,9 +5849,10 @@ class BackupClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_report_plans(
         self,
@@ -5898,9 +5919,10 @@ class BackupClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_restore_access_backup_vaults(
         self,
@@ -5977,9 +5999,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("restore_access_backup_vaults",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_restore_jobs(
         self,
@@ -6112,9 +6135,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("restore_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_restore_jobs_by_protected_resource(
         self,
@@ -6225,9 +6249,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("restore_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_restore_job_summaries(
         self,
@@ -6322,9 +6347,10 @@ class BackupClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_restore_testing_plans(
         self,
@@ -6397,9 +6423,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("restore_testing_plans",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_restore_testing_selections(
         self,
@@ -6479,9 +6506,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("restore_testing_selections",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_scan_jobs(
         self,
@@ -6626,9 +6654,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("scan_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_scan_job_summaries(
         self,
@@ -6745,9 +6774,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("scan_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags(
         self,
@@ -6827,9 +6857,10 @@ class BackupClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tiering_configurations(
         self,
@@ -6898,9 +6929,10 @@ class BackupClient:
             _page = _resolve_path(_response, ("tiering_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_backup_vault_access_policy(
         self,

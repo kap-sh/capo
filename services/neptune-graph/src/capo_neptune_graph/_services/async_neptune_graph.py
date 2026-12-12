@@ -1181,9 +1181,10 @@ class AsyncNeptuneGraphClient:
             _page = _resolve_path(_response, ("graphs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def reset_graph(
         self,
@@ -1861,9 +1862,10 @@ class AsyncNeptuneGraphClient:
             _page = _resolve_path(_response, ("private_graph_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_graph_snapshot(
         self,
@@ -2219,9 +2221,10 @@ class AsyncNeptuneGraphClient:
             _page = _resolve_path(_response, ("graph_snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def cancel_export_task(
         self,
@@ -2882,9 +2885,10 @@ class AsyncNeptuneGraphClient:
             _page = _resolve_path(_response, ("tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_import_tasks(
         self,
@@ -2972,9 +2976,10 @@ class AsyncNeptuneGraphClient:
             _page = _resolve_path(_response, ("tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_export_task(
         self,

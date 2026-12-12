@@ -1318,9 +1318,10 @@ class MigrationHubRefactorSpacesClient:
             _page = _resolve_path(_response, ("application_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_environments(
         self,
@@ -1410,9 +1411,10 @@ class MigrationHubRefactorSpacesClient:
             _page = _resolve_path(_response, ("environment_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_environment_vpcs(
         self,
@@ -1498,9 +1500,10 @@ class MigrationHubRefactorSpacesClient:
             _page = _resolve_path(_response, ("environment_vpc_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_routes(
         self,
@@ -1605,9 +1608,10 @@ class MigrationHubRefactorSpacesClient:
             _page = _resolve_path(_response, ("route_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_services(
         self,
@@ -1710,9 +1714,10 @@ class MigrationHubRefactorSpacesClient:
             _page = _resolve_path(_response, ("service_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

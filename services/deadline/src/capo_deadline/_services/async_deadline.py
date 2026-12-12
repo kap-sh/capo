@@ -1569,9 +1569,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("statistics",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_available_metered_products(
         self,
@@ -1641,9 +1642,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("metered_products",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_memberships(
         self,
@@ -1756,9 +1758,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("memberships",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_queue_fleet_associations(
         self,
@@ -1848,9 +1851,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("queue_fleet_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_queue_limit_associations(
         self,
@@ -1940,9 +1944,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("queue_limit_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -2945,9 +2950,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("farms",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def associate_member_to_farm(
         self,
@@ -3528,9 +3534,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("members",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_limits(
         self,
@@ -3609,9 +3616,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("limits",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_storage_profiles(
         self,
@@ -3692,9 +3700,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("storage_profiles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_limit(
         self,
@@ -4251,9 +4260,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("budgets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_fleet(
         self,
@@ -4733,9 +4743,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("fleets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def associate_member_to_fleet(
         self,
@@ -4999,9 +5010,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("members",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_volume(
         self,
@@ -5213,9 +5225,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("volumes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_worker(
         self,
@@ -5564,9 +5577,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("workers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def assume_fleet_role_for_worker(
         self,
@@ -5843,9 +5857,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("sessions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_worker_schedule(
         self,
@@ -6487,9 +6502,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("queues",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def associate_member_to_queue(
         self,
@@ -7075,9 +7091,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("environments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_queue_members(
         self,
@@ -7161,9 +7178,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("members",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_storage_profiles_for_queue(
         self,
@@ -7247,9 +7265,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("storage_profiles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_queue_environment(
         self,
@@ -8009,9 +8028,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def associate_member_to_job(
         self,
@@ -8554,9 +8574,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("members",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_job_parameter_definitions(
         self,
@@ -8645,9 +8666,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("job_parameter_definitions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_session_actions(
         self,
@@ -8760,9 +8782,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("session_actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_sessions(
         self,
@@ -8851,9 +8874,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("sessions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_step_consumers(
         self,
@@ -8947,9 +8971,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("consumers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_step_dependencies(
         self,
@@ -9043,9 +9068,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("dependencies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_steps(
         self,
@@ -9134,9 +9160,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("steps",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tasks(
         self,
@@ -9238,9 +9265,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_session(
         self,
@@ -9789,9 +9817,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("license_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def delete_metered_product(
         self,
@@ -9925,9 +9954,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("metered_products",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_metered_product(
         self,
@@ -10286,9 +10316,10 @@ class AsyncdeadlineClient:
             _page = _resolve_path(_response, ("monitors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_monitor_settings(
         self,

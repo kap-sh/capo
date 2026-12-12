@@ -7527,9 +7527,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("fields",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_inbound_integrations(
         self,
@@ -8022,9 +8023,10 @@ class AsyncGlueClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_catalog(
         self,
@@ -8361,9 +8363,10 @@ class AsyncGlueClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_column_statistics_for_partition(
         self,
@@ -8626,9 +8629,10 @@ class AsyncGlueClient:
                 catalog_id=catalog_id,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_column_statistics_task_settings(
         self,
@@ -8850,9 +8854,10 @@ class AsyncGlueClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_crawler(
         self,
@@ -8974,9 +8979,10 @@ class AsyncGlueClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_crawlers(
         self,
@@ -9043,9 +9049,10 @@ class AsyncGlueClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_custom_entity_type(
         self,
@@ -9325,9 +9332,10 @@ class AsyncGlueClient:
                 attributes_to_get=attributes_to_get,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_data_catalog_encryption_settings(
         self,
@@ -10008,9 +10016,10 @@ class AsyncGlueClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_entity_records(
         self,
@@ -10661,9 +10670,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("job_runs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_jobs(
         self,
@@ -10742,9 +10752,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_job_upgrade_analysis(
         self,
@@ -11106,9 +11117,10 @@ class AsyncGlueClient:
                 sort=sort,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_ml_transform(
         self,
@@ -11247,9 +11259,10 @@ class AsyncGlueClient:
                 sort=sort,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_partition(
         self,
@@ -11404,9 +11417,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("partition_index_descriptor_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_partitions(
         self,
@@ -11545,9 +11559,10 @@ class AsyncGlueClient:
                 audit_context=audit_context,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_plan(
         self,
@@ -11737,9 +11752,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("get_resource_policies_response_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_resource_policy(
         self,
@@ -12131,9 +12147,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("security_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_session(
         self,
@@ -12759,9 +12776,10 @@ class AsyncGlueClient:
                 attributes_to_get=attributes_to_get,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_table_version(
         self,
@@ -12928,9 +12946,10 @@ class AsyncGlueClient:
                 audit_context=audit_context,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_tags(
         self,
@@ -13108,9 +13127,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("triggers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_unfiltered_partition_metadata(
         self,
@@ -13318,9 +13338,10 @@ class AsyncGlueClient:
                 query_session_context=query_session_context,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_unfiltered_table_metadata(
         self,
@@ -13626,9 +13647,10 @@ class AsyncGlueClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_workflow(
         self,
@@ -13879,9 +13901,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("runs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def import_catalog_to_glue(
         self,
@@ -14006,9 +14029,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_blueprints(
         self,
@@ -14089,9 +14113,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("blueprints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_column_statistics_task_runs(
         self,
@@ -14158,9 +14183,10 @@ class AsyncGlueClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_connection_types(
         self,
@@ -14230,9 +14256,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("connection_types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_crawlers(
         self,
@@ -14305,9 +14332,10 @@ class AsyncGlueClient:
                 tags=tags,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_crawls(
         self,
@@ -14442,9 +14470,10 @@ class AsyncGlueClient:
                 tags=tags,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_quality_evaluation_configs(
         self,
@@ -14530,9 +14559,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("data_quality_evaluation_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_quality_results(
         self,
@@ -14611,9 +14641,10 @@ class AsyncGlueClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_quality_results_v2(
         self,
@@ -14694,9 +14725,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_quality_rule_recommendation_runs(
         self,
@@ -14781,9 +14813,10 @@ class AsyncGlueClient:
                 tags=tags,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_quality_ruleset_evaluation_runs(
         self,
@@ -14862,9 +14895,10 @@ class AsyncGlueClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_quality_rulesets(
         self,
@@ -14950,9 +14984,10 @@ class AsyncGlueClient:
                 tags=tags,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_quality_statistic_annotations(
         self,
@@ -15171,9 +15206,10 @@ class AsyncGlueClient:
                 tags=tags,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_entities(
         self,
@@ -15274,9 +15310,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("entities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_form_types(
         self,
@@ -15352,9 +15389,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_glossaries(
         self,
@@ -15430,9 +15468,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_glossary_terms(
         self,
@@ -15514,9 +15553,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_integration_resource_properties(
         self,
@@ -15728,9 +15768,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_jobs(
         self,
@@ -15808,9 +15849,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("job_names",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_materialized_view_refresh_task_runs(
         self,
@@ -15899,9 +15941,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("materialized_view_refresh_task_runs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_ml_transforms(
         self,
@@ -15997,9 +16040,10 @@ class AsyncGlueClient:
                 tags=tags,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_registries(
         self,
@@ -16078,9 +16122,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("registries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_schemas(
         self,
@@ -16166,9 +16211,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("schemas",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_schema_versions(
         self,
@@ -16256,9 +16302,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("schemas",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_sessions(
         self,
@@ -16348,9 +16395,10 @@ class AsyncGlueClient:
                 request_origin=request_origin,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_statements(
         self,
@@ -16516,9 +16564,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("table_optimizer_runs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_triggers(
         self,
@@ -16606,9 +16655,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("trigger_names",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_usage_profiles(
         self,
@@ -16690,9 +16740,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("profiles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_workflows(
         self,
@@ -16767,9 +16818,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("workflows",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def modify_integration(
         self,
@@ -18231,9 +18283,10 @@ class AsyncGlueClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_tables(
         self,
@@ -18354,9 +18407,10 @@ class AsyncGlueClient:
                 include_status_details=include_status_details,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_blueprint_run(
         self,

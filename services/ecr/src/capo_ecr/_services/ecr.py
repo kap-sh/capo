@@ -1489,9 +1489,10 @@ class ECRClient:
             _page = _resolve_path(_response, ("image_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_image_scan_findings(
         self,
@@ -1578,9 +1579,10 @@ class ECRClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_image_scan_complete(
         self,
@@ -1791,9 +1793,10 @@ class ECRClient:
             _page = _resolve_path(_response, ("pull_through_cache_rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_registry(
         self, *, config_overrides: Optional[ECRClientConfig] = None
@@ -1927,9 +1930,10 @@ class ECRClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_repositories(
         self,
@@ -2021,9 +2025,10 @@ class ECRClient:
             _page = _resolve_path(_response, ("repositories",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_repository_creation_templates(
         self,
@@ -2099,9 +2104,10 @@ class ECRClient:
             _page = _resolve_path(_response, ("repository_creation_templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_account_setting(
         self,
@@ -2416,9 +2422,10 @@ class ECRClient:
             _page = _resolve_path(_response, ("preview_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_lifecycle_policy_preview_complete(
         self,
@@ -2903,9 +2910,10 @@ class ECRClient:
             _page = _resolve_path(_response, ("image_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_pull_time_update_exclusions(
         self,
@@ -3047,9 +3055,10 @@ class ECRClient:
             _page = _resolve_path(_response, ("backfills",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

@@ -932,9 +932,10 @@ class AsyncLambdaClient:
             _page = _resolve_path(_response, ("function_event_invoke_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags(
         self,
@@ -1860,9 +1861,10 @@ class AsyncLambdaClient:
             _page = _resolve_path(_response, ("capacity_providers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_function_versions_by_capacity_provider(
         self,
@@ -1944,9 +1946,10 @@ class AsyncLambdaClient:
             _page = _resolve_path(_response, ("function_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_code_signing_config(
         self,
@@ -2077,9 +2080,10 @@ class AsyncLambdaClient:
             _page = _resolve_path(_response, ("code_signing_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def delete_code_signing_config(
         self,
@@ -2253,9 +2257,10 @@ class AsyncLambdaClient:
             _page = _resolve_path(_response, ("function_arns",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_code_signing_config(
         self,
@@ -2639,9 +2644,10 @@ class AsyncLambdaClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_durable_execution_state(
         self,
@@ -2739,9 +2745,10 @@ class AsyncLambdaClient:
             _page = _resolve_path(_response, ("operations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def pause_durable_execution(
         self,
@@ -3556,9 +3563,10 @@ class AsyncLambdaClient:
             _page = _resolve_path(_response, ("event_source_mappings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_function(
         self,
@@ -3881,9 +3889,10 @@ class AsyncLambdaClient:
             _page = _resolve_path(_response, ("functions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def delete_function_concurrency(
         self,
@@ -4080,9 +4089,10 @@ class AsyncLambdaClient:
             _page = _resolve_path(_response, ("provisioned_concurrency_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_function_concurrency(
         self,
@@ -5996,9 +6006,10 @@ class AsyncLambdaClient:
             _page = _resolve_path(_response, ("durable_executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_function_url_configs(
         self,
@@ -6076,9 +6087,10 @@ class AsyncLambdaClient:
             _page = _resolve_path(_response, ("function_url_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_function_code_signing_config(
         self,
@@ -6741,9 +6753,10 @@ class AsyncLambdaClient:
             _page = _resolve_path(_response, ("aliases",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def publish_version(
         self,
@@ -6926,9 +6939,10 @@ class AsyncLambdaClient:
             _page = _resolve_path(_response, ("versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_layers(
         self,
@@ -7025,9 +7039,10 @@ class AsyncLambdaClient:
             _page = _resolve_path(_response, ("layers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_layer_versions(
         self,
@@ -7131,9 +7146,10 @@ class AsyncLambdaClient:
             _page = _resolve_path(_response, ("layer_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def add_layer_version_permission(
         self,

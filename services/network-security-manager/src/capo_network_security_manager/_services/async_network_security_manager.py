@@ -612,9 +612,10 @@ class AsyncNetworkSecurityManagerClient:
             _page = _resolve_path(_response, ("admin_accounts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_aggregate_resource_synchronization_statuses(
         self,
@@ -711,9 +712,10 @@ class AsyncNetworkSecurityManagerClient:
             _page = _resolve_path(_response, ("resource_synchronization_statuses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_entity_coverages(
         self,
@@ -809,9 +811,10 @@ class AsyncNetworkSecurityManagerClient:
             _page = _resolve_path(_response, ("resource_coverages",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_protected_resource_coverages(
         self,
@@ -907,9 +910,10 @@ class AsyncNetworkSecurityManagerClient:
             _page = _resolve_path(_response, ("resource_coverages",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resource_associations(
         self,
@@ -1001,9 +1005,10 @@ class AsyncNetworkSecurityManagerClient:
             _page = _resolve_path(_response, ("resource_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -1652,9 +1657,10 @@ class AsyncNetworkSecurityManagerClient:
             _page = _resolve_path(_response, ("deployments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_deployment_snapshot(
         self,
@@ -1817,9 +1823,10 @@ class AsyncNetworkSecurityManagerClient:
             _page = _resolve_path(_response, ("snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resource_synchronization_statuses(
         self,
@@ -1922,9 +1929,10 @@ class AsyncNetworkSecurityManagerClient:
             _page = _resolve_path(_response, ("resource_synchronization_statuses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_policy(
         self,
@@ -2326,9 +2334,10 @@ class AsyncNetworkSecurityManagerClient:
             _page = _resolve_path(_response, ("policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_policy_snapshot(
         self,
@@ -2491,9 +2500,10 @@ class AsyncNetworkSecurityManagerClient:
             _page = _resolve_path(_response, ("snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_rule(
         self,
@@ -2883,9 +2893,10 @@ class AsyncNetworkSecurityManagerClient:
             _page = _resolve_path(_response, ("rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_rule_snapshot(
         self,
@@ -3048,9 +3059,10 @@ class AsyncNetworkSecurityManagerClient:
             _page = _resolve_path(_response, ("snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_scope(
         self,
@@ -3432,9 +3444,10 @@ class AsyncNetworkSecurityManagerClient:
             _page = _resolve_path(_response, ("scopes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_scope_snapshot(
         self,
@@ -3599,9 +3612,10 @@ class AsyncNetworkSecurityManagerClient:
             _page = _resolve_path(_response, ("snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_template(
         self,
@@ -3990,9 +4004,10 @@ class AsyncNetworkSecurityManagerClient:
             _page = _resolve_path(_response, ("templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_template_snapshot(
         self,
@@ -4155,9 +4170,10 @@ class AsyncNetworkSecurityManagerClient:
             _page = _resolve_path(_response, ("snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

@@ -1856,9 +1856,10 @@ class AsyncShieldClient:
             _page = _resolve_path(_response, ("attack_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_protection_groups(
         self,
@@ -1951,9 +1952,10 @@ class AsyncShieldClient:
                 inclusion_filters=inclusion_filters,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_protections(
         self,
@@ -2046,9 +2048,10 @@ class AsyncShieldClient:
             _page = _resolve_path(_response, ("protections",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resources_in_protection_group(
         self,
@@ -2135,9 +2138,10 @@ class AsyncShieldClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

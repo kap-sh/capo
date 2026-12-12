@@ -2450,9 +2450,10 @@ class AsyncEKSClient:
             _page = _resolve_path(_response, ("addons",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_capability(
         self,
@@ -2848,9 +2849,10 @@ class AsyncEKSClient:
             _page = _resolve_path(_response, ("cluster_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_eks_anywhere_subscription(
         self,
@@ -3778,9 +3780,10 @@ class AsyncEKSClient:
             _page = _resolve_path(_response, ("access_entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_access_policies(
         self,
@@ -3853,9 +3856,10 @@ class AsyncEKSClient:
             _page = _resolve_path(_response, ("access_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_addons(
         self,
@@ -3938,9 +3942,10 @@ class AsyncEKSClient:
             _page = _resolve_path(_response, ("addons",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_associated_access_policies(
         self,
@@ -4028,9 +4033,10 @@ class AsyncEKSClient:
             _page = _resolve_path(_response, ("associated_access_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_capabilities(
         self,
@@ -4110,9 +4116,10 @@ class AsyncEKSClient:
             _page = _resolve_path(_response, ("capabilities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_certificate_authorities(
         self,
@@ -4194,9 +4201,10 @@ class AsyncEKSClient:
             _page = _resolve_path(_response, ("certificate_authorities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_clusters(
         self,
@@ -4288,9 +4296,10 @@ class AsyncEKSClient:
             _page = _resolve_path(_response, ("clusters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_eks_anywhere_subscriptions(
         self,
@@ -4376,9 +4385,10 @@ class AsyncEKSClient:
             _page = _resolve_path(_response, ("subscriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_fargate_profiles(
         self,
@@ -4460,9 +4470,10 @@ class AsyncEKSClient:
             _page = _resolve_path(_response, ("fargate_profile_names",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_identity_provider_configs(
         self,
@@ -4547,9 +4558,10 @@ class AsyncEKSClient:
             _page = _resolve_path(_response, ("identity_provider_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_insights(
         self,
@@ -4637,9 +4649,10 @@ class AsyncEKSClient:
             _page = _resolve_path(_response, ("insights",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_nodegroups(
         self,
@@ -4722,9 +4735,10 @@ class AsyncEKSClient:
             _page = _resolve_path(_response, ("nodegroups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_pod_identity_associations(
         self,
@@ -4818,9 +4832,10 @@ class AsyncEKSClient:
             _page = _resolve_path(_response, ("associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -4971,9 +4986,10 @@ class AsyncEKSClient:
             _page = _resolve_path(_response, ("update_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def register_cluster(
         self,

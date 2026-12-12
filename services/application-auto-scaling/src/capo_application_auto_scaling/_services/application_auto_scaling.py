@@ -500,9 +500,10 @@ class ApplicationAutoScalingClient:
             _page = _resolve_path(_response, ("scalable_targets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_scaling_activities(
         self,
@@ -625,9 +626,10 @@ class ApplicationAutoScalingClient:
             _page = _resolve_path(_response, ("scaling_activities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_scaling_policies(
         self,
@@ -749,9 +751,10 @@ class ApplicationAutoScalingClient:
             _page = _resolve_path(_response, ("scaling_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_scheduled_actions(
         self,
@@ -874,9 +877,10 @@ class ApplicationAutoScalingClient:
             _page = _resolve_path(_response, ("scheduled_actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_predictive_scaling_forecast(
         self,

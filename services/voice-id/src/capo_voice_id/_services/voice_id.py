@@ -1124,9 +1124,10 @@ class VoiceIDClient:
             _page = _resolve_path(_response, ("job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_fraudsters(
         self,
@@ -1214,9 +1215,10 @@ class VoiceIDClient:
             _page = _resolve_path(_response, ("fraudster_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_speaker_enrollment_jobs(
         self,
@@ -1318,9 +1320,10 @@ class VoiceIDClient:
             _page = _resolve_path(_response, ("job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_speakers(
         self,
@@ -1410,9 +1413,10 @@ class VoiceIDClient:
             _page = _resolve_path(_response, ("speaker_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -1561,9 +1565,10 @@ class VoiceIDClient:
             _page = _resolve_path(_response, ("watchlist_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def opt_out_speaker(
         self,
@@ -2393,9 +2398,10 @@ class VoiceIDClient:
             _page = _resolve_path(_response, ("domain_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

@@ -9522,9 +9522,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("permissions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_folder_resolved_permissions(
         self,
@@ -9615,9 +9616,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("permissions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_group(
         self,
@@ -12444,9 +12446,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("access_control_applications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_action_connectors(
         self,
@@ -12536,9 +12539,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("action_connector_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_agents(
         self,
@@ -12676,9 +12680,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("analysis_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_approval_policies(
         self,
@@ -12754,9 +12759,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_apps(
         self,
@@ -12833,9 +12839,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("app_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_asset_bundle_export_jobs(
         self,
@@ -12913,9 +12920,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("asset_bundle_export_job_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_asset_bundle_import_jobs(
         self,
@@ -12993,9 +13001,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("asset_bundle_import_job_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_brands(
         self,
@@ -13072,9 +13081,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("brands",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_custom_permissions(
         self,
@@ -13154,9 +13164,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("custom_permissions_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_dashboards(
         self,
@@ -13233,9 +13244,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("dashboard_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_dashboard_versions(
         self,
@@ -13319,9 +13331,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("dashboard_version_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_data_sets(
         self,
@@ -13399,9 +13412,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("data_set_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_data_sources(
         self,
@@ -13479,9 +13493,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("data_sources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_dlp_settings(
         self,
@@ -13562,9 +13577,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("dlp_setting_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_flows(
         self,
@@ -13645,9 +13661,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("flow_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_folder_members(
         self,
@@ -13732,9 +13749,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("folder_member_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_folders(
         self,
@@ -13814,9 +13832,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("folder_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_folders_for_resource(
         self,
@@ -13901,9 +13920,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("folders",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_group_memberships(
         self,
@@ -13994,9 +14014,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("group_member_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_groups(
         self,
@@ -14082,9 +14103,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("group_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_iam_policy_assignments(
         self,
@@ -14178,9 +14200,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("iam_policy_assignments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_iam_policy_assignments_for_user(
         self,
@@ -14270,9 +14293,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("active_assignments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_identity_propagation_configs(
         self,
@@ -14419,9 +14443,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("application_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_inbound_connectors(
         self,
@@ -14513,9 +14538,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("inbound_connector_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_ingestions(
         self,
@@ -14604,9 +14630,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("ingestions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_knowledge_base_refresh_schedules(
         self,
@@ -14692,9 +14719,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("schedule_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_knowledge_bases(
         self,
@@ -14785,9 +14813,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("knowledge_base_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_limits_profiles(
         self,
@@ -14880,9 +14909,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("profiles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_namespaces(
         self,
@@ -14963,9 +14993,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("namespaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_o_auth_client_applications(
         self,
@@ -15044,9 +15075,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("o_auth_client_applications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_principals_for_policy(
         self,
@@ -15147,9 +15179,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("principals",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_refresh_schedules(
         self,
@@ -15294,9 +15327,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("members_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_self_upgrades(
         self,
@@ -15613,9 +15647,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("template_alias_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_templates(
         self,
@@ -15694,9 +15729,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("template_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_template_versions(
         self,
@@ -15780,9 +15816,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("template_version_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_theme_aliases(
         self,
@@ -15930,9 +15967,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("theme_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_theme_versions(
         self,
@@ -16017,9 +16055,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("theme_version_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_topic_refresh_schedules(
         self,
@@ -16212,9 +16251,10 @@ class QuickSightClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_topics_v2(
         self,
@@ -16292,9 +16332,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("topic_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_user_groups(
         self,
@@ -16384,9 +16425,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("group_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_users(
         self,
@@ -16472,9 +16514,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("user_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_users_index_capacity(
         self,
@@ -16635,9 +16678,10 @@ class QuickSightClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def predict_qa_results(
         self,
@@ -17115,9 +17159,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("action_connector_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_agents(
         self,
@@ -17264,9 +17309,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("analysis_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_apps(
         self,
@@ -17348,9 +17394,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("app_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_dashboards(
         self,
@@ -17434,9 +17481,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("dashboard_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_data_sets(
         self,
@@ -17520,9 +17568,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("data_set_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_data_sources(
         self,
@@ -17606,9 +17655,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("data_source_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_flows(
         self,
@@ -17694,9 +17744,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("flow_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_folders(
         self,
@@ -17782,9 +17833,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("folder_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_groups(
         self,
@@ -17875,9 +17927,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("group_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_knowledge_bases(
         self,
@@ -17989,9 +18042,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("knowledge_base_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_spaces(
         self,
@@ -18154,9 +18208,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("topic_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_topics_v2(
         self,
@@ -18250,9 +18305,10 @@ class QuickSightClient:
             _page = _resolve_path(_response, ("topic_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_asset_bundle_export_job(
         self,

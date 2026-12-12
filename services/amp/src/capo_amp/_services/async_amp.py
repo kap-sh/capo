@@ -968,9 +968,10 @@ class AsyncampClient:
             _page = _resolve_path(_response, ("scrapers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_scraper_logging_configuration(
         self,
@@ -1552,9 +1553,10 @@ class AsyncampClient:
             _page = _resolve_path(_response, ("workspaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_alert_manager_definition(
         self,
@@ -2269,9 +2271,10 @@ class AsyncampClient:
             _page = _resolve_path(_response, ("anomaly_detectors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_logging_configuration(
         self,
@@ -3052,9 +3055,10 @@ class AsyncampClient:
             _page = _resolve_path(_response, ("rule_groups_namespaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_workspace_configuration(
         self,

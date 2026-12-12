@@ -843,9 +843,10 @@ class MigrationHubOrchestratorClient:
             _page = _resolve_path(_response, ("migration_workflow_summary",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_workflow(
         self,
@@ -1261,9 +1262,10 @@ class MigrationHubOrchestratorClient:
             _page = _resolve_path(_response, ("template_summary",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_plugins(
         self,
@@ -1343,9 +1345,10 @@ class MigrationHubOrchestratorClient:
             _page = _resolve_path(_response, ("plugins",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_template_step(
         self,
@@ -1491,9 +1494,10 @@ class MigrationHubOrchestratorClient:
             _page = _resolve_path(_response, ("template_step_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_template_step_group(
         self,
@@ -1630,9 +1634,10 @@ class MigrationHubOrchestratorClient:
             _page = _resolve_path(_response, ("template_step_group_summary",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_workflow_step(
         self,
@@ -2034,9 +2039,10 @@ class MigrationHubOrchestratorClient:
             _page = _resolve_path(_response, ("workflow_steps_summary",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def retry_workflow_step(
         self,
@@ -2425,9 +2431,10 @@ class MigrationHubOrchestratorClient:
             _page = _resolve_path(_response, ("workflow_step_groups_summary",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

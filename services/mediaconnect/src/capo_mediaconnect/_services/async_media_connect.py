@@ -577,9 +577,10 @@ class AsyncMediaConnectClient:
             _page = _resolve_path(_response, ("entitlements",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_global_resource(
         self,
@@ -1218,9 +1219,10 @@ class AsyncMediaConnectClient:
             _page = _resolve_path(_response, ("bridges",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def add_bridge_outputs(
         self,
@@ -2231,9 +2233,10 @@ class AsyncMediaConnectClient:
             _page = _resolve_path(_response, ("destination_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def connect_endpoints(
         self,
@@ -2978,9 +2981,10 @@ class AsyncMediaConnectClient:
             _page = _resolve_path(_response, ("flows",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def add_flow_media_streams(
         self,
@@ -4469,9 +4473,10 @@ class AsyncMediaConnectClient:
             _page = _resolve_path(_response, ("instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_gateway(
         self,
@@ -4712,9 +4717,10 @@ class AsyncMediaConnectClient:
             _page = _resolve_path(_response, ("gateways",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_offering(
         self,
@@ -4836,9 +4842,10 @@ class AsyncMediaConnectClient:
             _page = _resolve_path(_response, ("offerings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def purchase_offering(
         self,
@@ -5019,9 +5026,10 @@ class AsyncMediaConnectClient:
             _page = _resolve_path(_response, ("reservations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_router_input(
         self,
@@ -5633,9 +5641,10 @@ class AsyncMediaConnectClient:
             _page = _resolve_path(_response, ("router_inputs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_router_input_source_metadata(
         self,
@@ -6261,9 +6270,10 @@ class AsyncMediaConnectClient:
             _page = _resolve_path(_response, ("router_network_interfaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def batch_get_router_network_interface(
         self,
@@ -7041,9 +7051,10 @@ class AsyncMediaConnectClient:
             _page = _resolve_path(_response, ("router_outputs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def restart_router_output(
         self,
@@ -8017,9 +8028,10 @@ class AsyncMediaConnectClient:
             _page = _resolve_path(_response, ("source_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def batch_get_source_endpoint(
         self,

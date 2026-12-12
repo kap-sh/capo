@@ -3388,9 +3388,10 @@ class AsyncStorageGatewayClient:
             _page = _resolve_path(_response, ("tape_archives",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_tape_recovery_points(
         self,
@@ -3469,9 +3470,10 @@ class AsyncStorageGatewayClient:
             _page = _resolve_path(_response, ("tape_recovery_point_infos",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_tapes(
         self,
@@ -3562,9 +3564,10 @@ class AsyncStorageGatewayClient:
             _page = _resolve_path(_response, ("tapes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_upload_buffer(
         self,
@@ -3713,9 +3716,10 @@ class AsyncStorageGatewayClient:
             _page = _resolve_path(_response, ("vtl_devices",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_working_storage(
         self,
@@ -4157,9 +4161,10 @@ class AsyncStorageGatewayClient:
             _page = _resolve_path(_response, ("cache_report_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_file_shares(
         self,
@@ -4243,9 +4248,10 @@ class AsyncStorageGatewayClient:
             _page = _resolve_path(_response, ("file_share_info_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_file_system_associations(
         self,
@@ -4328,9 +4334,10 @@ class AsyncStorageGatewayClient:
             _page = _resolve_path(_response, ("file_system_association_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_gateways(
         self,
@@ -4410,9 +4417,10 @@ class AsyncStorageGatewayClient:
             _page = _resolve_path(_response, ("gateways",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_local_disks(
         self,
@@ -4548,9 +4556,10 @@ class AsyncStorageGatewayClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tape_pools(
         self,
@@ -4630,9 +4639,10 @@ class AsyncStorageGatewayClient:
             _page = _resolve_path(_response, ("pool_infos",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tapes(
         self,
@@ -4711,9 +4721,10 @@ class AsyncStorageGatewayClient:
             _page = _resolve_path(_response, ("tape_infos",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_volume_initiators(
         self,
@@ -4899,9 +4910,10 @@ class AsyncStorageGatewayClient:
             _page = _resolve_path(_response, ("volume_infos",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def notify_when_uploaded(
         self,

@@ -917,9 +917,10 @@ class ECSClient:
             _page = _resolve_path(_response, ("settings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_services_by_namespace(
         self,
@@ -997,9 +998,10 @@ class ECSClient:
             _page = _resolve_path(_response, ("service_arns",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -1151,9 +1153,10 @@ class ECSClient:
             _page = _resolve_path(_response, ("families",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_account_setting(
         self,
@@ -2339,9 +2342,10 @@ class ECSClient:
             _page = _resolve_path(_response, ("attributes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_clusters(
         self,
@@ -2418,9 +2422,10 @@ class ECSClient:
             _page = _resolve_path(_response, ("cluster_arns",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_container_instances(
         self,
@@ -2520,9 +2525,10 @@ class ECSClient:
             _page = _resolve_path(_response, ("container_instance_arns",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def submit_attachment_state_changes(
         self,
@@ -3001,9 +3007,10 @@ class ECSClient:
             _page = _resolve_path(_response, ("task_arns",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_attributes(
         self,
@@ -4928,9 +4935,10 @@ class ECSClient:
             _page = _resolve_path(_response, ("gateway_cluster_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_gateways(
         self,
@@ -5020,9 +5028,10 @@ class ECSClient:
             _page = _resolve_path(_response, ("gateways",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def update_gateway(
         self,
@@ -5269,9 +5278,10 @@ class ECSClient:
             _page = _resolve_path(_response, ("gateway_routes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_service_deployments(
         self,
@@ -6349,9 +6359,10 @@ class ECSClient:
             _page = _resolve_path(_response, ("service_arns",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def stop_service_deployment(
         self,
@@ -6971,9 +6982,10 @@ class ECSClient:
             _page = _resolve_path(_response, ("task_definition_arns",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def register_task_definition(
         self,

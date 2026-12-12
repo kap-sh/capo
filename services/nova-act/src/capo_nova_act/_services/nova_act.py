@@ -404,9 +404,10 @@ class NovaActClient:
             _page = _resolve_path(_response, ("act_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def invoke_act_step(
         self,
@@ -761,9 +762,10 @@ class NovaActClient:
             _page = _resolve_path(_response, ("session_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_workflow_definition(
         self,
@@ -1030,9 +1032,10 @@ class NovaActClient:
             _page = _resolve_path(_response, ("workflow_definition_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_workflow_run(
         self,
@@ -1346,9 +1349,10 @@ class NovaActClient:
             _page = _resolve_path(_response, ("workflow_run_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

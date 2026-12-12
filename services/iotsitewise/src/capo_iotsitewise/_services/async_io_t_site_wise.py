@@ -1173,9 +1173,10 @@ class AsyncIoTSiteWiseClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def batch_get_asset_property_value(
         self,
@@ -1245,9 +1246,10 @@ class AsyncIoTSiteWiseClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def batch_get_asset_property_value_history(
         self,
@@ -1327,9 +1329,10 @@ class AsyncIoTSiteWiseClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def batch_put_asset_property_value(
         self,
@@ -5422,9 +5425,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("compute_node_execution_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_portal(
         self,
@@ -6259,9 +6263,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("rows",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_asset_property_aggregates(
         self,
@@ -6397,9 +6402,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("aggregated_values",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_asset_property_value(
         self,
@@ -6588,9 +6594,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_property_value_history",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_capture_data(
         self,
@@ -6825,9 +6832,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("interpolated_asset_property_values",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_query_results(
         self,
@@ -6919,9 +6927,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("rows",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_search_results(
         self,
@@ -7009,9 +7018,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("search_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     @asynccontextmanager
     async def invoke_assistant(
@@ -7209,9 +7219,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("access_policy_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_actions(
         self,
@@ -7310,9 +7321,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("action_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_applications(
         self,
@@ -7385,9 +7397,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("applications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_asset_model_composite_models(
         self,
@@ -7475,9 +7488,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_model_composite_model_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_asset_model_properties(
         self,
@@ -7575,9 +7589,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_model_property_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_asset_models(
         self,
@@ -7669,9 +7684,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_model_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_asset_properties(
         self,
@@ -7759,9 +7775,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_property_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_asset_relationships(
         self,
@@ -7844,9 +7861,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_relationship_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_assets(
         self,
@@ -7934,9 +7952,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_associated_assets(
         self,
@@ -8030,9 +8049,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_bulk_import_jobs(
         self,
@@ -8124,9 +8144,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_composition_relationships(
         self,
@@ -8204,9 +8225,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("composition_relationship_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_computation_model_data_binding_usages(
         self,
@@ -8283,9 +8305,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("data_binding_usage_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_computation_model_resolve_to_resources(
         self,
@@ -8365,9 +8388,10 @@ class AsyncIoTSiteWiseClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_computation_models(
         self,
@@ -8448,9 +8472,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("computation_model_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_dashboards(
         self,
@@ -8527,9 +8552,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("dashboard_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_dataset_data_segment_relationships(
         self,
@@ -8612,9 +8638,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("data_segment_relationship_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_dataset_data_segments(
         self,
@@ -8705,9 +8732,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("data_segments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_dataset_export_jobs(
         self,
@@ -8804,9 +8832,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_datasets(
         self,
@@ -8904,9 +8933,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("dataset_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_enrichment_jobs(
         self,
@@ -9041,9 +9071,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_executions(
         self,
@@ -9148,9 +9179,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("execution_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_gateways(
         self,
@@ -9221,9 +9253,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("gateway_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_interface_relationships(
         self,
@@ -9301,9 +9334,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("interface_relationship_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_pipeline_executions(
         self,
@@ -9433,9 +9467,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("pipeline_execution_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_pipelines(
         self,
@@ -9522,9 +9557,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("pipeline_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_portals(
         self,
@@ -9595,9 +9631,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("portal_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_project_assets(
         self,
@@ -9676,9 +9713,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_projects(
         self,
@@ -9755,9 +9793,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("project_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_queries(
         self,
@@ -9850,9 +9889,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("queries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_searches(
         self,
@@ -9955,9 +9995,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("search_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -10096,9 +10137,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("task_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_time_series(
         self,
@@ -10206,9 +10248,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("time_series_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_workspaces(
         self,
@@ -10280,9 +10323,10 @@ class AsyncIoTSiteWiseClient:
             _page = _resolve_path(_response, ("workspace_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_asset_model_interface_relationship(
         self,

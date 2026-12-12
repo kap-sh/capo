@@ -2044,9 +2044,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("account_limits",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_change_set(
         self,
@@ -2139,9 +2140,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("changes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_change_set_create_complete(
         self,
@@ -2376,9 +2378,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("operation_events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_generated_template(
         self,
@@ -2684,9 +2687,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("stack_events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_stack_instance(
         self,
@@ -3079,9 +3083,10 @@ class AsyncCloudFormationClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_stack_resources(
         self,
@@ -3206,9 +3211,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("stacks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_stack_create_complete(
         self,
@@ -4879,9 +4885,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_exports(
         self,
@@ -4943,9 +4950,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("exports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_generated_templates(
         self,
@@ -5017,9 +5025,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_hook_results(
         self,
@@ -5165,9 +5174,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("imports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resource_scan_related_resources(
         self,
@@ -5267,9 +5277,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("related_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resource_scan_resources(
         self,
@@ -5395,9 +5406,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resource_scans(
         self,
@@ -5479,9 +5491,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("resource_scan_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_stack_instance_resource_drifts(
         self,
@@ -5692,9 +5705,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_stack_refactor_actions(
         self,
@@ -5776,9 +5790,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("stack_refactor_actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_stack_refactors(
         self,
@@ -5862,9 +5877,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("stack_refactor_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_stack_resources(
         self,
@@ -5934,9 +5950,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("stack_resource_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_stacks(
         self,
@@ -6008,9 +6025,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("stack_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_stack_set_auto_deployment_targets(
         self,
@@ -6182,9 +6200,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_stack_set_operations(
         self,
@@ -6273,9 +6292,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_stack_sets(
         self,
@@ -6363,9 +6383,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_type_registrations(
         self,
@@ -6464,9 +6485,10 @@ class AsyncCloudFormationClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_types(
         self,
@@ -6577,9 +6599,10 @@ class AsyncCloudFormationClient:
             _page = _resolve_path(_response, ("type_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_type_versions(
         self,
@@ -6688,9 +6711,10 @@ class AsyncCloudFormationClient:
                 publisher_id=publisher_id,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def publish_type(
         self,

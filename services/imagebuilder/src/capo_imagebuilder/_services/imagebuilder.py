@@ -3656,9 +3656,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("component_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_components(
         self,
@@ -3764,9 +3765,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("component_version_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_container_recipes(
         self,
@@ -3866,9 +3868,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("container_recipe_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_distribution_configurations(
         self,
@@ -3964,9 +3967,10 @@ class imagebuilderClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_image_build_versions(
         self,
@@ -4070,9 +4074,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("image_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_image_packages(
         self,
@@ -4169,9 +4174,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("image_package_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_image_pipeline_images(
         self,
@@ -4272,9 +4278,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("image_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_image_pipelines(
         self,
@@ -4368,9 +4375,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("image_pipeline_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_image_recipes(
         self,
@@ -4470,9 +4478,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("image_recipe_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_images(
         self,
@@ -4588,9 +4597,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("image_version_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_image_scan_finding_aggregations(
         self,
@@ -4674,9 +4684,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("responses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_image_scan_findings(
         self,
@@ -4774,9 +4785,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("findings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_infrastructure_configurations(
         self,
@@ -4872,9 +4884,10 @@ class imagebuilderClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_lifecycle_execution_resources(
         self,
@@ -4978,9 +4991,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_lifecycle_executions(
         self,
@@ -5074,9 +5088,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("lifecycle_executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_lifecycle_policies(
         self,
@@ -5170,9 +5185,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("lifecycle_policy_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -5313,9 +5329,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("steps",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_workflow_build_versions(
         self,
@@ -5413,9 +5430,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("workflow_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_workflow_executions(
         self,
@@ -5509,9 +5527,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("workflow_executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_workflows(
         self,
@@ -5617,9 +5636,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("workflow_version_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_workflow_step_executions(
         self,
@@ -5715,9 +5735,10 @@ class imagebuilderClient:
             _page = _resolve_path(_response, ("steps",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_component_policy(
         self,

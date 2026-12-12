@@ -1737,9 +1737,10 @@ class AsyncAmplifyClient:
             _page = _resolve_path(_response, ("apps",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_artifacts(
         self,
@@ -1949,9 +1950,10 @@ class AsyncAmplifyClient:
             _page = _resolve_path(_response, ("branches",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_domain_associations(
         self,
@@ -2028,9 +2030,10 @@ class AsyncAmplifyClient:
             _page = _resolve_path(_response, ("domain_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_jobs(
         self,
@@ -2113,9 +2116,10 @@ class AsyncAmplifyClient:
             _page = _resolve_path(_response, ("job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

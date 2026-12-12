@@ -6049,9 +6049,10 @@ class S3Client:
             _page = _resolve_path(_response, ("buckets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("continuation_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("continuation_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_directory_buckets(
         self,
@@ -6126,9 +6127,10 @@ class S3Client:
             _page = _resolve_path(_response, ("buckets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("continuation_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("continuation_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_multipart_uploads(
         self,
@@ -6326,9 +6328,10 @@ class S3Client:
             _page = _resolve_path(_response, ("annotations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_continuation_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_continuation_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_objects(
         self,
@@ -6540,9 +6543,14 @@ class S3Client:
                 optional_object_attributes=optional_object_attributes,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_continuation_token",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("next_continuation_token",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     def list_object_versions(
         self,
@@ -6767,9 +6775,14 @@ class S3Client:
             _page = _resolve_path(_response, ("parts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_part_number_marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("next_part_number_marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     def put_bucket_abac(
         self,

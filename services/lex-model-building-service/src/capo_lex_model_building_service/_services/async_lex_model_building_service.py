@@ -1111,9 +1111,10 @@ class AsyncLexModelBuildingServiceClient:
                 name_contains=name_contains,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_bot_channel_association(
         self,
@@ -1286,9 +1287,10 @@ class AsyncLexModelBuildingServiceClient:
                 name_contains=name_contains,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_bots(
         self,
@@ -1382,9 +1384,10 @@ class AsyncLexModelBuildingServiceClient:
                 name_contains=name_contains,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_bot_versions(
         self,
@@ -1468,9 +1471,10 @@ class AsyncLexModelBuildingServiceClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_builtin_intent(
         self,
@@ -1612,9 +1616,10 @@ class AsyncLexModelBuildingServiceClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_builtin_slot_types(
         self,
@@ -1707,9 +1712,10 @@ class AsyncLexModelBuildingServiceClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_export(
         self,
@@ -1970,9 +1976,10 @@ class AsyncLexModelBuildingServiceClient:
                 name_contains=name_contains,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_intent_versions(
         self,
@@ -2056,9 +2063,10 @@ class AsyncLexModelBuildingServiceClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_migration(
         self,
@@ -2224,9 +2232,10 @@ class AsyncLexModelBuildingServiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_slot_type(
         self,
@@ -2378,9 +2387,10 @@ class AsyncLexModelBuildingServiceClient:
                 name_contains=name_contains,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_slot_type_versions(
         self,
@@ -2464,9 +2474,10 @@ class AsyncLexModelBuildingServiceClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_utterances_view(
         self,

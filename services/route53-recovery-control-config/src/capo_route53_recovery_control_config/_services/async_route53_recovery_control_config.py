@@ -1411,9 +1411,10 @@ class AsyncRoute53RecoveryControlConfigClient:
             _page = _resolve_path(_response, ("health_check_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_clusters(
         self,
@@ -1498,9 +1499,10 @@ class AsyncRoute53RecoveryControlConfigClient:
             _page = _resolve_path(_response, ("clusters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_control_panels(
         self,
@@ -1595,9 +1597,10 @@ class AsyncRoute53RecoveryControlConfigClient:
             _page = _resolve_path(_response, ("control_panels",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_routing_controls(
         self,
@@ -1688,9 +1691,10 @@ class AsyncRoute53RecoveryControlConfigClient:
             _page = _resolve_path(_response, ("routing_controls",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_safety_rules(
         self,
@@ -1781,9 +1785,10 @@ class AsyncRoute53RecoveryControlConfigClient:
             _page = _resolve_path(_response, ("safety_rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

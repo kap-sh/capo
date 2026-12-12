@@ -2920,9 +2920,10 @@ class AsyncforecastClient:
             _page = _resolve_path(_response, ("dataset_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_dataset_import_jobs(
         self,
@@ -2998,9 +2999,10 @@ class AsyncforecastClient:
             _page = _resolve_path(_response, ("dataset_import_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_datasets(
         self,
@@ -3069,9 +3071,10 @@ class AsyncforecastClient:
             _page = _resolve_path(_response, ("datasets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_explainabilities(
         self,
@@ -3147,9 +3150,10 @@ class AsyncforecastClient:
             _page = _resolve_path(_response, ("explainabilities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_explainability_exports(
         self,
@@ -3225,9 +3229,10 @@ class AsyncforecastClient:
             _page = _resolve_path(_response, ("explainability_exports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_forecast_export_jobs(
         self,
@@ -3303,9 +3308,10 @@ class AsyncforecastClient:
             _page = _resolve_path(_response, ("forecast_export_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_forecasts(
         self,
@@ -3381,9 +3387,10 @@ class AsyncforecastClient:
             _page = _resolve_path(_response, ("forecasts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_monitor_evaluations(
         self,
@@ -3466,9 +3473,10 @@ class AsyncforecastClient:
             _page = _resolve_path(_response, ("predictor_monitor_evaluations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_monitors(
         self,
@@ -3544,9 +3552,10 @@ class AsyncforecastClient:
             _page = _resolve_path(_response, ("monitors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_predictor_backtest_export_jobs(
         self,
@@ -3622,9 +3631,10 @@ class AsyncforecastClient:
             _page = _resolve_path(_response, ("predictor_backtest_export_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_predictors(
         self,
@@ -3700,9 +3710,10 @@ class AsyncforecastClient:
             _page = _resolve_path(_response, ("predictors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -3837,9 +3848,10 @@ class AsyncforecastClient:
             _page = _resolve_path(_response, ("what_if_analyses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_what_if_forecast_exports(
         self,
@@ -3915,9 +3927,10 @@ class AsyncforecastClient:
             _page = _resolve_path(_response, ("what_if_forecast_exports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_what_if_forecasts(
         self,
@@ -3993,9 +4006,10 @@ class AsyncforecastClient:
             _page = _resolve_path(_response, ("what_if_forecasts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def resume_resource(
         self,

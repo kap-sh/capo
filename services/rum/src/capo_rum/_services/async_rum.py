@@ -706,9 +706,10 @@ class AsyncRUMClient:
             _page = _resolve_path(_response, ("app_monitor_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def batch_create_rum_metric_definitions(
         self,
@@ -932,9 +933,10 @@ class AsyncRUMClient:
             _page = _resolve_path(_response, ("metric_definitions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_app_monitor(
         self,
@@ -1239,9 +1241,10 @@ class AsyncRUMClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_resource_policy(
         self,
@@ -1375,9 +1378,10 @@ class AsyncRUMClient:
             _page = _resolve_path(_response, ("destinations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_resource_policy(
         self,

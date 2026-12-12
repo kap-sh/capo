@@ -2420,9 +2420,10 @@ class CodeDeployClient:
             _page = _resolve_path(_response, ("revisions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_applications(
         self,
@@ -2495,9 +2496,10 @@ class CodeDeployClient:
             _page = _resolve_path(_response, ("applications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_deployment_configs(
         self,
@@ -2570,9 +2572,10 @@ class CodeDeployClient:
             _page = _resolve_path(_response, ("deployment_configs_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_deployment_groups(
         self,
@@ -2656,9 +2659,10 @@ class CodeDeployClient:
             _page = _resolve_path(_response, ("deployment_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_deployment_instances(
         self,
@@ -2768,9 +2772,10 @@ class CodeDeployClient:
             _page = _resolve_path(_response, ("instances_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_deployments(
         self,
@@ -2899,9 +2904,10 @@ class CodeDeployClient:
             _page = _resolve_path(_response, ("deployments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_deployment_targets(
         self,

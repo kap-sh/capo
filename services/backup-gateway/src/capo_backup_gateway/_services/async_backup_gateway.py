@@ -781,9 +781,10 @@ class AsyncBackupGatewayClient:
             _page = _resolve_path(_response, ("gateways",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def associate_gateway_to_server(
         self,
@@ -1655,9 +1656,10 @@ class AsyncBackupGatewayClient:
             _page = _resolve_path(_response, ("hypervisors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_virtual_machines_metadata_sync(
         self,
@@ -2007,9 +2009,10 @@ class AsyncBackupGatewayClient:
             _page = _resolve_path(_response, ("virtual_machines",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

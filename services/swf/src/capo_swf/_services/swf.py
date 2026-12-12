@@ -998,9 +998,10 @@ class SWFClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_activity_types(
         self,
@@ -1090,9 +1091,10 @@ class SWFClient:
             _page = _resolve_path(_response, ("type_infos",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_closed_workflow_executions(
         self,
@@ -1229,9 +1231,10 @@ class SWFClient:
             _page = _resolve_path(_response, ("execution_infos",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_domains(
         self,
@@ -1309,9 +1312,10 @@ class SWFClient:
             _page = _resolve_path(_response, ("domain_infos",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_open_workflow_executions(
         self,
@@ -1423,9 +1427,10 @@ class SWFClient:
             _page = _resolve_path(_response, ("execution_infos",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -1562,9 +1567,10 @@ class SWFClient:
             _page = _resolve_path(_response, ("type_infos",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def poll_for_activity_task(
         self,
@@ -1717,9 +1723,10 @@ class SWFClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def record_activity_task_heartbeat(
         self,

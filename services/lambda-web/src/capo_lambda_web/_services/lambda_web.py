@@ -936,9 +936,10 @@ class LambdaWebClient:
             _page = _resolve_path(_response, ("functions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_web_function_endpoint(
         self,
@@ -1479,9 +1480,10 @@ class LambdaWebClient:
             _page = _resolve_path(_response, ("endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_web_function_revision(
         self,
@@ -1824,9 +1826,10 @@ class LambdaWebClient:
             _page = _resolve_path(_response, ("revisions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

@@ -1622,9 +1622,10 @@ class GlacierClient:
             _page = _resolve_path(_response, ("job_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_multipart_uploads(
         self,
@@ -1713,9 +1714,10 @@ class GlacierClient:
             _page = _resolve_path(_response, ("uploads_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_parts(
         self,
@@ -1807,9 +1809,10 @@ class GlacierClient:
             _page = _resolve_path(_response, ("parts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_provisioned_capacity(
         self,
@@ -2005,9 +2008,10 @@ class GlacierClient:
             _page = _resolve_path(_response, ("vault_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def purchase_provisioned_capacity(
         self,

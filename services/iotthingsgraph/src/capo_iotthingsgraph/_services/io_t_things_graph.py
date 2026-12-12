@@ -1113,9 +1113,10 @@ class IoTThingsGraphClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_namespace_deletion_status(
         self, *, config_overrides: Optional[IoTThingsGraphClientConfig] = None
@@ -1335,9 +1336,10 @@ class IoTThingsGraphClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_upload_status(
         self,
@@ -1466,9 +1468,10 @@ class IoTThingsGraphClient:
             _page = _resolve_path(_response, ("messages",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -1549,9 +1552,10 @@ class IoTThingsGraphClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_entities(
         self,
@@ -1647,9 +1651,10 @@ class IoTThingsGraphClient:
             _page = _resolve_path(_response, ("descriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_flow_executions(
         self,
@@ -1752,9 +1757,10 @@ class IoTThingsGraphClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_flow_templates(
         self,
@@ -1840,9 +1846,10 @@ class IoTThingsGraphClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_system_instances(
         self,
@@ -1926,9 +1933,10 @@ class IoTThingsGraphClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_system_templates(
         self,
@@ -2012,9 +2020,10 @@ class IoTThingsGraphClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_things(
         self,
@@ -2101,9 +2110,10 @@ class IoTThingsGraphClient:
             _page = _resolve_path(_response, ("things",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def tag_resource(
         self,

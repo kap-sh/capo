@@ -511,9 +511,10 @@ class AsyncSupplyChainClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_integration_flow_executions(
         self,
@@ -612,9 +613,10 @@ class AsyncSupplyChainClient:
             _page = _resolve_path(_response, ("flow_executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -1483,9 +1485,10 @@ class AsyncSupplyChainClient:
             _page = _resolve_path(_response, ("flows",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_data_lake_dataset(
         self,
@@ -1879,9 +1882,10 @@ class AsyncSupplyChainClient:
             _page = _resolve_path(_response, ("datasets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_data_lake_namespace(
         self,
@@ -2237,9 +2241,10 @@ class AsyncSupplyChainClient:
             _page = _resolve_path(_response, ("namespaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_instance(
         self,
@@ -2631,9 +2636,10 @@ class AsyncSupplyChainClient:
             _page = _resolve_path(_response, ("instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

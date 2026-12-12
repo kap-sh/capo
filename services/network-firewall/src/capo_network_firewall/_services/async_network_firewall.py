@@ -3492,9 +3492,10 @@ class AsyncNetworkFirewallClient:
             _page = _resolve_path(_response, ("analysis_report_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_analysis_reports(
         self,
@@ -3606,9 +3607,10 @@ class AsyncNetworkFirewallClient:
             _page = _resolve_path(_response, ("analysis_reports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_container_associations(
         self,
@@ -3699,9 +3701,10 @@ class AsyncNetworkFirewallClient:
             _page = _resolve_path(_response, ("container_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_context_stores(
         self,
@@ -3792,9 +3795,10 @@ class AsyncNetworkFirewallClient:
             _page = _resolve_path(_response, ("context_stores",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_firewall_policies(
         self,
@@ -3885,9 +3889,10 @@ class AsyncNetworkFirewallClient:
             _page = _resolve_path(_response, ("firewall_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_firewall_policies_v2(
         self,
@@ -3978,9 +3983,10 @@ class AsyncNetworkFirewallClient:
             _page = _resolve_path(_response, ("firewall_policies_v2",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_firewalls(
         self,
@@ -4089,9 +4095,10 @@ class AsyncNetworkFirewallClient:
             _page = _resolve_path(_response, ("firewalls",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_flow_operation_results(
         self,
@@ -4234,9 +4241,10 @@ class AsyncNetworkFirewallClient:
             _page = _resolve_path(_response, ("flows",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_flow_operations(
         self,
@@ -4384,9 +4392,10 @@ class AsyncNetworkFirewallClient:
             _page = _resolve_path(_response, ("flow_operations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resources_in_context_store(
         self,
@@ -4494,9 +4503,10 @@ class AsyncNetworkFirewallClient:
             _page = _resolve_path(_response, ("resource_contexts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_rule_groups(
         self,
@@ -4627,9 +4637,10 @@ class AsyncNetworkFirewallClient:
             _page = _resolve_path(_response, ("rule_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -4727,9 +4738,10 @@ class AsyncNetworkFirewallClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tls_inspection_configurations(
         self,
@@ -4820,9 +4832,10 @@ class AsyncNetworkFirewallClient:
             _page = _resolve_path(_response, ("tls_inspection_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_vpc_endpoint_associations(
         self,
@@ -4923,9 +4936,10 @@ class AsyncNetworkFirewallClient:
             _page = _resolve_path(_response, ("vpc_endpoint_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_resource_policy(
         self,

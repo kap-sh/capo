@@ -1058,9 +1058,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("sync_definitions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -1143,9 +1144,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def notify_resource_deployment_status_change(
         self,
@@ -1544,9 +1546,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("outputs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_component_provisioned_resources(
         self,
@@ -1623,9 +1626,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("provisioned_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_component(
         self,
@@ -2173,9 +2177,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("components",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_deployment(
         self,
@@ -2418,9 +2423,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("deployments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_environment_account_connection(
         self,
@@ -2761,9 +2767,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("environment_account_connections",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def accept_environment_account_connection(
         self,
@@ -2960,9 +2967,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("outputs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_environment_provisioned_resources(
         self,
@@ -3039,9 +3047,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("provisioned_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_environment(
         self,
@@ -3548,9 +3557,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("environments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_environment_template(
         self,
@@ -3941,9 +3951,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_environment_template_version(
         self,
@@ -4443,9 +4454,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("template_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_repository(
         self,
@@ -4694,9 +4706,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("repositories",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_service_instance_outputs(
         self,
@@ -4798,9 +4811,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("outputs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_service_instance_provisioned_resources(
         self,
@@ -4883,9 +4897,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("provisioned_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_service_instance(
         self,
@@ -5327,9 +5342,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("service_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_service_pipeline_outputs(
         self,
@@ -5426,9 +5442,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("outputs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_service_pipeline_provisioned_resources(
         self,
@@ -5506,9 +5523,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("provisioned_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_service_pipeline(
         self,
@@ -6245,9 +6263,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("services",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_service_sync_blocker_summary(
         self,
@@ -6969,9 +6988,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_service_template_version(
         self,
@@ -7494,9 +7514,10 @@ class AsyncProtonClient:
             _page = _resolve_path(_response, ("template_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_template_sync_config(
         self,

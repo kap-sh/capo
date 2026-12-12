@@ -482,9 +482,10 @@ class identitystoreClient:
             _page = _resolve_path(_response, ("group_memberships",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_group_membership_id(
         self,
@@ -679,9 +680,10 @@ class identitystoreClient:
             _page = _resolve_path(_response, ("group_memberships",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_group(
         self,
@@ -1041,9 +1043,10 @@ class identitystoreClient:
             _page = _resolve_path(_response, ("groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_group_id(
         self,
@@ -1280,9 +1283,10 @@ class identitystoreClient:
             _page = _resolve_path(_response, ("identity_stores",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_user(
         self,
@@ -1735,9 +1739,10 @@ class identitystoreClient:
             _page = _resolve_path(_response, ("users",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_user_id(
         self,

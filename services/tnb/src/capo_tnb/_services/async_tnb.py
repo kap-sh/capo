@@ -1436,9 +1436,10 @@ class AsynctnbClient:
             _page = _resolve_path(_response, ("function_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_sol_function_packages(
         self,
@@ -1523,9 +1524,10 @@ class AsynctnbClient:
             _page = _resolve_path(_response, ("function_packages",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_sol_network_instances(
         self,
@@ -1607,9 +1609,10 @@ class AsynctnbClient:
             _page = _resolve_path(_response, ("network_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_sol_network_operations(
         self,
@@ -1701,9 +1704,10 @@ class AsynctnbClient:
             _page = _resolve_path(_response, ("network_operations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_sol_network_packages(
         self,
@@ -1786,9 +1790,10 @@ class AsynctnbClient:
             _page = _resolve_path(_response, ("network_packages",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

@@ -652,9 +652,10 @@ class AsyncLicenseManagerUserSubscriptionsClient:
             _page = _resolve_path(_response, ("identity_provider_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_instances(
         self,
@@ -747,9 +748,10 @@ class AsyncLicenseManagerUserSubscriptionsClient:
             _page = _resolve_path(_response, ("instance_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_license_server_endpoints(
         self,
@@ -841,9 +843,10 @@ class AsyncLicenseManagerUserSubscriptionsClient:
             _page = _resolve_path(_response, ("license_server_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_product_subscriptions(
         self,
@@ -948,9 +951,10 @@ class AsyncLicenseManagerUserSubscriptionsClient:
             _page = _resolve_path(_response, ("product_user_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -1114,9 +1118,10 @@ class AsyncLicenseManagerUserSubscriptionsClient:
             _page = _resolve_path(_response, ("instance_user_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def register_identity_provider(
         self,

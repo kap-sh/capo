@@ -806,9 +806,10 @@ class AsyncCostExplorerClient:
             _page = _resolve_path(_response, ("anomalies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_anomaly_monitors(
         self,
@@ -889,9 +890,10 @@ class AsyncCostExplorerClient:
             _page = _resolve_path(_response, ("anomaly_monitors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_anomaly_subscriptions(
         self,
@@ -986,9 +988,10 @@ class AsyncCostExplorerClient:
             _page = _resolve_path(_response, ("anomaly_subscriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_approximate_usage_records(
         self,
@@ -1294,9 +1297,10 @@ class AsyncCostExplorerClient:
             _page = _resolve_path(_response, ("cost_and_usage_comparisons",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_cost_and_usage_with_resources(
         self,
@@ -1585,9 +1589,10 @@ class AsyncCostExplorerClient:
             _page = _resolve_path(_response, ("cost_comparison_drivers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_cost_forecast(
         self,
@@ -1989,9 +1994,10 @@ class AsyncCostExplorerClient:
             _page = _resolve_path(_response, ("recommendations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_reservation_utilization(
         self,
@@ -2170,9 +2176,10 @@ class AsyncCostExplorerClient:
             _page = _resolve_path(_response, ("rightsizing_recommendations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_savings_plan_purchase_recommendation_details(
         self,
@@ -2341,9 +2348,10 @@ class AsyncCostExplorerClient:
                 sort_by=sort_by,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_savings_plans_purchase_recommendation(
         self,
@@ -2589,9 +2597,10 @@ class AsyncCostExplorerClient:
                 sort_by=sort_by,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_tags(
         self,
@@ -2851,9 +2860,10 @@ class AsyncCostExplorerClient:
             _page = _resolve_path(_response, ("analysis_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_cost_allocation_tag_backfill_history(
         self,
@@ -2931,9 +2941,10 @@ class AsyncCostExplorerClient:
             _page = _resolve_path(_response, ("backfill_requests",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_cost_allocation_tags(
         self,
@@ -3043,9 +3054,10 @@ class AsyncCostExplorerClient:
             _page = _resolve_path(_response, ("cost_allocation_tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_cost_category_definitions(
         self,
@@ -3142,9 +3154,10 @@ class AsyncCostExplorerClient:
             _page = _resolve_path(_response, ("cost_category_references",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_cost_category_resource_associations(
         self,
@@ -3228,9 +3241,10 @@ class AsyncCostExplorerClient:
             _page = _resolve_path(_response, ("cost_category_resource_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_savings_plans_purchase_recommendation_generation(
         self,
@@ -3332,9 +3346,10 @@ class AsyncCostExplorerClient:
             _page = _resolve_path(_response, ("generation_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

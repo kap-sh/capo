@@ -2562,9 +2562,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("messages",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_artifacts(
         self,
@@ -2642,9 +2643,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("artifact_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_code_review_jobs_for_code_review(
         self,
@@ -2722,9 +2724,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("code_review_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_code_review_job_tasks(
         self,
@@ -2815,9 +2818,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("code_review_job_task_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_code_reviews(
         self,
@@ -2890,9 +2894,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("code_review_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_discovered_endpoints(
         self,
@@ -2976,9 +2981,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("discovered_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_findings(
         self,
@@ -3101,9 +3107,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("findings_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_integrated_resources(
         self,
@@ -3201,9 +3208,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("integrated_resource_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_memberships(
         self,
@@ -3291,9 +3299,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("membership_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_pentest_jobs_for_pentest(
         self,
@@ -3377,9 +3386,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("pentest_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_pentest_job_tasks(
         self,
@@ -3470,9 +3480,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("task_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_pentests(
         self,
@@ -3545,9 +3556,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("pentest_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_security_requirements(
         self,
@@ -3625,9 +3637,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("security_requirement_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -3749,9 +3762,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("threat_model_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_threat_model_job_tasks(
         self,
@@ -3829,9 +3843,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("threat_model_job_task_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_threat_models(
         self,
@@ -3904,9 +3919,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("threat_model_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_threats(
         self,
@@ -3984,9 +4000,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("threats",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def resume_pentest_job(
         self,
@@ -5453,9 +5470,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("agent_space_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def batch_get_agent_spaces(
         self,
@@ -5770,9 +5788,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("application_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_integration(
         self,
@@ -6096,9 +6115,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("integration_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_private_connection(
         self,
@@ -6268,9 +6288,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("private_connections",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_private_connection(
         self,
@@ -6716,9 +6737,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("security_requirement_pack_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_target_domain(
         self,
@@ -6933,9 +6955,10 @@ class SecurityAgentClient:
             _page = _resolve_path(_response, ("target_domain_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def batch_get_target_domains(
         self,

@@ -2858,9 +2858,10 @@ class PersonalizeClient:
             _page = _resolve_path(_response, ("batch_inference_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_batch_segment_jobs(
         self,
@@ -2935,9 +2936,10 @@ class PersonalizeClient:
             _page = _resolve_path(_response, ("batch_segment_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_campaigns(
         self,
@@ -3012,9 +3014,10 @@ class PersonalizeClient:
             _page = _resolve_path(_response, ("campaigns",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_data_deletion_jobs(
         self,
@@ -3143,9 +3146,10 @@ class PersonalizeClient:
             _page = _resolve_path(_response, ("dataset_export_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_dataset_groups(
         self,
@@ -3215,9 +3219,10 @@ class PersonalizeClient:
             _page = _resolve_path(_response, ("dataset_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_dataset_import_jobs(
         self,
@@ -3292,9 +3297,10 @@ class PersonalizeClient:
             _page = _resolve_path(_response, ("dataset_import_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_datasets(
         self,
@@ -3369,9 +3375,10 @@ class PersonalizeClient:
             _page = _resolve_path(_response, ("datasets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_event_trackers(
         self,
@@ -3448,9 +3455,10 @@ class PersonalizeClient:
             _page = _resolve_path(_response, ("event_trackers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_filters(
         self,
@@ -3525,9 +3533,10 @@ class PersonalizeClient:
             _page = _resolve_path(_response, ("filters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_metric_attribution_metrics(
         self,
@@ -3602,9 +3611,10 @@ class PersonalizeClient:
             _page = _resolve_path(_response, ("metrics",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_metric_attributions(
         self,
@@ -3679,9 +3689,10 @@ class PersonalizeClient:
             _page = _resolve_path(_response, ("metric_attributions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_recipes(
         self,
@@ -3766,9 +3777,10 @@ class PersonalizeClient:
             _page = _resolve_path(_response, ("recipes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_recommenders(
         self,
@@ -3843,9 +3855,10 @@ class PersonalizeClient:
             _page = _resolve_path(_response, ("recommenders",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_schemas(
         self,
@@ -3913,9 +3926,10 @@ class PersonalizeClient:
             _page = _resolve_path(_response, ("schemas",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_solutions(
         self,
@@ -3990,9 +4004,10 @@ class PersonalizeClient:
             _page = _resolve_path(_response, ("solutions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_solution_versions(
         self,
@@ -4068,9 +4083,10 @@ class PersonalizeClient:
             _page = _resolve_path(_response, ("solution_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

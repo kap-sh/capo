@@ -5133,9 +5133,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("schedule_actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_sdi_source(
         self,
@@ -5845,9 +5846,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("alerts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_channel_placement_groups(
         self,
@@ -5926,9 +5928,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("channel_placement_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_channels(
         self,
@@ -5997,9 +6000,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("channels",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_cloud_watch_alarm_template_groups(
         self,
@@ -6086,9 +6090,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("cloud_watch_alarm_template_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_cloud_watch_alarm_templates(
         self,
@@ -6181,9 +6186,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("cloud_watch_alarm_templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_cluster_alerts(
         self,
@@ -6269,9 +6275,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("alerts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_clusters(
         self,
@@ -6346,9 +6353,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("clusters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_event_bridge_rule_template_groups(
         self,
@@ -6429,9 +6437,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("event_bridge_rule_template_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_event_bridge_rule_templates(
         self,
@@ -6518,9 +6527,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("event_bridge_rule_templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_input_devices(
         self,
@@ -6589,9 +6599,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("input_devices",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_input_device_transfers(
         self,
@@ -6666,9 +6677,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("input_device_transfers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_inputs(
         self,
@@ -6737,9 +6749,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("inputs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_input_security_groups(
         self,
@@ -6808,9 +6821,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("input_security_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_multiplex_alerts(
         self,
@@ -6896,9 +6910,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("alerts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_multiplexes(
         self,
@@ -6971,9 +6986,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("multiplexes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_multiplex_programs(
         self,
@@ -7053,9 +7069,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("multiplex_programs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_networks(
         self,
@@ -7130,9 +7147,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("networks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_nodes(
         self,
@@ -7211,9 +7229,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("nodes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_offerings(
         self,
@@ -7348,9 +7367,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("offerings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_reservations(
         self,
@@ -7469,9 +7489,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("reservations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_sdi_sources(
         self,
@@ -7544,9 +7565,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("sdi_sources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_signal_maps(
         self,
@@ -7641,9 +7663,10 @@ class MediaLiveClient:
             _page = _resolve_path(_response, ("signal_maps",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

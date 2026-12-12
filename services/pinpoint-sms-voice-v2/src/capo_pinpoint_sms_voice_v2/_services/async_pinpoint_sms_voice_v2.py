@@ -2754,9 +2754,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("account_attributes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_account_limits(
         self,
@@ -2836,9 +2837,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("account_limits",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_configuration_sets(
         self,
@@ -2939,9 +2941,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("configuration_sets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_keywords(
         self,
@@ -3048,9 +3051,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("keywords",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_notify_configurations(
         self,
@@ -3157,9 +3161,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("notify_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_notify_templates(
         self,
@@ -3266,9 +3271,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("notify_templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_opted_out_numbers(
         self,
@@ -3375,9 +3381,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("opted_out_numbers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_opt_out_lists(
         self,
@@ -3474,9 +3481,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("opt_out_lists",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_phone_numbers(
         self,
@@ -3583,9 +3591,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("phone_numbers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_pools(
         self,
@@ -3692,9 +3701,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("pools",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_protect_configurations(
         self,
@@ -3795,9 +3805,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("protect_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_rcs_agent_country_launch_status(
         self,
@@ -3904,9 +3915,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("country_launch_status",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_rcs_agents(
         self,
@@ -4013,9 +4025,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("rcs_agents",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_registration_attachments(
         self,
@@ -4116,9 +4129,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("registration_attachments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_registration_field_definitions(
         self,
@@ -4224,9 +4238,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("registration_field_definitions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_registration_field_values(
         self,
@@ -4343,9 +4358,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("registration_field_values",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_registrations(
         self,
@@ -4446,9 +4462,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("registrations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_registration_section_definitions(
         self,
@@ -4544,9 +4561,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("registration_section_definitions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_registration_type_definitions(
         self,
@@ -4646,9 +4664,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("registration_type_definitions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_registration_versions(
         self,
@@ -4755,9 +4774,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("registration_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_sender_ids(
         self,
@@ -4864,9 +4884,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("sender_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_spend_limits(
         self,
@@ -4946,9 +4967,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("spend_limits",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_verified_destination_numbers(
         self,
@@ -5059,9 +5081,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("verified_destination_numbers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def disassociate_origination_identity(
         self,
@@ -5460,9 +5483,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("available_phone_numbers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_notify_countries(
         self,
@@ -5578,9 +5602,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("notify_countries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_pool_origination_identities(
         self,
@@ -5677,9 +5702,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("origination_identities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_protect_configuration_rule_set_number_overrides(
         self,
@@ -5777,9 +5803,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("rule_set_number_overrides",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_registration_associations(
         self,
@@ -5876,9 +5903,10 @@ class AsyncPinpointSMSVoiceV2Client:
             _page = _resolve_path(_response, ("registration_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

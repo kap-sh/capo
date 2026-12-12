@@ -514,9 +514,10 @@ class AsyncSecurityLakeClient:
             _page = _resolve_path(_response, ("exceptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -1349,9 +1350,10 @@ class AsyncSecurityLakeClient:
             _page = _resolve_path(_response, ("data_lake_sources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_lakes(
         self,
@@ -1498,9 +1500,10 @@ class AsyncSecurityLakeClient:
             _page = _resolve_path(_response, ("sources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_data_lake(
         self,
@@ -1883,9 +1886,10 @@ class AsyncSecurityLakeClient:
             _page = _resolve_path(_response, ("subscribers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_subscriber_notification(
         self,

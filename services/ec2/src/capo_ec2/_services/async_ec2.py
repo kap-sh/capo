@@ -23735,9 +23735,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("addresses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_address_transfers(
         self,
@@ -23825,9 +23826,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("address_transfers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_aggregate_id_format(
         self,
@@ -24254,9 +24256,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("subscriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_bundle_tasks(
         self,
@@ -24462,9 +24465,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("byoip_cidrs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_capacity_block_extension_history(
         self,
@@ -24560,9 +24564,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("capacity_block_extensions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_capacity_block_extension_offerings(
         self,
@@ -24663,9 +24668,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("capacity_block_extension_offerings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_capacity_block_offerings(
         self,
@@ -24809,9 +24815,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("capacity_block_offerings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_capacity_blocks(
         self,
@@ -24905,9 +24912,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("capacity_blocks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_capacity_block_status(
         self,
@@ -25001,9 +25009,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("capacity_block_statuses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_capacity_manager_data_exports(
         self,
@@ -25099,9 +25108,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("capacity_manager_data_exports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_capacity_reservation_billing_requests(
         self,
@@ -25202,9 +25212,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("capacity_reservation_billing_requests",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_capacity_reservation_cancellation_quotes(
         self,
@@ -25371,9 +25382,10 @@ class AsyncEC2Client:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_capacity_reservation_fleets(
         self,
@@ -25467,9 +25479,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("capacity_reservation_fleets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_capacity_reservations(
         self,
@@ -25563,9 +25576,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("capacity_reservations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_capacity_reservation_topology(
         self,
@@ -25726,9 +25740,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("carrier_gateways",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_classic_link_instances(
         self,
@@ -25822,9 +25837,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_client_vpn_authorization_rules(
         self,
@@ -25918,9 +25934,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("authorization_rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_client_vpn_connections(
         self,
@@ -26014,9 +26031,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("connections",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_client_vpn_endpoints(
         self,
@@ -26110,9 +26128,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("client_vpn_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_client_vpn_routes(
         self,
@@ -26208,9 +26227,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("routes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_client_vpn_target_networks(
         self,
@@ -26314,9 +26334,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("client_vpn_target_networks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_coip_pools(
         self,
@@ -26406,9 +26427,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("coip_pools",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_conversion_tasks(
         self,
@@ -26948,9 +26970,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("dhcp_options",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_egress_only_internet_gateways(
         self,
@@ -27046,9 +27069,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("egress_only_internet_gateways",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_elastic_gpus(
         self,
@@ -27207,9 +27231,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("export_image_tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_export_tasks(
         self,
@@ -27460,9 +27485,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("fast_launch_images",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_fast_snapshot_restores(
         self,
@@ -27546,9 +27572,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("fast_snapshot_restores",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_fleet_history(
         self,
@@ -27760,9 +27787,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("fleets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_flow_logs(
         self,
@@ -27848,9 +27876,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("flow_logs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_fpga_image_attribute(
         self,
@@ -28005,9 +28034,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("fpga_images",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_host_reservation_offerings(
         self,
@@ -28103,9 +28133,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("offering_set",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_host_reservations(
         self,
@@ -28189,9 +28220,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("host_reservation_set",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_hosts(
         self,
@@ -28275,9 +28307,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("hosts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_iam_instance_profile_associations(
         self,
@@ -28371,9 +28404,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("iam_instance_profile_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_identity_id_format(
         self,
@@ -28632,9 +28666,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("image_references",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_images(
         self,
@@ -28758,9 +28793,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("images",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_image_available(
         self,
@@ -29027,9 +29063,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("image_usage_report_entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_image_usage_reports(
         self,
@@ -29133,9 +29170,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("image_usage_reports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_image_usage_report_available(
         self,
@@ -29313,9 +29351,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("import_image_tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_import_snapshot_tasks(
         self,
@@ -29419,9 +29458,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("import_snapshot_tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_snapshot_imported(
         self,
@@ -29657,9 +29697,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("instance_connect_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_instance_credit_specifications(
         self,
@@ -29753,9 +29794,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("instance_credit_specifications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_instance_event_notification_attributes(
         self,
@@ -29891,9 +29933,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("instance_event_windows",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_instance_image_metadata(
         self,
@@ -29987,9 +30030,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("instance_image_metadata",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_instances(
         self,
@@ -30099,9 +30143,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("reservations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_instance_exists(
         self,
@@ -30678,9 +30723,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("instance_statuses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_instance_status_ok(
         self,
@@ -30924,9 +30970,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_instance_type_offerings(
         self,
@@ -31012,9 +31059,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("instance_type_offerings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_instance_types(
         self,
@@ -31114,9 +31162,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("instance_types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_internet_gateways(
         self,
@@ -31216,9 +31265,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("internet_gateways",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_internet_gateway_exists(
         self,
@@ -31633,9 +31683,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("ipam_pool_allocations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_ipam_pools(
         self,
@@ -31725,9 +31776,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("ipam_pools",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_ipam_prefix_list_resolvers(
         self,
@@ -31819,9 +31871,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("ipam_prefix_list_resolvers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_ipam_prefix_list_resolver_targets(
         self,
@@ -31923,9 +31976,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("ipam_prefix_list_resolver_targets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_ipam_resource_discoveries(
         self,
@@ -32015,9 +32069,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("ipam_resource_discoveries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_ipam_resource_discovery_associations(
         self,
@@ -32110,9 +32165,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("ipam_resource_discovery_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_ipams(
         self,
@@ -32198,9 +32254,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("ipams",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_ipam_scopes(
         self,
@@ -32290,9 +32347,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("ipam_scopes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_ipv6_pools(
         self,
@@ -32382,9 +32440,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("ipv6_pools",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_key_pairs(
         self,
@@ -32639,9 +32698,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("launch_templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_launch_template_versions(
         self,
@@ -32793,9 +32853,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("launch_template_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_local_gateway_route_tables(
         self,
@@ -32891,9 +32952,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("local_gateway_route_tables",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_local_gateway_route_table_virtual_interface_group_associations(
         self,
@@ -32998,9 +33060,10 @@ class AsyncEC2Client:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_local_gateway_route_table_vpc_associations(
         self,
@@ -33099,9 +33162,10 @@ class AsyncEC2Client:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_local_gateways(
         self,
@@ -33195,9 +33259,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("local_gateways",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_local_gateway_virtual_interface_groups(
         self,
@@ -33296,9 +33361,10 @@ class AsyncEC2Client:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_local_gateway_virtual_interfaces(
         self,
@@ -33394,9 +33460,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("local_gateway_virtual_interfaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_locked_snapshots(
         self,
@@ -33551,9 +33618,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("mac_hosts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_mac_modification_tasks(
         self,
@@ -33647,9 +33715,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("mac_modification_tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_managed_prefix_lists(
         self,
@@ -33743,9 +33812,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("prefix_lists",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_metric_categories(
         self,
@@ -33839,9 +33909,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("metric_categories",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_moving_addresses(
         self,
@@ -33939,9 +34010,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("moving_address_statuses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_nat_gateways(
         self,
@@ -34041,9 +34113,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("nat_gateways",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_nat_gateway_available(
         self,
@@ -34302,9 +34375,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("network_acls",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_networking_flex_cost_allocation_policies(
         self,
@@ -34399,9 +34473,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("flex_cost_allocation_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_networking_flex_cost_allocation_policy_associations(
         self,
@@ -34498,9 +34573,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("fca_policy_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_network_insights_access_scope_analyses(
         self,
@@ -34631,9 +34707,10 @@ class AsyncEC2Client:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_network_insights_access_scopes(
         self,
@@ -34729,9 +34806,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("network_insights_access_scopes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_network_insights_analyses(
         self,
@@ -34855,9 +34933,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("network_insights_analyses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_network_insights_paths(
         self,
@@ -34951,9 +35030,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("network_insights_paths",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_network_interface_attribute(
         self,
@@ -35118,9 +35198,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("network_interface_permissions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_network_interfaces(
         self,
@@ -35225,9 +35306,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("network_interfaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_network_interface_available(
         self,
@@ -35520,9 +35602,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("prefix_lists",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_principal_id_format(
         self,
@@ -35606,9 +35689,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("principals",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_public_ipv4_pools(
         self,
@@ -35694,9 +35778,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("public_ipv4_pools",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_regions(
         self,
@@ -35855,9 +35940,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("replace_root_volume_tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_reserved_instances(
         self,
@@ -36061,9 +36147,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("reserved_instances_modifications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_reserved_instances_offerings(
         self,
@@ -36235,9 +36322,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("reserved_instances_offerings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_route_server_endpoints(
         self,
@@ -36331,9 +36419,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("route_server_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_route_server_peers(
         self,
@@ -36427,9 +36516,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("route_server_peers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_route_servers(
         self,
@@ -36523,9 +36613,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("route_servers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_route_tables(
         self,
@@ -36625,9 +36716,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("route_tables",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_scheduled_instance_availability(
         self,
@@ -36743,9 +36835,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("scheduled_instance_availability_set",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_scheduled_instances(
         self,
@@ -36845,9 +36938,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("scheduled_instance_set",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_secondary_interfaces(
         self,
@@ -36951,9 +37045,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("secondary_interfaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_secondary_network_acl_associations(
         self,
@@ -37056,9 +37151,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("secondary_network_acl_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_secondary_network_acl_association_create_complete(
         self,
@@ -37311,9 +37407,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("secondary_network_acl_entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_secondary_network_acls(
         self,
@@ -37413,9 +37510,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("secondary_network_acls",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_secondary_network_acl_create_complete(
         self,
@@ -37674,9 +37772,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("secondary_networks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_secondary_network_create_complete(
         self,
@@ -37931,9 +38030,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("secondary_subnets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_secondary_subnet_create_complete(
         self,
@@ -38246,9 +38346,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("security_group_rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_security_groups(
         self,
@@ -38362,9 +38463,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("security_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_security_group_exists(
         self,
@@ -38519,9 +38621,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("security_group_vpc_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_security_group_vpc_association_associated(
         self,
@@ -38925,9 +39028,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_snapshot_completed(
         self,
@@ -39090,9 +39194,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("snapshot_tier_statuses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_spot_datafeed_subscription(
         self,
@@ -39389,9 +39494,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("spot_fleet_request_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_spot_instance_requests(
         self,
@@ -39501,9 +39607,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("spot_instance_requests",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_spot_instance_request_fulfilled(
         self,
@@ -39748,9 +39855,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("spot_price_history",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_stale_security_groups(
         self,
@@ -39838,9 +39946,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("stale_security_group_set",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_store_image_tasks(
         self,
@@ -39932,9 +40041,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("store_image_task_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_store_image_task_complete(
         self,
@@ -40119,9 +40229,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("subnets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_subnet_available(
         self,
@@ -40271,9 +40382,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_traffic_mirror_filter_rules(
         self,
@@ -40438,9 +40550,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("traffic_mirror_filters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_traffic_mirror_sessions(
         self,
@@ -40534,9 +40647,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("traffic_mirror_sessions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_traffic_mirror_targets(
         self,
@@ -40630,9 +40744,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("traffic_mirror_targets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_transit_gateway_attachments(
         self,
@@ -40726,9 +40841,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("transit_gateway_attachments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_transit_gateway_connect_peers(
         self,
@@ -40824,9 +40940,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("transit_gateway_connect_peers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_transit_gateway_connects(
         self,
@@ -40920,9 +41037,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("transit_gateway_connects",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_transit_gateway_metering_policies(
         self,
@@ -41085,9 +41203,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("transit_gateway_multicast_domains",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_transit_gateway_network_function_attachments(
         self,
@@ -41248,9 +41367,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("transit_gateway_peering_attachments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_transit_gateway_policy_tables(
         self,
@@ -41346,9 +41466,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("transit_gateway_policy_tables",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_transit_gateway_route_table_announcements(
         self,
@@ -41447,9 +41568,10 @@ class AsyncEC2Client:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_transit_gateway_route_tables(
         self,
@@ -41543,9 +41665,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("transit_gateway_route_tables",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_transit_gateways(
         self,
@@ -41641,9 +41764,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("transit_gateways",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_transit_gateway_vpc_attachments(
         self,
@@ -41737,9 +41861,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("transit_gateway_vpc_attachments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_trunk_interface_associations(
         self,
@@ -41833,9 +41958,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("interface_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_verified_access_endpoints(
         self,
@@ -41951,9 +42077,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("verified_access_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_verified_access_groups(
         self,
@@ -42057,9 +42184,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("verified_access_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_verified_access_instance_logging_configurations(
         self,
@@ -42156,9 +42284,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("logging_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_verified_access_instances(
         self,
@@ -42254,9 +42383,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("verified_access_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_verified_access_trust_providers(
         self,
@@ -42364,9 +42494,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("verified_access_trust_providers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_virtual_edge_network_gateway_allowed_advertisements(
         self,
@@ -42461,9 +42592,10 @@ class AsyncEC2Client:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_virtual_edge_network_gateway_routes(
         self,
@@ -42554,9 +42686,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("virtual_edge_network_gateway_routes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_virtual_edge_network_gateway_route_table_associations(
         self,
@@ -42661,9 +42794,10 @@ class AsyncEC2Client:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_virtual_edge_network_gateway_route_table_association_create_complete(
         self,
@@ -42936,9 +43070,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("virtual_edge_network_gateway_routes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_virtual_edge_network_gateway_route_table_rib(
         self,
@@ -43041,9 +43176,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("virtual_edge_network_gateway_routes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_virtual_edge_network_gateway_route_tables(
         self,
@@ -43148,9 +43284,10 @@ class AsyncEC2Client:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_virtual_edge_network_gateway_route_table_create_complete(
         self,
@@ -43418,9 +43555,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("virtual_edge_network_gateways",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_virtual_edge_network_gateway_create_complete(
         self,
@@ -43680,9 +43818,10 @@ class AsyncEC2Client:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_virtual_edge_network_route_server_peer_create_complete(
         self,
@@ -44025,9 +44164,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("volumes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_volume_available(
         self,
@@ -44348,9 +44488,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("volumes_modifications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_volume_status(
         self,
@@ -44464,9 +44605,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("volume_statuses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_vpc_attribute(
         self,
@@ -44782,9 +44924,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("vpcs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_vpc_encryption_controls(
         self,
@@ -45007,9 +45150,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("connection_notification_set",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_vpc_endpoint_connections(
         self,
@@ -45089,9 +45233,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("vpc_endpoint_connections",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_vpc_endpoints(
         self,
@@ -45181,9 +45326,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("vpc_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_vpc_endpoint_service_configurations(
         self,
@@ -45274,9 +45420,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("service_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_vpc_endpoint_service_permissions(
         self,
@@ -45366,9 +45513,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("allowed_principals",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_vpc_endpoint_services(
         self,
@@ -45531,9 +45679,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("vpc_peering_connections",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_vpc_peering_connection_deleted(
         self,
@@ -45765,9 +45914,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("vpcs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_vpc_available(
         self,
@@ -45979,9 +46129,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("vpn_concentrators",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_vpn_connections(
         self,
@@ -50960,9 +51111,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("ipv6_cidr_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_aws_network_performance_data(
         self,
@@ -51062,9 +51214,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("data_responses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_capacity_manager_attributes(
         self,
@@ -51231,9 +51384,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("metric_data_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_capacity_manager_metric_dimensions(
         self,
@@ -51349,9 +51503,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("metric_dimension_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_capacity_manager_monitored_tag_keys(
         self,
@@ -51429,9 +51584,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("capacity_manager_tag_keys",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_capacity_manager_supportability_scores(
         self,
@@ -52188,9 +52344,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("capacity_reservation_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_host_reservation_purchase_preview(
         self,
@@ -52419,9 +52576,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("image_findings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_instance_metadata_defaults(
         self,
@@ -52644,9 +52802,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("instance_types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_instance_uefi_data(
         self,
@@ -52819,9 +52978,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("history_records",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_ipam_discovered_accounts(
         self,
@@ -52917,9 +53077,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("ipam_discovered_accounts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_ipam_discovered_public_addresses(
         self,
@@ -53082,9 +53243,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("ipam_discovered_resource_cidrs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_ipam_discovered_routes(
         self,
@@ -53516,9 +53678,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("ipam_pool_allocations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_ipam_pool_cidrs(
         self,
@@ -53604,9 +53767,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("ipam_pool_cidrs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_ipam_prefix_list_resolver_rules(
         self,
@@ -53696,9 +53860,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_ipam_prefix_list_resolver_version_entries(
         self,
@@ -53791,9 +53956,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_ipam_prefix_list_resolver_versions(
         self,
@@ -53895,9 +54061,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("ipam_prefix_list_resolver_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_ipam_resource_cidrs(
         self,
@@ -54021,9 +54188,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("ipam_resource_cidrs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_ipam_route_origin_authorizations(
         self,
@@ -54450,9 +54618,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("prefix_list_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_managed_prefix_list_entries(
         self,
@@ -54546,9 +54715,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_managed_resource_visibility(
         self,
@@ -54742,9 +54912,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("analysis_findings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_network_insights_access_scope_content(
         self,
@@ -55223,9 +55394,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("security_group_for_vpcs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_serial_console_access_status(
         self,
@@ -55449,9 +55621,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("spot_placement_scores",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_subnet_cidr_reservations(
         self,
@@ -55663,9 +55836,10 @@ class AsyncEC2Client:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_transit_gateway_metering_policy_entries(
         self,
@@ -55829,9 +56003,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("multicast_domain_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_transit_gateway_policy_table_associations(
         self,
@@ -55926,9 +56101,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_transit_gateway_policy_table_entries(
         self,
@@ -56022,9 +56198,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("transit_gateway_policy_table_entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_transit_gateway_prefix_list_references(
         self,
@@ -56120,9 +56297,10 @@ class AsyncEC2Client:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_transit_gateway_route_table_associations(
         self,
@@ -56217,9 +56395,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_transit_gateway_route_table_propagations(
         self,
@@ -56316,9 +56495,10 @@ class AsyncEC2Client:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_verified_access_endpoint_policy(
         self,
@@ -56693,9 +56873,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("vpn_connection_device_types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_vpn_tunnel_replacement_status(
         self,
@@ -57349,9 +57530,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("images",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_snapshots_in_recycle_bin(
         self,
@@ -57441,9 +57623,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_volumes_in_recycle_bin(
         self,
@@ -68462,9 +68645,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("routes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_transit_gateway_multicast_groups(
         self,
@@ -68560,9 +68744,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("multicast_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_transit_gateway_routes(
         self,
@@ -68656,9 +68841,10 @@ class AsyncEC2Client:
             _page = _resolve_path(_response, ("routes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def send_diagnostic_interrupt(
         self,

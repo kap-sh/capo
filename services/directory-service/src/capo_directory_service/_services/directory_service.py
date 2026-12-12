@@ -2487,9 +2487,10 @@ class DirectoryServiceClient:
             _page = _resolve_path(_response, ("client_authentication_settings_info",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_conditional_forwarders(
         self,
@@ -2675,9 +2676,10 @@ class DirectoryServiceClient:
             _page = _resolve_path(_response, ("directory_descriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_directory_data_access(
         self,
@@ -2839,9 +2841,10 @@ class DirectoryServiceClient:
                 limit=limit,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_event_topics(
         self,
@@ -3158,9 +3161,10 @@ class DirectoryServiceClient:
             _page = _resolve_path(_response, ("ldaps_settings_info",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_regions(
         self,
@@ -3259,9 +3263,10 @@ class DirectoryServiceClient:
             _page = _resolve_path(_response, ("regions_description",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_settings(
         self,
@@ -3448,9 +3453,10 @@ class DirectoryServiceClient:
             _page = _resolve_path(_response, ("shared_directories",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_snapshots(
         self,
@@ -3565,9 +3571,10 @@ class DirectoryServiceClient:
             _page = _resolve_path(_response, ("snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_trusts(
         self,
@@ -3677,9 +3684,10 @@ class DirectoryServiceClient:
             _page = _resolve_path(_response, ("trusts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_update_directory(
         self,
@@ -3782,9 +3790,10 @@ class DirectoryServiceClient:
             _page = _resolve_path(_response, ("update_activities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def disable_ca_enrollment_policy(
         self,
@@ -4832,9 +4841,10 @@ class DirectoryServiceClient:
             _page = _resolve_path(_response, ("assessments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_certificates(
         self,
@@ -4928,9 +4938,10 @@ class DirectoryServiceClient:
             _page = _resolve_path(_response, ("certificates_info",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_ip_routes(
         self,
@@ -5029,9 +5040,10 @@ class DirectoryServiceClient:
             _page = _resolve_path(_response, ("ip_routes_info",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_log_subscriptions(
         self,
@@ -5127,9 +5139,10 @@ class DirectoryServiceClient:
             _page = _resolve_path(_response, ("log_subscriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_schema_extensions(
         self,
@@ -5227,9 +5240,10 @@ class DirectoryServiceClient:
             _page = _resolve_path(_response, ("schema_extensions_info",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -5328,9 +5342,10 @@ class DirectoryServiceClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def register_certificate(
         self,

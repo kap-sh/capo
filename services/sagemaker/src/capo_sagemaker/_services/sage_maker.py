@@ -4995,9 +4995,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("authorized_url_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_hub_content_reference(
         self,
@@ -16580,9 +16581,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("resource_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_space(
         self,
@@ -16966,9 +16968,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("training_plan_extensions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_training_session(
         self,
@@ -17733,9 +17736,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("instance_usage_set",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_device_fleet_report(
         self,
@@ -18441,9 +18445,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("action_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_ai_benchmark_jobs(
         self,
@@ -18568,9 +18573,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("ai_benchmark_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_ai_recommendation_jobs(
         self,
@@ -18693,9 +18699,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("ai_recommendation_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_ai_workload_configs(
         self,
@@ -18808,9 +18815,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("ai_workload_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_algorithms(
         self,
@@ -18923,9 +18931,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("algorithm_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_aliases(
         self,
@@ -19019,9 +19028,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("sage_maker_image_version_aliases",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_app_image_configs(
         self,
@@ -19156,9 +19166,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("app_image_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_apps(
         self,
@@ -19259,9 +19270,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("apps",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_artifacts(
         self,
@@ -19369,9 +19381,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("artifact_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_associations(
         self,
@@ -19509,9 +19522,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("association_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_auto_ml_jobs(
         self,
@@ -19658,9 +19672,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("auto_ml_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_candidates(
         self,
@@ -19782,9 +19797,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_candidates_for_auto_ml_job(
         self,
@@ -19906,9 +19922,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("candidates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_capacity_reservations(
         self,
@@ -19985,9 +20002,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("capacity_reservation_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_cluster_events(
         self,
@@ -20129,9 +20147,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_cluster_extensions(
         self,
@@ -20225,9 +20244,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("extensions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_cluster_extension_versions(
         self,
@@ -20304,9 +20324,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("extension_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_cluster_nodes(
         self,
@@ -20436,9 +20457,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("cluster_node_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_cluster_operations(
         self,
@@ -20576,9 +20598,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("cluster_operation_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_clusters(
         self,
@@ -20697,9 +20720,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("cluster_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_cluster_scheduler_configs(
         self,
@@ -20816,9 +20840,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("cluster_scheduler_config_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_code_repositories(
         self,
@@ -20957,9 +20982,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("code_repository_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_compilation_jobs(
         self,
@@ -21102,9 +21128,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("compilation_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_compute_quotas(
         self,
@@ -21217,9 +21244,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("compute_quota_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_contexts(
         self,
@@ -21327,9 +21355,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("context_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_data_quality_job_definitions(
         self,
@@ -21452,9 +21481,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("job_definition_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_device_fleets(
         self,
@@ -21591,9 +21621,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("device_fleet_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_devices(
         self,
@@ -21690,9 +21721,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("device_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_domains(
         self,
@@ -21759,9 +21791,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("domains",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_edge_deployment_plans(
         self,
@@ -21908,9 +21941,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("edge_deployment_plan_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_edge_packaging_jobs(
         self,
@@ -22067,9 +22101,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("edge_packaging_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_endpoint_configs(
         self,
@@ -22186,9 +22221,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("endpoint_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_endpoints(
         self,
@@ -22335,9 +22371,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_experiments(
         self,
@@ -22432,9 +22469,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("experiment_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_feature_groups(
         self,
@@ -22575,9 +22613,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("feature_group_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_flow_definitions(
         self,
@@ -22670,9 +22709,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("flow_definition_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_global_inference_gateways(
         self,
@@ -22757,9 +22797,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("global_inference_gateway_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_hub_contents(
         self,
@@ -23130,9 +23171,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("human_task_ui_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_hyper_parameter_tuning_jobs(
         self,
@@ -23275,9 +23317,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("hyper_parameter_tuning_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_images(
         self,
@@ -23410,9 +23453,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("images",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_image_versions(
         self,
@@ -23546,9 +23590,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("image_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_inference_components(
         self,
@@ -23715,9 +23760,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("inference_components",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_inference_experiments(
         self,
@@ -23870,9 +23916,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("inference_experiments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_inference_gateways(
         self,
@@ -23968,9 +24015,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("inference_gateway_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_inference_recommendations_jobs(
         self,
@@ -24131,9 +24179,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("inference_recommendations_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_inference_recommendations_job_steps(
         self,
@@ -24231,9 +24280,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("steps",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_inference_routers(
         self,
@@ -24304,9 +24354,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("inference_routers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_jobs(
         self,
@@ -24447,9 +24498,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_job_schema_versions(
         self,
@@ -24523,9 +24575,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("job_config_schemas",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_labeling_jobs(
         self,
@@ -24664,9 +24717,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("labeling_job_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_labeling_jobs_for_workteam(
         self,
@@ -24786,9 +24840,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("labeling_job_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_leaderboards(
         self,
@@ -24859,9 +24914,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_lineage_groups(
         self,
@@ -24956,9 +25012,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("lineage_group_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_mlflow_apps(
         self,
@@ -25089,9 +25146,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_mlflow_tracking_servers(
         self,
@@ -25206,9 +25264,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("tracking_server_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_model_bias_job_definitions(
         self,
@@ -25331,9 +25390,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("job_definition_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_model_card_export_jobs(
         self,
@@ -25474,9 +25534,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("model_card_export_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_model_cards(
         self,
@@ -25599,9 +25660,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("model_card_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_model_card_versions(
         self,
@@ -25729,9 +25791,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("model_card_version_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_model_explainability_job_definitions(
         self,
@@ -25854,9 +25917,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("job_definition_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_model_metadata(
         self,
@@ -25933,9 +25997,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("model_metadata_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_model_monitor_configs(
         self,
@@ -26022,9 +26087,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("model_monitor_config_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_model_monitor_executions(
         self,
@@ -26125,9 +26191,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("model_monitor_execution_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_model_package_groups(
         self,
@@ -26250,9 +26317,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("model_package_group_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_model_packages(
         self,
@@ -26395,9 +26463,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("model_package_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_model_quality_job_definitions(
         self,
@@ -26520,9 +26589,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("job_definition_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_models(
         self,
@@ -26635,9 +26705,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("models",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_monitoring_alert_history(
         self,
@@ -26771,9 +26842,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("monitoring_alert_history",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_monitoring_alerts(
         self,
@@ -26853,9 +26925,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("monitoring_alert_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_monitoring_executions(
         self,
@@ -27048,9 +27121,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("monitoring_execution_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_monitoring_schedules(
         self,
@@ -27223,9 +27297,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("monitoring_schedule_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_notebook_instance_lifecycle_configs(
         self,
@@ -27362,9 +27437,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("notebook_instance_lifecycle_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_notebook_instances(
         self,
@@ -27547,9 +27623,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("notebook_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_optimization_jobs(
         self,
@@ -27704,9 +27781,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("optimization_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_partner_apps(
         self,
@@ -27773,9 +27851,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_pipeline_executions(
         self,
@@ -27891,9 +27970,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("pipeline_execution_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_pipeline_execution_steps(
         self,
@@ -27977,9 +28057,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("pipeline_execution_steps",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_pipeline_parameters_for_execution(
         self,
@@ -28057,9 +28138,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("pipeline_parameters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_pipelines(
         self,
@@ -28174,9 +28256,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("pipeline_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_pipeline_versions(
         self,
@@ -28274,9 +28357,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("pipeline_version_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_processing_jobs(
         self,
@@ -28413,9 +28497,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("processing_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_projects(
         self,
@@ -28534,9 +28619,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("project_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resource_catalogs(
         self,
@@ -28653,9 +28739,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("resource_catalogs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_spaces(
         self,
@@ -28750,9 +28837,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("spaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_stage_devices(
         self,
@@ -28851,9 +28939,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("device_deployment_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_studio_lifecycle_configs(
         self,
@@ -28997,9 +29086,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("studio_lifecycle_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_subscribed_workteams(
         self,
@@ -29076,9 +29166,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("subscribed_workteams",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags(
         self,
@@ -29153,9 +29244,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_training_jobs(
         self,
@@ -29314,9 +29406,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("training_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_training_jobs_for_hyper_parameter_tuning_job(
         self,
@@ -29421,9 +29514,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("training_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_training_plans(
         self,
@@ -29532,9 +29626,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("training_plan_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_training_sessions(
         self,
@@ -29643,9 +29738,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("training_session_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_transform_jobs(
         self,
@@ -29784,9 +29880,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("transform_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_trial_components(
         self,
@@ -29908,9 +30005,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("trial_component_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_trials(
         self,
@@ -30022,9 +30120,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("trial_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_ultra_servers_by_reserved_capacity(
         self,
@@ -30102,9 +30201,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("ultra_servers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_user_profiles(
         self,
@@ -30203,9 +30303,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("user_profiles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_workforces(
         self,
@@ -30298,9 +30399,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("workforces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_workteams(
         self,
@@ -30393,9 +30495,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("workteams",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def move_cluster_nodes(
         self,
@@ -30703,9 +30806,10 @@ class SageMakerClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def register_devices(
         self,
@@ -31071,9 +31175,10 @@ class SageMakerClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_training_plan_offerings(
         self,

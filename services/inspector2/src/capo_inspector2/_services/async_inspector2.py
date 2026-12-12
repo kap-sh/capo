@@ -2282,9 +2282,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("scan_result_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_clusters_for_image(
         self,
@@ -2366,9 +2367,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("cluster",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_code_security_integration(
         self,
@@ -3012,9 +3014,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("permissions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_cis_scan_configurations(
         self,
@@ -3125,9 +3128,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("scan_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_cis_scan_results_aggregated_by_checks(
         self,
@@ -3246,9 +3250,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("check_aggregations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_cis_scan_results_aggregated_by_target_resource(
         self,
@@ -3366,9 +3371,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("target_resource_aggregations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_cis_scans(
         self,
@@ -3489,9 +3495,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("scans",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_code_security_integrations(
         self,
@@ -3771,9 +3778,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_connector_enabled(
         self,
@@ -4110,9 +4118,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("scan_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_coverage(
         self,
@@ -4197,9 +4206,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("covered_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_coverage_statistics(
         self,
@@ -4280,9 +4290,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("counts_by_group",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_delegated_admin_accounts(
         self,
@@ -4358,9 +4369,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("delegated_admin_accounts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_filters(
         self,
@@ -4448,9 +4460,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("filters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_finding_aggregations(
         self,
@@ -4553,9 +4566,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("responses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_findings(
         self,
@@ -4650,9 +4664,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("findings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_members(
         self,
@@ -4734,9 +4749,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("members",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_on_demand_scans(
         self,
@@ -4825,9 +4841,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -4966,9 +4983,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("totals",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def reset_encryption_key(
         self,
@@ -5095,9 +5113,10 @@ class AsyncInspector2Client:
             _page = _resolve_path(_response, ("vulnerabilities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def send_cis_session_health(
         self,

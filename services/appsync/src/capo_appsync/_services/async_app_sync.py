@@ -3099,9 +3099,10 @@ class AsyncAppSyncClient:
             _page = _resolve_path(_response, ("api_keys",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_apis(
         self,
@@ -3176,9 +3177,10 @@ class AsyncAppSyncClient:
             _page = _resolve_path(_response, ("apis",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_channel_namespaces(
         self,
@@ -3260,9 +3262,10 @@ class AsyncAppSyncClient:
             _page = _resolve_path(_response, ("channel_namespaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_sources(
         self,
@@ -3344,9 +3347,10 @@ class AsyncAppSyncClient:
             _page = _resolve_path(_response, ("data_sources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_domain_names(
         self,
@@ -3421,9 +3425,10 @@ class AsyncAppSyncClient:
             _page = _resolve_path(_response, ("domain_name_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_functions(
         self,
@@ -3507,9 +3512,10 @@ class AsyncAppSyncClient:
             _page = _resolve_path(_response, ("functions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_graphql_apis(
         self,
@@ -3600,9 +3606,10 @@ class AsyncAppSyncClient:
             _page = _resolve_path(_response, ("graphql_apis",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resolvers(
         self,
@@ -3689,9 +3696,10 @@ class AsyncAppSyncClient:
             _page = _resolve_path(_response, ("resolvers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resolvers_by_function(
         self,
@@ -3778,9 +3786,10 @@ class AsyncAppSyncClient:
             _page = _resolve_path(_response, ("resolvers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_source_api_associations(
         self,
@@ -3862,9 +3871,10 @@ class AsyncAppSyncClient:
             _page = _resolve_path(_response, ("source_api_association_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -4005,9 +4015,10 @@ class AsyncAppSyncClient:
             _page = _resolve_path(_response, ("types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_types_by_association(
         self,
@@ -4100,9 +4111,10 @@ class AsyncAppSyncClient:
             _page = _resolve_path(_response, ("types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_graphql_api_environment_variables(
         self,

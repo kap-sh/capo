@@ -459,9 +459,10 @@ class MarketplaceCatalogClient:
             _page = _resolve_path(_response, ("control_assessments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_change_set(
         self,
@@ -734,9 +735,10 @@ class MarketplaceCatalogClient:
             _page = _resolve_path(_response, ("assessment_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_change_sets(
         self,
@@ -837,9 +839,10 @@ class MarketplaceCatalogClient:
             _page = _resolve_path(_response, ("change_set_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_entities(
         self,
@@ -976,9 +979,10 @@ class MarketplaceCatalogClient:
             _page = _resolve_path(_response, ("entity_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

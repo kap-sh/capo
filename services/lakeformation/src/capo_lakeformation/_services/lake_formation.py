@@ -2146,9 +2146,10 @@ class LakeFormationClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_glue_function_session_context(
         self,
@@ -2648,9 +2649,10 @@ class LakeFormationClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_temporary_data_location_credentials(
         self,
@@ -3098,9 +3100,10 @@ class LakeFormationClient:
             _page = _resolve_path(_response, ("work_unit_ranges",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def grant_permissions(
         self,
@@ -3245,9 +3248,10 @@ class LakeFormationClient:
             _page = _resolve_path(_response, ("data_cells_filters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_lake_formation_opt_ins(
         self,
@@ -3331,9 +3335,10 @@ class LakeFormationClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_lf_tag_expressions(
         self,
@@ -3415,9 +3420,10 @@ class LakeFormationClient:
             _page = _resolve_path(_response, ("lf_tag_expressions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_lf_tags(
         self,
@@ -3509,9 +3515,10 @@ class LakeFormationClient:
             _page = _resolve_path(_response, ("lf_tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_permissions(
         self,
@@ -3625,9 +3632,10 @@ class LakeFormationClient:
                 include_related=include_related,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resources(
         self,
@@ -3705,9 +3713,10 @@ class LakeFormationClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_rls_policies(
         self,
@@ -3779,9 +3788,10 @@ class LakeFormationClient:
             _page = _resolve_path(_response, ("rls_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_rls_policy_attachments(
         self,
@@ -3875,9 +3885,10 @@ class LakeFormationClient:
             _page = _resolve_path(_response, ("rls_policy_attachments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_table_storage_optimizers(
         self,
@@ -3977,9 +3988,10 @@ class LakeFormationClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_transactions(
         self,
@@ -4071,9 +4083,10 @@ class LakeFormationClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_data_lake_settings(
         self,
@@ -4433,9 +4446,10 @@ class LakeFormationClient:
             _page = _resolve_path(_response, ("database_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_tables_by_lf_tags(
         self,
@@ -4528,9 +4542,10 @@ class LakeFormationClient:
             _page = _resolve_path(_response, ("table_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_query_planning(
         self,

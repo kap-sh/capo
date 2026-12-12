@@ -1992,9 +1992,10 @@ class AsyncKinesisAnalyticsV2Client:
             _page = _resolve_path(_response, ("application_operation_info_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_applications(
         self,
@@ -2071,9 +2072,10 @@ class AsyncKinesisAnalyticsV2Client:
             _page = _resolve_path(_response, ("application_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_application_snapshots(
         self,
@@ -2157,9 +2159,10 @@ class AsyncKinesisAnalyticsV2Client:
             _page = _resolve_path(_response, ("snapshot_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_application_versions(
         self,
@@ -2244,9 +2247,10 @@ class AsyncKinesisAnalyticsV2Client:
             _page = _resolve_path(_response, ("application_version_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_snapshot_operations(
         self,
@@ -2350,9 +2354,10 @@ class AsyncKinesisAnalyticsV2Client:
             _page = _resolve_path(_response, ("snapshot_operation_info_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_snapshots(
         self,
@@ -2470,9 +2475,10 @@ class AsyncKinesisAnalyticsV2Client:
             _page = _resolve_path(_response, ("snapshot_info_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

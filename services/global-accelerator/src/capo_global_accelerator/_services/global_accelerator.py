@@ -1961,9 +1961,10 @@ class GlobalAcceleratorClient:
             _page = _resolve_path(_response, ("accelerators",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_byoip_cidrs(
         self,
@@ -2044,9 +2045,10 @@ class GlobalAcceleratorClient:
             _page = _resolve_path(_response, ("byoip_cidrs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_cross_account_attachments(
         self,
@@ -2125,9 +2127,10 @@ class GlobalAcceleratorClient:
             _page = _resolve_path(_response, ("cross_account_attachments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_cross_account_resource_accounts(
         self, *, config_overrides: Optional[GlobalAcceleratorClientConfig] = None
@@ -2261,9 +2264,10 @@ class GlobalAcceleratorClient:
             _page = _resolve_path(_response, ("cross_account_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_custom_routing_accelerators(
         self,
@@ -2341,9 +2345,10 @@ class GlobalAcceleratorClient:
             _page = _resolve_path(_response, ("accelerators",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_custom_routing_endpoint_groups(
         self,
@@ -2428,9 +2433,10 @@ class GlobalAcceleratorClient:
             _page = _resolve_path(_response, ("endpoint_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_custom_routing_listeners(
         self,
@@ -2515,9 +2521,10 @@ class GlobalAcceleratorClient:
             _page = _resolve_path(_response, ("listeners",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_custom_routing_port_mappings(
         self,
@@ -2613,9 +2620,10 @@ class GlobalAcceleratorClient:
             _page = _resolve_path(_response, ("port_mappings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_custom_routing_port_mappings_by_destination(
         self,
@@ -2706,9 +2714,10 @@ class GlobalAcceleratorClient:
             _page = _resolve_path(_response, ("destination_port_mappings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_endpoint_groups(
         self,
@@ -2793,9 +2802,10 @@ class GlobalAcceleratorClient:
             _page = _resolve_path(_response, ("endpoint_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_listeners(
         self,
@@ -2880,9 +2890,10 @@ class GlobalAcceleratorClient:
             _page = _resolve_path(_response, ("listeners",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

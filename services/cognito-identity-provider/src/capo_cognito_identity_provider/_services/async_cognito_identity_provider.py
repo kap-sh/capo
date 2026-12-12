@@ -2093,9 +2093,10 @@ class AsyncCognitoIdentityProviderClient:
             _page = _resolve_path(_response, ("groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def admin_list_user_auth_events(
         self,
@@ -2200,9 +2201,10 @@ class AsyncCognitoIdentityProviderClient:
             _page = _resolve_path(_response, ("auth_events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def admin_list_user_sessions(
         self,
@@ -8316,9 +8318,10 @@ class AsyncCognitoIdentityProviderClient:
             _page = _resolve_path(_response, ("cimd_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_client_metadata_ur_ls(
         self,
@@ -8410,9 +8413,10 @@ class AsyncCognitoIdentityProviderClient:
             _page = _resolve_path(_response, ("client_metadata_ur_ls",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_devices(
         self,
@@ -8591,9 +8595,10 @@ class AsyncCognitoIdentityProviderClient:
             _page = _resolve_path(_response, ("groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_identity_providers(
         self,
@@ -8680,9 +8685,10 @@ class AsyncCognitoIdentityProviderClient:
             _page = _resolve_path(_response, ("providers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_point_in_time_recoveries(
         self,
@@ -8834,9 +8840,10 @@ class AsyncCognitoIdentityProviderClient:
             _page = _resolve_path(_response, ("resource_servers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -9118,9 +9125,10 @@ class AsyncCognitoIdentityProviderClient:
             _page = _resolve_path(_response, ("user_pool_clients",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_user_pool_client_secrets(
         self,
@@ -9341,9 +9349,10 @@ class AsyncCognitoIdentityProviderClient:
             _page = _resolve_path(_response, ("user_pools",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_users(
         self,
@@ -9467,9 +9476,10 @@ class AsyncCognitoIdentityProviderClient:
             _page = _resolve_path(_response, ("users",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("pagination_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("pagination_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_user_sessions(
         self,
@@ -9662,9 +9672,10 @@ class AsyncCognitoIdentityProviderClient:
             _page = _resolve_path(_response, ("users",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_web_authn_credentials(
         self,

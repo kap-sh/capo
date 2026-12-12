@@ -764,9 +764,10 @@ class AsyncS3TablesClient:
             _page = _resolve_path(_response, ("namespaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("continuation_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("continuation_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def delete_storage_lens_configuration(
         self,
@@ -934,9 +935,10 @@ class AsyncS3TablesClient:
             _page = _resolve_path(_response, ("storage_lens_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_storage_lens_configuration(
         self,
@@ -2051,9 +2053,10 @@ class AsyncS3TablesClient:
             _page = _resolve_path(_response, ("table_buckets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("continuation_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("continuation_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_table_bucket_maintenance_configuration(
         self,
@@ -3524,9 +3527,10 @@ class AsyncS3TablesClient:
             _page = _resolve_path(_response, ("migrations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tables(
         self,
@@ -3622,9 +3626,10 @@ class AsyncS3TablesClient:
             _page = _resolve_path(_response, ("tables",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("continuation_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("continuation_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_rows(
         self,

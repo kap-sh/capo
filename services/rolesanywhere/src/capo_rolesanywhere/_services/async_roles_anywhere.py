@@ -815,9 +815,10 @@ class AsyncRolesAnywhereClient:
             _page = _resolve_path(_response, ("crls",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def disable_crl(
         self,
@@ -1268,9 +1269,10 @@ class AsyncRolesAnywhereClient:
             _page = _resolve_path(_response, ("profiles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def delete_attribute_mapping(
         self,
@@ -1608,9 +1610,10 @@ class AsyncRolesAnywhereClient:
             _page = _resolve_path(_response, ("subjects",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_trust_anchor(
         self,
@@ -1932,9 +1935,10 @@ class AsyncRolesAnywhereClient:
             _page = _resolve_path(_response, ("trust_anchors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def disable_trust_anchor(
         self,

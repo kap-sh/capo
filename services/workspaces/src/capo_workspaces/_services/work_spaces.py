@@ -4113,9 +4113,10 @@ class WorkSpacesClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_applications(
         self,
@@ -4251,9 +4252,10 @@ class WorkSpacesClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_bundle_associations(
         self,
@@ -5043,9 +5045,10 @@ class WorkSpacesClient:
             _page = _resolve_path(_response, ("bundles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_workspace_directories(
         self,
@@ -5158,9 +5161,10 @@ class WorkSpacesClient:
             _page = _resolve_path(_response, ("directories",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_workspace_image_permissions(
         self,
@@ -5422,9 +5426,10 @@ class WorkSpacesClient:
             _page = _resolve_path(_response, ("workspaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_workspaces_connection_status(
         self,
@@ -6782,9 +6787,10 @@ class WorkSpacesClient:
             _page = _resolve_path(_response, ("account_links",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_account_models(
         self,
@@ -6875,9 +6881,10 @@ class WorkSpacesClient:
             _page = _resolve_path(_response, ("models",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_agent_enforced_policies(
         self,
@@ -6978,9 +6985,10 @@ class WorkSpacesClient:
             _page = _resolve_path(_response, ("policy_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_agentic_connectors(
         self,
@@ -7081,9 +7089,10 @@ class WorkSpacesClient:
             _page = _resolve_path(_response, ("agentic_connector_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_agentic_contexts(
         self,
@@ -7186,9 +7195,10 @@ class WorkSpacesClient:
             _page = _resolve_path(_response, ("agentic_context_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_agentic_persona_configurations(
         self,
@@ -7281,9 +7291,10 @@ class WorkSpacesClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_available_management_cidr_ranges(
         self,
@@ -7443,9 +7454,10 @@ class WorkSpacesClient:
             _page = _resolve_path(_response, ("model_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_workspace_enforced_policies(
         self,
@@ -7546,9 +7558,10 @@ class WorkSpacesClient:
             _page = _resolve_path(_response, ("policy_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def migrate_workspace(
         self,

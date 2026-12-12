@@ -2550,9 +2550,10 @@ class ServiceCatalogClient:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_portfolio_share_status(
         self,
@@ -4134,9 +4135,10 @@ class ServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def import_as_provisioned_product(
         self,
@@ -4315,9 +4317,10 @@ class ServiceCatalogClient:
                 portfolio_share_type=portfolio_share_type,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_budgets_for_resource(
         self,
@@ -4411,9 +4414,10 @@ class ServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_constraints_for_portfolio(
         self,
@@ -4513,9 +4517,10 @@ class ServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_launch_paths(
         self,
@@ -4609,9 +4614,10 @@ class ServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_organization_portfolio_access(
         self,
@@ -4711,9 +4717,10 @@ class ServiceCatalogClient:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_portfolio_access(
         self,
@@ -4817,9 +4824,10 @@ class ServiceCatalogClient:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_portfolios(
         self,
@@ -4910,9 +4918,10 @@ class ServiceCatalogClient:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_portfolios_for_product(
         self,
@@ -5010,9 +5019,10 @@ class ServiceCatalogClient:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_principals_for_portfolio(
         self,
@@ -5106,9 +5116,10 @@ class ServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_provisioned_product_plans(
         self,
@@ -5214,9 +5225,10 @@ class ServiceCatalogClient:
             _page = _resolve_path(_response, ("provisioned_product_plans",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_provisioning_artifacts(
         self,
@@ -5374,9 +5386,10 @@ class ServiceCatalogClient:
                 accept_language=accept_language,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_record_history(
         self,
@@ -5487,9 +5500,10 @@ class ServiceCatalogClient:
             _page = _resolve_path(_response, ("record_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resources_for_tag_option(
         self,
@@ -5584,9 +5598,10 @@ class ServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_service_actions(
         self,
@@ -5673,9 +5688,10 @@ class ServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_service_actions_for_provisioning_artifact(
         self,
@@ -5775,9 +5791,10 @@ class ServiceCatalogClient:
                 accept_language=accept_language,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_stack_instances_for_provisioned_product(
         self,
@@ -5874,9 +5891,10 @@ class ServiceCatalogClient:
             _page = _resolve_path(_response, ("stack_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tag_options(
         self,
@@ -5964,9 +5982,10 @@ class ServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def notify_provision_product_engine_workflow_result(
         self,
@@ -6489,9 +6508,10 @@ class ServiceCatalogClient:
             _page = _resolve_path(_response, ("provisioned_products",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_products(
         self,
@@ -6608,9 +6628,10 @@ class ServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_products_as_admin(
         self,
@@ -6740,9 +6761,10 @@ class ServiceCatalogClient:
                 product_source=product_source,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_provisioned_products(
         self,
@@ -6865,9 +6887,10 @@ class ServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def terminate_provisioned_product(
         self,

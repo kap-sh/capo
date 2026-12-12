@@ -782,9 +782,10 @@ class S3VectorsClient:
             _page = _resolve_path(_response, ("vector_buckets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_vector_bucket_default_index_mode(
         self,
@@ -1232,9 +1233,10 @@ class S3VectorsClient:
             _page = _resolve_path(_response, ("indexes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def update_index_mode(
         self,
@@ -1653,9 +1655,10 @@ class S3VectorsClient:
             _page = _resolve_path(_response, ("vectors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_vectors(
         self,
@@ -1883,9 +1886,10 @@ class S3VectorsClient:
             _page = _resolve_path(_response, ("vectors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

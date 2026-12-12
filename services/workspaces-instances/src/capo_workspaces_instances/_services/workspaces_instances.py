@@ -868,9 +868,10 @@ class WorkspacesInstancesClient:
             _page = _resolve_path(_response, ("instance_types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_regions(
         self,
@@ -985,9 +986,10 @@ class WorkspacesInstancesClient:
             _page = _resolve_path(_response, ("regions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -1172,9 +1174,10 @@ class WorkspacesInstancesClient:
             _page = _resolve_path(_response, ("workspace_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def modify_volume(
         self,

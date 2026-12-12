@@ -429,9 +429,10 @@ class SecretsManagerClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def cancel_rotate_secret(
         self,
@@ -1180,9 +1181,10 @@ class SecretsManagerClient:
             _page = _resolve_path(_response, ("resource_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_secrets(
         self,
@@ -1303,9 +1305,10 @@ class SecretsManagerClient:
                 sort_by=sort_by,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_secret_version_ids(
         self,
@@ -1404,9 +1407,10 @@ class SecretsManagerClient:
                 include_deprecated=include_deprecated,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_resource_policy(
         self,

@@ -675,9 +675,10 @@ class MigrationHubStrategyClient:
             _page = _resolve_path(_response, ("associated_applications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_server_strategies(
         self,
@@ -816,9 +817,10 @@ class MigrationHubStrategyClient:
             _page = _resolve_path(_response, ("analyzable_servers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_application_components(
         self,
@@ -929,9 +931,10 @@ class MigrationHubStrategyClient:
             _page = _resolve_path(_response, ("application_component_infos",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_collectors(
         self,
@@ -1010,9 +1013,10 @@ class MigrationHubStrategyClient:
             _page = _resolve_path(_response, ("collectors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_import_file_task(
         self,
@@ -1083,9 +1087,10 @@ class MigrationHubStrategyClient:
             _page = _resolve_path(_response, ("task_infos",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_servers(
         self,
@@ -1196,9 +1201,10 @@ class MigrationHubStrategyClient:
             _page = _resolve_path(_response, ("server_infos",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_portfolio_preferences(
         self,

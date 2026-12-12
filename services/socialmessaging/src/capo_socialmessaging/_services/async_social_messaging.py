@@ -704,9 +704,10 @@ class AsyncSocialMessagingClient:
             _page = _resolve_path(_response, ("linked_accounts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_whats_app_dataset(
         self,
@@ -1479,9 +1480,10 @@ class AsyncSocialMessagingClient:
             _page = _resolve_path(_response, ("flow_assets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_whats_app_flows(
         self,
@@ -1569,9 +1571,10 @@ class AsyncSocialMessagingClient:
             _page = _resolve_path(_response, ("flows",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_whats_app_message_templates(
         self,
@@ -1657,9 +1660,10 @@ class AsyncSocialMessagingClient:
             _page = _resolve_path(_response, ("templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_whats_app_template_library(
         self,
@@ -1751,9 +1755,10 @@ class AsyncSocialMessagingClient:
             _page = _resolve_path(_response, ("meta_library_templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def publish_whats_app_flow(
         self,

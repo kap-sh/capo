@@ -1342,9 +1342,10 @@ class AsyncDataExchangeClient:
             _page = _resolve_path(_response, ("data_grant_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_set_revisions(
         self,
@@ -1422,9 +1423,10 @@ class AsyncDataExchangeClient:
             _page = _resolve_path(_response, ("revisions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_sets(
         self,
@@ -1502,9 +1504,10 @@ class AsyncDataExchangeClient:
             _page = _resolve_path(_response, ("data_sets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_event_actions(
         self,
@@ -1582,9 +1585,10 @@ class AsyncDataExchangeClient:
             _page = _resolve_path(_response, ("event_actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_jobs(
         self,
@@ -1668,9 +1672,10 @@ class AsyncDataExchangeClient:
             _page = _resolve_path(_response, ("jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_received_data_grants(
         self,
@@ -1753,9 +1758,10 @@ class AsyncDataExchangeClient:
             _page = _resolve_path(_response, ("data_grant_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_revision_assets(
         self,
@@ -1838,9 +1844,10 @@ class AsyncDataExchangeClient:
             _page = _resolve_path(_response, ("assets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

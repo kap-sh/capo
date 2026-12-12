@@ -794,9 +794,10 @@ class ArtifactClient:
             _page = _resolve_path(_response, ("compliance_inquiries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_compliance_inquiry_queries(
         self,
@@ -888,9 +889,10 @@ class ArtifactClient:
             _page = _resolve_path(_response, ("queries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_compliance_inquiry_feedback(
         self,
@@ -1067,9 +1069,10 @@ class ArtifactClient:
             _page = _resolve_path(_response, ("customer_agreements",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_report_metadata(
         self,
@@ -1219,9 +1222,10 @@ class ArtifactClient:
             _page = _resolve_path(_response, ("reports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_report(
         self,
@@ -1448,9 +1452,10 @@ class ArtifactClient:
             _page = _resolve_path(_response, ("reports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

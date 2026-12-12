@@ -667,9 +667,10 @@ class AsyncIoTFleetWiseClient:
             _page = _resolve_path(_response, ("campaigns",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -1408,9 +1409,10 @@ class AsyncIoTFleetWiseClient:
             _page = _resolve_path(_response, ("campaign_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_decoder_manifest(
         self,
@@ -1783,9 +1785,10 @@ class AsyncIoTFleetWiseClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def import_decoder_manifest(
         self,
@@ -1920,9 +1923,10 @@ class AsyncIoTFleetWiseClient:
             _page = _resolve_path(_response, ("network_interfaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_decoder_manifest_signals(
         self,
@@ -2001,9 +2005,10 @@ class AsyncIoTFleetWiseClient:
             _page = _resolve_path(_response, ("signal_decoders",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_fleet(
         self,
@@ -2303,9 +2308,10 @@ class AsyncIoTFleetWiseClient:
             _page = _resolve_path(_response, ("fleet_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_vehicles_in_fleet(
         self,
@@ -2384,9 +2390,10 @@ class AsyncIoTFleetWiseClient:
             _page = _resolve_path(_response, ("vehicles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_model_manifest(
         self,
@@ -2713,9 +2720,10 @@ class AsyncIoTFleetWiseClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_model_manifest_nodes(
         self,
@@ -2795,9 +2803,10 @@ class AsyncIoTFleetWiseClient:
             _page = _resolve_path(_response, ("nodes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_signal_catalog(
         self,
@@ -3106,9 +3115,10 @@ class AsyncIoTFleetWiseClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def import_signal_catalog(
         self,
@@ -3263,9 +3273,10 @@ class AsyncIoTFleetWiseClient:
             _page = _resolve_path(_response, ("nodes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_state_template(
         self,
@@ -3609,9 +3620,10 @@ class AsyncIoTFleetWiseClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_vehicle(
         self,
@@ -3992,9 +4004,10 @@ class AsyncIoTFleetWiseClient:
             _page = _resolve_path(_response, ("vehicle_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def associate_vehicle_fleet(
         self,
@@ -4180,9 +4193,10 @@ class AsyncIoTFleetWiseClient:
             _page = _resolve_path(_response, ("fleets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

@@ -1031,9 +1031,10 @@ class AsyncECRPUBLICClient:
             _page = _resolve_path(_response, ("image_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_entitled_image_tags(
         self,
@@ -1123,9 +1124,10 @@ class AsyncECRPUBLICClient:
             _page = _resolve_path(_response, ("image_tag_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_entitled_repositories(
         self,
@@ -1203,9 +1205,10 @@ class AsyncECRPUBLICClient:
             _page = _resolve_path(_response, ("repositories",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_images(
         self,
@@ -1310,9 +1313,10 @@ class AsyncECRPUBLICClient:
             _page = _resolve_path(_response, ("image_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_image_scan_findings(
         self,
@@ -1423,9 +1427,10 @@ class AsyncECRPUBLICClient:
             _page = _resolve_path(_response, ("image_scan_findings", "findings"))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_image_scan_complete(
         self,
@@ -1630,9 +1635,10 @@ class AsyncECRPUBLICClient:
             _page = _resolve_path(_response, ("image_tag_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_premium_repositories(
         self,
@@ -1727,9 +1733,10 @@ class AsyncECRPUBLICClient:
             _page = _resolve_path(_response, ("repositories",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_registries(
         self,
@@ -1802,9 +1809,10 @@ class AsyncECRPUBLICClient:
             _page = _resolve_path(_response, ("registries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_repositories(
         self,
@@ -1892,9 +1900,10 @@ class AsyncECRPUBLICClient:
             _page = _resolve_path(_response, ("repositories",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def disassociate_repositories(
         self,
@@ -2489,9 +2498,10 @@ class AsyncECRPUBLICClient:
             _page = _resolve_path(_response, ("reports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

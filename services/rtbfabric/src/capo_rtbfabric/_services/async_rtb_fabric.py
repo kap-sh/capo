@@ -497,9 +497,10 @@ class AsyncRTBFabricClient:
             _page = _resolve_path(_response, ("modules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_available_module_versions(
         self,
@@ -594,9 +595,10 @@ class AsyncRTBFabricClient:
             _page = _resolve_path(_response, ("versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_requester_gateways(
         self,
@@ -676,9 +678,10 @@ class AsyncRTBFabricClient:
             _page = _resolve_path(_response, ("gateway_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_responder_gateways(
         self,
@@ -758,9 +761,10 @@ class AsyncRTBFabricClient:
             _page = _resolve_path(_response, ("gateway_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -1436,9 +1440,10 @@ class AsyncRTBFabricClient:
             _page = _resolve_path(_response, ("links",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def accept_link(
         self,
@@ -2298,9 +2303,10 @@ class AsyncRTBFabricClient:
             _page = _resolve_path(_response, ("rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_update(
         self,
@@ -2476,9 +2482,10 @@ class AsyncRTBFabricClient:
             _page = _resolve_path(_response, ("updates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_requester_gateway(
         self,
@@ -3986,9 +3993,10 @@ class AsyncRTBFabricClient:
             _page = _resolve_path(_response, ("certificate_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_responder_gateway(
         self,

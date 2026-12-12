@@ -2465,9 +2465,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("account_assignments_creation_status",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_account_assignment_deletion_status(
         self,
@@ -2555,9 +2556,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("account_assignments_deletion_status",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_account_assignments(
         self,
@@ -2645,9 +2647,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("account_assignments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_account_assignments_for_principal(
         self,
@@ -2745,9 +2748,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("account_assignments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_accounts_for_provisioned_permission_set(
         self,
@@ -2841,9 +2845,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("account_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_application_assignments(
         self,
@@ -2921,9 +2926,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("application_assignments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_application_assignments_for_principal(
         self,
@@ -3021,9 +3027,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("application_assignments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_application_providers(
         self,
@@ -3094,9 +3101,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("application_providers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_applications(
         self,
@@ -3183,9 +3191,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("applications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_customer_managed_policy_references_in_permission_set(
         self,
@@ -3269,9 +3278,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("customer_managed_policy_references",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_instances(
         self,
@@ -3348,9 +3358,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_managed_policies_in_permission_set(
         self,
@@ -3433,9 +3444,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("attached_managed_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_permission_set_provisioning_status(
         self,
@@ -3523,9 +3535,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("permission_sets_provisioning_status",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_permission_sets(
         self,
@@ -3605,9 +3618,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("permission_sets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_permission_sets_provisioned_to_account(
         self,
@@ -3700,9 +3714,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("permission_sets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_regions(
         self,
@@ -3779,9 +3794,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("regions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -3859,9 +3875,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_trusted_token_issuers(
         self,
@@ -3938,9 +3955,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("trusted_token_issuers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def provision_permission_set(
         self,
@@ -4957,9 +4975,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("scopes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_application_authentication_method(
         self,
@@ -5188,9 +5207,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("authentication_methods",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_application_grant(
         self,
@@ -5419,9 +5439,10 @@ class SSOAdminClient:
             _page = _resolve_path(_response, ("grants",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

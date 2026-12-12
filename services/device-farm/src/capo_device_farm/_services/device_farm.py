@@ -1981,9 +1981,10 @@ class DeviceFarmClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_project(
         self,
@@ -2618,9 +2619,10 @@ class DeviceFarmClient:
             _page = _resolve_path(_response, ("artifacts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_device_instances(
         self,
@@ -2763,9 +2765,10 @@ class DeviceFarmClient:
             _page = _resolve_path(_response, ("device_pools",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_devices(
         self,
@@ -2856,9 +2859,10 @@ class DeviceFarmClient:
             _page = _resolve_path(_response, ("devices",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_instance_profiles(
         self,
@@ -2998,9 +3002,10 @@ class DeviceFarmClient:
             _page = _resolve_path(_response, ("jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_network_profiles(
         self,
@@ -3189,9 +3194,10 @@ class DeviceFarmClient:
             _page = _resolve_path(_response, ("offerings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_offering_transactions(
         self,
@@ -3261,9 +3267,10 @@ class DeviceFarmClient:
             _page = _resolve_path(_response, ("offering_transactions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_projects(
         self,
@@ -3342,9 +3349,10 @@ class DeviceFarmClient:
             _page = _resolve_path(_response, ("projects",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_remote_access_sessions(
         self,
@@ -3494,9 +3502,10 @@ class DeviceFarmClient:
             _page = _resolve_path(_response, ("runs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_samples(
         self,
@@ -3577,9 +3586,10 @@ class DeviceFarmClient:
             _page = _resolve_path(_response, ("samples",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_suites(
         self,
@@ -3660,9 +3670,10 @@ class DeviceFarmClient:
             _page = _resolve_path(_response, ("suites",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -3780,9 +3791,10 @@ class DeviceFarmClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_test_grid_session_actions(
         self,
@@ -3860,9 +3872,10 @@ class DeviceFarmClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_test_grid_session_artifacts(
         self,
@@ -3962,9 +3975,10 @@ class DeviceFarmClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_test_grid_sessions(
         self,
@@ -4084,9 +4098,10 @@ class DeviceFarmClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tests(
         self,
@@ -4167,9 +4182,10 @@ class DeviceFarmClient:
             _page = _resolve_path(_response, ("tests",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_unique_problems(
         self,
@@ -4250,9 +4266,10 @@ class DeviceFarmClient:
             _page = _resolve_path(_response, ("unique_problems",))
             for _k, _v in (_page or {}).items():
                 yield (_k, _v)
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_uploads(
         self,
@@ -4347,9 +4364,10 @@ class DeviceFarmClient:
             _page = _resolve_path(_response, ("uploads",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_vpce_configurations(
         self,

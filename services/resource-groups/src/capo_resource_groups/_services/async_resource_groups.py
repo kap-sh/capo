@@ -870,9 +870,10 @@ class AsyncResourceGroupsClient:
             _page = _resolve_path(_response, ("grouping_statuses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_group_resources(
         self,
@@ -977,9 +978,10 @@ class AsyncResourceGroupsClient:
             _page = _resolve_path(_response, ("resource_identifiers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_groups(
         self,
@@ -1066,9 +1068,10 @@ class AsyncResourceGroupsClient:
             _page = _resolve_path(_response, ("group_identifiers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tag_sync_tasks(
         self,
@@ -1156,9 +1159,10 @@ class AsyncResourceGroupsClient:
             _page = _resolve_path(_response, ("tag_sync_tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_group_configuration(
         self,
@@ -1299,9 +1303,10 @@ class AsyncResourceGroupsClient:
             _page = _resolve_path(_response, ("resource_identifiers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_tag_sync_task(
         self,

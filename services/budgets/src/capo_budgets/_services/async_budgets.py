@@ -1020,9 +1020,10 @@ class AsyncBudgetsClient:
             _page = _resolve_path(_response, ("action_histories",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_budget_actions_for_account(
         self,
@@ -1116,9 +1117,10 @@ class AsyncBudgetsClient:
             _page = _resolve_path(_response, ("actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_budget_actions_for_budget(
         self,
@@ -1209,9 +1211,10 @@ class AsyncBudgetsClient:
             _page = _resolve_path(_response, ("actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_budget_notifications_for_account(
         self,
@@ -1300,9 +1303,10 @@ class AsyncBudgetsClient:
             _page = _resolve_path(_response, ("budget_notifications_for_account",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_budget_performance_history(
         self,
@@ -1401,9 +1405,10 @@ class AsyncBudgetsClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_budgets(
         self,
@@ -1512,9 +1517,10 @@ class AsyncBudgetsClient:
             _page = _resolve_path(_response, ("budgets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_budget_spend(
         self,
@@ -1649,9 +1655,10 @@ class AsyncBudgetsClient:
             _page = _resolve_path(_response, ("spend_by_group",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_budget_spend_for_principal(
         self,
@@ -1767,9 +1774,10 @@ class AsyncBudgetsClient:
             _page = _resolve_path(_response, ("spend_by_budget",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_notifications_for_budget(
         self,
@@ -1855,9 +1863,10 @@ class AsyncBudgetsClient:
             _page = _resolve_path(_response, ("notifications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_subscribers_for_notification(
         self,
@@ -1960,9 +1969,10 @@ class AsyncBudgetsClient:
             _page = _resolve_path(_response, ("subscribers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def execute_budget_action(
         self,

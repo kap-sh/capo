@@ -1863,9 +1863,10 @@ class AsyncLookoutEquipmentClient:
                 status=status,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_datasets(
         self,
@@ -1949,9 +1950,10 @@ class AsyncLookoutEquipmentClient:
                 dataset_name_begins_with=dataset_name_begins_with,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_inference_events(
         self,
@@ -2042,9 +2044,10 @@ class AsyncLookoutEquipmentClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_inference_executions(
         self,
@@ -2155,9 +2158,10 @@ class AsyncLookoutEquipmentClient:
                 status=status,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_inference_schedulers(
         self,
@@ -2259,9 +2263,10 @@ class AsyncLookoutEquipmentClient:
                 status=status,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_label_groups(
         self,
@@ -2347,9 +2352,10 @@ class AsyncLookoutEquipmentClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_labels(
         self,
@@ -2461,9 +2467,10 @@ class AsyncLookoutEquipmentClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_models(
         self,
@@ -2563,9 +2570,10 @@ class AsyncLookoutEquipmentClient:
                 dataset_name_begins_with=dataset_name_begins_with,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_model_versions(
         self,
@@ -2706,9 +2714,10 @@ class AsyncLookoutEquipmentClient:
                 min_model_version=min_model_version,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_retraining_schedulers(
         self,
@@ -2807,9 +2816,10 @@ class AsyncLookoutEquipmentClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_sensor_statistics(
         self,
@@ -2900,9 +2910,10 @@ class AsyncLookoutEquipmentClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

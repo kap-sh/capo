@@ -2537,9 +2537,10 @@ class AsyncCloudDirectoryClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_attached_indices(
         self,
@@ -2643,9 +2644,10 @@ class AsyncCloudDirectoryClient:
                 consistency_level=consistency_level,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_development_schema_arns(
         self,
@@ -2728,9 +2730,10 @@ class AsyncCloudDirectoryClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_directories(
         self,
@@ -2822,9 +2825,10 @@ class AsyncCloudDirectoryClient:
                 state=state,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_facet_attributes(
         self,
@@ -2919,9 +2923,10 @@ class AsyncCloudDirectoryClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_facet_names(
         self,
@@ -3010,9 +3015,10 @@ class AsyncCloudDirectoryClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_incoming_typed_links(
         self,
@@ -3222,9 +3228,10 @@ class AsyncCloudDirectoryClient:
                 consistency_level=consistency_level,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_managed_schema_arns(
         self,
@@ -3306,9 +3313,10 @@ class AsyncCloudDirectoryClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_object_attributes(
         self,
@@ -3424,9 +3432,10 @@ class AsyncCloudDirectoryClient:
                 facet_filter=facet_filter,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_object_children(
         self,
@@ -3532,9 +3541,10 @@ class AsyncCloudDirectoryClient:
                 consistency_level=consistency_level,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_object_parent_paths(
         self,
@@ -3624,9 +3634,10 @@ class AsyncCloudDirectoryClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_object_parents(
         self,
@@ -3739,9 +3750,10 @@ class AsyncCloudDirectoryClient:
                 include_all_links_to_each_parent=include_all_links_to_each_parent,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_object_policies(
         self,
@@ -3841,9 +3853,10 @@ class AsyncCloudDirectoryClient:
                 consistency_level=consistency_level,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_outgoing_typed_links(
         self,
@@ -4030,9 +4043,10 @@ class AsyncCloudDirectoryClient:
                 consistency_level=consistency_level,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_published_schema_arns(
         self,
@@ -4116,9 +4130,10 @@ class AsyncCloudDirectoryClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -4202,9 +4217,10 @@ class AsyncCloudDirectoryClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_typed_link_facet_attributes(
         self,
@@ -4294,9 +4310,10 @@ class AsyncCloudDirectoryClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_typed_link_facet_names(
         self,
@@ -4380,9 +4397,10 @@ class AsyncCloudDirectoryClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def lookup_policy(
         self,
@@ -4472,9 +4490,10 @@ class AsyncCloudDirectoryClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def publish_schema(
         self,

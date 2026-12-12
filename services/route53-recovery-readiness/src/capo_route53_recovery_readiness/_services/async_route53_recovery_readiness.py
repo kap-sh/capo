@@ -970,9 +970,10 @@ class AsyncRoute53RecoveryReadinessClient:
             _page = _resolve_path(_response, ("readiness_checks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_readiness_check(
         self,
@@ -1114,9 +1115,10 @@ class AsyncRoute53RecoveryReadinessClient:
             _page = _resolve_path(_response, ("rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_readiness_check_status(
         self,
@@ -1203,9 +1205,10 @@ class AsyncRoute53RecoveryReadinessClient:
             _page = _resolve_path(_response, ("resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_recovery_group(
         self,
@@ -1342,9 +1345,10 @@ class AsyncRoute53RecoveryReadinessClient:
             _page = _resolve_path(_response, ("readiness_checks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_resource_set(
         self,
@@ -1474,9 +1478,10 @@ class AsyncRoute53RecoveryReadinessClient:
             _page = _resolve_path(_response, ("cells",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_cross_account_authorizations(
         self,
@@ -1556,9 +1561,10 @@ class AsyncRoute53RecoveryReadinessClient:
             _page = _resolve_path(_response, ("cross_account_authorizations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_readiness_checks(
         self,
@@ -1638,9 +1644,10 @@ class AsyncRoute53RecoveryReadinessClient:
             _page = _resolve_path(_response, ("readiness_checks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_recovery_groups(
         self,
@@ -1720,9 +1727,10 @@ class AsyncRoute53RecoveryReadinessClient:
             _page = _resolve_path(_response, ("recovery_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resource_sets(
         self,
@@ -1802,9 +1810,10 @@ class AsyncRoute53RecoveryReadinessClient:
             _page = _resolve_path(_response, ("resource_sets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_rules(
         self,
@@ -1894,9 +1903,10 @@ class AsyncRoute53RecoveryReadinessClient:
             _page = _resolve_path(_response, ("rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resources(
         self,

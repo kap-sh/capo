@@ -3077,9 +3077,10 @@ class AsyncAPIGatewayClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("position",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("position",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_authorizer(
         self,
@@ -3330,9 +3331,10 @@ class AsyncAPIGatewayClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("position",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("position",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_client_certificate(
         self,
@@ -3457,9 +3459,10 @@ class AsyncAPIGatewayClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("position",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("position",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_deployment(
         self,
@@ -3595,9 +3598,10 @@ class AsyncAPIGatewayClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("position",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("position",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_documentation_part(
         self,
@@ -4034,9 +4038,10 @@ class AsyncAPIGatewayClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("position",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("position",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_export(
         self,
@@ -4568,9 +4573,10 @@ class AsyncAPIGatewayClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("position",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("position",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_model_template(
         self,
@@ -4870,9 +4876,10 @@ class AsyncAPIGatewayClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("position",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("position",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_rest_api(
         self,
@@ -4993,9 +5000,10 @@ class AsyncAPIGatewayClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("position",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("position",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_sdk(
         self,
@@ -5414,9 +5422,10 @@ class AsyncAPIGatewayClient:
             _page = _resolve_path(_response, ("items",))
             for _k, _v in (_page or {}).items():
                 yield (_k, _v)
-            _token = _resolve_path(_response, ("position",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("position",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_usage_plan(
         self,
@@ -5603,9 +5612,10 @@ class AsyncAPIGatewayClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("position",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("position",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_usage_plans(
         self,
@@ -5685,9 +5695,10 @@ class AsyncAPIGatewayClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("position",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("position",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_vpc_link(
         self,
@@ -5808,9 +5819,10 @@ class AsyncAPIGatewayClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("position",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("position",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def import_api_keys(
         self,

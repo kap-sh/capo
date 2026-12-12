@@ -409,9 +409,10 @@ class AsyncbillingconductorClient:
             _page = _resolve_path(_response, ("billing_group_cost_report_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_billing_transfer_preference(
         self,
@@ -558,9 +559,10 @@ class AsyncbillingconductorClient:
             _page = _resolve_path(_response, ("linked_accounts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_billing_group_cost_reports(
         self,
@@ -657,9 +659,10 @@ class AsyncbillingconductorClient:
             _page = _resolve_path(_response, ("billing_group_cost_reports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -1234,9 +1237,10 @@ class AsyncbillingconductorClient:
             _page = _resolve_path(_response, ("billing_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def associate_accounts(
         self,
@@ -1722,9 +1726,10 @@ class AsyncbillingconductorClient:
             _page = _resolve_path(_response, ("custom_line_items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def batch_associate_resources_to_custom_line_item(
         self,
@@ -1949,9 +1954,10 @@ class AsyncbillingconductorClient:
             _page = _resolve_path(_response, ("custom_line_item_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resources_associated_to_custom_line_item(
         self,
@@ -2055,9 +2061,10 @@ class AsyncbillingconductorClient:
             _page = _resolve_path(_response, ("associated_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_pricing_plan(
         self,
@@ -2398,9 +2405,10 @@ class AsyncbillingconductorClient:
             _page = _resolve_path(_response, ("pricing_plans",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def associate_pricing_rules(
         self,
@@ -2603,9 +2611,10 @@ class AsyncbillingconductorClient:
             _page = _resolve_path(_response, ("pricing_plan_arns",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_pricing_rule(
         self,
@@ -2993,9 +3002,10 @@ class AsyncbillingconductorClient:
             _page = _resolve_path(_response, ("pricing_rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_pricing_rules_associated_to_pricing_plan(
         self,
@@ -3089,9 +3099,10 @@ class AsyncbillingconductorClient:
             _page = _resolve_path(_response, ("pricing_rule_arns",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

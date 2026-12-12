@@ -6198,11 +6198,12 @@ class CloudFrontClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(
+            _next_token = _resolve_path(
                 _response, ("cloud_front_origin_access_identity_list", "next_marker")
             )
-            if not _token:
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_conflicting_aliases(
         self,
@@ -6337,9 +6338,10 @@ class CloudFrontClient:
             _page = _resolve_path(_response, ("connection_functions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_connection_groups(
         self,
@@ -6421,9 +6423,10 @@ class CloudFrontClient:
             _page = _resolve_path(_response, ("connection_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_continuous_deployment_policies(
         self,
@@ -6552,9 +6555,10 @@ class CloudFrontClient:
             _page = _resolve_path(_response, ("distribution_list", "items"))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("distribution_list", "next_marker"))
-            if not _token:
+            _next_token = _resolve_path(_response, ("distribution_list", "next_marker"))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_distributions_by_anycast_ip_list_id(
         self,
@@ -6765,9 +6769,10 @@ class CloudFrontClient:
             _page = _resolve_path(_response, ("distribution_list", "items"))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("distribution_list", "next_marker"))
-            if not _token:
+            _next_token = _resolve_path(_response, ("distribution_list", "next_marker"))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_distributions_by_connection_mode(
         self,
@@ -6854,9 +6859,10 @@ class CloudFrontClient:
             _page = _resolve_path(_response, ("distribution_list", "items"))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("distribution_list", "next_marker"))
-            if not _token:
+            _next_token = _resolve_path(_response, ("distribution_list", "next_marker"))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_distributions_by_key_group(
         self,
@@ -7237,9 +7243,10 @@ class CloudFrontClient:
             _page = _resolve_path(_response, ("distribution_list", "items"))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("distribution_list", "next_marker"))
-            if not _token:
+            _next_token = _resolve_path(_response, ("distribution_list", "next_marker"))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_distributions_by_vpc_origin_id(
         self,
@@ -7446,9 +7453,10 @@ class CloudFrontClient:
             _page = _resolve_path(_response, ("distribution_tenant_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_distribution_tenants_by_customization(
         self,
@@ -7530,9 +7538,10 @@ class CloudFrontClient:
             _page = _resolve_path(_response, ("distribution_tenant_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_domain_conflicts(
         self,
@@ -7613,9 +7622,10 @@ class CloudFrontClient:
             _page = _resolve_path(_response, ("domain_conflicts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_field_level_encryption_configs(
         self,
@@ -7843,9 +7853,10 @@ class CloudFrontClient:
             _page = _resolve_path(_response, ("invalidation_list", "items"))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("invalidation_list", "next_marker"))
-            if not _token:
+            _next_token = _resolve_path(_response, ("invalidation_list", "next_marker"))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_invalidations_for_distribution_tenant(
         self,
@@ -7921,9 +7932,10 @@ class CloudFrontClient:
             _page = _resolve_path(_response, ("invalidation_list", "items"))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("invalidation_list", "next_marker"))
-            if not _token:
+            _next_token = _resolve_path(_response, ("invalidation_list", "next_marker"))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_key_groups(
         self,
@@ -8054,9 +8066,12 @@ class CloudFrontClient:
             _page = _resolve_path(_response, ("key_value_store_list", "items"))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("key_value_store_list", "next_marker"))
-            if not _token:
+            _next_token = _resolve_path(
+                _response, ("key_value_store_list", "next_marker")
+            )
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_origin_access_controls(
         self,
@@ -8124,11 +8139,12 @@ class CloudFrontClient:
             _page = _resolve_path(_response, ("origin_access_control_list", "items"))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(
+            _next_token = _resolve_path(
                 _response, ("origin_access_control_list", "next_marker")
             )
-            if not _token:
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_origin_request_policies(
         self,
@@ -8253,9 +8269,10 @@ class CloudFrontClient:
             _page = _resolve_path(_response, ("public_key_list", "items"))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("public_key_list", "next_marker"))
-            if not _token:
+            _next_token = _resolve_path(_response, ("public_key_list", "next_marker"))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_realtime_log_configs(
         self,
@@ -8431,11 +8448,12 @@ class CloudFrontClient:
             _page = _resolve_path(_response, ("streaming_distribution_list", "items"))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(
+            _next_token = _resolve_path(
                 _response, ("streaming_distribution_list", "next_marker")
             )
-            if not _token:
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -8555,9 +8573,10 @@ class CloudFrontClient:
             _page = _resolve_path(_response, ("trust_store_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_vpc_origins(
         self,

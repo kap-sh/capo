@@ -1971,9 +1971,10 @@ class AsyncCloudTrailClient:
                 event_data_store_owner_account_id=event_data_store_owner_account_id,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_resource_policy(
         self,
@@ -2199,9 +2200,10 @@ class AsyncCloudTrailClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_dashboards(
         self,
@@ -2344,9 +2346,10 @@ class AsyncCloudTrailClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_import_failures(
         self,
@@ -2434,9 +2437,10 @@ class AsyncCloudTrailClient:
             _page = _resolve_path(_response, ("failures",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_imports(
         self,
@@ -2537,9 +2541,10 @@ class AsyncCloudTrailClient:
             _page = _resolve_path(_response, ("imports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_insights_data(
         self,
@@ -2651,9 +2656,10 @@ class AsyncCloudTrailClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_insights_metric_data(
         self,
@@ -2791,9 +2797,10 @@ class AsyncCloudTrailClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_public_keys(
         self,
@@ -2871,9 +2878,10 @@ class AsyncCloudTrailClient:
             _page = _resolve_path(_response, ("public_key_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_queries(
         self,
@@ -2984,9 +2992,10 @@ class AsyncCloudTrailClient:
                 query_status=query_status,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags(
         self,
@@ -3066,9 +3075,10 @@ class AsyncCloudTrailClient:
             _page = _resolve_path(_response, ("resource_tag_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_trails(
         self,
@@ -3132,9 +3142,10 @@ class AsyncCloudTrailClient:
             _page = _resolve_path(_response, ("trails",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def lookup_events(
         self,
@@ -3241,9 +3252,10 @@ class AsyncCloudTrailClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_event_configuration(
         self,

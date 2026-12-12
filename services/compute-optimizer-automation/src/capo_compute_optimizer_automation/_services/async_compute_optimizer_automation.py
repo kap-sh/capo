@@ -950,9 +950,10 @@ class AsyncComputeOptimizerAutomationClient:
             _page = _resolve_path(_response, ("accounts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_automation_events(
         self,
@@ -1075,9 +1076,10 @@ class AsyncComputeOptimizerAutomationClient:
             _page = _resolve_path(_response, ("automation_events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_automation_event_steps(
         self,
@@ -1175,9 +1177,10 @@ class AsyncComputeOptimizerAutomationClient:
             _page = _resolve_path(_response, ("automation_event_steps",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_automation_event_summaries(
         self,
@@ -1300,9 +1303,10 @@ class AsyncComputeOptimizerAutomationClient:
             _page = _resolve_path(_response, ("automation_event_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_automation_rule_preview(
         self,
@@ -1424,9 +1428,10 @@ class AsyncComputeOptimizerAutomationClient:
             _page = _resolve_path(_response, ("preview_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_automation_rule_preview_summaries(
         self,
@@ -1547,9 +1552,10 @@ class AsyncComputeOptimizerAutomationClient:
             _page = _resolve_path(_response, ("preview_result_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_automation_rules(
         self,
@@ -1650,9 +1656,10 @@ class AsyncComputeOptimizerAutomationClient:
             _page = _resolve_path(_response, ("automation_rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_organizational_units(
         self,
@@ -1753,9 +1760,10 @@ class AsyncComputeOptimizerAutomationClient:
             _page = _resolve_path(_response, ("organizational_units",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_organization_enrollment_configurations(
         self,
@@ -1859,9 +1867,10 @@ class AsyncComputeOptimizerAutomationClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_recommended_actions(
         self,
@@ -1972,9 +1981,10 @@ class AsyncComputeOptimizerAutomationClient:
             _page = _resolve_path(_response, ("recommended_actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_recommended_action_summaries(
         self,
@@ -2085,9 +2095,10 @@ class AsyncComputeOptimizerAutomationClient:
             _page = _resolve_path(_response, ("recommended_action_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

@@ -958,9 +958,10 @@ class MigrationHubClient:
             _page = _resolve_path(_response, ("application_state_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_created_artifacts(
         self,
@@ -1049,9 +1050,10 @@ class MigrationHubClient:
             _page = _resolve_path(_response, ("created_artifact_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_discovered_resources(
         self,
@@ -1140,9 +1142,10 @@ class MigrationHubClient:
             _page = _resolve_path(_response, ("discovered_resource_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_migration_tasks(
         self,
@@ -1231,9 +1234,10 @@ class MigrationHubClient:
             _page = _resolve_path(_response, ("migration_task_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_migration_task_updates(
         self,
@@ -1317,9 +1321,10 @@ class MigrationHubClient:
             _page = _resolve_path(_response, ("migration_task_update_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_progress_update_streams(
         self,
@@ -1392,9 +1397,10 @@ class MigrationHubClient:
             _page = _resolve_path(_response, ("progress_update_stream_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_source_resources(
         self,
@@ -1482,9 +1488,10 @@ class MigrationHubClient:
             _page = _resolve_path(_response, ("source_resource_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def notify_application_state(
         self,

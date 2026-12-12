@@ -392,9 +392,10 @@ class NotificationsClient:
             _page = _resolve_path(_response, ("channel_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_member_accounts(
         self,
@@ -502,9 +503,10 @@ class NotificationsClient:
             _page = _resolve_path(_response, ("member_accounts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -899,9 +901,10 @@ class NotificationsClient:
             _page = _resolve_path(_response, ("channels",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_event_rule(
         self,
@@ -1204,9 +1207,10 @@ class NotificationsClient:
             _page = _resolve_path(_response, ("event_rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def associate_managed_notification_account_contact(
         self,
@@ -1599,9 +1603,10 @@ class NotificationsClient:
             _page = _resolve_path(_response, ("managed_notification_child_events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_managed_notification_configuration(
         self,
@@ -1731,9 +1736,10 @@ class NotificationsClient:
             _page = _resolve_path(_response, ("managed_notification_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_managed_notification_event(
         self,
@@ -1919,9 +1925,10 @@ class NotificationsClient:
             _page = _resolve_path(_response, ("managed_notification_events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_notification_configuration(
         self,
@@ -2254,9 +2261,10 @@ class NotificationsClient:
             _page = _resolve_path(_response, ("notification_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_notification_event(
         self,
@@ -2432,9 +2440,10 @@ class NotificationsClient:
             _page = _resolve_path(_response, ("notification_events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def register_notification_hub(
         self,
@@ -2605,9 +2614,10 @@ class NotificationsClient:
             _page = _resolve_path(_response, ("notification_hubs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def enable_notifications_access_for_organization(
         self, *, config_overrides: Optional[NotificationsClientConfig] = None
@@ -2921,9 +2931,10 @@ class NotificationsClient:
             _page = _resolve_path(_response, ("organizational_units",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

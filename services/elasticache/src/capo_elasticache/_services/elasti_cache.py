@@ -2918,9 +2918,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("cache_clusters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_cache_cluster_available(
         self,
@@ -3255,9 +3256,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("cache_engine_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_cache_parameter_groups(
         self,
@@ -3347,9 +3349,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("cache_parameter_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_cache_parameters(
         self,
@@ -3445,9 +3448,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("parameters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_cache_security_groups(
         self,
@@ -3539,9 +3543,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("cache_security_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_cache_subnet_groups(
         self,
@@ -3629,9 +3634,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("cache_subnet_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_engine_default_parameters(
         self,
@@ -3720,9 +3726,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("engine_defaults", "parameters"))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("engine_defaults", "marker"))
-            if not _token:
+            _next_token = _resolve_path(_response, ("engine_defaults", "marker"))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_events(
         self,
@@ -3837,9 +3844,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_global_replication_groups(
         self,
@@ -3933,9 +3941,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("global_replication_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_replication_groups(
         self,
@@ -4021,9 +4030,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("replication_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_replication_group_available(
         self,
@@ -4280,9 +4290,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("reserved_cache_nodes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_reserved_cache_nodes_offerings(
         self,
@@ -4406,9 +4417,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("reserved_cache_nodes_offerings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_serverless_caches(
         self,
@@ -4488,9 +4500,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("serverless_caches",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_serverless_cache_snapshots(
         self,
@@ -4587,9 +4600,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("serverless_cache_snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_service_updates(
         self,
@@ -4679,9 +4693,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("service_updates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_snapshots(
         self,
@@ -4796,9 +4811,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_update_actions(
         self,
@@ -4943,9 +4959,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("update_actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_user_groups(
         self,
@@ -5025,9 +5042,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("user_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_users(
         self,
@@ -5119,9 +5137,10 @@ class ElastiCacheClient:
             _page = _resolve_path(_response, ("users",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def disassociate_global_replication_group(
         self,

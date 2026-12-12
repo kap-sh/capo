@@ -1217,9 +1217,10 @@ class AsyncSFNClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_activities(
         self,
@@ -1288,9 +1289,10 @@ class AsyncSFNClient:
             _page = _resolve_path(_response, ("activities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_executions(
         self,
@@ -1400,9 +1402,10 @@ class AsyncSFNClient:
             _page = _resolve_path(_response, ("executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_map_runs(
         self,
@@ -1479,9 +1482,10 @@ class AsyncSFNClient:
             _page = _resolve_path(_response, ("map_runs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_state_machine_aliases(
         self,
@@ -1610,9 +1614,10 @@ class AsyncSFNClient:
             _page = _resolve_path(_response, ("state_machines",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_state_machine_versions(
         self,

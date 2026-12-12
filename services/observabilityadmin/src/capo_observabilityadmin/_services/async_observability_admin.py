@@ -1650,9 +1650,10 @@ class AsyncObservabilityAdminClient:
             _page = _resolve_path(_response, ("centralization_rule_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_connectors(
         self,
@@ -1757,9 +1758,10 @@ class AsyncObservabilityAdminClient:
             _page = _resolve_path(_response, ("connector_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_dataset_integrations(
         self,
@@ -1839,9 +1841,10 @@ class AsyncObservabilityAdminClient:
             _page = _resolve_path(_response, ("dataset_integration_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resources_by_connector(
         self,
@@ -2049,9 +2052,10 @@ class AsyncObservabilityAdminClient:
             _page = _resolve_path(_response, ("telemetry_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resource_telemetry_for_organization(
         self,
@@ -2181,9 +2185,10 @@ class AsyncObservabilityAdminClient:
             _page = _resolve_path(_response, ("telemetry_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_s3_table_integrations(
         self,
@@ -2263,9 +2268,10 @@ class AsyncObservabilityAdminClient:
             _page = _resolve_path(_response, ("integration_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -2401,9 +2407,10 @@ class AsyncObservabilityAdminClient:
             _page = _resolve_path(_response, ("telemetry_rule_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_telemetry_rules_for_organization(
         self,
@@ -2509,9 +2516,10 @@ class AsyncObservabilityAdminClient:
             _page = _resolve_path(_response, ("telemetry_rule_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_third_party_telemetry_enrichments(
         self,
@@ -2611,9 +2619,10 @@ class AsyncObservabilityAdminClient:
             _page = _resolve_path(_response, ("telemetry_enrichments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_connector_telemetry_manifest(
         self,
@@ -3784,9 +3793,10 @@ class AsyncObservabilityAdminClient:
             _page = _resolve_path(_response, ("pipeline_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_telemetry_pipeline_refresh(
         self,

@@ -1645,9 +1645,10 @@ class FMSClient:
             _page = _resolve_path(_response, ("admin_accounts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_admins_managing_account(
         self,
@@ -1732,9 +1733,10 @@ class FMSClient:
             _page = _resolve_path(_response, ("admin_accounts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_apps_lists(
         self,
@@ -1822,9 +1824,10 @@ class FMSClient:
             _page = _resolve_path(_response, ("apps_lists",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_compliance_status(
         self,
@@ -1914,9 +1917,10 @@ class FMSClient:
             _page = _resolve_path(_response, ("policy_compliance_status_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_discovered_resources(
         self,
@@ -2071,9 +2075,10 @@ class FMSClient:
             _page = _resolve_path(_response, ("member_accounts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_policies(
         self,
@@ -2159,9 +2164,10 @@ class FMSClient:
             _page = _resolve_path(_response, ("policy_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_protocols_lists(
         self,
@@ -2250,9 +2256,10 @@ class FMSClient:
             _page = _resolve_path(_response, ("protocols_lists",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resource_set_resources(
         self,
@@ -2533,9 +2540,10 @@ class FMSClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_admin_account(
         self,

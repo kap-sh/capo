@@ -627,9 +627,10 @@ class PcaConnectorAdClient:
             _page = _resolve_path(_response, ("connectors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_directory_registration(
         self,
@@ -861,9 +862,10 @@ class PcaConnectorAdClient:
             _page = _resolve_path(_response, ("directory_registrations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_service_principal_name(
         self,
@@ -1105,9 +1107,10 @@ class PcaConnectorAdClient:
             _page = _resolve_path(_response, ("service_principal_names",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_template_group_access_control_entry(
         self,
@@ -1420,9 +1423,10 @@ class PcaConnectorAdClient:
             _page = _resolve_path(_response, ("access_control_entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_template(
         self,
@@ -1729,9 +1733,10 @@ class PcaConnectorAdClient:
             _page = _resolve_path(_response, ("templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

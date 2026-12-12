@@ -316,9 +316,10 @@ class PaymentsClient:
             _page = _resolve_path(_response, ("account_balances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_financial_record(
         self,
@@ -568,9 +569,10 @@ class PaymentsClient:
             _page = _resolve_path(_response, ("financial_record_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_payment_instruments(
         self,
@@ -650,9 +652,10 @@ class PaymentsClient:
             _page = _resolve_path(_response, ("payment_instrument_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

@@ -460,9 +460,10 @@ class AsyncCleanRoomsMLClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_collaboration_ml_input_channels(
         self,
@@ -539,9 +540,10 @@ class AsyncCleanRoomsMLClient:
             _page = _resolve_path(_response, ("collaboration_ml_input_channels_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_collaboration_trained_model_export_jobs(
         self,
@@ -638,9 +640,10 @@ class AsyncCleanRoomsMLClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_collaboration_trained_model_inference_jobs(
         self,
@@ -742,9 +745,10 @@ class AsyncCleanRoomsMLClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_collaboration_trained_models(
         self,
@@ -821,9 +825,10 @@ class AsyncCleanRoomsMLClient:
             _page = _resolve_path(_response, ("collaboration_trained_models",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -1114,9 +1119,10 @@ class AsyncCleanRoomsMLClient:
             _page = _resolve_path(_response, ("audience_export_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_audience_generation_job(
         self,
@@ -1395,9 +1401,10 @@ class AsyncCleanRoomsMLClient:
             _page = _resolve_path(_response, ("audience_generation_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_audience_model(
         self,
@@ -1641,9 +1648,10 @@ class AsyncCleanRoomsMLClient:
             _page = _resolve_path(_response, ("audience_models",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_configured_audience_model(
         self,
@@ -1987,9 +1995,10 @@ class AsyncCleanRoomsMLClient:
             _page = _resolve_path(_response, ("configured_audience_models",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_configured_audience_model_policy(
         self,
@@ -2394,9 +2403,10 @@ class AsyncCleanRoomsMLClient:
             _page = _resolve_path(_response, ("configured_model_algorithms",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_configured_model_algorithm_association(
         self,
@@ -2654,9 +2664,10 @@ class AsyncCleanRoomsMLClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_collaboration_configured_model_algorithm_association(
         self,
@@ -3139,9 +3150,10 @@ class AsyncCleanRoomsMLClient:
             _page = _resolve_path(_response, ("ml_input_channels_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_collaboration_ml_input_channel(
         self,
@@ -3499,9 +3511,10 @@ class AsyncCleanRoomsMLClient:
             _page = _resolve_path(_response, ("trained_models",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def cancel_trained_model(
         self,
@@ -3705,9 +3718,10 @@ class AsyncCleanRoomsMLClient:
             _page = _resolve_path(_response, ("trained_models",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_trained_model_export_job(
         self,
@@ -4045,9 +4059,10 @@ class AsyncCleanRoomsMLClient:
             _page = _resolve_path(_response, ("trained_model_inference_jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def cancel_trained_model_inference_job(
         self,
@@ -4331,9 +4346,10 @@ class AsyncCleanRoomsMLClient:
             _page = _resolve_path(_response, ("training_datasets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

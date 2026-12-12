@@ -1800,9 +1800,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("runtime_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_agent_insight_store(
         self,
@@ -2015,9 +2016,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("agent_insight_stores",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_agent_runtime(
         self,
@@ -2577,9 +2579,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("agent_runtimes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_agent_runtime_versions(
         self,
@@ -2678,9 +2681,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("agent_runtimes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_api_key_credential_provider(
         self,
@@ -3036,9 +3040,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("credential_providers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_browser_profile(
         self,
@@ -3334,9 +3339,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("profile_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_browser(
         self,
@@ -3672,9 +3678,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("browser_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_capacity_provider(
         self,
@@ -4034,9 +4041,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("capacity_providers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_agent_runtime_versions_by_capacity_provider(
         self,
@@ -4123,9 +4131,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("agent_runtimes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_code_interpreter(
         self,
@@ -4443,9 +4452,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("code_interpreter_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_configuration_bundle(
         self,
@@ -4857,9 +4867,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("bundles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_configuration_bundle_version(
         self,
@@ -5013,9 +5024,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_consent_portal(
         self,
@@ -5333,9 +5345,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("consent_portals",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_dataset(
         self,
@@ -5697,9 +5710,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("datasets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def add_dataset_examples(
         self,
@@ -6001,9 +6015,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("examples",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_dataset_versions(
         self,
@@ -6092,9 +6107,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_dataset_examples(
         self,
@@ -6548,9 +6564,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("evaluators",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def batch_put_gateway_rate_limits(
         self,
@@ -6883,9 +6900,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("rate_limits",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_gateway_rate_limit(
         self,
@@ -7300,9 +7318,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_gateway(
         self,
@@ -7771,9 +7790,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("gateway_rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_gateway_rule(
         self,
@@ -8211,9 +8231,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def synchronize_gateway_targets(
         self,
@@ -8675,9 +8696,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_harness_endpoint(
         self,
@@ -9140,9 +9162,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("harnesses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_harness_versions(
         self,
@@ -9229,9 +9252,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("harness_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_harness(
         self,
@@ -9910,9 +9934,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("memories",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_oauth2_credential_provider(
         self,
@@ -10275,9 +10300,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("credential_providers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_online_evaluation_config(
         self,
@@ -10709,9 +10735,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("online_evaluation_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_payment_credential_provider(
         self,
@@ -11039,9 +11066,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("credential_providers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_payment_manager(
         self,
@@ -11403,9 +11431,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("payment_managers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_payment_connector(
         self,
@@ -11773,9 +11802,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("payment_connectors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def rotate_payment_connector_credentials(
         self,
@@ -12367,9 +12397,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("policy_engines",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_policy_engine_summary(
         self,
@@ -12499,9 +12530,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("policy_engines",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def start_policy_generation(
         self,
@@ -12776,9 +12808,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("policy_generations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_policy_generation_summary(
         self,
@@ -12923,9 +12956,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("policy_generation_assets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_policy_generation_summaries(
         self,
@@ -13012,9 +13046,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("policy_generations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_policy(
         self,
@@ -13576,9 +13611,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_policy_summary(
         self,
@@ -13728,9 +13764,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_registry_record(
         self,
@@ -14204,9 +14241,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("registry_records",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def submit_registry_record_for_approval(
         self,
@@ -14734,9 +14772,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("registries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_workload_identity(
         self,
@@ -15036,9 +15075,10 @@ class AsyncBedrockAgentCoreControlClient:
             _page = _resolve_path(_response, ("workload_identities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

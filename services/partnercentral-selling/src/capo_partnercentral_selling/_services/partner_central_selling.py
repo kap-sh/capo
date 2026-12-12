@@ -1236,9 +1236,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("customer_account_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_customer_account_statistics(
         self,
@@ -1513,9 +1514,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_customer_account_bulk_job_report_url(
         self,
@@ -1687,9 +1689,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_engagement(
         self,
@@ -1998,9 +2001,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("engagement_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_engagement_members(
         self,
@@ -2099,9 +2103,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("engagement_member_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_engagements(
         self,
@@ -2251,9 +2256,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("engagement_search_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_engagement_by_accepting_invitation_task(
         self,
@@ -2446,9 +2452,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("task_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_engagement_from_opportunity_task(
         self,
@@ -2640,9 +2647,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("task_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_engagement_groups(
         self,
@@ -2763,9 +2771,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("engagement_group_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_engagement_invitation(
         self,
@@ -3057,9 +3066,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("engagement_invitation_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def accept_engagement_invitation(
         self,
@@ -3646,9 +3656,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("opportunity_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def assign_opportunity(
         self,
@@ -4079,9 +4090,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("opportunity_search_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_opportunity_bulk_jobs(
         self,
@@ -4183,9 +4195,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("opportunity_bulk_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_opportunity_bulk_job_report_url(
         self,
@@ -4356,9 +4369,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_opportunity_bulk_job(
         self,
@@ -4629,9 +4643,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("task_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_prospecting_from_engagement_task(
         self,
@@ -4873,9 +4888,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("task_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_resource_snapshot(
         self,
@@ -5165,9 +5181,10 @@ class PartnerCentralSellingClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resource_snapshots(
         self,
@@ -5319,9 +5336,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("resource_snapshot_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_resource_snapshot_job(
         self,
@@ -5606,9 +5624,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("resource_snapshot_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_resource_snapshot_job(
         self,
@@ -5840,9 +5859,10 @@ class PartnerCentralSellingClient:
             _page = _resolve_path(_response, ("solution_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

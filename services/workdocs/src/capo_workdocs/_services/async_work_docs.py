@@ -1845,9 +1845,10 @@ class AsyncWorkDocsClient:
             _page = _resolve_path(_response, ("user_activities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_comments(
         self,
@@ -1965,9 +1966,10 @@ class AsyncWorkDocsClient:
             _page = _resolve_path(_response, ("comments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_document_versions(
         self,
@@ -2096,9 +2098,10 @@ class AsyncWorkDocsClient:
             _page = _resolve_path(_response, ("document_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_folder_contents(
         self,
@@ -2245,9 +2248,10 @@ class AsyncWorkDocsClient:
                 include=include,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_groups(
         self,
@@ -2353,9 +2357,10 @@ class AsyncWorkDocsClient:
             _page = _resolve_path(_response, ("groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_notification_subscriptions(
         self,
@@ -2432,9 +2437,10 @@ class AsyncWorkDocsClient:
             _page = _resolve_path(_response, ("subscriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_resource_permissions(
         self,
@@ -2539,9 +2545,10 @@ class AsyncWorkDocsClient:
             _page = _resolve_path(_response, ("principals",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_root_folders(
         self,
@@ -2645,9 +2652,10 @@ class AsyncWorkDocsClient:
             _page = _resolve_path(_response, ("folders",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_users(
         self,
@@ -2793,9 +2801,10 @@ class AsyncWorkDocsClient:
             _page = _resolve_path(_response, ("users",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_current_user(
         self,
@@ -3878,9 +3887,10 @@ class AsyncWorkDocsClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_document(
         self,

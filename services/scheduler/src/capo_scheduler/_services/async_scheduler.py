@@ -779,9 +779,10 @@ class AsyncSchedulerClient:
             _page = _resolve_path(_response, ("schedules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_schedule_group(
         self,
@@ -1025,9 +1026,10 @@ class AsyncSchedulerClient:
             _page = _resolve_path(_response, ("schedule_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

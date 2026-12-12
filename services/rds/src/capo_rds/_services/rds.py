@@ -6464,9 +6464,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("blue_green_deployments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_branches(
         self,
@@ -6567,9 +6568,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("branches",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_certificates(
         self,
@@ -6653,9 +6655,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("certificates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_data_group_restore_windows(
         self,
@@ -6752,9 +6755,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("data_group_restore_windows",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_data_groups(
         self,
@@ -6849,9 +6853,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("data_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_capacity_reservations(
         self,
@@ -6947,9 +6952,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_capacity_reservations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_cluster_automated_backups(
         self,
@@ -7037,9 +7043,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_cluster_automated_backups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_cluster_backtracks(
         self,
@@ -7132,9 +7139,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_cluster_backtracks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_cluster_endpoints(
         self,
@@ -7230,9 +7238,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_cluster_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_cluster_group_automated_backup_members(
         self,
@@ -7353,9 +7362,10 @@ class RDSClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_cluster_group_automated_backups(
         self,
@@ -7463,9 +7473,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_cluster_group_automated_backups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_cluster_groups(
         self,
@@ -7555,9 +7566,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_cluster_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_cluster_group_snapshots(
         self,
@@ -7669,9 +7681,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_cluster_group_snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_cluster_parameter_groups(
         self,
@@ -7761,9 +7774,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_cluster_parameter_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_cluster_parameters(
         self,
@@ -7859,9 +7873,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("parameters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_clusters(
         self,
@@ -7963,9 +7978,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_clusters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_db_cluster_available(
         self,
@@ -8308,9 +8324,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_cluster_snapshot_data_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_cluster_snapshots(
         self,
@@ -8426,9 +8443,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_cluster_snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_db_cluster_snapshot_available(
         self,
@@ -8787,9 +8805,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_engine_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_instance_automated_backups(
         self,
@@ -8893,9 +8912,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_instance_automated_backups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_instances(
         self,
@@ -8987,9 +9007,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_db_instance_available(
         self,
@@ -9295,9 +9316,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("describe_db_log_files",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_major_engine_versions(
         self,
@@ -9380,9 +9402,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_major_engine_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_parameter_groups(
         self,
@@ -9468,9 +9491,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_parameter_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_parameters(
         self,
@@ -9562,9 +9586,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("parameters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_proxies(
         self,
@@ -9644,9 +9669,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_proxies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_proxy_endpoints(
         self,
@@ -9737,9 +9763,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_proxy_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_proxy_target_groups(
         self,
@@ -9843,9 +9870,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("target_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_proxy_targets(
         self,
@@ -9938,9 +9966,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("targets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_recommendations(
         self,
@@ -10031,9 +10060,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_recommendations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_security_groups(
         self,
@@ -10119,9 +10149,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_security_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_shard_groups(
         self,
@@ -10348,9 +10379,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_db_snapshot_available(
         self,
@@ -10681,9 +10713,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_snapshot_tenant_databases",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_db_subnet_groups(
         self,
@@ -10769,9 +10802,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("db_subnet_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_engine_default_cluster_parameters(
         self,
@@ -10856,9 +10890,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("engine_defaults", "parameters"))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("engine_defaults", "marker"))
-            if not _token:
+            _next_token = _resolve_path(_response, ("engine_defaults", "marker"))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_engine_default_parameters(
         self,
@@ -10943,9 +10978,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("engine_defaults", "parameters"))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("engine_defaults", "marker"))
-            if not _token:
+            _next_token = _resolve_path(_response, ("engine_defaults", "marker"))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_event_categories(
         self,
@@ -11116,9 +11152,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_event_subscriptions(
         self,
@@ -11204,9 +11241,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("event_subscriptions_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_export_tasks(
         self,
@@ -11308,9 +11346,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("export_tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_global_clusters(
         self,
@@ -11400,9 +11439,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("global_clusters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_integrations(
         self,
@@ -11492,9 +11532,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("integrations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_option_group_options(
         self,
@@ -11585,9 +11626,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("option_group_options",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_option_groups(
         self,
@@ -11691,9 +11733,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("option_groups_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_orderable_db_instance_options(
         self,
@@ -11808,9 +11851,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("orderable_db_instance_options",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_pending_maintenance_actions(
         self,
@@ -11896,9 +11940,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("pending_maintenance_actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_reserved_db_instances(
         self,
@@ -12032,9 +12077,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("reserved_db_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_reserved_db_instances_offerings(
         self,
@@ -12156,9 +12202,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("reserved_db_instances_offerings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_serverless_v2_platform_versions(
         self,
@@ -12265,9 +12312,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("serverless_v2_platform_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_source_regions(
         self,
@@ -12352,9 +12400,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("source_regions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_tenant_databases(
         self,
@@ -12448,9 +12497,10 @@ class RDSClient:
             _page = _resolve_path(_response, ("tenant_databases",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_tenant_database_available(
         self,
@@ -12795,9 +12845,10 @@ class RDSClient:
                 number_of_lines=number_of_lines,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def enable_http_endpoint(
         self,

@@ -2320,9 +2320,10 @@ class EMRClient:
             _page = _resolve_path(_response, ("bootstrap_actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_clusters(
         self,
@@ -2407,9 +2408,10 @@ class EMRClient:
             _page = _resolve_path(_response, ("clusters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_instance_fleets(
         self,
@@ -2478,9 +2480,10 @@ class EMRClient:
             _page = _resolve_path(_response, ("instance_fleets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_instance_groups(
         self,
@@ -2549,9 +2552,10 @@ class EMRClient:
             _page = _resolve_path(_response, ("instance_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_instances(
         self,
@@ -2670,9 +2674,10 @@ class EMRClient:
             _page = _resolve_path(_response, ("instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_notebook_executions(
         self,
@@ -2773,9 +2778,10 @@ class EMRClient:
             _page = _resolve_path(_response, ("notebook_executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_release_labels(
         self,
@@ -2856,9 +2862,10 @@ class EMRClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_security_configurations(
         self,
@@ -2921,9 +2928,10 @@ class EMRClient:
             _page = _resolve_path(_response, ("security_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_sessions(
         self,
@@ -3012,9 +3020,10 @@ class EMRClient:
             _page = _resolve_path(_response, ("sessions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_steps(
         self,
@@ -3093,9 +3102,10 @@ class EMRClient:
             _page = _resolve_path(_response, ("steps",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_studios(
         self,
@@ -3156,9 +3166,10 @@ class EMRClient:
             _page = _resolve_path(_response, ("studios",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_studio_session_mappings(
         self,
@@ -3237,9 +3248,10 @@ class EMRClient:
             _page = _resolve_path(_response, ("session_mappings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_supported_instance_types(
         self,
@@ -3306,9 +3318,10 @@ class EMRClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def modify_cluster(
         self,

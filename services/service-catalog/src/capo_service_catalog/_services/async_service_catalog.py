@@ -2608,9 +2608,10 @@ class AsyncServiceCatalogClient:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_portfolio_share_status(
         self,
@@ -4238,9 +4239,10 @@ class AsyncServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def import_as_provisioned_product(
         self,
@@ -4423,9 +4425,10 @@ class AsyncServiceCatalogClient:
                 portfolio_share_type=portfolio_share_type,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_budgets_for_resource(
         self,
@@ -4521,9 +4524,10 @@ class AsyncServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_constraints_for_portfolio(
         self,
@@ -4625,9 +4629,10 @@ class AsyncServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_launch_paths(
         self,
@@ -4723,9 +4728,10 @@ class AsyncServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_organization_portfolio_access(
         self,
@@ -4827,9 +4833,10 @@ class AsyncServiceCatalogClient:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_portfolio_access(
         self,
@@ -4935,9 +4942,10 @@ class AsyncServiceCatalogClient:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_portfolios(
         self,
@@ -5030,9 +5038,10 @@ class AsyncServiceCatalogClient:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_portfolios_for_product(
         self,
@@ -5132,9 +5141,10 @@ class AsyncServiceCatalogClient:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_principals_for_portfolio(
         self,
@@ -5230,9 +5240,10 @@ class AsyncServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_provisioned_product_plans(
         self,
@@ -5340,9 +5351,10 @@ class AsyncServiceCatalogClient:
             _page = _resolve_path(_response, ("provisioned_product_plans",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_provisioning_artifacts(
         self,
@@ -5504,9 +5516,10 @@ class AsyncServiceCatalogClient:
                 accept_language=accept_language,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_record_history(
         self,
@@ -5619,9 +5632,10 @@ class AsyncServiceCatalogClient:
             _page = _resolve_path(_response, ("record_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resources_for_tag_option(
         self,
@@ -5718,9 +5732,10 @@ class AsyncServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_service_actions(
         self,
@@ -5809,9 +5824,10 @@ class AsyncServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_service_actions_for_provisioning_artifact(
         self,
@@ -5913,9 +5929,10 @@ class AsyncServiceCatalogClient:
                 accept_language=accept_language,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_stack_instances_for_provisioned_product(
         self,
@@ -6014,9 +6031,10 @@ class AsyncServiceCatalogClient:
             _page = _resolve_path(_response, ("stack_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tag_options(
         self,
@@ -6106,9 +6124,10 @@ class AsyncServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def notify_provision_product_engine_workflow_result(
         self,
@@ -6643,9 +6662,10 @@ class AsyncServiceCatalogClient:
             _page = _resolve_path(_response, ("provisioned_products",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_products(
         self,
@@ -6764,9 +6784,10 @@ class AsyncServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_products_as_admin(
         self,
@@ -6898,9 +6919,10 @@ class AsyncServiceCatalogClient:
                 product_source=product_source,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_provisioned_products(
         self,
@@ -7025,9 +7047,10 @@ class AsyncServiceCatalogClient:
                 page_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def terminate_provisioned_product(
         self,

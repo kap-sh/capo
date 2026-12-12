@@ -4109,9 +4109,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("cluster_db_revisions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_cluster_parameter_groups(
         self,
@@ -4203,9 +4204,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("parameter_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_cluster_parameters(
         self,
@@ -4290,9 +4292,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("parameters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_clusters(
         self,
@@ -4392,9 +4395,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("clusters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_cluster_available(
         self,
@@ -4720,9 +4724,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("cluster_security_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_cluster_snapshots(
         self,
@@ -4872,9 +4877,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_snapshot_available(
         self,
@@ -5076,9 +5082,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("cluster_subnet_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_cluster_tracks(
         self,
@@ -5158,9 +5165,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("maintenance_tracks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_cluster_versions(
         self,
@@ -5248,9 +5256,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("cluster_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_custom_domain_associations(
         self,
@@ -5344,9 +5353,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_data_shares(
         self,
@@ -5425,9 +5435,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("data_shares",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_data_shares_for_consumer(
         self,
@@ -5516,9 +5527,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("data_shares",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_data_shares_for_producer(
         self,
@@ -5607,9 +5619,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("data_shares",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_default_cluster_parameters(
         self,
@@ -5689,9 +5702,12 @@ class AsyncRedshiftClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("default_cluster_parameters", "marker"))
-            if not _token:
+            _next_token = _resolve_path(
+                _response, ("default_cluster_parameters", "marker")
+            )
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_endpoint_access(
         self,
@@ -5790,9 +5806,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("endpoint_access_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_endpoint_authorization(
         self,
@@ -5888,9 +5905,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("endpoint_authorization_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_event_categories(
         self,
@@ -6039,9 +6057,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_event_subscriptions(
         self,
@@ -6133,9 +6152,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("event_subscriptions_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_hsm_client_certificates(
         self,
@@ -6237,9 +6257,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("hsm_client_certificates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_hsm_configurations(
         self,
@@ -6335,9 +6356,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("hsm_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_inbound_integrations(
         self,
@@ -6428,9 +6450,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("inbound_integrations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_integrations(
         self,
@@ -6524,9 +6547,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("integrations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_logging_status(
         self,
@@ -6688,9 +6712,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("node_configuration_option_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_orderable_cluster_options(
         self,
@@ -6774,9 +6799,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("orderable_cluster_options",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_partners(
         self,
@@ -6926,9 +6952,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("qev2_idc_applications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_redshift_idc_applications(
         self,
@@ -7014,9 +7041,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("redshift_idc_applications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_reserved_node_exchange_status(
         self,
@@ -7109,9 +7137,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("reserved_node_exchange_status_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_reserved_node_offerings(
         self,
@@ -7194,9 +7223,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("reserved_node_offerings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_reserved_nodes(
         self,
@@ -7276,9 +7306,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("reserved_nodes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_resize(
         self,
@@ -7444,9 +7475,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("scheduled_actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_snapshot_copy_grants(
         self,
@@ -7538,9 +7570,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("snapshot_copy_grants",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_snapshot_schedules(
         self,
@@ -7636,9 +7669,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("snapshot_schedules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_storage(
         self, *, config_overrides: Optional[AsyncRedshiftClientConfig] = None
@@ -7760,9 +7794,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("table_restore_status_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_tags(
         self,
@@ -7860,9 +7895,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("tagged_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_usage_limits(
         self,
@@ -7970,9 +8006,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("usage_limits",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def disable_logging(
         self,
@@ -8696,9 +8733,10 @@ class AsyncRedshiftClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_reserved_node_exchange_offerings(
         self,
@@ -8784,9 +8822,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("reserved_node_offerings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_resource_policy(
         self,
@@ -8920,9 +8959,10 @@ class AsyncRedshiftClient:
             _page = _resolve_path(_response, ("recommendations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def modify_account_attributes(
         self,

@@ -2769,9 +2769,10 @@ class SESv2Client:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_deliverability_dashboard_options(
         self, *, config_overrides: Optional[SESv2ClientConfig] = None
@@ -3581,9 +3582,10 @@ class SESv2Client:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_contact_lists(
         self,
@@ -3650,9 +3652,10 @@ class SESv2Client:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_contacts(
         self,
@@ -3736,9 +3739,10 @@ class SESv2Client:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_custom_verification_email_templates(
         self,
@@ -3805,9 +3809,10 @@ class SESv2Client:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_dedicated_ip_pools(
         self,
@@ -3876,9 +3881,10 @@ class SESv2Client:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_deliverability_test_reports(
         self,
@@ -3946,9 +3952,10 @@ class SESv2Client:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_domain_deliverability_campaigns(
         self,
@@ -4032,9 +4039,10 @@ class SESv2Client:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_email_identities(
         self,
@@ -4107,9 +4115,10 @@ class SESv2Client:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_email_identity_certificates(
         self,
@@ -4185,9 +4194,10 @@ class SESv2Client:
             _page = _resolve_path(_response, ("certificates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_email_templates(
         self,
@@ -4254,9 +4264,10 @@ class SESv2Client:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_export_jobs(
         self,
@@ -4339,9 +4350,10 @@ class SESv2Client:
                 job_status=job_status,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_import_jobs(
         self,
@@ -4418,9 +4430,10 @@ class SESv2Client:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_multi_region_endpoints(
         self,
@@ -4489,9 +4502,10 @@ class SESv2Client:
             _page = _resolve_path(_response, ("multi_region_endpoints",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_recommendations(
         self,
@@ -4569,9 +4583,10 @@ class SESv2Client:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_reputation_entities(
         self,
@@ -4650,9 +4665,10 @@ class SESv2Client:
             _page = _resolve_path(_response, ("reputation_entities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resource_tenants(
         self,
@@ -4728,9 +4744,10 @@ class SESv2Client:
             _page = _resolve_path(_response, ("resource_tenants",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_suppressed_destinations(
         self,
@@ -4827,9 +4844,10 @@ class SESv2Client:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -4962,9 +4980,10 @@ class SESv2Client:
             _page = _resolve_path(_response, ("tenant_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tenants(
         self,
@@ -5043,9 +5062,10 @@ class SESv2Client:
             _page = _resolve_path(_response, ("tenants",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_account_dedicated_ip_warmup_attributes(
         self,

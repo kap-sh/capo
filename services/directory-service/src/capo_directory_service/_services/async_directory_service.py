@@ -2542,9 +2542,10 @@ class AsyncDirectoryServiceClient:
             _page = _resolve_path(_response, ("client_authentication_settings_info",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_conditional_forwarders(
         self,
@@ -2734,9 +2735,10 @@ class AsyncDirectoryServiceClient:
             _page = _resolve_path(_response, ("directory_descriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_directory_data_access(
         self,
@@ -2902,9 +2904,10 @@ class AsyncDirectoryServiceClient:
                 limit=limit,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_event_topics(
         self,
@@ -3227,9 +3230,10 @@ class AsyncDirectoryServiceClient:
             _page = _resolve_path(_response, ("ldaps_settings_info",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_regions(
         self,
@@ -3330,9 +3334,10 @@ class AsyncDirectoryServiceClient:
             _page = _resolve_path(_response, ("regions_description",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_settings(
         self,
@@ -3523,9 +3528,10 @@ class AsyncDirectoryServiceClient:
             _page = _resolve_path(_response, ("shared_directories",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_snapshots(
         self,
@@ -3642,9 +3648,10 @@ class AsyncDirectoryServiceClient:
             _page = _resolve_path(_response, ("snapshots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_trusts(
         self,
@@ -3756,9 +3763,10 @@ class AsyncDirectoryServiceClient:
             _page = _resolve_path(_response, ("trusts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_update_directory(
         self,
@@ -3865,9 +3873,10 @@ class AsyncDirectoryServiceClient:
             _page = _resolve_path(_response, ("update_activities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def disable_ca_enrollment_policy(
         self,
@@ -4945,9 +4954,10 @@ class AsyncDirectoryServiceClient:
             _page = _resolve_path(_response, ("assessments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_certificates(
         self,
@@ -5043,9 +5053,10 @@ class AsyncDirectoryServiceClient:
             _page = _resolve_path(_response, ("certificates_info",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_ip_routes(
         self,
@@ -5146,9 +5157,10 @@ class AsyncDirectoryServiceClient:
             _page = _resolve_path(_response, ("ip_routes_info",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_log_subscriptions(
         self,
@@ -5246,9 +5258,10 @@ class AsyncDirectoryServiceClient:
             _page = _resolve_path(_response, ("log_subscriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_schema_extensions(
         self,
@@ -5348,9 +5361,10 @@ class AsyncDirectoryServiceClient:
             _page = _resolve_path(_response, ("schema_extensions_info",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -5451,9 +5465,10 @@ class AsyncDirectoryServiceClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def register_certificate(
         self,

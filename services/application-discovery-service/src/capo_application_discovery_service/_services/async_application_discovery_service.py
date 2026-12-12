@@ -740,9 +740,10 @@ class AsyncApplicationDiscoveryServiceClient:
             _page = _resolve_path(_response, ("agents_info",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_batch_delete_configuration_task(
         self,
@@ -934,9 +935,10 @@ class AsyncApplicationDiscoveryServiceClient:
             _page = _resolve_path(_response, ("descriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_export_configurations(
         self,
@@ -1030,9 +1032,10 @@ class AsyncApplicationDiscoveryServiceClient:
             _page = _resolve_path(_response, ("exports_info",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_export_tasks(
         self,
@@ -1135,9 +1138,10 @@ class AsyncApplicationDiscoveryServiceClient:
             _page = _resolve_path(_response, ("exports_info",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_import_tasks(
         self,
@@ -1230,9 +1234,10 @@ class AsyncApplicationDiscoveryServiceClient:
             _page = _resolve_path(_response, ("tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_tags(
         self,
@@ -1324,9 +1329,10 @@ class AsyncApplicationDiscoveryServiceClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def disassociate_configuration_items_from_application(
         self,
@@ -1576,9 +1582,10 @@ class AsyncApplicationDiscoveryServiceClient:
             _page = _resolve_path(_response, ("configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_server_neighbors(
         self,

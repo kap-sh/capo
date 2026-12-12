@@ -756,9 +756,10 @@ class AsyncLocationClient:
             _page = _resolve_path(_response, ("entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -1267,9 +1268,10 @@ class AsyncLocationClient:
             _page = _resolve_path(_response, ("entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def batch_delete_geofence(
         self,
@@ -1613,9 +1615,10 @@ class AsyncLocationClient:
             _page = _resolve_path(_response, ("forecasted_events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_geofence(
         self,
@@ -1763,9 +1766,10 @@ class AsyncLocationClient:
             _page = _resolve_path(_response, ("entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def put_geofence(
         self,
@@ -2129,9 +2133,10 @@ class AsyncLocationClient:
             _page = _resolve_path(_response, ("entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def cancel_job(
         self,
@@ -2535,9 +2540,10 @@ class AsyncLocationClient:
             _page = _resolve_path(_response, ("entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_map_glyphs(
         self,
@@ -3158,9 +3164,10 @@ class AsyncLocationClient:
             _page = _resolve_path(_response, ("entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_place(
         self,
@@ -3892,9 +3899,10 @@ class AsyncLocationClient:
             _page = _resolve_path(_response, ("entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def calculate_route(
         self,
@@ -4517,9 +4525,10 @@ class AsyncLocationClient:
             _page = _resolve_path(_response, ("entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def associate_tracker_consumer(
         self,
@@ -5007,9 +5016,10 @@ class AsyncLocationClient:
             _page = _resolve_path(_response, ("device_positions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_device_positions(
         self,
@@ -5122,9 +5132,10 @@ class AsyncLocationClient:
             _page = _resolve_path(_response, ("entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tracker_consumers(
         self,
@@ -5203,9 +5214,10 @@ class AsyncLocationClient:
             _page = _resolve_path(_response, ("consumer_arns",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def verify_device_position(
         self,

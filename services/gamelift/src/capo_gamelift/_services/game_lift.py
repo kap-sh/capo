@@ -4312,9 +4312,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("fleet_attributes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_fleet_capacity(
         self,
@@ -4413,9 +4414,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("fleet_capacity",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_fleet_deployment(
         self,
@@ -4596,9 +4598,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_fleet_location_attributes(
         self,
@@ -4695,9 +4698,10 @@ class GameLiftClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_fleet_location_capacity(
         self,
@@ -5001,9 +5005,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("fleet_utilization",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_game_server(
         self,
@@ -5247,9 +5252,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("game_server_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_game_session_details(
         self,
@@ -5391,9 +5397,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("game_session_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_game_session_placement(
         self,
@@ -5572,9 +5579,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("game_session_queues",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_game_sessions(
         self,
@@ -5714,9 +5722,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("game_sessions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_instances(
         self,
@@ -5835,9 +5844,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_matchmaking(
         self,
@@ -6024,9 +6034,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_matchmaking_rule_sets(
         self,
@@ -6122,9 +6133,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("rule_sets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_player_sessions(
         self,
@@ -6269,9 +6281,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("player_sessions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_runtime_configuration(
         self,
@@ -6443,9 +6456,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("scaling_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_script(
         self,
@@ -7085,9 +7099,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("aliases",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_builds(
         self,
@@ -7178,9 +7193,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("builds",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_compute(
         self,
@@ -7310,9 +7326,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("compute_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_container_fleets(
         self,
@@ -7418,9 +7435,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("container_fleets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_container_group_definitions(
         self,
@@ -7532,9 +7550,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("container_group_definitions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_container_group_definition_versions(
         self,
@@ -7647,9 +7666,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("container_group_definitions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_fleet_deployments(
         self,
@@ -7742,9 +7762,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("fleet_deployments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_fleets(
         self,
@@ -7846,9 +7867,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("fleet_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_game_server_groups(
         self,
@@ -7935,9 +7957,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("game_server_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_game_servers(
         self,
@@ -8046,9 +8069,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("game_servers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_locations(
         self,
@@ -8147,9 +8171,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("locations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_scripts(
         self,
@@ -8234,9 +8259,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("scripts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -8956,9 +8982,10 @@ class GameLiftClient:
             _page = _resolve_path(_response, ("game_sessions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_fleet_actions(
         self,

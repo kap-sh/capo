@@ -3448,9 +3448,10 @@ class AsyncRoute53Client:
             _page = _resolve_path(_response, ("cidr_blocks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_cidr_collections(
         self,
@@ -3525,9 +3526,10 @@ class AsyncRoute53Client:
             _page = _resolve_path(_response, ("cidr_collections",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_cidr_locations(
         self,
@@ -3607,9 +3609,10 @@ class AsyncRoute53Client:
             _page = _resolve_path(_response, ("cidr_locations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_geo_locations(
         self,
@@ -3743,9 +3746,14 @@ class AsyncRoute53Client:
             _page = _resolve_path(_response, ("health_checks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_health_checks_by_source(
         self,
@@ -3821,9 +3829,14 @@ class AsyncRoute53Client:
             _page = _resolve_path(_response, ("health_checks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_health_check_sources(
         self,
@@ -3892,9 +3905,10 @@ class AsyncRoute53Client:
             _page = _resolve_path(_response, ("health_check_sources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_hosted_zone_change_batches(
         self,
@@ -4016,9 +4030,10 @@ class AsyncRoute53Client:
             _page = _resolve_path(_response, ("change_batch_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_hosted_zones(
         self,
@@ -4109,9 +4124,14 @@ class AsyncRoute53Client:
             _page = _resolve_path(_response, ("hosted_zones",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token or not _resolve_path(_response, ("is_truncated",)):
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if (
+                not _next_token
+                or _next_token == _token
+                or not _resolve_path(_response, ("is_truncated",))
+            ):
                 break
+            _token = _next_token
 
     async def list_hosted_zones_by_name(
         self,
@@ -4307,9 +4327,10 @@ class AsyncRoute53Client:
             _page = _resolve_path(_response, ("query_logging_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resource_record_set_changes(
         self,
@@ -4433,9 +4454,10 @@ class AsyncRoute53Client:
             _page = _resolve_path(_response, ("resource_record_set_changes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resource_record_set_protections(
         self,
@@ -4528,9 +4550,10 @@ class AsyncRoute53Client:
             _page = _resolve_path(_response, ("resource_record_set_protections",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_resource_record_sets(
         self,

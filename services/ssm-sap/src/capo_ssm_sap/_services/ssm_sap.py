@@ -741,9 +741,10 @@ class SsmSapClient:
             _page = _resolve_path(_response, ("applications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_components(
         self,
@@ -824,9 +825,10 @@ class SsmSapClient:
             _page = _resolve_path(_response, ("components",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_configuration_check_definitions(
         self,
@@ -895,9 +897,10 @@ class SsmSapClient:
             _page = _resolve_path(_response, ("configuration_checks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_configuration_check_operations(
         self,
@@ -989,9 +992,10 @@ class SsmSapClient:
             _page = _resolve_path(_response, ("configuration_check_operations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_databases(
         self,
@@ -1077,9 +1081,10 @@ class SsmSapClient:
             _page = _resolve_path(_response, ("databases",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_operation_events(
         self,
@@ -1160,9 +1165,10 @@ class SsmSapClient:
             _page = _resolve_path(_response, ("operation_events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_operations(
         self,
@@ -1243,9 +1249,10 @@ class SsmSapClient:
             _page = _resolve_path(_response, ("operations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_sub_check_results(
         self,
@@ -1320,9 +1327,10 @@ class SsmSapClient:
             _page = _resolve_path(_response, ("sub_check_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_sub_check_rule_results(
         self,
@@ -1397,9 +1405,10 @@ class SsmSapClient:
             _page = _resolve_path(_response, ("rule_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

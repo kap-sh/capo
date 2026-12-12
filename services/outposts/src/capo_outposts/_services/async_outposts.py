@@ -1355,9 +1355,10 @@ class AsyncOutpostsClient:
             _page = _resolve_path(_response, ("subscriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_outpost_instance_types(
         self,
@@ -1437,9 +1438,10 @@ class AsyncOutpostsClient:
             _page = _resolve_path(_response, ("instance_types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_outpost_supported_instance_types(
         self,
@@ -1531,9 +1533,10 @@ class AsyncOutpostsClient:
             _page = _resolve_path(_response, ("instance_types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_private_connectivity_config(
         self,
@@ -1914,9 +1917,10 @@ class AsyncOutpostsClient:
             _page = _resolve_path(_response, ("asset_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_assets(
         self,
@@ -2018,9 +2022,10 @@ class AsyncOutpostsClient:
             _page = _resolve_path(_response, ("assets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_blocking_instances_for_capacity_task(
         self,
@@ -2105,9 +2110,10 @@ class AsyncOutpostsClient:
             _page = _resolve_path(_response, ("blocking_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_capacity_tasks(
         self,
@@ -2201,9 +2207,10 @@ class AsyncOutpostsClient:
             _page = _resolve_path(_response, ("capacity_tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_catalog_items(
         self,
@@ -2307,9 +2314,10 @@ class AsyncOutpostsClient:
             _page = _resolve_path(_response, ("catalog_items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_orderable_instance_types(
         self,
@@ -2395,9 +2403,10 @@ class AsyncOutpostsClient:
             _page = _resolve_path(_response, ("instance_types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_orders(
         self,
@@ -2481,9 +2490,10 @@ class AsyncOutpostsClient:
             _page = _resolve_path(_response, ("orders",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_outposts(
         self,
@@ -2586,9 +2596,10 @@ class AsyncOutpostsClient:
             _page = _resolve_path(_response, ("outposts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_quotes(
         self,
@@ -2670,9 +2681,10 @@ class AsyncOutpostsClient:
             _page = _resolve_path(_response, ("quotes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_sites(
         self,
@@ -2779,9 +2791,10 @@ class AsyncOutpostsClient:
             _page = _resolve_path(_response, ("sites",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

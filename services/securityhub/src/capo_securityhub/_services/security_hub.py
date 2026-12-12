@@ -2946,9 +2946,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("action_targets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_hub(
         self,
@@ -3138,9 +3139,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("products",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_products_v2(
         self,
@@ -3212,9 +3214,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("products_v2",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_security_hub_v2(
         self, *, config_overrides: Optional[SecurityHubClientConfig] = None
@@ -3348,9 +3351,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("standards",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_standards_controls(
         self,
@@ -3427,9 +3431,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("controls",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def disable_import_findings_for_product(
         self,
@@ -4624,9 +4629,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("standards_subscriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_export_job_v2(
         self,
@@ -4835,9 +4841,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("records",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_findings(
         self,
@@ -4934,9 +4941,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("findings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_finding_statistics_v2(
         self,
@@ -5096,9 +5104,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("trends_metrics",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_findings_v2(
         self,
@@ -5198,9 +5207,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("findings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_insight_results(
         self,
@@ -5341,9 +5351,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("insights",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_invitations_count(
         self, *, config_overrides: Optional[SecurityHubClientConfig] = None
@@ -5562,9 +5573,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("recommendation_steps",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_remediations_v2(
         self,
@@ -5684,9 +5696,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_resources_statistics_v2(
         self,
@@ -5849,9 +5862,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("trends_metrics",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_resources_v2(
         self,
@@ -5956,9 +5970,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_security_control_definition(
         self,
@@ -6150,9 +6165,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("software_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_software_statistics_v2(
         self,
@@ -6327,9 +6343,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("software",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def invite_members(
         self,
@@ -6461,9 +6478,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("aggregators_v2",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_automation_rules(
         self,
@@ -6653,9 +6671,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("configuration_policy_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_configuration_policy_associations(
         self,
@@ -6745,9 +6764,10 @@ class SecurityHubClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_connectors(
         self,
@@ -6974,9 +6994,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("product_subscriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_export_jobs_v2(
         self,
@@ -7073,9 +7094,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_exposures_by_remediation_v2(
         self,
@@ -7157,9 +7179,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_finding_aggregators(
         self,
@@ -7237,9 +7260,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("finding_aggregators",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_free_trial_statuses_v2(
         self,
@@ -7331,9 +7355,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("account_free_trial_statuses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_invitations(
         self,
@@ -7408,9 +7433,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("invitations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_members(
         self,
@@ -7491,9 +7517,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("members",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_organization_admin_accounts(
         self,
@@ -7584,9 +7611,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("admin_accounts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_security_control_definitions(
         self,
@@ -7691,9 +7719,10 @@ class SecurityHubClient:
             _page = _resolve_path(_response, ("security_control_definitions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_standards_control_associations(
         self,
@@ -7776,9 +7805,10 @@ class SecurityHubClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

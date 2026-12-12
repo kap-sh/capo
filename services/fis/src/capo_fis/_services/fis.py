@@ -891,9 +891,10 @@ class fisClient:
             _page = _resolve_path(_response, ("actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_experiment_resolved_targets(
         self,
@@ -978,9 +979,10 @@ class fisClient:
             _page = _resolve_path(_response, ("resolved_targets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_experiments(
         self,
@@ -1062,9 +1064,10 @@ class fisClient:
             _page = _resolve_path(_response, ("experiments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_experiment_target_account_configurations(
         self,
@@ -1189,9 +1192,10 @@ class fisClient:
             _page = _resolve_path(_response, ("experiment_templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -1314,9 +1318,10 @@ class fisClient:
             _page = _resolve_path(_response, ("target_account_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_target_resource_types(
         self,
@@ -1388,9 +1393,10 @@ class fisClient:
             _page = _resolve_path(_response, ("target_resource_types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_experiment(
         self,

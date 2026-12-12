@@ -3348,9 +3348,10 @@ class BedrockAgentCoreClient:
             _page = _resolve_path(_response, ("ab_tests",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_agent_insights(
         self,
@@ -3465,9 +3466,10 @@ class BedrockAgentCoreClient:
             _page = _resolve_path(_response, ("agent_insights",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_batch_evaluations(
         self,
@@ -3539,9 +3541,10 @@ class BedrockAgentCoreClient:
             _page = _resolve_path(_response, ("batch_evaluations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_dataset_generations(
         self,
@@ -3620,9 +3623,10 @@ class BedrockAgentCoreClient:
             _page = _resolve_path(_response, ("dataset_generations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_recommendations(
         self,
@@ -3707,9 +3711,10 @@ class BedrockAgentCoreClient:
             _page = _resolve_path(_response, ("recommendation_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_batch_evaluation(
         self,
@@ -4945,9 +4950,10 @@ class BedrockAgentCoreClient:
             _page = _resolve_path(_response, ("actor_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_events(
         self,
@@ -5071,9 +5077,10 @@ class BedrockAgentCoreClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_memory_extraction_jobs(
         self,
@@ -5166,9 +5173,10 @@ class BedrockAgentCoreClient:
             _page = _resolve_path(_response, ("jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_memory_records(
         self,
@@ -5302,9 +5310,10 @@ class BedrockAgentCoreClient:
             _page = _resolve_path(_response, ("memory_record_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_sessions(
         self,
@@ -5407,9 +5416,10 @@ class BedrockAgentCoreClient:
             _page = _resolve_path(_response, ("session_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def retrieve_memory_records(
         self,
@@ -5541,9 +5551,10 @@ class BedrockAgentCoreClient:
             _page = _resolve_path(_response, ("memory_record_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_memory_extraction_job(
         self,
@@ -5946,9 +5957,10 @@ class BedrockAgentCoreClient:
             _page = _resolve_path(_response, ("payment_instruments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_payment_instrument_balance(
         self,
@@ -6845,9 +6857,10 @@ class BedrockAgentCoreClient:
             _page = _resolve_path(_response, ("payment_sessions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def process_payment(
         self,

@@ -512,9 +512,10 @@ class AsyncTrustedAdvisorClient:
             _page = _resolve_path(_response, ("check_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_organization_recommendation_accounts(
         self,
@@ -622,9 +623,10 @@ class AsyncTrustedAdvisorClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_organization_recommendation_resources(
         self,
@@ -747,9 +749,10 @@ class AsyncTrustedAdvisorClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_organization_recommendations(
         self,
@@ -904,9 +907,10 @@ class AsyncTrustedAdvisorClient:
             _page = _resolve_path(_response, ("organization_recommendation_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_recommendation_resources(
         self,
@@ -1026,9 +1030,10 @@ class AsyncTrustedAdvisorClient:
             _page = _resolve_path(_response, ("recommendation_resource_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_recommendations(
         self,
@@ -1193,9 +1198,10 @@ class AsyncTrustedAdvisorClient:
             _page = _resolve_path(_response, ("recommendation_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_recommendations_for_resource(
         self,
@@ -1314,9 +1320,10 @@ class AsyncTrustedAdvisorClient:
             _page = _resolve_path(_response, ("recommendation_for_resource_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def update_organization_recommendation_lifecycle(
         self,

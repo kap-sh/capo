@@ -737,9 +737,10 @@ class AsyncConnectParticipantClient:
                 start_position=start_position,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def send_event(
         self,

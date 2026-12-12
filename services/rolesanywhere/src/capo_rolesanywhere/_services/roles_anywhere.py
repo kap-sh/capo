@@ -805,9 +805,10 @@ class RolesAnywhereClient:
             _page = _resolve_path(_response, ("crls",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def disable_crl(
         self,
@@ -1251,9 +1252,10 @@ class RolesAnywhereClient:
             _page = _resolve_path(_response, ("profiles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def delete_attribute_mapping(
         self,
@@ -1585,9 +1587,10 @@ class RolesAnywhereClient:
             _page = _resolve_path(_response, ("subjects",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_trust_anchor(
         self,
@@ -1902,9 +1905,10 @@ class RolesAnywhereClient:
             _page = _resolve_path(_response, ("trust_anchors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def disable_trust_anchor(
         self,

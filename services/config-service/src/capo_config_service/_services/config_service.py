@@ -1546,9 +1546,10 @@ class ConfigServiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_aggregate_compliance_by_conformance_packs(
         self,
@@ -1638,9 +1639,10 @@ class ConfigServiceClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_aggregation_authorizations(
         self,
@@ -1710,9 +1712,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("aggregation_authorizations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_compliance_by_config_rule(
         self,
@@ -1796,9 +1799,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("compliance_by_config_rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_compliance_by_resource(
         self,
@@ -1897,9 +1901,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("compliance_by_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_config_rule_evaluation_status(
         self,
@@ -1979,9 +1984,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("config_rules_evaluation_status",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_config_rules(
         self,
@@ -2065,9 +2071,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("config_rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_configuration_aggregators(
         self,
@@ -2148,9 +2155,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("configuration_aggregators",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_configuration_aggregator_sources_status(
         self,
@@ -2238,9 +2246,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("aggregated_source_status_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_configuration_recorders(
         self,
@@ -2452,9 +2461,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("conformance_pack_rule_compliance_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_conformance_packs(
         self,
@@ -2549,9 +2559,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("conformance_pack_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_conformance_pack_status(
         self,
@@ -2645,9 +2656,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("conformance_pack_status_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_delivery_channels(
         self,
@@ -2826,9 +2838,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("organization_config_rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_organization_config_rule_statuses(
         self,
@@ -2913,9 +2926,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("organization_config_rule_statuses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_organization_conformance_packs(
         self,
@@ -3002,9 +3016,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("organization_conformance_packs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_organization_conformance_pack_statuses(
         self,
@@ -3094,9 +3109,10 @@ class ConfigServiceClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_pending_aggregation_requests(
         self,
@@ -3170,9 +3186,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("pending_aggregation_requests",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_remediation_configurations(
         self,
@@ -3299,9 +3316,10 @@ class ConfigServiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_remediation_execution_status(
         self,
@@ -3387,9 +3405,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("remediation_execution_statuses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_retention_configurations(
         self,
@@ -3463,9 +3482,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("retention_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def disassociate_resource_types(
         self,
@@ -3618,9 +3638,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("aggregate_evaluation_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_aggregate_config_rule_compliance_summary(
         self,
@@ -3720,9 +3741,10 @@ class ConfigServiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_aggregate_conformance_pack_compliance_summary(
         self,
@@ -3818,9 +3840,10 @@ class ConfigServiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_aggregate_discovered_resource_counts(
         self,
@@ -3919,9 +3942,10 @@ class ConfigServiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_aggregate_resource_config(
         self,
@@ -4058,9 +4082,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("evaluation_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_compliance_details_by_resource(
         self,
@@ -4162,9 +4187,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("evaluation_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_compliance_summary_by_config_rule(
         self, *, config_overrides: Optional[ConfigServiceClientConfig] = None
@@ -4336,9 +4362,10 @@ class ConfigServiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_conformance_pack_compliance_summary(
         self,
@@ -4420,9 +4447,10 @@ class ConfigServiceClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_connector(
         self,
@@ -4593,9 +4621,10 @@ class ConfigServiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_organization_config_rule_detailed_status(
         self,
@@ -4691,9 +4720,10 @@ class ConfigServiceClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_organization_conformance_pack_detailed_status(
         self,
@@ -4787,9 +4817,10 @@ class ConfigServiceClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_organization_custom_rule_policy(
         self,
@@ -4945,9 +4976,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("configuration_items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_resource_evaluation_summary(
         self,
@@ -5130,9 +5162,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("resource_identifiers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_configuration_recorders(
         self,
@@ -5214,9 +5247,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("configuration_recorder_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_conformance_pack_compliance_scores(
         self,
@@ -5310,9 +5344,10 @@ class ConfigServiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_connectors(
         self,
@@ -5394,9 +5429,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("connector_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_discovered_resources(
         self,
@@ -5503,9 +5539,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("resource_identifiers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_resource_evaluations(
         self,
@@ -5589,9 +5626,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("resource_evaluations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_stored_queries(
         self,
@@ -5658,9 +5696,10 @@ class ConfigServiceClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -5737,9 +5776,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_aggregation_authorization(
         self,
@@ -6922,9 +6962,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def select_resource_config(
         self,
@@ -7000,9 +7041,10 @@ class ConfigServiceClient:
             _page = _resolve_path(_response, ("results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_config_rules_evaluation(
         self,

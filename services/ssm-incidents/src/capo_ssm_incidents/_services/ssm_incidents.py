@@ -1100,9 +1100,10 @@ class SSMIncidentsClient:
             _page = _resolve_path(_response, ("resource_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_response_plan(
         self,
@@ -1281,9 +1282,10 @@ class SSMIncidentsClient:
             _page = _resolve_path(_response, ("findings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_incident_records(
         self,
@@ -1360,9 +1362,10 @@ class SSMIncidentsClient:
             _page = _resolve_path(_response, ("incident_record_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_related_items(
         self,
@@ -1439,9 +1442,10 @@ class SSMIncidentsClient:
             _page = _resolve_path(_response, ("related_items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_replication_sets(
         self,
@@ -1512,9 +1516,10 @@ class SSMIncidentsClient:
             _page = _resolve_path(_response, ("replication_set_arns",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_response_plans(
         self,
@@ -1585,9 +1590,10 @@ class SSMIncidentsClient:
             _page = _resolve_path(_response, ("response_plan_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -1737,9 +1743,10 @@ class SSMIncidentsClient:
             _page = _resolve_path(_response, ("event_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_resource_policy(
         self,

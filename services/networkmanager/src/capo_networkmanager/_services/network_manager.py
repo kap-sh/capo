@@ -3463,9 +3463,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("global_networks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def disassociate_connect_peer(
         self,
@@ -3993,9 +3994,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("connections",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_connect_peer(
         self,
@@ -4137,9 +4139,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("connect_peer_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_context_store(
         self,
@@ -4425,9 +4428,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("core_network_change_events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_core_network_change_set(
         self,
@@ -4514,9 +4518,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("core_network_changes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_core_network_policy(
         self,
@@ -4668,9 +4673,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("customer_gateway_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_devices(
         self,
@@ -4778,9 +4784,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("devices",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_direct_connect_gateway_attachment(
         self,
@@ -4923,9 +4930,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("link_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_links(
         self,
@@ -5039,9 +5047,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("links",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_network_resource_counts(
         self,
@@ -5132,9 +5141,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("network_resource_counts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_network_resource_relationships(
         self,
@@ -5276,9 +5286,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("relationships",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_network_resources(
         self,
@@ -5420,9 +5431,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("network_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_network_routes(
         self,
@@ -5591,9 +5603,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("network_routes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_network_scope(
         self,
@@ -5789,9 +5802,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("network_telemetry",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_resource_policy(
         self,
@@ -5988,9 +6002,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("sites",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_site_to_site_vpn_attachment(
         self,
@@ -6262,9 +6277,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("routes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_sse_connect_transit_gateway_attachment(
         self,
@@ -6417,9 +6433,10 @@ class NetworkManagerClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_transit_gateway_peering(
         self,
@@ -6560,9 +6577,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("transit_gateway_registrations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_transit_gateway_route_table_attachment(
         self,
@@ -6764,9 +6782,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("attachment_nat_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_attachment_routing_policy_associations(
         self,
@@ -6861,9 +6880,10 @@ class NetworkManagerClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_attachments(
         self,
@@ -6978,9 +6998,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("attachments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_connect_peers(
         self,
@@ -7077,9 +7098,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("connect_peers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_context_changes(
         self,
@@ -7166,9 +7188,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("context_changes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_contexts(
         self,
@@ -7250,9 +7273,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("contexts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_context_store_associations(
         self,
@@ -7334,9 +7358,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("context_store_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_context_stores(
         self,
@@ -7422,9 +7447,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("context_stores",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_core_network_dry_run_routes(
         self,
@@ -7641,9 +7667,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("network_routes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_core_network_policy_versions(
         self,
@@ -7725,9 +7752,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("core_network_policy_versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_core_network_prefix_list_associations(
         self,
@@ -7819,9 +7847,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("prefix_list_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_core_network_routing_information(
         self,
@@ -8003,9 +8032,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("core_network_routing_information",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_core_networks(
         self,
@@ -8082,9 +8112,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("core_networks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_network_scope_principals(
         self,
@@ -8181,9 +8212,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("network_scope_principals",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_network_scopes(
         self,
@@ -8265,9 +8297,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("network_scopes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_organization_service_access_status(
         self,
@@ -8428,9 +8461,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("peerings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_sse_connects(
         self,
@@ -8511,9 +8545,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("sse_connects",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_sse_connect_transit_gateway_attachments(
         self,
@@ -8608,9 +8643,10 @@ class NetworkManagerClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_sse_regions(
         self,
@@ -8697,9 +8733,10 @@ class NetworkManagerClient:
             _page = _resolve_path(_response, ("regions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,

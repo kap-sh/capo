@@ -493,9 +493,10 @@ class ElementalInferenceClient:
             _page = _resolve_path(_response, ("fixtures",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def tag_resource(
         self,
@@ -898,9 +899,10 @@ class ElementalInferenceClient:
             _page = _resolve_path(_response, ("dictionaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def export_dictionary_entries(
         self,
@@ -1304,9 +1306,10 @@ class ElementalInferenceClient:
             _page = _resolve_path(_response, ("feeds",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def associate_feed(
         self,
@@ -1711,9 +1714,10 @@ class ElementalInferenceClient:
             _page = _resolve_path(_response, ("schedule_actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_feed_policy(
         self,
@@ -2182,9 +2186,10 @@ class ElementalInferenceClient:
             _page = _resolve_path(_response, ("functions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_question_set(
         self,
@@ -2508,9 +2513,10 @@ class ElementalInferenceClient:
             _page = _resolve_path(_response, ("question_sets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_question_set_version(
         self,
@@ -2704,9 +2710,10 @@ class ElementalInferenceClient:
             _page = _resolve_path(_response, ("versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

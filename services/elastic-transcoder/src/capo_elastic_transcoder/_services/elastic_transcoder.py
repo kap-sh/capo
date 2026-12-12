@@ -699,9 +699,10 @@ class ElasticTranscoderClient:
             _page = _resolve_path(_response, ("jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_jobs_by_status(
         self,
@@ -779,9 +780,10 @@ class ElasticTranscoderClient:
             _page = _resolve_path(_response, ("jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_pipelines(
         self,
@@ -852,9 +854,10 @@ class ElasticTranscoderClient:
             _page = _resolve_path(_response, ("pipelines",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_presets(
         self,
@@ -925,9 +928,10 @@ class ElasticTranscoderClient:
             _page = _resolve_path(_response, ("presets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_page_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_page_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def read_job(
         self,

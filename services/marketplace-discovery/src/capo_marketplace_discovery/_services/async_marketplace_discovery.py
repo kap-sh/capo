@@ -519,9 +519,10 @@ class AsyncMarketplaceDiscoveryClient:
             _page = _resolve_path(_response, ("offer_terms",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_product(
         self,
@@ -719,9 +720,10 @@ class AsyncMarketplaceDiscoveryClient:
             _page = _resolve_path(_response, ("fulfillment_options",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_listing_attributes(
         self,
@@ -857,9 +859,10 @@ class AsyncMarketplaceDiscoveryClient:
             _page = _resolve_path(_response, ("listing_attributes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_purchase_options(
         self,
@@ -963,9 +966,10 @@ class AsyncMarketplaceDiscoveryClient:
             _page = _resolve_path(_response, ("purchase_options",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_facets(
         self,
@@ -1093,9 +1097,10 @@ class AsyncMarketplaceDiscoveryClient:
             _page = _resolve_path(_response, ("listing_facets",))
             for _k, _v in (_page or {}).items():
                 yield (_k, _v)
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_listings(
         self,
@@ -1233,9 +1238,10 @@ class AsyncMarketplaceDiscoveryClient:
             _page = _resolve_path(_response, ("listing_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

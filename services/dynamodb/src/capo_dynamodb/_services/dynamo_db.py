@@ -2967,9 +2967,10 @@ class DynamoDBClient:
             _page = _resolve_path(_response, ("bulk_operations_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_contributor_insights(
         self,
@@ -3050,9 +3051,10 @@ class DynamoDBClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_exports(
         self,
@@ -3133,9 +3135,10 @@ class DynamoDBClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_global_tables(
         self,
@@ -3275,9 +3278,10 @@ class DynamoDBClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tables(
         self,
@@ -3360,9 +3364,10 @@ class DynamoDBClient:
             _page = _resolve_path(_response, ("table_names",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("last_evaluated_table_name",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("last_evaluated_table_name",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_of_resource(
         self,
@@ -3812,9 +3817,10 @@ class DynamoDBClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("last_evaluated_key",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("last_evaluated_key",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def restore_table_from_backup(
         self,
@@ -4222,9 +4228,10 @@ class DynamoDBClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("last_evaluated_key",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("last_evaluated_key",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def search_vectors(
         self,

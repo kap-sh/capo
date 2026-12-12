@@ -1164,9 +1164,10 @@ class IoTSiteWiseClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def batch_get_asset_property_value(
         self,
@@ -1235,9 +1236,10 @@ class IoTSiteWiseClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def batch_get_asset_property_value_history(
         self,
@@ -1316,9 +1318,10 @@ class IoTSiteWiseClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def batch_put_asset_property_value(
         self,
@@ -5351,9 +5354,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("compute_node_execution_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_portal(
         self,
@@ -6176,9 +6180,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("rows",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_asset_property_aggregates(
         self,
@@ -6313,9 +6318,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("aggregated_values",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_asset_property_value(
         self,
@@ -6500,9 +6506,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_property_value_history",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_capture_data(
         self,
@@ -6735,9 +6742,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("interpolated_asset_property_values",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_query_results(
         self,
@@ -6828,9 +6836,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("rows",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_search_results(
         self,
@@ -6917,9 +6926,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("search_results",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     @contextmanager
     def invoke_assistant(
@@ -7115,9 +7125,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("access_policy_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_actions(
         self,
@@ -7215,9 +7226,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("action_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_applications(
         self,
@@ -7289,9 +7301,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("applications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_asset_model_composite_models(
         self,
@@ -7378,9 +7391,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_model_composite_model_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_asset_model_properties(
         self,
@@ -7477,9 +7491,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_model_property_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_asset_models(
         self,
@@ -7570,9 +7585,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_model_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_asset_properties(
         self,
@@ -7659,9 +7675,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_property_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_asset_relationships(
         self,
@@ -7743,9 +7760,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_relationship_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_assets(
         self,
@@ -7832,9 +7850,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_associated_assets(
         self,
@@ -7927,9 +7946,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_bulk_import_jobs(
         self,
@@ -8020,9 +8040,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_composition_relationships(
         self,
@@ -8099,9 +8120,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("composition_relationship_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_computation_model_data_binding_usages(
         self,
@@ -8177,9 +8199,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("data_binding_usage_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_computation_model_resolve_to_resources(
         self,
@@ -8258,9 +8281,10 @@ class IoTSiteWiseClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_computation_models(
         self,
@@ -8340,9 +8364,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("computation_model_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_dashboards(
         self,
@@ -8418,9 +8443,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("dashboard_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_dataset_data_segment_relationships(
         self,
@@ -8502,9 +8528,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("data_segment_relationship_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_dataset_data_segments(
         self,
@@ -8592,9 +8619,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("data_segments",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_dataset_export_jobs(
         self,
@@ -8690,9 +8718,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_datasets(
         self,
@@ -8789,9 +8818,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("dataset_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_enrichment_jobs(
         self,
@@ -8925,9 +8955,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_executions(
         self,
@@ -9031,9 +9062,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("execution_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_gateways(
         self,
@@ -9103,9 +9135,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("gateway_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_interface_relationships(
         self,
@@ -9182,9 +9215,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("interface_relationship_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_pipeline_executions(
         self,
@@ -9313,9 +9347,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("pipeline_execution_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_pipelines(
         self,
@@ -9401,9 +9436,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("pipeline_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_portals(
         self,
@@ -9473,9 +9509,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("portal_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_project_assets(
         self,
@@ -9553,9 +9590,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("asset_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_projects(
         self,
@@ -9631,9 +9669,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("project_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_queries(
         self,
@@ -9725,9 +9764,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("queries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_searches(
         self,
@@ -9829,9 +9869,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("search_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -9968,9 +10009,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("task_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_time_series(
         self,
@@ -10077,9 +10119,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("time_series_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_workspaces(
         self,
@@ -10150,9 +10193,10 @@ class IoTSiteWiseClient:
             _page = _resolve_path(_response, ("workspace_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_asset_model_interface_relationship(
         self,

@@ -1018,9 +1018,10 @@ class AsyncGroundStationClient:
             _page = _resolve_path(_response, ("config_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def reserve_contact(
         self,
@@ -1448,9 +1449,10 @@ class AsyncGroundStationClient:
             _page = _resolve_path(_response, ("contact_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_contact_version(
         self,
@@ -1642,9 +1644,10 @@ class AsyncGroundStationClient:
             _page = _resolve_path(_response, ("contact_versions_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_dataflow_endpoint_group(
         self,
@@ -1887,9 +1890,10 @@ class AsyncGroundStationClient:
             _page = _resolve_path(_response, ("dataflow_endpoint_group_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_dataflow_endpoint_group_v2(
         self,
@@ -2314,9 +2318,10 @@ class AsyncGroundStationClient:
             _page = _resolve_path(_response, ("ephemerides",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_ground_stations(
         self,
@@ -2403,9 +2408,10 @@ class AsyncGroundStationClient:
             _page = _resolve_path(_response, ("ground_station_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_antennas(
         self,
@@ -2489,9 +2495,10 @@ class AsyncGroundStationClient:
             _page = _resolve_path(_response, ("antenna_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_ground_station_reservations(
         self,
@@ -2595,9 +2602,10 @@ class AsyncGroundStationClient:
             _page = _resolve_path(_response, ("reservation_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def create_mission_profile(
         self,
@@ -2971,9 +2979,10 @@ class AsyncGroundStationClient:
             _page = _resolve_path(_response, ("mission_profile_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_satellite(
         self,
@@ -3102,9 +3111,10 @@ class AsyncGroundStationClient:
             _page = _resolve_path(_response, ("satellites",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def __aenter__(self) -> Self:
         return self

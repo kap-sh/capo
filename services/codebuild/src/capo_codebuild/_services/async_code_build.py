@@ -1930,9 +1930,10 @@ class AsyncCodeBuildClient:
             _page = _resolve_path(_response, ("code_coverages",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_test_cases(
         self,
@@ -2026,9 +2027,10 @@ class AsyncCodeBuildClient:
             _page = _resolve_path(_response, ("test_cases",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_report_group_trend(
         self,
@@ -2403,9 +2405,10 @@ class AsyncCodeBuildClient:
             _page = _resolve_path(_response, ("ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_build_batches_for_project(
         self,
@@ -2517,9 +2520,10 @@ class AsyncCodeBuildClient:
             _page = _resolve_path(_response, ("ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_builds(
         self,
@@ -2604,9 +2608,10 @@ class AsyncCodeBuildClient:
             _page = _resolve_path(_response, ("ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_builds_for_project(
         self,
@@ -2700,9 +2705,10 @@ class AsyncCodeBuildClient:
             _page = _resolve_path(_response, ("ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_command_executions_for_sandbox(
         self,
@@ -2827,9 +2833,10 @@ class AsyncCodeBuildClient:
             _page = _resolve_path(_response, ("command_executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_curated_environment_images(
         self, *, config_overrides: Optional[AsyncCodeBuildClientConfig] = None
@@ -2988,9 +2995,10 @@ class AsyncCodeBuildClient:
                 sort_by=sort_by,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_projects(
         self,
@@ -3089,9 +3097,10 @@ class AsyncCodeBuildClient:
             _page = _resolve_path(_response, ("projects",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_report_groups(
         self,
@@ -3192,9 +3201,10 @@ class AsyncCodeBuildClient:
             _page = _resolve_path(_response, ("report_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_reports(
         self,
@@ -3291,9 +3301,10 @@ class AsyncCodeBuildClient:
             _page = _resolve_path(_response, ("reports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_reports_for_report_group(
         self,
@@ -3397,9 +3408,10 @@ class AsyncCodeBuildClient:
             _page = _resolve_path(_response, ("reports",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_sandboxes(
         self,
@@ -3490,9 +3502,10 @@ class AsyncCodeBuildClient:
             _page = _resolve_path(_response, ("ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_sandboxes_for_project(
         self,
@@ -3606,9 +3619,10 @@ class AsyncCodeBuildClient:
             _page = _resolve_path(_response, ("ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_shared_projects(
         self,
@@ -3713,9 +3727,10 @@ class AsyncCodeBuildClient:
             _page = _resolve_path(_response, ("projects",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_shared_report_groups(
         self,
@@ -3816,9 +3831,10 @@ class AsyncCodeBuildClient:
             _page = _resolve_path(_response, ("report_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_source_credentials(
         self, *, config_overrides: Optional[AsyncCodeBuildClientConfig] = None

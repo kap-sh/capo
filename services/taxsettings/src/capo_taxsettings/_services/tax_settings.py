@@ -750,9 +750,10 @@ class TaxSettingsClient:
             _page = _resolve_path(_response, ("tax_registrations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tax_exemptions(
         self,
@@ -828,9 +829,10 @@ class TaxSettingsClient:
             _page = _resolve_path(_response, ("tax_exemption_details_map",))
             for _k, _v in (_page or {}).items():
                 yield (_k, _v)
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tax_registrations(
         self,
@@ -916,9 +918,10 @@ class TaxSettingsClient:
             _page = _resolve_path(_response, ("account_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_supplemental_tax_registration(
         self,

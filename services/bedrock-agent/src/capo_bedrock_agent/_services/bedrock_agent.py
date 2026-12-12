@@ -878,9 +878,10 @@ class BedrockAgentClient:
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_resource_policy(
         self,
@@ -1347,9 +1348,10 @@ class BedrockAgentClient:
             _page = _resolve_path(_response, ("action_group_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def update_agent_action_group(
         self,
@@ -1787,9 +1789,10 @@ class BedrockAgentClient:
             _page = _resolve_path(_response, ("agent_collaborator_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def update_agent_collaborator(
         self,
@@ -2219,9 +2222,10 @@ class BedrockAgentClient:
             _page = _resolve_path(_response, ("agent_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def prepare_agent(
         self,
@@ -2681,9 +2685,10 @@ class BedrockAgentClient:
             _page = _resolve_path(_response, ("agent_alias_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def update_agent_alias(
         self,
@@ -3072,9 +3077,10 @@ class BedrockAgentClient:
             _page = _resolve_path(_response, ("data_source_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def update_data_source(
         self,
@@ -3568,9 +3574,10 @@ class BedrockAgentClient:
             _page = _resolve_path(_response, ("flow_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def prepare_flow(
         self,
@@ -3956,9 +3963,10 @@ class BedrockAgentClient:
             _page = _resolve_path(_response, ("flow_alias_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_flow_version(
         self,
@@ -4239,9 +4247,10 @@ class BedrockAgentClient:
             _page = _resolve_path(_response, ("flow_version_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_ingestion_job(
         self,
@@ -4399,9 +4408,10 @@ class BedrockAgentClient:
             _page = _resolve_path(_response, ("ingestion_job_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def start_ingestion_job(
         self,
@@ -4804,9 +4814,10 @@ class BedrockAgentClient:
             _page = _resolve_path(_response, ("document_details",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def associate_agent_knowledge_base(
         self,
@@ -5295,9 +5306,10 @@ class BedrockAgentClient:
             _page = _resolve_path(_response, ("agent_knowledge_base_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_knowledge_bases(
         self,
@@ -5370,9 +5382,10 @@ class BedrockAgentClient:
             _page = _resolve_path(_response, ("knowledge_base_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def update_agent_knowledge_base(
         self,
@@ -5964,9 +5977,10 @@ class BedrockAgentClient:
             _page = _resolve_path(_response, ("prompt_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_prompt_version(
         self,
@@ -6441,9 +6455,10 @@ class BedrockAgentClient:
             _page = _resolve_path(_response, ("retrieval_instruction_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def create_retrieval_instruction_version(
         self,
@@ -6614,9 +6629,10 @@ class BedrockAgentClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -6967,9 +6983,10 @@ class BedrockAgentClient:
             _page = _resolve_path(_response, ("agent_version_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def __enter__(self) -> Self:
         return self

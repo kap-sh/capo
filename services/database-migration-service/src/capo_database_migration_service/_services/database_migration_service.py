@@ -2967,9 +2967,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_certificates(
         self,
@@ -3055,9 +3056,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_connections(
         self,
@@ -3143,9 +3145,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_test_connection_succeeds(
         self,
@@ -3377,9 +3380,10 @@ class DatabaseMigrationServiceClient:
             _page = _resolve_path(_response, ("data_migrations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_data_providers(
         self,
@@ -3467,9 +3471,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_endpoints(
         self,
@@ -3565,9 +3570,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_endpoint_deleted(
         self,
@@ -3714,9 +3720,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_endpoint_types(
         self,
@@ -3801,9 +3808,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_engine_versions(
         self,
@@ -3872,9 +3880,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_event_categories(
         self,
@@ -4065,9 +4074,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_event_subscriptions(
         self,
@@ -4157,9 +4167,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_extension_pack_associations(
         self,
@@ -4250,9 +4261,10 @@ class DatabaseMigrationServiceClient:
                 max_records=max_records,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_extension_pack_associated(
         self,
@@ -4406,9 +4418,10 @@ class DatabaseMigrationServiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_fleet_advisor_databases(
         self,
@@ -4492,9 +4505,10 @@ class DatabaseMigrationServiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_fleet_advisor_lsa_analysis(
         self,
@@ -4568,9 +4582,10 @@ class DatabaseMigrationServiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_fleet_advisor_schema_object_summary(
         self,
@@ -4655,9 +4670,10 @@ class DatabaseMigrationServiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_fleet_advisor_schemas(
         self,
@@ -4741,9 +4757,10 @@ class DatabaseMigrationServiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_instance_profiles(
         self,
@@ -4831,9 +4848,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_metadata_model(
         self,
@@ -4983,9 +5001,10 @@ class DatabaseMigrationServiceClient:
                 max_records=max_records,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_metadata_model_assessed(
         self,
@@ -5150,9 +5169,10 @@ class DatabaseMigrationServiceClient:
             _page = _resolve_path(_response, ("metadata_model_children",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_metadata_model_conversions(
         self,
@@ -5244,9 +5264,10 @@ class DatabaseMigrationServiceClient:
                 max_records=max_records,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_metadata_model_conversion_cancelled(
         self,
@@ -5483,9 +5504,10 @@ class DatabaseMigrationServiceClient:
             _page = _resolve_path(_response, ("requests",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_metadata_model_created(
         self,
@@ -5719,9 +5741,10 @@ class DatabaseMigrationServiceClient:
                 max_records=max_records,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_metadata_model_exported_as_script(
         self,
@@ -5885,9 +5908,10 @@ class DatabaseMigrationServiceClient:
                 max_records=max_records,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_metadata_model_exported_to_target(
         self,
@@ -6051,9 +6075,10 @@ class DatabaseMigrationServiceClient:
                 max_records=max_records,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_metadata_model_imported(
         self,
@@ -6211,9 +6236,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_orderable_replication_instances(
         self,
@@ -6288,9 +6314,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_pending_maintenance_actions(
         self,
@@ -6380,9 +6407,10 @@ class DatabaseMigrationServiceClient:
                 max_records=max_records,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_recommendation_limitations(
         self,
@@ -6467,9 +6495,10 @@ class DatabaseMigrationServiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_recommendations(
         self,
@@ -6554,9 +6583,10 @@ class DatabaseMigrationServiceClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_refresh_schemas_status(
         self,
@@ -6688,9 +6718,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_replication_instances(
         self,
@@ -6776,9 +6807,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_replication_instance_available(
         self,
@@ -7026,9 +7058,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_replications(
         self,
@@ -7108,9 +7141,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_replication_subnet_groups(
         self,
@@ -7196,9 +7230,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_replication_table_statistics(
         self,
@@ -7285,9 +7320,10 @@ class DatabaseMigrationServiceClient:
                 filters=filters,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_replication_task_assessment_results(
         self,
@@ -7379,9 +7415,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_replication_task_assessment_runs(
         self,
@@ -7461,9 +7498,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_replication_task_individual_assessments(
         self,
@@ -7544,9 +7582,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_replication_tasks(
         self,
@@ -7642,9 +7681,10 @@ class DatabaseMigrationServiceClient:
                 without_settings=without_settings,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def wait_until_replication_task_deleted(
         self,
@@ -8227,9 +8267,10 @@ class DatabaseMigrationServiceClient:
                 marker=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_table_statistics(
         self,
@@ -8323,9 +8364,10 @@ class DatabaseMigrationServiceClient:
                 filters=filters,
             )
             yield _response
-            _token = _resolve_path(_response, ("marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def export_metadata_model_assessment(
         self,

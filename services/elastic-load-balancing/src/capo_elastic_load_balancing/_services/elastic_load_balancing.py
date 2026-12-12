@@ -1573,9 +1573,10 @@ class ElasticLoadBalancingClient:
             _page = _resolve_path(_response, ("load_balancer_descriptions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_tags(
         self,

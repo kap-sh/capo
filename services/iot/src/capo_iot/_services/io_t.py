@@ -8339,9 +8339,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_buckets_aggregation(
         self,
@@ -9602,9 +9603,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("active_violations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_attached_policies(
         self,
@@ -9690,9 +9692,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_audit_findings(
         self,
@@ -9806,9 +9809,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("findings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_audit_mitigation_actions_executions(
         self,
@@ -9899,9 +9903,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("actions_executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_audit_mitigation_actions_tasks(
         self,
@@ -10004,9 +10009,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_audit_suppressions(
         self,
@@ -10102,9 +10108,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("suppressions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_audit_tasks(
         self,
@@ -10201,9 +10208,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_authorizers(
         self,
@@ -10291,9 +10299,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("authorizers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_billing_groups(
         self,
@@ -10378,9 +10387,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("billing_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_ca_certificates(
         self,
@@ -10468,9 +10478,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("certificates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_certificate_providers(
         self,
@@ -10607,9 +10618,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("certificates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_certificates_by_ca(
         self,
@@ -10697,9 +10709,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("certificates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_command_executions(
         self,
@@ -10822,9 +10835,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("command_executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_commands(
         self,
@@ -10920,9 +10934,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("commands",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_custom_metrics(
         self,
@@ -10992,9 +11007,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("metric_names",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_detect_mitigation_actions_executions(
         self,
@@ -11102,9 +11118,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("actions_executions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_detect_mitigation_actions_tasks(
         self,
@@ -11185,9 +11202,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("tasks",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_dimensions(
         self,
@@ -11257,9 +11275,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("dimension_names",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_domain_configurations(
         self,
@@ -11337,9 +11356,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("domain_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_fleet_metrics(
         self,
@@ -11411,9 +11431,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("fleet_metrics",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_indices(
         self,
@@ -11489,9 +11510,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("index_names",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_job_executions_for_job(
         self,
@@ -11582,9 +11604,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("execution_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_job_executions_for_thing(
         self,
@@ -11687,9 +11710,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("execution_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_jobs(
         self,
@@ -11800,9 +11824,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("jobs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_job_templates(
         self,
@@ -11876,9 +11901,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("job_templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_managed_job_templates(
         self,
@@ -11963,9 +11989,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("managed_job_templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_metric_values(
         self,
@@ -12073,9 +12100,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("metric_datum_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_mitigation_actions(
         self,
@@ -12157,9 +12185,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("action_identifiers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_ota_updates(
         self,
@@ -12241,9 +12270,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("ota_updates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_outgoing_certificates(
         self,
@@ -12325,9 +12355,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("outgoing_certificates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_packages(
         self,
@@ -12401,9 +12432,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("package_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_package_versions(
         self,
@@ -12493,9 +12525,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("package_version_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_policies(
         self,
@@ -12577,9 +12610,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_policy_principals(
         self,
@@ -12668,9 +12702,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("principals",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_policy_versions(
         self,
@@ -12811,9 +12846,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_principal_things(
         self,
@@ -12896,9 +12932,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("things",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_principal_things_v2(
         self,
@@ -12993,9 +13030,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("principal_thing_objects",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_provisioning_templates(
         self,
@@ -13066,9 +13104,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_provisioning_template_versions(
         self,
@@ -13146,9 +13185,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("versions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_related_resources_for_audit_finding(
         self,
@@ -13225,9 +13265,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("related_resources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_role_aliases(
         self,
@@ -13309,9 +13350,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("role_aliases",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_sbom_validation_results(
         self,
@@ -13407,9 +13449,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("validation_result_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_scheduled_audits(
         self,
@@ -13479,9 +13522,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("scheduled_audits",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_security_profiles(
         self,
@@ -13566,9 +13610,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("security_profile_identifiers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_security_profiles_for_target(
         self,
@@ -13651,9 +13696,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("security_profile_target_mappings",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_streams(
         self,
@@ -13735,9 +13781,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("streams",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_tags_for_resource(
         self,
@@ -13808,9 +13855,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_targets_for_policy(
         self,
@@ -13890,9 +13938,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("targets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_marker",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_marker",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_targets_for_security_profile(
         self,
@@ -13969,9 +14018,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("security_profile_targets",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_thing_groups(
         self,
@@ -14072,9 +14122,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("thing_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_thing_groups_for_thing(
         self,
@@ -14155,9 +14206,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("thing_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_thing_principals(
         self,
@@ -14240,9 +14292,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("principals",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_thing_principals_v2(
         self,
@@ -14337,9 +14390,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("thing_principal_objects",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_thing_registration_task_reports(
         self,
@@ -14425,9 +14479,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("resource_links",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_thing_registration_tasks(
         self,
@@ -14508,9 +14563,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("task_ids",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_things(
         self,
@@ -14622,9 +14678,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("things",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_things_in_billing_group(
         self,
@@ -14705,9 +14762,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("things",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_things_in_thing_group(
         self,
@@ -14794,9 +14852,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("things",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_thing_types(
         self,
@@ -14882,9 +14941,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("thing_types",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_topic_rule_destinations(
         self,
@@ -14959,9 +15019,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("destination_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_topic_rules(
         self,
@@ -15048,9 +15109,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_v2_logging_levels(
         self,
@@ -15131,9 +15193,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("log_target_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_violation_events(
         self,
@@ -15264,9 +15327,10 @@ class IoTClient:
             _page = _resolve_path(_response, ("violation_events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def put_verification_state_on_violation(
         self,

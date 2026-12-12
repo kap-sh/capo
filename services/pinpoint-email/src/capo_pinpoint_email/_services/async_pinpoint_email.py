@@ -1082,9 +1082,10 @@ class AsyncPinpointEmailClient:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_deliverability_dashboard_options(
         self, *, config_overrides: Optional[AsyncPinpointEmailClientConfig] = None
@@ -1392,9 +1393,10 @@ class AsyncPinpointEmailClient:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_dedicated_ip_pools(
         self,
@@ -1462,9 +1464,10 @@ class AsyncPinpointEmailClient:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_deliverability_test_reports(
         self,
@@ -1533,9 +1536,10 @@ class AsyncPinpointEmailClient:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_domain_deliverability_campaigns(
         self,
@@ -1620,9 +1624,10 @@ class AsyncPinpointEmailClient:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_email_identities(
         self,
@@ -1690,9 +1695,10 @@ class AsyncPinpointEmailClient:
                 page_size=page_size,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,

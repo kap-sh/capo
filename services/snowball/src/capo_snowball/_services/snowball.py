@@ -1016,9 +1016,10 @@ class SnowballClient:
             _page = _resolve_path(_response, ("addresses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_cluster(
         self,
@@ -1530,9 +1531,10 @@ class SnowballClient:
             _page = _resolve_path(_response, ("job_list_entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_clusters(
         self,
@@ -1611,9 +1613,10 @@ class SnowballClient:
             _page = _resolve_path(_response, ("cluster_list_entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_compatible_images(
         self,
@@ -1693,9 +1696,10 @@ class SnowballClient:
             _page = _resolve_path(_response, ("compatible_images",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_jobs(
         self,
@@ -1772,9 +1776,10 @@ class SnowballClient:
             _page = _resolve_path(_response, ("job_list_entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_long_term_pricing(
         self,
@@ -1854,9 +1859,10 @@ class SnowballClient:
             _page = _resolve_path(_response, ("long_term_pricing_entries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_pickup_locations(
         self,
@@ -1939,9 +1945,10 @@ class SnowballClient:
                 next_token=_token,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_service_versions(
         self,

@@ -2540,9 +2540,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("configuration_templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_deliveries(
         self,
@@ -2626,9 +2627,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("deliveries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_delivery_destinations(
         self,
@@ -2714,9 +2716,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("delivery_destinations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_delivery_sources(
         self,
@@ -2800,9 +2803,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("delivery_sources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_destinations(
         self,
@@ -2885,9 +2889,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("destinations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_export_tasks(
         self,
@@ -3328,9 +3333,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("log_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_log_streams(
         self,
@@ -3446,9 +3452,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("log_streams",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_lookup_tables(
         self,
@@ -3622,9 +3629,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("metric_filters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def describe_queries(
         self,
@@ -3906,9 +3914,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("subscription_filters",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def disassociate_kms_key(
         self,
@@ -4170,9 +4179,10 @@ class CloudWatchLogsClient:
                 unmask=unmask,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_data_protection_policy(
         self,
@@ -4633,9 +4643,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("events",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_forward_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_forward_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_log_fields(
         self,
@@ -5120,9 +5131,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("trigger_history",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def get_storage_tier_policy(
         self, *, config_overrides: Optional[CloudWatchLogsClientConfig] = None
@@ -5340,9 +5352,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("aggregate_log_group_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_anomalies(
         self,
@@ -5436,9 +5449,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("anomalies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_integrations(
         self,
@@ -5584,9 +5598,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("anomaly_detectors",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_log_groups(
         self,
@@ -5757,9 +5772,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("log_group_identifiers",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_scheduled_queries(
         self,
@@ -5853,9 +5869,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("scheduled_queries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_sources_for_s3_table_integration(
         self,
@@ -5936,9 +5953,10 @@ class CloudWatchLogsClient:
             _page = _resolve_path(_response, ("sources",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     def list_syslog_configurations(
         self,

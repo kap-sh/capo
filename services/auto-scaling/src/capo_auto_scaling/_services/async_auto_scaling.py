@@ -2091,9 +2091,10 @@ class AsyncAutoScalingClient:
             _page = _resolve_path(_response, ("auto_scaling_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def wait_until_group_exists(
         self,
@@ -2420,9 +2421,10 @@ class AsyncAutoScalingClient:
             _page = _resolve_path(_response, ("auto_scaling_instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_auto_scaling_notification_types(
         self, *, config_overrides: Optional[AsyncAutoScalingClientConfig] = None
@@ -2553,9 +2555,10 @@ class AsyncAutoScalingClient:
                 max_records=max_records,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_launch_configurations(
         self,
@@ -2641,9 +2644,10 @@ class AsyncAutoScalingClient:
             _page = _resolve_path(_response, ("launch_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_lifecycle_hooks(
         self,
@@ -2830,9 +2834,10 @@ class AsyncAutoScalingClient:
                 max_records=max_records,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_load_balancer_target_groups(
         self,
@@ -2916,9 +2921,10 @@ class AsyncAutoScalingClient:
                 max_records=max_records,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_metric_collection_types(
         self, *, config_overrides: Optional[AsyncAutoScalingClientConfig] = None
@@ -3057,9 +3063,10 @@ class AsyncAutoScalingClient:
             _page = _resolve_path(_response, ("notification_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_policies(
         self,
@@ -3176,9 +3183,10 @@ class AsyncAutoScalingClient:
             _page = _resolve_path(_response, ("scaling_policies",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_scaling_activities(
         self,
@@ -3300,9 +3308,10 @@ class AsyncAutoScalingClient:
             _page = _resolve_path(_response, ("activities",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_scaling_process_types(
         self, *, config_overrides: Optional[AsyncAutoScalingClientConfig] = None
@@ -3471,9 +3480,10 @@ class AsyncAutoScalingClient:
             _page = _resolve_path(_response, ("scheduled_update_group_actions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_tags(
         self,
@@ -3563,9 +3573,10 @@ class AsyncAutoScalingClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_termination_policy_types(
         self, *, config_overrides: Optional[AsyncAutoScalingClientConfig] = None
@@ -3702,9 +3713,10 @@ class AsyncAutoScalingClient:
                 max_records=max_records,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def describe_warm_pool(
         self,
@@ -3785,9 +3797,10 @@ class AsyncAutoScalingClient:
             _page = _resolve_path(_response, ("instances",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def detach_instances(
         self,

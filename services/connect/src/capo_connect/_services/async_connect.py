@@ -12290,9 +12290,10 @@ class AsyncConnectClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_attached_file(
         self,
@@ -12621,9 +12622,10 @@ class AsyncConnectClient:
                 sort_criteria=sort_criteria,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_current_user_data(
         self,
@@ -12705,9 +12707,10 @@ class AsyncConnectClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_effective_hours_of_operations(
         self,
@@ -13046,9 +13049,10 @@ class AsyncConnectClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_metric_data_v2(
         self,
@@ -13161,9 +13165,10 @@ class AsyncConnectClient:
                 max_results=max_results,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def get_prompt_file(
         self,
@@ -13599,9 +13604,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("agent_status_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_analytics_data_associations(
         self,
@@ -13802,9 +13808,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("origins",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_associated_contacts(
         self,
@@ -13946,9 +13953,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("attached_files_configurations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_authentication_profiles(
         self,
@@ -14027,9 +14035,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("authentication_profile_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_bots(
         self,
@@ -14112,9 +14121,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("lex_bots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_child_hours_of_operations(
         self,
@@ -14200,9 +14210,10 @@ class AsyncConnectClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_contact_evaluations(
         self,
@@ -14279,9 +14290,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("evaluation_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_contact_flow_aliases(
         self,
@@ -14366,9 +14378,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("contact_flow_alias_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_contact_flow_module_aliases(
         self,
@@ -14455,9 +14468,10 @@ class AsyncConnectClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_contact_flow_modules(
         self,
@@ -14547,9 +14561,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("contact_flow_modules_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_contact_flow_module_versions(
         self,
@@ -14636,9 +14651,10 @@ class AsyncConnectClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_contact_flows(
         self,
@@ -14727,9 +14743,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("contact_flow_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_contact_flow_versions(
         self,
@@ -14814,9 +14831,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("contact_flow_version_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_contact_references(
         self,
@@ -14899,9 +14917,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("reference_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_table_attributes(
         self,
@@ -14992,9 +15011,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("attributes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_table_primary_values(
         self,
@@ -15095,9 +15115,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("primary_values_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_tables(
         self,
@@ -15177,9 +15198,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("data_table_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_data_table_values(
         self,
@@ -15282,9 +15304,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("values",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_default_vocabularies(
         self,
@@ -15376,9 +15399,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("default_vocabulary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_entity_security_profiles(
         self,
@@ -15467,9 +15491,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("security_profiles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_evaluation_form_ai_versions(
         self,
@@ -15552,9 +15577,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("ai_version_summaries",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_evaluation_forms(
         self,
@@ -15634,9 +15660,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("evaluation_form_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_evaluation_form_versions(
         self,
@@ -15719,9 +15746,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("evaluation_form_version_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_extraction_definitions(
         self,
@@ -15800,9 +15828,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("extraction_definition_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_flow_associations(
         self,
@@ -15892,9 +15921,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("flow_association_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_hours_of_operation_overrides(
         self,
@@ -15978,9 +16008,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("hours_of_operation_override_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_hours_of_operations(
         self,
@@ -16059,9 +16090,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("hours_of_operation_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_instance_attributes(
         self,
@@ -16140,9 +16172,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("attributes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_instances(
         self,
@@ -16220,9 +16253,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("instance_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_instance_storage_configs(
         self,
@@ -16306,9 +16340,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("storage_configs",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_integration_associations(
         self,
@@ -16402,9 +16437,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("integration_association_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_lambda_functions(
         self,
@@ -16485,9 +16521,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("lambda_functions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_lex_bots(
         self,
@@ -16566,9 +16603,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("lex_bots",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_metrics(
         self,
@@ -16654,9 +16692,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("metric_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_notifications(
         self,
@@ -16814,9 +16853,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("phone_number_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_phone_numbers_v2(
         self,
@@ -16935,9 +16975,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("list_phone_numbers_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_predefined_attributes(
         self,
@@ -17016,9 +17057,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("predefined_attribute_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_prompts(
         self,
@@ -17097,9 +17139,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("prompt_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_queue_email_addresses(
         self,
@@ -17245,9 +17288,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("quick_connect_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_queues(
         self,
@@ -17332,9 +17376,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("queue_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_quick_connects(
         self,
@@ -17423,9 +17468,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("quick_connect_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_realtime_contact_analysis_segments_v2(
         self,
@@ -17532,9 +17578,10 @@ class AsyncConnectClient:
                 list_filter=list_filter,
             )
             yield _response
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_replication_findings(
         self,
@@ -17622,9 +17669,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("replication_findings_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_routing_profile_manual_assignment_queues(
         self,
@@ -17712,9 +17760,10 @@ class AsyncConnectClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_routing_profile_queues(
         self,
@@ -17800,9 +17849,10 @@ class AsyncConnectClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_routing_profiles(
         self,
@@ -17883,9 +17933,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("routing_profile_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_rules(
         self,
@@ -17984,9 +18035,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("rule_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_security_keys(
         self,
@@ -18065,9 +18117,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("security_keys",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_security_profile_ai_agents(
         self,
@@ -18151,9 +18204,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("allowed_ai_agents",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_security_profile_applications(
         self,
@@ -18237,9 +18291,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("applications",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_security_profile_flow_modules(
         self,
@@ -18323,9 +18378,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("allowed_flow_modules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_security_profile_permissions(
         self,
@@ -18409,9 +18465,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("permissions",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_security_profiles(
         self,
@@ -18490,9 +18547,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("security_profile_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_tags_for_resource(
         self,
@@ -18641,9 +18699,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("task_templates",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_test_case_execution_records(
         self,
@@ -18881,9 +18940,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("test_case_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_traffic_distribution_groups(
         self,
@@ -18967,9 +19027,10 @@ class AsyncConnectClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_traffic_distribution_group_users(
         self,
@@ -19050,9 +19111,10 @@ class AsyncConnectClient:
             )
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_use_cases(
         self,
@@ -19135,9 +19197,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("use_case_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_user_hierarchy_groups(
         self,
@@ -19216,9 +19279,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("user_hierarchy_group_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_user_notifications(
         self,
@@ -19364,9 +19428,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("user_proficiency_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_users(
         self,
@@ -19445,9 +19510,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("user_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_views(
         self,
@@ -19545,9 +19611,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("views_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_view_versions(
         self,
@@ -19646,9 +19713,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("view_version_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_workspace_media(
         self,
@@ -19787,9 +19855,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("workspace_page_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def list_workspaces(
         self,
@@ -19869,9 +19938,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("workspace_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def monitor_contact(
         self,
@@ -20414,9 +20484,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("agent_statuses",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_available_phone_numbers(
         self,
@@ -20525,9 +20596,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("available_numbers_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_contact_evaluations(
         self,
@@ -20696,9 +20768,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("contact_flow_modules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_contact_flows(
         self,
@@ -20797,9 +20870,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("contact_flows",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_contacts(
         self,
@@ -20924,9 +20998,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("contacts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_data_tables(
         self,
@@ -21025,9 +21100,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("data_tables",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_email_addresses(
         self,
@@ -21276,9 +21352,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("hours_of_operation_overrides",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_hours_of_operations(
         self,
@@ -21377,9 +21454,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("hours_of_operations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_metrics(
         self,
@@ -21479,9 +21557,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("metrics",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_notifications(
         self,
@@ -21641,9 +21720,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("predefined_attributes",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_prompts(
         self,
@@ -21742,9 +21822,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("prompts",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_queues(
         self,
@@ -21843,9 +21924,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("queues",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_quick_connects(
         self,
@@ -21946,9 +22028,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("quick_connects",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_resource_tags(
         self,
@@ -22048,9 +22131,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_routing_profiles(
         self,
@@ -22149,9 +22233,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("routing_profiles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_rules(
         self,
@@ -22257,9 +22342,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("rules",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_security_profiles(
         self,
@@ -22358,9 +22444,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("security_profiles",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_test_cases(
         self,
@@ -22470,9 +22557,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("test_cases",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_user_hierarchy_groups(
         self,
@@ -22571,9 +22659,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("user_hierarchy_groups",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_users(
         self,
@@ -22679,9 +22768,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("users",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_views(
         self,
@@ -22789,9 +22879,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("views",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_vocabularies(
         self,
@@ -22899,9 +22990,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("vocabulary_summary_list",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_workspace_associations(
         self,
@@ -23001,9 +23093,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("workspace_associations",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def search_workspaces(
         self,
@@ -23103,9 +23196,10 @@ class AsyncConnectClient:
             _page = _resolve_path(_response, ("workspaces",))
             for _item in _page or []:
                 yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
                 break
+            _token = _next_token
 
     async def send_chat_integration_event(
         self,
