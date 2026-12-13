@@ -39,7 +39,7 @@ from capo_route53_recovery_control_config.errors import (
 
 
 def handle_error(response: zapros.Response) -> Never:
-    data = json.loads(response.read())
+    data = json.loads(response.read() or b"{}")
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":

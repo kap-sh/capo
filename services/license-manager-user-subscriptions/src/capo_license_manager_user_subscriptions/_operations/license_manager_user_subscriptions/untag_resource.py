@@ -35,7 +35,7 @@ from capo_license_manager_user_subscriptions.errors import (
 
 
 def handle_error(response: zapros.Response) -> Never:
-    data = json.loads(response.read())
+    data = json.loads(response.read() or b"{}")
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
