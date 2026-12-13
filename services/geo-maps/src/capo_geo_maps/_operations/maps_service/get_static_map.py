@@ -210,7 +210,20 @@ def build_request(
     if "width" in input_:
         params.append(("width", str(input_["width"])))
     if "zoom" in input_:
-        params.append(("zoom", str(input_["zoom"])))
+        params.append(
+            (
+                "zoom",
+                (
+                    "NaN"
+                    if input_["zoom"] != input_["zoom"]
+                    else "Infinity"
+                    if input_["zoom"] == float("inf")
+                    else "-Infinity"
+                    if input_["zoom"] == float("-inf")
+                    else str(input_["zoom"])
+                ),
+            )
+        )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = b""
     signer = (
