@@ -667,7 +667,7 @@ class MigrationHubStrategyClient:
         _token = next_token
         while True:
             _response = self.get_server_details(
-                server_id,
+                server_id=server_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

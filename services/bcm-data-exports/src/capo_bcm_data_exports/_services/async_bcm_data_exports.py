@@ -370,7 +370,7 @@ class AsyncBCMDataExportsClient:
         _token = next_token
         while True:
             _response = await self.list_executions(
-                export_arn,
+                export_arn=export_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

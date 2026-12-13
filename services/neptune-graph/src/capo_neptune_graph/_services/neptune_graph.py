@@ -955,7 +955,7 @@ class NeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_graph(  # noqa: F841
-                    graph_identifier, config_overrides=config_overrides
+                    graph_identifier=graph_identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1014,7 +1014,7 @@ class NeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_graph(  # noqa: F841
-                    graph_identifier, config_overrides=config_overrides
+                    graph_identifier=graph_identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1066,7 +1066,7 @@ class NeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_graph(  # noqa: F841
-                    graph_identifier, config_overrides=config_overrides
+                    graph_identifier=graph_identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1668,7 +1668,9 @@ class NeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_private_graph_endpoint(  # noqa: F841
-                    graph_identifier, vpc_id, config_overrides=config_overrides
+                    graph_identifier=graph_identifier,
+                    vpc_id=vpc_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1731,7 +1733,9 @@ class NeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_private_graph_endpoint(  # noqa: F841
-                    graph_identifier, vpc_id, config_overrides=config_overrides
+                    graph_identifier=graph_identifier,
+                    vpc_id=vpc_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1832,7 +1836,7 @@ class NeptuneGraphClient:
         _token = next_token
         while True:
             _response = self.list_private_graph_endpoints(
-                graph_identifier,
+                graph_identifier=graph_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2023,7 +2027,8 @@ class NeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_graph_snapshot(  # noqa: F841
-                    snapshot_identifier, config_overrides=config_overrides
+                    snapshot_identifier=snapshot_identifier,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2082,7 +2087,8 @@ class NeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_graph_snapshot(  # noqa: F841
-                    snapshot_identifier, config_overrides=config_overrides
+                    snapshot_identifier=snapshot_identifier,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2495,7 +2501,7 @@ class NeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_export_task(  # noqa: F841
-                    task_identifier, config_overrides=config_overrides
+                    task_identifier=task_identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2561,7 +2567,7 @@ class NeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_export_task(  # noqa: F841
-                    task_identifier, config_overrides=config_overrides
+                    task_identifier=task_identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2665,7 +2671,7 @@ class NeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_import_task(  # noqa: F841
-                    task_identifier, config_overrides=config_overrides
+                    task_identifier=task_identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2738,7 +2744,7 @@ class NeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_import_task(  # noqa: F841
-                    task_identifier, config_overrides=config_overrides
+                    task_identifier=task_identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e

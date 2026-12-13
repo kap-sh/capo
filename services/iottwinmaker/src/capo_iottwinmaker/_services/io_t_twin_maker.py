@@ -1175,8 +1175,8 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.execute_query(
-                workspace_id,
-                query_statement,
+                workspace_id=workspace_id,
+                query_statement=query_statement,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1496,8 +1496,8 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.get_property_value(
-                selected_properties,
-                workspace_id,
+                selected_properties=selected_properties,
+                workspace_id=workspace_id,
                 config_overrides=config_overrides,
                 component_name=component_name,
                 component_path=component_path,
@@ -1663,8 +1663,8 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.get_property_value_history(
-                workspace_id,
-                selected_properties,
+                workspace_id=workspace_id,
+                selected_properties=selected_properties,
                 config_overrides=config_overrides,
                 entity_id=entity_id,
                 component_name=component_name,
@@ -1922,8 +1922,8 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.list_components(
-                workspace_id,
-                entity_id,
+                workspace_id=workspace_id,
+                entity_id=entity_id,
                 config_overrides=config_overrides,
                 component_path=component_path,
                 max_results=max_results,
@@ -2011,7 +2011,7 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.list_component_types(
-                workspace_id,
+                workspace_id=workspace_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 next_token=_token,
@@ -2101,7 +2101,7 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.list_entities(
-                workspace_id,
+                workspace_id=workspace_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
@@ -2193,8 +2193,8 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.list_metadata_transfer_jobs(
-                source_type,
-                destination_type,
+                source_type=source_type,
+                destination_type=destination_type,
                 config_overrides=config_overrides,
                 filters=filters,
                 next_token=_token,
@@ -2292,8 +2292,8 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.list_properties(
-                workspace_id,
-                entity_id,
+                workspace_id=workspace_id,
+                entity_id=entity_id,
                 config_overrides=config_overrides,
                 component_name=component_name,
                 component_path=component_path,
@@ -2373,7 +2373,7 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.list_scenes(
-                workspace_id,
+                workspace_id=workspace_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2454,7 +2454,7 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.list_sync_jobs(
-                workspace_id,
+                workspace_id=workspace_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2548,8 +2548,8 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.list_sync_resources(
-                workspace_id,
-                sync_source,
+                workspace_id=workspace_id,
+                sync_source=sync_source,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,

@@ -1031,7 +1031,7 @@ class AsyncServiceCatalogAppRegistryClient:
         _token = next_token
         while True:
             _response = await self.list_associated_attribute_groups(
-                application,
+                application=application,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1119,7 +1119,7 @@ class AsyncServiceCatalogAppRegistryClient:
         _token = next_token
         while True:
             _response = await self.list_associated_resources(
-                application,
+                application=application,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1288,7 +1288,7 @@ class AsyncServiceCatalogAppRegistryClient:
         _token = next_token
         while True:
             _response = await self.list_attribute_groups_for_application(
-                application,
+                application=application,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

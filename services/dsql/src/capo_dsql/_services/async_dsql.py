@@ -580,7 +580,7 @@ class AsyncDSQLClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_cluster(  # noqa: F841
-                    identifier,
+                    identifier=identifier,
                     config_overrides=config_overrides,
                     include_deleted=include_deleted,
                 )
@@ -633,7 +633,7 @@ class AsyncDSQLClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_cluster(  # noqa: F841
-                    identifier,
+                    identifier=identifier,
                     config_overrides=config_overrides,
                     include_deleted=include_deleted,
                 )
@@ -1282,8 +1282,8 @@ class AsyncDSQLClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_stream(  # noqa: F841
-                    cluster_identifier,
-                    stream_identifier,
+                    cluster_identifier=cluster_identifier,
+                    stream_identifier=stream_identifier,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -1331,8 +1331,8 @@ class AsyncDSQLClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_stream(  # noqa: F841
-                    cluster_identifier,
-                    stream_identifier,
+                    cluster_identifier=cluster_identifier,
+                    stream_identifier=stream_identifier,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -1480,7 +1480,7 @@ class AsyncDSQLClient:
         _token = next_token
         while True:
             _response = await self.list_streams(
-                cluster_identifier,
+                cluster_identifier=cluster_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

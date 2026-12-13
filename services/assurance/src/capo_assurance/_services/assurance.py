@@ -2765,8 +2765,8 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.get_chat_messages(
-                environment_arn,
-                session_id,
+                environment_arn=environment_arn,
+                session_id=session_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3579,9 +3579,9 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.get_resource_activities_query_results(
-                environment_arn,
-                project,
-                query_id,
+                environment_arn=environment_arn,
+                project=project,
+                query_id=query_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3767,12 +3767,12 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_assessment_annotations(
-                environment_arn,
-                project,
-                framework,
-                framework_version,
-                control_id,
-                assessment_id,
+                environment_arn=environment_arn,
+                project=project,
+                framework=framework,
+                framework_version=framework_version,
+                control_id=control_id,
+                assessment_id=assessment_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3883,12 +3883,12 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_assessment_journal_records(
-                environment_arn,
-                project,
-                framework,
-                framework_version,
-                control_id,
-                assessment_id,
+                environment_arn=environment_arn,
+                project=project,
+                framework=framework,
+                framework_version=framework_version,
+                control_id=control_id,
+                assessment_id=assessment_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4046,10 +4046,10 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_assessment_outcomes(
-                environment_arn,
-                project,
-                framework,
-                framework_version,
+                environment_arn=environment_arn,
+                project=project,
+                framework=framework,
+                framework_version=framework_version,
                 config_overrides=config_overrides,
                 control_id=control_id,
                 resource_identifier=resource_identifier,
@@ -4160,8 +4160,8 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_assessments(
-                environment_arn,
-                project,
+                environment_arn=environment_arn,
+                project=project,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
@@ -4253,7 +4253,7 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_chat_sessions(
-                environment_arn,
+                environment_arn=environment_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4369,11 +4369,11 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_comments(
-                environment_arn,
-                project,
-                framework,
-                framework_version,
-                control_id,
+                environment_arn=environment_arn,
+                project=project,
+                framework=framework,
+                framework_version=framework_version,
+                control_id=control_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
@@ -4515,7 +4515,7 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_connection_items(
-                environment_arn,
+                environment_arn=environment_arn,
                 config_overrides=config_overrides,
                 connection_id=connection_id,
                 provider_config=provider_config,
@@ -4617,9 +4617,9 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_control_groups(
-                environment_arn,
-                framework,
-                framework_version,
+                environment_arn=environment_arn,
+                framework=framework,
+                framework_version=framework_version,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4729,10 +4729,10 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_control_resources(
-                environment_arn,
-                framework,
-                framework_version,
-                control_id,
+                environment_arn=environment_arn,
+                framework=framework,
+                framework_version=framework_version,
+                control_id=control_id,
                 config_overrides=config_overrides,
                 project=project,
                 max_results=max_results,
@@ -4836,10 +4836,10 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_controls(
-                environment_arn,
-                framework,
-                framework_version,
-                control_group_id,
+                environment_arn=environment_arn,
+                framework=framework,
+                framework_version=framework_version,
+                control_group_id=control_group_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4940,7 +4940,7 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_discovered_resources(
-                environment_arn,
+                environment_arn=environment_arn,
                 config_overrides=config_overrides,
                 project=project,
                 account_id=account_id,
@@ -5047,7 +5047,7 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_enabled_frameworks(
-                environment_arn,
+                environment_arn=environment_arn,
                 config_overrides=config_overrides,
                 project=project,
                 filters=filters,
@@ -5153,7 +5153,7 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_environment_connections(
-                environment_arn,
+                environment_arn=environment_arn,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
@@ -5350,8 +5350,8 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_evidence(
-                environment_arn,
-                project,
+                environment_arn=environment_arn,
+                project=project,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5455,10 +5455,10 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_evidence_annotations(
-                environment_arn,
-                project,
-                evidence_id,
-                evidence_version,
+                environment_arn=environment_arn,
+                project=project,
+                evidence_id=evidence_id,
+                evidence_version=evidence_version,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5554,7 +5554,7 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_frameworks(
-                environment_arn,
+                environment_arn=environment_arn,
                 config_overrides=config_overrides,
                 type=type,
                 max_results=max_results,
@@ -5749,7 +5749,7 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_outbound_invitations(
-                environment_arn,
+                environment_arn=environment_arn,
                 config_overrides=config_overrides,
                 status=status,
                 max_results=max_results,
@@ -5841,7 +5841,7 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_permission_set_assignments(
-                environment_arn,
+                environment_arn=environment_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5932,7 +5932,7 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_permission_sets(
-                environment_arn,
+                environment_arn=environment_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6023,7 +6023,7 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_projects(
-                environment_arn,
+                environment_arn=environment_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6199,12 +6199,12 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_task_history(
-                environment_arn,
-                project,
-                framework,
-                framework_version,
-                control_id,
-                task_id,
+                environment_arn=environment_arn,
+                project=project,
+                framework=framework,
+                framework_version=framework_version,
+                control_id=control_id,
+                task_id=task_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6308,8 +6308,8 @@ class AssuranceClient:
         _token = next_token
         while True:
             _response = self.list_tasks(
-                environment_arn,
-                project,
+                environment_arn=environment_arn,
+                project=project,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,

@@ -814,7 +814,7 @@ class SQSClient:
         _token = next_token
         while True:
             _response = self.list_dead_letter_source_queues(
-                queue_url,
+                queue_url=queue_url,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

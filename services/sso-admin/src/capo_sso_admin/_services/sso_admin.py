@@ -2456,7 +2456,7 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_account_assignment_creation_status(
-                instance_arn,
+                instance_arn=instance_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2547,7 +2547,7 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_account_assignment_deletion_status(
-                instance_arn,
+                instance_arn=instance_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2637,9 +2637,9 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_account_assignments(
-                instance_arn,
-                account_id,
-                permission_set_arn,
+                instance_arn=instance_arn,
+                account_id=account_id,
+                permission_set_arn=permission_set_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2737,9 +2737,9 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_account_assignments_for_principal(
-                instance_arn,
-                principal_id,
-                principal_type,
+                instance_arn=instance_arn,
+                principal_id=principal_id,
+                principal_type=principal_type,
                 config_overrides=config_overrides,
                 filter=filter,
                 next_token=_token,
@@ -2835,8 +2835,8 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_accounts_for_provisioned_permission_set(
-                instance_arn,
-                permission_set_arn,
+                instance_arn=instance_arn,
+                permission_set_arn=permission_set_arn,
                 config_overrides=config_overrides,
                 provisioning_status=provisioning_status,
                 max_results=max_results,
@@ -2918,7 +2918,7 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_application_assignments(
-                application_arn,
+                application_arn=application_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3016,9 +3016,9 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_application_assignments_for_principal(
-                instance_arn,
-                principal_id,
-                principal_type,
+                instance_arn=instance_arn,
+                principal_id=principal_id,
+                principal_type=principal_type,
                 config_overrides=config_overrides,
                 filter=filter,
                 next_token=_token,
@@ -3182,7 +3182,7 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_applications(
-                instance_arn,
+                instance_arn=instance_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3269,8 +3269,8 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_customer_managed_policy_references_in_permission_set(
-                instance_arn,
-                permission_set_arn,
+                instance_arn=instance_arn,
+                permission_set_arn=permission_set_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3435,8 +3435,8 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_managed_policies_in_permission_set(
-                instance_arn,
-                permission_set_arn,
+                instance_arn=instance_arn,
+                permission_set_arn=permission_set_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3526,7 +3526,7 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_permission_set_provisioning_status(
-                instance_arn,
+                instance_arn=instance_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3610,7 +3610,7 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_permission_sets(
-                instance_arn,
+                instance_arn=instance_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3704,8 +3704,8 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_permission_sets_provisioned_to_account(
-                instance_arn,
-                account_id,
+                instance_arn=instance_arn,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 provisioning_status=provisioning_status,
                 max_results=max_results,
@@ -3786,7 +3786,7 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_regions(
-                instance_arn,
+                instance_arn=instance_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3867,7 +3867,7 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 instance_arn=instance_arn,
                 next_token=_token,
@@ -3947,7 +3947,7 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_trusted_token_issuers(
-                instance_arn,
+                instance_arn=instance_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4967,7 +4967,7 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_application_access_scopes(
-                application_arn,
+                application_arn=application_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5200,7 +5200,7 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_application_authentication_methods(
-                application_arn,
+                application_arn=application_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -5432,7 +5432,7 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_application_grants(
-                application_arn,
+                application_arn=application_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
             )

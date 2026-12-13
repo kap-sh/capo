@@ -413,7 +413,7 @@ class EBSClient:
         _token = next_token
         while True:
             _response = self.list_changed_blocks(
-                second_snapshot_id,
+                second_snapshot_id=second_snapshot_id,
                 config_overrides=config_overrides,
                 first_snapshot_id=first_snapshot_id,
                 next_token=_token,
@@ -508,7 +508,7 @@ class EBSClient:
         _token = next_token
         while True:
             _response = self.list_snapshot_blocks(
-                snapshot_id,
+                snapshot_id=snapshot_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

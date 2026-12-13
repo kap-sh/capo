@@ -1942,7 +1942,7 @@ class AsyncAmplifyClient:
         _token = next_token
         while True:
             _response = await self.list_branches(
-                app_id,
+                app_id=app_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2022,7 +2022,7 @@ class AsyncAmplifyClient:
         _token = next_token
         while True:
             _response = await self.list_domain_associations(
-                app_id,
+                app_id=app_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2107,8 +2107,8 @@ class AsyncAmplifyClient:
         _token = next_token
         while True:
             _response = await self.list_jobs(
-                app_id,
-                branch_name,
+                app_id=app_id,
+                branch_name=branch_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

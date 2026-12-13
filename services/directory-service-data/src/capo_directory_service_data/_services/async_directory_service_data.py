@@ -971,8 +971,8 @@ class AsyncDirectoryServiceDataClient:
         _token = next_token
         while True:
             _response = await self.list_group_members(
-                directory_id,
-                sam_account_name,
+                directory_id=directory_id,
+                sam_account_name=sam_account_name,
                 config_overrides=config_overrides,
                 realm=realm,
                 member_realm=member_realm,
@@ -1100,7 +1100,7 @@ class AsyncDirectoryServiceDataClient:
         _token = next_token
         while True:
             _response = await self.list_groups(
-                directory_id,
+                directory_id=directory_id,
                 config_overrides=config_overrides,
                 realm=realm,
                 next_token=_token,
@@ -1235,8 +1235,8 @@ class AsyncDirectoryServiceDataClient:
         _token = next_token
         while True:
             _response = await self.list_groups_for_member(
-                directory_id,
-                sam_account_name,
+                directory_id=directory_id,
+                sam_account_name=sam_account_name,
                 config_overrides=config_overrides,
                 realm=realm,
                 member_realm=member_realm,
@@ -1362,7 +1362,7 @@ class AsyncDirectoryServiceDataClient:
         _token = next_token
         while True:
             _response = await self.list_users(
-                directory_id,
+                directory_id=directory_id,
                 config_overrides=config_overrides,
                 realm=realm,
                 next_token=_token,
@@ -1570,9 +1570,9 @@ class AsyncDirectoryServiceDataClient:
         _token = next_token
         while True:
             _response = await self.search_groups(
-                directory_id,
-                search_string,
-                search_attributes,
+                directory_id=directory_id,
+                search_string=search_string,
+                search_attributes=search_attributes,
                 config_overrides=config_overrides,
                 realm=realm,
                 next_token=_token,
@@ -1707,9 +1707,9 @@ class AsyncDirectoryServiceDataClient:
         _token = next_token
         while True:
             _response = await self.search_users(
-                directory_id,
-                search_string,
-                search_attributes,
+                directory_id=directory_id,
+                search_string=search_string,
+                search_attributes=search_attributes,
                 config_overrides=config_overrides,
                 realm=realm,
                 next_token=_token,

@@ -1294,7 +1294,7 @@ class ManagedBlockchainClient:
         _token = next_token
         while True:
             _response = self.list_members(
-                network_id,
+                network_id=network_id,
                 config_overrides=config_overrides,
                 name=name,
                 status=status,
@@ -1501,7 +1501,7 @@ class ManagedBlockchainClient:
         _token = next_token
         while True:
             _response = self.list_nodes(
-                network_id,
+                network_id=network_id,
                 config_overrides=config_overrides,
                 member_id=member_id,
                 status=status,
@@ -1590,7 +1590,7 @@ class ManagedBlockchainClient:
         _token = next_token
         while True:
             _response = self.list_proposals(
-                network_id,
+                network_id=network_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1680,8 +1680,8 @@ class ManagedBlockchainClient:
         _token = next_token
         while True:
             _response = self.list_proposal_votes(
-                network_id,
-                proposal_id,
+                network_id=network_id,
+                proposal_id=proposal_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

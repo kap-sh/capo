@@ -495,7 +495,7 @@ class CodeGuruSecurityClient:
         _token = next_token
         while True:
             _response = self.get_findings(
-                scan_name,
+                scan_name=scan_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -685,8 +685,8 @@ class CodeGuruSecurityClient:
         _token = next_token
         while True:
             _response = self.list_findings_metrics(
-                start_date,
-                end_date,
+                start_date=start_date,
+                end_date=end_date,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

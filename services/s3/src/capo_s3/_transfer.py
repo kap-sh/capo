@@ -231,8 +231,8 @@ class Upload:
         self.total_bytes = self._path.stat().st_size
         if self.total_bytes >= self._multipart_threshold:
             created = self._client.create_multipart_upload(
-                self._bucket,
-                self._key,
+                bucket=self._bucket,
+                key=self._key,
                 config_overrides=self._config_overrides,
                 acl=self._acl,
                 cache_control=self._cache_control,
@@ -273,8 +273,8 @@ class Upload:
     def __iter__(self) -> Iterator[Transferred]:
         if self.upload_id is None:
             self.output = self._client.put_object(
-                self._bucket,
-                self._key,
+                bucket=self._bucket,
+                key=self._key,
                 body=self._path.read_bytes(),
                 content_length=self.total_bytes,
                 config_overrides=self._config_overrides,
@@ -321,10 +321,10 @@ class Upload:
             while chunk := f.read(self._part_size):
                 number += 1
                 out = self._client.upload_part(
-                    self._bucket,
-                    self._key,
-                    number,
-                    self.upload_id,
+                    bucket=self._bucket,
+                    key=self._key,
+                    part_number=number,
+                    upload_id=self.upload_id,
                     body=chunk,
                     content_length=len(chunk),
                     config_overrides=self._config_overrides,
@@ -374,9 +374,9 @@ class Upload:
         try:
             if exc_type is None and self._all_parts_sent:
                 self.output = self._client.complete_multipart_upload(
-                    self._bucket,
-                    self._key,
-                    self.upload_id,
+                    bucket=self._bucket,
+                    key=self._key,
+                    upload_id=self.upload_id,
                     multipart_upload={"parts": self._parts},
                     config_overrides=self._config_overrides,
                     if_match=self._if_match,
@@ -391,9 +391,9 @@ class Upload:
         finally:
             if not completed:
                 self._client.abort_multipart_upload(
-                    self._bucket,
-                    self._key,
-                    self.upload_id,
+                    bucket=self._bucket,
+                    key=self._key,
+                    upload_id=self.upload_id,
                     config_overrides=self._config_overrides,
                     request_payer=self._request_payer,
                     expected_bucket_owner=self._expected_bucket_owner,
@@ -727,8 +727,8 @@ class TransferManager:
             number += 1
             if download_type == "part":
                 response = self.client.get_object(
-                    bucket,
-                    key,
+                    bucket=bucket,
+                    key=key,
                     part_number=number,
                     if_match=e_tag,
                     config_overrides=config_overrides,
@@ -752,8 +752,8 @@ class TransferManager:
             else:
                 end = transferred + part_size - 1
                 response = self.client.get_object(
-                    bucket,
-                    key,
+                    bucket=bucket,
+                    key=key,
                     range=f"bytes={transferred}-{end}",
                     if_match=e_tag,
                     config_overrides=config_overrides,
@@ -1006,8 +1006,8 @@ class AsyncUpload:
         self.total_bytes = (await self._path.stat()).st_size
         if self.total_bytes >= self._multipart_threshold:
             created = await self._client.create_multipart_upload(
-                self._bucket,
-                self._key,
+                bucket=self._bucket,
+                key=self._key,
                 config_overrides=self._config_overrides,
                 acl=self._acl,
                 cache_control=self._cache_control,
@@ -1048,8 +1048,8 @@ class AsyncUpload:
     async def __aiter__(self) -> AsyncIterator[Transferred]:
         if self.upload_id is None:
             self.output = await self._client.put_object(
-                self._bucket,
-                self._key,
+                bucket=self._bucket,
+                key=self._key,
                 body=await self._path.read_bytes(),
                 content_length=self.total_bytes,
                 config_overrides=self._config_overrides,
@@ -1096,10 +1096,10 @@ class AsyncUpload:
             while chunk := await f.read(self._part_size):
                 number += 1
                 out = await self._client.upload_part(
-                    self._bucket,
-                    self._key,
-                    number,
-                    self.upload_id,
+                    bucket=self._bucket,
+                    key=self._key,
+                    part_number=number,
+                    upload_id=self.upload_id,
                     body=chunk,
                     content_length=len(chunk),
                     config_overrides=self._config_overrides,
@@ -1149,9 +1149,9 @@ class AsyncUpload:
         try:
             if exc_type is None and self._all_parts_sent:
                 self.output = await self._client.complete_multipart_upload(
-                    self._bucket,
-                    self._key,
-                    self.upload_id,
+                    bucket=self._bucket,
+                    key=self._key,
+                    upload_id=self.upload_id,
                     multipart_upload={"parts": self._parts},
                     config_overrides=self._config_overrides,
                     if_match=self._if_match,
@@ -1166,9 +1166,9 @@ class AsyncUpload:
         finally:
             if not completed:
                 await self._client.abort_multipart_upload(
-                    self._bucket,
-                    self._key,
-                    self.upload_id,
+                    bucket=self._bucket,
+                    key=self._key,
+                    upload_id=self.upload_id,
                     config_overrides=self._config_overrides,
                     request_payer=self._request_payer,
                     expected_bucket_owner=self._expected_bucket_owner,
@@ -1502,8 +1502,8 @@ class AsyncTransferManager:
             number += 1
             if download_type == "part":
                 response = self.client.get_object(
-                    bucket,
-                    key,
+                    bucket=bucket,
+                    key=key,
                     part_number=number,
                     if_match=e_tag,
                     config_overrides=config_overrides,
@@ -1527,8 +1527,8 @@ class AsyncTransferManager:
             else:
                 end = transferred + part_size - 1
                 response = self.client.get_object(
-                    bucket,
-                    key,
+                    bucket=bucket,
+                    key=key,
                     range=f"bytes={transferred}-{end}",
                     if_match=e_tag,
                     config_overrides=config_overrides,

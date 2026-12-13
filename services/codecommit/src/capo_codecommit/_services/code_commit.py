@@ -1831,11 +1831,11 @@ class CodeCommitClient:
         _token = next_token
         while True:
             _response = self.describe_merge_conflicts(
-                repository_name,
-                destination_commit_specifier,
-                source_commit_specifier,
-                merge_option,
-                file_path,
+                repository_name=repository_name,
+                destination_commit_specifier=destination_commit_specifier,
+                source_commit_specifier=source_commit_specifier,
+                merge_option=merge_option,
+                file_path=file_path,
                 config_overrides=config_overrides,
                 max_merge_hunks=max_merge_hunks,
                 conflict_detail_level=conflict_detail_level,
@@ -1938,7 +1938,7 @@ class CodeCommitClient:
         _token = next_token
         while True:
             _response = self.describe_pull_request_events(
-                pull_request_id,
+                pull_request_id=pull_request_id,
                 config_overrides=config_overrides,
                 pull_request_event_type=pull_request_event_type,
                 actor_arn=actor_arn,
@@ -2275,8 +2275,8 @@ class CodeCommitClient:
         _token = next_token
         while True:
             _response = self.get_blob_differences(
-                repository_name,
-                after_blob_id,
+                repository_name=repository_name,
+                after_blob_id=after_blob_id,
                 config_overrides=config_overrides,
                 before_blob_id=before_blob_id,
                 context_lines=context_lines,
@@ -2481,7 +2481,7 @@ class CodeCommitClient:
         _token = next_token
         while True:
             _response = self.get_comment_reactions(
-                comment_id,
+                comment_id=comment_id,
                 config_overrides=config_overrides,
                 reaction_user_arn=reaction_user_arn,
                 next_token=_token,
@@ -2578,8 +2578,8 @@ class CodeCommitClient:
         _token = next_token
         while True:
             _response = self.get_comments_for_compared_commit(
-                repository_name,
-                after_commit_id,
+                repository_name=repository_name,
+                after_commit_id=after_commit_id,
                 config_overrides=config_overrides,
                 before_commit_id=before_commit_id,
                 next_token=_token,
@@ -2690,7 +2690,7 @@ class CodeCommitClient:
         _token = next_token
         while True:
             _response = self.get_comments_for_pull_request(
-                pull_request_id,
+                pull_request_id=pull_request_id,
                 config_overrides=config_overrides,
                 repository_name=repository_name,
                 before_commit_id=before_commit_id,
@@ -2864,8 +2864,8 @@ class CodeCommitClient:
         _token = next_token
         while True:
             _response = self.get_differences(
-                repository_name,
-                after_commit_specifier,
+                repository_name=repository_name,
+                after_commit_specifier=after_commit_specifier,
                 config_overrides=config_overrides,
                 before_commit_specifier=before_commit_specifier,
                 before_path=before_path,
@@ -3204,10 +3204,10 @@ class CodeCommitClient:
         _token = next_token
         while True:
             _response = self.get_merge_conflicts(
-                repository_name,
-                destination_commit_specifier,
-                source_commit_specifier,
-                merge_option,
+                repository_name=repository_name,
+                destination_commit_specifier=destination_commit_specifier,
+                source_commit_specifier=source_commit_specifier,
+                merge_option=merge_option,
                 config_overrides=config_overrides,
                 conflict_detail_level=conflict_detail_level,
                 max_conflict_files=max_conflict_files,
@@ -3712,7 +3712,7 @@ class CodeCommitClient:
         _token = next_token
         while True:
             _response = self.list_associated_approval_rule_templates_for_repository(
-                repository_name,
+                repository_name=repository_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3790,7 +3790,7 @@ class CodeCommitClient:
         _token = next_token
         while True:
             _response = self.list_branches(
-                repository_name,
+                repository_name=repository_name,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -3892,8 +3892,8 @@ class CodeCommitClient:
         _token = next_token
         while True:
             _response = self.list_file_commit_history(
-                repository_name,
-                file_path,
+                repository_name=repository_name,
+                file_path=file_path,
                 config_overrides=config_overrides,
                 commit_specifier=commit_specifier,
                 max_results=max_results,
@@ -3995,7 +3995,7 @@ class CodeCommitClient:
         _token = next_token
         while True:
             _response = self.list_pull_requests(
-                repository_name,
+                repository_name=repository_name,
                 config_overrides=config_overrides,
                 author_arn=author_arn,
                 pull_request_status=pull_request_status,
@@ -4161,7 +4161,7 @@ class CodeCommitClient:
         _token = next_token
         while True:
             _response = self.list_repositories_for_approval_rule_template(
-                approval_rule_template_name,
+                approval_rule_template_name=approval_rule_template_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

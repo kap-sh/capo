@@ -2128,8 +2128,8 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.describe_topic_partitions(
-                cluster_arn,
-                topic_name,
+                cluster_arn=cluster_arn,
+                topic_name=topic_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2483,8 +2483,8 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_assessment_findings(
-                assessment_arn,
-                cluster_arn,
+                assessment_arn=assessment_arn,
+                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
                 category=category,
                 max_results=max_results,
@@ -2574,7 +2574,7 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_assessments(
-                cluster_arn,
+                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
                 assessment_type=assessment_type,
                 max_results=max_results,
@@ -2719,7 +2719,7 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_client_vpc_connections(
-                cluster_arn,
+                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2799,7 +2799,7 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_cluster_operations(
-                cluster_arn,
+                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2882,7 +2882,7 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_cluster_operations_v2(
-                cluster_arn,
+                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3130,7 +3130,7 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_configuration_revisions(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3357,7 +3357,7 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_nodes(
-                cluster_arn,
+                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3523,7 +3523,7 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_scram_secrets(
-                cluster_arn,
+                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3658,7 +3658,7 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_topic_reassignments(
-                cluster_arn,
+                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3745,7 +3745,7 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_topics(
-                cluster_arn,
+                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

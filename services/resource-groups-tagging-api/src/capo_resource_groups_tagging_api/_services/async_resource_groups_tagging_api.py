@@ -722,7 +722,7 @@ class AsyncResourceGroupsTaggingAPIClient:
         _token = pagination_token
         while True:
             _response = await self.get_tag_values(
-                key,
+                key=key,
                 config_overrides=config_overrides,
                 pagination_token=_token,
             )

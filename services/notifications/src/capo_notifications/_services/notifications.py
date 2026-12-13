@@ -384,7 +384,7 @@ class NotificationsClient:
         _token = next_token
         while True:
             _response = self.list_managed_notification_channel_associations(
-                managed_notification_configuration_arn,
+                managed_notification_configuration_arn=managed_notification_configuration_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -492,7 +492,7 @@ class NotificationsClient:
         _token = next_token
         while True:
             _response = self.list_member_accounts(
-                notification_configuration_arn,
+                notification_configuration_arn=notification_configuration_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -893,7 +893,7 @@ class NotificationsClient:
         _token = next_token
         while True:
             _response = self.list_channels(
-                notification_configuration_arn,
+                notification_configuration_arn=notification_configuration_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1199,7 +1199,7 @@ class NotificationsClient:
         _token = next_token
         while True:
             _response = self.list_event_rules(
-                notification_configuration_arn,
+                notification_configuration_arn=notification_configuration_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1590,7 +1590,7 @@ class NotificationsClient:
         _token = next_token
         while True:
             _response = self.list_managed_notification_child_events(
-                aggregate_managed_notification_event_arn,
+                aggregate_managed_notification_event_arn=aggregate_managed_notification_event_arn,
                 config_overrides=config_overrides,
                 start_time=start_time,
                 end_time=end_time,
@@ -2923,7 +2923,7 @@ class NotificationsClient:
         _token = next_token
         while True:
             _response = self.list_organizational_units(
-                notification_configuration_arn,
+                notification_configuration_arn=notification_configuration_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

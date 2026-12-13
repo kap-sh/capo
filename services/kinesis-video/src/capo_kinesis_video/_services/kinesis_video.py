@@ -1245,7 +1245,7 @@ class KinesisVideoClient:
         _token = next_token
         while True:
             _response = self.list_edge_agent_configurations(
-                hub_device_arn,
+                hub_device_arn=hub_device_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

@@ -2629,7 +2629,8 @@ class AsyncimagebuilderClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_image(  # noqa: F841
-                    image_build_version_arn, config_overrides=config_overrides
+                    image_build_version_arn=image_build_version_arn,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -4214,7 +4215,7 @@ class AsyncimagebuilderClient:
         _token = next_token
         while True:
             _response = await self.list_image_packages(
-                image_build_version_arn,
+                image_build_version_arn=image_build_version_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4318,7 +4319,7 @@ class AsyncimagebuilderClient:
         _token = next_token
         while True:
             _response = await self.list_image_pipeline_images(
-                image_pipeline_arn,
+                image_pipeline_arn=image_pipeline_arn,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
@@ -5040,7 +5041,7 @@ class AsyncimagebuilderClient:
         _token = next_token
         while True:
             _response = await self.list_lifecycle_execution_resources(
-                lifecycle_execution_id,
+                lifecycle_execution_id=lifecycle_execution_id,
                 config_overrides=config_overrides,
                 parent_resource_id=parent_resource_id,
                 max_results=max_results,
@@ -5141,7 +5142,7 @@ class AsyncimagebuilderClient:
         _token = next_token
         while True:
             _response = await self.list_lifecycle_executions(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5585,7 +5586,7 @@ class AsyncimagebuilderClient:
         _token = next_token
         while True:
             _response = await self.list_workflow_executions(
-                image_build_version_arn,
+                image_build_version_arn=image_build_version_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5793,7 +5794,7 @@ class AsyncimagebuilderClient:
         _token = next_token
         while True:
             _response = await self.list_workflow_step_executions(
-                workflow_execution_id,
+                workflow_execution_id=workflow_execution_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

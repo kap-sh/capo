@@ -842,7 +842,7 @@ class CodeCatalystClient:
         _token = next_token
         while True:
             _response = self.list_dev_environments(
-                space_name,
+                space_name=space_name,
                 config_overrides=config_overrides,
                 project_name=project_name,
                 filters=filters,
@@ -939,9 +939,9 @@ class CodeCatalystClient:
         _token = next_token
         while True:
             _response = self.list_event_logs(
-                space_name,
-                start_time,
-                end_time,
+                space_name=space_name,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 event_name=event_name,
                 next_token=_token,
@@ -1257,7 +1257,7 @@ class CodeCatalystClient:
         _token = next_token
         while True:
             _response = self.list_projects(
-                space_name,
+                space_name=space_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1639,9 +1639,9 @@ class CodeCatalystClient:
         _token = next_token
         while True:
             _response = self.list_dev_environment_sessions(
-                space_name,
-                project_name,
-                dev_environment_id,
+                space_name=space_name,
+                project_name=project_name,
+                dev_environment_id=dev_environment_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2160,8 +2160,8 @@ class CodeCatalystClient:
         _token = next_token
         while True:
             _response = self.list_source_repositories(
-                space_name,
-                project_name,
+                space_name=space_name,
+                project_name=project_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2370,9 +2370,9 @@ class CodeCatalystClient:
         _token = next_token
         while True:
             _response = self.list_source_repository_branches(
-                space_name,
-                project_name,
-                source_repository_name,
+                space_name=space_name,
+                project_name=project_name,
+                source_repository_name=source_repository_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2523,8 +2523,8 @@ class CodeCatalystClient:
         _token = next_token
         while True:
             _response = self.list_workflows(
-                space_name,
-                project_name,
+                space_name=space_name,
+                project_name=project_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2742,8 +2742,8 @@ class CodeCatalystClient:
         _token = next_token
         while True:
             _response = self.list_workflow_runs(
-                space_name,
-                project_name,
+                space_name=space_name,
+                project_name=project_name,
                 config_overrides=config_overrides,
                 workflow_id=workflow_id,
                 next_token=_token,

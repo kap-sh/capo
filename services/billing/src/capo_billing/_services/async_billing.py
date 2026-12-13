@@ -1109,9 +1109,9 @@ class AsyncBillingClient:
         _token = next_token
         while True:
             _response = await self.get_credit_allocation_history(
-                account_id,
-                start_date,
-                end_date,
+                account_id=account_id,
+                start_date=start_date,
+                end_date=end_date,
                 config_overrides=config_overrides,
                 credit_id=credit_id,
                 next_token=_token,
@@ -1664,7 +1664,7 @@ class AsyncBillingClient:
         _token = next_token
         while True:
             _response = await self.list_business_support_account_charges(
-                billing_month,
+                billing_month=billing_month,
                 config_overrides=config_overrides,
                 account_id=account_id,
                 max_results=max_results,
@@ -1947,7 +1947,7 @@ class AsyncBillingClient:
         _token = next_token
         while True:
             _response = await self.list_contractual_investment_attestations(
-                contract_arn,
+                contract_arn=contract_arn,
                 config_overrides=config_overrides,
                 investment_summary_id=investment_summary_id,
                 next_token=_token,
@@ -2039,8 +2039,8 @@ class AsyncBillingClient:
         _token = next_token
         while True:
             _response = await self.list_contractual_investments(
-                contract_arn,
-                investment_summary_id,
+                contract_arn=contract_arn,
+                investment_summary_id=investment_summary_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2127,7 +2127,7 @@ class AsyncBillingClient:
         _token = next_token
         while True:
             _response = await self.list_contractual_investment_summaries(
-                contract_arn,
+                contract_arn=contract_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2215,7 +2215,7 @@ class AsyncBillingClient:
         _token = next_token
         while True:
             _response = await self.list_enterprise_support_linked_account_charges(
-                billing_month,
+                billing_month=billing_month,
                 config_overrides=config_overrides,
                 account_id=account_id,
                 max_results=max_results,
@@ -2307,7 +2307,7 @@ class AsyncBillingClient:
         _token = next_token
         while True:
             _response = await self.list_source_views_for_billing_view(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

@@ -1321,7 +1321,7 @@ class TimestreamInfluxDBClient:
         _token = next_token
         while True:
             _response = self.list_db_instances_for_cluster(
-                db_cluster_id,
+                db_cluster_id=db_cluster_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

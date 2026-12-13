@@ -1597,7 +1597,7 @@ class AsyncLambdaMicrovmsClient:
         _token = next_token
         while True:
             _response = await self.list_managed_microvm_image_versions(
-                image_identifier,
+                image_identifier=image_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1706,8 +1706,8 @@ class AsyncLambdaMicrovmsClient:
         _token = next_token
         while True:
             _response = await self.list_microvm_image_builds(
-                image_identifier,
-                image_version,
+                image_identifier=image_identifier,
+                image_version=image_version,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1802,7 +1802,7 @@ class AsyncLambdaMicrovmsClient:
         _token = next_token
         while True:
             _response = await self.list_microvm_image_versions(
-                image_identifier,
+                image_identifier=image_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

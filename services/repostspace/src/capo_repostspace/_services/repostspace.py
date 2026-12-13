@@ -810,7 +810,9 @@ class repostspaceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_channel(  # noqa: F841
-                    space_id, channel_id, config_overrides=config_overrides
+                    space_id=space_id,
+                    channel_id=channel_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -870,7 +872,9 @@ class repostspaceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_channel(  # noqa: F841
-                    space_id, channel_id, config_overrides=config_overrides
+                    space_id=space_id,
+                    channel_id=channel_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -986,7 +990,7 @@ class repostspaceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_space(  # noqa: F841
-                    space_id, config_overrides=config_overrides
+                    space_id=space_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1042,7 +1046,7 @@ class repostspaceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_space(  # noqa: F841
-                    space_id, config_overrides=config_overrides
+                    space_id=space_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1160,7 +1164,7 @@ class repostspaceClient:
         _token = next_token
         while True:
             _response = self.list_channels(
-                space_id,
+                space_id=space_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

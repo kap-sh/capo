@@ -776,10 +776,10 @@ class BedrockAgentRuntimeClient:
         _token = next_token
         while True:
             _response = self.list_flow_execution_events(
-                flow_identifier,
-                flow_alias_identifier,
-                execution_identifier,
-                event_type,
+                flow_identifier=flow_identifier,
+                flow_alias_identifier=flow_alias_identifier,
+                execution_identifier=execution_identifier,
+                event_type=event_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -877,7 +877,7 @@ class BedrockAgentRuntimeClient:
         _token = next_token
         while True:
             _response = self.list_flow_executions(
-                flow_identifier,
+                flow_identifier=flow_identifier,
                 config_overrides=config_overrides,
                 flow_alias_identifier=flow_alias_identifier,
                 max_results=max_results,
@@ -1867,10 +1867,10 @@ class BedrockAgentRuntimeClient:
         _token = next_token
         while True:
             _response = self.get_agent_memory(
-                agent_id,
-                agent_alias_id,
-                memory_type,
-                memory_id,
+                agent_id=agent_id,
+                agent_alias_id=agent_alias_id,
+                memory_type=memory_type,
+                memory_id=memory_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_items=max_items,
@@ -2063,9 +2063,9 @@ class BedrockAgentRuntimeClient:
         _token = next_token
         while True:
             _response = self.rerank(
-                queries,
-                sources,
-                reranking_configuration,
+                queries=queries,
+                sources=sources,
+                reranking_configuration=reranking_configuration,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -2408,8 +2408,8 @@ class BedrockAgentRuntimeClient:
         _token = next_token
         while True:
             _response = self.retrieve(
-                knowledge_base_id,
-                retrieval_query,
+                knowledge_base_id=knowledge_base_id,
+                retrieval_query=retrieval_query,
                 config_overrides=config_overrides,
                 retrieval_configuration=retrieval_configuration,
                 guardrail_configuration=guardrail_configuration,
@@ -2916,7 +2916,7 @@ class BedrockAgentRuntimeClient:
         _token = next_token
         while True:
             _response = self.list_invocations(
-                session_identifier,
+                session_identifier=session_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3155,7 +3155,7 @@ class BedrockAgentRuntimeClient:
         _token = next_token
         while True:
             _response = self.list_invocation_steps(
-                session_identifier,
+                session_identifier=session_identifier,
                 config_overrides=config_overrides,
                 invocation_identifier=invocation_identifier,
                 next_token=_token,

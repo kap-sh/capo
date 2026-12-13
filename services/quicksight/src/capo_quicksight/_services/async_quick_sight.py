@@ -9643,8 +9643,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.describe_folder_permissions(
-                aws_account_id,
-                folder_id,
+                aws_account_id=aws_account_id,
+                folder_id=folder_id,
                 config_overrides=config_overrides,
                 namespace=namespace,
                 max_results=max_results,
@@ -9738,8 +9738,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.describe_folder_resolved_permissions(
-                aws_account_id,
-                folder_id,
+                aws_account_id=aws_account_id,
+                folder_id=folder_id,
                 config_overrides=config_overrides,
                 namespace=namespace,
                 max_results=max_results,
@@ -12615,7 +12615,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_access_control_applications(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 namespace=namespace,
                 max_results=max_results,
@@ -12710,7 +12710,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_action_connectors(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -12853,7 +12853,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_analyses(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -13014,7 +13014,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_apps(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -13096,7 +13096,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_asset_bundle_export_jobs(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -13178,7 +13178,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_asset_bundle_import_jobs(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -13259,7 +13259,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_brands(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -13343,7 +13343,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_custom_permissions(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -13424,7 +13424,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_dashboards(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -13511,8 +13511,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_dashboard_versions(
-                aws_account_id,
-                dashboard_id,
+                aws_account_id=aws_account_id,
+                dashboard_id=dashboard_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -13594,7 +13594,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_data_sets(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -13676,7 +13676,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_data_sources(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -13761,7 +13761,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_dlp_settings(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -13846,7 +13846,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_flows(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -13934,8 +13934,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_folder_members(
-                aws_account_id,
-                folder_id,
+                aws_account_id=aws_account_id,
+                folder_id=folder_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -14019,7 +14019,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_folders(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -14107,8 +14107,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_folders_for_resource(
-                aws_account_id,
-                resource_arn,
+                aws_account_id=aws_account_id,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -14201,9 +14201,9 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_group_memberships(
-                group_name,
-                aws_account_id,
-                namespace,
+                group_name=group_name,
+                aws_account_id=aws_account_id,
+                namespace=namespace,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -14292,8 +14292,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_groups(
-                aws_account_id,
-                namespace,
+                aws_account_id=aws_account_id,
+                namespace=namespace,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -14389,8 +14389,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_iam_policy_assignments(
-                aws_account_id,
-                namespace,
+                aws_account_id=aws_account_id,
+                namespace=namespace,
                 config_overrides=config_overrides,
                 assignment_status=assignment_status,
                 next_token=_token,
@@ -14483,9 +14483,9 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_iam_policy_assignments_for_user(
-                aws_account_id,
-                user_name,
-                namespace,
+                aws_account_id=aws_account_id,
+                user_name=user_name,
+                namespace=namespace,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -14636,8 +14636,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_inbound_connector_application_associations(
-                aws_account_id,
-                inbound_connector_id,
+                aws_account_id=aws_account_id,
+                inbound_connector_id=inbound_connector_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -14732,7 +14732,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_inbound_connectors(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -14825,8 +14825,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_ingestions(
-                data_set_id,
-                aws_account_id,
+                data_set_id=data_set_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -14915,8 +14915,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_knowledge_base_refresh_schedules(
-                aws_account_id,
-                knowledge_base_id,
+                aws_account_id=aws_account_id,
+                knowledge_base_id=knowledge_base_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -15011,7 +15011,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_knowledge_bases(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -15107,7 +15107,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_limits_profiles(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 resource_type=resource_type,
                 max_results=max_results,
@@ -15193,7 +15193,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_namespaces(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -15276,7 +15276,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_o_auth_client_applications(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -15379,8 +15379,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_principals_for_policy(
-                account_id,
-                policy_arn,
+                account_id=account_id,
+                policy_arn=policy_arn,
                 config_overrides=config_overrides,
                 principal_type=principal_type,
                 max_results=max_results,
@@ -15529,9 +15529,9 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_role_memberships(
-                role,
-                aws_account_id,
-                namespace,
+                role=role,
+                aws_account_id=aws_account_id,
+                namespace=namespace,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -15855,8 +15855,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_template_aliases(
-                aws_account_id,
-                template_id,
+                aws_account_id=aws_account_id,
+                template_id=template_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -15939,7 +15939,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_templates(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -16026,8 +16026,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_template_versions(
-                aws_account_id,
-                template_id,
+                aws_account_id=aws_account_id,
+                template_id=template_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -16179,7 +16179,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_themes(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -16270,8 +16270,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_theme_versions(
-                aws_account_id,
-                theme_id,
+                aws_account_id=aws_account_id,
+                theme_id=theme_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -16472,7 +16472,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_topics(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -16552,7 +16552,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_topics_v2(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -16644,9 +16644,9 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_user_groups(
-                user_name,
-                aws_account_id,
-                namespace,
+                user_name=user_name,
+                aws_account_id=aws_account_id,
+                namespace=namespace,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -16735,8 +16735,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_users(
-                aws_account_id,
-                namespace,
+                aws_account_id=aws_account_id,
+                namespace=namespace,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -16904,7 +16904,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.list_vpc_connections(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -17388,8 +17388,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.search_action_connectors(
-                aws_account_id,
-                filters,
+                aws_account_id=aws_account_id,
+                filters=filters,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -17540,8 +17540,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.search_analyses(
-                aws_account_id,
-                filters,
+                aws_account_id=aws_account_id,
+                filters=filters,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -17626,8 +17626,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.search_apps(
-                aws_account_id,
-                filters,
+                aws_account_id=aws_account_id,
+                filters=filters,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -17714,8 +17714,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.search_dashboards(
-                aws_account_id,
-                filters,
+                aws_account_id=aws_account_id,
+                filters=filters,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -17802,8 +17802,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.search_data_sets(
-                aws_account_id,
-                filters,
+                aws_account_id=aws_account_id,
+                filters=filters,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -17890,8 +17890,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.search_data_sources(
-                aws_account_id,
-                filters,
+                aws_account_id=aws_account_id,
+                filters=filters,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -17980,8 +17980,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.search_flows(
-                aws_account_id,
-                filters,
+                aws_account_id=aws_account_id,
+                filters=filters,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -18070,8 +18070,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.search_folders(
-                aws_account_id,
-                filters,
+                aws_account_id=aws_account_id,
+                filters=filters,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -18164,9 +18164,9 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.search_groups(
-                aws_account_id,
-                namespace,
-                filters,
+                aws_account_id=aws_account_id,
+                namespace=namespace,
+                filters=filters,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -18280,7 +18280,7 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.search_knowledge_bases(
-                aws_account_id,
+                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -18449,8 +18449,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.search_topics(
-                aws_account_id,
-                filters,
+                aws_account_id=aws_account_id,
+                filters=filters,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -18547,8 +18547,8 @@ class AsyncQuickSightClient:
         _token = next_token
         while True:
             _response = await self.search_topics_v2(
-                aws_account_id,
-                filters,
+                aws_account_id=aws_account_id,
+                filters=filters,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

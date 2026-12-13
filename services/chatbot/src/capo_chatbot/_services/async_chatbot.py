@@ -1597,7 +1597,7 @@ class AsyncchatbotClient:
         _token = next_token
         while True:
             _response = await self.list_associations(
-                chat_configuration,
+                chat_configuration=chat_configuration,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

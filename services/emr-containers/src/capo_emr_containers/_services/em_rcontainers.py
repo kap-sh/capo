@@ -1247,7 +1247,7 @@ class EMRcontainersClient:
         _token = next_token
         while True:
             _response = self.list_job_runs(
-                virtual_cluster_id,
+                virtual_cluster_id=virtual_cluster_id,
                 config_overrides=config_overrides,
                 created_before=created_before,
                 created_after=created_after,
@@ -1473,7 +1473,7 @@ class EMRcontainersClient:
         _token = next_token
         while True:
             _response = self.list_managed_endpoints(
-                virtual_cluster_id,
+                virtual_cluster_id=virtual_cluster_id,
                 config_overrides=config_overrides,
                 created_before=created_before,
                 created_after=created_after,

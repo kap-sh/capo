@@ -1137,7 +1137,7 @@ class AppRunnerClient:
         _token = next_token
         while True:
             _response = self.describe_custom_domains(
-                service_arn,
+                service_arn=service_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1723,7 +1723,7 @@ class AppRunnerClient:
         _token = next_token
         while True:
             _response = self.list_operations(
-                service_arn,
+                service_arn=service_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1875,7 +1875,7 @@ class AppRunnerClient:
         _token = next_token
         while True:
             _response = self.list_services_for_auto_scaling_configuration(
-                auto_scaling_configuration_arn,
+                auto_scaling_configuration_arn=auto_scaling_configuration_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

@@ -1009,9 +1009,9 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_budget_action_histories(
-                account_id,
-                budget_name,
-                action_id,
+                account_id=account_id,
+                budget_name=budget_name,
+                action_id=action_id,
                 config_overrides=config_overrides,
                 time_period=time_period,
                 max_results=max_results,
@@ -1108,7 +1108,7 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_budget_actions_for_account(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1202,8 +1202,8 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_budget_actions_for_budget(
-                account_id,
-                budget_name,
+                account_id=account_id,
+                budget_name=budget_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1294,7 +1294,7 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_budget_notifications_for_account(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1397,8 +1397,8 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_budget_performance_history(
-                account_id,
-                budget_name,
+                account_id=account_id,
+                budget_name=budget_name,
                 config_overrides=config_overrides,
                 time_period=time_period,
                 max_results=max_results,
@@ -1507,7 +1507,7 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_budgets(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1644,8 +1644,8 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_budget_spend(
-                account_id,
-                budget_name,
+                account_id=account_id,
+                budget_name=budget_name,
                 config_overrides=config_overrides,
                 group_by=group_by,
                 filter_expression=filter_expression,
@@ -1765,8 +1765,8 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_budget_spend_for_principal(
-                account_id,
-                principal,
+                account_id=account_id,
+                principal=principal,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1854,8 +1854,8 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_notifications_for_budget(
-                account_id,
-                budget_name,
+                account_id=account_id,
+                budget_name=budget_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1959,9 +1959,9 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_subscribers_for_notification(
-                account_id,
-                budget_name,
-                notification,
+                account_id=account_id,
+                budget_name=budget_name,
+                notification=notification,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

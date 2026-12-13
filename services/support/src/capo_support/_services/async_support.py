@@ -850,7 +850,7 @@ class AsyncSupportClient:
         _token = next_token
         while True:
             _response = await self.describe_communications(
-                case_id,
+                case_id=case_id,
                 config_overrides=config_overrides,
                 before_time=before_time,
                 after_time=after_time,

@@ -1234,7 +1234,7 @@ class AsyncSecurityIRClient:
         _token = next_token
         while True:
             _response = await self.list_case_edits(
-                case_id,
+                case_id=case_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1335,7 +1335,7 @@ class AsyncSecurityIRClient:
         _token = next_token
         while True:
             _response = await self.list_comments(
-                case_id,
+                case_id=case_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1430,7 +1430,7 @@ class AsyncSecurityIRClient:
         _token = next_token
         while True:
             _response = await self.list_investigations(
-                case_id,
+                case_id=case_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

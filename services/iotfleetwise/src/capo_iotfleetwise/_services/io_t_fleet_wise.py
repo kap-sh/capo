@@ -653,7 +653,7 @@ class IoTFleetWiseClient:
         _token = next_token
         while True:
             _response = self.get_vehicle_status(
-                vehicle_name,
+                vehicle_name=vehicle_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1891,7 +1891,7 @@ class IoTFleetWiseClient:
         _token = next_token
         while True:
             _response = self.list_decoder_manifest_network_interfaces(
-                name,
+                name=name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1972,7 +1972,7 @@ class IoTFleetWiseClient:
         _token = next_token
         while True:
             _response = self.list_decoder_manifest_signals(
-                name,
+                name=name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2351,7 +2351,7 @@ class IoTFleetWiseClient:
         _token = next_token
         while True:
             _response = self.list_vehicles_in_fleet(
-                fleet_id,
+                fleet_id=fleet_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2760,7 +2760,7 @@ class IoTFleetWiseClient:
         _token = next_token
         while True:
             _response = self.list_model_manifest_nodes(
-                name,
+                name=name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3224,7 +3224,7 @@ class IoTFleetWiseClient:
         _token = next_token
         while True:
             _response = self.list_signal_catalog_nodes(
-                name,
+                name=name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4134,7 +4134,7 @@ class IoTFleetWiseClient:
         _token = next_token
         while True:
             _response = self.list_fleets_for_vehicle(
-                vehicle_name,
+                vehicle_name=vehicle_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

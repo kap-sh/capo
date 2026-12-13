@@ -991,7 +991,7 @@ class AsyncsyntheticsClient:
         _token = next_token
         while True:
             _response = await self.get_canary_runs(
-                name,
+                name=name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1128,7 +1128,7 @@ class AsyncsyntheticsClient:
         _token = next_token
         while True:
             _response = await self.list_associated_groups(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1217,7 +1217,7 @@ class AsyncsyntheticsClient:
         _token = next_token
         while True:
             _response = await self.list_group_resources(
-                group_identifier,
+                group_identifier=group_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

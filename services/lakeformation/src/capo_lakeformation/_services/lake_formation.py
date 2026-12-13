@@ -2139,7 +2139,7 @@ class LakeFormationClient:
         _token = next_token
         while True:
             _response = self.get_effective_permissions_for_path(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
                 next_token=_token,
@@ -2638,8 +2638,8 @@ class LakeFormationClient:
         _token = next_token
         while True:
             _response = self.get_table_objects(
-                database_name,
-                table_name,
+                database_name=database_name,
+                table_name=table_name,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
                 transaction_id=transaction_id,
@@ -3092,7 +3092,7 @@ class LakeFormationClient:
         _token = next_token
         while True:
             _response = self.get_work_units(
-                query_id,
+                query_id=query_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 page_size=page_size,
@@ -3979,8 +3979,8 @@ class LakeFormationClient:
         _token = next_token
         while True:
             _response = self.list_table_storage_optimizers(
-                database_name,
-                table_name,
+                database_name=database_name,
+                table_name=table_name,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
                 storage_optimizer_type=storage_optimizer_type,
@@ -4437,7 +4437,7 @@ class LakeFormationClient:
         _token = next_token
         while True:
             _response = self.search_databases_by_lf_tags(
-                expression,
+                expression=expression,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4533,7 +4533,7 @@ class LakeFormationClient:
         _token = next_token
         while True:
             _response = self.search_tables_by_lf_tags(
-                expression,
+                expression=expression,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

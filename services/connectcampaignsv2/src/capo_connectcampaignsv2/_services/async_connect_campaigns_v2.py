@@ -1160,7 +1160,7 @@ class AsyncConnectCampaignsV2Client:
         _token = next_token
         while True:
             _response = await self.list_connect_instance_integrations(
-                connect_instance_id,
+                connect_instance_id=connect_instance_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

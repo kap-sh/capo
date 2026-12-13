@@ -1777,7 +1777,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_agent_runtime_endpoints(
-                agent_runtime_id,
+                agent_runtime_id=agent_runtime_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2645,7 +2645,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_agent_runtime_versions(
-                agent_runtime_id,
+                agent_runtime_id=agent_runtime_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4078,7 +4078,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_agent_runtime_versions_by_capacity_provider(
-                capacity_provider_id,
+                capacity_provider_id=capacity_provider_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4959,7 +4959,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_configuration_bundle_versions(
-                bundle_id,
+                bundle_id=bundle_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5937,7 +5937,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_dataset_examples(
-                dataset_id,
+                dataset_id=dataset_id,
                 config_overrides=config_overrides,
                 dataset_version=dataset_version,
                 filter=filter,
@@ -6029,7 +6029,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_dataset_versions(
-                dataset_id,
+                dataset_id=dataset_id,
                 config_overrides=config_overrides,
                 filter=filter,
                 next_token=_token,
@@ -6812,7 +6812,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_gateway_rate_limits(
-                gateway_identifier,
+                gateway_identifier=gateway_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7694,7 +7694,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_gateway_rules(
-                gateway_identifier,
+                gateway_identifier=gateway_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -8130,7 +8130,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_gateway_targets(
-                gateway_identifier,
+                gateway_identifier=gateway_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -8589,7 +8589,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_harness_endpoints(
-                harness_id,
+                harness_id=harness_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -9141,7 +9141,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_harness_versions(
-                harness_id,
+                harness_id=harness_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -9547,7 +9547,7 @@ class BedrockAgentCoreControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_memory(  # noqa: F841
-                    memory_id, config_overrides=config_overrides, view=view
+                    memory_id=memory_id, config_overrides=config_overrides, view=view
                 )
             except ServiceError as e:
                 op_error = e
@@ -11660,7 +11660,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_payment_connectors(
-                payment_manager_id,
+                payment_manager_id=payment_manager_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -11924,7 +11924,7 @@ class BedrockAgentCoreControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_policy_engine(  # noqa: F841
-                    policy_engine_id, config_overrides=config_overrides
+                    policy_engine_id=policy_engine_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -11990,7 +11990,7 @@ class BedrockAgentCoreControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_policy_engine(  # noqa: F841
-                    policy_engine_id, config_overrides=config_overrides
+                    policy_engine_id=policy_engine_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -12536,8 +12536,8 @@ class BedrockAgentCoreControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_policy_generation(  # noqa: F841
-                    policy_generation_id,
-                    policy_engine_id,
+                    policy_generation_id=policy_generation_id,
+                    policy_engine_id=policy_engine_id,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -12653,7 +12653,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_policy_generations(
-                policy_engine_id,
+                policy_engine_id=policy_engine_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -12798,8 +12798,8 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_policy_generation_assets(
-                policy_generation_id,
-                policy_engine_id,
+                policy_generation_id=policy_generation_id,
+                policy_engine_id=policy_engine_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -12888,7 +12888,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_policy_generation_summaries(
-                policy_engine_id,
+                policy_engine_id=policy_engine_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -13092,7 +13092,9 @@ class BedrockAgentCoreControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_policy(  # noqa: F841
-                    policy_engine_id, policy_id, config_overrides=config_overrides
+                    policy_engine_id=policy_engine_id,
+                    policy_id=policy_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -13160,7 +13162,9 @@ class BedrockAgentCoreControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_policy(  # noqa: F841
-                    policy_engine_id, policy_id, config_overrides=config_overrides
+                    policy_engine_id=policy_engine_id,
+                    policy_id=policy_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -13447,7 +13451,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_policies(
-                policy_engine_id,
+                policy_engine_id=policy_engine_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -13598,7 +13602,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_policy_summaries(
-                policy_engine_id,
+                policy_engine_id=policy_engine_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -14068,7 +14072,7 @@ class BedrockAgentCoreControlClient:
         _token = next_token
         while True:
             _response = self.list_registry_records(
-                registry_id,
+                registry_id=registry_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

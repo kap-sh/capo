@@ -1226,7 +1226,7 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.search_customer_accounts(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 filter=filter,
                 sort=sort,
@@ -1505,7 +1505,7 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_customer_account_bulk_jobs(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 filter=filter,
                 max_results=max_results,
@@ -1679,8 +1679,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_customer_account_bulk_job_results(
-                catalog,
-                identifier,
+                catalog=catalog,
+                identifier=identifier,
                 config_overrides=config_overrides,
                 status=status,
                 max_results=max_results,
@@ -1987,7 +1987,7 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_engagements(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 created_by=created_by,
                 exclude_created_by=exclude_created_by,
@@ -2094,8 +2094,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_engagement_members(
-                catalog,
-                identifier,
+                catalog=catalog,
+                identifier=identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2244,7 +2244,7 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.search_engagements(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 keyword=keyword,
                 filter=filter,
@@ -2439,7 +2439,7 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_engagement_by_accepting_invitation_tasks(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2634,7 +2634,7 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_engagement_from_opportunity_tasks(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2760,7 +2760,7 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_engagement_groups(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 readiness_level=readiness_level,
                 sort=sort,
@@ -3052,8 +3052,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_engagement_invitations(
-                catalog,
-                participant_type,
+                catalog=catalog,
+                participant_type=participant_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3640,7 +3640,7 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_opportunities(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4079,7 +4079,7 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.search_opportunities(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4185,7 +4185,7 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_opportunity_bulk_jobs(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4359,8 +4359,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_opportunity_bulk_job_results(
-                catalog,
-                job_id,
+                catalog=catalog,
+                job_id=job_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4629,7 +4629,7 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_opportunity_from_engagement_tasks(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4875,7 +4875,7 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_prospecting_from_engagement_tasks(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5167,7 +5167,7 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_engagement_resource_associations(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5323,8 +5323,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_resource_snapshots(
-                catalog,
-                engagement_identifier,
+                catalog=catalog,
+                engagement_identifier=engagement_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5613,7 +5613,7 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_resource_snapshot_jobs(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5846,7 +5846,7 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_solutions(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

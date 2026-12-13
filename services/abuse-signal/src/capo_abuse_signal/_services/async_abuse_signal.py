@@ -337,7 +337,7 @@ class AsyncAbuseSignalClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_abuse_report_status(  # noqa: F841
-                    report_id, config_overrides=config_overrides
+                    report_id=report_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e

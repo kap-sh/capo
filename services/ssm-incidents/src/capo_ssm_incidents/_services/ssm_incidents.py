@@ -918,7 +918,7 @@ class SSMIncidentsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_replication_set(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -988,7 +988,7 @@ class SSMIncidentsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_replication_set(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1092,7 +1092,7 @@ class SSMIncidentsClient:
         _token = next_token
         while True:
             _response = self.get_resource_policies(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1274,7 +1274,7 @@ class SSMIncidentsClient:
         _token = next_token
         while True:
             _response = self.list_incident_findings(
-                incident_record_arn,
+                incident_record_arn=incident_record_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1434,7 +1434,7 @@ class SSMIncidentsClient:
         _token = next_token
         while True:
             _response = self.list_related_items(
-                incident_record_arn,
+                incident_record_arn=incident_record_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1732,7 +1732,7 @@ class SSMIncidentsClient:
         _token = next_token
         while True:
             _response = self.list_timeline_events(
-                incident_record_arn,
+                incident_record_arn=incident_record_arn,
                 config_overrides=config_overrides,
                 filters=filters,
                 sort_by=sort_by,

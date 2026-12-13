@@ -837,7 +837,7 @@ class PartnerCentralBenefitsClient:
         _token = next_token
         while True:
             _response = self.list_benefit_allocations(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 fulfillment_types=fulfillment_types,
                 benefit_identifiers=benefit_identifiers,
@@ -977,7 +977,7 @@ class PartnerCentralBenefitsClient:
         _token = next_token
         while True:
             _response = self.list_benefit_applications(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 programs=programs,
                 fulfillment_types=fulfillment_types,
@@ -1092,7 +1092,7 @@ class PartnerCentralBenefitsClient:
         _token = next_token
         while True:
             _response = self.list_benefits(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 programs=programs,
                 fulfillment_types=fulfillment_types,

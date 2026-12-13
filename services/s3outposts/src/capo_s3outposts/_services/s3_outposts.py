@@ -509,7 +509,7 @@ class S3OutpostsClient:
         _token = next_token
         while True:
             _response = self.list_shared_endpoints(
-                outpost_id,
+                outpost_id=outpost_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

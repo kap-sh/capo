@@ -1246,7 +1246,7 @@ class AsyncGreengrassV2Client:
         _token = next_token
         while True:
             _response = await self.list_client_devices_associated_with_core_device(
-                core_device_thing_name,
+                core_device_thing_name=core_device_thing_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1430,7 +1430,7 @@ class AsyncGreengrassV2Client:
         _token = next_token
         while True:
             _response = await self.list_component_versions(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1742,7 +1742,7 @@ class AsyncGreengrassV2Client:
         _token = next_token
         while True:
             _response = await self.list_effective_deployments(
-                core_device_thing_name,
+                core_device_thing_name=core_device_thing_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1843,7 +1843,7 @@ class AsyncGreengrassV2Client:
         _token = next_token
         while True:
             _response = await self.list_installed_components(
-                core_device_thing_name,
+                core_device_thing_name=core_device_thing_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

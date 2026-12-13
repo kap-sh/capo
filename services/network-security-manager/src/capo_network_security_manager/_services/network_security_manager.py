@@ -796,7 +796,7 @@ class NetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = self.list_entity_coverages(
-                entity_arn,
+                entity_arn=entity_arn,
                 config_overrides=config_overrides,
                 resource_owner_account_id=resource_owner_account_id,
                 max_results=max_results,
@@ -894,7 +894,7 @@ class NetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = self.list_protected_resource_coverages(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 entity_type=entity_type,
                 max_results=max_results,
@@ -989,7 +989,7 @@ class NetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = self.list_resource_associations(
-                resource_identifier,
+                resource_identifier=resource_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1796,7 +1796,7 @@ class NetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = self.list_deployment_snapshots(
-                deployment_identifier,
+                deployment_identifier=deployment_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1900,7 +1900,7 @@ class NetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = self.list_resource_synchronization_statuses(
-                deployment_identifier,
+                deployment_identifier=deployment_identifier,
                 config_overrides=config_overrides,
                 synchronization_status=synchronization_status,
                 max_results=max_results,
@@ -2465,7 +2465,7 @@ class NetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = self.list_policy_snapshots(
-                policy_identifier,
+                policy_identifier=policy_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3017,7 +3017,7 @@ class NetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = self.list_rule_snapshots(
-                rule_identifier,
+                rule_identifier=rule_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3559,7 +3559,7 @@ class NetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = self.list_scope_snapshots(
-                scope_identifier,
+                scope_identifier=scope_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4114,7 +4114,7 @@ class NetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = self.list_template_snapshots(
-                template_identifier,
+                template_identifier=template_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

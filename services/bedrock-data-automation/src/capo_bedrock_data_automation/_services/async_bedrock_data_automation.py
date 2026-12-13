@@ -572,8 +572,8 @@ class AsyncBedrockDataAutomationClient:
         _token = next_token
         while True:
             _response = await self.list_data_automation_library_entities(
-                library_arn,
-                entity_type,
+                library_arn=library_arn,
+                entity_type=entity_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1510,7 +1510,7 @@ class AsyncBedrockDataAutomationClient:
         _token = next_token
         while True:
             _response = await self.list_data_automation_library_ingestion_jobs(
-                library_arn,
+                library_arn=library_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

@@ -1221,7 +1221,7 @@ class AsyncPCSClient:
         _token = next_token
         while True:
             _response = await self.list_compute_node_groups(
-                cluster_identifier,
+                cluster_identifier=cluster_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1569,7 +1569,7 @@ class AsyncPCSClient:
         _token = next_token
         while True:
             _response = await self.list_queues(
-                cluster_identifier,
+                cluster_identifier=cluster_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

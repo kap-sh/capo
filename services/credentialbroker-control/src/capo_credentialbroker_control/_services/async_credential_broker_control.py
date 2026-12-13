@@ -512,7 +512,7 @@ class AsyncCredentialBrokerControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_credential_provider_pool(  # noqa: F841
-                    credential_provider_pool_identifier,
+                    credential_provider_pool_identifier=credential_provider_pool_identifier,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -567,7 +567,7 @@ class AsyncCredentialBrokerControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_credential_provider_pool(  # noqa: F841
-                    credential_provider_pool_identifier,
+                    credential_provider_pool_identifier=credential_provider_pool_identifier,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -955,8 +955,8 @@ class AsyncCredentialBrokerControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_credential_provider(  # noqa: F841
-                    credential_provider_pool_identifier,
-                    credential_provider_identifier,
+                    credential_provider_pool_identifier=credential_provider_pool_identifier,
+                    credential_provider_identifier=credential_provider_identifier,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -1011,8 +1011,8 @@ class AsyncCredentialBrokerControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_credential_provider(  # noqa: F841
-                    credential_provider_pool_identifier,
-                    credential_provider_identifier,
+                    credential_provider_pool_identifier=credential_provider_pool_identifier,
+                    credential_provider_identifier=credential_provider_identifier,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -1253,7 +1253,7 @@ class AsyncCredentialBrokerControlClient:
         _token = next_token
         while True:
             _response = await self.list_credential_providers(
-                credential_provider_pool_identifier,
+                credential_provider_pool_identifier=credential_provider_pool_identifier,
                 config_overrides=config_overrides,
                 name_contains=name_contains,
                 provider_types=provider_types,

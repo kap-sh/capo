@@ -1028,7 +1028,7 @@ class AsyncInvoicingClient:
         _token = next_token
         while True:
             _response = await self.list_invoice_summaries(
-                selector,
+                selector=selector,
                 config_overrides=config_overrides,
                 filter=filter,
                 next_token=_token,
@@ -1402,7 +1402,7 @@ class AsyncInvoicingClient:
         _token = next_token
         while True:
             _response = await self.list_procurement_portal_suppliers(
-                portal_identifier,
+                portal_identifier=portal_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

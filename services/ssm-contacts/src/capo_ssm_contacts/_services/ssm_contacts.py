@@ -1363,7 +1363,7 @@ class SSMContactsClient:
         _token = next_token
         while True:
             _response = self.list_contact_channels(
-                contact_id,
+                contact_id=contact_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1636,7 +1636,7 @@ class SSMContactsClient:
         _token = next_token
         while True:
             _response = self.list_page_receipts(
-                page_id,
+                page_id=page_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1718,7 +1718,7 @@ class SSMContactsClient:
         _token = next_token
         while True:
             _response = self.list_page_resolutions(
-                page_id,
+                page_id=page_id,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -1804,7 +1804,7 @@ class SSMContactsClient:
         _token = next_token
         while True:
             _response = self.list_pages_by_contact(
-                contact_id,
+                contact_id=contact_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1889,7 +1889,7 @@ class SSMContactsClient:
         _token = next_token
         while True:
             _response = self.list_pages_by_engagement(
-                engagement_id,
+                engagement_id=engagement_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2008,10 +2008,10 @@ class SSMContactsClient:
         _token = next_token
         while True:
             _response = self.list_preview_rotation_shifts(
-                end_time,
-                members,
-                time_zone_id,
-                recurrence,
+                end_time=end_time,
+                members=members,
+                time_zone_id=time_zone_id,
+                recurrence=recurrence,
                 config_overrides=config_overrides,
                 rotation_start_time=rotation_start_time,
                 start_time=start_time,
@@ -2107,9 +2107,9 @@ class SSMContactsClient:
         _token = next_token
         while True:
             _response = self.list_rotation_overrides(
-                rotation_id,
-                start_time,
-                end_time,
+                rotation_id=rotation_id,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2293,8 +2293,8 @@ class SSMContactsClient:
         _token = next_token
         while True:
             _response = self.list_rotation_shifts(
-                rotation_id,
-                end_time,
+                rotation_id=rotation_id,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 start_time=start_time,
                 next_token=_token,

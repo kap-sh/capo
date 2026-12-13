@@ -3091,7 +3091,7 @@ class AsyncAppSyncClient:
         _token = next_token
         while True:
             _response = await self.list_api_keys(
-                api_id,
+                api_id=api_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3254,7 +3254,7 @@ class AsyncAppSyncClient:
         _token = next_token
         while True:
             _response = await self.list_channel_namespaces(
-                api_id,
+                api_id=api_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3339,7 +3339,7 @@ class AsyncAppSyncClient:
         _token = next_token
         while True:
             _response = await self.list_data_sources(
-                api_id,
+                api_id=api_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3504,7 +3504,7 @@ class AsyncAppSyncClient:
         _token = next_token
         while True:
             _response = await self.list_functions(
-                api_id,
+                api_id=api_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3687,8 +3687,8 @@ class AsyncAppSyncClient:
         _token = next_token
         while True:
             _response = await self.list_resolvers(
-                api_id,
-                type_name,
+                api_id=api_id,
+                type_name=type_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3777,8 +3777,8 @@ class AsyncAppSyncClient:
         _token = next_token
         while True:
             _response = await self.list_resolvers_by_function(
-                api_id,
-                function_id,
+                api_id=api_id,
+                function_id=function_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3863,7 +3863,7 @@ class AsyncAppSyncClient:
         _token = next_token
         while True:
             _response = await self.list_source_api_associations(
-                api_id,
+                api_id=api_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4006,8 +4006,8 @@ class AsyncAppSyncClient:
         _token = next_token
         while True:
             _response = await self.list_types(
-                api_id,
-                format,
+                api_id=api_id,
+                format=format,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4101,9 +4101,9 @@ class AsyncAppSyncClient:
         _token = next_token
         while True:
             _response = await self.list_types_by_association(
-                merged_api_identifier,
-                association_id,
-                format,
+                merged_api_identifier=merged_api_identifier,
+                association_id=association_id,
+                format=format,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

@@ -1592,9 +1592,9 @@ class PinpointEmailClient:
         _token = next_token
         while True:
             _response = self.list_domain_deliverability_campaigns(
-                start_date,
-                end_date,
-                subscribed_domain,
+                start_date=start_date,
+                end_date=end_date,
+                subscribed_domain=subscribed_domain,
                 config_overrides=config_overrides,
                 next_token=_token,
                 page_size=page_size,

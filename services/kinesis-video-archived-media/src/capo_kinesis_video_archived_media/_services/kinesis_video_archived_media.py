@@ -614,10 +614,10 @@ class KinesisVideoArchivedMediaClient:
         _token = next_token
         while True:
             _response = self.get_images(
-                image_selector_type,
-                start_timestamp,
-                end_timestamp,
-                format,
+                image_selector_type=image_selector_type,
+                start_timestamp=start_timestamp,
+                end_timestamp=end_timestamp,
+                format=format,
                 config_overrides=config_overrides,
                 stream_name=stream_name,
                 stream_arn=stream_arn,

@@ -1668,8 +1668,8 @@ class CodeConnectionsClient:
         _token = next_token
         while True:
             _response = self.list_sync_configurations(
-                repository_link_id,
-                sync_type,
+                repository_link_id=repository_link_id,
+                sync_type=sync_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

@@ -490,7 +490,7 @@ class ApplicationAutoScalingClient:
         _token = next_token
         while True:
             _response = self.describe_scalable_targets(
-                service_namespace,
+                service_namespace=service_namespace,
                 config_overrides=config_overrides,
                 resource_ids=resource_ids,
                 scalable_dimension=scalable_dimension,
@@ -615,7 +615,7 @@ class ApplicationAutoScalingClient:
         _token = next_token
         while True:
             _response = self.describe_scaling_activities(
-                service_namespace,
+                service_namespace=service_namespace,
                 config_overrides=config_overrides,
                 resource_id=resource_id,
                 scalable_dimension=scalable_dimension,
@@ -740,7 +740,7 @@ class ApplicationAutoScalingClient:
         _token = next_token
         while True:
             _response = self.describe_scaling_policies(
-                service_namespace,
+                service_namespace=service_namespace,
                 config_overrides=config_overrides,
                 policy_names=policy_names,
                 resource_id=resource_id,
@@ -866,7 +866,7 @@ class ApplicationAutoScalingClient:
         _token = next_token
         while True:
             _response = self.describe_scheduled_actions(
-                service_namespace,
+                service_namespace=service_namespace,
                 config_overrides=config_overrides,
                 scheduled_action_names=scheduled_action_names,
                 resource_id=resource_id,

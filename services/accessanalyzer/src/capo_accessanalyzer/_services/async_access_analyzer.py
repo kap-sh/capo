@@ -1026,8 +1026,8 @@ class AsyncAccessAnalyzerClient:
         _token = next_token
         while True:
             _response = await self.get_finding_recommendation(
-                analyzer_arn,
-                id,
+                analyzer_arn=analyzer_arn,
+                id=id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1163,8 +1163,8 @@ class AsyncAccessAnalyzerClient:
         _token = next_token
         while True:
             _response = await self.get_finding_v2(
-                analyzer_arn,
-                id,
+                analyzer_arn=analyzer_arn,
+                id=id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1317,8 +1317,8 @@ class AsyncAccessAnalyzerClient:
         _token = next_token
         while True:
             _response = await self.list_access_preview_findings(
-                access_preview_id,
-                analyzer_arn,
+                access_preview_id=access_preview_id,
+                analyzer_arn=analyzer_arn,
                 config_overrides=config_overrides,
                 filter=filter,
                 next_token=_token,
@@ -1401,7 +1401,7 @@ class AsyncAccessAnalyzerClient:
         _token = next_token
         while True:
             _response = await self.list_access_previews(
-                analyzer_arn,
+                analyzer_arn=analyzer_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1492,7 +1492,7 @@ class AsyncAccessAnalyzerClient:
         _token = next_token
         while True:
             _response = await self.list_analyzed_resources(
-                analyzer_arn,
+                analyzer_arn=analyzer_arn,
                 config_overrides=config_overrides,
                 resource_type=resource_type,
                 next_token=_token,
@@ -1589,7 +1589,7 @@ class AsyncAccessAnalyzerClient:
         _token = next_token
         while True:
             _response = await self.list_findings(
-                analyzer_arn,
+                analyzer_arn=analyzer_arn,
                 config_overrides=config_overrides,
                 filter=filter,
                 sort=sort,
@@ -1686,7 +1686,7 @@ class AsyncAccessAnalyzerClient:
         _token = next_token
         while True:
             _response = await self.list_findings_v2(
-                analyzer_arn,
+                analyzer_arn=analyzer_arn,
                 config_overrides=config_overrides,
                 filter=filter,
                 max_results=max_results,
@@ -2211,8 +2211,8 @@ class AsyncAccessAnalyzerClient:
         _token = next_token
         while True:
             _response = await self.validate_policy(
-                policy_document,
-                policy_type,
+                policy_document=policy_document,
+                policy_type=policy_type,
                 config_overrides=config_overrides,
                 locale=locale,
                 max_results=max_results,
@@ -2895,7 +2895,7 @@ class AsyncAccessAnalyzerClient:
         _token = next_token
         while True:
             _response = await self.list_archive_rules(
-                analyzer_name,
+                analyzer_name=analyzer_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

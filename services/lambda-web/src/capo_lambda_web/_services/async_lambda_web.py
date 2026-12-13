@@ -737,7 +737,7 @@ class AsyncLambdaWebClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_web_function(  # noqa: F841
-                    function_name, config_overrides=config_overrides
+                    function_name=function_name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -800,7 +800,7 @@ class AsyncLambdaWebClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_web_function(  # noqa: F841
-                    function_name, config_overrides=config_overrides
+                    function_name=function_name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1125,7 +1125,9 @@ class AsyncLambdaWebClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_web_function_endpoint(  # noqa: F841
-                    function_name, endpoint_name, config_overrides=config_overrides
+                    function_name=function_name,
+                    endpoint_name=endpoint_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1190,7 +1192,9 @@ class AsyncLambdaWebClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_web_function_endpoint(  # noqa: F841
-                    function_name, endpoint_name, config_overrides=config_overrides
+                    function_name=function_name,
+                    endpoint_name=endpoint_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1239,7 +1243,9 @@ class AsyncLambdaWebClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_web_function_endpoint(  # noqa: F841
-                    function_name, endpoint_name, config_overrides=config_overrides
+                    function_name=function_name,
+                    endpoint_name=endpoint_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1488,7 +1494,7 @@ class AsyncLambdaWebClient:
         _token = next_token
         while True:
             _response = await self.list_web_function_endpoints(
-                function_name,
+                function_name=function_name,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
@@ -1680,7 +1686,9 @@ class AsyncLambdaWebClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_web_function_revision(  # noqa: F841
-                    function_name, revision_id, config_overrides=config_overrides
+                    function_name=function_name,
+                    revision_id=revision_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1838,7 +1846,7 @@ class AsyncLambdaWebClient:
         _token = next_token
         while True:
             _response = await self.list_web_function_revisions(
-                function_name,
+                function_name=function_name,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,

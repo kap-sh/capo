@@ -440,7 +440,7 @@ class AsyncCloudFrontKeyValueStoreClient:
         _token = next_token
         while True:
             _response = await self.list_keys(
-                kvs_arn,
+                kvs_arn=kvs_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

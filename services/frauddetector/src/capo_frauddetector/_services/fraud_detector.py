@@ -3158,7 +3158,7 @@ class FraudDetectorClient:
         _token = next_token
         while True:
             _response = self.get_list_elements(
-                name,
+                name=name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3584,7 +3584,7 @@ class FraudDetectorClient:
         _token = next_token
         while True:
             _response = self.get_rules(
-                detector_id,
+                detector_id=detector_id,
                 config_overrides=config_overrides,
                 rule_id=rule_id,
                 rule_version=rule_version,
@@ -3877,7 +3877,7 @@ class FraudDetectorClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

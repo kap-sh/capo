@@ -1217,8 +1217,8 @@ class InspectorClient:
         _token = next_token
         while True:
             _response = self.get_exclusions_preview(
-                assessment_template_arn,
-                preview_token,
+                assessment_template_arn=assessment_template_arn,
+                preview_token=preview_token,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1370,7 +1370,7 @@ class InspectorClient:
         _token = next_token
         while True:
             _response = self.list_assessment_run_agents(
-                assessment_run_arn,
+                assessment_run_arn=assessment_run_arn,
                 config_overrides=config_overrides,
                 filter=filter,
                 next_token=_token,
@@ -1854,7 +1854,7 @@ class InspectorClient:
         _token = next_token
         while True:
             _response = self.list_exclusions(
-                assessment_run_arn,
+                assessment_run_arn=assessment_run_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2188,7 +2188,7 @@ class InspectorClient:
         _token = next_token
         while True:
             _response = self.preview_agents(
-                preview_agents_arn,
+                preview_agents_arn=preview_agents_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

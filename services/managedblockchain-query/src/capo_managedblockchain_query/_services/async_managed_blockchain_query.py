@@ -498,7 +498,7 @@ class AsyncManagedBlockchainQueryClient:
         _token = next_token
         while True:
             _response = await self.list_asset_contracts(
-                contract_filter,
+                contract_filter=contract_filter,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -623,8 +623,8 @@ class AsyncManagedBlockchainQueryClient:
         _token = next_token
         while True:
             _response = await self.list_filtered_transaction_events(
-                network,
-                address_identifier_filter,
+                network=network,
+                address_identifier_filter=address_identifier_filter,
                 config_overrides=config_overrides,
                 time_filter=time_filter,
                 vout_filter=vout_filter,
@@ -723,7 +723,7 @@ class AsyncManagedBlockchainQueryClient:
         _token = next_token
         while True:
             _response = await self.list_token_balances(
-                token_filter,
+                token_filter=token_filter,
                 config_overrides=config_overrides,
                 owner_filter=owner_filter,
                 next_token=_token,
@@ -828,7 +828,7 @@ class AsyncManagedBlockchainQueryClient:
         _token = next_token
         while True:
             _response = await self.list_transaction_events(
-                network,
+                network=network,
                 config_overrides=config_overrides,
                 transaction_hash=transaction_hash,
                 transaction_id=transaction_id,
@@ -954,8 +954,8 @@ class AsyncManagedBlockchainQueryClient:
         _token = next_token
         while True:
             _response = await self.list_transactions(
-                address,
-                network,
+                address=address,
+                network=network,
                 config_overrides=config_overrides,
                 from_blockchain_instant=from_blockchain_instant,
                 to_blockchain_instant=to_blockchain_instant,

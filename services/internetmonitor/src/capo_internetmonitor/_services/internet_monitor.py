@@ -978,8 +978,8 @@ class InternetMonitorClient:
         _token = next_token
         while True:
             _response = self.get_query_results(
-                monitor_name,
-                query_id,
+                monitor_name=monitor_name,
+                query_id=query_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1320,7 +1320,7 @@ class InternetMonitorClient:
         _token = next_token
         while True:
             _response = self.list_health_events(
-                monitor_name,
+                monitor_name=monitor_name,
                 config_overrides=config_overrides,
                 start_time=start_time,
                 end_time=end_time,

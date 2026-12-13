@@ -287,7 +287,7 @@ class ELBProxyClient:
         _token = next_token
         while True:
             _response = self.list_proxy_versions(
-                type,
+                type=type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -650,7 +650,7 @@ class ELBProxyClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_proxy(  # noqa: F841
-                    proxy_identifier, config_overrides=config_overrides
+                    proxy_identifier=proxy_identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -713,7 +713,7 @@ class ELBProxyClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_proxy(  # noqa: F841
-                    proxy_identifier, config_overrides=config_overrides
+                    proxy_identifier=proxy_identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1199,8 +1199,8 @@ class ELBProxyClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_proxy_update(  # noqa: F841
-                    proxy_identifier,
-                    update_identifier,
+                    proxy_identifier=proxy_identifier,
+                    update_identifier=update_identifier,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -1336,7 +1336,7 @@ class ELBProxyClient:
         _token = next_token
         while True:
             _response = self.list_certificate_associations(
-                proxy_identifier,
+                proxy_identifier=proxy_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1423,7 +1423,7 @@ class ELBProxyClient:
         _token = next_token
         while True:
             _response = self.list_proxy_updates(
-                proxy_identifier,
+                proxy_identifier=proxy_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

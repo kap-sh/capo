@@ -2243,8 +2243,8 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channel_bans(
-                channel_arn,
-                chime_bearer,
+                channel_arn=channel_arn,
+                chime_bearer=chime_bearer,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2356,7 +2356,7 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channel_flows(
-                app_instance_arn,
+                app_instance_arn=app_instance_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2490,8 +2490,8 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channel_memberships(
-                channel_arn,
-                chime_bearer,
+                channel_arn=channel_arn,
+                chime_bearer=chime_bearer,
                 config_overrides=config_overrides,
                 type=type,
                 max_results=max_results,
@@ -2614,7 +2614,7 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channel_memberships_for_app_instance_user(
-                chime_bearer,
+                chime_bearer=chime_bearer,
                 config_overrides=config_overrides,
                 app_instance_user_arn=app_instance_user_arn,
                 max_results=max_results,
@@ -2767,8 +2767,8 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channel_messages(
-                channel_arn,
-                chime_bearer,
+                channel_arn=channel_arn,
+                chime_bearer=chime_bearer,
                 config_overrides=config_overrides,
                 sort_order=sort_order,
                 not_before=not_before,
@@ -2888,8 +2888,8 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channel_moderators(
-                channel_arn,
-                chime_bearer,
+                channel_arn=channel_arn,
+                chime_bearer=chime_bearer,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3016,8 +3016,8 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channels(
-                app_instance_arn,
-                chime_bearer,
+                app_instance_arn=app_instance_arn,
+                chime_bearer=chime_bearer,
                 config_overrides=config_overrides,
                 privacy=privacy,
                 max_results=max_results,
@@ -3130,7 +3130,7 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channels_associated_with_channel_flow(
-                channel_flow_arn,
+                channel_flow_arn=channel_flow_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3251,7 +3251,7 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channels_moderated_by_app_instance_user(
-                chime_bearer,
+                chime_bearer=chime_bearer,
                 config_overrides=config_overrides,
                 app_instance_user_arn=app_instance_user_arn,
                 max_results=max_results,
@@ -3368,8 +3368,8 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_sub_channels(
-                channel_arn,
-                chime_bearer,
+                channel_arn=channel_arn,
+                chime_bearer=chime_bearer,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3823,7 +3823,7 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.search_channels(
-                fields,
+                fields=fields,
                 config_overrides=config_overrides,
                 chime_bearer=chime_bearer,
                 max_results=max_results,

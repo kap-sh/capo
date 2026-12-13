@@ -472,8 +472,8 @@ class b2biClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_transformer_job(  # noqa: F841
-                    transformer_job_id,
-                    transformer_id,
+                    transformer_job_id=transformer_job_id,
+                    transformer_id=transformer_id,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:

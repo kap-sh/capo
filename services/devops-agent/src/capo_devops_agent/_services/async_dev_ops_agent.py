@@ -1451,8 +1451,8 @@ class AsyncDevOpsAgentClient:
         _token = next_token
         while True:
             _response = await self.list_asset_files(
-                agent_space_id,
-                asset_id,
+                agent_space_id=agent_space_id,
+                asset_id=asset_id,
                 config_overrides=config_overrides,
                 asset_version=asset_version,
                 next_token=_token,
@@ -1554,7 +1554,7 @@ class AsyncDevOpsAgentClient:
         _token = next_token
         while True:
             _response = await self.list_assets(
-                agent_space_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 asset_type=asset_type,
                 updated_after=updated_after,
@@ -1729,8 +1729,8 @@ class AsyncDevOpsAgentClient:
         _token = next_token
         while True:
             _response = await self.list_asset_versions(
-                agent_space_id,
-                asset_id,
+                agent_space_id=agent_space_id,
+                asset_id=asset_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1835,7 +1835,7 @@ class AsyncDevOpsAgentClient:
         _token = next_token
         while True:
             _response = await self.list_backlog_tasks(
-                agent_space_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 filter=filter,
                 limit=limit,
@@ -2000,8 +2000,8 @@ class AsyncDevOpsAgentClient:
         _token = next_token
         while True:
             _response = await self.list_executions(
-                agent_space_id,
-                task_id,
+                agent_space_id=agent_space_id,
+                task_id=task_id,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
@@ -2097,7 +2097,7 @@ class AsyncDevOpsAgentClient:
         _token = next_token
         while True:
             _response = await self.list_goals(
-                agent_space_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 status=status,
                 goal_type=goal_type,
@@ -2199,8 +2199,8 @@ class AsyncDevOpsAgentClient:
         _token = next_token
         while True:
             _response = await self.list_journal_records(
-                agent_space_id,
-                execution_id,
+                agent_space_id=agent_space_id,
+                execution_id=execution_id,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
@@ -2485,7 +2485,7 @@ class AsyncDevOpsAgentClient:
         _token = next_token
         while True:
             _response = await self.list_triggers(
-                agent_space_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 status=status,
                 next_token=_token,
@@ -4438,7 +4438,7 @@ class AsyncDevOpsAgentClient:
         _token = next_token
         while True:
             _response = await self.list_associations(
-                agent_space_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

@@ -1258,9 +1258,9 @@ class CodeGuruProfilerClient:
         _token = next_token
         while True:
             _response = self.list_findings_reports(
-                profiling_group_name,
-                start_time,
-                end_time,
+                profiling_group_name=profiling_group_name,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1364,10 +1364,10 @@ class CodeGuruProfilerClient:
         _token = next_token
         while True:
             _response = self.list_profile_times(
-                profiling_group_name,
-                start_time,
-                end_time,
-                period,
+                profiling_group_name=profiling_group_name,
+                start_time=start_time,
+                end_time=end_time,
+                period=period,
                 config_overrides=config_overrides,
                 order_by=order_by,
                 max_results=max_results,

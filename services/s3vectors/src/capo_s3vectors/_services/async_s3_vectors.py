@@ -2025,7 +2025,7 @@ class AsyncS3VectorsClient:
         _token = next_token
         while True:
             _response = await self.query_vectors(
-                top_k,
+                top_k=top_k,
                 config_overrides=config_overrides,
                 vector_bucket_name=vector_bucket_name,
                 index_name=index_name,

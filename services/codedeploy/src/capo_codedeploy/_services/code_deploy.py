@@ -1942,7 +1942,7 @@ class CodeDeployClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_deployment(  # noqa: F841
-                    deployment_id, config_overrides=config_overrides
+                    deployment_id=deployment_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2408,7 +2408,7 @@ class CodeDeployClient:
         _token = next_token
         while True:
             _response = self.list_application_revisions(
-                application_name,
+                application_name=application_name,
                 config_overrides=config_overrides,
                 sort_by=sort_by,
                 sort_order=sort_order,
@@ -2652,7 +2652,7 @@ class CodeDeployClient:
         _token = next_token
         while True:
             _response = self.list_deployment_groups(
-                application_name,
+                application_name=application_name,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -2763,7 +2763,7 @@ class CodeDeployClient:
         _token = next_token
         while True:
             _response = self.list_deployment_instances(
-                deployment_id,
+                deployment_id=deployment_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 instance_status_filter=instance_status_filter,

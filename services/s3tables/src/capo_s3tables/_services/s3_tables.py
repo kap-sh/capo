@@ -746,7 +746,7 @@ class S3TablesClient:
         _token = continuation_token
         while True:
             _response = self.list_namespaces(
-                table_bucket_arn,
+                table_bucket_arn=table_bucket_arn,
                 config_overrides=config_overrides,
                 prefix=prefix,
                 continuation_token=_token,
@@ -3558,7 +3558,7 @@ class S3TablesClient:
         _token = continuation_token
         while True:
             _response = self.list_tables(
-                table_bucket_arn,
+                table_bucket_arn=table_bucket_arn,
                 config_overrides=config_overrides,
                 namespace=namespace,
                 prefix=prefix,

@@ -1913,7 +1913,7 @@ class AsyncVerifiedPermissionsClient:
         _token = next_token
         while True:
             _response = await self.list_identity_sources(
-                policy_store_id,
+                policy_store_id=policy_store_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2370,7 +2370,7 @@ class AsyncVerifiedPermissionsClient:
         _token = next_token
         while True:
             _response = await self.list_policies(
-                policy_store_id,
+                policy_store_id=policy_store_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2790,7 +2790,7 @@ class AsyncVerifiedPermissionsClient:
         _token = next_token
         while True:
             _response = await self.list_policy_templates(
-                policy_store_id,
+                policy_store_id=policy_store_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

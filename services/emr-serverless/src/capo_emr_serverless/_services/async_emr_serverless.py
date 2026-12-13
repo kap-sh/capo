@@ -1428,7 +1428,7 @@ class AsyncEMRServerlessClient:
         _token = next_token
         while True:
             _response = await self.list_job_runs(
-                application_id,
+                application_id=application_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1577,8 +1577,8 @@ class AsyncEMRServerlessClient:
         _token = next_token
         while True:
             _response = await self.list_job_run_attempts(
-                application_id,
-                job_run_id,
+                application_id=application_id,
+                job_run_id=job_run_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1877,7 +1877,7 @@ class AsyncEMRServerlessClient:
         _token = next_token
         while True:
             _response = await self.list_sessions(
-                application_id,
+                application_id=application_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

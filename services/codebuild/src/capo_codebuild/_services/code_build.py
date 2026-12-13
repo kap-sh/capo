@@ -1874,7 +1874,7 @@ class CodeBuildClient:
         _token = next_token
         while True:
             _response = self.describe_code_coverages(
-                report_arn,
+                report_arn=report_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1972,7 +1972,7 @@ class CodeBuildClient:
         _token = next_token
         while True:
             _response = self.describe_test_cases(
-                report_arn,
+                report_arn=report_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2635,7 +2635,7 @@ class CodeBuildClient:
         _token = next_token
         while True:
             _response = self.list_builds_for_project(
-                project_name,
+                project_name=project_name,
                 config_overrides=config_overrides,
                 sort_order=sort_order,
                 next_token=_token,
@@ -2760,7 +2760,7 @@ class CodeBuildClient:
         _token = next_token
         while True:
             _response = self.list_command_executions_for_sandbox(
-                sandbox_id,
+                sandbox_id=sandbox_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 sort_order=sort_order,
@@ -3322,7 +3322,7 @@ class CodeBuildClient:
         _token = next_token
         while True:
             _response = self.list_reports_for_report_group(
-                report_group_arn,
+                report_group_arn=report_group_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 sort_order=sort_order,
@@ -3530,7 +3530,7 @@ class CodeBuildClient:
         _token = next_token
         while True:
             _response = self.list_sandboxes_for_project(
-                project_name,
+                project_name=project_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 sort_order=sort_order,

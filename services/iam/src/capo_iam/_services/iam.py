@@ -5209,7 +5209,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.get_group(
-                group_name,
+                group_name=group_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -5402,7 +5402,8 @@ class IAMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_instance_profile(  # noqa: F841
-                    instance_profile_name, config_overrides=config_overrides
+                    instance_profile_name=instance_profile_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -5748,7 +5749,7 @@ class IAMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_policy(  # noqa: F841
-                    policy_arn, config_overrides=config_overrides
+                    policy_arn=policy_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -5893,7 +5894,7 @@ class IAMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_role(  # noqa: F841
-                    role_name, config_overrides=config_overrides
+                    role_name=role_name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -6968,7 +6969,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_attached_group_policies(
-                group_name,
+                group_name=group_name,
                 config_overrides=config_overrides,
                 path_prefix=path_prefix,
                 marker=_token,
@@ -7057,7 +7058,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_attached_role_policies(
-                role_name,
+                role_name=role_name,
                 config_overrides=config_overrides,
                 path_prefix=path_prefix,
                 marker=_token,
@@ -7146,7 +7147,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_attached_user_policies(
-                user_name,
+                user_name=user_name,
                 config_overrides=config_overrides,
                 path_prefix=path_prefix,
                 marker=_token,
@@ -7306,7 +7307,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_entities_for_policy(
-                policy_arn,
+                policy_arn=policy_arn,
                 config_overrides=config_overrides,
                 entity_filter=entity_filter,
                 path_prefix=path_prefix,
@@ -7395,7 +7396,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_group_policies(
-                group_name,
+                group_name=group_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -7570,7 +7571,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_groups_for_user(
-                user_name,
+                user_name=user_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -7733,7 +7734,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_instance_profiles_for_role(
-                role_name,
+                role_name=role_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -7815,7 +7816,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_instance_profile_tags(
-                instance_profile_name,
+                instance_profile_name=instance_profile_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -7984,7 +7985,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_mfa_device_tags(
-                serial_number,
+                serial_number=serial_number,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -8110,7 +8111,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_open_id_connect_provider_tags(
-                open_id_connect_provider_arn,
+                open_id_connect_provider_arn=open_id_connect_provider_arn,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -8401,7 +8402,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_policy_tags(
-                policy_arn,
+                policy_arn=policy_arn,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -8484,7 +8485,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_policy_versions(
-                policy_arn,
+                policy_arn=policy_arn,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -8566,7 +8567,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_role_policies(
-                role_name,
+                role_name=role_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -8733,7 +8734,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_role_tags(
-                role_name,
+                role_name=role_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -8859,7 +8860,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_saml_provider_tags(
-                saml_provider_arn,
+                saml_provider_arn=saml_provider_arn,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -9024,7 +9025,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_server_certificate_tags(
-                server_certificate_name,
+                server_certificate_name=server_certificate_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -9341,7 +9342,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_user_policies(
-                user_name,
+                user_name=user_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -9514,7 +9515,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_user_tags(
-                user_name,
+                user_name=user_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -9700,7 +9701,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_workload_identity_provider_outbound_signers(
-                workload_identity_provider_arn,
+                workload_identity_provider_arn=workload_identity_provider_arn,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -9869,7 +9870,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_workload_identity_provider_tags(
-                workload_identity_provider_arn,
+                workload_identity_provider_arn=workload_identity_provider_arn,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -9970,7 +9971,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_workload_identity_templates(
-                workload_identity_provider_arn,
+                workload_identity_provider_arn=workload_identity_provider_arn,
                 config_overrides=config_overrides,
                 resource_scope=resource_scope,
                 marker=_token,
@@ -10055,7 +10056,7 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.list_workload_identity_template_tags(
-                workload_identity_template_arn,
+                workload_identity_template_arn=workload_identity_template_arn,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -11116,8 +11117,8 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.simulate_custom_policy(
-                policy_input_list,
-                action_names,
+                policy_input_list=policy_input_list,
+                action_names=action_names,
                 config_overrides=config_overrides,
                 permissions_boundary_policy_input_list=permissions_boundary_policy_input_list,
                 ordered_organization_policy_input_list=ordered_organization_policy_input_list,
@@ -11295,8 +11296,8 @@ class IAMClient:
         _token = marker
         while True:
             _response = self.simulate_principal_policy(
-                policy_source_arn,
-                action_names,
+                policy_source_arn=policy_source_arn,
+                action_names=action_names,
                 config_overrides=config_overrides,
                 policy_input_list=policy_input_list,
                 permissions_boundary_policy_input_list=permissions_boundary_policy_input_list,

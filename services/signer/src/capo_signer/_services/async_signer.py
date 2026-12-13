@@ -413,7 +413,7 @@ class AsyncsignerClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_signing_job(  # noqa: F841
-                    job_id, config_overrides=config_overrides
+                    job_id=job_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e

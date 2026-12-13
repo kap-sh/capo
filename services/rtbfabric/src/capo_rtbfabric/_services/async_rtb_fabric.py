@@ -586,7 +586,7 @@ class AsyncRTBFabricClient:
         _token = next_token
         while True:
             _response = await self.list_available_module_versions(
-                module_id,
+                module_id=module_id,
                 config_overrides=config_overrides,
                 status=status,
                 max_results=max_results,
@@ -1110,7 +1110,9 @@ class AsyncRTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_link(  # noqa: F841
-                    gateway_id, link_id, config_overrides=config_overrides
+                    gateway_id=gateway_id,
+                    link_id=link_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1184,7 +1186,9 @@ class AsyncRTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_link(  # noqa: F841
-                    gateway_id, link_id, config_overrides=config_overrides
+                    gateway_id=gateway_id,
+                    link_id=link_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1256,7 +1260,9 @@ class AsyncRTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_link(  # noqa: F841
-                    gateway_id, link_id, config_overrides=config_overrides
+                    gateway_id=gateway_id,
+                    link_id=link_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1432,7 +1438,7 @@ class AsyncRTBFabricClient:
         _token = next_token
         while True:
             _response = await self.list_links(
-                gateway_id,
+                gateway_id=gateway_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1971,7 +1977,10 @@ class AsyncRTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_link_routing_rule(  # noqa: F841
-                    gateway_id, link_id, rule_id, config_overrides=config_overrides
+                    gateway_id=gateway_id,
+                    link_id=link_id,
+                    rule_id=rule_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2041,7 +2050,10 @@ class AsyncRTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_link_routing_rule(  # noqa: F841
-                    gateway_id, link_id, rule_id, config_overrides=config_overrides
+                    gateway_id=gateway_id,
+                    link_id=link_id,
+                    rule_id=rule_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2294,8 +2306,8 @@ class AsyncRTBFabricClient:
         _token = next_token
         while True:
             _response = await self.list_link_routing_rules(
-                gateway_id,
-                link_id,
+                gateway_id=gateway_id,
+                link_id=link_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2470,7 +2482,7 @@ class AsyncRTBFabricClient:
         _token = next_token
         while True:
             _response = await self.list_updates(
-                gateway_id,
+                gateway_id=gateway_id,
                 config_overrides=config_overrides,
                 link_id=link_id,
                 rule_id=rule_id,
@@ -2641,7 +2653,7 @@ class AsyncRTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_requester_gateway(  # noqa: F841
-                    gateway_id, config_overrides=config_overrides
+                    gateway_id=gateway_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2707,7 +2719,7 @@ class AsyncRTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_requester_gateway(  # noqa: F841
-                    gateway_id, config_overrides=config_overrides
+                    gateway_id=gateway_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -3087,7 +3099,9 @@ class AsyncRTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_outbound_external_link(  # noqa: F841
-                    gateway_id, link_id, config_overrides=config_overrides
+                    gateway_id=gateway_id,
+                    link_id=link_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3169,7 +3183,9 @@ class AsyncRTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_outbound_external_link(  # noqa: F841
-                    gateway_id, link_id, config_overrides=config_overrides
+                    gateway_id=gateway_id,
+                    link_id=link_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3426,7 +3442,7 @@ class AsyncRTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_responder_gateway(  # noqa: F841
-                    gateway_id, config_overrides=config_overrides
+                    gateway_id=gateway_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -3492,7 +3508,7 @@ class AsyncRTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_responder_gateway(  # noqa: F841
-                    gateway_id, config_overrides=config_overrides
+                    gateway_id=gateway_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -3796,7 +3812,9 @@ class AsyncRTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_certificate_association(  # noqa: F841
-                    gateway_id, acm_certificate_arn, config_overrides=config_overrides
+                    gateway_id=gateway_id,
+                    acm_certificate_arn=acm_certificate_arn,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3871,7 +3889,9 @@ class AsyncRTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_certificate_association(  # noqa: F841
-                    gateway_id, acm_certificate_arn, config_overrides=config_overrides
+                    gateway_id=gateway_id,
+                    acm_certificate_arn=acm_certificate_arn,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3985,7 +4005,7 @@ class AsyncRTBFabricClient:
         _token = next_token
         while True:
             _response = await self.list_certificate_associations(
-                gateway_id,
+                gateway_id=gateway_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4327,7 +4347,9 @@ class AsyncRTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_inbound_external_link(  # noqa: F841
-                    gateway_id, link_id, config_overrides=config_overrides
+                    gateway_id=gateway_id,
+                    link_id=link_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -4409,7 +4431,9 @@ class AsyncRTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_inbound_external_link(  # noqa: F841
-                    gateway_id, link_id, config_overrides=config_overrides
+                    gateway_id=gateway_id,
+                    link_id=link_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e

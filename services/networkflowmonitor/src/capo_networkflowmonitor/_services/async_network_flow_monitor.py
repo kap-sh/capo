@@ -335,7 +335,7 @@ class AsyncNetworkFlowMonitorClient:
         _token = next_token
         while True:
             _response = await self.get_monitor_scope_suggestions(
-                monitor_arn,
+                monitor_arn=monitor_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -926,8 +926,8 @@ class AsyncNetworkFlowMonitorClient:
         _token = next_token
         while True:
             _response = await self.get_query_results_monitor_top_contributors(
-                monitor_name,
-                query_id,
+                monitor_name=monitor_name,
+                query_id=query_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1530,8 +1530,8 @@ class AsyncNetworkFlowMonitorClient:
         _token = next_token
         while True:
             _response = await self.get_query_results_performance_monitor(
-                monitor_name,
-                query_id,
+                monitor_name=monitor_name,
+                query_id=query_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2106,8 +2106,8 @@ class AsyncNetworkFlowMonitorClient:
         _token = next_token
         while True:
             _response = await self.get_query_results_workload_insights_top_contributors(
-                scope_id,
-                query_id,
+                scope_id=scope_id,
+                query_id=query_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2196,8 +2196,8 @@ class AsyncNetworkFlowMonitorClient:
         while True:
             _response = (
                 await self.get_query_results_workload_insights_top_contributors_data(
-                    scope_id,
-                    query_id,
+                    scope_id=scope_id,
+                    query_id=query_id,
                     config_overrides=config_overrides,
                     next_token=_token,
                     max_results=max_results,

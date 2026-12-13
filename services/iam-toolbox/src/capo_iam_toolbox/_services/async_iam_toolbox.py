@@ -223,7 +223,7 @@ class AsyncIAMToolboxClient:
         _token = next_token
         while True:
             _response = await self.get_request_authorization_details(
-                authorization_id,
+                authorization_id=authorization_id,
                 config_overrides=config_overrides,
                 next_token=_token,
             )

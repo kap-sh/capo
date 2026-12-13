@@ -727,7 +727,7 @@ class AsyncConnectParticipantClient:
         _token = next_token
         while True:
             _response = await self.get_transcript(
-                connection_token,
+                connection_token=connection_token,
                 config_overrides=config_overrides,
                 contact_id=contact_id,
                 max_results=max_results,

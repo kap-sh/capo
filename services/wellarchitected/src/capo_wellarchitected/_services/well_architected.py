@@ -2888,7 +2888,7 @@ class WellArchitectedClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_agent_organizational_report(  # noqa: F841
-                    report_id, config_overrides=config_overrides
+                    report_id=report_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -4209,7 +4209,7 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_agent_contexts(
-                profile_arn,
+                profile_arn=profile_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4305,7 +4305,7 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_agent_goals(
-                profile_arn,
+                profile_arn=profile_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4577,7 +4577,7 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_agent_recommendation_generations(
-                profile_arn,
+                profile_arn=profile_arn,
                 config_overrides=config_overrides,
                 recommendation_type=recommendation_type,
                 max_results=max_results,
@@ -4672,7 +4672,7 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_agent_recommendation_items(
-                recommendation_arn,
+                recommendation_arn=recommendation_arn,
                 config_overrides=config_overrides,
                 type=type,
                 max_results=max_results,
@@ -4782,7 +4782,7 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_agent_recommendations(
-                profile_arn,
+                profile_arn=profile_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4891,8 +4891,8 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_answers(
-                workload_id,
-                lens_alias,
+                workload_id=workload_id,
+                lens_alias=lens_alias,
                 config_overrides=config_overrides,
                 pillar_id=pillar_id,
                 milestone_number=milestone_number,
@@ -4996,7 +4996,7 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_check_details(
-                workload_id,
+                workload_id=workload_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5101,7 +5101,7 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_check_summaries(
-                workload_id,
+                workload_id=workload_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5305,8 +5305,8 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_lens_review_improvements(
-                workload_id,
-                lens_alias,
+                workload_id=workload_id,
+                lens_alias=lens_alias,
                 config_overrides=config_overrides,
                 pillar_id=pillar_id,
                 milestone_number=milestone_number,
@@ -5395,7 +5395,7 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_lens_reviews(
-                workload_id,
+                workload_id=workload_id,
                 config_overrides=config_overrides,
                 milestone_number=milestone_number,
                 next_token=_token,
@@ -5490,7 +5490,7 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_lens_shares(
-                lens_alias,
+                lens_alias=lens_alias,
                 config_overrides=config_overrides,
                 shared_with_prefix=shared_with_prefix,
                 next_token=_token,
@@ -5570,7 +5570,7 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_milestones(
-                workload_id,
+                workload_id=workload_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5936,7 +5936,7 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_profile_shares(
-                profile_arn,
+                profile_arn=profile_arn,
                 config_overrides=config_overrides,
                 shared_with_prefix=shared_with_prefix,
                 next_token=_token,
@@ -6027,8 +6027,8 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_review_template_answers(
-                template_arn,
-                lens_alias,
+                template_arn=template_arn,
+                lens_alias=lens_alias,
                 config_overrides=config_overrides,
                 pillar_id=pillar_id,
                 next_token=_token,
@@ -6363,7 +6363,7 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_template_shares(
-                template_arn,
+                template_arn=template_arn,
                 config_overrides=config_overrides,
                 shared_with_prefix=shared_with_prefix,
                 next_token=_token,
@@ -6545,7 +6545,7 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_workload_shares(
-                workload_id,
+                workload_id=workload_id,
                 config_overrides=config_overrides,
                 shared_with_prefix=shared_with_prefix,
                 next_token=_token,

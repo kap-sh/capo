@@ -1119,7 +1119,7 @@ class odbClient:
         _token = next_token
         while True:
             _response = self.list_gi_minor_versions(
-                gi_version,
+                gi_version=gi_version,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1287,8 +1287,8 @@ class odbClient:
         _token = next_token
         while True:
             _response = self.list_system_versions(
-                gi_version,
-                shape,
+                gi_version=gi_version,
+                shape=shape,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1752,7 +1752,7 @@ class odbClient:
         _token = next_token
         while True:
             _response = self.list_autonomous_database_backups(
-                autonomous_database_id,
+                autonomous_database_id=autonomous_database_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2808,7 +2808,7 @@ class odbClient:
         _token = next_token
         while True:
             _response = self.list_autonomous_database_clones(
-                autonomous_database_id,
+                autonomous_database_id=autonomous_database_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2889,7 +2889,7 @@ class odbClient:
         _token = next_token
         while True:
             _response = self.list_autonomous_database_peers(
-                autonomous_database_id,
+                autonomous_database_id=autonomous_database_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2971,7 +2971,7 @@ class odbClient:
         _token = next_token
         while True:
             _response = self.list_autonomous_database_refreshable_clones(
-                autonomous_database_id,
+                autonomous_database_id=autonomous_database_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3802,7 +3802,7 @@ class odbClient:
         _token = next_token
         while True:
             _response = self.list_autonomous_virtual_machines(
-                cloud_autonomous_vm_cluster_id,
+                cloud_autonomous_vm_cluster_id=cloud_autonomous_vm_cluster_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4372,7 +4372,7 @@ class odbClient:
         _token = next_token
         while True:
             _response = self.list_db_servers(
-                cloud_exadata_infrastructure_id,
+                cloud_exadata_infrastructure_id=cloud_exadata_infrastructure_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

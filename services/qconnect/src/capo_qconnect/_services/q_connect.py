@@ -1020,7 +1020,7 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.list_models(
-                assistant_id,
+                assistant_id=assistant_id,
                 config_overrides=config_overrides,
                 ai_prompt_type=ai_prompt_type,
                 model_lifecycle=model_lifecycle,
@@ -1269,7 +1269,7 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.query_assistant(
-                assistant_id,
+                assistant_id=assistant_id,
                 config_overrides=config_overrides,
                 query_text=query_text,
                 next_token=_token,
@@ -1549,8 +1549,8 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.search_sessions(
-                assistant_id,
-                search_expression,
+                assistant_id=assistant_id,
+                search_expression=search_expression,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2002,7 +2002,7 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.list_ai_agents(
-                assistant_id,
+                assistant_id=assistant_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2234,8 +2234,8 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.list_ai_agent_versions(
-                assistant_id,
-                ai_agent_id,
+                assistant_id=assistant_id,
+                ai_agent_id=ai_agent_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2707,7 +2707,7 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.list_ai_guardrails(
-                assistant_id,
+                assistant_id=assistant_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2931,8 +2931,8 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.list_ai_guardrail_versions(
-                assistant_id,
-                ai_guardrail_id,
+                assistant_id=assistant_id,
+                ai_guardrail_id=ai_guardrail_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3346,7 +3346,7 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.list_ai_prompts(
-                assistant_id,
+                assistant_id=assistant_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3570,8 +3570,8 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.list_ai_prompt_versions(
-                assistant_id,
-                ai_prompt_id,
+                assistant_id=assistant_id,
+                ai_prompt_id=ai_prompt_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3817,7 +3817,7 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.list_assistant_associations(
-                assistant_id,
+                assistant_id=assistant_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4201,8 +4201,8 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.list_messages(
-                assistant_id,
-                session_id,
+                assistant_id=assistant_id,
+                session_id=session_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4294,8 +4294,8 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.list_spans(
-                assistant_id,
-                session_id,
+                assistant_id=assistant_id,
+                session_id=session_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4993,7 +4993,7 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.list_import_jobs(
-                knowledge_base_id,
+                knowledge_base_id=knowledge_base_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5194,8 +5194,8 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.search_content(
-                knowledge_base_id,
-                search_expression,
+                knowledge_base_id=knowledge_base_id,
+                search_expression=search_expression,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5292,8 +5292,8 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.search_message_templates(
-                knowledge_base_id,
-                search_expression,
+                knowledge_base_id=knowledge_base_id,
+                search_expression=search_expression,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5414,8 +5414,8 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.search_quick_responses(
-                knowledge_base_id,
-                search_expression,
+                knowledge_base_id=knowledge_base_id,
+                search_expression=search_expression,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5997,7 +5997,7 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.list_contents(
-                knowledge_base_id,
+                knowledge_base_id=knowledge_base_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -6309,8 +6309,8 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.list_content_associations(
-                knowledge_base_id,
-                content_id,
+                knowledge_base_id=knowledge_base_id,
+                content_id=content_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -6737,7 +6737,7 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.list_message_templates(
-                knowledge_base_id,
+                knowledge_base_id=knowledge_base_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -7159,8 +7159,8 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.list_message_template_versions(
-                knowledge_base_id,
-                message_template_id,
+                knowledge_base_id=knowledge_base_id,
+                message_template_id=message_template_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -7796,7 +7796,7 @@ class QConnectClient:
         _token = next_token
         while True:
             _response = self.list_quick_responses(
-                knowledge_base_id,
+                knowledge_base_id=knowledge_base_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

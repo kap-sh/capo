@@ -574,7 +574,7 @@ class CloudExtensionsClient:
         _token = next_token
         while True:
             _response = self.list_extension_versions(
-                identifier,
+                identifier=identifier,
                 config_overrides=config_overrides,
                 version_selector=version_selector,
                 max_results=max_results,
@@ -1395,7 +1395,7 @@ class CloudExtensionsClient:
         _token = next_token
         while True:
             _response = self.list_profile_entries(
-                profile_identifier,
+                profile_identifier=profile_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

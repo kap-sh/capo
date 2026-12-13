@@ -1305,7 +1305,8 @@ class AsyncDynamoDBClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_bulk_operation(  # noqa: F841
-                    bulk_operation_arn, config_overrides=config_overrides
+                    bulk_operation_arn=bulk_operation_arn,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1485,7 +1486,9 @@ class AsyncDynamoDBClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_contributor_insights(  # noqa: F841
-                    table_name, config_overrides=config_overrides, index_name=index_name
+                    table_name=table_name,
+                    config_overrides=config_overrides,
+                    index_name=index_name,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1626,7 +1629,7 @@ class AsyncDynamoDBClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_export(  # noqa: F841
-                    export_arn, config_overrides=config_overrides
+                    export_arn=export_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1824,7 +1827,7 @@ class AsyncDynamoDBClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_import(  # noqa: F841
-                    import_arn, config_overrides=config_overrides
+                    import_arn=import_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1937,7 +1940,7 @@ class AsyncDynamoDBClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_kinesis_streaming_destination(  # noqa: F841
-                    table_name, config_overrides=config_overrides
+                    table_name=table_name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2093,7 +2096,7 @@ class AsyncDynamoDBClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_table(  # noqa: F841
-                    table_name, config_overrides=config_overrides
+                    table_name=table_name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2142,7 +2145,7 @@ class AsyncDynamoDBClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_table(  # noqa: F841
-                    table_name, config_overrides=config_overrides
+                    table_name=table_name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -3846,7 +3849,7 @@ class AsyncDynamoDBClient:
         _token = exclusive_start_key
         while True:
             _response = await self.query(
-                table_name,
+                table_name=table_name,
                 config_overrides=config_overrides,
                 index_name=index_name,
                 select=select,
@@ -4261,7 +4264,7 @@ class AsyncDynamoDBClient:
         _token = exclusive_start_key
         while True:
             _response = await self.scan(
-                table_name,
+                table_name=table_name,
                 config_overrides=config_overrides,
                 index_name=index_name,
                 attributes_to_get=attributes_to_get,

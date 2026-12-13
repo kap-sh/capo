@@ -4113,8 +4113,8 @@ class WorkSpacesClient:
         _token = next_token
         while True:
             _response = self.describe_application_associations(
-                application_id,
-                associated_resource_types,
+                application_id=application_id,
+                associated_resource_types=associated_resource_types,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

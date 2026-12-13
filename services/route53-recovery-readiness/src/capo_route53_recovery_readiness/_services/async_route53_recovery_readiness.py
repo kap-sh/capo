@@ -962,7 +962,7 @@ class AsyncRoute53RecoveryReadinessClient:
         _token = next_token
         while True:
             _response = await self.get_cell_readiness_summary(
-                cell_name,
+                cell_name=cell_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1106,8 +1106,8 @@ class AsyncRoute53RecoveryReadinessClient:
         _token = next_token
         while True:
             _response = await self.get_readiness_check_resource_status(
-                readiness_check_name,
-                resource_identifier,
+                readiness_check_name=readiness_check_name,
+                resource_identifier=resource_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1197,7 +1197,7 @@ class AsyncRoute53RecoveryReadinessClient:
         _token = next_token
         while True:
             _response = await self.get_readiness_check_status(
-                readiness_check_name,
+                readiness_check_name=readiness_check_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1337,7 +1337,7 @@ class AsyncRoute53RecoveryReadinessClient:
         _token = next_token
         while True:
             _response = await self.get_recovery_group_readiness_summary(
-                recovery_group_name,
+                recovery_group_name=recovery_group_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

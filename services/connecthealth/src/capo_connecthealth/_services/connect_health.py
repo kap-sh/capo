@@ -1001,7 +1001,7 @@ class ConnectHealthClient:
         _token = next_token
         while True:
             _response = self.list_datasets(
-                domain_id,
+                domain_id=domain_id,
                 config_overrides=config_overrides,
                 type=type,
                 next_token=_token,
@@ -1158,7 +1158,7 @@ class ConnectHealthClient:
         _token = next_token
         while True:
             _response = self.list_subscriptions(
-                domain_id,
+                domain_id=domain_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

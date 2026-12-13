@@ -1056,7 +1056,7 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_access_controls(
-                app_name,
+                app_name=app_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1142,7 +1142,7 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_api_keys(
-                branch_arn,
+                branch_arn=branch_arn,
                 config_overrides=config_overrides,
                 status=status,
                 max_results=max_results,
@@ -1315,9 +1315,9 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_git_branches(
-                provider,
-                owner,
-                repository_path,
+                provider=provider,
+                owner=owner,
+                repository_path=repository_path,
                 config_overrides=config_overrides,
                 repository_name=repository_name,
                 max_results=max_results,
@@ -1546,7 +1546,7 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_plan_violations(
-                target_plan,
+                target_plan=target_plan,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1631,8 +1631,8 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_repositories(
-                provider,
-                owner,
+                provider=provider,
+                owner=owner,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2776,7 +2776,7 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_deployments_for_app(
-                app_name,
+                app_name=app_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3070,7 +3070,7 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_domain_associations_for_app(
-                app_name,
+                app_name=app_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3482,7 +3482,7 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_environments(
-                app_name,
+                app_name=app_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3722,8 +3722,8 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_deployments_for_environment(
-                app_name,
-                environment_name,
+                app_name=app_name,
+                environment_name=environment_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3818,8 +3818,8 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_environment_variables(
-                app_name,
-                environment_name,
+                app_name=app_name,
+                environment_name=environment_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4146,8 +4146,8 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_aliases(
-                app_name,
-                environment_name,
+                app_name=app_name,
+                environment_name=environment_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4399,8 +4399,8 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_branches(
-                app_name,
-                environment_name,
+                app_name=app_name,
+                environment_name=environment_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5604,7 +5604,7 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.get_environments_for_network_connector(
-                network_connector_name,
+                network_connector_name=network_connector_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

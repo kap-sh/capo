@@ -474,7 +474,7 @@ class AsyncAccountAccessClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_application(  # noqa: F841
-                    application_arn, config_overrides=config_overrides
+                    application_arn=application_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -874,8 +874,8 @@ class AsyncAccountAccessClient:
         _token = next_token
         while True:
             _response = await self.list_entitlements(
-                application_arn,
-                filter,
+                application_arn=application_arn,
+                filter=filter,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

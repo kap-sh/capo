@@ -2684,9 +2684,9 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.get_snapshots(
-                index_id,
-                interval,
-                metric_type,
+                index_id=index_id,
+                interval=interval,
+                metric_type=metric_type,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2770,7 +2770,7 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_access_control_configurations(
-                index_id,
+                index_id=index_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2854,7 +2854,7 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_data_sources(
-                index_id,
+                index_id=index_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2957,8 +2957,8 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_data_source_sync_jobs(
-                id,
-                index_id,
+                id=id,
+                index_id=index_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3048,8 +3048,8 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_entity_personas(
-                id,
-                index_id,
+                id=id,
+                index_id=index_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3138,8 +3138,8 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_experience_entities(
-                id,
-                index_id,
+                id=id,
+                index_id=index_id,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -3222,7 +3222,7 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_experiences(
-                index_id,
+                index_id=index_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3306,7 +3306,7 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_faqs(
-                index_id,
+                index_id=index_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3464,8 +3464,8 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_groups_older_than_ordering_id(
-                index_id,
-                ordering_id,
+                index_id=index_id,
+                ordering_id=ordering_id,
                 config_overrides=config_overrides,
                 data_source_id=data_source_id,
                 next_token=_token,
@@ -3627,7 +3627,7 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_query_suggestions_block_lists(
-                index_id,
+                index_id=index_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3763,7 +3763,7 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_thesauri(
-                index_id,
+                index_id=index_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

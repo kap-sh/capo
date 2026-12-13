@@ -4657,7 +4657,7 @@ class AsyncIoTWirelessClient:
         _token = next_token
         while True:
             _response = await self.list_multicast_groups_by_fuota_task(
-                id,
+                id=id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4965,7 +4965,7 @@ class AsyncIoTWirelessClient:
         _token = next_token
         while True:
             _response = await self.list_queued_messages(
-                id,
+                id=id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

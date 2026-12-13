@@ -479,8 +479,8 @@ class AsyncidentitystoreClient:
         _token = next_token
         while True:
             _response = await self.list_group_memberships(
-                identity_store_id,
-                group_id,
+                identity_store_id=identity_store_id,
+                group_id=group_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -680,8 +680,8 @@ class AsyncidentitystoreClient:
         _token = next_token
         while True:
             _response = await self.list_group_memberships_for_member(
-                identity_store_id,
-                member_id,
+                identity_store_id=identity_store_id,
+                member_id=member_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1048,7 +1048,7 @@ class AsyncidentitystoreClient:
         _token = next_token
         while True:
             _response = await self.list_groups(
-                identity_store_id,
+                identity_store_id=identity_store_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1752,7 +1752,7 @@ class AsyncidentitystoreClient:
         _token = next_token
         while True:
             _response = await self.list_users(
-                identity_store_id,
+                identity_store_id=identity_store_id,
                 config_overrides=config_overrides,
                 extensions=extensions,
                 max_results=max_results,

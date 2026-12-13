@@ -1313,7 +1313,7 @@ class AsyncRoute53GlobalResolverClient:
         _token = next_token
         while True:
             _response = await self.list_access_tokens(
-                dns_view_id,
+                dns_view_id=dns_view_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1990,7 +1990,7 @@ class AsyncRoute53GlobalResolverClient:
         _token = next_token
         while True:
             _response = await self.list_dns_views(
-                global_resolver_id,
+                global_resolver_id=global_resolver_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2495,7 +2495,7 @@ class AsyncRoute53GlobalResolverClient:
         _token = next_token
         while True:
             _response = await self.list_firewall_domains(
-                firewall_domain_list_id,
+                firewall_domain_list_id=firewall_domain_list_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2981,7 +2981,7 @@ class AsyncRoute53GlobalResolverClient:
         _token = next_token
         while True:
             _response = await self.list_firewall_rules(
-                dns_view_id,
+                dns_view_id=dns_view_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3863,7 +3863,7 @@ class AsyncRoute53GlobalResolverClient:
         _token = next_token
         while True:
             _response = await self.list_managed_firewall_domain_lists(
-                managed_firewall_domain_list_type,
+                managed_firewall_domain_list_type=managed_firewall_domain_list_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

@@ -2543,8 +2543,8 @@ class ServiceCatalogClient:
         _token = page_token
         while True:
             _response = self.describe_portfolio_shares(
-                portfolio_id,
-                type,
+                portfolio_id=portfolio_id,
+                type=type,
                 config_overrides=config_overrides,
                 page_token=_token,
                 page_size=page_size,
@@ -4407,7 +4407,7 @@ class ServiceCatalogClient:
         _token = page_token
         while True:
             _response = self.list_budgets_for_resource(
-                resource_id,
+                resource_id=resource_id,
                 config_overrides=config_overrides,
                 accept_language=accept_language,
                 page_size=page_size,
@@ -4509,7 +4509,7 @@ class ServiceCatalogClient:
         _token = page_token
         while True:
             _response = self.list_constraints_for_portfolio(
-                portfolio_id,
+                portfolio_id=portfolio_id,
                 config_overrides=config_overrides,
                 accept_language=accept_language,
                 product_id=product_id,
@@ -4607,7 +4607,7 @@ class ServiceCatalogClient:
         _token = page_token
         while True:
             _response = self.list_launch_paths(
-                product_id,
+                product_id=product_id,
                 config_overrides=config_overrides,
                 accept_language=accept_language,
                 page_size=page_size,
@@ -4709,8 +4709,8 @@ class ServiceCatalogClient:
         _token = page_token
         while True:
             _response = self.list_organization_portfolio_access(
-                portfolio_id,
-                organization_node_type,
+                portfolio_id=portfolio_id,
+                organization_node_type=organization_node_type,
                 config_overrides=config_overrides,
                 accept_language=accept_language,
                 page_token=_token,
@@ -4816,7 +4816,7 @@ class ServiceCatalogClient:
         _token = page_token
         while True:
             _response = self.list_portfolio_access(
-                portfolio_id,
+                portfolio_id=portfolio_id,
                 config_overrides=config_overrides,
                 accept_language=accept_language,
                 organization_parent_id=organization_parent_id,
@@ -5012,7 +5012,7 @@ class ServiceCatalogClient:
         _token = page_token
         while True:
             _response = self.list_portfolios_for_product(
-                product_id,
+                product_id=product_id,
                 config_overrides=config_overrides,
                 accept_language=accept_language,
                 page_token=_token,
@@ -5109,7 +5109,7 @@ class ServiceCatalogClient:
         _token = page_token
         while True:
             _response = self.list_principals_for_portfolio(
-                portfolio_id,
+                portfolio_id=portfolio_id,
                 config_overrides=config_overrides,
                 accept_language=accept_language,
                 page_size=page_size,
@@ -5379,7 +5379,7 @@ class ServiceCatalogClient:
         _token = page_token
         while True:
             _response = self.list_provisioning_artifacts_for_service_action(
-                service_action_id,
+                service_action_id=service_action_id,
                 config_overrides=config_overrides,
                 page_size=page_size,
                 page_token=_token,
@@ -5591,7 +5591,7 @@ class ServiceCatalogClient:
         _token = page_token
         while True:
             _response = self.list_resources_for_tag_option(
-                tag_option_id,
+                tag_option_id=tag_option_id,
                 config_overrides=config_overrides,
                 resource_type=resource_type,
                 page_size=page_size,
@@ -5783,8 +5783,8 @@ class ServiceCatalogClient:
         _token = page_token
         while True:
             _response = self.list_service_actions_for_provisioning_artifact(
-                product_id,
-                provisioning_artifact_id,
+                product_id=product_id,
+                provisioning_artifact_id=provisioning_artifact_id,
                 config_overrides=config_overrides,
                 page_size=page_size,
                 page_token=_token,
@@ -5882,7 +5882,7 @@ class ServiceCatalogClient:
         _token = page_token
         while True:
             _response = self.list_stack_instances_for_provisioned_product(
-                provisioned_product_id,
+                provisioned_product_id=provisioned_product_id,
                 config_overrides=config_overrides,
                 accept_language=accept_language,
                 page_token=_token,

@@ -3322,7 +3322,7 @@ class AsyncAPIGatewayClient:
         _token = position
         while True:
             _response = await self.get_base_path_mappings(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 domain_name_id=domain_name_id,
                 position=_token,
@@ -3590,7 +3590,7 @@ class AsyncAPIGatewayClient:
         _token = position
         while True:
             _response = await self.get_deployments(
-                rest_api_id,
+                rest_api_id=rest_api_id,
                 config_overrides=config_overrides,
                 position=_token,
                 limit=limit,
@@ -4565,7 +4565,7 @@ class AsyncAPIGatewayClient:
         _token = position
         while True:
             _response = await self.get_models(
-                rest_api_id,
+                rest_api_id=rest_api_id,
                 config_overrides=config_overrides,
                 position=_token,
                 limit=limit,
@@ -4867,7 +4867,7 @@ class AsyncAPIGatewayClient:
         _token = position
         while True:
             _response = await self.get_resources(
-                rest_api_id,
+                rest_api_id=rest_api_id,
                 config_overrides=config_overrides,
                 position=_token,
                 limit=limit,
@@ -5411,9 +5411,9 @@ class AsyncAPIGatewayClient:
         _token = position
         while True:
             _response = await self.get_usage(
-                usage_plan_id,
-                start_date,
-                end_date,
+                usage_plan_id=usage_plan_id,
+                start_date=start_date,
+                end_date=end_date,
                 config_overrides=config_overrides,
                 key_id=key_id,
                 position=_token,
@@ -5603,7 +5603,7 @@ class AsyncAPIGatewayClient:
         _token = position
         while True:
             _response = await self.get_usage_plan_keys(
-                usage_plan_id,
+                usage_plan_id=usage_plan_id,
                 config_overrides=config_overrides,
                 position=_token,
                 limit=limit,

@@ -2940,7 +2940,7 @@ class Route53ResolverClient:
         _token = next_token
         while True:
             _response = self.list_firewall_domains(
-                firewall_domain_list_id,
+                firewall_domain_list_id=firewall_domain_list_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3052,7 +3052,7 @@ class Route53ResolverClient:
         _token = next_token
         while True:
             _response = self.list_firewall_rule_domains(
-                firewall_rule_group_id,
+                firewall_rule_group_id=firewall_rule_group_id,
                 config_overrides=config_overrides,
                 firewall_threat_protection_id=firewall_threat_protection_id,
                 firewall_domain_list_id=firewall_domain_list_id,
@@ -3338,7 +3338,7 @@ class Route53ResolverClient:
         _token = next_token
         while True:
             _response = self.list_firewall_rules(
-                firewall_rule_group_id,
+                firewall_rule_group_id=firewall_rule_group_id,
                 config_overrides=config_overrides,
                 priority=priority,
                 action=action,
@@ -3770,7 +3770,7 @@ class Route53ResolverClient:
         _token = next_token
         while True:
             _response = self.list_resolver_endpoint_ip_addresses(
-                resolver_endpoint_id,
+                resolver_endpoint_id=resolver_endpoint_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4313,7 +4313,7 @@ class Route53ResolverClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

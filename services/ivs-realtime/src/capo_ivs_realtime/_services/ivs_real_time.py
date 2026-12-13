@@ -1802,9 +1802,9 @@ class IVSRealTimeClient:
         _token = next_token
         while True:
             _response = self.list_participant_events(
-                stage_arn,
-                session_id,
-                participant_id,
+                stage_arn=stage_arn,
+                session_id=session_id,
+                participant_id=participant_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1892,8 +1892,8 @@ class IVSRealTimeClient:
         _token = next_token
         while True:
             _response = self.list_participant_replicas(
-                source_stage_arn,
-                participant_id,
+                source_stage_arn=source_stage_arn,
+                participant_id=participant_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2015,8 +2015,8 @@ class IVSRealTimeClient:
         _token = next_token
         while True:
             _response = self.list_participants(
-                stage_arn,
-                session_id,
+                stage_arn=stage_arn,
+                session_id=session_id,
                 config_overrides=config_overrides,
                 filter_by_user_id=filter_by_user_id,
                 filter_by_published=filter_by_published,
@@ -2265,7 +2265,7 @@ class IVSRealTimeClient:
         _token = next_token
         while True:
             _response = self.list_stage_sessions(
-                stage_arn,
+                stage_arn=stage_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

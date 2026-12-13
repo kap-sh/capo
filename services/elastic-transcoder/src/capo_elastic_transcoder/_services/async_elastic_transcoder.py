@@ -699,7 +699,7 @@ class AsyncElasticTranscoderClient:
         _token = page_token
         while True:
             _response = await self.list_jobs_by_pipeline(
-                pipeline_id,
+                pipeline_id=pipeline_id,
                 config_overrides=config_overrides,
                 ascending=ascending,
                 page_token=_token,
@@ -781,7 +781,7 @@ class AsyncElasticTranscoderClient:
         _token = page_token
         while True:
             _response = await self.list_jobs_by_status(
-                status,
+                status=status,
                 config_overrides=config_overrides,
                 ascending=ascending,
                 page_token=_token,
@@ -1018,7 +1018,7 @@ class AsyncElasticTranscoderClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.read_job(  # noqa: F841
-                    id, config_overrides=config_overrides
+                    id=id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e

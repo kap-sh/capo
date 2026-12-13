@@ -1415,7 +1415,7 @@ class AsyncDataExchangeClient:
         _token = next_token
         while True:
             _response = await self.list_data_set_revisions(
-                data_set_id,
+                data_set_id=data_set_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1835,8 +1835,8 @@ class AsyncDataExchangeClient:
         _token = next_token
         while True:
             _response = await self.list_revision_assets(
-                data_set_id,
-                revision_id,
+                data_set_id=data_set_id,
+                revision_id=revision_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

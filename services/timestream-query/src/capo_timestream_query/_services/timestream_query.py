@@ -778,7 +778,7 @@ class TimestreamQueryClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -971,7 +971,7 @@ class TimestreamQueryClient:
         _token = next_token
         while True:
             _response = self.query(
-                query_string,
+                query_string=query_string,
                 config_overrides=config_overrides,
                 client_token=client_token,
                 next_token=_token,

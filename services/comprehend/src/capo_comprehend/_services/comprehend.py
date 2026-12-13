@@ -4507,7 +4507,7 @@ class ComprehendClient:
         _token = next_token
         while True:
             _response = self.list_flywheel_iteration_history(
-                flywheel_arn,
+                flywheel_arn=flywheel_arn,
                 config_overrides=config_overrides,
                 filter=filter,
                 next_token=_token,

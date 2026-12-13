@@ -2257,7 +2257,7 @@ class AsyncGuardDutyClient:
         _token = next_token
         while True:
             _response = await self.describe_malware_scans(
-                detector_id,
+                detector_id=detector_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2338,7 +2338,7 @@ class AsyncGuardDutyClient:
         _token = next_token
         while True:
             _response = await self.describe_organization_configuration(
-                detector_id,
+                detector_id=detector_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3916,7 +3916,7 @@ class AsyncGuardDutyClient:
         _token = next_token
         while True:
             _response = await self.get_usage_statistics(
-                detector_id,
+                detector_id=detector_id,
                 config_overrides=config_overrides,
                 usage_statistic_type=usage_statistic_type,
                 usage_criteria=usage_criteria,
@@ -4075,7 +4075,7 @@ class AsyncGuardDutyClient:
         _token = next_token
         while True:
             _response = await self.list_coverage(
-                detector_id,
+                detector_id=detector_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4496,7 +4496,7 @@ class AsyncGuardDutyClient:
         _token = next_token
         while True:
             _response = await self.list_filters(
-                detector_id,
+                detector_id=detector_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4593,7 +4593,7 @@ class AsyncGuardDutyClient:
         _token = next_token
         while True:
             _response = await self.list_findings(
-                detector_id,
+                detector_id=detector_id,
                 config_overrides=config_overrides,
                 finding_criteria=finding_criteria,
                 sort_criteria=sort_criteria,
@@ -4700,7 +4700,7 @@ class AsyncGuardDutyClient:
         _token = next_token
         while True:
             _response = await self.list_investigation_records(
-                detector_id,
+                detector_id=detector_id,
                 config_overrides=config_overrides,
                 investigation_id=investigation_id,
                 record_types=record_types,
@@ -4802,7 +4802,7 @@ class AsyncGuardDutyClient:
         _token = next_token
         while True:
             _response = await self.list_investigations(
-                detector_id,
+                detector_id=detector_id,
                 config_overrides=config_overrides,
                 filter_criteria=filter_criteria,
                 sort_criteria=sort_criteria,
@@ -4956,7 +4956,7 @@ class AsyncGuardDutyClient:
         _token = next_token
         while True:
             _response = await self.list_ip_sets(
-                detector_id,
+                detector_id=detector_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5189,7 +5189,7 @@ class AsyncGuardDutyClient:
         _token = next_token
         while True:
             _response = await self.list_members(
-                detector_id,
+                detector_id=detector_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5342,7 +5342,7 @@ class AsyncGuardDutyClient:
         _token = next_token
         while True:
             _response = await self.list_publishing_destinations(
-                detector_id,
+                detector_id=detector_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5467,7 +5467,7 @@ class AsyncGuardDutyClient:
         _token = next_token
         while True:
             _response = await self.list_threat_entity_sets(
-                detector_id,
+                detector_id=detector_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5546,7 +5546,7 @@ class AsyncGuardDutyClient:
         _token = next_token
         while True:
             _response = await self.list_threat_intel_sets(
-                detector_id,
+                detector_id=detector_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5625,7 +5625,7 @@ class AsyncGuardDutyClient:
         _token = next_token
         while True:
             _response = await self.list_trusted_entity_sets(
-                detector_id,
+                detector_id=detector_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

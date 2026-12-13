@@ -930,7 +930,7 @@ class AsyncSSMIncidentsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_replication_set(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1000,7 +1000,7 @@ class AsyncSSMIncidentsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_replication_set(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1105,7 +1105,7 @@ class AsyncSSMIncidentsClient:
         _token = next_token
         while True:
             _response = await self.get_resource_policies(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1290,7 +1290,7 @@ class AsyncSSMIncidentsClient:
         _token = next_token
         while True:
             _response = await self.list_incident_findings(
-                incident_record_arn,
+                incident_record_arn=incident_record_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1452,7 +1452,7 @@ class AsyncSSMIncidentsClient:
         _token = next_token
         while True:
             _response = await self.list_related_items(
-                incident_record_arn,
+                incident_record_arn=incident_record_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1754,7 +1754,7 @@ class AsyncSSMIncidentsClient:
         _token = next_token
         while True:
             _response = await self.list_timeline_events(
-                incident_record_arn,
+                incident_record_arn=incident_record_arn,
                 config_overrides=config_overrides,
                 filters=filters,
                 sort_by=sort_by,

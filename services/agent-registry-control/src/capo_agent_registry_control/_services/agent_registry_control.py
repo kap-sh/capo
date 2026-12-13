@@ -1260,7 +1260,9 @@ class AgentRegistryControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_registry_record(  # noqa: F841
-                    registry_id, record_id, config_overrides=config_overrides
+                    registry_id=registry_id,
+                    record_id=record_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1589,7 +1591,7 @@ class AgentRegistryControlClient:
         _token = next_token
         while True:
             _response = self.list_registry_records(
-                registry_id,
+                registry_id=registry_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2045,7 +2047,7 @@ class AgentRegistryControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_registry(  # noqa: F841
-                    registry_id, config_overrides=config_overrides
+                    registry_id=registry_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e

@@ -635,7 +635,7 @@ class WorkSpacesWebClient:
         _token = next_token
         while True:
             _response = self.list_sessions(
-                portal_id,
+                portal_id=portal_id,
                 config_overrides=config_overrides,
                 username=username,
                 session_id=session_id,
@@ -1984,7 +1984,7 @@ class WorkSpacesWebClient:
         _token = next_token
         while True:
             _response = self.list_identity_providers(
-                portal_arn,
+                portal_arn=portal_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4892,7 +4892,7 @@ class WorkSpacesWebClient:
         _token = next_token
         while True:
             _response = self.list_trust_store_certificates(
-                trust_store_arn,
+                trust_store_arn=trust_store_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

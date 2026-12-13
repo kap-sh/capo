@@ -1121,7 +1121,7 @@ class AsyncKeyspacesClient:
         _token = next_token
         while True:
             _response = await self.list_tables(
-                keyspace_name,
+                keyspace_name=keyspace_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1215,7 +1215,7 @@ class AsyncKeyspacesClient:
         _token = next_token
         while True:
             _response = await self.list_tags_for_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1309,7 +1309,7 @@ class AsyncKeyspacesClient:
         _token = next_token
         while True:
             _response = await self.list_types(
-                keyspace_name,
+                keyspace_name=keyspace_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

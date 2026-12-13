@@ -1238,7 +1238,7 @@ class AsyncPartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = await self.list_business_plans(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2213,8 +2213,8 @@ class AsyncPartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = await self.list_business_plan_attachment_import_tasks(
-                catalog,
-                plan_identifier,
+                catalog=catalog,
+                plan_identifier=plan_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2322,8 +2322,8 @@ class AsyncPartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = await self.list_business_plan_attachments(
-                catalog,
-                plan_identifier,
+                catalog=catalog,
+                plan_identifier=plan_identifier,
                 config_overrides=config_overrides,
                 plan_item_id=plan_item_id,
                 max_results=max_results,
@@ -2460,8 +2460,8 @@ class AsyncPartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = await self.list_business_plan_history(
-                catalog,
-                plan_identifier,
+                catalog=catalog,
+                plan_identifier=plan_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2563,8 +2563,8 @@ class AsyncPartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = await self.list_business_plan_submission_tasks(
-                catalog,
-                plan_identifier,
+                catalog=catalog,
+                plan_identifier=plan_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2976,7 +2976,7 @@ class AsyncPartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = await self.list_business_plan_associations(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3145,7 +3145,7 @@ class AsyncPartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = await self.list_business_plan_items(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3433,7 +3433,7 @@ class AsyncPartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = await self.list_connection_invitations(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 next_token=_token,
                 connection_type=connection_type,
@@ -3932,7 +3932,7 @@ class AsyncPartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = await self.list_connections(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 next_token=_token,
                 connection_type=connection_type,
@@ -4260,7 +4260,7 @@ class AsyncPartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = await self.list_partners(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 next_token=_token,
             )

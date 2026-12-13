@@ -1095,7 +1095,7 @@ class MailManagerClient:
         _token = next_token
         while True:
             _response = self.list_address_list_import_jobs(
-                address_list_id,
+                address_list_id=address_list_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 page_size=page_size,
@@ -1190,7 +1190,7 @@ class MailManagerClient:
         _token = next_token
         while True:
             _response = self.list_archive_exports(
-                archive_id,
+                archive_id=archive_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 page_size=page_size,
@@ -1285,7 +1285,7 @@ class MailManagerClient:
         _token = next_token
         while True:
             _response = self.list_archive_searches(
-                archive_id,
+                archive_id=archive_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 page_size=page_size,
@@ -1412,7 +1412,7 @@ class MailManagerClient:
         _token = next_token
         while True:
             _response = self.list_members_of_address_list(
-                address_list_id,
+                address_list_id=address_list_id,
                 config_overrides=config_overrides,
                 filter=filter,
                 next_token=_token,

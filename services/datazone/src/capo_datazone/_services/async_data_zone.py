@@ -5772,7 +5772,7 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_account_pools(
-                domain_identifier,
+                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
                 name=name,
                 sort_by=sort_by,
@@ -5876,8 +5876,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_accounts_in_account_pool(
-                domain_identifier,
-                identifier,
+                domain_identifier=domain_identifier,
+                identifier=identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5983,8 +5983,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_asset_filters(
-                domain_identifier,
-                asset_identifier,
+                domain_identifier=domain_identifier,
+                asset_identifier=asset_identifier,
                 config_overrides=config_overrides,
                 status=status,
                 next_token=_token,
@@ -6076,8 +6076,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_asset_revisions(
-                domain_identifier,
-                identifier,
+                domain_identifier=domain_identifier,
+                identifier=identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -6214,7 +6214,7 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_connections(
-                domain_identifier,
+                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6312,8 +6312,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_data_product_revisions(
-                domain_identifier,
-                identifier,
+                domain_identifier=domain_identifier,
+                identifier=identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6427,8 +6427,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_data_source_run_activities(
-                domain_identifier,
-                identifier,
+                domain_identifier=domain_identifier,
+                identifier=identifier,
                 config_overrides=config_overrides,
                 status=status,
                 next_token=_token,
@@ -6528,7 +6528,7 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_designations(
-                domain_identifier,
+                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -6626,9 +6626,9 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_entity_owners(
-                domain_identifier,
-                entity_type,
-                entity_identifier,
+                domain_identifier=domain_identifier,
+                entity_type=entity_type,
+                entity_identifier=entity_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6718,8 +6718,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_environment_actions(
-                domain_identifier,
-                environment_identifier,
+                domain_identifier=domain_identifier,
+                environment_identifier=environment_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -6832,7 +6832,7 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_environment_blueprints(
-                domain_identifier,
+                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6984,7 +6984,7 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_environment_profiles(
-                domain_identifier,
+                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 aws_account_region=aws_account_region,
@@ -7140,8 +7140,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_environments(
-                domain_identifier,
-                project_identifier,
+                domain_identifier=domain_identifier,
+                project_identifier=project_identifier,
                 config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 status=status,
@@ -7249,8 +7249,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_job_runs(
-                domain_identifier,
-                job_identifier,
+                domain_identifier=domain_identifier,
+                job_identifier=job_identifier,
                 config_overrides=config_overrides,
                 status=status,
                 sort_order=sort_order,
@@ -7362,7 +7362,7 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_lineage_events(
-                domain_identifier,
+                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 timestamp_after=timestamp_after,
@@ -7477,8 +7477,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_lineage_node_history(
-                domain_identifier,
-                identifier,
+                domain_identifier=domain_identifier,
+                identifier=identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7607,8 +7607,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_notifications(
-                domain_identifier,
-                type,
+                domain_identifier=domain_identifier,
+                type=type,
                 config_overrides=config_overrides,
                 after_timestamp=after_timestamp,
                 before_timestamp=before_timestamp,
@@ -7714,10 +7714,10 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_policy_grants(
-                domain_identifier,
-                entity_type,
-                entity_identifier,
-                policy_type,
+                domain_identifier=domain_identifier,
+                entity_type=entity_type,
+                entity_identifier=entity_identifier,
+                policy_type=policy_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7822,8 +7822,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_project_memberships(
-                domain_identifier,
-                project_identifier,
+                domain_identifier=domain_identifier,
+                project_identifier=project_identifier,
                 config_overrides=config_overrides,
                 sort_by=sort_by,
                 sort_order=sort_order,
@@ -7957,7 +7957,7 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_project_profiles(
-                domain_identifier,
+                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
                 name=name,
                 sort_by=sort_by,
@@ -8083,7 +8083,7 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_projects(
-                domain_identifier,
+                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
                 user_identifier=user_identifier,
                 group_identifier=group_identifier,
@@ -8271,7 +8271,7 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_subscription_grants(
-                domain_identifier,
+                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
                 environment_id=environment_id,
                 subscription_target_id=subscription_target_id,
@@ -8459,7 +8459,7 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_subscription_requests(
-                domain_identifier,
+                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
                 status=status,
                 subscribed_listing_id=subscribed_listing_id,
@@ -8653,7 +8653,7 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_subscriptions(
-                domain_identifier,
+                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
                 subscription_request_identifier=subscription_request_identifier,
                 status=status,
@@ -8777,8 +8777,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_subscription_targets(
-                domain_identifier,
-                environment_identifier,
+                domain_identifier=domain_identifier,
+                environment_identifier=environment_identifier,
                 config_overrides=config_overrides,
                 sort_by=sort_by,
                 sort_order=sort_order,
@@ -8940,10 +8940,10 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_time_series_data_points(
-                domain_identifier,
-                entity_identifier,
-                entity_type,
-                form_name,
+                domain_identifier=domain_identifier,
+                entity_identifier=entity_identifier,
+                entity_type=entity_type,
+                form_name=form_name,
                 config_overrides=config_overrides,
                 started_at=started_at,
                 ended_at=ended_at,
@@ -9255,8 +9255,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.query_graph(
-                domain_identifier,
-                match,
+                domain_identifier=domain_identifier,
+                match=match,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -9759,8 +9759,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.search(
-                domain_identifier,
-                search_scope,
+                domain_identifier=domain_identifier,
+                search_scope=search_scope,
                 config_overrides=config_overrides,
                 owning_project_identifier=owning_project_identifier,
                 max_results=max_results,
@@ -9889,8 +9889,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.search_group_profiles(
-                domain_identifier,
-                group_type,
+                domain_identifier=domain_identifier,
+                group_type=group_type,
                 config_overrides=config_overrides,
                 search_text=search_text,
                 max_results=max_results,
@@ -10023,7 +10023,7 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.search_listings(
-                domain_identifier,
+                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
                 search_text=search_text,
                 search_in=search_in,
@@ -10151,9 +10151,9 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.search_types(
-                domain_identifier,
-                search_scope,
-                managed,
+                domain_identifier=domain_identifier,
+                search_scope=search_scope,
+                managed=managed,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -10280,8 +10280,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.search_user_profiles(
-                domain_identifier,
-                user_type,
+                domain_identifier=domain_identifier,
+                user_type=user_type,
                 config_overrides=config_overrides,
                 search_text=search_text,
                 max_results=max_results,
@@ -13611,8 +13611,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_data_sources(
-                domain_identifier,
-                project_identifier,
+                domain_identifier=domain_identifier,
+                project_identifier=project_identifier,
                 config_overrides=config_overrides,
                 environment_identifier=environment_identifier,
                 connection_identifier=connection_identifier,
@@ -13836,8 +13836,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_data_source_runs(
-                domain_identifier,
-                data_source_identifier,
+                domain_identifier=domain_identifier,
+                data_source_identifier=data_source_identifier,
                 config_overrides=config_overrides,
                 status=status,
                 next_token=_token,
@@ -14615,8 +14615,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_domain_units_for_parent(
-                domain_identifier,
-                parent_domain_unit_identifier,
+                domain_identifier=domain_identifier,
+                parent_domain_unit_identifier=parent_domain_unit_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -14915,7 +14915,7 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_environment_blueprint_configurations(
-                domain_identifier,
+                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -16196,7 +16196,7 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_metadata_generation_runs(
-                domain_identifier,
+                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
                 status=status,
                 type=type,
@@ -16645,8 +16645,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_notebooks(
-                domain_identifier,
-                owning_project_identifier,
+                domain_identifier=domain_identifier,
+                owning_project_identifier=owning_project_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 sort_order=sort_order,
@@ -17094,8 +17094,8 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_notebook_runs(
-                domain_identifier,
-                owning_project_identifier,
+                domain_identifier=domain_identifier,
+                owning_project_identifier=owning_project_identifier,
                 config_overrides=config_overrides,
                 notebook_identifier=notebook_identifier,
                 status=status,
@@ -17603,9 +17603,9 @@ class AsyncDataZoneClient:
         _token = next_token
         while True:
             _response = await self.list_rules(
-                domain_identifier,
-                target_type,
-                target_identifier,
+                domain_identifier=domain_identifier,
+                target_type=target_type,
+                target_identifier=target_identifier,
                 config_overrides=config_overrides,
                 rule_type=rule_type,
                 action=action,

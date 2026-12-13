@@ -287,7 +287,7 @@ class AsyncAccountAccessRuntimeClient:
         _token = next_token
         while True:
             _response = await self.list_roles(
-                tenant_id,
+                tenant_id=tenant_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

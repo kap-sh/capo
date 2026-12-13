@@ -341,7 +341,7 @@ class XRayClient:
         _token = next_token
         while True:
             _response = self.batch_get_traces(
-                trace_ids,
+                trace_ids=trace_ids,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -973,7 +973,7 @@ class XRayClient:
         _token = next_token
         while True:
             _response = self.get_insight_events(
-                insight_id,
+                insight_id=insight_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1128,8 +1128,8 @@ class XRayClient:
         _token = next_token
         while True:
             _response = self.get_insight_summaries(
-                start_time,
-                end_time,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 states=states,
                 group_arn=group_arn,
@@ -1456,8 +1456,8 @@ class XRayClient:
         _token = next_token
         while True:
             _response = self.get_service_graph(
-                start_time,
-                end_time,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 group_name=group_name,
                 group_arn=group_arn,
@@ -1568,8 +1568,8 @@ class XRayClient:
         _token = next_token
         while True:
             _response = self.get_time_series_service_statistics(
-                start_time,
-                end_time,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 group_name=group_name,
                 group_arn=group_arn,
@@ -1646,7 +1646,7 @@ class XRayClient:
         _token = next_token
         while True:
             _response = self.get_trace_graph(
-                trace_ids,
+                trace_ids=trace_ids,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -1792,8 +1792,8 @@ class XRayClient:
         _token = next_token
         while True:
             _response = self.get_trace_summaries(
-                start_time,
-                end_time,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 time_range_type=time_range_type,
                 sampling=sampling,
@@ -1997,7 +1997,7 @@ class XRayClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
             )

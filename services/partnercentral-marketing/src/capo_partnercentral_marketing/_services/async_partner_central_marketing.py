@@ -524,7 +524,7 @@ class AsyncPartnerCentralMarketingClient:
         _token = next_token
         while True:
             _response = await self.list_social_connections(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 platform=platform,
                 max_results=max_results,
@@ -747,7 +747,7 @@ class AsyncPartnerCentralMarketingClient:
         _token = next_token
         while True:
             _response = await self.search_campaign_templates(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 search_text=search_text,
                 industry=industry,
@@ -1433,7 +1433,7 @@ class AsyncPartnerCentralMarketingClient:
         _token = next_token
         while True:
             _response = await self.list_campaigns(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 campaign_identifiers=campaign_identifiers,
                 name=name,
@@ -1903,8 +1903,8 @@ class AsyncPartnerCentralMarketingClient:
         _token = next_token
         while True:
             _response = await self.list_campaign_assets(
-                catalog,
-                campaign_identifier,
+                catalog=catalog,
+                campaign_identifier=campaign_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

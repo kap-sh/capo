@@ -4996,7 +4996,7 @@ class ApiGatewayV2Client:
         _token = next_token
         while True:
             _response = self.list_routing_rules(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 domain_name_id=domain_name_id,
                 max_results=max_results,

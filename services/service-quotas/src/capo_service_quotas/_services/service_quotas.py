@@ -865,7 +865,7 @@ class ServiceQuotasClient:
         _token = next_token
         while True:
             _response = self.list_aws_default_service_quotas(
-                service_code,
+                service_code=service_code,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1084,8 +1084,8 @@ class ServiceQuotasClient:
         _token = next_token
         while True:
             _response = self.list_requested_service_quota_change_history_by_quota(
-                service_code,
-                quota_code,
+                service_code=service_code,
+                quota_code=quota_code,
                 config_overrides=config_overrides,
                 status=status,
                 next_token=_token,
@@ -1288,7 +1288,7 @@ class ServiceQuotasClient:
         _token = next_token
         while True:
             _response = self.list_service_quotas(
-                service_code,
+                service_code=service_code,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

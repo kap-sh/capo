@@ -1533,7 +1533,7 @@ class QAppsClient:
         _token = next_token
         while True:
             _response = self.list_library_items(
-                instance_id,
+                instance_id=instance_id,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
@@ -1625,7 +1625,7 @@ class QAppsClient:
         _token = next_token
         while True:
             _response = self.list_q_apps(
-                instance_id,
+                instance_id=instance_id,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,

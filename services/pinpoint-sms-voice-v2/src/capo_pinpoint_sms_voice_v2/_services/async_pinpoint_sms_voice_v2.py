@@ -3041,7 +3041,7 @@ class AsyncPinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = await self.describe_keywords(
-                origination_identity,
+                origination_identity=origination_identity,
                 config_overrides=config_overrides,
                 keywords=keywords,
                 filters=filters,
@@ -3371,7 +3371,7 @@ class AsyncPinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = await self.describe_opted_out_numbers(
-                opt_out_list_name,
+                opt_out_list_name=opt_out_list_name,
                 config_overrides=config_overrides,
                 opted_out_numbers=opted_out_numbers,
                 filters=filters,
@@ -3905,7 +3905,7 @@ class AsyncPinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = await self.describe_rcs_agent_country_launch_status(
-                rcs_agent_id,
+                rcs_agent_id=rcs_agent_id,
                 config_overrides=config_overrides,
                 iso_country_codes=iso_country_codes,
                 filters=filters,
@@ -4228,7 +4228,7 @@ class AsyncPinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = await self.describe_registration_field_definitions(
-                registration_type,
+                registration_type=registration_type,
                 config_overrides=config_overrides,
                 section_path=section_path,
                 field_paths=field_paths,
@@ -4347,7 +4347,7 @@ class AsyncPinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = await self.describe_registration_field_values(
-                registration_id,
+                registration_id=registration_id,
                 config_overrides=config_overrides,
                 version_number=version_number,
                 section_path=section_path,
@@ -4552,7 +4552,7 @@ class AsyncPinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = await self.describe_registration_section_definitions(
-                registration_type,
+                registration_type=registration_type,
                 config_overrides=config_overrides,
                 section_paths=section_paths,
                 next_token=_token,
@@ -4764,7 +4764,7 @@ class AsyncPinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = await self.describe_registration_versions(
-                registration_id,
+                registration_id=registration_id,
                 config_overrides=config_overrides,
                 version_numbers=version_numbers,
                 filters=filters,
@@ -5471,9 +5471,9 @@ class AsyncPinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = await self.list_available_phone_numbers(
-                iso_country_code,
-                number_capabilities,
-                number_type,
+                iso_country_code=iso_country_code,
+                number_capabilities=number_capabilities,
+                number_type=number_type,
                 config_overrides=config_overrides,
                 registration_id=registration_id,
                 number_preference=number_preference,
@@ -5693,7 +5693,7 @@ class AsyncPinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = await self.list_pool_origination_identities(
-                pool_id,
+                pool_id=pool_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 next_token=_token,
@@ -5794,7 +5794,7 @@ class AsyncPinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = await self.list_protect_configuration_rule_set_number_overrides(
-                protect_configuration_id,
+                protect_configuration_id=protect_configuration_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 next_token=_token,
@@ -5894,7 +5894,7 @@ class AsyncPinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = await self.list_registration_associations(
-                registration_id,
+                registration_id=registration_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 next_token=_token,

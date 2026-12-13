@@ -695,7 +695,7 @@ class MedicalImagingClient:
         _token = next_token
         while True:
             _response = self.list_dicom_import_jobs(
-                datastore_id,
+                datastore_id=datastore_id,
                 config_overrides=config_overrides,
                 job_status=job_status,
                 next_token=_token,
@@ -782,8 +782,8 @@ class MedicalImagingClient:
         _token = next_token
         while True:
             _response = self.list_image_set_versions(
-                datastore_id,
-                image_set_id,
+                datastore_id=datastore_id,
+                image_set_id=image_set_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -952,7 +952,7 @@ class MedicalImagingClient:
         _token = next_token
         while True:
             _response = self.search_image_sets(
-                datastore_id,
+                datastore_id=datastore_id,
                 config_overrides=config_overrides,
                 search_criteria=search_criteria,
                 max_results=max_results,

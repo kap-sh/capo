@@ -2458,7 +2458,7 @@ class AsyncivsClient:
         _token = next_token
         while True:
             _response = await self.list_stream_keys(
-                channel_arn,
+                channel_arn=channel_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2621,7 +2621,7 @@ class AsyncivsClient:
         _token = next_token
         while True:
             _response = await self.list_stream_sessions(
-                channel_arn,
+                channel_arn=channel_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

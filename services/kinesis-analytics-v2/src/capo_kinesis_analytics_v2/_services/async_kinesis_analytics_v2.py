@@ -1982,7 +1982,7 @@ class AsyncKinesisAnalyticsV2Client:
         _token = next_token
         while True:
             _response = await self.list_application_operations(
-                application_name,
+                application_name=application_name,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
@@ -2151,7 +2151,7 @@ class AsyncKinesisAnalyticsV2Client:
         _token = next_token
         while True:
             _response = await self.list_application_snapshots(
-                application_name,
+                application_name=application_name,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
@@ -2239,7 +2239,7 @@ class AsyncKinesisAnalyticsV2Client:
         _token = next_token
         while True:
             _response = await self.list_application_versions(
-                application_name,
+                application_name=application_name,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
@@ -2344,7 +2344,7 @@ class AsyncKinesisAnalyticsV2Client:
         _token = next_token
         while True:
             _response = await self.list_snapshot_operations(
-                snapshot_name,
+                snapshot_name=snapshot_name,
                 config_overrides=config_overrides,
                 snapshot_operation=snapshot_operation,
                 snapshot_operation_status=snapshot_operation_status,

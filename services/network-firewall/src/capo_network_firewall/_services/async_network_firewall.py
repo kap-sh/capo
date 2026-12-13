@@ -3482,7 +3482,7 @@ class AsyncNetworkFirewallClient:
         _token = next_token
         while True:
             _response = await self.get_analysis_report_results(
-                analysis_report_id,
+                analysis_report_id=analysis_report_id,
                 config_overrides=config_overrides,
                 firewall_name=firewall_name,
                 firewall_arn=firewall_arn,
@@ -4228,8 +4228,8 @@ class AsyncNetworkFirewallClient:
         _token = next_token
         while True:
             _response = await self.list_flow_operation_results(
-                firewall_arn,
-                flow_operation_id,
+                firewall_arn=firewall_arn,
+                flow_operation_id=flow_operation_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4379,7 +4379,7 @@ class AsyncNetworkFirewallClient:
         _token = next_token
         while True:
             _response = await self.list_flow_operations(
-                firewall_arn,
+                firewall_arn=firewall_arn,
                 config_overrides=config_overrides,
                 availability_zone=availability_zone,
                 availability_zone_id=availability_zone_id,
@@ -4494,7 +4494,7 @@ class AsyncNetworkFirewallClient:
         _token = next_token
         while True:
             _response = await self.list_resources_in_context_store(
-                context_store_id,
+                context_store_id=context_store_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
@@ -4730,7 +4730,7 @@ class AsyncNetworkFirewallClient:
         _token = next_token
         while True:
             _response = await self.list_tags_for_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

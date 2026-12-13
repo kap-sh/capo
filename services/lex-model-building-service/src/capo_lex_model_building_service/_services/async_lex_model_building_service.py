@@ -1104,7 +1104,7 @@ class AsyncLexModelBuildingServiceClient:
         _token = next_token
         while True:
             _response = await self.get_bot_aliases(
-                bot_name,
+                bot_name=bot_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1279,8 +1279,8 @@ class AsyncLexModelBuildingServiceClient:
         _token = next_token
         while True:
             _response = await self.get_bot_channel_associations(
-                bot_name,
-                bot_alias,
+                bot_name=bot_name,
+                bot_alias=bot_alias,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1465,7 +1465,7 @@ class AsyncLexModelBuildingServiceClient:
         _token = next_token
         while True:
             _response = await self.get_bot_versions(
-                name,
+                name=name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2057,7 +2057,7 @@ class AsyncLexModelBuildingServiceClient:
         _token = next_token
         while True:
             _response = await self.get_intent_versions(
-                name,
+                name=name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2468,7 +2468,7 @@ class AsyncLexModelBuildingServiceClient:
         _token = next_token
         while True:
             _response = await self.get_slot_type_versions(
-                name,
+                name=name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

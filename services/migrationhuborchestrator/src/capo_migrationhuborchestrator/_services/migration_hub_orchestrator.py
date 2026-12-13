@@ -1485,8 +1485,8 @@ class MigrationHubOrchestratorClient:
         _token = next_token
         while True:
             _response = self.list_template_steps(
-                template_id,
-                step_group_id,
+                template_id=template_id,
+                step_group_id=step_group_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1626,7 +1626,7 @@ class MigrationHubOrchestratorClient:
         _token = next_token
         while True:
             _response = self.list_template_step_groups(
-                template_id,
+                template_id=template_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2030,8 +2030,8 @@ class MigrationHubOrchestratorClient:
         _token = next_token
         while True:
             _response = self.list_workflow_steps(
-                workflow_id,
-                step_group_id,
+                workflow_id=workflow_id,
+                step_group_id=step_group_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2423,7 +2423,7 @@ class MigrationHubOrchestratorClient:
         _token = next_token
         while True:
             _response = self.list_workflow_step_groups(
-                workflow_id,
+                workflow_id=workflow_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

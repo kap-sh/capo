@@ -988,8 +988,8 @@ class SWFClient:
         _token = next_page_token
         while True:
             _response = self.get_workflow_execution_history(
-                domain,
-                execution,
+                domain=domain,
+                execution=execution,
                 config_overrides=config_overrides,
                 next_page_token=_token,
                 maximum_page_size=maximum_page_size,
@@ -1080,8 +1080,8 @@ class SWFClient:
         _token = next_page_token
         while True:
             _response = self.list_activity_types(
-                domain,
-                registration_status,
+                domain=domain,
+                registration_status=registration_status,
                 config_overrides=config_overrides,
                 name=name,
                 next_page_token=_token,
@@ -1216,7 +1216,7 @@ class SWFClient:
         _token = next_page_token
         while True:
             _response = self.list_closed_workflow_executions(
-                domain,
+                domain=domain,
                 config_overrides=config_overrides,
                 start_time_filter=start_time_filter,
                 close_time_filter=close_time_filter,
@@ -1303,7 +1303,7 @@ class SWFClient:
         _token = next_page_token
         while True:
             _response = self.list_domains(
-                registration_status,
+                registration_status=registration_status,
                 config_overrides=config_overrides,
                 next_page_token=_token,
                 maximum_page_size=maximum_page_size,
@@ -1414,8 +1414,8 @@ class SWFClient:
         _token = next_page_token
         while True:
             _response = self.list_open_workflow_executions(
-                domain,
-                start_time_filter,
+                domain=domain,
+                start_time_filter=start_time_filter,
                 config_overrides=config_overrides,
                 type_filter=type_filter,
                 tag_filter=tag_filter,
@@ -1556,8 +1556,8 @@ class SWFClient:
         _token = next_page_token
         while True:
             _response = self.list_workflow_types(
-                domain,
-                registration_status,
+                domain=domain,
+                registration_status=registration_status,
                 config_overrides=config_overrides,
                 name=name,
                 next_page_token=_token,
@@ -1711,8 +1711,8 @@ class SWFClient:
         _token = next_page_token
         while True:
             _response = self.poll_for_decision_task(
-                domain,
-                task_list,
+                domain=domain,
+                task_list=task_list,
                 config_overrides=config_overrides,
                 identity=identity,
                 next_page_token=_token,

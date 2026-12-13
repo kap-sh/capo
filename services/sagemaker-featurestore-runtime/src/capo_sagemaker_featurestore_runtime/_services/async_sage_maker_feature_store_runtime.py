@@ -551,7 +551,7 @@ class AsyncSageMakerFeatureStoreRuntimeClient:
         _token = next_token
         while True:
             _response = await self.list_records(
-                feature_group_name,
+                feature_group_name=feature_group_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

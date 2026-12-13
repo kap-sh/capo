@@ -2400,7 +2400,7 @@ class BedrockClient:
         _token = next_token
         while True:
             _response = self.list_automated_reasoning_policy_build_workflows(
-                policy_arn,
+                policy_arn=policy_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2499,7 +2499,7 @@ class BedrockClient:
         _token = next_token
         while True:
             _response = self.list_automated_reasoning_policy_test_cases(
-                policy_arn,
+                policy_arn=policy_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2601,8 +2601,8 @@ class BedrockClient:
         _token = next_token
         while True:
             _response = self.list_automated_reasoning_policy_test_results(
-                policy_arn,
-                build_workflow_id,
+                policy_arn=policy_arn,
+                build_workflow_id=build_workflow_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

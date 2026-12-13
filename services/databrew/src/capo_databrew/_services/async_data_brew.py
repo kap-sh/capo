@@ -1659,7 +1659,7 @@ class AsyncDataBrewClient:
         _token = next_token
         while True:
             _response = await self.list_job_runs(
-                name,
+                name=name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1991,7 +1991,7 @@ class AsyncDataBrewClient:
         _token = next_token
         while True:
             _response = await self.list_recipe_versions(
-                name,
+                name=name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

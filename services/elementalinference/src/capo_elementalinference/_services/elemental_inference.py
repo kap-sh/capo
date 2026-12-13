@@ -482,8 +482,8 @@ class ElementalInferenceClient:
         _token = next_token
         while True:
             _response = self.search_fixtures(
-                sport,
-                start_date,
+                sport=sport,
+                start_date=start_date,
                 config_overrides=config_overrides,
                 end_date=end_date,
                 filters=filters,
@@ -1090,7 +1090,7 @@ class ElementalInferenceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_feed(  # noqa: F841
-                    id, config_overrides=config_overrides
+                    id=id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1707,7 +1707,7 @@ class ElementalInferenceClient:
         _token = next_token
         while True:
             _response = self.list_schedule_actions(
-                id,
+                id=id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2703,7 +2703,7 @@ class ElementalInferenceClient:
         _token = next_token
         while True:
             _response = self.list_question_set_versions(
-                id,
+                id=id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

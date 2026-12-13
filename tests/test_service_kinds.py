@@ -279,7 +279,7 @@ class TestAsyncNoAuth:  # unasync: generate
         async with AsyncSTSClient(region=AWS_REGION, credentials_provider=STSEnvCredentials()) as client:
             with pytest.raises(InvalidIdentityTokenException):
                 await client.assume_role_with_web_identity(
-                    "arn:aws:iam::123456789012:role/capotest", unique_name(), "not-a-jwt"
+                    "arn:aws:iam::123456789012:role/capotest", "not-a-jwt", role_session_name=unique_name()
                 )
 
 
@@ -311,5 +311,5 @@ class TestNoAuth:  # unasync: generated
         with STSClient(region=AWS_REGION, credentials_provider=STSEnvCredentials()) as client:
             with pytest.raises(InvalidIdentityTokenException):
                 client.assume_role_with_web_identity(
-                    "arn:aws:iam::123456789012:role/capotest", unique_name(), "not-a-jwt"
+                    "arn:aws:iam::123456789012:role/capotest", "not-a-jwt", role_session_name=unique_name()
                 )

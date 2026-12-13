@@ -3905,7 +3905,7 @@ class CloudWatchLogsClient:
         _token = next_token
         while True:
             _response = self.describe_subscription_filters(
-                log_group_name,
+                log_group_name=log_group_name,
                 config_overrides=config_overrides,
                 filter_name_prefix=filter_name_prefix,
                 next_token=_token,
@@ -4629,7 +4629,7 @@ class CloudWatchLogsClient:
         _token = next_token
         while True:
             _response = self.get_log_events(
-                log_stream_name,
+                log_stream_name=log_stream_name,
                 config_overrides=config_overrides,
                 log_group_name=log_group_name,
                 log_group_identifier=log_group_identifier,
@@ -5120,9 +5120,9 @@ class CloudWatchLogsClient:
         _token = next_token
         while True:
             _response = self.get_scheduled_query_history(
-                identifier,
-                start_time,
-                end_time,
+                identifier=identifier,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 execution_statuses=execution_statuses,
                 max_results=max_results,
@@ -5339,7 +5339,7 @@ class CloudWatchLogsClient:
         _token = next_token
         while True:
             _response = self.list_aggregate_log_group_summaries(
-                group_by,
+                group_by=group_by,
                 config_overrides=config_overrides,
                 account_identifiers=account_identifiers,
                 include_linked_accounts=include_linked_accounts,
@@ -5764,7 +5764,7 @@ class CloudWatchLogsClient:
         _token = next_token
         while True:
             _response = self.list_log_groups_for_query(
-                query_id,
+                query_id=query_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5945,7 +5945,7 @@ class CloudWatchLogsClient:
         _token = next_token
         while True:
             _response = self.list_sources_for_s3_table_integration(
-                integration_arn,
+                integration_arn=integration_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

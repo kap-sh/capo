@@ -1220,7 +1220,7 @@ class SecurityIRClient:
         _token = next_token
         while True:
             _response = self.list_case_edits(
-                case_id,
+                case_id=case_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1320,7 +1320,7 @@ class SecurityIRClient:
         _token = next_token
         while True:
             _response = self.list_comments(
-                case_id,
+                case_id=case_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1412,7 +1412,7 @@ class SecurityIRClient:
         _token = next_token
         while True:
             _response = self.list_investigations(
-                case_id,
+                case_id=case_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

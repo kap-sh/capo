@@ -580,8 +580,8 @@ class MWAAServerlessClient:
         _token = next_token
         while True:
             _response = self.list_task_instances(
-                workflow_arn,
-                run_id,
+                workflow_arn=workflow_arn,
+                run_id=run_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1315,7 +1315,7 @@ class MWAAServerlessClient:
         _token = next_token
         while True:
             _response = self.list_workflow_runs(
-                workflow_arn,
+                workflow_arn=workflow_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1397,7 +1397,7 @@ class MWAAServerlessClient:
         _token = next_token
         while True:
             _response = self.list_workflow_versions(
-                workflow_arn,
+                workflow_arn=workflow_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

@@ -1082,7 +1082,7 @@ class AsyncCognitoIdentityClient:
         _token = next_token
         while True:
             _response = await self.list_identity_pools(
-                max_results,
+                max_results=max_results,
                 config_overrides=config_overrides,
                 next_token=_token,
             )

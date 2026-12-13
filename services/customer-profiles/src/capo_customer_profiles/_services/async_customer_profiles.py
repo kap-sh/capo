@@ -5077,10 +5077,10 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.get_similar_profiles(
-                domain_name,
-                match_type,
-                search_key,
-                search_value,
+                domain_name=domain_name,
+                match_type=match_type,
+                search_key=search_key,
+                search_value=search_value,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5661,7 +5661,7 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_domain_layouts(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5757,7 +5757,7 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_domain_object_types(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5843,7 +5843,7 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_domain_replica_definitions(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5985,7 +5985,7 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_event_streams(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -6081,7 +6081,7 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_event_triggers(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -6388,8 +6388,8 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_object_type_attributes(
-                domain_name,
-                object_type_name,
+                domain_name=domain_name,
+                object_type_name=object_type_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -6905,7 +6905,7 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_recommender_filters(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7080,7 +7080,7 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_recommenders(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7166,7 +7166,7 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_recommender_schemas(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7252,7 +7252,7 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_rule_based_matches(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -7348,7 +7348,7 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_segment_definitions(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7438,8 +7438,8 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_segment_subscription_events(
-                domain_name,
-                segment_definition_name,
+                domain_name=domain_name,
+                segment_definition_name=segment_definition_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7575,7 +7575,7 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_upload_jobs(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

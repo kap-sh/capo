@@ -367,8 +367,8 @@ class PricingClient:
         _token = next_token
         while True:
             _response = self.get_attribute_values(
-                service_code,
-                attribute_name,
+                service_code=service_code,
+                attribute_name=attribute_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -522,7 +522,7 @@ class PricingClient:
         _token = next_token
         while True:
             _response = self.get_products(
-                service_code,
+                service_code=service_code,
                 config_overrides=config_overrides,
                 filters=filters,
                 format_version=format_version,
@@ -621,9 +621,9 @@ class PricingClient:
         _token = next_token
         while True:
             _response = self.list_price_lists(
-                service_code,
-                effective_date,
-                currency_code,
+                service_code=service_code,
+                effective_date=effective_date,
+                currency_code=currency_code,
                 config_overrides=config_overrides,
                 region_code=region_code,
                 next_token=_token,

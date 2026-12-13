@@ -898,7 +898,7 @@ class AsyncServerlessApplicationRepositoryClient:
         _token = next_token
         while True:
             _response = await self.list_application_dependencies(
-                application_id,
+                application_id=application_id,
                 config_overrides=config_overrides,
                 max_items=max_items,
                 next_token=_token,
@@ -1076,7 +1076,7 @@ class AsyncServerlessApplicationRepositoryClient:
         _token = next_token
         while True:
             _response = await self.list_application_versions(
-                application_id,
+                application_id=application_id,
                 config_overrides=config_overrides,
                 max_items=max_items,
                 next_token=_token,

@@ -721,8 +721,8 @@ class AsyncPartnerCentralChannelClient:
         _token = next_token
         while True:
             _response = await self.list_channel_contracts(
-                catalog,
-                contract_type,
+                catalog=catalog,
+                contract_type=contract_type,
                 config_overrides=config_overrides,
                 statuses=statuses,
                 contract_type_filters=contract_type_filters,
@@ -1027,9 +1027,9 @@ class AsyncPartnerCentralChannelClient:
         _token = next_token
         while True:
             _response = await self.list_channel_handshakes(
-                handshake_type,
-                catalog,
-                participant_type,
+                handshake_type=handshake_type,
+                catalog=catalog,
+                participant_type=participant_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 statuses=statuses,
@@ -1575,7 +1575,7 @@ class AsyncPartnerCentralChannelClient:
         _token = next_token
         while True:
             _response = await self.list_program_management_accounts(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 display_names=display_names,
@@ -2045,7 +2045,7 @@ class AsyncPartnerCentralChannelClient:
         _token = next_token
         while True:
             _response = await self.list_relationships(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 associated_account_ids=associated_account_ids,

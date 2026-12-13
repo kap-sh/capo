@@ -1347,7 +1347,7 @@ class AsyncOutpostsClient:
         _token = next_token
         while True:
             _response = await self.get_outpost_billing_information(
-                outpost_identifier,
+                outpost_identifier=outpost_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1430,7 +1430,7 @@ class AsyncOutpostsClient:
         _token = next_token
         while True:
             _response = await self.get_outpost_instance_types(
-                outpost_id,
+                outpost_id=outpost_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1523,7 +1523,7 @@ class AsyncOutpostsClient:
         _token = next_token
         while True:
             _response = await self.get_outpost_supported_instance_types(
-                outpost_identifier,
+                outpost_identifier=outpost_identifier,
                 config_overrides=config_overrides,
                 order_id=order_id,
                 asset_id=asset_id,
@@ -1905,7 +1905,7 @@ class AsyncOutpostsClient:
         _token = next_token
         while True:
             _response = await self.list_asset_instances(
-                outpost_identifier,
+                outpost_identifier=outpost_identifier,
                 config_overrides=config_overrides,
                 asset_id_filter=asset_id_filter,
                 instance_type_filter=instance_type_filter,
@@ -2011,7 +2011,7 @@ class AsyncOutpostsClient:
         _token = next_token
         while True:
             _response = await self.list_assets(
-                outpost_identifier,
+                outpost_identifier=outpost_identifier,
                 config_overrides=config_overrides,
                 host_id_filter=host_id_filter,
                 max_results=max_results,
@@ -2101,8 +2101,8 @@ class AsyncOutpostsClient:
         _token = next_token
         while True:
             _response = await self.list_blocking_instances_for_capacity_task(
-                outpost_identifier,
-                capacity_task_id,
+                outpost_identifier=outpost_identifier,
+                capacity_task_id=capacity_task_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

@@ -1136,7 +1136,7 @@ class AsyncCloudHSMV2Client:
         _token = next_token
         while True:
             _response = await self.list_tags(
-                resource_id,
+                resource_id=resource_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

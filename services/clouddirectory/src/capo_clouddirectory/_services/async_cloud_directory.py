@@ -2530,7 +2530,7 @@ class AsyncCloudDirectoryClient:
         _token = next_token
         while True:
             _response = await self.list_applied_schema_arns(
-                directory_arn,
+                directory_arn=directory_arn,
                 config_overrides=config_overrides,
                 schema_arn=schema_arn,
                 next_token=_token,
@@ -2636,8 +2636,8 @@ class AsyncCloudDirectoryClient:
         _token = next_token
         while True:
             _response = await self.list_attached_indices(
-                directory_arn,
-                target_reference,
+                directory_arn=directory_arn,
+                target_reference=target_reference,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2916,8 +2916,8 @@ class AsyncCloudDirectoryClient:
         _token = next_token
         while True:
             _response = await self.list_facet_attributes(
-                schema_arn,
-                name,
+                schema_arn=schema_arn,
+                name=name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3009,7 +3009,7 @@ class AsyncCloudDirectoryClient:
         _token = next_token
         while True:
             _response = await self.list_facet_names(
-                schema_arn,
+                schema_arn=schema_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3219,8 +3219,8 @@ class AsyncCloudDirectoryClient:
         _token = next_token
         while True:
             _response = await self.list_index(
-                directory_arn,
-                index_reference,
+                directory_arn=directory_arn,
+                index_reference=index_reference,
                 config_overrides=config_overrides,
                 ranges_on_indexed_values=ranges_on_indexed_values,
                 max_results=max_results,
@@ -3423,8 +3423,8 @@ class AsyncCloudDirectoryClient:
         _token = next_token
         while True:
             _response = await self.list_object_attributes(
-                directory_arn,
-                object_reference,
+                directory_arn=directory_arn,
+                object_reference=object_reference,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3533,8 +3533,8 @@ class AsyncCloudDirectoryClient:
         _token = next_token
         while True:
             _response = await self.list_object_children(
-                directory_arn,
-                object_reference,
+                directory_arn=directory_arn,
+                object_reference=object_reference,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3627,8 +3627,8 @@ class AsyncCloudDirectoryClient:
         _token = next_token
         while True:
             _response = await self.list_object_parent_paths(
-                directory_arn,
-                object_reference,
+                directory_arn=directory_arn,
+                object_reference=object_reference,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3741,8 +3741,8 @@ class AsyncCloudDirectoryClient:
         _token = next_token
         while True:
             _response = await self.list_object_parents(
-                directory_arn,
-                object_reference,
+                directory_arn=directory_arn,
+                object_reference=object_reference,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3845,8 +3845,8 @@ class AsyncCloudDirectoryClient:
         _token = next_token
         while True:
             _response = await self.list_object_policies(
-                directory_arn,
-                object_reference,
+                directory_arn=directory_arn,
+                object_reference=object_reference,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4035,8 +4035,8 @@ class AsyncCloudDirectoryClient:
         _token = next_token
         while True:
             _response = await self.list_policy_attachments(
-                directory_arn,
-                policy_reference,
+                directory_arn=directory_arn,
+                policy_reference=policy_reference,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4211,7 +4211,7 @@ class AsyncCloudDirectoryClient:
         _token = next_token
         while True:
             _response = await self.list_tags_for_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4303,8 +4303,8 @@ class AsyncCloudDirectoryClient:
         _token = next_token
         while True:
             _response = await self.list_typed_link_facet_attributes(
-                schema_arn,
-                name,
+                schema_arn=schema_arn,
+                name=name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4391,7 +4391,7 @@ class AsyncCloudDirectoryClient:
         _token = next_token
         while True:
             _response = await self.list_typed_link_facet_names(
-                schema_arn,
+                schema_arn=schema_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4483,8 +4483,8 @@ class AsyncCloudDirectoryClient:
         _token = next_token
         while True:
             _response = await self.lookup_policy(
-                directory_arn,
-                object_reference,
+                directory_arn=directory_arn,
+                object_reference=object_reference,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

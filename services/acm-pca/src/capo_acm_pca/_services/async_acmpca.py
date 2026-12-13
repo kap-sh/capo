@@ -1101,8 +1101,8 @@ class AsyncACMPCAClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_certificate_authority_audit_report(  # noqa: F841
-                    certificate_authority_arn,
-                    audit_report_id,
+                    certificate_authority_arn=certificate_authority_arn,
+                    audit_report_id=audit_report_id,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -1231,8 +1231,8 @@ class AsyncACMPCAClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_certificate(  # noqa: F841
-                    certificate_authority_arn,
-                    certificate_arn,
+                    certificate_authority_arn=certificate_authority_arn,
+                    certificate_arn=certificate_arn,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -1405,7 +1405,8 @@ class AsyncACMPCAClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_certificate_authority_csr(  # noqa: F841
-                    certificate_authority_arn, config_overrides=config_overrides
+                    certificate_authority_arn=certificate_authority_arn,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1841,7 +1842,7 @@ class AsyncACMPCAClient:
         _token = next_token
         while True:
             _response = await self.list_certificate_authority_associations(
-                certificate_authority_arn,
+                certificate_authority_arn=certificate_authority_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1934,7 +1935,7 @@ class AsyncACMPCAClient:
         _token = next_token
         while True:
             _response = await self.list_certificate_authority_replicas(
-                certificate_authority_arn,
+                certificate_authority_arn=certificate_authority_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2028,7 +2029,7 @@ class AsyncACMPCAClient:
         _token = next_token
         while True:
             _response = await self.list_permissions(
-                certificate_authority_arn,
+                certificate_authority_arn=certificate_authority_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2121,7 +2122,7 @@ class AsyncACMPCAClient:
         _token = next_token
         while True:
             _response = await self.list_tags(
-                certificate_authority_arn,
+                certificate_authority_arn=certificate_authority_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

@@ -1653,7 +1653,7 @@ class EFSClient:
         _token = marker
         while True:
             _response = self.describe_tags(
-                file_system_id,
+                file_system_id=file_system_id,
                 config_overrides=config_overrides,
                 max_items=max_items,
                 marker=_token,
@@ -1733,7 +1733,7 @@ class EFSClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_id,
+                resource_id=resource_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

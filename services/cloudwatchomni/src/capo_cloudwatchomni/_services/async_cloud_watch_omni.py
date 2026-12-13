@@ -2685,8 +2685,8 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.get_context_graph(
-                start_time,
-                end_time,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 node_filters=node_filters,
                 edge_filters=edge_filters,
@@ -3499,7 +3499,7 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.get_telemetry_query_results(
-                query_id,
+                query_id=query_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3768,7 +3768,7 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.list_access_profiles(
-                space_id,
+                space_id=space_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3883,7 +3883,7 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.list_alerts(
-                space_id,
+                space_id=space_id,
                 config_overrides=config_overrides,
                 filter_criteria=filter_criteria,
                 sort_by=sort_by,
@@ -4645,7 +4645,7 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.list_omni_dashboards(
-                space_id,
+                space_id=space_id,
                 config_overrides=config_overrides,
                 name_prefix=name_prefix,
                 next_token=_token,
@@ -4761,7 +4761,7 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.list_omni_slos(
-                space_id,
+                space_id=space_id,
                 config_overrides=config_overrides,
                 filter_criteria=filter_criteria,
                 sort_by=sort_by,
@@ -5035,7 +5035,7 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.list_telemetry_fields(
-                data_set_name,
+                data_set_name=data_set_name,
                 config_overrides=config_overrides,
                 telemetry_type=telemetry_type,
                 start_time=start_time,
@@ -5388,8 +5388,8 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.search_principals(
-                domain_id,
-                search_query,
+                domain_id=domain_id,
+                search_query=search_query,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7221,7 +7221,7 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.list_experiment_runs(
-                experiment_id,
+                experiment_id=experiment_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

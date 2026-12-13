@@ -863,7 +863,7 @@ class DevOpsGuruClient:
         _token = next_token
         while True:
             _response = self.describe_organization_resource_collection_health(
-                organization_resource_collection_type,
+                organization_resource_collection_type=organization_resource_collection_type,
                 config_overrides=config_overrides,
                 account_ids=account_ids,
                 organizational_unit_ids=organizational_unit_ids,
@@ -942,7 +942,7 @@ class DevOpsGuruClient:
         _token = next_token
         while True:
             _response = self.describe_resource_collection_health(
-                resource_collection_type,
+                resource_collection_type=resource_collection_type,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -1133,7 +1133,7 @@ class DevOpsGuruClient:
         _token = next_token
         while True:
             _response = self.get_resource_collection(
-                resource_collection_type,
+                resource_collection_type=resource_collection_type,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -1246,7 +1246,7 @@ class DevOpsGuruClient:
         _token = next_token
         while True:
             _response = self.list_anomalies_for_insight(
-                insight_id,
+                insight_id=insight_id,
                 config_overrides=config_overrides,
                 start_time_range=start_time_range,
                 max_results=max_results,
@@ -1336,7 +1336,7 @@ class DevOpsGuruClient:
         _token = next_token
         while True:
             _response = self.list_anomalous_log_groups(
-                insight_id,
+                insight_id=insight_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1432,7 +1432,7 @@ class DevOpsGuruClient:
         _token = next_token
         while True:
             _response = self.list_events(
-                filters,
+                filters=filters,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1521,7 +1521,7 @@ class DevOpsGuruClient:
         _token = next_token
         while True:
             _response = self.list_insights(
-                status_filter,
+                status_filter=status_filter,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1786,7 +1786,7 @@ class DevOpsGuruClient:
         _token = next_token
         while True:
             _response = self.list_organization_insights(
-                status_filter,
+                status_filter=status_filter,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 account_ids=account_ids,
@@ -1880,7 +1880,7 @@ class DevOpsGuruClient:
         _token = next_token
         while True:
             _response = self.list_recommendations(
-                insight_id,
+                insight_id=insight_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 locale=locale,
@@ -2084,8 +2084,8 @@ class DevOpsGuruClient:
         _token = next_token
         while True:
             _response = self.search_insights(
-                start_time_range,
-                type,
+                start_time_range=start_time_range,
+                type=type,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
@@ -2188,9 +2188,9 @@ class DevOpsGuruClient:
         _token = next_token
         while True:
             _response = self.search_organization_insights(
-                account_ids,
-                start_time_range,
-                type,
+                account_ids=account_ids,
+                start_time_range=start_time_range,
+                type=type,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,

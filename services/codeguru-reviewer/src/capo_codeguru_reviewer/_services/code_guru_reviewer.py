@@ -419,7 +419,7 @@ class CodeGuruReviewerClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_code_review(  # noqa: F841
-                    code_review_arn, config_overrides=config_overrides
+                    code_review_arn=code_review_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -586,7 +586,7 @@ class CodeGuruReviewerClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_repository_association(  # noqa: F841
-                    association_arn, config_overrides=config_overrides
+                    association_arn=association_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -774,7 +774,7 @@ class CodeGuruReviewerClient:
         _token = next_token
         while True:
             _response = self.list_code_reviews(
-                type,
+                type=type,
                 config_overrides=config_overrides,
                 provider_types=provider_types,
                 states=states,
@@ -878,7 +878,7 @@ class CodeGuruReviewerClient:
         _token = next_token
         while True:
             _response = self.list_recommendation_feedback(
-                code_review_arn,
+                code_review_arn=code_review_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -967,7 +967,7 @@ class CodeGuruReviewerClient:
         _token = next_token
         while True:
             _response = self.list_recommendations(
-                code_review_arn,
+                code_review_arn=code_review_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

@@ -667,7 +667,7 @@ class PollyClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_voice(  # noqa: F841
-                    voice_id, config_overrides=config_overrides
+                    voice_id=voice_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e

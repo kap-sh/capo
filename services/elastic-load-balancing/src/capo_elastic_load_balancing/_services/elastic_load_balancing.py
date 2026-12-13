@@ -1186,7 +1186,7 @@ class ElasticLoadBalancingClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_instance_health(  # noqa: F841
-                    load_balancer_name,
+                    load_balancer_name=load_balancer_name,
                     config_overrides=config_overrides,
                     instances=instances,
                 )
@@ -1239,7 +1239,7 @@ class ElasticLoadBalancingClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_instance_health(  # noqa: F841
-                    load_balancer_name,
+                    load_balancer_name=load_balancer_name,
                     config_overrides=config_overrides,
                     instances=instances,
                 )
@@ -1294,7 +1294,7 @@ class ElasticLoadBalancingClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_instance_health(  # noqa: F841
-                    load_balancer_name,
+                    load_balancer_name=load_balancer_name,
                     config_overrides=config_overrides,
                     instances=instances,
                 )

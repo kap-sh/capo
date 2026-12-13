@@ -1025,7 +1025,7 @@ class AsyncBCMPricingCalculatorClient:
         _token = next_token
         while True:
             _response = await self.list_bill_estimate_commitments(
-                bill_estimate_id,
+                bill_estimate_id=bill_estimate_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1117,7 +1117,7 @@ class AsyncBCMPricingCalculatorClient:
         _token = next_token
         while True:
             _response = await self.list_bill_estimate_input_commitment_modifications(
-                bill_estimate_id,
+                bill_estimate_id=bill_estimate_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1218,7 +1218,7 @@ class AsyncBCMPricingCalculatorClient:
         _token = next_token
         while True:
             _response = await self.list_bill_estimate_input_usage_modifications(
-                bill_estimate_id,
+                bill_estimate_id=bill_estimate_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 next_token=_token,
@@ -1319,7 +1319,7 @@ class AsyncBCMPricingCalculatorClient:
         _token = next_token
         while True:
             _response = await self.list_bill_estimate_line_items(
-                bill_estimate_id,
+                bill_estimate_id=bill_estimate_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 next_token=_token,
@@ -1781,7 +1781,7 @@ class AsyncBCMPricingCalculatorClient:
         _token = next_token
         while True:
             _response = await self.list_bill_scenario_commitment_modifications(
-                bill_scenario_id,
+                bill_scenario_id=bill_scenario_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2056,7 +2056,7 @@ class AsyncBCMPricingCalculatorClient:
         _token = next_token
         while True:
             _response = await self.list_bill_scenario_usage_modifications(
-                bill_scenario_id,
+                bill_scenario_id=bill_scenario_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 next_token=_token,
@@ -2681,7 +2681,7 @@ class AsyncBCMPricingCalculatorClient:
         _token = next_token
         while True:
             _response = await self.list_workload_estimate_usage(
-                workload_estimate_id,
+                workload_estimate_id=workload_estimate_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 next_token=_token,

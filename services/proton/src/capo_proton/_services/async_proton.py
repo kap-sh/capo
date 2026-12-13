@@ -1049,9 +1049,9 @@ class AsyncProtonClient:
         _token = next_token
         while True:
             _response = await self.list_repository_sync_definitions(
-                repository_name,
-                repository_provider,
-                sync_type,
+                repository_name=repository_name,
+                repository_provider=repository_provider,
+                sync_type=sync_type,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -1136,7 +1136,7 @@ class AsyncProtonClient:
         _token = next_token
         while True:
             _response = await self.list_tags_for_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1538,7 +1538,7 @@ class AsyncProtonClient:
         _token = next_token
         while True:
             _response = await self.list_component_outputs(
-                component_name,
+                component_name=component_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 deployment_id=deployment_id,
@@ -1619,7 +1619,7 @@ class AsyncProtonClient:
         _token = next_token
         while True:
             _response = await self.list_component_provisioned_resources(
-                component_name,
+                component_name=component_name,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -1821,7 +1821,7 @@ class AsyncProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_component(  # noqa: F841
-                    name, config_overrides=config_overrides
+                    name=name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1877,7 +1877,7 @@ class AsyncProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_component(  # noqa: F841
-                    name, config_overrides=config_overrides
+                    name=name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2757,7 +2757,7 @@ class AsyncProtonClient:
         _token = next_token
         while True:
             _response = await self.list_environment_account_connections(
-                requested_by,
+                requested_by=requested_by,
                 config_overrides=config_overrides,
                 environment_name=environment_name,
                 statuses=statuses,
@@ -2959,7 +2959,7 @@ class AsyncProtonClient:
         _token = next_token
         while True:
             _response = await self.list_environment_outputs(
-                environment_name,
+                environment_name=environment_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 deployment_id=deployment_id,
@@ -3040,7 +3040,7 @@ class AsyncProtonClient:
         _token = next_token
         while True:
             _response = await self.list_environment_provisioned_resources(
-                environment_name,
+                environment_name=environment_name,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -3254,7 +3254,7 @@ class AsyncProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_environment(  # noqa: F841
-                    name, config_overrides=config_overrides
+                    name=name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -4149,9 +4149,9 @@ class AsyncProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_environment_template_version(  # noqa: F841
-                    template_name,
-                    major_version,
-                    minor_version,
+                    template_name=template_name,
+                    major_version=major_version,
+                    minor_version=minor_version,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -4445,7 +4445,7 @@ class AsyncProtonClient:
         _token = next_token
         while True:
             _response = await self.list_environment_template_versions(
-                template_name,
+                template_name=template_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4802,8 +4802,8 @@ class AsyncProtonClient:
         _token = next_token
         while True:
             _response = await self.list_service_instance_outputs(
-                service_instance_name,
-                service_name,
+                service_instance_name=service_instance_name,
+                service_name=service_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 deployment_id=deployment_id,
@@ -4889,8 +4889,8 @@ class AsyncProtonClient:
         _token = next_token
         while True:
             _response = await self.list_service_instance_provisioned_resources(
-                service_name,
-                service_instance_name,
+                service_name=service_name,
+                service_instance_name=service_instance_name,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -5092,7 +5092,9 @@ class AsyncProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_service_instance(  # noqa: F841
-                    name, service_name, config_overrides=config_overrides
+                    name=name,
+                    service_name=service_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -5434,7 +5436,7 @@ class AsyncProtonClient:
         _token = next_token
         while True:
             _response = await self.list_service_pipeline_outputs(
-                service_name,
+                service_name=service_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 deployment_id=deployment_id,
@@ -5516,7 +5518,7 @@ class AsyncProtonClient:
         _token = next_token
         while True:
             _response = await self.list_service_pipeline_provisioned_resources(
-                service_name,
+                service_name=service_name,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -5806,7 +5808,7 @@ class AsyncProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_service(  # noqa: F841
-                    name, config_overrides=config_overrides
+                    name=name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -5878,7 +5880,7 @@ class AsyncProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_service(  # noqa: F841
-                    name, config_overrides=config_overrides
+                    name=name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -5959,7 +5961,7 @@ class AsyncProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_service(  # noqa: F841
-                    name, config_overrides=config_overrides
+                    name=name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -6011,7 +6013,7 @@ class AsyncProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_service(  # noqa: F841
-                    name, config_overrides=config_overrides
+                    name=name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -7195,9 +7197,9 @@ class AsyncProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_service_template_version(  # noqa: F841
-                    template_name,
-                    major_version,
-                    minor_version,
+                    template_name=template_name,
+                    major_version=major_version,
+                    minor_version=minor_version,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -7505,7 +7507,7 @@ class AsyncProtonClient:
         _token = next_token
         while True:
             _response = await self.list_service_template_versions(
-                template_name,
+                template_name=template_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

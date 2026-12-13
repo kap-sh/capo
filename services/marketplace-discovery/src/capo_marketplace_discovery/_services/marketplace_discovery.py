@@ -512,7 +512,7 @@ class MarketplaceDiscoveryClient:
         _token = next_token
         while True:
             _response = self.get_offer_terms(
-                offer_id,
+                offer_id=offer_id,
                 config_overrides=config_overrides,
                 locale=locale,
                 max_results=max_results,
@@ -714,7 +714,7 @@ class MarketplaceDiscoveryClient:
         _token = next_token
         while True:
             _response = self.list_fulfillment_options(
-                product_id,
+                product_id=product_id,
                 config_overrides=config_overrides,
                 locale=locale,
                 max_results=max_results,
@@ -851,8 +851,8 @@ class MarketplaceDiscoveryClient:
         _token = next_token
         while True:
             _response = self.list_listing_attributes(
-                listing_id,
-                attribute_types,
+                listing_id=listing_id,
+                attribute_types=attribute_types,
                 config_overrides=config_overrides,
                 locale=locale,
                 max_results=max_results,

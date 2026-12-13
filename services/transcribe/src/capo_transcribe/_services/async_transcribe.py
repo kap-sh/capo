@@ -1324,7 +1324,7 @@ class AsyncTranscribeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_language_model(  # noqa: F841
-                    model_name, config_overrides=config_overrides
+                    model_name=model_name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1502,7 +1502,8 @@ class AsyncTranscribeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_call_analytics_job(  # noqa: F841
-                    call_analytics_job_name, config_overrides=config_overrides
+                    call_analytics_job_name=call_analytics_job_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1623,7 +1624,8 @@ class AsyncTranscribeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_medical_scribe_job(  # noqa: F841
-                    medical_scribe_job_name, config_overrides=config_overrides
+                    medical_scribe_job_name=medical_scribe_job_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1744,7 +1746,8 @@ class AsyncTranscribeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_medical_transcription_job(  # noqa: F841
-                    medical_transcription_job_name, config_overrides=config_overrides
+                    medical_transcription_job_name=medical_transcription_job_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1867,7 +1870,7 @@ class AsyncTranscribeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_medical_vocabulary(  # noqa: F841
-                    vocabulary_name, config_overrides=config_overrides
+                    vocabulary_name=vocabulary_name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1980,7 +1983,8 @@ class AsyncTranscribeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_transcription_job(  # noqa: F841
-                    transcription_job_name, config_overrides=config_overrides
+                    transcription_job_name=transcription_job_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2101,7 +2105,7 @@ class AsyncTranscribeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_vocabulary(  # noqa: F841
-                    vocabulary_name, config_overrides=config_overrides
+                    vocabulary_name=vocabulary_name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e

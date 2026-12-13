@@ -892,7 +892,7 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_annotation_import_job(  # noqa: F841
-                    job_id, config_overrides=config_overrides
+                    job_id=job_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1225,7 +1225,7 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_annotation_store(  # noqa: F841
-                    name, config_overrides=config_overrides
+                    name=name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1285,7 +1285,7 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_annotation_store(  # noqa: F841
-                    name, config_overrides=config_overrides
+                    name=name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1663,7 +1663,9 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_annotation_store_version(  # noqa: F841
-                    name, version_name, config_overrides=config_overrides
+                    name=name,
+                    version_name=version_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1727,7 +1729,9 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_annotation_store_version(  # noqa: F841
-                    name, version_name, config_overrides=config_overrides
+                    name=name,
+                    version_name=version_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1891,7 +1895,7 @@ class AsyncOmicsClient:
         _token = next_token
         while True:
             _response = await self.list_annotation_store_versions(
-                name,
+                name=name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2563,7 +2567,9 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_reference_import_job(  # noqa: F841
-                    id, reference_store_id, config_overrides=config_overrides
+                    id=id,
+                    reference_store_id=reference_store_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2700,7 +2706,7 @@ class AsyncOmicsClient:
         _token = next_token
         while True:
             _response = await self.list_reference_import_jobs(
-                reference_store_id,
+                reference_store_id=reference_store_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2962,7 +2968,7 @@ class AsyncOmicsClient:
         _token = next_token
         while True:
             _response = await self.list_references(
-                reference_store_id,
+                reference_store_id=reference_store_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3513,7 +3519,7 @@ class AsyncOmicsClient:
         _token = starting_token
         while True:
             _response = await self.list_runs_in_batch(
-                batch_id,
+                batch_id=batch_id,
                 config_overrides=config_overrides,
                 max_items=max_items,
                 starting_token=_token,
@@ -4454,7 +4460,7 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_run(  # noqa: F841
-                    id, config_overrides=config_overrides, export=export
+                    id=id, config_overrides=config_overrides, export=export
                 )
             except ServiceError as e:
                 op_error = e
@@ -4522,7 +4528,7 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_run(  # noqa: F841
-                    id, config_overrides=config_overrides, export=export
+                    id=id, config_overrides=config_overrides, export=export
                 )
             except ServiceError as e:
                 op_error = e
@@ -4848,7 +4854,7 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_run_task(  # noqa: F841
-                    id, task_id, config_overrides=config_overrides
+                    id=id, task_id=task_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -4916,7 +4922,7 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_run_task(  # noqa: F841
-                    id, task_id, config_overrides=config_overrides
+                    id=id, task_id=task_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -5039,7 +5045,7 @@ class AsyncOmicsClient:
         _token = starting_token
         while True:
             _response = await self.list_run_tasks(
-                id,
+                id=id,
                 config_overrides=config_overrides,
                 status=status,
                 starting_token=_token,
@@ -5705,7 +5711,9 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_read_set_activation_job(  # noqa: F841
-                    id, sequence_store_id, config_overrides=config_overrides
+                    id=id,
+                    sequence_store_id=sequence_store_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -5847,7 +5855,9 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_read_set_export_job(  # noqa: F841
-                    sequence_store_id, id, config_overrides=config_overrides
+                    sequence_store_id=sequence_store_id,
+                    id=id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -5987,7 +5997,9 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_read_set_import_job(  # noqa: F841
-                    id, sequence_store_id, config_overrides=config_overrides
+                    id=id,
+                    sequence_store_id=sequence_store_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -6115,7 +6127,7 @@ class AsyncOmicsClient:
         _token = next_token
         while True:
             _response = await self.list_multipart_read_set_uploads(
-                sequence_store_id,
+                sequence_store_id=sequence_store_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6207,7 +6219,7 @@ class AsyncOmicsClient:
         _token = next_token
         while True:
             _response = await self.list_read_set_activation_jobs(
-                sequence_store_id,
+                sequence_store_id=sequence_store_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6300,7 +6312,7 @@ class AsyncOmicsClient:
         _token = next_token
         while True:
             _response = await self.list_read_set_export_jobs(
-                sequence_store_id,
+                sequence_store_id=sequence_store_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6395,7 +6407,7 @@ class AsyncOmicsClient:
         _token = next_token
         while True:
             _response = await self.list_read_set_import_jobs(
-                sequence_store_id,
+                sequence_store_id=sequence_store_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6498,9 +6510,9 @@ class AsyncOmicsClient:
         _token = next_token
         while True:
             _response = await self.list_read_set_upload_parts(
-                sequence_store_id,
-                upload_id,
-                part_source,
+                sequence_store_id=sequence_store_id,
+                upload_id=upload_id,
+                part_source=part_source,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6905,7 +6917,7 @@ class AsyncOmicsClient:
         _token = next_token
         while True:
             _response = await self.list_read_sets(
-                sequence_store_id,
+                sequence_store_id=sequence_store_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7338,7 +7350,7 @@ class AsyncOmicsClient:
         _token = next_token
         while True:
             _response = await self.list_shares(
-                resource_owner,
+                resource_owner=resource_owner,
                 config_overrides=config_overrides,
                 filter=filter,
                 next_token=_token,
@@ -7660,7 +7672,7 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_variant_import_job(  # noqa: F841
-                    job_id, config_overrides=config_overrides
+                    job_id=job_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -7981,7 +7993,7 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_variant_store(  # noqa: F841
-                    name, config_overrides=config_overrides
+                    name=name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -8041,7 +8053,7 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_variant_store(  # noqa: F841
-                    name, config_overrides=config_overrides
+                    name=name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -8517,7 +8529,7 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_workflow(  # noqa: F841
-                    id,
+                    id=id,
                     config_overrides=config_overrides,
                     type=type,
                     export=export,
@@ -9035,8 +9047,8 @@ class AsyncOmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_workflow_version(  # noqa: F841
-                    workflow_id,
-                    version_name,
+                    workflow_id=workflow_id,
+                    version_name=version_name,
                     config_overrides=config_overrides,
                     type=type,
                     export=export,
@@ -9296,7 +9308,7 @@ class AsyncOmicsClient:
         _token = starting_token
         while True:
             _response = await self.list_workflow_versions(
-                workflow_id,
+                workflow_id=workflow_id,
                 config_overrides=config_overrides,
                 type=type,
                 workflow_owner_id=workflow_owner_id,

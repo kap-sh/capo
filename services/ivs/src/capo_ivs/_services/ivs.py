@@ -2418,7 +2418,7 @@ class ivsClient:
         _token = next_token
         while True:
             _response = self.list_stream_keys(
-                channel_arn,
+                channel_arn=channel_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2579,7 +2579,7 @@ class ivsClient:
         _token = next_token
         while True:
             _response = self.list_stream_sessions(
-                channel_arn,
+                channel_arn=channel_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

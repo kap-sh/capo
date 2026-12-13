@@ -2518,7 +2518,7 @@ class ComputeOptimizerClient:
         _token = next_token
         while True:
             _response = self.get_recommendation_preferences(
-                resource_type,
+                resource_type=resource_type,
                 config_overrides=config_overrides,
                 scope=scope,
                 next_token=_token,

@@ -1169,7 +1169,7 @@ class AsyncGroundStationClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_contact(  # noqa: F841
-                    contact_id, config_overrides=config_overrides
+                    contact_id=contact_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1435,9 +1435,9 @@ class AsyncGroundStationClient:
         _token = next_token
         while True:
             _response = await self.list_contacts(
-                status_list,
-                start_time,
-                end_time,
+                status_list=status_list,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1531,7 +1531,9 @@ class AsyncGroundStationClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_contact_version(  # noqa: F841
-                    contact_id, version_id, config_overrides=config_overrides
+                    contact_id=contact_id,
+                    version_id=version_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1636,7 +1638,7 @@ class AsyncGroundStationClient:
         _token = next_token
         while True:
             _response = await self.list_contact_versions(
-                contact_id,
+                contact_id=contact_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2306,8 +2308,8 @@ class AsyncGroundStationClient:
         _token = next_token
         while True:
             _response = await self.list_ephemerides(
-                start_time,
-                end_time,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 satellite_id=satellite_id,
                 ephemeris_type=ephemeris_type,
@@ -2487,7 +2489,7 @@ class AsyncGroundStationClient:
         _token = next_token
         while True:
             _response = await self.list_antennas(
-                ground_station_id,
+                ground_station_id=ground_station_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2591,9 +2593,9 @@ class AsyncGroundStationClient:
         _token = next_token
         while True:
             _response = await self.list_ground_station_reservations(
-                ground_station_id,
-                start_time,
-                end_time,
+                ground_station_id=ground_station_id,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 reservation_types=reservation_types,
                 max_results=max_results,

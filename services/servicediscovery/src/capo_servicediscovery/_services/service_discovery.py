@@ -1266,7 +1266,7 @@ class ServiceDiscoveryClient:
         _token = next_token
         while True:
             _response = self.get_instances_health_status(
-                service_id,
+                service_id=service_id,
                 config_overrides=config_overrides,
                 instances=instances,
                 max_results=max_results,
@@ -1624,7 +1624,7 @@ class ServiceDiscoveryClient:
         _token = next_token
         while True:
             _response = self.list_instances(
-                service_id,
+                service_id=service_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

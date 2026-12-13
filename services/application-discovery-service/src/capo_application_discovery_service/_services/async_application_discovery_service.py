@@ -1572,7 +1572,7 @@ class AsyncApplicationDiscoveryServiceClient:
         _token = next_token
         while True:
             _response = await self.list_configurations(
-                configuration_type,
+                configuration_type=configuration_type,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,

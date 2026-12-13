@@ -2860,7 +2860,7 @@ class AsyncMacie2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_sensitive_data_occurrences(  # noqa: F841
-                    finding_id, config_overrides=config_overrides
+                    finding_id=finding_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e

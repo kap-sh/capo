@@ -792,7 +792,7 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         _token = next_token
         while True:
             _response = await self.list_marketplace_revenue_shares(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 identifiers=identifiers,
                 product_ids=product_ids,
@@ -1147,7 +1147,7 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         _token = next_token
         while True:
             _response = await self.list_marketplace_revenue_share_allocations(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 marketplace_revenue_share_identifier=marketplace_revenue_share_identifier,
                 status_filter=status_filter,
@@ -1630,7 +1630,7 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         _token = next_token
         while True:
             _response = await self.list_revenue_attributions(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 identifiers=identifiers,
                 created_after=created_after,
@@ -2010,8 +2010,8 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         _token = next_token
         while True:
             _response = await self.list_revenue_attribution_allocations(
-                catalog,
-                revenue_attribution_identifier,
+                catalog=catalog,
+                revenue_attribution_identifier=revenue_attribution_identifier,
                 config_overrides=config_overrides,
                 entity_type_filters=entity_type_filters,
                 entity_identifier_filters=entity_identifier_filters,

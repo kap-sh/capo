@@ -1325,7 +1325,7 @@ class AsyncMigrationHubRefactorSpacesClient:
         _token = next_token
         while True:
             _response = await self.list_applications(
-                environment_identifier,
+                environment_identifier=environment_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1509,7 +1509,7 @@ class AsyncMigrationHubRefactorSpacesClient:
         _token = next_token
         while True:
             _response = await self.list_environment_vpcs(
-                environment_identifier,
+                environment_identifier=environment_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1615,8 +1615,8 @@ class AsyncMigrationHubRefactorSpacesClient:
         _token = next_token
         while True:
             _response = await self.list_routes(
-                environment_identifier,
-                application_identifier,
+                environment_identifier=environment_identifier,
+                application_identifier=application_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1722,8 +1722,8 @@ class AsyncMigrationHubRefactorSpacesClient:
         _token = next_token
         while True:
             _response = await self.list_services(
-                environment_identifier,
-                application_identifier,
+                environment_identifier=environment_identifier,
+                application_identifier=application_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

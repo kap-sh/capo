@@ -1138,7 +1138,7 @@ class AsyncAppFabricClient:
         _token = next_token
         while True:
             _response = await self.list_app_authorizations(
-                app_bundle_identifier,
+                app_bundle_identifier=app_bundle_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1299,8 +1299,8 @@ class AsyncAppFabricClient:
         _token = next_token
         while True:
             _response = await self.list_ingestion_destinations(
-                app_bundle_identifier,
-                ingestion_identifier,
+                app_bundle_identifier=app_bundle_identifier,
+                ingestion_identifier=ingestion_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1382,7 +1382,7 @@ class AsyncAppFabricClient:
         _token = next_token
         while True:
             _response = await self.list_ingestions(
-                app_bundle_identifier,
+                app_bundle_identifier=app_bundle_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

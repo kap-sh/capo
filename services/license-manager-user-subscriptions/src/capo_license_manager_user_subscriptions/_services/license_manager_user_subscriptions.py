@@ -900,7 +900,7 @@ class LicenseManagerUserSubscriptionsClient:
         _token = next_token
         while True:
             _response = self.list_product_subscriptions(
-                identity_provider,
+                identity_provider=identity_provider,
                 config_overrides=config_overrides,
                 product=product,
                 max_results=max_results,
@@ -1059,8 +1059,8 @@ class LicenseManagerUserSubscriptionsClient:
         _token = next_token
         while True:
             _response = self.list_user_associations(
-                instance_id,
-                identity_provider,
+                instance_id=instance_id,
+                identity_provider=identity_provider,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 filters=filters,

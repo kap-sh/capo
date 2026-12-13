@@ -500,7 +500,7 @@ class AsyncBraketClient:
         _token = next_token
         while True:
             _response = await self.search_devices(
-                filters,
+                filters=filters,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -789,7 +789,7 @@ class AsyncBraketClient:
         _token = next_token
         while True:
             _response = await self.search_jobs(
-                filters,
+                filters=filters,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1069,7 +1069,7 @@ class AsyncBraketClient:
         _token = next_token
         while True:
             _response = await self.search_quantum_tasks(
-                filters,
+                filters=filters,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

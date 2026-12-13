@@ -640,7 +640,7 @@ class AsyncHealthLakeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_data_transformation_job(  # noqa: F841
-                    job_id, config_overrides=config_overrides
+                    job_id=job_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -758,7 +758,7 @@ class AsyncHealthLakeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_fhir_datastore(  # noqa: F841
-                    datastore_id, config_overrides=config_overrides
+                    datastore_id=datastore_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -823,7 +823,7 @@ class AsyncHealthLakeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_fhir_datastore(  # noqa: F841
-                    datastore_id, config_overrides=config_overrides
+                    datastore_id=datastore_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -924,7 +924,9 @@ class AsyncHealthLakeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_fhir_export_job(  # noqa: F841
-                    datastore_id, job_id, config_overrides=config_overrides
+                    datastore_id=datastore_id,
+                    job_id=job_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1058,7 +1060,9 @@ class AsyncHealthLakeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_fhir_import_job(  # noqa: F841
-                    datastore_id, job_id, config_overrides=config_overrides
+                    datastore_id=datastore_id,
+                    job_id=job_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1347,7 +1351,7 @@ class AsyncHealthLakeClient:
         _token = next_token
         while True:
             _response = await self.list_data_transformation_profiles(
-                source_format,
+                source_format=source_format,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1433,7 +1437,7 @@ class AsyncHealthLakeClient:
         _token = next_token
         while True:
             _response = await self.list_data_transformation_profile_versions(
-                profile_id,
+                profile_id=profile_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1635,7 +1639,7 @@ class AsyncHealthLakeClient:
         _token = next_token
         while True:
             _response = await self.list_fhir_export_jobs(
-                datastore_id,
+                datastore_id=datastore_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1751,7 +1755,7 @@ class AsyncHealthLakeClient:
         _token = next_token
         while True:
             _response = await self.list_fhir_import_jobs(
-                datastore_id,
+                datastore_id=datastore_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

@@ -893,7 +893,7 @@ class EventBridgeV2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_event_bus(  # noqa: F841
-                    event_bus_arn, config_overrides=config_overrides
+                    event_bus_arn=event_bus_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -959,7 +959,7 @@ class EventBridgeV2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_event_bus(  # noqa: F841
-                    event_bus_arn, config_overrides=config_overrides
+                    event_bus_arn=event_bus_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1129,7 +1129,7 @@ class EventBridgeV2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_subscriber(  # noqa: F841
-                    subscriber_arn, config_overrides=config_overrides
+                    subscriber_arn=subscriber_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1477,7 +1477,7 @@ class EventBridgeV2Client:
         _token = next_token
         while True:
             _response = self.list_resource_policies(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

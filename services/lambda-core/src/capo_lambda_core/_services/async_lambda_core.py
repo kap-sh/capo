@@ -815,7 +815,9 @@ class AsyncLambdaCoreClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_runtime_alias(  # noqa: F841
-                    runtime_name, name, config_overrides=config_overrides
+                    runtime_name=runtime_name,
+                    name=name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1047,7 +1049,7 @@ class AsyncLambdaCoreClient:
         _token = next_token
         while True:
             _response = await self.list_runtime_aliases(
-                runtime_name,
+                runtime_name=runtime_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1219,7 +1221,9 @@ class AsyncLambdaCoreClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_runtime_version(  # noqa: F841
-                    runtime_name, name, config_overrides=config_overrides
+                    runtime_name=runtime_name,
+                    name=name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1448,7 +1452,7 @@ class AsyncLambdaCoreClient:
         _token = next_token
         while True:
             _response = await self.list_runtime_versions(
-                runtime_name,
+                runtime_name=runtime_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1879,7 +1883,7 @@ class AsyncLambdaCoreClient:
         _token = marker
         while True:
             _response = await self.list_network_connector_versions(
-                identifier,
+                identifier=identifier,
                 config_overrides=config_overrides,
                 state=state,
                 marker=_token,

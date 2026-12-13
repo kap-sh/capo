@@ -580,7 +580,7 @@ class AsyncOpenSearchMemoryClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_space(  # noqa: F841
-                    space_id, config_overrides=config_overrides
+                    space_id=space_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -656,7 +656,7 @@ class AsyncOpenSearchMemoryClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_space(  # noqa: F841
-                    space_id, config_overrides=config_overrides
+                    space_id=space_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1539,9 +1539,9 @@ class AsyncOpenSearchMemoryClient:
         _token = next_token
         while True:
             _response = await self.list_events(
-                space_id,
-                actor_id,
-                session_id,
+                space_id=space_id,
+                actor_id=actor_id,
+                session_id=session_id,
                 config_overrides=config_overrides,
                 event_timestamp_before=event_timestamp_before,
                 event_timestamp_after=event_timestamp_after,
@@ -1676,7 +1676,7 @@ class AsyncOpenSearchMemoryClient:
         _token = next_token
         while True:
             _response = await self.list_memories(
-                space_id,
+                space_id=space_id,
                 config_overrides=config_overrides,
                 memory_strategies=memory_strategies,
                 actor_ids=actor_ids,
@@ -1814,9 +1814,9 @@ class AsyncOpenSearchMemoryClient:
         _token = next_token
         while True:
             _response = await self.search_events(
-                space_id,
-                actor_id,
-                query,
+                space_id=space_id,
+                actor_id=actor_id,
+                query=query,
                 config_overrides=config_overrides,
                 session_ids=session_ids,
                 sort=sort,
@@ -1953,9 +1953,9 @@ class AsyncOpenSearchMemoryClient:
         _token = next_token
         while True:
             _response = await self.search_memories(
-                space_id,
-                actor_id,
-                query,
+                space_id=space_id,
+                actor_id=actor_id,
+                query=query,
                 config_overrides=config_overrides,
                 memory_strategies=memory_strategies,
                 sort=sort,

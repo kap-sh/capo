@@ -3615,7 +3615,7 @@ class BedrockAgentCoreClient:
         _token = next_token
         while True:
             _response = self.list_dataset_generations(
-                dataset_id,
+                dataset_id=dataset_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4942,7 +4942,7 @@ class BedrockAgentCoreClient:
         _token = next_token
         while True:
             _response = self.list_actors(
-                memory_id,
+                memory_id=memory_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5065,9 +5065,9 @@ class BedrockAgentCoreClient:
         _token = next_token
         while True:
             _response = self.list_events(
-                memory_id,
-                session_id,
-                actor_id,
+                memory_id=memory_id,
+                session_id=session_id,
+                actor_id=actor_id,
                 config_overrides=config_overrides,
                 include_payloads=include_payloads,
                 filter=filter,
@@ -5164,7 +5164,7 @@ class BedrockAgentCoreClient:
         _token = next_token
         while True:
             _response = self.list_memory_extraction_jobs(
-                memory_id,
+                memory_id=memory_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 filter=filter,
@@ -5298,7 +5298,7 @@ class BedrockAgentCoreClient:
         _token = next_token
         while True:
             _response = self.list_memory_records(
-                memory_id,
+                memory_id=memory_id,
                 config_overrides=config_overrides,
                 namespace=namespace,
                 namespace_path=namespace_path,
@@ -5406,8 +5406,8 @@ class BedrockAgentCoreClient:
         _token = next_token
         while True:
             _response = self.list_sessions(
-                memory_id,
-                actor_id,
+                memory_id=memory_id,
+                actor_id=actor_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5540,8 +5540,8 @@ class BedrockAgentCoreClient:
         _token = next_token
         while True:
             _response = self.retrieve_memory_records(
-                memory_id,
-                search_criteria,
+                memory_id=memory_id,
+                search_criteria=search_criteria,
                 config_overrides=config_overrides,
                 namespace=namespace,
                 namespace_path=namespace_path,
@@ -5946,7 +5946,7 @@ class BedrockAgentCoreClient:
         _token = next_token
         while True:
             _response = self.list_payment_instruments(
-                payment_manager_arn,
+                payment_manager_arn=payment_manager_arn,
                 config_overrides=config_overrides,
                 user_id=user_id,
                 agent_name=agent_name,
@@ -6847,7 +6847,7 @@ class BedrockAgentCoreClient:
         _token = next_token
         while True:
             _response = self.list_payment_sessions(
-                payment_manager_arn,
+                payment_manager_arn=payment_manager_arn,
                 config_overrides=config_overrides,
                 user_id=user_id,
                 agent_name=agent_name,

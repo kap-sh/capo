@@ -321,8 +321,8 @@ class AsyncSSOClient:
         _token = next_token
         while True:
             _response = await self.list_account_roles(
-                access_token,
-                account_id,
+                access_token=access_token,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -411,7 +411,7 @@ class AsyncSSOClient:
         _token = next_token
         while True:
             _response = await self.list_accounts(
-                access_token,
+                access_token=access_token,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

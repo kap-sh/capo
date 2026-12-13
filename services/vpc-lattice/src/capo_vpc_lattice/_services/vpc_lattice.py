@@ -754,7 +754,7 @@ class VPCLatticeClient:
         _token = next_token
         while True:
             _response = self.list_service_network_vpc_endpoint_associations(
-                service_network_identifier,
+                service_network_identifier=service_network_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1312,7 +1312,7 @@ class VPCLatticeClient:
         _token = next_token
         while True:
             _response = self.list_access_log_subscriptions(
-                resource_identifier,
+                resource_identifier=resource_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1864,7 +1864,7 @@ class VPCLatticeClient:
         _token = next_token
         while True:
             _response = self.list_listeners(
-                service_identifier,
+                service_identifier=service_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2420,7 +2420,7 @@ class VPCLatticeClient:
         _token = next_token
         while True:
             _response = self.list_resource_endpoint_associations(
-                resource_configuration_identifier,
+                resource_configuration_identifier=resource_configuration_identifier,
                 config_overrides=config_overrides,
                 resource_endpoint_association_identifier=resource_endpoint_association_identifier,
                 vpc_endpoint_id=vpc_endpoint_id,
@@ -3094,8 +3094,8 @@ class VPCLatticeClient:
         _token = next_token
         while True:
             _response = self.list_rules(
-                service_identifier,
-                listener_identifier,
+                service_identifier=service_identifier,
+                listener_identifier=listener_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5041,7 +5041,7 @@ class VPCLatticeClient:
         _token = next_token
         while True:
             _response = self.list_targets(
-                target_group_identifier,
+                target_group_identifier=target_group_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

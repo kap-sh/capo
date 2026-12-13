@@ -731,7 +731,7 @@ class AsyncResourceExplorer2Client:
         _token = next_token
         while True:
             _response = await self.get_resource_explorer_setup(
-                task_id,
+                task_id=task_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -917,7 +917,7 @@ class AsyncResourceExplorer2Client:
         _token = next_token
         while True:
             _response = await self.list_indexes_for_members(
-                account_id_list,
+                account_id_list=account_id_list,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1567,7 +1567,7 @@ class AsyncResourceExplorer2Client:
         _token = next_token
         while True:
             _response = await self.search(
-                query_string,
+                query_string=query_string,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 view_arn=view_arn,

@@ -1128,7 +1128,7 @@ class AsyncVoiceIDClient:
         _token = next_token
         while True:
             _response = await self.list_fraudster_registration_jobs(
-                domain_id,
+                domain_id=domain_id,
                 config_overrides=config_overrides,
                 job_status=job_status,
                 max_results=max_results,
@@ -1220,7 +1220,7 @@ class AsyncVoiceIDClient:
         _token = next_token
         while True:
             _response = await self.list_fraudsters(
-                domain_id,
+                domain_id=domain_id,
                 config_overrides=config_overrides,
                 watchlist_id=watchlist_id,
                 max_results=max_results,
@@ -1326,7 +1326,7 @@ class AsyncVoiceIDClient:
         _token = next_token
         while True:
             _response = await self.list_speaker_enrollment_jobs(
-                domain_id,
+                domain_id=domain_id,
                 config_overrides=config_overrides,
                 job_status=job_status,
                 max_results=max_results,
@@ -1421,7 +1421,7 @@ class AsyncVoiceIDClient:
         _token = next_token
         while True:
             _response = await self.list_speakers(
-                domain_id,
+                domain_id=domain_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1575,7 +1575,7 @@ class AsyncVoiceIDClient:
         _token = next_token
         while True:
             _response = await self.list_watchlists(
-                domain_id,
+                domain_id=domain_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

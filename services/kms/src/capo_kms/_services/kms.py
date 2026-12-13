@@ -3002,7 +3002,7 @@ class KMSClient:
         _token = marker
         while True:
             _response = self.list_grants(
-                key_id,
+                key_id=key_id,
                 config_overrides=config_overrides,
                 limit=limit,
                 marker=_token,
@@ -3096,7 +3096,7 @@ class KMSClient:
         _token = marker
         while True:
             _response = self.list_key_policies(
-                key_id,
+                key_id=key_id,
                 config_overrides=config_overrides,
                 limit=limit,
                 marker=_token,
@@ -3187,7 +3187,7 @@ class KMSClient:
         _token = marker
         while True:
             _response = self.list_key_rotations(
-                key_id,
+                key_id=key_id,
                 config_overrides=config_overrides,
                 include_key_material=include_key_material,
                 limit=limit,
@@ -3365,7 +3365,7 @@ class KMSClient:
         _token = marker
         while True:
             _response = self.list_resource_tags(
-                key_id,
+                key_id=key_id,
                 config_overrides=config_overrides,
                 limit=limit,
                 marker=_token,

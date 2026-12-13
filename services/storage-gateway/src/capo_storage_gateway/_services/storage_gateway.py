@@ -3419,7 +3419,7 @@ class StorageGatewayClient:
         _token = marker
         while True:
             _response = self.describe_tape_recovery_points(
-                gateway_arn,
+                gateway_arn=gateway_arn,
                 config_overrides=config_overrides,
                 marker=_token,
                 limit=limit,
@@ -3511,7 +3511,7 @@ class StorageGatewayClient:
         _token = marker
         while True:
             _response = self.describe_tapes(
-                gateway_arn,
+                gateway_arn=gateway_arn,
                 config_overrides=config_overrides,
                 tape_ar_ns=tape_ar_ns,
                 marker=_token,
@@ -3661,7 +3661,7 @@ class StorageGatewayClient:
         _token = marker
         while True:
             _response = self.describe_vtl_devices(
-                gateway_arn,
+                gateway_arn=gateway_arn,
                 config_overrides=config_overrides,
                 vtl_device_ar_ns=vtl_device_ar_ns,
                 marker=_token,
@@ -4489,7 +4489,7 @@ class StorageGatewayClient:
         _token = marker
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 marker=_token,
                 limit=limit,

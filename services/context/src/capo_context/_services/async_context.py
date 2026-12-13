@@ -2578,8 +2578,8 @@ class AsyncContextClient:
         _token = next_token
         while True:
             _response = await self.list_change_set_operations(
-                change_set_id,
-                agent_context_id,
+                change_set_id=change_set_id,
+                agent_context_id=agent_context_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2689,8 +2689,8 @@ class AsyncContextClient:
         _token = next_token
         while True:
             _response = await self.list_change_sets(
-                agent_context_id,
-                status,
+                agent_context_id=agent_context_id,
+                status=status,
                 config_overrides=config_overrides,
                 access_control=access_control,
                 generated_by=generated_by,
@@ -2987,8 +2987,8 @@ class AsyncContextClient:
         _token = next_token
         while True:
             _response = await self.list_curation_proposals(
-                agent_context_id,
-                status,
+                agent_context_id=agent_context_id,
+                status=status,
                 config_overrides=config_overrides,
                 access_control=access_control,
                 max_results=max_results,
@@ -3327,7 +3327,7 @@ class AsyncContextClient:
         _token = next_token
         while True:
             _response = await self.list_tasks(
-                agent_context_id,
+                agent_context_id=agent_context_id,
                 config_overrides=config_overrides,
                 status=status,
                 type=type,
@@ -3684,9 +3684,9 @@ class AsyncContextClient:
         _token = next_token
         while True:
             _response = await self.search_agent_context(
-                agent_context_id,
-                query,
-                search_type,
+                agent_context_id=agent_context_id,
+                query=query,
+                search_type=search_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4056,9 +4056,9 @@ class AsyncContextClient:
         _token = next_token
         while True:
             _response = await self.traverse_agent_context(
-                agent_context_id,
-                node_id,
-                traversal_strategy,
+                agent_context_id=agent_context_id,
+                node_id=node_id,
+                traversal_strategy=traversal_strategy,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

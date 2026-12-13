@@ -833,8 +833,8 @@ class AmplifyUIBuilderClient:
         _token = next_token
         while True:
             _response = self.list_codegen_jobs(
-                app_id,
-                environment_name,
+                app_id=app_id,
+                environment_name=environment_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1148,8 +1148,8 @@ class AmplifyUIBuilderClient:
         _token = next_token
         while True:
             _response = self.list_components(
-                app_id,
-                environment_name,
+                app_id=app_id,
+                environment_name=environment_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1226,8 +1226,8 @@ class AmplifyUIBuilderClient:
         _token = next_token
         while True:
             _response = self.export_components(
-                app_id,
-                environment_name,
+                app_id=app_id,
+                environment_name=environment_name,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -1536,8 +1536,8 @@ class AmplifyUIBuilderClient:
         _token = next_token
         while True:
             _response = self.list_forms(
-                app_id,
-                environment_name,
+                app_id=app_id,
+                environment_name=environment_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1614,8 +1614,8 @@ class AmplifyUIBuilderClient:
         _token = next_token
         while True:
             _response = self.export_forms(
-                app_id,
-                environment_name,
+                app_id=app_id,
+                environment_name=environment_name,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -1924,8 +1924,8 @@ class AmplifyUIBuilderClient:
         _token = next_token
         while True:
             _response = self.list_themes(
-                app_id,
-                environment_name,
+                app_id=app_id,
+                environment_name=environment_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2002,8 +2002,8 @@ class AmplifyUIBuilderClient:
         _token = next_token
         while True:
             _response = self.export_themes(
-                app_id,
-                environment_name,
+                app_id=app_id,
+                environment_name=environment_name,
                 config_overrides=config_overrides,
                 next_token=_token,
             )

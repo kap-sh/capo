@@ -1054,8 +1054,8 @@ class AsyncMigrationHubClient:
         _token = next_token
         while True:
             _response = await self.list_created_artifacts(
-                progress_update_stream,
-                migration_task_name,
+                progress_update_stream=progress_update_stream,
+                migration_task_name=migration_task_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1149,8 +1149,8 @@ class AsyncMigrationHubClient:
         _token = next_token
         while True:
             _response = await self.list_discovered_resources(
-                progress_update_stream,
-                migration_task_name,
+                progress_update_stream=progress_update_stream,
+                migration_task_name=migration_task_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1328,8 +1328,8 @@ class AsyncMigrationHubClient:
         _token = next_token
         while True:
             _response = await self.list_migration_task_updates(
-                progress_update_stream,
-                migration_task_name,
+                progress_update_stream=progress_update_stream,
+                migration_task_name=migration_task_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1497,8 +1497,8 @@ class AsyncMigrationHubClient:
         _token = next_token
         while True:
             _response = await self.list_source_resources(
-                progress_update_stream,
-                migration_task_name,
+                progress_update_stream=progress_update_stream,
+                migration_task_name=migration_task_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

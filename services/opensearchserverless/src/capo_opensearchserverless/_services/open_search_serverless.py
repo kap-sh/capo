@@ -1414,7 +1414,7 @@ class OpenSearchServerlessClient:
         _token = next_token
         while True:
             _response = self.list_access_policies(
-                type,
+                type=type,
                 config_overrides=config_overrides,
                 resource=resource,
                 next_token=_token,
@@ -2408,7 +2408,7 @@ class OpenSearchServerlessClient:
         _token = next_token
         while True:
             _response = self.list_ingestion_jobs(
-                collection_id,
+                collection_id=collection_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2731,7 +2731,7 @@ class OpenSearchServerlessClient:
         _token = next_token
         while True:
             _response = self.list_ingestion_streams(
-                collection_id,
+                collection_id=collection_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2950,7 +2950,7 @@ class OpenSearchServerlessClient:
         _token = next_token
         while True:
             _response = self.list_lifecycle_policies(
-                type,
+                type=type,
                 config_overrides=config_overrides,
                 resources=resources,
                 next_token=_token,
@@ -3295,7 +3295,7 @@ class OpenSearchServerlessClient:
         _token = next_token
         while True:
             _response = self.list_security_configs(
-                type,
+                type=type,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3562,7 +3562,7 @@ class OpenSearchServerlessClient:
         _token = next_token
         while True:
             _response = self.list_security_policies(
-                type,
+                type=type,
                 config_overrides=config_overrides,
                 resource=resource,
                 next_token=_token,

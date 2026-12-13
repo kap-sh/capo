@@ -2176,7 +2176,9 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_addon(  # noqa: F841
-                    cluster_name, addon_name, config_overrides=config_overrides
+                    cluster_name=cluster_name,
+                    addon_name=addon_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2239,7 +2241,9 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_addon(  # noqa: F841
-                    cluster_name, addon_name, config_overrides=config_overrides
+                    cluster_name=cluster_name,
+                    addon_name=addon_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2605,7 +2609,7 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_cluster(  # noqa: F841
-                    name, config_overrides=config_overrides
+                    name=name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2664,7 +2668,7 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_cluster(  # noqa: F841
-                    name, config_overrides=config_overrides
+                    name=name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2948,8 +2952,8 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_fargate_profile(  # noqa: F841
-                    cluster_name,
-                    fargate_profile_name,
+                    cluster_name=cluster_name,
+                    fargate_profile_name=fargate_profile_name,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -3008,8 +3012,8 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_fargate_profile(  # noqa: F841
-                    cluster_name,
-                    fargate_profile_name,
+                    cluster_name=cluster_name,
+                    fargate_profile_name=fargate_profile_name,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -3267,7 +3271,9 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_nodegroup(  # noqa: F841
-                    cluster_name, nodegroup_name, config_overrides=config_overrides
+                    cluster_name=cluster_name,
+                    nodegroup_name=nodegroup_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3323,7 +3329,9 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_nodegroup(  # noqa: F841
-                    cluster_name, nodegroup_name, config_overrides=config_overrides
+                    cluster_name=cluster_name,
+                    nodegroup_name=nodegroup_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3497,8 +3505,8 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_update(  # noqa: F841
-                    name,
-                    update_id,
+                    name=name,
+                    update_id=update_id,
                     config_overrides=config_overrides,
                     nodegroup_name=nodegroup_name,
                     addon_name=addon_name,
@@ -3729,7 +3737,7 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_access_entries(
-                cluster_name,
+                cluster_name=cluster_name,
                 config_overrides=config_overrides,
                 associated_policy_arn=associated_policy_arn,
                 max_results=max_results,
@@ -3890,7 +3898,7 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_addons(
-                cluster_name,
+                cluster_name=cluster_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3977,8 +3985,8 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_associated_access_policies(
-                cluster_name,
-                principal_arn,
+                cluster_name=cluster_name,
+                principal_arn=principal_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4060,7 +4068,7 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_capabilities(
-                cluster_name,
+                cluster_name=cluster_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4144,7 +4152,7 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_certificate_authorities(
-                cluster_name,
+                cluster_name=cluster_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4410,7 +4418,7 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_fargate_profiles(
-                cluster_name,
+                cluster_name=cluster_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4495,7 +4503,7 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_identity_provider_configs(
-                cluster_name,
+                cluster_name=cluster_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4584,7 +4592,7 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_insights(
-                cluster_name,
+                cluster_name=cluster_name,
                 config_overrides=config_overrides,
                 filter=filter,
                 max_results=max_results,
@@ -4670,7 +4678,7 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_nodegroups(
-                cluster_name,
+                cluster_name=cluster_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4764,7 +4772,7 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_pod_identity_associations(
-                cluster_name,
+                cluster_name=cluster_name,
                 config_overrides=config_overrides,
                 namespace=namespace,
                 service_account=service_account,
@@ -4915,7 +4923,7 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_updates(
-                name,
+                name=name,
                 config_overrides=config_overrides,
                 nodegroup_name=nodegroup_name,
                 addon_name=addon_name,

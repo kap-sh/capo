@@ -1479,8 +1479,8 @@ class AsyncSocialMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_whats_app_flow_assets(
-                id,
-                flow_id,
+                id=id,
+                flow_id=flow_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1571,7 +1571,7 @@ class AsyncSocialMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_whats_app_flows(
-                id,
+                id=id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1660,7 +1660,7 @@ class AsyncSocialMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_whats_app_message_templates(
-                id,
+                id=id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1754,7 +1754,7 @@ class AsyncSocialMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_whats_app_template_library(
-                id,
+                id=id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

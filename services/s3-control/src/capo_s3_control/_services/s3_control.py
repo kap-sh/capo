@@ -3593,7 +3593,7 @@ class S3ControlClient:
         _token = next_token
         while True:
             _response = self.list_access_grants(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3676,7 +3676,7 @@ class S3ControlClient:
         _token = next_token
         while True:
             _response = self.list_access_grants_instances(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3759,7 +3759,7 @@ class S3ControlClient:
         _token = next_token
         while True:
             _response = self.list_access_grants_locations(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3861,7 +3861,7 @@ class S3ControlClient:
         _token = next_token
         while True:
             _response = self.list_access_points(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 bucket=bucket,
                 next_token=_token,
@@ -3951,7 +3951,7 @@ class S3ControlClient:
         _token = next_token
         while True:
             _response = self.list_access_points_for_directory_buckets(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 directory_bucket=directory_bucket,
                 next_token=_token,
@@ -4032,7 +4032,7 @@ class S3ControlClient:
         _token = next_token
         while True:
             _response = self.list_access_points_for_object_lambda(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4135,7 +4135,7 @@ class S3ControlClient:
         _token = next_token
         while True:
             _response = self.list_caller_access_grants(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 grant_scope=grant_scope,
                 next_token=_token,
@@ -4228,7 +4228,7 @@ class S3ControlClient:
         _token = next_token
         while True:
             _response = self.list_jobs(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 job_statuses=job_statuses,
                 next_token=_token,
@@ -4307,7 +4307,7 @@ class S3ControlClient:
         _token = next_token
         while True:
             _response = self.list_multi_region_access_points(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4394,7 +4394,7 @@ class S3ControlClient:
         _token = next_token
         while True:
             _response = self.list_regional_buckets(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4468,7 +4468,7 @@ class S3ControlClient:
         _token = next_token
         while True:
             _response = self.list_storage_lens_configurations(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -4540,7 +4540,7 @@ class S3ControlClient:
         _token = next_token
         while True:
             _response = self.list_storage_lens_groups(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
             )

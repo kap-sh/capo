@@ -827,7 +827,7 @@ class LaunchWizardClient:
         _token = next_token
         while True:
             _response = self.list_deployment_events(
-                deployment_id,
+                deployment_id=deployment_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1103,7 +1103,7 @@ class LaunchWizardClient:
         _token = next_token
         while True:
             _response = self.list_workload_deployment_patterns(
-                workload_name,
+                workload_name=workload_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1255,8 +1255,8 @@ class LaunchWizardClient:
         _token = next_token
         while True:
             _response = self.list_deployment_pattern_versions(
-                workload_name,
-                deployment_pattern_name,
+                workload_name=workload_name,
+                deployment_pattern_name=deployment_pattern_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

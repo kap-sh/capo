@@ -1579,8 +1579,8 @@ class LocationClient:
         _token = next_token
         while True:
             _response = self.forecast_geofence_events(
-                collection_name,
-                device_state,
+                collection_name=collection_name,
+                device_state=device_state,
                 config_overrides=config_overrides,
                 time_horizon_minutes=time_horizon_minutes,
                 distance_unit=distance_unit,
@@ -1732,7 +1732,7 @@ class LocationClient:
         _token = next_token
         while True:
             _response = self.list_geofences(
-                collection_name,
+                collection_name=collection_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1985,7 +1985,7 @@ class LocationClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_job(  # noqa: F841
-                    job_id, config_overrides=config_overrides
+                    job_id=job_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -4935,8 +4935,8 @@ class LocationClient:
         _token = next_token
         while True:
             _response = self.get_device_position_history(
-                tracker_name,
-                device_id,
+                tracker_name=tracker_name,
+                device_id=device_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 start_time_inclusive=start_time_inclusive,
@@ -5052,7 +5052,7 @@ class LocationClient:
         _token = next_token
         while True:
             _response = self.list_device_positions(
-                tracker_name,
+                tracker_name=tracker_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5134,7 +5134,7 @@ class LocationClient:
         _token = next_token
         while True:
             _response = self.list_tracker_consumers(
-                tracker_name,
+                tracker_name=tracker_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

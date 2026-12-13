@@ -1935,8 +1935,8 @@ class WorkDocsClient:
         _token = marker
         while True:
             _response = self.describe_comments(
-                document_id,
-                version_id,
+                document_id=document_id,
+                version_id=version_id,
                 config_overrides=config_overrides,
                 authentication_token=authentication_token,
                 limit=limit,
@@ -2065,7 +2065,7 @@ class WorkDocsClient:
         _token = marker
         while True:
             _response = self.describe_document_versions(
-                document_id,
+                document_id=document_id,
                 config_overrides=config_overrides,
                 authentication_token=authentication_token,
                 marker=_token,
@@ -2214,7 +2214,7 @@ class WorkDocsClient:
         _token = marker
         while True:
             _response = self.describe_folder_contents(
-                folder_id,
+                folder_id=folder_id,
                 config_overrides=config_overrides,
                 authentication_token=authentication_token,
                 sort=sort,
@@ -2323,7 +2323,7 @@ class WorkDocsClient:
         _token = marker
         while True:
             _response = self.describe_groups(
-                search_query,
+                search_query=search_query,
                 config_overrides=config_overrides,
                 authentication_token=authentication_token,
                 organization_id=organization_id,
@@ -2404,7 +2404,7 @@ class WorkDocsClient:
         _token = marker
         while True:
             _response = self.describe_notification_subscriptions(
-                organization_id,
+                organization_id=organization_id,
                 config_overrides=config_overrides,
                 marker=_token,
                 limit=limit,
@@ -2509,7 +2509,7 @@ class WorkDocsClient:
         _token = marker
         while True:
             _response = self.describe_resource_permissions(
-                resource_id,
+                resource_id=resource_id,
                 config_overrides=config_overrides,
                 authentication_token=authentication_token,
                 principal_id=principal_id,
@@ -2617,7 +2617,7 @@ class WorkDocsClient:
         _token = marker
         while True:
             _response = self.describe_root_folders(
-                authentication_token,
+                authentication_token=authentication_token,
                 config_overrides=config_overrides,
                 limit=limit,
                 marker=_token,

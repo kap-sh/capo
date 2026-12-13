@@ -466,9 +466,9 @@ class SsoCredentialsProvider(CredentialsProvider):
         sso = capo_sso.SSOClient(http_handler=self._client.handler)
         try:
             response = sso.get_role_credentials(
-                config.role_name,
-                config.account_id,
-                token,
+                role_name=config.role_name,
+                account_id=config.account_id,
+                access_token=token,
                 config_overrides={
                     "region": config.region,
                     "credentials_provider": None,
@@ -490,9 +490,9 @@ class SsoCredentialsProvider(CredentialsProvider):
         sso = capo_sso.AsyncSSOClient(http_handler=self._client.handler)
         try:
             response = await sso.get_role_credentials(
-                config.role_name,
-                config.account_id,
-                token,
+                role_name=config.role_name,
+                account_id=config.account_id,
+                access_token=token,
                 config_overrides={
                     "region": config.region,
                     "credentials_provider": None,
@@ -605,9 +605,9 @@ def load_sso_token(config: SsoConfig, client: Client) -> str:
         oidc = capo_sso_oidc.SSOOIDCClient(http_handler=client.handler)
         try:
             response = oidc.create_token(
-                refresh_args[0],
-                refresh_args[1],
-                "refresh_token",
+                client_id=refresh_args[0],
+                client_secret=refresh_args[1],
+                grant_type="refresh_token",
                 refresh_token=refresh_args[2],
                 config_overrides={
                     "region": config.region,
@@ -631,9 +631,9 @@ async def aload_sso_token(config: SsoConfig, client: AsyncClient) -> str:
         oidc = capo_sso_oidc.AsyncSSOOIDCClient(http_handler=client.handler)
         try:
             response = await oidc.create_token(
-                refresh_args[0],
-                refresh_args[1],
-                "refresh_token",
+                client_id=refresh_args[0],
+                client_secret=refresh_args[1],
+                grant_type="refresh_token",
                 refresh_token=refresh_args[2],
                 config_overrides={
                     "region": config.region,
@@ -752,8 +752,8 @@ class AssumeRoleCredentialsProvider(CredentialsProvider):
             credentials_provider=cast("capo_sts.CredentialsProvider", source),
         )
         response = sts.assume_role(
-            config.role_arn,
-            config.session_name,
+            role_arn=config.role_arn,
+            role_session_name=config.session_name,
             external_id=config.external_id,
             duration_seconds=config.duration_seconds,
         )
@@ -775,8 +775,8 @@ class AssumeRoleCredentialsProvider(CredentialsProvider):
             credentials_provider=cast("capo_sts.CredentialsProvider", source),
         )
         response = await sts.assume_role(
-            config.role_arn,
-            config.session_name,
+            role_arn=config.role_arn,
+            role_session_name=config.session_name,
             external_id=config.external_id,
             duration_seconds=config.duration_seconds,
         )
@@ -851,9 +851,9 @@ class WebIdentityCredentialsProvider(CredentialsProvider):
             http_handler=self._client.handler, region=config.region
         )
         response = sts.assume_role_with_web_identity(
-            config.role_arn,
-            config.session_name,
-            token,
+            role_arn=config.role_arn,
+            role_session_name=config.session_name,
+            web_identity_token=token,
             duration_seconds=config.duration_seconds,
             config_overrides={"credentials_provider": None},
         )
@@ -870,9 +870,9 @@ class WebIdentityCredentialsProvider(CredentialsProvider):
             http_handler=self._client.handler, region=config.region
         )
         response = await sts.assume_role_with_web_identity(
-            config.role_arn,
-            config.session_name,
-            token,
+            role_arn=config.role_arn,
+            role_session_name=config.session_name,
+            web_identity_token=token,
             duration_seconds=config.duration_seconds,
             config_overrides={"credentials_provider": None},
         )

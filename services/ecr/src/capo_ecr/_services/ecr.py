@@ -1478,7 +1478,7 @@ class ECRClient:
         _token = next_token
         while True:
             _response = self.describe_images(
-                repository_name,
+                repository_name=repository_name,
                 config_overrides=config_overrides,
                 registry_id=registry_id,
                 image_ids=image_ids,
@@ -1571,8 +1571,8 @@ class ECRClient:
         _token = next_token
         while True:
             _response = self.describe_image_scan_findings(
-                repository_name,
-                image_id,
+                repository_name=repository_name,
+                image_id=image_id,
                 config_overrides=config_overrides,
                 registry_id=registry_id,
                 next_token=_token,
@@ -1615,8 +1615,8 @@ class ECRClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_image_scan_findings(  # noqa: F841
-                    repository_name,
-                    image_id,
+                    repository_name=repository_name,
+                    image_id=image_id,
                     config_overrides=config_overrides,
                     registry_id=registry_id,
                     next_token=next_token,
@@ -1920,7 +1920,7 @@ class ECRClient:
         _token = next_token
         while True:
             _response = self.describe_replication_backfill_results(
-                replication_backfill_id,
+                replication_backfill_id=replication_backfill_id,
                 config_overrides=config_overrides,
                 registry_id=registry_id,
                 result_status_filter=result_status_filter,
@@ -2411,7 +2411,7 @@ class ECRClient:
         _token = next_token
         while True:
             _response = self.get_lifecycle_policy_preview(
-                repository_name,
+                repository_name=repository_name,
                 config_overrides=config_overrides,
                 registry_id=registry_id,
                 image_ids=image_ids,
@@ -2467,7 +2467,7 @@ class ECRClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_lifecycle_policy_preview(  # noqa: F841
-                    repository_name,
+                    repository_name=repository_name,
                     config_overrides=config_overrides,
                     registry_id=registry_id,
                     image_ids=image_ids,
@@ -2900,7 +2900,7 @@ class ECRClient:
         _token = next_token
         while True:
             _response = self.list_images(
-                repository_name,
+                repository_name=repository_name,
                 config_overrides=config_overrides,
                 registry_id=registry_id,
                 next_token=_token,

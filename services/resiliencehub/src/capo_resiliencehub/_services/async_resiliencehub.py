@@ -2224,7 +2224,7 @@ class AsyncresiliencehubClient:
         _token = next_token
         while True:
             _response = await self.list_alarm_recommendations(
-                assessment_arn,
+                assessment_arn=assessment_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2303,7 +2303,7 @@ class AsyncresiliencehubClient:
         _token = next_token
         while True:
             _response = await self.list_app_assessment_compliance_drifts(
-                assessment_arn,
+                assessment_arn=assessment_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2382,7 +2382,7 @@ class AsyncresiliencehubClient:
         _token = next_token
         while True:
             _response = await self.list_app_assessment_resource_drifts(
-                assessment_arn,
+                assessment_arn=assessment_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2594,7 +2594,7 @@ class AsyncresiliencehubClient:
         _token = next_token
         while True:
             _response = await self.list_app_component_compliances(
-                assessment_arn,
+                assessment_arn=assessment_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2674,7 +2674,7 @@ class AsyncresiliencehubClient:
         _token = next_token
         while True:
             _response = await self.list_app_component_recommendations(
-                assessment_arn,
+                assessment_arn=assessment_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2758,8 +2758,8 @@ class AsyncresiliencehubClient:
         _token = next_token
         while True:
             _response = await self.list_app_input_sources(
-                app_arn,
-                app_version,
+                app_arn=app_arn,
+                app_version=app_version,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2965,8 +2965,8 @@ class AsyncresiliencehubClient:
         _token = next_token
         while True:
             _response = await self.list_app_version_app_components(
-                app_arn,
-                app_version,
+                app_arn=app_arn,
+                app_version=app_version,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3050,8 +3050,8 @@ class AsyncresiliencehubClient:
         _token = next_token
         while True:
             _response = await self.list_app_version_resource_mappings(
-                app_arn,
-                app_version,
+                app_arn=app_arn,
+                app_version=app_version,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3141,8 +3141,8 @@ class AsyncresiliencehubClient:
         _token = next_token
         while True:
             _response = await self.list_app_version_resources(
-                app_arn,
-                app_version,
+                app_arn=app_arn,
+                app_version=app_version,
                 config_overrides=config_overrides,
                 resolution_id=resolution_id,
                 next_token=_token,
@@ -3232,7 +3232,7 @@ class AsyncresiliencehubClient:
         _token = next_token
         while True:
             _response = await self.list_app_versions(
-                app_arn,
+                app_arn=app_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3717,7 +3717,7 @@ class AsyncresiliencehubClient:
         _token = next_token
         while True:
             _response = await self.list_sop_recommendations(
-                assessment_arn,
+                assessment_arn=assessment_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3944,7 +3944,7 @@ class AsyncresiliencehubClient:
         _token = next_token
         while True:
             _response = await self.list_test_recommendations(
-                assessment_arn,
+                assessment_arn=assessment_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4034,8 +4034,8 @@ class AsyncresiliencehubClient:
         _token = next_token
         while True:
             _response = await self.list_unsupported_app_version_resources(
-                app_arn,
-                app_version,
+                app_arn=app_arn,
+                app_version=app_version,
                 config_overrides=config_overrides,
                 resolution_id=resolution_id,
                 next_token=_token,

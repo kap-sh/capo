@@ -850,7 +850,7 @@ class ResourceGroupsClient:
         _token = next_token
         while True:
             _response = self.list_grouping_statuses(
-                group,
+                group=group,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 filters=filters,
@@ -1279,7 +1279,7 @@ class ResourceGroupsClient:
         _token = next_token
         while True:
             _response = self.search_resources(
-                resource_query,
+                resource_query=resource_query,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

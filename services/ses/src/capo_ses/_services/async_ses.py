@@ -1945,7 +1945,7 @@ class AsyncSESClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_identity_verification_attributes(  # noqa: F841
-                    identities, config_overrides=config_overrides
+                    identities=identities, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e

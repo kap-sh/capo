@@ -1167,7 +1167,7 @@ class KinesisClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_channel(  # noqa: F841
-                    channel_arn, config_overrides=config_overrides
+                    channel_arn=channel_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2355,7 +2355,7 @@ class KinesisClient:
         _token = next_token
         while True:
             _response = self.list_stream_consumers(
-                stream_arn,
+                stream_arn=stream_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

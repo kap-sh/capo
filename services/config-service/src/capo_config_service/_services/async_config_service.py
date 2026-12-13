@@ -1561,7 +1561,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_aggregate_compliance_by_config_rules(
-                configuration_aggregator_name,
+                configuration_aggregator_name=configuration_aggregator_name,
                 config_overrides=config_overrides,
                 filters=filters,
                 limit=limit,
@@ -1651,7 +1651,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_aggregate_compliance_by_conformance_packs(
-                configuration_aggregator_name,
+                configuration_aggregator_name=configuration_aggregator_name,
                 config_overrides=config_overrides,
                 filters=filters,
                 limit=limit,
@@ -2267,7 +2267,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_configuration_aggregator_sources_status(
-                configuration_aggregator_name,
+                configuration_aggregator_name=configuration_aggregator_name,
                 config_overrides=config_overrides,
                 update_status=update_status,
                 next_token=_token,
@@ -2485,7 +2485,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_conformance_pack_compliance(
-                conformance_pack_name,
+                conformance_pack_name=conformance_pack_name,
                 config_overrides=config_overrides,
                 filters=filters,
                 limit=limit,
@@ -3353,7 +3353,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_remediation_exceptions(
-                config_rule_name,
+                config_rule_name=config_rule_name,
                 config_overrides=config_overrides,
                 resource_keys=resource_keys,
                 limit=limit,
@@ -3441,7 +3441,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_remediation_execution_status(
-                config_rule_name,
+                config_rule_name=config_rule_name,
                 config_overrides=config_overrides,
                 resource_keys=resource_keys,
                 limit=limit,
@@ -3674,10 +3674,10 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.get_aggregate_compliance_details_by_config_rule(
-                configuration_aggregator_name,
-                config_rule_name,
-                account_id,
-                aws_region,
+                configuration_aggregator_name=configuration_aggregator_name,
+                config_rule_name=config_rule_name,
+                account_id=account_id,
+                aws_region=aws_region,
                 config_overrides=config_overrides,
                 compliance_type=compliance_type,
                 limit=limit,
@@ -3782,7 +3782,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.get_aggregate_config_rule_compliance_summary(
-                configuration_aggregator_name,
+                configuration_aggregator_name=configuration_aggregator_name,
                 config_overrides=config_overrides,
                 filters=filters,
                 group_by_key=group_by_key,
@@ -3882,7 +3882,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.get_aggregate_conformance_pack_compliance_summary(
-                configuration_aggregator_name,
+                configuration_aggregator_name=configuration_aggregator_name,
                 config_overrides=config_overrides,
                 filters=filters,
                 group_by_key=group_by_key,
@@ -3985,7 +3985,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.get_aggregate_discovered_resource_counts(
-                configuration_aggregator_name,
+                configuration_aggregator_name=configuration_aggregator_name,
                 config_overrides=config_overrides,
                 filters=filters,
                 group_by_key=group_by_key,
@@ -4126,7 +4126,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.get_compliance_details_by_config_rule(
-                config_rule_name,
+                config_rule_name=config_rule_name,
                 config_overrides=config_overrides,
                 compliance_types=compliance_types,
                 limit=limit,
@@ -4412,7 +4412,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.get_conformance_pack_compliance_details(
-                conformance_pack_name,
+                conformance_pack_name=conformance_pack_name,
                 config_overrides=config_overrides,
                 filters=filters,
                 limit=limit,
@@ -4495,7 +4495,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.get_conformance_pack_compliance_summary(
-                conformance_pack_names,
+                conformance_pack_names=conformance_pack_names,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
@@ -4769,7 +4769,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.get_organization_config_rule_detailed_status(
-                organization_config_rule_name,
+                organization_config_rule_name=organization_config_rule_name,
                 config_overrides=config_overrides,
                 filters=filters,
                 limit=limit,
@@ -4867,7 +4867,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.get_organization_conformance_pack_detailed_status(
-                organization_conformance_pack_name,
+                organization_conformance_pack_name=organization_conformance_pack_name,
                 config_overrides=config_overrides,
                 filters=filters,
                 limit=limit,
@@ -5029,8 +5029,8 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.get_resource_config_history(
-                resource_type,
-                resource_id,
+                resource_type=resource_type,
+                resource_id=resource_id,
                 config_overrides=config_overrides,
                 later_time=later_time,
                 earlier_time=earlier_time,
@@ -5220,8 +5220,8 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.list_aggregate_discovered_resources(
-                configuration_aggregator_name,
-                resource_type,
+                configuration_aggregator_name=configuration_aggregator_name,
+                resource_type=resource_type,
                 config_overrides=config_overrides,
                 filters=filters,
                 limit=limit,
@@ -5600,7 +5600,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.list_discovered_resources(
-                resource_type,
+                resource_type=resource_type,
                 config_overrides=config_overrides,
                 resource_ids=resource_ids,
                 resource_name=resource_name,
@@ -5843,7 +5843,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.list_tags_for_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
@@ -7046,8 +7046,8 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.select_aggregate_resource_config(
-                expression,
-                configuration_aggregator_name,
+                expression=expression,
+                configuration_aggregator_name=configuration_aggregator_name,
                 config_overrides=config_overrides,
                 limit=limit,
                 max_results=max_results,
@@ -7128,7 +7128,7 @@ class AsyncConfigServiceClient:
         _token = next_token
         while True:
             _response = await self.select_resource_config(
-                expression,
+                expression=expression,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,

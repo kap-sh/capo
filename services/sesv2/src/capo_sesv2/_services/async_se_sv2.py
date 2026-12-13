@@ -3800,7 +3800,7 @@ class AsyncSESv2Client:
         _token = next_token
         while True:
             _response = await self.list_contacts(
-                contact_list_name,
+                contact_list_name=contact_list_name,
                 config_overrides=config_overrides,
                 filter=filter,
                 page_size=page_size,
@@ -4103,9 +4103,9 @@ class AsyncSESv2Client:
         _token = next_token
         while True:
             _response = await self.list_domain_deliverability_campaigns(
-                start_date,
-                end_date,
-                subscribed_domain,
+                start_date=start_date,
+                end_date=end_date,
+                subscribed_domain=subscribed_domain,
                 config_overrides=config_overrides,
                 next_token=_token,
                 page_size=page_size,
@@ -4260,7 +4260,7 @@ class AsyncSESv2Client:
         _token = next_token
         while True:
             _response = await self.list_email_identity_certificates(
-                email_identity,
+                email_identity=email_identity,
                 config_overrides=config_overrides,
                 next_token=_token,
                 page_size=page_size,
@@ -4817,7 +4817,7 @@ class AsyncSESv2Client:
         _token = next_token
         while True:
             _response = await self.list_resource_tenants(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 page_size=page_size,
                 next_token=_token,
@@ -5055,7 +5055,7 @@ class AsyncSESv2Client:
         _token = next_token
         while True:
             _response = await self.list_tenant_resources(
-                tenant_name,
+                tenant_name=tenant_name,
                 config_overrides=config_overrides,
                 filter=filter,
                 page_size=page_size,

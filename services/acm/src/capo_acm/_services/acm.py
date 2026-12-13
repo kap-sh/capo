@@ -1039,7 +1039,8 @@ class ACMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_acme_domain_validation(  # noqa: F841
-                    acme_domain_validation_arn, config_overrides=config_overrides
+                    acme_domain_validation_arn=acme_domain_validation_arn,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1103,7 +1104,8 @@ class ACMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_acme_domain_validation(  # noqa: F841
-                    acme_domain_validation_arn, config_overrides=config_overrides
+                    acme_domain_validation_arn=acme_domain_validation_arn,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1203,7 +1205,8 @@ class ACMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_acme_endpoint(  # noqa: F841
-                    acme_endpoint_arn, config_overrides=config_overrides
+                    acme_endpoint_arn=acme_endpoint_arn,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1265,7 +1268,8 @@ class ACMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_acme_endpoint(  # noqa: F841
-                    acme_endpoint_arn, config_overrides=config_overrides
+                    acme_endpoint_arn=acme_endpoint_arn,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1410,7 +1414,7 @@ class ACMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_certificate(  # noqa: F841
-                    certificate_arn, config_overrides=config_overrides
+                    certificate_arn=certificate_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1958,7 +1962,7 @@ class ACMClient:
         _token = next_token
         while True:
             _response = self.list_acme_accounts(
-                acme_endpoint_arn,
+                acme_endpoint_arn=acme_endpoint_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2039,7 +2043,7 @@ class ACMClient:
         _token = next_token
         while True:
             _response = self.list_acme_domain_validations(
-                acme_endpoint_arn,
+                acme_endpoint_arn=acme_endpoint_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2194,7 +2198,7 @@ class ACMClient:
         _token = next_token
         while True:
             _response = self.list_acme_external_account_bindings(
-                acme_endpoint_arn,
+                acme_endpoint_arn=acme_endpoint_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2274,7 +2278,7 @@ class ACMClient:
         _token = next_token
         while True:
             _response = self.list_certificate_domain_validations(
-                certificate_arn,
+                certificate_arn=certificate_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_items=max_items,
@@ -2498,7 +2502,7 @@ class ACMClient:
         _token = next_token
         while True:
             _response = self.list_inventory_findings(
-                certificate_identifier,
+                certificate_identifier=certificate_identifier,
                 config_overrides=config_overrides,
                 severity=severity,
                 max_results=max_results,
@@ -2590,7 +2594,7 @@ class ACMClient:
         _token = next_token
         while True:
             _response = self.list_inventory_related_resources(
-                certificate_identifier,
+                certificate_identifier=certificate_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2681,7 +2685,7 @@ class ACMClient:
         _token = next_token
         while True:
             _response = self.list_inventory_usages(
-                certificate_identifier,
+                certificate_identifier=certificate_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

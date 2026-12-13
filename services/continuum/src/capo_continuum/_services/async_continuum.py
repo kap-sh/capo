@@ -969,7 +969,7 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_decision_evidence(
-                decision_id,
+                decision_id=decision_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2053,7 +2053,7 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_associated_environments(
-                collector_id,
+                collector_id=collector_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2543,7 +2543,7 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_associated_collectors(
-                environment_id,
+                environment_id=environment_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2739,7 +2739,7 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_code_findings(
-                environment_id,
+                environment_id=environment_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2874,7 +2874,7 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_code_issues(
-                environment_id,
+                environment_id=environment_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3027,8 +3027,8 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_code_issue_artifacts(
-                environment_id,
-                issue_id,
+                environment_id=environment_id,
+                issue_id=issue_id,
                 config_overrides=config_overrides,
                 artifact_type=artifact_type,
                 max_results=max_results,
@@ -3180,7 +3180,9 @@ class AsyncContinuumClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_code_scan(  # noqa: F841
-                    environment_id, scan_run_id, config_overrides=config_overrides
+                    environment_id=environment_id,
+                    scan_run_id=scan_run_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3277,7 +3279,7 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_code_scans(
-                environment_id,
+                environment_id=environment_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

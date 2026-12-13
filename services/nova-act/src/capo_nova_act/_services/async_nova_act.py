@@ -395,7 +395,7 @@ class AsyncNovaActClient:
         _token = next_token
         while True:
             _response = await self.list_acts(
-                workflow_definition_name,
+                workflow_definition_name=workflow_definition_name,
                 config_overrides=config_overrides,
                 workflow_run_id=workflow_run_id,
                 session_id=session_id,
@@ -759,8 +759,8 @@ class AsyncNovaActClient:
         _token = next_token
         while True:
             _response = await self.list_sessions(
-                workflow_definition_name,
-                workflow_run_id,
+                workflow_definition_name=workflow_definition_name,
+                workflow_run_id=workflow_run_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1356,7 +1356,7 @@ class AsyncNovaActClient:
         _token = next_token
         while True:
             _response = await self.list_workflow_runs(
-                workflow_definition_name,
+                workflow_definition_name=workflow_definition_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

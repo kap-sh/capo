@@ -881,7 +881,7 @@ class ArtifactClient:
         _token = next_token
         while True:
             _response = self.list_compliance_inquiry_queries(
-                compliance_inquiry_id,
+                compliance_inquiry_id=compliance_inquiry_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1444,7 +1444,7 @@ class ArtifactClient:
         _token = next_token
         while True:
             _response = self.list_report_versions(
-                report_id,
+                report_id=report_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

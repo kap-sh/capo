@@ -846,7 +846,7 @@ class AsyncPartnerCentralBenefitsClient:
         _token = next_token
         while True:
             _response = await self.list_benefit_allocations(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 fulfillment_types=fulfillment_types,
                 benefit_identifiers=benefit_identifiers,
@@ -987,7 +987,7 @@ class AsyncPartnerCentralBenefitsClient:
         _token = next_token
         while True:
             _response = await self.list_benefit_applications(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 programs=programs,
                 fulfillment_types=fulfillment_types,
@@ -1103,7 +1103,7 @@ class AsyncPartnerCentralBenefitsClient:
         _token = next_token
         while True:
             _response = await self.list_benefits(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 programs=programs,
                 fulfillment_types=fulfillment_types,

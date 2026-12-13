@@ -430,7 +430,7 @@ class EndUserMessagingClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_job(  # noqa: F841
-                    job_id, config_overrides=config_overrides
+                    job_id=job_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1515,7 +1515,7 @@ class EndUserMessagingClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_brand_profile(  # noqa: F841
-                    brand_profile_id, config_overrides=config_overrides
+                    brand_profile_id=brand_profile_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2182,7 +2182,7 @@ class EndUserMessagingClient:
         _token = next_token
         while True:
             _response = self.list_brand_profile_attributes(
-                brand_profile_id,
+                brand_profile_id=brand_profile_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2272,7 +2272,7 @@ class EndUserMessagingClient:
         _token = next_token
         while True:
             _response = self.list_registrations_from_brand_profile(
-                brand_profile_id,
+                brand_profile_id=brand_profile_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

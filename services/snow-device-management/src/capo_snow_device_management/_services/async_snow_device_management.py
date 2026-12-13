@@ -628,7 +628,7 @@ class AsyncSnowDeviceManagementClient:
         _token = next_token
         while True:
             _response = await self.list_device_resources(
-                managed_device_id,
+                managed_device_id=managed_device_id,
                 config_overrides=config_overrides,
                 type=type,
                 max_results=max_results,
@@ -1047,7 +1047,7 @@ class AsyncSnowDeviceManagementClient:
         _token = next_token
         while True:
             _response = await self.list_executions(
-                task_id,
+                task_id=task_id,
                 config_overrides=config_overrides,
                 state=state,
                 max_results=max_results,

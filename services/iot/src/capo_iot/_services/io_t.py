@@ -9683,7 +9683,7 @@ class IoTClient:
         _token = marker
         while True:
             _response = self.list_attached_policies(
-                target,
+                target=target,
                 config_overrides=config_overrides,
                 recursive=recursive,
                 marker=_token,
@@ -9893,8 +9893,8 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_audit_mitigation_actions_executions(
-                task_id,
-                finding_id,
+                task_id=task_id,
+                finding_id=finding_id,
                 config_overrides=config_overrides,
                 action_status=action_status,
                 max_results=max_results,
@@ -9997,8 +9997,8 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_audit_mitigation_actions_tasks(
-                start_time,
-                end_time,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 audit_task_id=audit_task_id,
                 finding_id=finding_id,
@@ -10197,8 +10197,8 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_audit_tasks(
-                start_time,
-                end_time,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 task_type=task_type,
                 task_status=task_status,
@@ -10700,7 +10700,7 @@ class IoTClient:
         _token = marker
         while True:
             _response = self.list_certificates_by_ca(
-                ca_certificate_id,
+                ca_certificate_id=ca_certificate_id,
                 config_overrides=config_overrides,
                 page_size=page_size,
                 marker=_token,
@@ -11193,8 +11193,8 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_detect_mitigation_actions_tasks(
-                start_time,
-                end_time,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -11595,7 +11595,7 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_job_executions_for_job(
-                job_id,
+                job_id=job_id,
                 config_overrides=config_overrides,
                 status=status,
                 max_results=max_results,
@@ -11699,7 +11699,7 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_job_executions_for_thing(
-                thing_name,
+                thing_name=thing_name,
                 config_overrides=config_overrides,
                 status=status,
                 namespace_id=namespace_id,
@@ -12087,10 +12087,10 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_metric_values(
-                thing_name,
-                metric_name,
-                start_time,
-                end_time,
+                thing_name=thing_name,
+                metric_name=metric_name,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 dimension_name=dimension_name,
                 dimension_value_operator=dimension_value_operator,
@@ -12516,7 +12516,7 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_package_versions(
-                package_name,
+                package_name=package_name,
                 config_overrides=config_overrides,
                 status=status,
                 max_results=max_results,
@@ -12693,7 +12693,7 @@ class IoTClient:
         _token = marker
         while True:
             _response = self.list_policy_principals(
-                policy_name,
+                policy_name=policy_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 page_size=page_size,
@@ -12837,7 +12837,7 @@ class IoTClient:
         _token = marker
         while True:
             _response = self.list_principal_policies(
-                principal,
+                principal=principal,
                 config_overrides=config_overrides,
                 marker=_token,
                 page_size=page_size,
@@ -12924,7 +12924,7 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_principal_things(
-                principal,
+                principal=principal,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -13021,7 +13021,7 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_principal_things_v2(
-                principal,
+                principal=principal,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -13177,7 +13177,7 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_provisioning_template_versions(
-                template_name,
+                template_name=template_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -13257,7 +13257,7 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_related_resources_for_audit_finding(
-                finding_id,
+                finding_id=finding_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -13439,8 +13439,8 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_sbom_validation_results(
-                package_name,
-                version_name,
+                package_name=package_name,
+                version_name=version_name,
                 config_overrides=config_overrides,
                 validation_result=validation_result,
                 max_results=max_results,
@@ -13687,7 +13687,7 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_security_profiles_for_target(
-                security_profile_target_arn,
+                security_profile_target_arn=security_profile_target_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -13848,7 +13848,7 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -13930,7 +13930,7 @@ class IoTClient:
         _token = marker
         while True:
             _response = self.list_targets_for_policy(
-                policy_name,
+                policy_name=policy_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 page_size=page_size,
@@ -14010,7 +14010,7 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_targets_for_security_profile(
-                security_profile_name,
+                security_profile_name=security_profile_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -14198,7 +14198,7 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_thing_groups_for_thing(
-                thing_name,
+                thing_name=thing_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -14284,7 +14284,7 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_thing_principals(
-                thing_name,
+                thing_name=thing_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -14381,7 +14381,7 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_thing_principals_v2(
-                thing_name,
+                thing_name=thing_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -14470,8 +14470,8 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_thing_registration_task_reports(
-                task_id,
-                report_type,
+                task_id=task_id,
+                report_type=report_type,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -14754,7 +14754,7 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_things_in_billing_group(
-                billing_group_name,
+                billing_group_name=billing_group_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -14843,7 +14843,7 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_things_in_thing_group(
-                thing_group_name,
+                thing_group_name=thing_group_name,
                 config_overrides=config_overrides,
                 recursive=recursive,
                 next_token=_token,
@@ -15313,8 +15313,8 @@ class IoTClient:
         _token = next_token
         while True:
             _response = self.list_violation_events(
-                start_time,
-                end_time,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 thing_name=thing_name,
                 security_profile_name=security_profile_name,

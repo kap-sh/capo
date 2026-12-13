@@ -1207,7 +1207,7 @@ class AsyncSFNClient:
         _token = next_token
         while True:
             _response = await self.get_execution_history(
-                execution_arn,
+                execution_arn=execution_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 reverse_order=reverse_order,
@@ -1474,7 +1474,7 @@ class AsyncSFNClient:
         _token = next_token
         while True:
             _response = await self.list_map_runs(
-                execution_arn,
+                execution_arn=execution_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

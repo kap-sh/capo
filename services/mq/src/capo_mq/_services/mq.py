@@ -1078,7 +1078,7 @@ class mqClient:
         _token = next_token
         while True:
             _response = self.describe_shared_resources(
-                broker_id,
+                broker_id=broker_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

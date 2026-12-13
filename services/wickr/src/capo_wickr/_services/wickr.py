@@ -2083,7 +2083,7 @@ class WickrClient:
         _token = next_token
         while True:
             _response = self.list_blocked_guest_users(
-                network_id,
+                network_id=network_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 sort_direction=sort_direction,
@@ -2210,7 +2210,7 @@ class WickrClient:
         _token = next_token
         while True:
             _response = self.list_bots(
-                network_id,
+                network_id=network_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2328,8 +2328,8 @@ class WickrClient:
         _token = next_token
         while True:
             _response = self.list_devices_for_user(
-                network_id,
-                user_id,
+                network_id=network_id,
+                user_id=user_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2453,7 +2453,7 @@ class WickrClient:
         _token = next_token
         while True:
             _response = self.list_guest_users(
-                network_id,
+                network_id=network_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 sort_direction=sort_direction,
@@ -2562,7 +2562,7 @@ class WickrClient:
         _token = next_token
         while True:
             _response = self.list_security_groups(
-                network_id,
+                network_id=network_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2680,8 +2680,8 @@ class WickrClient:
         _token = next_token
         while True:
             _response = self.list_security_group_users(
-                network_id,
-                group_id,
+                network_id=network_id,
+                group_id=group_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2888,7 +2888,7 @@ class WickrClient:
         _token = next_token
         while True:
             _response = self.list_users(
-                network_id,
+                network_id=network_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

@@ -787,7 +787,7 @@ class CostExplorerClient:
         _token = next_page_token
         while True:
             _response = self.get_anomalies(
-                date_interval,
+                date_interval=date_interval,
                 config_overrides=config_overrides,
                 monitor_arn=monitor_arn,
                 feedback=feedback,
@@ -1270,9 +1270,9 @@ class CostExplorerClient:
         _token = next_page_token
         while True:
             _response = self.get_cost_and_usage_comparisons(
-                baseline_time_period,
-                comparison_time_period,
-                metric_for_comparison,
+                baseline_time_period=baseline_time_period,
+                comparison_time_period=comparison_time_period,
+                metric_for_comparison=metric_for_comparison,
                 config_overrides=config_overrides,
                 billing_view_arn=billing_view_arn,
                 filter=filter,
@@ -1561,9 +1561,9 @@ class CostExplorerClient:
         _token = next_page_token
         while True:
             _response = self.get_cost_comparison_drivers(
-                baseline_time_period,
-                comparison_time_period,
-                metric_for_comparison,
+                baseline_time_period=baseline_time_period,
+                comparison_time_period=comparison_time_period,
+                metric_for_comparison=metric_for_comparison,
                 config_overrides=config_overrides,
                 billing_view_arn=billing_view_arn,
                 filter=filter,
@@ -1960,7 +1960,7 @@ class CostExplorerClient:
         _token = next_page_token
         while True:
             _response = self.get_reservation_purchase_recommendation(
-                service,
+                service=service,
                 config_overrides=config_overrides,
                 account_id=account_id,
                 filter=filter,
@@ -2145,7 +2145,7 @@ class CostExplorerClient:
         _token = next_page_token
         while True:
             _response = self.get_rightsizing_recommendation(
-                service,
+                service=service,
                 config_overrides=config_overrides,
                 filter=filter,
                 configuration=configuration,
@@ -2314,7 +2314,7 @@ class CostExplorerClient:
         _token = next_token
         while True:
             _response = self.get_savings_plans_coverage(
-                time_period,
+                time_period=time_period,
                 config_overrides=config_overrides,
                 group_by=group_by,
                 granularity=granularity,
@@ -2562,7 +2562,7 @@ class CostExplorerClient:
         _token = next_token
         while True:
             _response = self.get_savings_plans_utilization_details(
-                time_period,
+                time_period=time_period,
                 config_overrides=config_overrides,
                 filter=filter,
                 data_type=data_type,

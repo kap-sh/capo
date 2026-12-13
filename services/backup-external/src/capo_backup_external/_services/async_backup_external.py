@@ -1347,8 +1347,8 @@ class AsyncBackupExternalClient:
         _token = next_token
         while True:
             _response = await self.list_disks(
-                appliance_arn,
-                node_arn,
+                appliance_arn=appliance_arn,
+                node_arn=node_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1431,7 +1431,7 @@ class AsyncBackupExternalClient:
         _token = next_token
         while True:
             _response = await self.list_nodes(
-                appliance_arn,
+                appliance_arn=appliance_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

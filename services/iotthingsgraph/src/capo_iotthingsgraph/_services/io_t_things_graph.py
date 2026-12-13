@@ -1105,7 +1105,7 @@ class IoTThingsGraphClient:
         _token = next_token
         while True:
             _response = self.get_flow_template_revisions(
-                id,
+                id=id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1328,7 +1328,7 @@ class IoTThingsGraphClient:
         _token = next_token
         while True:
             _response = self.get_system_template_revisions(
-                id,
+                id=id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1460,7 +1460,7 @@ class IoTThingsGraphClient:
         _token = next_token
         while True:
             _response = self.list_flow_execution_messages(
-                flow_execution_id,
+                flow_execution_id=flow_execution_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1544,7 +1544,7 @@ class IoTThingsGraphClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1641,7 +1641,7 @@ class IoTThingsGraphClient:
         _token = next_token
         while True:
             _response = self.search_entities(
-                entity_types,
+                entity_types=entity_types,
                 config_overrides=config_overrides,
                 filters=filters,
                 next_token=_token,
@@ -1746,7 +1746,7 @@ class IoTThingsGraphClient:
         _token = next_token
         while True:
             _response = self.search_flow_executions(
-                system_instance_id,
+                system_instance_id=system_instance_id,
                 config_overrides=config_overrides,
                 flow_execution_id=flow_execution_id,
                 start_time=start_time,
@@ -2101,7 +2101,7 @@ class IoTThingsGraphClient:
         _token = next_token
         while True:
             _response = self.search_things(
-                entity_id,
+                entity_id=entity_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

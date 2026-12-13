@@ -771,9 +771,9 @@ class schemasClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_code_binding(  # noqa: F841
-                    language,
-                    registry_name,
-                    schema_name,
+                    language=language,
+                    registry_name=registry_name,
+                    schema_name=schema_name,
                     config_overrides=config_overrides,
                     schema_version=schema_version,
                 )
@@ -1442,7 +1442,7 @@ class schemasClient:
         _token = next_token
         while True:
             _response = self.list_schemas(
-                registry_name,
+                registry_name=registry_name,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
@@ -1528,8 +1528,8 @@ class schemasClient:
         _token = next_token
         while True:
             _response = self.list_schema_versions(
-                registry_name,
-                schema_name,
+                registry_name=registry_name,
+                schema_name=schema_name,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
@@ -1786,7 +1786,7 @@ class schemasClient:
         _token = next_token
         while True:
             _response = self.search_schemas(
-                registry_name,
+                registry_name=registry_name,
                 config_overrides=config_overrides,
                 keywords=keywords,
                 limit=limit,

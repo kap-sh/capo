@@ -3132,7 +3132,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_association_executions(
-                association_id,
+                association_id=association_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
@@ -3226,8 +3226,8 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_association_execution_targets(
-                association_id,
-                execution_id,
+                association_id=association_id,
+                execution_id=execution_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
@@ -3407,7 +3407,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_automation_step_executions(
-                automation_execution_id,
+                automation_execution_id=automation_execution_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 next_token=_token,
@@ -3698,7 +3698,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_effective_instance_associations(
-                instance_id,
+                instance_id=instance_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3783,7 +3783,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_effective_patches_for_patch_baseline(
-                baseline_id,
+                baseline_id=baseline_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3862,7 +3862,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_instance_associations_status(
-                instance_id,
+                instance_id=instance_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4070,7 +4070,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_instance_patches(
-                instance_id,
+                instance_id=instance_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 next_token=_token,
@@ -4167,7 +4167,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_instance_patch_states(
-                instance_ids,
+                instance_ids=instance_ids,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4271,7 +4271,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_instance_patch_states_for_patch_group(
-                patch_group,
+                patch_group=patch_group,
                 config_overrides=config_overrides,
                 filters=filters,
                 next_token=_token,
@@ -4554,7 +4554,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_maintenance_window_executions(
-                window_id,
+                window_id=window_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
@@ -4663,8 +4663,8 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_maintenance_window_execution_task_invocations(
-                window_execution_id,
-                task_id,
+                window_execution_id=window_execution_id,
+                task_id=task_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
@@ -4759,7 +4759,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_maintenance_window_execution_tasks(
-                window_execution_id,
+                window_execution_id=window_execution_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
@@ -5056,8 +5056,8 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_maintenance_windows_for_target(
-                targets,
-                resource_type,
+                targets=targets,
+                resource_type=resource_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5160,7 +5160,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_maintenance_window_targets(
-                window_id,
+                window_id=window_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
@@ -5264,7 +5264,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_maintenance_window_tasks(
-                window_id,
+                window_id=window_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
@@ -5755,8 +5755,8 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_patch_properties(
-                operating_system,
-                property,
+                operating_system=operating_system,
+                property=property,
                 config_overrides=config_overrides,
                 patch_set=patch_set,
                 max_results=max_results,
@@ -5849,7 +5849,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.describe_sessions(
-                state,
+                state=state,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6204,8 +6204,8 @@ class SSMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_command_invocation(  # noqa: F841
-                    command_id,
-                    instance_id,
+                    command_id=command_id,
+                    instance_id=instance_id,
                     config_overrides=config_overrides,
                     plugin_name=plugin_name,
                 )
@@ -7398,7 +7398,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.get_parameter_history(
-                name,
+                name=name,
                 config_overrides=config_overrides,
                 with_decryption=with_decryption,
                 max_results=max_results,
@@ -7568,7 +7568,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.get_parameters_by_path(
-                path,
+                path=path,
                 config_overrides=config_overrides,
                 recursive=recursive,
                 parameter_filters=parameter_filters,
@@ -7758,7 +7758,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.get_resource_policies(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -8035,7 +8035,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.list_association_versions(
-                association_id,
+                association_id=association_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -8763,7 +8763,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.list_document_versions(
-                name,
+                name=name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -9028,7 +9028,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.list_nodes_summary(
-                aggregators,
+                aggregators=aggregators,
                 config_overrides=config_overrides,
                 sync_name=sync_name,
                 filters=filters,
@@ -12704,7 +12704,7 @@ class SSMClient:
         _token = next_token
         while True:
             _response = self.validate_cloud_connector(
-                cloud_connector_id,
+                cloud_connector_id=cloud_connector_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

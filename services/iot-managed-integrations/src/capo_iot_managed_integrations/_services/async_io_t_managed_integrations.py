@@ -3071,7 +3071,7 @@ class AsyncIoTManagedIntegrationsClient:
         _token = next_token
         while True:
             _response = await self.list_discovered_devices(
-                identifier,
+                identifier=identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4774,7 +4774,7 @@ class AsyncIoTManagedIntegrationsClient:
         _token = next_token
         while True:
             _response = await self.list_managed_thing_schemas(
-                identifier,
+                identifier=identifier,
                 config_overrides=config_overrides,
                 endpoint_id_filter=endpoint_id_filter,
                 capability_id_filter=capability_id_filter,
@@ -5903,7 +5903,7 @@ class AsyncIoTManagedIntegrationsClient:
         _token = next_token
         while True:
             _response = await self.list_ota_task_executions(
-                identifier,
+                identifier=identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -6565,7 +6565,7 @@ class AsyncIoTManagedIntegrationsClient:
         _token = next_token
         while True:
             _response = await self.list_schema_versions(
-                type,
+                type=type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

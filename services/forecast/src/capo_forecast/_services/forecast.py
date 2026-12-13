@@ -3413,7 +3413,7 @@ class forecastClient:
         _token = next_token
         while True:
             _response = self.list_monitor_evaluations(
-                monitor_arn,
+                monitor_arn=monitor_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

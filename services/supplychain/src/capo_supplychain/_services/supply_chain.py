@@ -499,7 +499,7 @@ class SupplyChainClient:
         _token = next_token
         while True:
             _response = self.list_data_integration_events(
-                instance_id,
+                instance_id=instance_id,
                 config_overrides=config_overrides,
                 event_type=event_type,
                 next_token=_token,
@@ -600,8 +600,8 @@ class SupplyChainClient:
         _token = next_token
         while True:
             _response = self.list_data_integration_flow_executions(
-                instance_id,
-                flow_name,
+                instance_id=instance_id,
+                flow_name=flow_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1462,7 +1462,7 @@ class SupplyChainClient:
         _token = next_token
         while True:
             _response = self.list_data_integration_flows(
-                instance_id,
+                instance_id=instance_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1853,8 +1853,8 @@ class SupplyChainClient:
         _token = next_token
         while True:
             _response = self.list_data_lake_datasets(
-                instance_id,
-                namespace,
+                instance_id=instance_id,
+                namespace=namespace,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2208,7 +2208,7 @@ class SupplyChainClient:
         _token = next_token
         while True:
             _response = self.list_data_lake_namespaces(
-                instance_id,
+                instance_id=instance_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

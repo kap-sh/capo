@@ -1052,7 +1052,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_analysis_templates(
-                membership_identifier,
+                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2161,7 +2161,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_analysis_templates(
-                collaboration_identifier,
+                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2257,7 +2257,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_change_requests(
-                collaboration_identifier,
+                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
                 status=status,
                 next_token=_token,
@@ -2346,7 +2346,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_configured_audience_model_associations(
-                collaboration_identifier,
+                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2435,7 +2435,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_id_namespace_associations(
-                collaboration_identifier,
+                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2535,8 +2535,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_privacy_budgets(
-                collaboration_identifier,
-                privacy_budget_type,
+                collaboration_identifier=collaboration_identifier,
+                privacy_budget_type=privacy_budget_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2625,7 +2625,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_privacy_budget_templates(
-                collaboration_identifier,
+                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2712,7 +2712,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_members(
-                collaboration_identifier,
+                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2802,7 +2802,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_schemas(
-                collaboration_identifier,
+                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
                 schema_type=schema_type,
                 next_token=_token,
@@ -3186,7 +3186,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_configured_audience_model_associations(
-                membership_identifier,
+                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3511,7 +3511,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_configured_table_associations(
-                membership_identifier,
+                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4630,7 +4630,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_id_mapping_tables(
-                membership_identifier,
+                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5020,7 +5020,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_id_namespace_associations(
-                membership_identifier,
+                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5404,7 +5404,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_intermediate_tables(
-                membership_identifier,
+                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5664,8 +5664,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_intermediate_table_versions(
-                membership_identifier,
-                intermediate_table_identifier,
+                membership_identifier=membership_identifier,
+                intermediate_table_identifier=intermediate_table_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -6495,7 +6495,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_analysis_log_exports(
-                membership_identifier,
+                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 analysis_identifier=analysis_identifier,
                 status=status,
@@ -6595,8 +6595,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_privacy_budgets(
-                membership_identifier,
-                privacy_budget_type,
+                membership_identifier=membership_identifier,
+                privacy_budget_type=privacy_budget_type,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -6691,7 +6691,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_protected_jobs(
-                membership_identifier,
+                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 status=status,
                 next_token=_token,
@@ -6790,7 +6790,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_protected_queries(
-                membership_identifier,
+                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 status=status,
                 next_token=_token,
@@ -7550,7 +7550,7 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_privacy_budget_templates(
-                membership_identifier,
+                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

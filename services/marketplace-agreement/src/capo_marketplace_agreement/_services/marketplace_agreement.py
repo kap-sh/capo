@@ -1470,7 +1470,7 @@ class MarketplaceAgreementClient:
         _token = next_token
         while True:
             _response = self.get_agreement_entitlements(
-                agreement_id,
+                agreement_id=agreement_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1727,7 +1727,7 @@ class MarketplaceAgreementClient:
         _token = next_token
         while True:
             _response = self.get_agreement_request_approval_plans(
-                agreement_request_id,
+                agreement_request_id=agreement_request_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1832,7 +1832,7 @@ class MarketplaceAgreementClient:
         _token = next_token
         while True:
             _response = self.get_agreement_request_terms(
-                agreement_request_id,
+                agreement_request_id=agreement_request_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1932,7 +1932,7 @@ class MarketplaceAgreementClient:
         _token = next_token
         while True:
             _response = self.get_agreement_terms(
-                agreement_id,
+                agreement_id=agreement_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2136,7 +2136,7 @@ class MarketplaceAgreementClient:
         _token = next_token
         while True:
             _response = self.list_agreement_approvals(
-                party_type,
+                party_type=party_type,
                 config_overrides=config_overrides,
                 catalog=catalog,
                 agreement_request_id=agreement_request_id,
@@ -2276,7 +2276,7 @@ class MarketplaceAgreementClient:
         _token = next_token
         while True:
             _response = self.list_agreement_cancellation_requests(
-                party_type,
+                party_type=party_type,
                 config_overrides=config_overrides,
                 agreement_id=agreement_id,
                 status=status,
@@ -2553,8 +2553,8 @@ class MarketplaceAgreementClient:
         _token = next_token
         while True:
             _response = self.list_agreement_invoice_line_items(
-                agreement_id,
-                group_by,
+                agreement_id=agreement_id,
+                group_by=group_by,
                 config_overrides=config_overrides,
                 invoice_id=invoice_id,
                 invoice_type=invoice_type,
@@ -2692,7 +2692,7 @@ class MarketplaceAgreementClient:
         _token = next_token
         while True:
             _response = self.list_agreement_payment_requests(
-                party_type,
+                party_type=party_type,
                 config_overrides=config_overrides,
                 agreement_type=agreement_type,
                 catalog=catalog,

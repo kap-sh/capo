@@ -2065,8 +2065,8 @@ class CognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = self.admin_list_groups_for_user(
-                username,
-                user_pool_id,
+                username=username,
+                user_pool_id=user_pool_id,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
@@ -2172,8 +2172,8 @@ class CognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = self.admin_list_user_auth_events(
-                user_pool_id,
-                username,
+                user_pool_id=user_pool_id,
+                username=username,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -8210,7 +8210,7 @@ class CognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = self.list_cimd_policies(
-                user_pool_id,
+                user_pool_id=user_pool_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -8303,8 +8303,8 @@ class CognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = self.list_client_metadata_ur_ls(
-                user_pool_id,
-                cimd_policy_id,
+                user_pool_id=user_pool_id,
+                cimd_policy_id=cimd_policy_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -8484,7 +8484,7 @@ class CognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = self.list_groups(
-                user_pool_id,
+                user_pool_id=user_pool_id,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
@@ -8573,7 +8573,7 @@ class CognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = self.list_identity_providers(
-                user_pool_id,
+                user_pool_id=user_pool_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -8726,7 +8726,7 @@ class CognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = self.list_resource_servers(
-                user_pool_id,
+                user_pool_id=user_pool_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -9006,7 +9006,7 @@ class CognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = self.list_user_pool_clients(
-                user_pool_id,
+                user_pool_id=user_pool_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -9229,7 +9229,7 @@ class CognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = self.list_user_pools(
-                max_results,
+                max_results=max_results,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -9352,7 +9352,7 @@ class CognitoIdentityProviderClient:
         _token = pagination_token
         while True:
             _response = self.list_users(
-                user_pool_id,
+                user_pool_id=user_pool_id,
                 config_overrides=config_overrides,
                 attributes_to_get=attributes_to_get,
                 limit=limit,
@@ -9547,8 +9547,8 @@ class CognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = self.list_users_in_group(
-                user_pool_id,
-                group_name,
+                user_pool_id=user_pool_id,
+                group_name=group_name,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,

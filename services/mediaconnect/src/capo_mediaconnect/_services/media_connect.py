@@ -1757,7 +1757,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_destination_endpoint(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1825,7 +1825,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_destination_endpoint(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1893,7 +1893,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_destination_endpoint(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1957,7 +1957,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_destination_endpoint(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2565,7 +2565,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_flow(  # noqa: F841
-                    flow_arn, config_overrides=config_overrides
+                    flow_arn=flow_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2640,7 +2640,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_flow(  # noqa: F841
-                    flow_arn, config_overrides=config_overrides
+                    flow_arn=flow_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2704,7 +2704,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_flow(  # noqa: F841
-                    flow_arn, config_overrides=config_overrides
+                    flow_arn=flow_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -5140,7 +5140,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_router_input(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -5222,7 +5222,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_router_input(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -5292,7 +5292,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_router_input(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -6413,7 +6413,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_router_output(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -6495,7 +6495,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_router_output(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -6561,7 +6561,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_router_output(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -6622,7 +6622,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_router_output(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -6692,7 +6692,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_router_output(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -7371,7 +7371,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_source_endpoint(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -7430,7 +7430,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_source_endpoint(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -7489,7 +7489,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_source_endpoint(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -7554,7 +7554,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_source_endpoint(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -7631,7 +7631,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_source_endpoint(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -7694,7 +7694,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_source_endpoint(  # noqa: F841
-                    arn, config_overrides=config_overrides
+                    arn=arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e

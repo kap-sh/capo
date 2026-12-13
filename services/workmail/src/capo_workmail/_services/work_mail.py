@@ -3457,8 +3457,8 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_aliases(
-                organization_id,
-                entity_id,
+                organization_id=organization_id,
+                entity_id=entity_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3535,7 +3535,7 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_availability_configurations(
-                organization_id,
+                organization_id=organization_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3620,8 +3620,8 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_group_members(
-                organization_id,
-                group_id,
+                organization_id=organization_id,
+                group_id=group_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3708,7 +3708,7 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_groups(
-                organization_id,
+                organization_id=organization_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3801,8 +3801,8 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_groups_for_entity(
-                organization_id,
-                entity_id,
+                organization_id=organization_id,
+                entity_id=entity_id,
                 config_overrides=config_overrides,
                 filters=filters,
                 next_token=_token,
@@ -3880,7 +3880,7 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_impersonation_roles(
-                organization_id,
+                organization_id=organization_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3957,7 +3957,7 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_mailbox_export_jobs(
-                organization_id,
+                organization_id=organization_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4039,8 +4039,8 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_mailbox_permissions(
-                organization_id,
-                entity_id,
+                organization_id=organization_id,
+                entity_id=entity_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4117,7 +4117,7 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_mail_domains(
-                organization_id,
+                organization_id=organization_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4209,7 +4209,7 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_mobile_device_access_overrides(
-                organization_id,
+                organization_id=organization_id,
                 config_overrides=config_overrides,
                 user_id=user_id,
                 device_id=device_id,
@@ -4415,7 +4415,7 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_personal_access_tokens(
-                organization_id,
+                organization_id=organization_id,
                 config_overrides=config_overrides,
                 user_id=user_id,
                 next_token=_token,
@@ -4502,8 +4502,8 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_resource_delegates(
-                organization_id,
-                resource_id,
+                organization_id=organization_id,
+                resource_id=resource_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4598,7 +4598,7 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_resources(
-                organization_id,
+                organization_id=organization_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4737,7 +4737,7 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_users(
-                organization_id,
+                organization_id=organization_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

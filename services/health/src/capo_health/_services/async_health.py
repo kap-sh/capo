@@ -432,7 +432,7 @@ class AsyncHealthClient:
         _token = next_token
         while True:
             _response = await self.describe_affected_accounts_for_organization(
-                event_arn,
+                event_arn=event_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -533,7 +533,7 @@ class AsyncHealthClient:
         _token = next_token
         while True:
             _response = await self.describe_affected_entities(
-                filter,
+                filter=filter,
                 config_overrides=config_overrides,
                 locale=locale,
                 next_token=_token,
@@ -880,7 +880,7 @@ class AsyncHealthClient:
         _token = next_token
         while True:
             _response = await self.describe_event_aggregates(
-                aggregate_field,
+                aggregate_field=aggregate_field,
                 config_overrides=config_overrides,
                 filter=filter,
                 max_results=max_results,

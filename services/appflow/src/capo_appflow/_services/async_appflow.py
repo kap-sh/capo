@@ -982,7 +982,7 @@ class AsyncAppflowClient:
         _token = next_token
         while True:
             _response = await self.describe_flow_execution_records(
-                flow_name,
+                flow_name=flow_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

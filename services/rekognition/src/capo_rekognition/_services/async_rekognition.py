@@ -1951,7 +1951,7 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.describe_project_versions(
-                project_arn,
+                project_arn=project_arn,
                 config_overrides=config_overrides,
                 version_names=version_names,
                 next_token=_token,
@@ -2001,7 +2001,7 @@ class AsyncRekognitionClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_project_versions(  # noqa: F841
-                    project_arn,
+                    project_arn=project_arn,
                     config_overrides=config_overrides,
                     version_names=version_names,
                     next_token=next_token,
@@ -2073,7 +2073,7 @@ class AsyncRekognitionClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_project_versions(  # noqa: F841
-                    project_arn,
+                    project_arn=project_arn,
                     config_overrides=config_overrides,
                     version_names=version_names,
                     next_token=next_token,
@@ -2831,7 +2831,7 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.get_celebrity_recognition(
-                job_id,
+                job_id=job_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2936,7 +2936,7 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.get_content_moderation(
-                job_id,
+                job_id=job_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3024,7 +3024,7 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.get_face_detection(
-                job_id,
+                job_id=job_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3182,7 +3182,7 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.get_face_search(
-                job_id,
+                job_id=job_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3289,7 +3289,7 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.get_label_detection(
-                job_id,
+                job_id=job_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3439,7 +3439,7 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.get_person_tracking(
-                job_id,
+                job_id=job_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3526,7 +3526,7 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.get_segment_detection(
-                job_id,
+                job_id=job_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3612,7 +3612,7 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.get_text_detection(
-                job_id,
+                job_id=job_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3914,7 +3914,7 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.list_dataset_entries(
-                dataset_arn,
+                dataset_arn=dataset_arn,
                 config_overrides=config_overrides,
                 contains_labels=contains_labels,
                 labeled=labeled,
@@ -4020,7 +4020,7 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.list_dataset_labels(
-                dataset_arn,
+                dataset_arn=dataset_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4124,7 +4124,7 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.list_faces(
-                collection_id,
+                collection_id=collection_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4301,7 +4301,7 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.list_project_policies(
-                project_arn,
+                project_arn=project_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4529,7 +4529,7 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.list_users(
-                collection_id,
+                collection_id=collection_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

@@ -1008,7 +1008,7 @@ class AppIntegrationsClient:
         _token = next_token
         while True:
             _response = self.list_application_associations(
-                application_id,
+                application_id=application_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1189,7 +1189,7 @@ class AppIntegrationsClient:
         _token = next_token
         while True:
             _response = self.list_data_integration_associations(
-                data_integration_identifier,
+                data_integration_identifier=data_integration_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1352,7 +1352,7 @@ class AppIntegrationsClient:
         _token = next_token
         while True:
             _response = self.list_event_integration_associations(
-                event_integration_name,
+                event_integration_name=event_integration_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

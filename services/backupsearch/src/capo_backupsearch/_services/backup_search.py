@@ -260,7 +260,7 @@ class BackupSearchClient:
         _token = next_token
         while True:
             _response = self.list_search_job_backups(
-                search_job_identifier,
+                search_job_identifier=search_job_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -353,7 +353,7 @@ class BackupSearchClient:
         _token = next_token
         while True:
             _response = self.list_search_job_results(
-                search_job_identifier,
+                search_job_identifier=search_job_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

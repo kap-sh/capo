@@ -3411,7 +3411,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_channel(  # noqa: F841
-                    channel_id, config_overrides=config_overrides
+                    channel_id=channel_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -3471,7 +3471,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_channel(  # noqa: F841
-                    channel_id, config_overrides=config_overrides
+                    channel_id=channel_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -3524,7 +3524,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_channel(  # noqa: F841
-                    channel_id, config_overrides=config_overrides
+                    channel_id=channel_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -3577,7 +3577,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_channel(  # noqa: F841
-                    channel_id, config_overrides=config_overrides
+                    channel_id=channel_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -3698,8 +3698,8 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_channel_placement_group(  # noqa: F841
-                    channel_placement_group_id,
-                    cluster_id,
+                    channel_placement_group_id=channel_placement_group_id,
+                    cluster_id=cluster_id,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -3757,8 +3757,8 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_channel_placement_group(  # noqa: F841
-                    channel_placement_group_id,
-                    cluster_id,
+                    channel_placement_group_id=channel_placement_group_id,
+                    cluster_id=cluster_id,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -3816,8 +3816,8 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_channel_placement_group(  # noqa: F841
-                    channel_placement_group_id,
-                    cluster_id,
+                    channel_placement_group_id=channel_placement_group_id,
+                    cluster_id=cluster_id,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -3924,7 +3924,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_cluster(  # noqa: F841
-                    cluster_id, config_overrides=config_overrides
+                    cluster_id=cluster_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -3984,7 +3984,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_cluster(  # noqa: F841
-                    cluster_id, config_overrides=config_overrides
+                    cluster_id=cluster_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -4088,7 +4088,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_input(  # noqa: F841
-                    input_id, config_overrides=config_overrides
+                    input_id=input_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -4141,7 +4141,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_input(  # noqa: F841
-                    input_id, config_overrides=config_overrides
+                    input_id=input_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -4194,7 +4194,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_input(  # noqa: F841
-                    input_id, config_overrides=config_overrides
+                    input_id=input_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -4474,7 +4474,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_multiplex(  # noqa: F841
-                    multiplex_id, config_overrides=config_overrides
+                    multiplex_id=multiplex_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -4534,7 +4534,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_multiplex(  # noqa: F841
-                    multiplex_id, config_overrides=config_overrides
+                    multiplex_id=multiplex_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -4587,7 +4587,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_multiplex(  # noqa: F841
-                    multiplex_id, config_overrides=config_overrides
+                    multiplex_id=multiplex_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -4640,7 +4640,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_multiplex(  # noqa: F841
-                    multiplex_id, config_overrides=config_overrides
+                    multiplex_id=multiplex_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -4854,7 +4854,9 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_node(  # noqa: F841
-                    cluster_id, node_id, config_overrides=config_overrides
+                    cluster_id=cluster_id,
+                    node_id=node_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -4913,7 +4915,9 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_node(  # noqa: F841
-                    cluster_id, node_id, config_overrides=config_overrides
+                    cluster_id=cluster_id,
+                    node_id=node_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -5125,7 +5129,7 @@ class MediaLiveClient:
         _token = next_token
         while True:
             _response = self.describe_schedule(
-                channel_id,
+                channel_id=channel_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5518,7 +5522,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_signal_map(  # noqa: F841
-                    identifier, config_overrides=config_overrides
+                    identifier=identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -5576,7 +5580,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_signal_map(  # noqa: F841
-                    identifier, config_overrides=config_overrides
+                    identifier=identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -5638,7 +5642,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_signal_map(  # noqa: F841
-                    identifier, config_overrides=config_overrides
+                    identifier=identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -5721,7 +5725,7 @@ class MediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_signal_map(  # noqa: F841
-                    identifier, config_overrides=config_overrides
+                    identifier=identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -5837,7 +5841,7 @@ class MediaLiveClient:
         _token = next_token
         while True:
             _response = self.list_alerts(
-                channel_id,
+                channel_id=channel_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5920,7 +5924,7 @@ class MediaLiveClient:
         _token = next_token
         while True:
             _response = self.list_channel_placement_groups(
-                cluster_id,
+                cluster_id=cluster_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6266,7 +6270,7 @@ class MediaLiveClient:
         _token = next_token
         while True:
             _response = self.list_cluster_alerts(
-                cluster_id,
+                cluster_id=cluster_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6901,7 +6905,7 @@ class MediaLiveClient:
         _token = next_token
         while True:
             _response = self.list_multiplex_alerts(
-                multiplex_id,
+                multiplex_id=multiplex_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7061,7 +7065,7 @@ class MediaLiveClient:
         _token = next_token
         while True:
             _response = self.list_multiplex_programs(
-                multiplex_id,
+                multiplex_id=multiplex_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7221,7 +7225,7 @@ class MediaLiveClient:
         _token = next_token
         while True:
             _response = self.list_nodes(
-                cluster_id,
+                cluster_id=cluster_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

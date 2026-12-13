@@ -858,8 +858,8 @@ class AsyncGameLiftStreamsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_stream_session(  # noqa: F841
-                    identifier,
-                    stream_session_identifier,
+                    identifier=identifier,
+                    stream_session_identifier=stream_session_identifier,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -1104,7 +1104,7 @@ class AsyncGameLiftStreamsClient:
         _token = next_token
         while True:
             _response = await self.list_stream_sessions(
-                identifier,
+                identifier=identifier,
                 config_overrides=config_overrides,
                 status=status,
                 export_files_status=export_files_status,
@@ -1962,7 +1962,7 @@ class AsyncGameLiftStreamsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_application(  # noqa: F841
-                    identifier, config_overrides=config_overrides
+                    identifier=identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2014,7 +2014,7 @@ class AsyncGameLiftStreamsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_application(  # noqa: F841
-                    identifier, config_overrides=config_overrides
+                    identifier=identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2383,7 +2383,7 @@ class AsyncGameLiftStreamsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_stream_group(  # noqa: F841
-                    identifier, config_overrides=config_overrides
+                    identifier=identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2451,7 +2451,7 @@ class AsyncGameLiftStreamsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_stream_group(  # noqa: F841
-                    identifier, config_overrides=config_overrides
+                    identifier=identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e

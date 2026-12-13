@@ -762,11 +762,11 @@ class ApplicationSignalsClient:
         _token = next_token
         while True:
             _response = self.get_instrumentation_configuration_status(
-                instrumentation_type,
-                service,
-                environment,
-                signal_type,
-                location_identifier,
+                instrumentation_type=instrumentation_type,
+                service=service,
+                environment=environment,
+                signal_type=signal_type,
+                location_identifier=location_identifier,
                 config_overrides=config_overrides,
                 status=status,
                 start_time=start_time,
@@ -989,9 +989,9 @@ class ApplicationSignalsClient:
         _token = next_token
         while True:
             _response = self.list_entity_events(
-                entity,
-                start_time,
-                end_time,
+                entity=entity,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1146,9 +1146,9 @@ class ApplicationSignalsClient:
         _token = next_token
         while True:
             _response = self.list_instrumentation_configurations(
-                service,
-                environment,
-                instrumentation_type,
+                service=service,
+                environment=environment,
+                instrumentation_type=instrumentation_type,
                 config_overrides=config_overrides,
                 synced_at=synced_at,
                 max_results=max_results,
@@ -1245,9 +1245,9 @@ class ApplicationSignalsClient:
         _token = next_token
         while True:
             _response = self.list_service_dependencies(
-                start_time,
-                end_time,
-                key_attributes,
+                start_time=start_time,
+                end_time=end_time,
+                key_attributes=key_attributes,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1341,9 +1341,9 @@ class ApplicationSignalsClient:
         _token = next_token
         while True:
             _response = self.list_service_dependents(
-                start_time,
-                end_time,
-                key_attributes,
+                start_time=start_time,
+                end_time=end_time,
+                key_attributes=key_attributes,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1431,7 +1431,7 @@ class ApplicationSignalsClient:
         _token = next_token
         while True:
             _response = self.list_service_level_objective_exclusion_windows(
-                id,
+                id=id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1525,9 +1525,9 @@ class ApplicationSignalsClient:
         _token = next_token
         while True:
             _response = self.list_service_operations(
-                start_time,
-                end_time,
-                key_attributes,
+                start_time=start_time,
+                end_time=end_time,
+                key_attributes=key_attributes,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1631,8 +1631,8 @@ class ApplicationSignalsClient:
         _token = next_token
         while True:
             _response = self.list_services(
-                start_time,
-                end_time,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1747,8 +1747,8 @@ class ApplicationSignalsClient:
         _token = next_token
         while True:
             _response = self.list_service_states(
-                start_time,
-                end_time,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

@@ -1052,7 +1052,7 @@ class TransferClient:
         _token = next_token
         while True:
             _response = self.list_accesses(
-                server_id,
+                server_id=server_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1133,7 +1133,7 @@ class TransferClient:
         _token = next_token
         while True:
             _response = self.list_executions(
-                workflow_id,
+                workflow_id=workflow_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1217,8 +1217,8 @@ class TransferClient:
         _token = next_token
         while True:
             _response = self.list_file_transfer_results(
-                connector_id,
-                transfer_id,
+                connector_id=connector_id,
+                transfer_id=transfer_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1429,7 +1429,7 @@ class TransferClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2583,7 +2583,7 @@ class TransferClient:
         _token = next_token
         while True:
             _response = self.list_agreements(
-                server_id,
+                server_id=server_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3829,7 +3829,7 @@ class TransferClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_server(  # noqa: F841
-                    server_id, config_overrides=config_overrides
+                    server_id=server_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -3883,7 +3883,7 @@ class TransferClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_server(  # noqa: F841
-                    server_id, config_overrides=config_overrides
+                    server_id=server_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -4529,7 +4529,7 @@ class TransferClient:
         _token = next_token
         while True:
             _response = self.list_users(
-                server_id,
+                server_id=server_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

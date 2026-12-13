@@ -2607,7 +2607,7 @@ class AsyncChimeClient:
         _token = next_token
         while True:
             _response = await self.list_bots(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2908,8 +2908,8 @@ class AsyncChimeClient:
         _token = next_token
         while True:
             _response = await self.list_room_memberships(
-                account_id,
-                room_id,
+                account_id=account_id,
+                room_id=room_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3004,7 +3004,7 @@ class AsyncChimeClient:
         _token = next_token
         while True:
             _response = await self.list_rooms(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 member_id=member_id,
                 max_results=max_results,
@@ -3170,7 +3170,7 @@ class AsyncChimeClient:
         _token = next_token
         while True:
             _response = await self.list_users(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 user_email=user_email,
                 user_type=user_type,

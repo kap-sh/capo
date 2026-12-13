@@ -820,7 +820,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_cluster(  # noqa: F841
-                    cluster_arn, config_overrides=config_overrides
+                    cluster_arn=cluster_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -873,7 +873,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_cluster(  # noqa: F841
-                    cluster_arn, config_overrides=config_overrides
+                    cluster_arn=cluster_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -979,7 +979,8 @@ class AsyncRoute53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_control_panel(  # noqa: F841
-                    control_panel_arn, config_overrides=config_overrides
+                    control_panel_arn=control_panel_arn,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1036,7 +1037,8 @@ class AsyncRoute53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_control_panel(  # noqa: F841
-                    control_panel_arn, config_overrides=config_overrides
+                    control_panel_arn=control_panel_arn,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1142,7 +1144,8 @@ class AsyncRoute53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_routing_control(  # noqa: F841
-                    routing_control_arn, config_overrides=config_overrides
+                    routing_control_arn=routing_control_arn,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1199,7 +1202,8 @@ class AsyncRoute53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_routing_control(  # noqa: F841
-                    routing_control_arn, config_overrides=config_overrides
+                    routing_control_arn=routing_control_arn,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1403,7 +1407,7 @@ class AsyncRoute53RecoveryControlConfigClient:
         _token = next_token
         while True:
             _response = await self.list_associated_route53_health_checks(
-                routing_control_arn,
+                routing_control_arn=routing_control_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1683,7 +1687,7 @@ class AsyncRoute53RecoveryControlConfigClient:
         _token = next_token
         while True:
             _response = await self.list_routing_controls(
-                control_panel_arn,
+                control_panel_arn=control_panel_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1777,7 +1781,7 @@ class AsyncRoute53RecoveryControlConfigClient:
         _token = next_token
         while True:
             _response = await self.list_safety_rules(
-                control_panel_arn,
+                control_panel_arn=control_panel_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

@@ -308,7 +308,7 @@ class PaymentsClient:
         _token = next_token
         while True:
             _response = self.get_account_balance(
-                balance_type,
+                balance_type=balance_type,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -556,7 +556,7 @@ class PaymentsClient:
         _token = next_token
         while True:
             _response = self.list_financial_records(
-                types,
+                types=types,
                 config_overrides=config_overrides,
                 settlement_statuses=settlement_statuses,
                 issued_after=issued_after,

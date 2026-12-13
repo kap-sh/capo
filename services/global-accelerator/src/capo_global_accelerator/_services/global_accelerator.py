@@ -2255,7 +2255,7 @@ class GlobalAcceleratorClient:
         _token = next_token
         while True:
             _response = self.list_cross_account_resources(
-                resource_owner_aws_account_id,
+                resource_owner_aws_account_id=resource_owner_aws_account_id,
                 config_overrides=config_overrides,
                 accelerator_arn=accelerator_arn,
                 max_results=max_results,
@@ -2425,7 +2425,7 @@ class GlobalAcceleratorClient:
         _token = next_token
         while True:
             _response = self.list_custom_routing_endpoint_groups(
-                listener_arn,
+                listener_arn=listener_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2513,7 +2513,7 @@ class GlobalAcceleratorClient:
         _token = next_token
         while True:
             _response = self.list_custom_routing_listeners(
-                accelerator_arn,
+                accelerator_arn=accelerator_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2611,7 +2611,7 @@ class GlobalAcceleratorClient:
         _token = next_token
         while True:
             _response = self.list_custom_routing_port_mappings(
-                accelerator_arn,
+                accelerator_arn=accelerator_arn,
                 config_overrides=config_overrides,
                 endpoint_group_arn=endpoint_group_arn,
                 max_results=max_results,
@@ -2705,8 +2705,8 @@ class GlobalAcceleratorClient:
         _token = next_token
         while True:
             _response = self.list_custom_routing_port_mappings_by_destination(
-                endpoint_id,
-                destination_address,
+                endpoint_id=endpoint_id,
+                destination_address=destination_address,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2794,7 +2794,7 @@ class GlobalAcceleratorClient:
         _token = next_token
         while True:
             _response = self.list_endpoint_groups(
-                listener_arn,
+                listener_arn=listener_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2882,7 +2882,7 @@ class GlobalAcceleratorClient:
         _token = next_token
         while True:
             _response = self.list_listeners(
-                accelerator_arn,
+                accelerator_arn=accelerator_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

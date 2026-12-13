@@ -1556,7 +1556,7 @@ class AsyncQAppsClient:
         _token = next_token
         while True:
             _response = await self.list_library_items(
-                instance_id,
+                instance_id=instance_id,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
@@ -1651,7 +1651,7 @@ class AsyncQAppsClient:
         _token = next_token
         while True:
             _response = await self.list_q_apps(
-                instance_id,
+                instance_id=instance_id,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,

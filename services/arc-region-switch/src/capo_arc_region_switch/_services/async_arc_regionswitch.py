@@ -479,7 +479,7 @@ class AsyncARCRegionswitchClient:
         _token = next_token
         while True:
             _response = await self.get_plan_evaluation_status(
-                plan_arn,
+                plan_arn=plan_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -524,7 +524,7 @@ class AsyncARCRegionswitchClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_plan_evaluation_status(  # noqa: F841
-                    plan_arn,
+                    plan_arn=plan_arn,
                     config_overrides=config_overrides,
                     max_results=max_results,
                     next_token=next_token,
@@ -659,8 +659,8 @@ class AsyncARCRegionswitchClient:
         _token = next_token
         while True:
             _response = await self.get_plan_execution(
-                plan_arn,
-                execution_id,
+                plan_arn=plan_arn,
+                execution_id=execution_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -705,8 +705,8 @@ class AsyncARCRegionswitchClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_plan_execution(  # noqa: F841
-                    plan_arn,
-                    execution_id,
+                    plan_arn=plan_arn,
+                    execution_id=execution_id,
                     config_overrides=config_overrides,
                     max_results=max_results,
                     next_token=next_token,
@@ -923,8 +923,8 @@ class AsyncARCRegionswitchClient:
         _token = next_token
         while True:
             _response = await self.list_plan_execution_events(
-                plan_arn,
-                execution_id,
+                plan_arn=plan_arn,
+                execution_id=execution_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1029,7 +1029,7 @@ class AsyncARCRegionswitchClient:
         _token = next_token
         while True:
             _response = await self.list_plan_executions(
-                plan_arn,
+                plan_arn=plan_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1241,7 +1241,7 @@ class AsyncARCRegionswitchClient:
         _token = next_token
         while True:
             _response = await self.list_route53_health_checks(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 hosted_zone_id=hosted_zone_id,
                 record_name=record_name,
@@ -1367,7 +1367,7 @@ class AsyncARCRegionswitchClient:
         _token = next_token
         while True:
             _response = await self.list_route53_health_checks_in_region(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 hosted_zone_id=hosted_zone_id,
                 record_name=record_name,

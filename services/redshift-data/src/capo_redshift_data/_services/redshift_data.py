@@ -543,7 +543,7 @@ class RedshiftDataClient:
         _token = next_token
         while True:
             _response = self.describe_table(
-                database,
+                database=database,
                 config_overrides=config_overrides,
                 cluster_identifier=cluster_identifier,
                 secret_arn=secret_arn,
@@ -753,7 +753,7 @@ class RedshiftDataClient:
         _token = next_token
         while True:
             _response = self.get_statement_result(
-                id,
+                id=id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 wait_time_seconds=wait_time_seconds,
@@ -837,7 +837,7 @@ class RedshiftDataClient:
         _token = next_token
         while True:
             _response = self.get_statement_result_v2(
-                id,
+                id=id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 wait_time_seconds=wait_time_seconds,
@@ -1069,7 +1069,7 @@ class RedshiftDataClient:
         _token = next_token
         while True:
             _response = self.list_schemas(
-                database,
+                database=database,
                 config_overrides=config_overrides,
                 cluster_identifier=cluster_identifier,
                 secret_arn=secret_arn,
@@ -1449,7 +1449,7 @@ class RedshiftDataClient:
         _token = next_token
         while True:
             _response = self.list_tables(
-                database,
+                database=database,
                 config_overrides=config_overrides,
                 cluster_identifier=cluster_identifier,
                 secret_arn=secret_arn,

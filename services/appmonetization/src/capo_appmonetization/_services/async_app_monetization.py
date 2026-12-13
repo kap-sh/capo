@@ -1982,11 +1982,11 @@ class AsyncAppMonetizationClient:
         _token = next_token
         while True:
             _response = await self.get_metric_usage(
-                app_id,
-                user_id,
-                started_at,
-                ended_at,
-                scope,
+                app_id=app_id,
+                user_id=user_id,
+                started_at=started_at,
+                ended_at=ended_at,
+                scope=scope,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2405,9 +2405,9 @@ class AsyncAppMonetizationClient:
         _token = next_token
         while True:
             _response = await self.get_subscription_history(
-                app_id,
-                user_id,
-                scope,
+                app_id=app_id,
+                user_id=user_id,
+                scope=scope,
                 config_overrides=config_overrides,
                 effective_after=effective_after,
                 effective_before=effective_before,
@@ -2636,8 +2636,8 @@ class AsyncAppMonetizationClient:
         _token = next_token
         while True:
             _response = await self.list_metrics(
-                app_id,
-                scope,
+                app_id=app_id,
+                scope=scope,
                 config_overrides=config_overrides,
                 stage=stage,
                 max_results=max_results,
@@ -2729,8 +2729,8 @@ class AsyncAppMonetizationClient:
         _token = next_token
         while True:
             _response = await self.list_one_time_prices(
-                app_id,
-                scope,
+                app_id=app_id,
+                scope=scope,
                 config_overrides=config_overrides,
                 stage=stage,
                 max_results=max_results,
@@ -2826,8 +2826,8 @@ class AsyncAppMonetizationClient:
         _token = next_token
         while True:
             _response = await self.list_plans(
-                app_id,
-                scope,
+                app_id=app_id,
+                scope=scope,
                 config_overrides=config_overrides,
                 stage=stage,
                 max_results=max_results,
@@ -2917,8 +2917,8 @@ class AsyncAppMonetizationClient:
         _token = next_token
         while True:
             _response = await self.list_subscriptions(
-                app_id,
-                scope,
+                app_id=app_id,
+                scope=scope,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3054,7 +3054,7 @@ class AsyncAppMonetizationClient:
         _token = next_token
         while True:
             _response = await self.list_third_party_costs(
-                app_id,
+                app_id=app_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

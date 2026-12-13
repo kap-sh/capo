@@ -612,7 +612,7 @@ class AsyncTrustedAdvisorClient:
         _token = next_token
         while True:
             _response = await self.list_organization_recommendation_accounts(
-                organization_recommendation_identifier,
+                organization_recommendation_identifier=organization_recommendation_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -735,7 +735,7 @@ class AsyncTrustedAdvisorClient:
         _token = next_token
         while True:
             _response = await self.list_organization_recommendation_resources(
-                organization_recommendation_identifier,
+                organization_recommendation_identifier=organization_recommendation_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1018,7 +1018,7 @@ class AsyncTrustedAdvisorClient:
         _token = next_token
         while True:
             _response = await self.list_recommendation_resources(
-                recommendation_identifier,
+                recommendation_identifier=recommendation_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1308,7 +1308,7 @@ class AsyncTrustedAdvisorClient:
         _token = next_token
         while True:
             _response = await self.list_recommendations_for_resource(
-                aws_resource_arn,
+                aws_resource_arn=aws_resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

@@ -4087,7 +4087,7 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_backup_access_points_by_recovery_point(
-                recovery_point_arn,
+                recovery_point_arn=recovery_point_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4182,7 +4182,7 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_backup_access_points_by_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4675,7 +4675,7 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_backup_plan_versions(
-                backup_plan_id,
+                backup_plan_id=backup_plan_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4756,7 +4756,7 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_backup_selections(
-                backup_plan_id,
+                backup_plan_id=backup_plan_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5521,7 +5521,7 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_protected_resources_by_backup_vault(
-                backup_vault_name,
+                backup_vault_name=backup_vault_name,
                 config_overrides=config_overrides,
                 backup_vault_account_id=backup_vault_account_id,
                 next_token=_token,
@@ -5646,7 +5646,7 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_recovery_points_by_backup_vault(
-                backup_vault_name,
+                backup_vault_name=backup_vault_name,
                 config_overrides=config_overrides,
                 backup_vault_account_id=backup_vault_account_id,
                 next_token=_token,
@@ -5733,7 +5733,7 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_recovery_points_by_legal_hold(
-                legal_hold_id,
+                legal_hold_id=legal_hold_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5823,7 +5823,7 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_recovery_points_by_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -6078,7 +6078,7 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_restore_access_backup_vaults(
-                backup_vault_name,
+                backup_vault_name=backup_vault_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -6327,7 +6327,7 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_restore_jobs_by_protected_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 by_status=by_status,
                 by_recovery_point_creation_date_after=by_recovery_point_creation_date_after,
@@ -6590,7 +6590,7 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_restore_testing_selections(
-                restore_testing_plan_name,
+                restore_testing_plan_name=restore_testing_plan_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6948,7 +6948,7 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_tags(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

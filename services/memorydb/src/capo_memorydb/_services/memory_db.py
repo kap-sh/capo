@@ -2366,7 +2366,7 @@ class MemoryDBClient:
         _token = next_token
         while True:
             _response = self.describe_parameters(
-                parameter_group_name,
+                parameter_group_name=parameter_group_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

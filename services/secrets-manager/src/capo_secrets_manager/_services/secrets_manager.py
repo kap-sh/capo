@@ -1173,7 +1173,7 @@ class SecretsManagerClient:
         _token = next_token
         while True:
             _response = self.list_resource_policies(
-                secret_id,
+                secret_id=secret_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1400,7 +1400,7 @@ class SecretsManagerClient:
         _token = next_token
         while True:
             _response = self.list_secret_version_ids(
-                secret_id,
+                secret_id=secret_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

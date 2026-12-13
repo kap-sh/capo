@@ -1207,7 +1207,7 @@ class PCSClient:
         _token = next_token
         while True:
             _response = self.list_compute_node_groups(
-                cluster_identifier,
+                cluster_identifier=cluster_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1548,7 +1548,7 @@ class PCSClient:
         _token = next_token
         while True:
             _response = self.list_queues(
-                cluster_identifier,
+                cluster_identifier=cluster_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

@@ -2009,9 +2009,9 @@ class LookoutEquipmentClient:
         _token = next_token
         while True:
             _response = self.list_inference_events(
-                inference_scheduler_name,
-                interval_start_time,
-                interval_end_time,
+                inference_scheduler_name=inference_scheduler_name,
+                interval_start_time=interval_start_time,
+                interval_end_time=interval_end_time,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2121,7 +2121,7 @@ class LookoutEquipmentClient:
         _token = next_token
         while True:
             _response = self.list_inference_executions(
-                inference_scheduler_name,
+                inference_scheduler_name=inference_scheduler_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2428,7 +2428,7 @@ class LookoutEquipmentClient:
         _token = next_token
         while True:
             _response = self.list_labels(
-                label_group_name,
+                label_group_name=label_group_name,
                 config_overrides=config_overrides,
                 interval_start_time=interval_start_time,
                 interval_end_time=interval_end_time,
@@ -2673,7 +2673,7 @@ class LookoutEquipmentClient:
         _token = next_token
         while True:
             _response = self.list_model_versions(
-                model_name,
+                model_name=model_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2872,7 +2872,7 @@ class LookoutEquipmentClient:
         _token = next_token
         while True:
             _response = self.list_sensor_statistics(
-                dataset_name,
+                dataset_name=dataset_name,
                 config_overrides=config_overrides,
                 ingestion_job_id=ingestion_job_id,
                 max_results=max_results,

@@ -274,7 +274,7 @@ class AsyncMarketplaceEntitlementServiceClient:
         _token = next_token
         while True:
             _response = await self.get_entitlements(
-                product_code,
+                product_code=product_code,
                 config_overrides=config_overrides,
                 filter=filter,
                 next_token=_token,

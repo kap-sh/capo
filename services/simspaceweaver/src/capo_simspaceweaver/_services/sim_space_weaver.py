@@ -918,7 +918,7 @@ class SimSpaceWeaverClient:
         _token = next_token
         while True:
             _response = self.list_apps(
-                simulation,
+                simulation=simulation,
                 config_overrides=config_overrides,
                 domain=domain,
                 max_results=max_results,

@@ -982,7 +982,7 @@ class SsmSapClient:
         _token = next_token
         while True:
             _response = self.list_configuration_check_operations(
-                application_id,
+                application_id=application_id,
                 config_overrides=config_overrides,
                 list_mode=list_mode,
                 max_results=max_results,
@@ -1156,7 +1156,7 @@ class SsmSapClient:
         _token = next_token
         while True:
             _response = self.list_operation_events(
-                operation_id,
+                operation_id=operation_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1240,7 +1240,7 @@ class SsmSapClient:
         _token = next_token
         while True:
             _response = self.list_operations(
-                application_id,
+                application_id=application_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1319,7 +1319,7 @@ class SsmSapClient:
         _token = next_token
         while True:
             _response = self.list_sub_check_results(
-                operation_id,
+                operation_id=operation_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1397,7 +1397,7 @@ class SsmSapClient:
         _token = next_token
         while True:
             _response = self.list_sub_check_rule_results(
-                sub_check_result_id,
+                sub_check_result_id=sub_check_result_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

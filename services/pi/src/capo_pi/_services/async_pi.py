@@ -480,12 +480,12 @@ class AsyncPIClient:
         _token = next_token
         while True:
             _response = await self.describe_dimension_keys(
-                service_type,
-                identifier,
-                start_time,
-                end_time,
-                metric,
-                group_by,
+                service_type=service_type,
+                identifier=identifier,
+                start_time=start_time,
+                end_time=end_time,
+                metric=metric,
+                group_by=group_by,
                 config_overrides=config_overrides,
                 period_in_seconds=period_in_seconds,
                 additional_metrics=additional_metrics,
@@ -837,11 +837,11 @@ class AsyncPIClient:
         _token = next_token
         while True:
             _response = await self.get_resource_metrics(
-                service_type,
-                identifier,
-                metric_queries,
-                start_time,
-                end_time,
+                service_type=service_type,
+                identifier=identifier,
+                metric_queries=metric_queries,
+                start_time=start_time,
+                end_time=end_time,
                 config_overrides=config_overrides,
                 period_in_seconds=period_in_seconds,
                 max_results=max_results,
@@ -950,9 +950,9 @@ class AsyncPIClient:
         _token = next_token
         while True:
             _response = await self.list_available_resource_dimensions(
-                service_type,
-                identifier,
-                metrics,
+                service_type=service_type,
+                identifier=identifier,
+                metrics=metrics,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1051,9 +1051,9 @@ class AsyncPIClient:
         _token = next_token
         while True:
             _response = await self.list_available_resource_metrics(
-                service_type,
-                identifier,
-                metric_types,
+                service_type=service_type,
+                identifier=identifier,
+                metric_types=metric_types,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1173,9 +1173,9 @@ class AsyncPIClient:
         _token = next_token
         while True:
             _response = await self.list_performance_analysis_report_recommendations(
-                service_type,
-                identifier,
-                analysis_report_id,
+                service_type=service_type,
+                identifier=identifier,
+                analysis_report_id=analysis_report_id,
                 config_overrides=config_overrides,
                 recommendation_ids=recommendation_ids,
                 max_results=max_results,
@@ -1277,8 +1277,8 @@ class AsyncPIClient:
         _token = next_token
         while True:
             _response = await self.list_performance_analysis_reports(
-                service_type,
-                identifier,
+                service_type=service_type,
+                identifier=identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

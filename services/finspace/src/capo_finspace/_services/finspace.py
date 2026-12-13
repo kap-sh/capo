@@ -2257,8 +2257,8 @@ class finspaceClient:
         _token = next_token
         while True:
             _response = self.list_kx_changesets(
-                environment_id,
-                database_name,
+                environment_id=environment_id,
+                database_name=database_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2348,8 +2348,8 @@ class finspaceClient:
         _token = next_token
         while True:
             _response = self.list_kx_cluster_nodes(
-                environment_id,
-                cluster_name,
+                environment_id=environment_id,
+                cluster_name=cluster_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2499,7 +2499,7 @@ class finspaceClient:
         _token = next_token
         while True:
             _response = self.list_kx_databases(
-                environment_id,
+                environment_id=environment_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2586,8 +2586,8 @@ class finspaceClient:
         _token = next_token
         while True:
             _response = self.list_kx_dataviews(
-                environment_id,
-                database_name,
+                environment_id=environment_id,
+                database_name=database_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2749,7 +2749,7 @@ class finspaceClient:
         _token = next_token
         while True:
             _response = self.list_kx_scaling_groups(
-                environment_id,
+                environment_id=environment_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

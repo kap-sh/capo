@@ -558,8 +558,8 @@ class AsyncDataPipelineClient:
         _token = marker
         while True:
             _response = await self.describe_objects(
-                pipeline_id,
-                object_ids,
+                pipeline_id=pipeline_id,
+                object_ids=object_ids,
                 config_overrides=config_overrides,
                 evaluate_expressions=evaluate_expressions,
                 marker=_token,
@@ -996,8 +996,8 @@ class AsyncDataPipelineClient:
         _token = marker
         while True:
             _response = await self.query_objects(
-                pipeline_id,
-                sphere,
+                pipeline_id=pipeline_id,
+                sphere=sphere,
                 config_overrides=config_overrides,
                 query=query,
                 marker=_token,

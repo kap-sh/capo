@@ -253,7 +253,7 @@ class AsyncSimpleDBv2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_export(  # noqa: F841
-                    export_arn, config_overrides=config_overrides
+                    export_arn=export_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e

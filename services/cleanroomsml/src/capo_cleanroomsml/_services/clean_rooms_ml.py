@@ -447,7 +447,7 @@ class CleanRoomsMLClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_configured_model_algorithm_associations(
-                collaboration_identifier,
+                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -528,7 +528,7 @@ class CleanRoomsMLClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_ml_input_channels(
-                collaboration_identifier,
+                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -623,8 +623,8 @@ class CleanRoomsMLClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_trained_model_export_jobs(
-                collaboration_identifier,
-                trained_model_arn,
+                collaboration_identifier=collaboration_identifier,
+                trained_model_arn=trained_model_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -727,7 +727,7 @@ class CleanRoomsMLClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_trained_model_inference_jobs(
-                collaboration_identifier,
+                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -810,7 +810,7 @@ class CleanRoomsMLClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_trained_models(
-                collaboration_identifier,
+                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2620,7 +2620,7 @@ class CleanRoomsMLClient:
         _token = next_token
         while True:
             _response = self.list_configured_model_algorithm_associations(
-                membership_identifier,
+                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3100,7 +3100,7 @@ class CleanRoomsMLClient:
         _token = next_token
         while True:
             _response = self.list_ml_input_channels(
-                membership_identifier,
+                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3456,7 +3456,7 @@ class CleanRoomsMLClient:
         _token = next_token
         while True:
             _response = self.list_trained_models(
-                membership_identifier,
+                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3658,8 +3658,8 @@ class CleanRoomsMLClient:
         _token = next_token
         while True:
             _response = self.list_trained_model_versions(
-                membership_identifier,
-                trained_model_arn,
+                membership_identifier=membership_identifier,
+                trained_model_arn=trained_model_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3995,7 +3995,7 @@ class CleanRoomsMLClient:
         _token = next_token
         while True:
             _response = self.list_trained_model_inference_jobs(
-                membership_identifier,
+                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

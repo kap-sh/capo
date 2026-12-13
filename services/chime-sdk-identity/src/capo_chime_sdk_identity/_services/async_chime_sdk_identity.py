@@ -1261,7 +1261,7 @@ class AsyncChimeSDKIdentityClient:
         _token = next_token
         while True:
             _response = await self.list_app_instance_admins(
-                app_instance_arn,
+                app_instance_arn=app_instance_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1374,7 +1374,7 @@ class AsyncChimeSDKIdentityClient:
         _token = next_token
         while True:
             _response = await self.list_app_instance_bots(
-                app_instance_arn,
+                app_instance_arn=app_instance_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1592,7 +1592,7 @@ class AsyncChimeSDKIdentityClient:
         _token = next_token
         while True:
             _response = await self.list_app_instance_user_endpoints(
-                app_instance_user_arn,
+                app_instance_user_arn=app_instance_user_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1704,7 +1704,7 @@ class AsyncChimeSDKIdentityClient:
         _token = next_token
         while True:
             _response = await self.list_app_instance_users(
-                app_instance_arn,
+                app_instance_arn=app_instance_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

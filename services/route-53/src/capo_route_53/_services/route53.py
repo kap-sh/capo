@@ -2326,7 +2326,7 @@ class Route53Client:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_change(  # noqa: F841
-                    id, config_overrides=config_overrides
+                    id=id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2693,7 +2693,8 @@ class Route53Client:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_health_check_source(  # noqa: F841
-                    health_check_source_id, config_overrides=config_overrides
+                    health_check_source_id=health_check_source_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2755,7 +2756,8 @@ class Route53Client:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_health_check_source(  # noqa: F841
-                    health_check_source_id, config_overrides=config_overrides
+                    health_check_source_id=health_check_source_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3385,7 +3387,7 @@ class Route53Client:
         _token = next_token
         while True:
             _response = self.list_cidr_blocks(
-                collection_id,
+                collection_id=collection_id,
                 config_overrides=config_overrides,
                 location_name=location_name,
                 next_token=_token,
@@ -3545,7 +3547,7 @@ class Route53Client:
         _token = next_token
         while True:
             _response = self.list_cidr_locations(
-                collection_id,
+                collection_id=collection_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3762,7 +3764,7 @@ class Route53Client:
         _token = marker
         while True:
             _response = self.list_health_checks_by_source(
-                health_check_source_id,
+                health_check_source_id=health_check_source_id,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -3957,7 +3959,7 @@ class Route53Client:
         _token = next_token
         while True:
             _response = self.list_hosted_zone_change_batches(
-                hosted_zone_id,
+                hosted_zone_id=hosted_zone_id,
                 config_overrides=config_overrides,
                 submitted_after=submitted_after,
                 submitted_before=submitted_before,
@@ -4375,7 +4377,7 @@ class Route53Client:
         _token = next_token
         while True:
             _response = self.list_resource_record_set_changes(
-                hosted_zone_id,
+                hosted_zone_id=hosted_zone_id,
                 config_overrides=config_overrides,
                 record_name=record_name,
                 record_type=record_type,
@@ -4473,7 +4475,7 @@ class Route53Client:
         _token = next_token
         while True:
             _response = self.list_resource_record_set_protections(
-                hosted_zone_id,
+                hosted_zone_id=hosted_zone_id,
                 config_overrides=config_overrides,
                 start_record_name=start_record_name,
                 start_record_type=start_record_type,

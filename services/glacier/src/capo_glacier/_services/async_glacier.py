@@ -970,7 +970,9 @@ class AsyncGlacierClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_vault(  # noqa: F841
-                    account_id, vault_name, config_overrides=config_overrides
+                    account_id=account_id,
+                    vault_name=vault_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1017,7 +1019,9 @@ class AsyncGlacierClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_vault(  # noqa: F841
-                    account_id, vault_name, config_overrides=config_overrides
+                    account_id=account_id,
+                    vault_name=vault_name,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1635,8 +1639,8 @@ class AsyncGlacierClient:
         _token = marker
         while True:
             _response = await self.list_jobs(
-                account_id,
-                vault_name,
+                account_id=account_id,
+                vault_name=vault_name,
                 config_overrides=config_overrides,
                 limit=limit,
                 marker=_token,
@@ -1730,8 +1734,8 @@ class AsyncGlacierClient:
         _token = marker
         while True:
             _response = await self.list_multipart_uploads(
-                account_id,
-                vault_name,
+                account_id=account_id,
+                vault_name=vault_name,
                 config_overrides=config_overrides,
                 limit=limit,
                 marker=_token,
@@ -1827,9 +1831,9 @@ class AsyncGlacierClient:
         _token = marker
         while True:
             _response = await self.list_parts(
-                account_id,
-                vault_name,
-                upload_id,
+                account_id=account_id,
+                vault_name=vault_name,
+                upload_id=upload_id,
                 config_overrides=config_overrides,
                 marker=_token,
                 limit=limit,
@@ -2031,7 +2035,7 @@ class AsyncGlacierClient:
         _token = marker
         while True:
             _response = await self.list_vaults(
-                account_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 marker=_token,
                 limit=limit,

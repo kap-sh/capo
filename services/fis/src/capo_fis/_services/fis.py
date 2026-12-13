@@ -970,7 +970,7 @@ class fisClient:
         _token = next_token
         while True:
             _response = self.list_experiment_resolved_targets(
-                experiment_id,
+                experiment_id=experiment_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1310,7 +1310,7 @@ class fisClient:
         _token = next_token
         while True:
             _response = self.list_target_account_configurations(
-                experiment_template_id,
+                experiment_template_id=experiment_template_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

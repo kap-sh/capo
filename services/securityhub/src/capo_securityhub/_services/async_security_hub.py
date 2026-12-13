@@ -3468,7 +3468,7 @@ class AsyncSecurityHubClient:
         _token = next_token
         while True:
             _response = await self.describe_standards_controls(
-                standards_subscription_arn,
+                standards_subscription_arn=standards_subscription_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5645,7 +5645,7 @@ class AsyncSecurityHubClient:
         _token = next_token
         while True:
             _response = await self.get_recommended_policy_v2(
-                metadata_uid,
+                metadata_uid=metadata_uid,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

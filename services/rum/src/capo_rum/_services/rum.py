@@ -910,8 +910,8 @@ class RUMClient:
         _token = next_token
         while True:
             _response = self.batch_get_rum_metric_definitions(
-                app_monitor_name,
-                destination,
+                app_monitor_name=app_monitor_name,
+                destination=destination,
                 config_overrides=config_overrides,
                 destination_arn=destination_arn,
                 max_results=max_results,
@@ -1214,8 +1214,8 @@ class RUMClient:
         _token = next_token
         while True:
             _response = self.get_app_monitor_data(
-                name,
-                time_range,
+                name=name,
+                time_range=time_range,
                 config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
@@ -1351,7 +1351,7 @@ class RUMClient:
         _token = next_token
         while True:
             _response = self.list_rum_metrics_destinations(
-                app_monitor_name,
+                app_monitor_name=app_monitor_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

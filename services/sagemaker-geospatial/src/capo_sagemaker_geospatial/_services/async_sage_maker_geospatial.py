@@ -1199,8 +1199,8 @@ class AsyncSageMakerGeospatialClient:
         _token = next_token
         while True:
             _response = await self.search_raster_data_collection(
-                arn,
-                raster_data_collection_query,
+                arn=arn,
+                raster_data_collection_query=raster_data_collection_query,
                 config_overrides=config_overrides,
                 next_token=_token,
             )

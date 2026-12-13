@@ -639,7 +639,7 @@ class ampClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_scraper(  # noqa: F841
-                    scraper_id, config_overrides=config_overrides
+                    scraper_id=scraper_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -695,7 +695,7 @@ class ampClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_scraper(  # noqa: F841
-                    scraper_id, config_overrides=config_overrides
+                    scraper_id=scraper_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1258,7 +1258,7 @@ class ampClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_workspace(  # noqa: F841
-                    workspace_id, config_overrides=config_overrides
+                    workspace_id=workspace_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1317,7 +1317,7 @@ class ampClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_workspace(  # noqa: F841
-                    workspace_id, config_overrides=config_overrides
+                    workspace_id=workspace_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -2009,7 +2009,9 @@ class ampClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_anomaly_detector(  # noqa: F841
-                    workspace_id, anomaly_detector_id, config_overrides=config_overrides
+                    workspace_id=workspace_id,
+                    anomaly_detector_id=anomaly_detector_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2070,7 +2072,9 @@ class ampClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_anomaly_detector(  # noqa: F841
-                    workspace_id, anomaly_detector_id, config_overrides=config_overrides
+                    workspace_id=workspace_id,
+                    anomaly_detector_id=anomaly_detector_id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2230,7 +2234,7 @@ class ampClient:
         _token = next_token
         while True:
             _response = self.list_anomaly_detectors(
-                workspace_id,
+                workspace_id=workspace_id,
                 config_overrides=config_overrides,
                 alias=alias,
                 max_results=max_results,
@@ -3001,7 +3005,7 @@ class ampClient:
         _token = next_token
         while True:
             _response = self.list_rule_groups_namespaces(
-                workspace_id,
+                workspace_id=workspace_id,
                 config_overrides=config_overrides,
                 name=name,
                 next_token=_token,

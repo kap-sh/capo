@@ -330,7 +330,7 @@ class AgentRegistryClient:
         _token = next_token
         while True:
             _response = self.list_discoverable_registry_records(
-                registry_id,
+                registry_id=registry_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -458,8 +458,8 @@ class AgentRegistryClient:
         _token = next_token
         while True:
             _response = self.search_discoverable_registry_records(
-                search_query,
-                registry_ids,
+                search_query=search_query,
+                registry_ids=registry_ids,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 filters=filters,

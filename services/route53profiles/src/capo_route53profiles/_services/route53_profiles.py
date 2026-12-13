@@ -875,7 +875,7 @@ class Route53ProfilesClient:
         _token = next_token
         while True:
             _response = self.list_profile_resource_associations(
-                profile_id,
+                profile_id=profile_id,
                 config_overrides=config_overrides,
                 resource_type=resource_type,
                 resource_arn=resource_arn,

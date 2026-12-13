@@ -613,7 +613,7 @@ class AsyncCloudControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_resource_request_status(  # noqa: F841
-                    request_token, config_overrides=config_overrides
+                    request_token=request_token, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -876,7 +876,7 @@ class AsyncCloudControlClient:
         _token = next_token
         while True:
             _response = await self.list_resources(
-                type_name,
+                type_name=type_name,
                 config_overrides=config_overrides,
                 type_version_id=type_version_id,
                 role_arn=role_arn,

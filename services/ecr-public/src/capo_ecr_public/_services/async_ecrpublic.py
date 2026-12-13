@@ -1021,8 +1021,8 @@ class AsyncECRPUBLICClient:
         _token = next_token
         while True:
             _response = await self.describe_entitled_images(
-                repository_name,
-                registry_alias,
+                repository_name=repository_name,
+                registry_alias=registry_alias,
                 config_overrides=config_overrides,
                 image_ids=image_ids,
                 next_token=_token,
@@ -1115,8 +1115,8 @@ class AsyncECRPUBLICClient:
         _token = next_token
         while True:
             _response = await self.describe_entitled_image_tags(
-                repository_name,
-                registry_alias,
+                repository_name=repository_name,
+                registry_alias=registry_alias,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1302,7 +1302,7 @@ class AsyncECRPUBLICClient:
         _token = next_token
         while True:
             _response = await self.describe_images(
-                repository_name,
+                repository_name=repository_name,
                 config_overrides=config_overrides,
                 registry_id=registry_id,
                 repository_type=repository_type,
@@ -1416,8 +1416,8 @@ class AsyncECRPUBLICClient:
         _token = next_token
         while True:
             _response = await self.describe_image_scan_findings(
-                repository_name,
-                image_id,
+                repository_name=repository_name,
+                image_id=image_id,
                 config_overrides=config_overrides,
                 registry_id=registry_id,
                 repository_type=repository_type,
@@ -1470,8 +1470,8 @@ class AsyncECRPUBLICClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_image_scan_findings(  # noqa: F841
-                    repository_name,
-                    image_id,
+                    repository_name=repository_name,
+                    image_id=image_id,
                     config_overrides=config_overrides,
                     registry_id=registry_id,
                     repository_type=repository_type,
@@ -1625,7 +1625,7 @@ class AsyncECRPUBLICClient:
         _token = next_token
         while True:
             _response = await self.describe_image_tags(
-                repository_name,
+                repository_name=repository_name,
                 config_overrides=config_overrides,
                 registry_id=registry_id,
                 repository_type=repository_type,

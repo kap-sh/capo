@@ -1432,7 +1432,7 @@ class AsyncMTurkClient:
         _token = next_token
         while True:
             _response = await self.list_assignments_for_hit(
-                hit_id,
+                hit_id=hit_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1674,7 +1674,7 @@ class AsyncMTurkClient:
         _token = next_token
         while True:
             _response = await self.list_hi_ts_for_qualification_type(
-                qualification_type_id,
+                qualification_type_id=qualification_type_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1844,7 +1844,7 @@ class AsyncMTurkClient:
         _token = next_token
         while True:
             _response = await self.list_qualification_types(
-                must_be_requestable,
+                must_be_requestable=must_be_requestable,
                 config_overrides=config_overrides,
                 query=query,
                 must_be_owned_by_caller=must_be_owned_by_caller,
@@ -2037,7 +2037,7 @@ class AsyncMTurkClient:
         _token = next_token
         while True:
             _response = await self.list_review_policy_results_for_hit(
-                hit_id,
+                hit_id=hit_id,
                 config_overrides=config_overrides,
                 policy_levels=policy_levels,
                 retrieve_actions=retrieve_actions,
@@ -2204,7 +2204,7 @@ class AsyncMTurkClient:
         _token = next_token
         while True:
             _response = await self.list_workers_with_qualification_type(
-                qualification_type_id,
+                qualification_type_id=qualification_type_id,
                 config_overrides=config_overrides,
                 status=status,
                 next_token=_token,

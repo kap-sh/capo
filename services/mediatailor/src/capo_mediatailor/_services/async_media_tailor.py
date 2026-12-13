@@ -473,7 +473,7 @@ class AsyncMediaTailorClient:
         _token = next_token
         while True:
             _response = await self.list_alerts(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1050,7 +1050,7 @@ class AsyncMediaTailorClient:
         _token = next_token
         while True:
             _response = await self.get_channel_schedule(
-                channel_name,
+                channel_name=channel_name,
                 config_overrides=config_overrides,
                 duration_minutes=duration_minutes,
                 max_results=max_results,
@@ -2079,7 +2079,7 @@ class AsyncMediaTailorClient:
         _token = next_token
         while True:
             _response = await self.list_live_sources(
-                source_location_name,
+                source_location_name=source_location_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2688,7 +2688,7 @@ class AsyncMediaTailorClient:
         _token = next_token
         while True:
             _response = await self.list_prefetch_schedules(
-                playback_configuration_name,
+                playback_configuration_name=playback_configuration_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3276,7 +3276,7 @@ class AsyncMediaTailorClient:
         _token = next_token
         while True:
             _response = await self.list_vod_sources(
-                source_location_name,
+                source_location_name=source_location_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

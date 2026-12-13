@@ -1303,7 +1303,7 @@ class AsyncSNSClient:
         _token = next_token
         while True:
             _response = await self.list_endpoints_by_platform_application(
-                platform_application_arn,
+                platform_application_arn=platform_application_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -1777,7 +1777,7 @@ class AsyncSNSClient:
         _token = next_token
         while True:
             _response = await self.list_subscriptions_by_topic(
-                topic_arn,
+                topic_arn=topic_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
             )

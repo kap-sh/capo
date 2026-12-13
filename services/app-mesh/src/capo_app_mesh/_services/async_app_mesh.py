@@ -333,7 +333,7 @@ class AsyncAppMeshClient:
         _token = next_token
         while True:
             _response = await self.list_tags_for_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 limit=limit,
@@ -1102,7 +1102,7 @@ class AsyncAppMeshClient:
         _token = next_token
         while True:
             _response = await self.list_virtual_gateways(
-                mesh_name,
+                mesh_name=mesh_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 limit=limit,
@@ -1468,8 +1468,8 @@ class AsyncAppMeshClient:
         _token = next_token
         while True:
             _response = await self.list_gateway_routes(
-                mesh_name,
-                virtual_gateway_name,
+                mesh_name=mesh_name,
+                virtual_gateway_name=virtual_gateway_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 limit=limit,
@@ -1819,7 +1819,7 @@ class AsyncAppMeshClient:
         _token = next_token
         while True:
             _response = await self.list_virtual_nodes(
-                mesh_name,
+                mesh_name=mesh_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 limit=limit,
@@ -2171,7 +2171,7 @@ class AsyncAppMeshClient:
         _token = next_token
         while True:
             _response = await self.list_virtual_routers(
-                mesh_name,
+                mesh_name=mesh_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 limit=limit,
@@ -2533,8 +2533,8 @@ class AsyncAppMeshClient:
         _token = next_token
         while True:
             _response = await self.list_routes(
-                mesh_name,
-                virtual_router_name,
+                mesh_name=mesh_name,
+                virtual_router_name=virtual_router_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 limit=limit,
@@ -2884,7 +2884,7 @@ class AsyncAppMeshClient:
         _token = next_token
         while True:
             _response = await self.list_virtual_services(
-                mesh_name,
+                mesh_name=mesh_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 limit=limit,

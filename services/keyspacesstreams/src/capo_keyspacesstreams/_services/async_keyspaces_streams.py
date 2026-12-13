@@ -364,7 +364,7 @@ class AsyncKeyspacesStreamsClient:
         _token = next_token
         while True:
             _response = await self.get_stream(
-                stream_arn,
+                stream_arn=stream_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 shard_filter=shard_filter,

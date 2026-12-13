@@ -1000,7 +1000,7 @@ class S3FilesClient:
         _token = next_token
         while True:
             _response = self.list_access_points(
-                file_system_id,
+                file_system_id=file_system_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1255,7 +1255,7 @@ class S3FilesClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_id,
+                resource_id=resource_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

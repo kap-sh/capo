@@ -998,7 +998,7 @@ class AsyncECSClient:
         _token = next_token
         while True:
             _response = await self.list_services_by_namespace(
-                namespace,
+                namespace=namespace,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2358,7 +2358,7 @@ class AsyncECSClient:
         _token = next_token
         while True:
             _response = await self.list_attributes(
-                target_type,
+                target_type=target_type,
                 config_overrides=config_overrides,
                 cluster=cluster,
                 attribute_name=attribute_name,
@@ -3406,7 +3406,8 @@ class AsyncECSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_daemon_deployments(  # noqa: F841
-                    daemon_deployment_arns, config_overrides=config_overrides
+                    daemon_deployment_arns=daemon_deployment_arns,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3489,7 +3490,8 @@ class AsyncECSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_daemon_deployments(  # noqa: F841
-                    daemon_deployment_arns, config_overrides=config_overrides
+                    daemon_deployment_arns=daemon_deployment_arns,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3762,7 +3764,7 @@ class AsyncECSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_daemon(  # noqa: F841
-                    daemon_arn, config_overrides=config_overrides
+                    daemon_arn=daemon_arn, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -4233,7 +4235,8 @@ class AsyncECSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_daemon_task_definition(  # noqa: F841
-                    daemon_task_definition, config_overrides=config_overrides
+                    daemon_task_definition=daemon_task_definition,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -4298,7 +4301,8 @@ class AsyncECSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_daemon_task_definition(  # noqa: F841
-                    daemon_task_definition, config_overrides=config_overrides
+                    daemon_task_definition=daemon_task_definition,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -6125,7 +6129,7 @@ class AsyncECSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_services(  # noqa: F841
-                    services,
+                    services=services,
                     config_overrides=config_overrides,
                     cluster=cluster,
                     include=include,
@@ -6188,7 +6192,7 @@ class AsyncECSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_services(  # noqa: F841
-                    services,
+                    services=services,
                     config_overrides=config_overrides,
                     cluster=cluster,
                     include=include,
@@ -7333,7 +7337,7 @@ class AsyncECSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_tasks(  # noqa: F841
-                    tasks,
+                    tasks=tasks,
                     config_overrides=config_overrides,
                     cluster=cluster,
                     include=include,
@@ -7405,7 +7409,7 @@ class AsyncECSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_tasks(  # noqa: F841
-                    tasks,
+                    tasks=tasks,
                     config_overrides=config_overrides,
                     cluster=cluster,
                     include=include,

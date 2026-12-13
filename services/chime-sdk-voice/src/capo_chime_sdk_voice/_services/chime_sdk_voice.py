@@ -4041,7 +4041,7 @@ class ChimeSDKVoiceClient:
         _token = next_token
         while True:
             _response = self.list_proxy_sessions(
-                voice_connector_id,
+                voice_connector_id=voice_connector_id,
                 config_overrides=config_overrides,
                 status=status,
                 next_token=_token,
@@ -4736,7 +4736,7 @@ class ChimeSDKVoiceClient:
         _token = next_token
         while True:
             _response = self.list_voice_profiles(
-                voice_profile_domain_id,
+                voice_profile_domain_id=voice_profile_domain_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

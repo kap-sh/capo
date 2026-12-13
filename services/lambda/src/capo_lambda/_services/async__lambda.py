@@ -934,7 +934,7 @@ class AsyncLambdaClient:
         _token = marker
         while True:
             _response = await self.list_function_event_invoke_configs(
-                function_name,
+                function_name=function_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -1948,7 +1948,7 @@ class AsyncLambdaClient:
         _token = marker
         while True:
             _response = await self.list_function_versions_by_capacity_provider(
-                capacity_provider_name,
+                capacity_provider_name=capacity_provider_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -2259,7 +2259,7 @@ class AsyncLambdaClient:
         _token = marker
         while True:
             _response = await self.list_functions_by_code_signing_config(
-                code_signing_config_arn,
+                code_signing_config_arn=code_signing_config_arn,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -2644,7 +2644,7 @@ class AsyncLambdaClient:
         _token = marker
         while True:
             _response = await self.get_durable_execution_history(
-                durable_execution_arn,
+                durable_execution_arn=durable_execution_arn,
                 config_overrides=config_overrides,
                 include_execution_data=include_execution_data,
                 max_items=max_items,
@@ -2746,8 +2746,8 @@ class AsyncLambdaClient:
         _token = marker
         while True:
             _response = await self.get_durable_execution_state(
-                durable_execution_arn,
-                checkpoint_token,
+                durable_execution_arn=durable_execution_arn,
+                checkpoint_token=checkpoint_token,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -4091,7 +4091,7 @@ class AsyncLambdaClient:
         _token = marker
         while True:
             _response = await self.list_provisioned_concurrency_configs(
-                function_name,
+                function_name=function_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -4753,7 +4753,7 @@ class AsyncLambdaClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_function(  # noqa: F841
-                    function_name,
+                    function_name=function_name,
                     config_overrides=config_overrides,
                     qualifier=qualifier,
                 )
@@ -4821,7 +4821,7 @@ class AsyncLambdaClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_function(  # noqa: F841
-                    function_name,
+                    function_name=function_name,
                     config_overrides=config_overrides,
                     qualifier=qualifier,
                 )
@@ -4872,7 +4872,7 @@ class AsyncLambdaClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_function(  # noqa: F841
-                    function_name,
+                    function_name=function_name,
                     config_overrides=config_overrides,
                     qualifier=qualifier,
                 )
@@ -5059,7 +5059,7 @@ class AsyncLambdaClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_function_configuration(  # noqa: F841
-                    function_name,
+                    function_name=function_name,
                     config_overrides=config_overrides,
                     qualifier=qualifier,
                 )
@@ -5121,7 +5121,7 @@ class AsyncLambdaClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_function_configuration(  # noqa: F841
-                    function_name,
+                    function_name=function_name,
                     config_overrides=config_overrides,
                     qualifier=qualifier,
                 )
@@ -5189,7 +5189,7 @@ class AsyncLambdaClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_function_configuration(  # noqa: F841
-                    function_name,
+                    function_name=function_name,
                     config_overrides=config_overrides,
                     qualifier=qualifier,
                 )
@@ -6002,7 +6002,7 @@ class AsyncLambdaClient:
         _token = marker
         while True:
             _response = await self.list_durable_executions_by_function(
-                function_name,
+                function_name=function_name,
                 config_overrides=config_overrides,
                 qualifier=qualifier,
                 durable_execution_name=durable_execution_name,
@@ -6089,7 +6089,7 @@ class AsyncLambdaClient:
         _token = marker
         while True:
             _response = await self.list_function_url_configs(
-                function_name,
+                function_name=function_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -6754,7 +6754,7 @@ class AsyncLambdaClient:
         _token = marker
         while True:
             _response = await self.list_aliases(
-                function_name,
+                function_name=function_name,
                 config_overrides=config_overrides,
                 function_version=function_version,
                 marker=_token,
@@ -6941,7 +6941,7 @@ class AsyncLambdaClient:
         _token = marker
         while True:
             _response = await self.list_versions_by_function(
-                function_name,
+                function_name=function_name,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -7084,7 +7084,7 @@ class AsyncLambdaClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_layer(  # noqa: F841
-                    layer_name, config_overrides=config_overrides
+                    layer_name=layer_name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -7139,7 +7139,7 @@ class AsyncLambdaClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_layer(  # noqa: F841
-                    layer_name, config_overrides=config_overrides
+                    layer_name=layer_name, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -7483,7 +7483,7 @@ class AsyncLambdaClient:
         _token = marker
         while True:
             _response = await self.list_layer_versions(
-                layer_name,
+                layer_name=layer_name,
                 config_overrides=config_overrides,
                 compatible_architecture=compatible_architecture,
                 compatible_runtime=compatible_runtime,

@@ -1439,7 +1439,7 @@ class AsyncevsClient:
         _token = next_token
         while True:
             _response = await self.list_environment_connectors(
-                environment_id,
+                environment_id=environment_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1518,7 +1518,7 @@ class AsyncevsClient:
         _token = next_token
         while True:
             _response = await self.list_environment_hosts(
-                environment_id,
+                environment_id=environment_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1597,7 +1597,7 @@ class AsyncevsClient:
         _token = next_token
         while True:
             _response = await self.list_environment_vlans(
-                environment_id,
+                environment_id=environment_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1684,9 +1684,9 @@ class AsyncevsClient:
         _token = next_token
         while True:
             _response = await self.list_vm_entitlements(
-                environment_id,
-                connector_id,
-                entitlement_type,
+                environment_id=environment_id,
+                connector_id=connector_id,
+                entitlement_type=entitlement_type,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

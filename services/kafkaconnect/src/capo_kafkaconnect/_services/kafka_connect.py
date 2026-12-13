@@ -946,7 +946,7 @@ class KafkaConnectClient:
         _token = next_token
         while True:
             _response = self.list_connector_operations(
-                connector_arn,
+                connector_arn=connector_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

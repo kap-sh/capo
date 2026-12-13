@@ -4583,7 +4583,7 @@ class AsyncCloudFrontClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_distribution(  # noqa: F841
-                    id, config_overrides=config_overrides
+                    id=id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -5083,7 +5083,9 @@ class AsyncCloudFrontClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_invalidation(  # noqa: F841
-                    distribution_id, id, config_overrides=config_overrides
+                    distribution_id=distribution_id,
+                    id=id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -5183,7 +5185,9 @@ class AsyncCloudFrontClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_invalidation_for_distribution_tenant(  # noqa: F841
-                    distribution_tenant_id, id, config_overrides=config_overrides
+                    distribution_tenant_id=distribution_tenant_id,
+                    id=id,
+                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -5944,7 +5948,7 @@ class AsyncCloudFrontClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_streaming_distribution(  # noqa: F841
-                    id, config_overrides=config_overrides
+                    id=id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -6874,7 +6878,7 @@ class AsyncCloudFrontClient:
         _token = marker
         while True:
             _response = await self.list_distributions_by_connection_function(
-                connection_function_identifier,
+                connection_function_identifier=connection_function_identifier,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -6967,7 +6971,7 @@ class AsyncCloudFrontClient:
         _token = marker
         while True:
             _response = await self.list_distributions_by_connection_mode(
-                connection_mode,
+                connection_mode=connection_mode,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -7359,7 +7363,7 @@ class AsyncCloudFrontClient:
         _token = marker
         while True:
             _response = await self.list_distributions_by_trust_store(
-                trust_store_identifier,
+                trust_store_identifier=trust_store_identifier,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -7742,8 +7746,8 @@ class AsyncCloudFrontClient:
         _token = marker
         while True:
             _response = await self.list_domain_conflicts(
-                domain,
-                domain_control_validation_resource,
+                domain=domain,
+                domain_control_validation_resource=domain_control_validation_resource,
                 config_overrides=config_overrides,
                 max_items=max_items,
                 marker=_token,
@@ -7980,7 +7984,7 @@ class AsyncCloudFrontClient:
         _token = marker
         while True:
             _response = await self.list_invalidations(
-                distribution_id,
+                distribution_id=distribution_id,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
@@ -8062,7 +8066,7 @@ class AsyncCloudFrontClient:
         _token = marker
         while True:
             _response = await self.list_invalidations_for_distribution_tenant(
-                id,
+                id=id,
                 config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,

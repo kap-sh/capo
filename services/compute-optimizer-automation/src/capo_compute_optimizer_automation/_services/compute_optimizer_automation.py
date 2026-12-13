@@ -1147,7 +1147,7 @@ class ComputeOptimizerAutomationClient:
         _token = next_token
         while True:
             _response = self.list_automation_event_steps(
-                event_id,
+                event_id=event_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1393,8 +1393,8 @@ class ComputeOptimizerAutomationClient:
         _token = next_token
         while True:
             _response = self.list_automation_rule_preview(
-                rule_type,
-                recommended_action_types,
+                rule_type=rule_type,
+                recommended_action_types=recommended_action_types,
                 config_overrides=config_overrides,
                 organization_scope=organization_scope,
                 criteria=criteria,
@@ -1515,8 +1515,8 @@ class ComputeOptimizerAutomationClient:
         _token = next_token
         while True:
             _response = self.list_automation_rule_preview_summaries(
-                rule_type,
-                recommended_action_types,
+                rule_type=rule_type,
+                recommended_action_types=recommended_action_types,
                 config_overrides=config_overrides,
                 organization_scope=organization_scope,
                 criteria=criteria,

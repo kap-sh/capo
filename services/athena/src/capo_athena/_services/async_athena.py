@@ -2081,7 +2081,7 @@ class AsyncAthenaClient:
         _token = next_token
         while True:
             _response = await self.get_query_results(
-                query_execution_id,
+                query_execution_id=query_execution_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2794,7 +2794,7 @@ class AsyncAthenaClient:
         _token = next_token
         while True:
             _response = await self.list_calculation_executions(
-                session_id,
+                session_id=session_id,
                 config_overrides=config_overrides,
                 state_filter=state_filter,
                 max_results=max_results,
@@ -2966,7 +2966,7 @@ class AsyncAthenaClient:
         _token = next_token
         while True:
             _response = await self.list_databases(
-                catalog_name,
+                catalog_name=catalog_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3225,7 +3225,7 @@ class AsyncAthenaClient:
         _token = next_token
         while True:
             _response = await self.list_executors(
-                session_id,
+                session_id=session_id,
                 config_overrides=config_overrides,
                 executor_state_filter=executor_state_filter,
                 max_results=max_results,
@@ -3514,7 +3514,7 @@ class AsyncAthenaClient:
         _token = next_token
         while True:
             _response = await self.list_prepared_statements(
-                work_group,
+                work_group=work_group,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3686,7 +3686,7 @@ class AsyncAthenaClient:
         _token = next_token
         while True:
             _response = await self.list_sessions(
-                work_group,
+                work_group=work_group,
                 config_overrides=config_overrides,
                 state_filter=state_filter,
                 max_results=max_results,
@@ -3874,8 +3874,8 @@ class AsyncAthenaClient:
         _token = next_token
         while True:
             _response = await self.list_table_metadata(
-                catalog_name,
-                database_name,
+                catalog_name=catalog_name,
+                database_name=database_name,
                 config_overrides=config_overrides,
                 expression=expression,
                 next_token=_token,
@@ -3958,7 +3958,7 @@ class AsyncAthenaClient:
         _token = next_token
         while True:
             _response = await self.list_tags_for_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

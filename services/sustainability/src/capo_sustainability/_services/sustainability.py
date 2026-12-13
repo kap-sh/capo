@@ -287,7 +287,7 @@ class SustainabilityClient:
         _token = next_token
         while True:
             _response = self.get_estimated_carbon_emissions(
-                time_period,
+                time_period=time_period,
                 config_overrides=config_overrides,
                 group_by=group_by,
                 filter_by=filter_by,
@@ -386,8 +386,8 @@ class SustainabilityClient:
         _token = next_token
         while True:
             _response = self.get_estimated_carbon_emissions_dimension_values(
-                time_period,
-                dimensions,
+                time_period=time_period,
+                dimensions=dimensions,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -512,7 +512,7 @@ class SustainabilityClient:
         _token = next_token
         while True:
             _response = self.get_estimated_water_allocation(
-                time_period,
+                time_period=time_period,
                 config_overrides=config_overrides,
                 group_by=group_by,
                 filter_by=filter_by,
@@ -610,8 +610,8 @@ class SustainabilityClient:
         _token = next_token
         while True:
             _response = self.get_estimated_water_allocation_dimension_values(
-                time_period,
-                dimensions,
+                time_period=time_period,
+                dimensions=dimensions,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

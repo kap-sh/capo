@@ -444,7 +444,7 @@ class AsyncrbinClient:
         _token = next_token
         while True:
             _response = await self.list_rules(
-                resource_type,
+                resource_type=resource_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

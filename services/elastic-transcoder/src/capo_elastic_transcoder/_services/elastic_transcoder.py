@@ -691,7 +691,7 @@ class ElasticTranscoderClient:
         _token = page_token
         while True:
             _response = self.list_jobs_by_pipeline(
-                pipeline_id,
+                pipeline_id=pipeline_id,
                 config_overrides=config_overrides,
                 ascending=ascending,
                 page_token=_token,
@@ -772,7 +772,7 @@ class ElasticTranscoderClient:
         _token = page_token
         while True:
             _response = self.list_jobs_by_status(
-                status,
+                status=status,
                 config_overrides=config_overrides,
                 ascending=ascending,
                 page_token=_token,
@@ -1006,7 +1006,7 @@ class ElasticTranscoderClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.read_job(  # noqa: F841
-                    id, config_overrides=config_overrides
+                    id=id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e

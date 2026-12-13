@@ -502,7 +502,7 @@ class InterconnectClient:
         _token = next_token
         while True:
             _response = self.list_attach_points(
-                environment_id,
+                environment_id=environment_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1029,7 +1029,7 @@ class InterconnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_connection(  # noqa: F841
-                    identifier, config_overrides=config_overrides
+                    identifier=identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -1092,7 +1092,7 @@ class InterconnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_connection(  # noqa: F841
-                    identifier, config_overrides=config_overrides
+                    identifier=identifier, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e

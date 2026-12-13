@@ -450,8 +450,8 @@ class MarketplaceCatalogClient:
         _token = next_token
         while True:
             _response = self.describe_assessment(
-                catalog,
-                assessment_identifier,
+                catalog=catalog,
+                assessment_identifier=assessment_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -724,7 +724,7 @@ class MarketplaceCatalogClient:
         _token = next_token
         while True:
             _response = self.list_assessments(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 framework_id=framework_id,
                 assessment_target_filter=assessment_target_filter,
@@ -829,7 +829,7 @@ class MarketplaceCatalogClient:
         _token = next_token
         while True:
             _response = self.list_change_sets(
-                catalog,
+                catalog=catalog,
                 config_overrides=config_overrides,
                 filter_list=filter_list,
                 sort=sort,
@@ -965,8 +965,8 @@ class MarketplaceCatalogClient:
         _token = next_token
         while True:
             _response = self.list_entities(
-                catalog,
-                entity_type,
+                catalog=catalog,
+                entity_type=entity_type,
                 config_overrides=config_overrides,
                 filter_list=filter_list,
                 sort=sort,

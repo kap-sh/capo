@@ -1543,7 +1543,7 @@ class finspacedataClient:
         _token = next_token
         while True:
             _response = self.list_changesets(
-                dataset_id,
+                dataset_id=dataset_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1725,7 +1725,7 @@ class finspacedataClient:
         _token = next_token
         while True:
             _response = self.list_data_views(
-                dataset_id,
+                dataset_id=dataset_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1814,7 +1814,7 @@ class finspacedataClient:
         _token = next_token
         while True:
             _response = self.list_permission_groups(
-                max_results,
+                max_results=max_results,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -1970,7 +1970,7 @@ class finspacedataClient:
         _token = next_token
         while True:
             _response = self.list_users(
-                max_results,
+                max_results=max_results,
                 config_overrides=config_overrides,
                 next_token=_token,
             )

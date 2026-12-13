@@ -1938,7 +1938,7 @@ class CloudTrailClient:
         _token = next_token
         while True:
             _response = self.get_query_results(
-                query_id,
+                query_id=query_id,
                 config_overrides=config_overrides,
                 event_data_store=event_data_store,
                 next_token=_token,
@@ -2399,7 +2399,7 @@ class CloudTrailClient:
         _token = next_token
         while True:
             _response = self.list_import_failures(
-                import_id,
+                import_id=import_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2612,8 +2612,8 @@ class CloudTrailClient:
         _token = next_token
         while True:
             _response = self.list_insights_data(
-                insight_source,
-                data_type,
+                insight_source=insight_source,
+                data_type=data_type,
                 config_overrides=config_overrides,
                 dimensions=dimensions,
                 start_time=start_time,
@@ -2750,9 +2750,9 @@ class CloudTrailClient:
         _token = next_token
         while True:
             _response = self.list_insights_metric_data(
-                event_source,
-                event_name,
-                insight_type,
+                event_source=event_source,
+                event_name=event_name,
+                insight_type=insight_type,
                 config_overrides=config_overrides,
                 trail_name=trail_name,
                 error_code=error_code,
@@ -2946,7 +2946,7 @@ class CloudTrailClient:
         _token = next_token
         while True:
             _response = self.list_queries(
-                event_data_store,
+                event_data_store=event_data_store,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3030,7 +3030,7 @@ class CloudTrailClient:
         _token = next_token
         while True:
             _response = self.list_tags(
-                resource_id_list,
+                resource_id_list=resource_id_list,
                 config_overrides=config_overrides,
                 next_token=_token,
             )

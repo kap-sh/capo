@@ -5219,7 +5219,7 @@ class AsyncS3Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.head_bucket(  # noqa: F841
-                    bucket,
+                    bucket=bucket,
                     config_overrides=config_overrides,
                     expected_bucket_owner=expected_bucket_owner,
                 )
@@ -5268,7 +5268,7 @@ class AsyncS3Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.head_bucket(  # noqa: F841
-                    bucket,
+                    bucket=bucket,
                     config_overrides=config_overrides,
                     expected_bucket_owner=expected_bucket_owner,
                 )
@@ -5662,8 +5662,8 @@ class AsyncS3Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.head_object(  # noqa: F841
-                    bucket,
-                    key,
+                    bucket=bucket,
+                    key=key,
                     config_overrides=config_overrides,
                     if_match=if_match,
                     if_modified_since=if_modified_since,
@@ -5789,8 +5789,8 @@ class AsyncS3Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.head_object(  # noqa: F841
-                    bucket,
-                    key,
+                    bucket=bucket,
+                    key=key,
                     config_overrides=config_overrides,
                     if_match=if_match,
                     if_modified_since=if_modified_since,
@@ -6407,8 +6407,8 @@ class AsyncS3Client:
         _token = continuation_token
         while True:
             _response = await self.list_object_annotations(
-                bucket,
-                key,
+                bucket=bucket,
+                key=key,
                 config_overrides=config_overrides,
                 version_id=version_id,
                 max_annotation_results=max_annotation_results,
@@ -6625,7 +6625,7 @@ class AsyncS3Client:
         _token = continuation_token
         while True:
             _response = await self.list_objects_v2(
-                bucket,
+                bucket=bucket,
                 config_overrides=config_overrides,
                 delimiter=delimiter,
                 encoding_type=encoding_type,
@@ -6860,9 +6860,9 @@ class AsyncS3Client:
         _token = part_number_marker
         while True:
             _response = await self.list_parts(
-                bucket,
-                key,
-                upload_id,
+                bucket=bucket,
+                key=key,
+                upload_id=upload_id,
                 config_overrides=config_overrides,
                 max_parts=max_parts,
                 part_number_marker=_token,

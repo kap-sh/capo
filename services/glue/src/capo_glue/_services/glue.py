@@ -7412,8 +7412,8 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.describe_entity(
-                connection_name,
-                entity_name,
+                connection_name=connection_name,
+                entity_name=entity_name,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
                 next_token=_token,
@@ -7904,7 +7904,7 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.get_blueprint_runs(
-                blueprint_name,
+                blueprint_name=blueprint_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -8496,8 +8496,8 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.get_column_statistics_task_runs(
-                database_name,
-                table_name,
+                database_name=database_name,
+                table_name=table_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -10499,7 +10499,7 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.get_job_runs(
-                job_name,
+                job_name=job_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -10933,7 +10933,7 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.get_ml_task_runs(
-                transform_id,
+                transform_id=transform_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -11230,8 +11230,8 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.get_partition_indexes(
-                database_name,
-                table_name,
+                database_name=database_name,
+                table_name=table_name,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
                 next_token=_token,
@@ -11366,8 +11366,8 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.get_partitions(
-                database_name,
-                table_name,
+                database_name=database_name,
+                table_name=table_name,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
                 expression=expression,
@@ -12552,7 +12552,7 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.get_tables(
-                database_name,
+                database_name=database_name,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
                 expression=expression,
@@ -12727,8 +12727,8 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.get_table_versions(
-                database_name,
-                table_name,
+                database_name=database_name,
+                table_name=table_name,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
                 next_token=_token,
@@ -13105,10 +13105,10 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.get_unfiltered_partitions_metadata(
-                catalog_id,
-                database_name,
-                table_name,
-                supported_permission_types,
+                catalog_id=catalog_id,
+                database_name=database_name,
+                table_name=table_name,
+                supported_permission_types=supported_permission_types,
                 config_overrides=config_overrides,
                 region=region,
                 expression=expression,
@@ -13415,7 +13415,7 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.get_user_defined_functions(
-                pattern,
+                pattern=pattern,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
                 database_name=database_name,
@@ -13665,7 +13665,7 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.get_workflow_runs(
-                name,
+                name=name,
                 config_overrides=config_overrides,
                 include_graph=include_graph,
                 next_token=_token,
@@ -15299,7 +15299,7 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.list_glossary_terms(
-                glossary_identifier,
+                glossary_identifier=glossary_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -15510,8 +15510,8 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.list_iterable_forms(
-                asset_identifier,
-                iterable_form_name,
+                asset_identifier=asset_identifier,
+                iterable_form_name=iterable_form_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -15676,7 +15676,7 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.list_materialized_view_refresh_task_runs(
-                catalog_id,
+                catalog_id=catalog_id,
                 config_overrides=config_overrides,
                 database_name=database_name,
                 table_name=table_name,
@@ -16035,7 +16035,7 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.list_schema_versions(
-                schema_id,
+                schema_id=schema_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -16291,10 +16291,10 @@ class GlueClient:
         _token = next_token
         while True:
             _response = self.list_table_optimizer_runs(
-                catalog_id,
-                database_name,
-                table_name,
-                type,
+                catalog_id=catalog_id,
+                database_name=database_name,
+                table_name=table_name,
+                type=type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

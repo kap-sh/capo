@@ -1097,7 +1097,7 @@ class grafanaClient:
         _token = next_token
         while True:
             _response = self.list_permissions(
-                workspace_id,
+                workspace_id=workspace_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1348,7 +1348,7 @@ class grafanaClient:
         _token = next_token
         while True:
             _response = self.list_workspace_service_accounts(
-                workspace_id,
+                workspace_id=workspace_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1566,8 +1566,8 @@ class grafanaClient:
         _token = next_token
         while True:
             _response = self.list_workspace_service_account_tokens(
-                service_account_id,
-                workspace_id,
+                service_account_id=service_account_id,
+                workspace_id=workspace_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

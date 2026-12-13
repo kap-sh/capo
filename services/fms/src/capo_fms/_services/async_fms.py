@@ -1868,7 +1868,7 @@ class AsyncFMSClient:
         _token = next_token
         while True:
             _response = await self.list_apps_lists(
-                max_results,
+                max_results=max_results,
                 config_overrides=config_overrides,
                 default_lists=default_lists,
                 next_token=_token,
@@ -1965,7 +1965,7 @@ class AsyncFMSClient:
         _token = next_token
         while True:
             _response = await self.list_compliance_status(
-                policy_id,
+                policy_id=policy_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2310,7 +2310,7 @@ class AsyncFMSClient:
         _token = next_token
         while True:
             _response = await self.list_protocols_lists(
-                max_results,
+                max_results=max_results,
                 config_overrides=config_overrides,
                 default_lists=default_lists,
                 next_token=_token,
@@ -2600,8 +2600,8 @@ class AsyncFMSClient:
         _token = next_token
         while True:
             _response = await self.list_third_party_firewall_firewall_policies(
-                third_party_firewall,
-                max_results,
+                third_party_firewall=third_party_firewall,
+                max_results=max_results,
                 config_overrides=config_overrides,
                 next_token=_token,
             )

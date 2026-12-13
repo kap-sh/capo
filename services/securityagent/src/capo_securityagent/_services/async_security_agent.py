@@ -2587,9 +2587,9 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_actor_messages(
-                agent_space_id,
-                pentest_id,
-                actor_identifier,
+                agent_space_id=agent_space_id,
+                pentest_id=pentest_id,
+                actor_identifier=actor_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2671,7 +2671,7 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_artifacts(
-                agent_space_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2752,8 +2752,8 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_code_review_jobs_for_code_review(
-                code_review_id,
-                agent_space_id,
+                code_review_id=code_review_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2845,7 +2845,7 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_code_review_job_tasks(
-                agent_space_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 code_review_job_id=code_review_job_id,
@@ -2927,7 +2927,7 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_code_reviews(
-                agent_space_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3015,8 +3015,8 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_discovered_endpoints(
-                pentest_job_id,
-                agent_space_id,
+                pentest_job_id=pentest_job_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 prefix=prefix,
@@ -3137,7 +3137,7 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_findings(
-                agent_space_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 pentest_job_id=pentest_job_id,
@@ -3244,7 +3244,7 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_integrated_resources(
-                agent_space_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 integration_id=integration_id,
                 resource_type=resource_type,
@@ -3336,8 +3336,8 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_memberships(
-                application_id,
-                agent_space_id,
+                application_id=application_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 member_type=member_type,
                 max_results=max_results,
@@ -3426,8 +3426,8 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_pentest_jobs_for_pentest(
-                pentest_id,
-                agent_space_id,
+                pentest_id=pentest_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3520,7 +3520,7 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_pentest_job_tasks(
-                agent_space_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 pentest_job_id=pentest_job_id,
@@ -3600,7 +3600,7 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_pentests(
-                agent_space_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3682,7 +3682,7 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_security_requirements(
-                pack_id,
+                pack_id=pack_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3808,8 +3808,8 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_threat_model_jobs(
-                threat_model_id,
-                agent_space_id,
+                threat_model_id=threat_model_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3890,8 +3890,8 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_threat_model_job_tasks(
-                agent_space_id,
-                threat_model_job_id,
+                agent_space_id=agent_space_id,
+                threat_model_job_id=threat_model_job_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3968,7 +3968,7 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_threat_models(
-                agent_space_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4049,8 +4049,8 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_threats(
-                threat_job_id,
-                agent_space_id,
+                threat_job_id=threat_job_id,
+                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

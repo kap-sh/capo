@@ -886,8 +886,8 @@ class WisdomClient:
         _token = next_token
         while True:
             _response = self.query_assistant(
-                assistant_id,
-                query_text,
+                assistant_id=assistant_id,
+                query_text=query_text,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -970,8 +970,8 @@ class WisdomClient:
         _token = next_token
         while True:
             _response = self.search_sessions(
-                assistant_id,
-                search_expression,
+                assistant_id=assistant_id,
+                search_expression=search_expression,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1214,7 +1214,7 @@ class WisdomClient:
         _token = next_token
         while True:
             _response = self.list_assistant_associations(
-                assistant_id,
+                assistant_id=assistant_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1775,7 +1775,7 @@ class WisdomClient:
         _token = next_token
         while True:
             _response = self.list_import_jobs(
-                knowledge_base_id,
+                knowledge_base_id=knowledge_base_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1905,8 +1905,8 @@ class WisdomClient:
         _token = next_token
         while True:
             _response = self.search_content(
-                knowledge_base_id,
-                search_expression,
+                knowledge_base_id=knowledge_base_id,
+                search_expression=search_expression,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2028,8 +2028,8 @@ class WisdomClient:
         _token = next_token
         while True:
             _response = self.search_quick_responses(
-                knowledge_base_id,
-                search_expression,
+                knowledge_base_id=knowledge_base_id,
+                search_expression=search_expression,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2584,7 +2584,7 @@ class WisdomClient:
         _token = next_token
         while True:
             _response = self.list_contents(
-                knowledge_base_id,
+                knowledge_base_id=knowledge_base_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3093,7 +3093,7 @@ class WisdomClient:
         _token = next_token
         while True:
             _response = self.list_quick_responses(
-                knowledge_base_id,
+                knowledge_base_id=knowledge_base_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

@@ -1323,7 +1323,7 @@ class AsyncPanoramaClient:
         _token = next_token
         while True:
             _response = await self.list_application_instance_dependencies(
-                application_instance_id,
+                application_instance_id=application_instance_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1400,7 +1400,7 @@ class AsyncPanoramaClient:
         _token = next_token
         while True:
             _response = await self.list_application_instance_node_instances(
-                application_instance_id,
+                application_instance_id=application_instance_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

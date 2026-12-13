@@ -987,7 +987,7 @@ class ChimeSDKMeetingsClient:
         _token = next_token
         while True:
             _response = self.list_attendees(
-                meeting_id,
+                meeting_id=meeting_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

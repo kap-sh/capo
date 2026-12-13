@@ -3984,7 +3984,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_connections(
-                global_network_id,
+                global_network_id=global_network_id,
                 config_overrides=config_overrides,
                 connection_ids=connection_ids,
                 device_id=device_id,
@@ -4130,7 +4130,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_connect_peer_associations(
-                global_network_id,
+                global_network_id=global_network_id,
                 config_overrides=config_overrides,
                 connect_peer_ids=connect_peer_ids,
                 max_results=max_results,
@@ -4419,8 +4419,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_core_network_change_events(
-                core_network_id,
-                policy_version_id,
+                core_network_id=core_network_id,
+                policy_version_id=policy_version_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4509,8 +4509,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_core_network_change_set(
-                core_network_id,
-                policy_version_id,
+                core_network_id=core_network_id,
+                policy_version_id=policy_version_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4664,7 +4664,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_customer_gateway_associations(
-                global_network_id,
+                global_network_id=global_network_id,
                 config_overrides=config_overrides,
                 customer_gateway_arns=customer_gateway_arns,
                 max_results=max_results,
@@ -4774,7 +4774,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_devices(
-                global_network_id,
+                global_network_id=global_network_id,
                 config_overrides=config_overrides,
                 device_ids=device_ids,
                 site_id=site_id,
@@ -4920,7 +4920,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_link_associations(
-                global_network_id,
+                global_network_id=global_network_id,
                 config_overrides=config_overrides,
                 device_id=device_id,
                 link_id=link_id,
@@ -5035,7 +5035,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_links(
-                global_network_id,
+                global_network_id=global_network_id,
                 config_overrides=config_overrides,
                 link_ids=link_ids,
                 site_id=site_id,
@@ -5132,7 +5132,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_network_resource_counts(
-                global_network_id,
+                global_network_id=global_network_id,
                 config_overrides=config_overrides,
                 resource_type=resource_type,
                 max_results=max_results,
@@ -5272,7 +5272,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_network_resource_relationships(
-                global_network_id,
+                global_network_id=global_network_id,
                 config_overrides=config_overrides,
                 core_network_id=core_network_id,
                 registered_gateway_arn=registered_gateway_arn,
@@ -5417,7 +5417,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_network_resources(
-                global_network_id,
+                global_network_id=global_network_id,
                 config_overrides=config_overrides,
                 core_network_id=core_network_id,
                 registered_gateway_arn=registered_gateway_arn,
@@ -5586,8 +5586,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_network_routes(
-                global_network_id,
-                route_table_identifier,
+                global_network_id=global_network_id,
+                route_table_identifier=route_table_identifier,
                 config_overrides=config_overrides,
                 exact_cidr_matches=exact_cidr_matches,
                 longest_prefix_matches=longest_prefix_matches,
@@ -5788,7 +5788,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_network_telemetry(
-                global_network_id,
+                global_network_id=global_network_id,
                 config_overrides=config_overrides,
                 core_network_id=core_network_id,
                 registered_gateway_arn=registered_gateway_arn,
@@ -5993,7 +5993,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_sites(
-                global_network_id,
+                global_network_id=global_network_id,
                 config_overrides=config_overrides,
                 site_ids=site_ids,
                 max_results=max_results,
@@ -6266,8 +6266,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_sse_connect_routes(
-                sse_connect_id,
-                region_name,
+                sse_connect_id=sse_connect_id,
+                region_name=region_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6422,7 +6422,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_transit_gateway_connect_peer_associations(
-                global_network_id,
+                global_network_id=global_network_id,
                 config_overrides=config_overrides,
                 transit_gateway_connect_peer_arns=transit_gateway_connect_peer_arns,
                 max_results=max_results,
@@ -6568,7 +6568,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_transit_gateway_registrations(
-                global_network_id,
+                global_network_id=global_network_id,
                 config_overrides=config_overrides,
                 transit_gateway_arns=transit_gateway_arns,
                 max_results=max_results,
@@ -6869,7 +6869,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_attachment_routing_policy_associations(
-                core_network_id,
+                core_network_id=core_network_id,
                 config_overrides=config_overrides,
                 attachment_id=attachment_id,
                 max_results=max_results,
@@ -7179,8 +7179,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_context_changes(
-                context_store_id,
-                from_version_id,
+                context_store_id=context_store_id,
+                from_version_id=from_version_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7265,7 +7265,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_contexts(
-                context_store_id,
+                context_store_id=context_store_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7350,7 +7350,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_context_store_associations(
-                context_store_id,
+                context_store_id=context_store_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7645,9 +7645,9 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_core_network_dry_run_routes(
-                core_network_id,
-                edge_location,
-                policy_version_id,
+                core_network_id=core_network_id,
+                edge_location=edge_location,
+                policy_version_id=policy_version_id,
                 config_overrides=config_overrides,
                 segment_name=segment_name,
                 network_function_group_name=network_function_group_name,
@@ -7744,7 +7744,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_core_network_policy_versions(
-                core_network_id,
+                core_network_id=core_network_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7838,7 +7838,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_core_network_prefix_list_associations(
-                core_network_id,
+                core_network_id=core_network_id,
                 config_overrides=config_overrides,
                 prefix_list_arn=prefix_list_arn,
                 max_results=max_results,
@@ -8013,9 +8013,9 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_core_network_routing_information(
-                core_network_id,
-                segment_name,
-                edge_location,
+                core_network_id=core_network_id,
+                segment_name=segment_name,
+                edge_location=edge_location,
                 config_overrides=config_overrides,
                 next_hop_filters=next_hop_filters,
                 exact_prefix_matches=exact_prefix_matches,
@@ -8203,7 +8203,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_network_scope_principals(
-                network_scope_id,
+                network_scope_id=network_scope_id,
                 config_overrides=config_overrides,
                 principals=principals,
                 max_results=max_results,
@@ -8725,7 +8725,7 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_sse_regions(
-                sse_vendor,
+                sse_vendor=sse_vendor,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

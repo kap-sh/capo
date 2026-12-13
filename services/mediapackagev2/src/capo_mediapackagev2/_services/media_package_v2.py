@@ -1130,7 +1130,7 @@ class MediaPackageV2Client:
         _token = next_token
         while True:
             _response = self.list_channels(
-                channel_group_name,
+                channel_group_name=channel_group_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1853,8 +1853,8 @@ class MediaPackageV2Client:
         _token = next_token
         while True:
             _response = self.list_origin_endpoints(
-                channel_group_name,
-                channel_name,
+                channel_group_name=channel_group_name,
+                channel_name=channel_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2307,10 +2307,10 @@ class MediaPackageV2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_harvest_job(  # noqa: F841
-                    channel_group_name,
-                    channel_name,
-                    origin_endpoint_name,
-                    harvest_job_name,
+                    channel_group_name=channel_group_name,
+                    channel_name=channel_name,
+                    origin_endpoint_name=origin_endpoint_name,
+                    harvest_job_name=harvest_job_name,
                     config_overrides=config_overrides,
                 )
             except ServiceError as e:
@@ -2537,7 +2537,7 @@ class MediaPackageV2Client:
         _token = next_token
         while True:
             _response = self.list_harvest_jobs(
-                channel_group_name,
+                channel_group_name=channel_group_name,
                 config_overrides=config_overrides,
                 channel_name=channel_name,
                 origin_endpoint_name=origin_endpoint_name,

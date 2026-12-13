@@ -2695,7 +2695,7 @@ class AsyncOpenSearchClient:
         _token = next_token
         while True:
             _response = await self.describe_domain_auto_tunes(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4477,7 +4477,7 @@ class AsyncOpenSearchClient:
         _token = next_token
         while True:
             _response = await self.get_package_version_history(
-                package_id,
+                package_id=package_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4557,7 +4557,7 @@ class AsyncOpenSearchClient:
         _token = next_token
         while True:
             _response = await self.get_upgrade_history(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5009,7 +5009,7 @@ class AsyncOpenSearchClient:
         _token = next_token
         while True:
             _response = await self.list_domain_maintenances(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 action=action,
                 status=status,
@@ -5138,7 +5138,7 @@ class AsyncOpenSearchClient:
         _token = next_token
         while True:
             _response = await self.list_domains_for_package(
-                package_id,
+                package_id=package_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5225,7 +5225,7 @@ class AsyncOpenSearchClient:
         _token = next_token
         while True:
             _response = await self.list_ingestion_jobs(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5312,7 +5312,7 @@ class AsyncOpenSearchClient:
         _token = next_token
         while True:
             _response = await self.list_ingestion_streams(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5485,7 +5485,7 @@ class AsyncOpenSearchClient:
         _token = next_token
         while True:
             _response = await self.list_instance_type_details(
-                engine_version,
+                engine_version=engine_version,
                 config_overrides=config_overrides,
                 domain_name=domain_name,
                 max_results=max_results,
@@ -5629,7 +5629,7 @@ class AsyncOpenSearchClient:
         _token = next_token
         while True:
             _response = await self.list_packages_for_domain(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5709,7 +5709,7 @@ class AsyncOpenSearchClient:
         _token = next_token
         while True:
             _response = await self.list_scheduled_actions(
-                domain_name,
+                domain_name=domain_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

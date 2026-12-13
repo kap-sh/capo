@@ -2611,8 +2611,8 @@ class DeviceFarmClient:
         _token = next_token
         while True:
             _response = self.list_artifacts(
-                arn,
-                type,
+                arn=arn,
+                type=type,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -2757,7 +2757,7 @@ class DeviceFarmClient:
         _token = next_token
         while True:
             _response = self.list_device_pools(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 type=type,
                 next_token=_token,
@@ -2995,7 +2995,7 @@ class DeviceFarmClient:
         _token = next_token
         while True:
             _response = self.list_jobs(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -3495,7 +3495,7 @@ class DeviceFarmClient:
         _token = next_token
         while True:
             _response = self.list_runs(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -3579,7 +3579,7 @@ class DeviceFarmClient:
         _token = next_token
         while True:
             _response = self.list_samples(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -3663,7 +3663,7 @@ class DeviceFarmClient:
         _token = next_token
         while True:
             _response = self.list_suites(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -3866,7 +3866,7 @@ class DeviceFarmClient:
         _token = next_token
         while True:
             _response = self.list_test_grid_session_actions(
-                session_arn,
+                session_arn=session_arn,
                 config_overrides=config_overrides,
                 max_result=max_result,
                 next_token=_token,
@@ -3968,7 +3968,7 @@ class DeviceFarmClient:
         _token = next_token
         while True:
             _response = self.list_test_grid_session_artifacts(
-                session_arn,
+                session_arn=session_arn,
                 config_overrides=config_overrides,
                 type=type,
                 max_result=max_result,
@@ -4087,7 +4087,7 @@ class DeviceFarmClient:
         _token = next_token
         while True:
             _response = self.list_test_grid_sessions(
-                project_arn,
+                project_arn=project_arn,
                 config_overrides=config_overrides,
                 status=status,
                 creation_time_after=creation_time_after,
@@ -4175,7 +4175,7 @@ class DeviceFarmClient:
         _token = next_token
         while True:
             _response = self.list_tests(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -4259,7 +4259,7 @@ class DeviceFarmClient:
         _token = next_token
         while True:
             _response = self.list_unique_problems(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -4356,7 +4356,7 @@ class DeviceFarmClient:
         _token = next_token
         while True:
             _response = self.list_uploads(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 type=type,
                 next_token=_token,

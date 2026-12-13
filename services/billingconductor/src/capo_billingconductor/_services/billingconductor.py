@@ -398,7 +398,7 @@ class billingconductorClient:
         _token = next_token
         while True:
             _response = self.get_billing_group_cost_report(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 billing_period_range=billing_period_range,
                 group_by=group_by,
@@ -1924,7 +1924,7 @@ class billingconductorClient:
         _token = next_token
         while True:
             _response = self.list_custom_line_item_versions(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2029,7 +2029,7 @@ class billingconductorClient:
         _token = next_token
         while True:
             _response = self.list_resources_associated_to_custom_line_item(
-                arn,
+                arn=arn,
                 config_overrides=config_overrides,
                 billing_period=billing_period,
                 max_results=max_results,
@@ -2573,7 +2573,7 @@ class billingconductorClient:
         _token = next_token
         while True:
             _response = self.list_pricing_plans_associated_with_pricing_rule(
-                pricing_rule_arn,
+                pricing_rule_arn=pricing_rule_arn,
                 config_overrides=config_overrides,
                 billing_period=billing_period,
                 max_results=max_results,
@@ -3056,7 +3056,7 @@ class billingconductorClient:
         _token = next_token
         while True:
             _response = self.list_pricing_rules_associated_to_pricing_plan(
-                pricing_plan_arn,
+                pricing_plan_arn=pricing_plan_arn,
                 config_overrides=config_overrides,
                 billing_period=billing_period,
                 max_results=max_results,

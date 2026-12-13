@@ -1239,7 +1239,7 @@ class AsyncAPIPortalClient:
         _token = next_token
         while True:
             _response = await self.list_managed_api_events(
-                managed_api_id,
+                managed_api_id=managed_api_id,
                 config_overrides=config_overrides,
                 started_after=started_after,
                 started_before=started_before,
@@ -2583,7 +2583,7 @@ class AsyncAPIPortalClient:
         _token = next_token
         while True:
             _response = await self.list_product_api_pages(
-                product_id,
+                product_id=product_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2895,7 +2895,7 @@ class AsyncAPIPortalClient:
         _token = next_token
         while True:
             _response = await self.list_product_pages(
-                product_id,
+                product_id=product_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

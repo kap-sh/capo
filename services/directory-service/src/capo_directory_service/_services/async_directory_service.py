@@ -2533,7 +2533,7 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_client_authentication_settings(
-                directory_id,
+                directory_id=directory_id,
                 config_overrides=config_overrides,
                 type=type,
                 next_token=_token,
@@ -2897,7 +2897,7 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_domain_controllers(
-                directory_id,
+                directory_id=directory_id,
                 config_overrides=config_overrides,
                 domain_controller_ids=domain_controller_ids,
                 next_token=_token,
@@ -3091,7 +3091,7 @@ class AsyncDirectoryServiceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_hybrid_ad_update(  # noqa: F841
-                    directory_id,
+                    directory_id=directory_id,
                     config_overrides=config_overrides,
                     update_type=update_type,
                     next_token=next_token,
@@ -3221,7 +3221,7 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_ldaps_settings(
-                directory_id,
+                directory_id=directory_id,
                 config_overrides=config_overrides,
                 type=type,
                 next_token=_token,
@@ -3326,7 +3326,7 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_regions(
-                directory_id,
+                directory_id=directory_id,
                 config_overrides=config_overrides,
                 region_name=region_name,
                 next_token=_token,
@@ -3519,7 +3519,7 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_shared_directories(
-                owner_directory_id,
+                owner_directory_id=owner_directory_id,
                 config_overrides=config_overrides,
                 shared_directory_ids=shared_directory_ids,
                 next_token=_token,
@@ -3864,8 +3864,8 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_update_directory(
-                directory_id,
-                update_type,
+                directory_id=directory_id,
+                update_type=update_type,
                 config_overrides=config_overrides,
                 region_name=region_name,
                 next_token=_token,
@@ -5045,7 +5045,7 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.list_certificates(
-                directory_id,
+                directory_id=directory_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 limit=limit,
@@ -5149,7 +5149,7 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.list_ip_routes(
-                directory_id,
+                directory_id=directory_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 limit=limit,
@@ -5353,7 +5353,7 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.list_schema_extensions(
-                directory_id,
+                directory_id=directory_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 limit=limit,
@@ -5457,7 +5457,7 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.list_tags_for_resource(
-                resource_id,
+                resource_id=resource_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 limit=limit,

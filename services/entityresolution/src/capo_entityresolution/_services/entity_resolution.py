@@ -1556,7 +1556,7 @@ class EntityResolutionClient:
         _token = next_token
         while True:
             _response = self.list_id_mapping_jobs(
-                workflow_name,
+                workflow_name=workflow_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1787,7 +1787,7 @@ class EntityResolutionClient:
         _token = next_token
         while True:
             _response = self.list_matching_jobs(
-                workflow_name,
+                workflow_name=workflow_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

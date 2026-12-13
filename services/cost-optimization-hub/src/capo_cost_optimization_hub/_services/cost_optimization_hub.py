@@ -358,8 +358,8 @@ class CostOptimizationHubClient:
         _token = next_token
         while True:
             _response = self.list_efficiency_metrics(
-                granularity,
-                time_period,
+                granularity=granularity,
+                time_period=time_period,
                 config_overrides=config_overrides,
                 group_by=group_by,
                 max_results=max_results,
@@ -648,7 +648,7 @@ class CostOptimizationHubClient:
         _token = next_token
         while True:
             _response = self.list_recommendation_summaries(
-                group_by,
+                group_by=group_by,
                 config_overrides=config_overrides,
                 filter=filter,
                 max_results=max_results,

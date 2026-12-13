@@ -1164,7 +1164,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.batch_get_asset_property_aggregates(
-                entries,
+                entries=entries,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1237,7 +1237,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.batch_get_asset_property_value(
-                entries,
+                entries=entries,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -1318,7 +1318,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.batch_get_asset_property_value_history(
-                entries,
+                entries=entries,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4170,7 +4170,7 @@ class IoTSiteWiseClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_asset(  # noqa: F841
-                    asset_id,
+                    asset_id=asset_id,
                     config_overrides=config_overrides,
                     exclude_properties=exclude_properties,
                 )
@@ -4232,7 +4232,7 @@ class IoTSiteWiseClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_asset(  # noqa: F841
-                    asset_id,
+                    asset_id=asset_id,
                     config_overrides=config_overrides,
                     exclude_properties=exclude_properties,
                 )
@@ -4396,7 +4396,7 @@ class IoTSiteWiseClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_asset_model(  # noqa: F841
-                    asset_model_id,
+                    asset_model_id=asset_model_id,
                     config_overrides=config_overrides,
                     exclude_properties=exclude_properties,
                     asset_model_version=asset_model_version,
@@ -4463,7 +4463,7 @@ class IoTSiteWiseClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_asset_model(  # noqa: F841
-                    asset_model_id,
+                    asset_model_id=asset_model_id,
                     config_overrides=config_overrides,
                     exclude_properties=exclude_properties,
                     asset_model_version=asset_model_version,
@@ -5421,9 +5421,9 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.describe_pipeline_execution(
-                workspace_name,
-                pipeline_name,
-                pipeline_execution_id,
+                workspace_name=workspace_name,
+                pipeline_name=pipeline_name,
+                pipeline_execution_id=pipeline_execution_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -5518,7 +5518,7 @@ class IoTSiteWiseClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_portal(  # noqa: F841
-                    portal_id, config_overrides=config_overrides
+                    portal_id=portal_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -5565,7 +5565,7 @@ class IoTSiteWiseClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_portal(  # noqa: F841
-                    portal_id, config_overrides=config_overrides
+                    portal_id=portal_id, config_overrides=config_overrides
                 )
             except ServiceError as e:
                 op_error = e
@@ -6248,7 +6248,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.execute_query(
-                query_statement,
+                query_statement=query_statement,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -6379,10 +6379,10 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.get_asset_property_aggregates(
-                aggregate_types,
-                resolution,
-                start_date,
-                end_date,
+                aggregate_types=aggregate_types,
+                resolution=resolution,
+                start_date=start_date,
+                end_date=end_date,
                 config_overrides=config_overrides,
                 asset_id=asset_id,
                 property_id=property_id,
@@ -6801,11 +6801,11 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.get_interpolated_asset_property_values(
-                start_time_in_seconds,
-                end_time_in_seconds,
-                quality,
-                interval_in_seconds,
-                type,
+                start_time_in_seconds=start_time_in_seconds,
+                end_time_in_seconds=end_time_in_seconds,
+                quality=quality,
+                interval_in_seconds=interval_in_seconds,
+                type=type,
                 config_overrides=config_overrides,
                 asset_id=asset_id,
                 property_id=property_id,
@@ -6904,8 +6904,8 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.get_query_results(
-                workspace_name,
-                query_id,
+                workspace_name=workspace_name,
+                query_id=query_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -6994,8 +6994,8 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.get_search_results(
-                search_id,
-                workspace_name,
+                search_id=search_id,
+                workspace_name=workspace_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -7292,8 +7292,8 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_actions(
-                target_resource_type,
-                target_resource_id,
+                target_resource_type=target_resource_type,
+                target_resource_id=target_resource_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -7459,7 +7459,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_asset_model_composite_models(
-                asset_model_id,
+                asset_model_id=asset_model_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -7558,7 +7558,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_asset_model_properties(
-                asset_model_id,
+                asset_model_id=asset_model_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -7743,7 +7743,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_asset_properties(
-                asset_id,
+                asset_id=asset_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -7828,8 +7828,8 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_asset_relationships(
-                asset_id,
-                traversal_type,
+                asset_id=asset_id,
+                traversal_type=traversal_type,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -8013,7 +8013,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_associated_assets(
-                asset_id,
+                asset_id=asset_id,
                 config_overrides=config_overrides,
                 hierarchy_id=hierarchy_id,
                 traversal_direction=traversal_direction,
@@ -8189,7 +8189,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_composition_relationships(
-                asset_model_id,
+                asset_model_id=asset_model_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -8268,7 +8268,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_computation_model_data_binding_usages(
-                data_binding_value_filter,
+                data_binding_value_filter=data_binding_value_filter,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -8348,7 +8348,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_computation_model_resolve_to_resources(
-                computation_model_id,
+                computation_model_id=computation_model_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -8512,7 +8512,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_dashboards(
-                project_id,
+                project_id=project_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -8596,8 +8596,8 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_dataset_data_segment_relationships(
-                dataset_id,
-                workspace_name,
+                dataset_id=dataset_id,
+                workspace_name=workspace_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -8686,8 +8686,8 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_dataset_data_segments(
-                dataset_id,
-                workspace_name,
+                dataset_id=dataset_id,
+                workspace_name=workspace_name,
                 config_overrides=config_overrides,
                 dataset_version=dataset_version,
                 max_results=max_results,
@@ -8786,7 +8786,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_dataset_export_jobs(
-                workspace_name,
+                workspace_name=workspace_name,
                 config_overrides=config_overrides,
                 filter=filter,
                 max_results=max_results,
@@ -8885,7 +8885,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_datasets(
-                source_type,
+                source_type=source_type,
                 config_overrides=config_overrides,
                 workspace_name=workspace_name,
                 dataset_type=dataset_type,
@@ -9017,7 +9017,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_enrichment_jobs(
-                workspace_name,
+                workspace_name=workspace_name,
                 config_overrides=config_overrides,
                 dataset_id=dataset_id,
                 property_alias=property_alias,
@@ -9127,8 +9127,8 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_executions(
-                target_resource_type,
-                target_resource_id,
+                target_resource_type=target_resource_type,
+                target_resource_id=target_resource_id,
                 config_overrides=config_overrides,
                 resolve_to_resource_type=resolve_to_resource_type,
                 resolve_to_resource_id=resolve_to_resource_id,
@@ -9284,7 +9284,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_interface_relationships(
-                interface_asset_model_id,
+                interface_asset_model_id=interface_asset_model_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -9410,8 +9410,8 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_pipeline_executions(
-                workspace_name,
-                pipeline_name,
+                workspace_name=workspace_name,
+                pipeline_name=pipeline_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -9505,7 +9505,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_pipelines(
-                workspace_name,
+                workspace_name=workspace_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -9659,7 +9659,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_project_assets(
-                project_id,
+                project_id=project_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -9738,7 +9738,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_projects(
-                portal_id,
+                portal_id=portal_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -9832,7 +9832,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_queries(
-                workspace_name,
+                workspace_name=workspace_name,
                 config_overrides=config_overrides,
                 filter=filter,
                 max_results=max_results,
@@ -9937,7 +9937,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_searches(
-                workspace_name,
+                workspace_name=workspace_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -10078,7 +10078,7 @@ class IoTSiteWiseClient:
         _token = next_token
         while True:
             _response = self.list_tasks(
-                workspace_name,
+                workspace_name=workspace_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

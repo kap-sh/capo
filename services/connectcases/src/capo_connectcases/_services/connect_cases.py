@@ -615,9 +615,9 @@ class ConnectCasesClient:
         _token = next_token
         while True:
             _response = self.get_case(
-                case_id,
-                domain_id,
-                fields,
+                case_id=case_id,
+                domain_id=domain_id,
+                fields=fields,
                 config_overrides=config_overrides,
                 next_token=_token,
             )
@@ -830,8 +830,8 @@ class ConnectCasesClient:
         _token = next_token
         while True:
             _response = self.get_case_audit_events(
-                case_id,
-                domain_id,
+                case_id=case_id,
+                domain_id=domain_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1214,8 +1214,8 @@ class ConnectCasesClient:
         _token = next_token
         while True:
             _response = self.list_cases_for_contact(
-                domain_id,
-                contact_arn,
+                domain_id=domain_id,
+                contact_arn=contact_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1318,7 +1318,7 @@ class ConnectCasesClient:
         _token = next_token
         while True:
             _response = self.search_cases(
-                domain_id,
+                domain_id=domain_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1668,8 +1668,8 @@ class ConnectCasesClient:
         _token = next_token
         while True:
             _response = self.search_related_items(
-                domain_id,
-                case_id,
+                domain_id=domain_id,
+                case_id=case_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1936,7 +1936,7 @@ class ConnectCasesClient:
         _token = next_token
         while True:
             _response = self.list_case_rules(
-                domain_id,
+                domain_id=domain_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2435,7 +2435,7 @@ class ConnectCasesClient:
         _token = next_token
         while True:
             _response = self.search_all_related_items(
-                domain_id,
+                domain_id=domain_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2710,7 +2710,7 @@ class ConnectCasesClient:
         _token = next_token
         while True:
             _response = self.list_fields(
-                domain_id,
+                domain_id=domain_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2854,8 +2854,8 @@ class ConnectCasesClient:
         _token = next_token
         while True:
             _response = self.list_field_options(
-                domain_id,
-                field_id,
+                domain_id=domain_id,
+                field_id=field_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3213,7 +3213,7 @@ class ConnectCasesClient:
         _token = next_token
         while True:
             _response = self.list_layouts(
-                domain_id,
+                domain_id=domain_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3590,7 +3590,7 @@ class ConnectCasesClient:
         _token = next_token
         while True:
             _response = self.list_templates(
-                domain_id,
+                domain_id=domain_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

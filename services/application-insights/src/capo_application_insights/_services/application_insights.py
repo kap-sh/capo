@@ -1564,7 +1564,7 @@ class ApplicationInsightsClient:
         _token = next_token
         while True:
             _response = self.list_components(
-                resource_group_name,
+                resource_group_name=resource_group_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -1815,7 +1815,7 @@ class ApplicationInsightsClient:
         _token = next_token
         while True:
             _response = self.list_log_patterns(
-                resource_group_name,
+                resource_group_name=resource_group_name,
                 config_overrides=config_overrides,
                 pattern_set_name=pattern_set_name,
                 max_results=max_results,
@@ -1922,7 +1922,7 @@ class ApplicationInsightsClient:
         _token = next_token
         while True:
             _response = self.list_log_pattern_sets(
-                resource_group_name,
+                resource_group_name=resource_group_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -2237,8 +2237,8 @@ class ApplicationInsightsClient:
         _token = next_token
         while True:
             _response = self.list_workloads(
-                resource_group_name,
-                component_name,
+                resource_group_name=resource_group_name,
+                component_name=component_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

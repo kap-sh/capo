@@ -2984,7 +2984,7 @@ class AsyncRoute53ResolverClient:
         _token = next_token
         while True:
             _response = await self.list_firewall_domains(
-                firewall_domain_list_id,
+                firewall_domain_list_id=firewall_domain_list_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3097,7 +3097,7 @@ class AsyncRoute53ResolverClient:
         _token = next_token
         while True:
             _response = await self.list_firewall_rule_domains(
-                firewall_rule_group_id,
+                firewall_rule_group_id=firewall_rule_group_id,
                 config_overrides=config_overrides,
                 firewall_threat_protection_id=firewall_threat_protection_id,
                 firewall_domain_list_id=firewall_domain_list_id,
@@ -3386,7 +3386,7 @@ class AsyncRoute53ResolverClient:
         _token = next_token
         while True:
             _response = await self.list_firewall_rules(
-                firewall_rule_group_id,
+                firewall_rule_group_id=firewall_rule_group_id,
                 config_overrides=config_overrides,
                 priority=priority,
                 action=action,
@@ -3823,7 +3823,7 @@ class AsyncRoute53ResolverClient:
         _token = next_token
         while True:
             _response = await self.list_resolver_endpoint_ip_addresses(
-                resolver_endpoint_id,
+                resolver_endpoint_id=resolver_endpoint_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -4372,7 +4372,7 @@ class AsyncRoute53ResolverClient:
         _token = next_token
         while True:
             _response = await self.list_tags_for_resource(
-                resource_arn,
+                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

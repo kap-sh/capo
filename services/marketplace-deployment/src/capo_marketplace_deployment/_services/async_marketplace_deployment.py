@@ -373,9 +373,9 @@ class AsyncMarketplaceDeploymentClient:
         _token = next_token
         while True:
             _response = await self.list_deployment_configuration_jobs(
-                catalog,
-                product_id,
-                delivery_option_type,
+                catalog=catalog,
+                product_id=product_id,
+                delivery_option_type=delivery_option_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,

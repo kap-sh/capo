@@ -1760,7 +1760,7 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.get_change_logs(
-                assessment_id,
+                assessment_id=assessment_id,
                 config_overrides=config_overrides,
                 control_set_id=control_set_id,
                 control_id=control_id,
@@ -2042,9 +2042,9 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.get_evidence_by_evidence_folder(
-                assessment_id,
-                control_set_id,
-                evidence_folder_id,
+                assessment_id=assessment_id,
+                control_set_id=control_set_id,
+                evidence_folder_id=evidence_folder_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2236,7 +2236,7 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.get_evidence_folders_by_assessment(
-                assessment_id,
+                assessment_id=assessment_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2322,9 +2322,9 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.get_evidence_folders_by_assessment_control(
-                assessment_id,
-                control_set_id,
-                control_id,
+                assessment_id=assessment_id,
+                control_set_id=control_set_id,
+                control_id=control_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2628,8 +2628,8 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.list_assessment_control_insights_by_control_domain(
-                control_domain_id,
-                assessment_id,
+                control_domain_id=control_domain_id,
+                assessment_id=assessment_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2716,7 +2716,7 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.list_assessment_frameworks(
-                framework_type,
+                framework_type=framework_type,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2805,7 +2805,7 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.list_assessment_framework_share_requests(
-                request_type,
+                request_type=request_type,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3127,7 +3127,7 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.list_control_domain_insights_by_assessment(
-                assessment_id,
+                assessment_id=assessment_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3205,7 +3205,7 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.list_control_insights_by_control_domain(
-                control_domain_id,
+                control_domain_id=control_domain_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3293,7 +3293,7 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.list_controls(
-                control_type,
+                control_type=control_type,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -3371,7 +3371,7 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.list_keywords_for_data_source(
-                source,
+                source=source,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

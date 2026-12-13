@@ -2269,9 +2269,9 @@ class AsyncInspector2Client:
         _token = next_token
         while True:
             _response = await self.get_cis_scan_result_details(
-                scan_arn,
-                target_resource_id,
-                account_id,
+                scan_arn=scan_arn,
+                target_resource_id=target_resource_id,
+                account_id=account_id,
                 config_overrides=config_overrides,
                 filter_criteria=filter_criteria,
                 sort_by=sort_by,
@@ -2359,7 +2359,7 @@ class AsyncInspector2Client:
         _token = next_token
         while True:
             _response = await self.get_clusters_for_image(
-                filter,
+                filter=filter,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -3239,7 +3239,7 @@ class AsyncInspector2Client:
         _token = next_token
         while True:
             _response = await self.list_cis_scan_results_aggregated_by_checks(
-                scan_arn,
+                scan_arn=scan_arn,
                 config_overrides=config_overrides,
                 filter_criteria=filter_criteria,
                 sort_by=sort_by,
@@ -3360,7 +3360,7 @@ class AsyncInspector2Client:
         _token = next_token
         while True:
             _response = await self.list_cis_scan_results_aggregated_by_target_resource(
-                scan_arn,
+                scan_arn=scan_arn,
                 config_overrides=config_overrides,
                 filter_criteria=filter_criteria,
                 sort_by=sort_by,
@@ -4556,7 +4556,7 @@ class AsyncInspector2Client:
         _token = next_token
         while True:
             _response = await self.list_finding_aggregations(
-                aggregation_type,
+                aggregation_type=aggregation_type,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -4832,8 +4832,8 @@ class AsyncInspector2Client:
         _token = next_token
         while True:
             _response = await self.list_on_demand_scans(
-                resource_id,
-                resource_type,
+                resource_id=resource_id,
+                resource_type=resource_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
@@ -5106,7 +5106,7 @@ class AsyncInspector2Client:
         _token = next_token
         while True:
             _response = await self.search_vulnerabilities(
-                filter_criteria,
+                filter_criteria=filter_criteria,
                 config_overrides=config_overrides,
                 next_token=_token,
             )

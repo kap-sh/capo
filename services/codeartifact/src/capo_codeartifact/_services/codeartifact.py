@@ -2108,9 +2108,9 @@ class codeartifactClient:
         _token = next_token
         while True:
             _response = self.list_allowed_repositories_for_group(
-                domain,
-                package_group,
-                origin_restriction_type,
+                domain=domain,
+                package_group=package_group,
+                origin_restriction_type=origin_restriction_type,
                 config_overrides=config_overrides,
                 domain_owner=domain_owner,
                 max_results=max_results,
@@ -2217,8 +2217,8 @@ class codeartifactClient:
         _token = next_token
         while True:
             _response = self.list_associated_packages(
-                domain,
-                package_group,
+                domain=domain,
+                package_group=package_group,
                 config_overrides=config_overrides,
                 domain_owner=domain_owner,
                 max_results=max_results,
@@ -2405,7 +2405,7 @@ class codeartifactClient:
         _token = next_token
         while True:
             _response = self.list_package_groups(
-                domain,
+                domain=domain,
                 config_overrides=config_overrides,
                 domain_owner=domain_owner,
                 max_results=max_results,
@@ -2542,8 +2542,8 @@ class codeartifactClient:
         _token = next_token
         while True:
             _response = self.list_packages(
-                domain,
-                repository,
+                domain=domain,
+                repository=repository,
                 config_overrides=config_overrides,
                 domain_owner=domain_owner,
                 format=format,
@@ -2668,11 +2668,11 @@ class codeartifactClient:
         _token = next_token
         while True:
             _response = self.list_package_version_assets(
-                domain,
-                repository,
-                format,
-                package,
-                package_version,
+                domain=domain,
+                repository=repository,
+                format=format,
+                package=package,
+                package_version=package_version,
                 config_overrides=config_overrides,
                 domain_owner=domain_owner,
                 namespace=namespace,
@@ -2895,10 +2895,10 @@ class codeartifactClient:
         _token = next_token
         while True:
             _response = self.list_package_versions(
-                domain,
-                repository,
-                format,
-                package,
+                domain=domain,
+                repository=repository,
+                format=format,
+                package=package,
                 config_overrides=config_overrides,
                 domain_owner=domain_owner,
                 namespace=namespace,
@@ -3107,7 +3107,7 @@ class codeartifactClient:
         _token = next_token
         while True:
             _response = self.list_repositories_in_domain(
-                domain,
+                domain=domain,
                 config_overrides=config_overrides,
                 domain_owner=domain_owner,
                 administrator_account=administrator_account,
@@ -3208,8 +3208,8 @@ class codeartifactClient:
         _token = next_token
         while True:
             _response = self.list_sub_package_groups(
-                domain,
-                package_group,
+                domain=domain,
+                package_group=package_group,
                 config_overrides=config_overrides,
                 domain_owner=domain_owner,
                 max_results=max_results,

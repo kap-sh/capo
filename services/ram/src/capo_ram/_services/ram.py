@@ -1191,7 +1191,7 @@ class RAMClient:
         _token = next_token
         while True:
             _response = self.get_resource_policies(
-                resource_arns,
+                resource_arns=resource_arns,
                 config_overrides=config_overrides,
                 principal=principal,
                 next_token=_token,
@@ -1301,7 +1301,7 @@ class RAMClient:
         _token = next_token
         while True:
             _response = self.get_resource_share_associations(
-                association_type,
+                association_type=association_type,
                 config_overrides=config_overrides,
                 resource_share_arns=resource_share_arns,
                 resource_arn=resource_arn,
@@ -1519,7 +1519,7 @@ class RAMClient:
         _token = next_token
         while True:
             _response = self.get_resource_shares(
-                resource_owner,
+                resource_owner=resource_owner,
                 config_overrides=config_overrides,
                 resource_share_arns=resource_share_arns,
                 resource_share_status=resource_share_status,
@@ -1617,7 +1617,7 @@ class RAMClient:
         _token = next_token
         while True:
             _response = self.list_pending_invitation_resources(
-                resource_share_invitation_arn,
+                resource_share_invitation_arn=resource_share_invitation_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1933,7 +1933,7 @@ class RAMClient:
         _token = next_token
         while True:
             _response = self.list_permission_versions(
-                permission_arn,
+                permission_arn=permission_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2041,7 +2041,7 @@ class RAMClient:
         _token = next_token
         while True:
             _response = self.list_principals(
-                resource_owner,
+                resource_owner=resource_owner,
                 config_overrides=config_overrides,
                 resource_arn=resource_arn,
                 principals=principals,
@@ -2255,7 +2255,7 @@ class RAMClient:
         _token = next_token
         while True:
             _response = self.list_resources(
-                resource_owner,
+                resource_owner=resource_owner,
                 config_overrides=config_overrides,
                 principal=principal,
                 resource_type=resource_type,
@@ -2341,7 +2341,7 @@ class RAMClient:
         _token = next_token
         while True:
             _response = self.list_resource_share_permissions(
-                resource_share_arn,
+                resource_share_arn=resource_share_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,

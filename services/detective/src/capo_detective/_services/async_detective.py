@@ -973,7 +973,7 @@ class AsyncDetectiveClient:
         _token = next_token
         while True:
             _response = await self.list_datasource_packages(
-                graph_arn,
+                graph_arn=graph_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -1381,7 +1381,7 @@ class AsyncDetectiveClient:
         _token = next_token
         while True:
             _response = await self.list_members(
-                graph_arn,
+                graph_arn=graph_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
