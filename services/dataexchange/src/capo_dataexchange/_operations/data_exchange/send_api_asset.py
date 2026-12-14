@@ -133,6 +133,9 @@ def build_request(
             else:
                 params.append((k, v))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    if "request_headers" in input_:
+        for k, v in input_["request_headers"].items():
+            headers["x-amzn-dataexchange-header-" + k] = v
     if "asset_id" in input_:
         headers["x-amzn-dataexchange-asset-id"] = input_["asset_id"]
     if "data_set_id" in input_:
@@ -143,9 +146,6 @@ def build_request(
         headers["x-amzn-dataexchange-path"] = input_["path"]
     if "revision_id" in input_:
         headers["x-amzn-dataexchange-revision-id"] = input_["revision_id"]
-    if "request_headers" in input_:
-        for k, v in input_["request_headers"].items():
-            headers["x-amzn-dataexchange-header-" + k] = v
     if "body" in input_:
         body: bytes | None = input_["body"].encode()
         headers["content-type"] = "text/plain"

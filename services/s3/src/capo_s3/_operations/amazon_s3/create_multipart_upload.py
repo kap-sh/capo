@@ -238,6 +238,9 @@ def build_request(
     url = url.replace("{Key+}", quote(input_["key"], safe="/"))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    if "metadata" in input_:
+        for k, v in input_["metadata"].items():
+            headers["x-amz-meta-" + k] = v
     if "acl" in input_:
         headers["x-amz-acl"] = capo_s3.types.object_canned_acl.to_xml_text(
             input_["acl"]
@@ -342,9 +345,6 @@ def build_request(
         headers["x-amz-checksum-type"] = capo_s3.types.checksum_type.to_xml_text(
             input_["checksum_type"]
         )
-    if "metadata" in input_:
-        for k, v in input_["metadata"].items():
-            headers["x-amz-meta-" + k] = v
     body: bytes | None = b""
     signer = (
         None

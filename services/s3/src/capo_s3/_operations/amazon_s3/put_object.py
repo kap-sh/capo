@@ -288,6 +288,9 @@ def build_request(
     url = url.replace("{Key+}", quote(input_["key"], safe="/"))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    if "metadata" in input_:
+        for k, v in input_["metadata"].items():
+            headers["x-amz-meta-" + k] = v
     if "acl" in input_:
         headers["x-amz-acl"] = capo_s3.types.object_canned_acl.to_xml_text(
             input_["acl"]
@@ -418,9 +421,6 @@ def build_request(
         )
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
-    if "metadata" in input_:
-        for k, v in input_["metadata"].items():
-            headers["x-amz-meta-" + k] = v
     body = input_.get("body", b"")
     if isinstance(body, capo_s3._body.Body):
         body = cast(capo_s3._body.Body[Iterator[bytes]], body)
@@ -498,6 +498,9 @@ async def async_build_request(
     url = url.replace("{Key+}", quote(input_["key"], safe="/"))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    if "metadata" in input_:
+        for k, v in input_["metadata"].items():
+            headers["x-amz-meta-" + k] = v
     if "acl" in input_:
         headers["x-amz-acl"] = capo_s3.types.object_canned_acl.to_xml_text(
             input_["acl"]
@@ -628,9 +631,6 @@ async def async_build_request(
         )
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
-    if "metadata" in input_:
-        for k, v in input_["metadata"].items():
-            headers["x-amz-meta-" + k] = v
     body = input_.get("body", b"")
     if isinstance(body, capo_s3._body.Body):
         body = cast(capo_s3._body.Body[AsyncIterator[bytes]], body)

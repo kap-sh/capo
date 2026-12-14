@@ -126,6 +126,9 @@ def build_request(
     url = url.rstrip("/") + "/WriteGetObjectResponse"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    if "metadata" in input_:
+        for k, v in input_["metadata"].items():
+            headers["x-amz-meta-" + k] = v
     if "request_route" in input_:
         headers["x-amz-request-route"] = input_["request_route"]
     if "request_token" in input_:
@@ -252,9 +255,6 @@ def build_request(
         headers["x-amz-fwd-header-x-amz-server-side-encryption-bucket-key-enabled"] = (
             "true" if input_["bucket_key_enabled"] else "false"
         )
-    if "metadata" in input_:
-        for k, v in input_["metadata"].items():
-            headers["x-amz-meta-" + k] = v
     body = input_.get("body", b"")
     if isinstance(body, capo_s3._body.Body):
         body = cast(capo_s3._body.Body[Iterator[bytes]], body)
@@ -325,6 +325,9 @@ async def async_build_request(
     url = url.rstrip("/") + "/WriteGetObjectResponse"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    if "metadata" in input_:
+        for k, v in input_["metadata"].items():
+            headers["x-amz-meta-" + k] = v
     if "request_route" in input_:
         headers["x-amz-request-route"] = input_["request_route"]
     if "request_token" in input_:
@@ -451,9 +454,6 @@ async def async_build_request(
         headers["x-amz-fwd-header-x-amz-server-side-encryption-bucket-key-enabled"] = (
             "true" if input_["bucket_key_enabled"] else "false"
         )
-    if "metadata" in input_:
-        for k, v in input_["metadata"].items():
-            headers["x-amz-meta-" + k] = v
     body = input_.get("body", b"")
     if isinstance(body, capo_s3._body.Body):
         body = cast(capo_s3._body.Body[AsyncIterator[bytes]], body)
