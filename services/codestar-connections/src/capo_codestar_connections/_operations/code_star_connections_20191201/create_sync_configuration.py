@@ -133,7 +133,7 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + ""
+    url = endpoint.url.rstrip("/") + "/"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeStar_connections_20191201.CreateSyncConfiguration"

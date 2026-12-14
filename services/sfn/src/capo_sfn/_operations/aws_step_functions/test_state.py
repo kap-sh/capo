@@ -120,7 +120,7 @@ def build_request(
         )
     )  # noqa: F841
     url = add_host_prefix(endpoint.url, "sync-")
-    url = url.rstrip("/") + ""
+    url = url.rstrip("/") + "/"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSStepFunctions.TestState"

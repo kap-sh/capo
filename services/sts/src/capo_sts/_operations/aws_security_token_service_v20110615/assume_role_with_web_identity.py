@@ -106,7 +106,7 @@ def build_request(
             UseGlobalEndpoint=options.use_global_endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + ""
+    url = endpoint.url.rstrip("/") + "/"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     pairs: list[tuple[str, str]] = []

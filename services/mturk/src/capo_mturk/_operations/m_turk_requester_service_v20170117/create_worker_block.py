@@ -95,7 +95,7 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + ""
+    url = endpoint.url.rstrip("/") + "/"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "MTurkRequesterServiceV20170117.CreateWorkerBlock"
