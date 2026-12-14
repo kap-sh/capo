@@ -1,5 +1,17 @@
 # aws-sdk-elasticache
 
+## 0.16.0
+
+### Minor Changes
+
+- 3f4e2f2: fix: keep web identity credentials working with the latest capo-sts
+
+  STS no longer requires `RoleSessionName` on `AssumeRoleWithWebIdentity`, so in the latest capo-sts `role_session_name` became a keyword-only argument. The web identity credentials provider (`AWS_WEB_IDENTITY_TOKEN_FILE`, EKS IRSA) passed it positionally and would have failed with a `TypeError` once that capo-sts was installed. Every client now makes its internal STS, SSO and SSO OIDC calls, paginator and waiter calls, and S3 transfer manager calls with keyword arguments, so they work with both the earlier and the latest versions of those packages.
+
+- ae06fd2: fix: keep the trailing slash when a custom endpoint has a base path
+
+  With an endpoint URL that has a path, such as `https://example.com/custom`, JSON and Query protocol clients sent requests to `/custom` instead of `/custom/`. Endpoints without a path are unaffected.
+
 ## 0.15.0
 
 ### Minor Changes

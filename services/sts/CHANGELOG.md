@@ -1,5 +1,14 @@
 # aws-sdk-sts
 
+## 0.26.0
+
+### Minor Changes
+
+- dffb6d6: feat: sync smithy models for 47 services
+- ae06fd2: fix: keep the trailing slash when a custom endpoint has a base path
+
+  With an endpoint URL that has a path, such as `https://example.com/custom`, JSON and Query protocol clients sent requests to `/custom` instead of `/custom/`. Endpoints without a path are unaffected.
+
 ## 0.25.0
 
 ### Minor Changes
