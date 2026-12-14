@@ -140,18 +140,20 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_neptunedata.types.execute_gremlin_profile_query_output.ExecuteGremlinProfileQueryOutput:
-    out: capo_neptunedata.types.execute_gremlin_profile_query_output.ExecuteGremlinProfileQueryOutput = {
-        "output": b"".join(response.iter_raw())
-    }  # type: ignore[typeddict-item]
+    payload = b"".join(response.iter_raw())
+    out: capo_neptunedata.types.execute_gremlin_profile_query_output.ExecuteGremlinProfileQueryOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["output"] = payload
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_neptunedata.types.execute_gremlin_profile_query_output.ExecuteGremlinProfileQueryOutput:
-    out: capo_neptunedata.types.execute_gremlin_profile_query_output.ExecuteGremlinProfileQueryOutput = {
-        "output": b"".join([chunk async for chunk in response.async_iter_raw()])
-    }  # type: ignore[typeddict-item]
+    payload = b"".join([chunk async for chunk in response.async_iter_raw()])
+    out: capo_neptunedata.types.execute_gremlin_profile_query_output.ExecuteGremlinProfileQueryOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["output"] = payload
     return out
 
 

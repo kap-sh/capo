@@ -81,18 +81,20 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_iot_data_plane.types.update_thing_shadow_response.UpdateThingShadowResponse:
-    out: capo_iot_data_plane.types.update_thing_shadow_response.UpdateThingShadowResponse = {
-        "payload": b"".join(response.iter_raw())
-    }  # type: ignore[typeddict-item]
+    payload = b"".join(response.iter_raw())
+    out: capo_iot_data_plane.types.update_thing_shadow_response.UpdateThingShadowResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["payload"] = payload
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot_data_plane.types.update_thing_shadow_response.UpdateThingShadowResponse:
-    out: capo_iot_data_plane.types.update_thing_shadow_response.UpdateThingShadowResponse = {
-        "payload": b"".join([chunk async for chunk in response.async_iter_raw()])
-    }  # type: ignore[typeddict-item]
+    payload = b"".join([chunk async for chunk in response.async_iter_raw()])
+    out: capo_iot_data_plane.types.update_thing_shadow_response.UpdateThingShadowResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["payload"] = payload
     return out
 
 

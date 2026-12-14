@@ -61,9 +61,10 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_tnb.types.get_sol_network_package_content_output.GetSolNetworkPackageContentOutput:
-    out: capo_tnb.types.get_sol_network_package_content_output.GetSolNetworkPackageContentOutput = {
-        "nsd_content": b"".join(response.iter_raw())
-    }  # type: ignore[typeddict-item]
+    payload = b"".join(response.iter_raw())
+    out: capo_tnb.types.get_sol_network_package_content_output.GetSolNetworkPackageContentOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["nsd_content"] = payload
     if "Content-Type" in response.headers:
         out["content_type"] = capo_tnb.types.package_content_type.deserialize_json(
             response.headers["Content-Type"]
@@ -74,9 +75,10 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_tnb.types.get_sol_network_package_content_output.GetSolNetworkPackageContentOutput:
-    out: capo_tnb.types.get_sol_network_package_content_output.GetSolNetworkPackageContentOutput = {
-        "nsd_content": b"".join([chunk async for chunk in response.async_iter_raw()])
-    }  # type: ignore[typeddict-item]
+    payload = b"".join([chunk async for chunk in response.async_iter_raw()])
+    out: capo_tnb.types.get_sol_network_package_content_output.GetSolNetworkPackageContentOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["nsd_content"] = payload
     if "Content-Type" in response.headers:
         out["content_type"] = capo_tnb.types.package_content_type.deserialize_json(
             response.headers["Content-Type"]

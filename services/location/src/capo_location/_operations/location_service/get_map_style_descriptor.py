@@ -63,9 +63,10 @@ def handle_response(
 ) -> (
     capo_location.types.get_map_style_descriptor_response.GetMapStyleDescriptorResponse
 ):
-    out: capo_location.types.get_map_style_descriptor_response.GetMapStyleDescriptorResponse = {
-        "blob": b"".join(response.iter_raw())
-    }  # type: ignore[typeddict-item]
+    payload = b"".join(response.iter_raw())
+    out: capo_location.types.get_map_style_descriptor_response.GetMapStyleDescriptorResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["blob"] = payload
     if "Content-Type" in response.headers:
         out["content_type"] = response.headers["Content-Type"]
     if "Cache-Control" in response.headers:
@@ -78,9 +79,10 @@ async def async_handle_response(
 ) -> (
     capo_location.types.get_map_style_descriptor_response.GetMapStyleDescriptorResponse
 ):
-    out: capo_location.types.get_map_style_descriptor_response.GetMapStyleDescriptorResponse = {
-        "blob": b"".join([chunk async for chunk in response.async_iter_raw()])
-    }  # type: ignore[typeddict-item]
+    payload = b"".join([chunk async for chunk in response.async_iter_raw()])
+    out: capo_location.types.get_map_style_descriptor_response.GetMapStyleDescriptorResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["blob"] = payload
     if "Content-Type" in response.headers:
         out["content_type"] = response.headers["Content-Type"]
     if "Cache-Control" in response.headers:

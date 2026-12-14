@@ -62,20 +62,20 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_iot_wireless.types.get_resource_position_response.GetResourcePositionResponse:
-    out: capo_iot_wireless.types.get_resource_position_response.GetResourcePositionResponse = {
-        "geo_json_payload": b"".join(response.iter_raw())
-    }  # type: ignore[typeddict-item]
+    payload = b"".join(response.iter_raw())
+    out: capo_iot_wireless.types.get_resource_position_response.GetResourcePositionResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["geo_json_payload"] = payload
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot_wireless.types.get_resource_position_response.GetResourcePositionResponse:
-    out: capo_iot_wireless.types.get_resource_position_response.GetResourcePositionResponse = {
-        "geo_json_payload": b"".join(
-            [chunk async for chunk in response.async_iter_raw()]
-        )
-    }  # type: ignore[typeddict-item]
+    payload = b"".join([chunk async for chunk in response.async_iter_raw()])
+    out: capo_iot_wireless.types.get_resource_position_response.GetResourcePositionResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["geo_json_payload"] = payload
     return out
 
 

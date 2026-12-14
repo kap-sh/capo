@@ -263,9 +263,10 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_lambda.types.invocation_response.InvocationResponse:
-    out: capo_lambda.types.invocation_response.InvocationResponse = {
-        "payload": b"".join(response.iter_raw())
-    }  # type: ignore[typeddict-item]
+    payload = b"".join(response.iter_raw())
+    out: capo_lambda.types.invocation_response.InvocationResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["payload"] = payload
     if "X-Amz-Function-Error" in response.headers:
         out["function_error"] = response.headers["X-Amz-Function-Error"]
     if "X-Amz-Log-Result" in response.headers:
@@ -281,9 +282,10 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_lambda.types.invocation_response.InvocationResponse:
-    out: capo_lambda.types.invocation_response.InvocationResponse = {
-        "payload": b"".join([chunk async for chunk in response.async_iter_raw()])
-    }  # type: ignore[typeddict-item]
+    payload = b"".join([chunk async for chunk in response.async_iter_raw()])
+    out: capo_lambda.types.invocation_response.InvocationResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["payload"] = payload
     if "X-Amz-Function-Error" in response.headers:
         out["function_error"] = response.headers["X-Amz-Function-Error"]
     if "X-Amz-Log-Result" in response.headers:

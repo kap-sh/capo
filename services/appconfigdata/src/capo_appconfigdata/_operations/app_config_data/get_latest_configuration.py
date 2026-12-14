@@ -55,9 +55,10 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_appconfigdata.types.get_latest_configuration_response.GetLatestConfigurationResponse:
-    out: capo_appconfigdata.types.get_latest_configuration_response.GetLatestConfigurationResponse = {
-        "configuration": b"".join(response.iter_raw())
-    }  # type: ignore[typeddict-item]
+    payload = b"".join(response.iter_raw())
+    out: capo_appconfigdata.types.get_latest_configuration_response.GetLatestConfigurationResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["configuration"] = payload
     if "Next-Poll-Configuration-Token" in response.headers:
         out["next_poll_configuration_token"] = response.headers[
             "Next-Poll-Configuration-Token"
@@ -78,9 +79,10 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appconfigdata.types.get_latest_configuration_response.GetLatestConfigurationResponse:
-    out: capo_appconfigdata.types.get_latest_configuration_response.GetLatestConfigurationResponse = {
-        "configuration": b"".join([chunk async for chunk in response.async_iter_raw()])
-    }  # type: ignore[typeddict-item]
+    payload = b"".join([chunk async for chunk in response.async_iter_raw()])
+    out: capo_appconfigdata.types.get_latest_configuration_response.GetLatestConfigurationResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["configuration"] = payload
     if "Next-Poll-Configuration-Token" in response.headers:
         out["next_poll_configuration_token"] = response.headers[
             "Next-Poll-Configuration-Token"

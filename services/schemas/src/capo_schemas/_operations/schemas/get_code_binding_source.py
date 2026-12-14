@@ -66,18 +66,20 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_schemas.types.get_code_binding_source_response.GetCodeBindingSourceResponse:
-    out: capo_schemas.types.get_code_binding_source_response.GetCodeBindingSourceResponse = {
-        "body": b"".join(response.iter_raw())
-    }  # type: ignore[typeddict-item]
+    payload = b"".join(response.iter_raw())
+    out: capo_schemas.types.get_code_binding_source_response.GetCodeBindingSourceResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["body"] = payload
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_schemas.types.get_code_binding_source_response.GetCodeBindingSourceResponse:
-    out: capo_schemas.types.get_code_binding_source_response.GetCodeBindingSourceResponse = {
-        "body": b"".join([chunk async for chunk in response.async_iter_raw()])
-    }  # type: ignore[typeddict-item]
+    payload = b"".join([chunk async for chunk in response.async_iter_raw()])
+    out: capo_schemas.types.get_code_binding_source_response.GetCodeBindingSourceResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["body"] = payload
     return out
 
 

@@ -59,9 +59,10 @@ def handle_response(
 ) -> (
     capo_appsync.types.get_introspection_schema_response.GetIntrospectionSchemaResponse
 ):
-    out: capo_appsync.types.get_introspection_schema_response.GetIntrospectionSchemaResponse = {
-        "schema": b"".join(response.iter_raw())
-    }  # type: ignore[typeddict-item]
+    payload = b"".join(response.iter_raw())
+    out: capo_appsync.types.get_introspection_schema_response.GetIntrospectionSchemaResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["schema"] = payload
     return out
 
 
@@ -70,9 +71,10 @@ async def async_handle_response(
 ) -> (
     capo_appsync.types.get_introspection_schema_response.GetIntrospectionSchemaResponse
 ):
-    out: capo_appsync.types.get_introspection_schema_response.GetIntrospectionSchemaResponse = {
-        "schema": b"".join([chunk async for chunk in response.async_iter_raw()])
-    }  # type: ignore[typeddict-item]
+    payload = b"".join([chunk async for chunk in response.async_iter_raw()])
+    out: capo_appsync.types.get_introspection_schema_response.GetIntrospectionSchemaResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["schema"] = payload
     return out
 
 

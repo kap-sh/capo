@@ -66,9 +66,10 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_appconfig.types.hosted_configuration_version.HostedConfigurationVersion:
-    out: capo_appconfig.types.hosted_configuration_version.HostedConfigurationVersion = {
-        "content": b"".join(response.iter_raw())
-    }  # type: ignore[typeddict-item]
+    payload = b"".join(response.iter_raw())
+    out: capo_appconfig.types.hosted_configuration_version.HostedConfigurationVersion = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["content"] = payload
     if "Application-Id" in response.headers:
         out["application_id"] = response.headers["Application-Id"]
     if "Configuration-Profile-Id" in response.headers:
@@ -91,9 +92,10 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appconfig.types.hosted_configuration_version.HostedConfigurationVersion:
-    out: capo_appconfig.types.hosted_configuration_version.HostedConfigurationVersion = {
-        "content": b"".join([chunk async for chunk in response.async_iter_raw()])
-    }  # type: ignore[typeddict-item]
+    payload = b"".join([chunk async for chunk in response.async_iter_raw()])
+    out: capo_appconfig.types.hosted_configuration_version.HostedConfigurationVersion = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["content"] = payload
     if "Application-Id" in response.headers:
         out["application_id"] = response.headers["Application-Id"]
     if "Configuration-Profile-Id" in response.headers:

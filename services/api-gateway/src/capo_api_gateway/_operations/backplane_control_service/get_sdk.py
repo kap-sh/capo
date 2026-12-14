@@ -67,9 +67,10 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_api_gateway.types.sdk_response.SdkResponse:
-    out: capo_api_gateway.types.sdk_response.SdkResponse = {
-        "body": b"".join(response.iter_raw())
-    }  # type: ignore[typeddict-item]
+    payload = b"".join(response.iter_raw())
+    out: capo_api_gateway.types.sdk_response.SdkResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["body"] = payload
     if "Content-Type" in response.headers:
         out["content_type"] = response.headers["Content-Type"]
     if "Content-Disposition" in response.headers:
@@ -80,9 +81,10 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_api_gateway.types.sdk_response.SdkResponse:
-    out: capo_api_gateway.types.sdk_response.SdkResponse = {
-        "body": b"".join([chunk async for chunk in response.async_iter_raw()])
-    }  # type: ignore[typeddict-item]
+    payload = b"".join([chunk async for chunk in response.async_iter_raw()])
+    out: capo_api_gateway.types.sdk_response.SdkResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["body"] = payload
     if "Content-Type" in response.headers:
         out["content_type"] = response.headers["Content-Type"]
     if "Content-Disposition" in response.headers:

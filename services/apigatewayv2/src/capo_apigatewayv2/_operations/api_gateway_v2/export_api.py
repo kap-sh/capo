@@ -51,18 +51,20 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_apigatewayv2.types.export_api_response.ExportApiResponse:
-    out: capo_apigatewayv2.types.export_api_response.ExportApiResponse = {
-        "body": b"".join(response.iter_raw())
-    }  # type: ignore[typeddict-item]
+    payload = b"".join(response.iter_raw())
+    out: capo_apigatewayv2.types.export_api_response.ExportApiResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["body"] = payload
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_apigatewayv2.types.export_api_response.ExportApiResponse:
-    out: capo_apigatewayv2.types.export_api_response.ExportApiResponse = {
-        "body": b"".join([chunk async for chunk in response.async_iter_raw()])
-    }  # type: ignore[typeddict-item]
+    payload = b"".join([chunk async for chunk in response.async_iter_raw()])
+    out: capo_apigatewayv2.types.export_api_response.ExportApiResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["body"] = payload
     return out
 
 

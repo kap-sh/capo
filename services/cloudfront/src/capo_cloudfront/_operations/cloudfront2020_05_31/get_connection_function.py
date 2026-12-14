@@ -65,9 +65,10 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.get_connection_function_result.GetConnectionFunctionResult:
-    out: capo_cloudfront.types.get_connection_function_result.GetConnectionFunctionResult = {
-        "connection_function_code": b"".join(response.iter_raw())
-    }  # type: ignore[typeddict-item]
+    payload = b"".join(response.iter_raw())
+    out: capo_cloudfront.types.get_connection_function_result.GetConnectionFunctionResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["connection_function_code"] = payload
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
     if "Content-Type" in response.headers:
@@ -78,11 +79,10 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.get_connection_function_result.GetConnectionFunctionResult:
-    out: capo_cloudfront.types.get_connection_function_result.GetConnectionFunctionResult = {
-        "connection_function_code": b"".join(
-            [chunk async for chunk in response.async_iter_raw()]
-        )
-    }  # type: ignore[typeddict-item]
+    payload = b"".join([chunk async for chunk in response.async_iter_raw()])
+    out: capo_cloudfront.types.get_connection_function_result.GetConnectionFunctionResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["connection_function_code"] = payload
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
     if "Content-Type" in response.headers:

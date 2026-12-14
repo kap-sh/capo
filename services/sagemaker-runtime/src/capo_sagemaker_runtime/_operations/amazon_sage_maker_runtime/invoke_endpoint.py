@@ -69,9 +69,10 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker_runtime.types.invoke_endpoint_output.InvokeEndpointOutput:
-    out: capo_sagemaker_runtime.types.invoke_endpoint_output.InvokeEndpointOutput = {
-        "body": b"".join(response.iter_raw())
-    }  # type: ignore[typeddict-item]
+    payload = b"".join(response.iter_raw())
+    out: capo_sagemaker_runtime.types.invoke_endpoint_output.InvokeEndpointOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["body"] = payload
     if "Content-Type" in response.headers:
         out["content_type"] = response.headers["Content-Type"]
     if "x-Amzn-Invoked-Production-Variant" in response.headers:
@@ -94,9 +95,10 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker_runtime.types.invoke_endpoint_output.InvokeEndpointOutput:
-    out: capo_sagemaker_runtime.types.invoke_endpoint_output.InvokeEndpointOutput = {
-        "body": b"".join([chunk async for chunk in response.async_iter_raw()])
-    }  # type: ignore[typeddict-item]
+    payload = b"".join([chunk async for chunk in response.async_iter_raw()])
+    out: capo_sagemaker_runtime.types.invoke_endpoint_output.InvokeEndpointOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["body"] = payload
     if "Content-Type" in response.headers:
         out["content_type"] = response.headers["Content-Type"]
     if "x-Amzn-Invoked-Production-Variant" in response.headers:

@@ -56,9 +56,10 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.get_function_result.GetFunctionResult:
-    out: capo_cloudfront.types.get_function_result.GetFunctionResult = {
-        "function_code": b"".join(response.iter_raw())
-    }  # type: ignore[typeddict-item]
+    payload = b"".join(response.iter_raw())
+    out: capo_cloudfront.types.get_function_result.GetFunctionResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["function_code"] = payload
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
     if "Content-Type" in response.headers:
@@ -69,9 +70,10 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.get_function_result.GetFunctionResult:
-    out: capo_cloudfront.types.get_function_result.GetFunctionResult = {
-        "function_code": b"".join([chunk async for chunk in response.async_iter_raw()])
-    }  # type: ignore[typeddict-item]
+    payload = b"".join([chunk async for chunk in response.async_iter_raw()])
+    out: capo_cloudfront.types.get_function_result.GetFunctionResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["function_code"] = payload
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
     if "Content-Type" in response.headers:

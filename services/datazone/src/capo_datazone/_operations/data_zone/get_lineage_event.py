@@ -69,9 +69,10 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_datazone.types.get_lineage_event_output.GetLineageEventOutput:
-    out: capo_datazone.types.get_lineage_event_output.GetLineageEventOutput = {
-        "event": b"".join(response.iter_raw())
-    }  # type: ignore[typeddict-item]
+    payload = b"".join(response.iter_raw())
+    out: capo_datazone.types.get_lineage_event_output.GetLineageEventOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["event"] = payload
     if "Domain-Id" in response.headers:
         out["domain_id"] = response.headers["Domain-Id"]
     if "Id" in response.headers:
@@ -94,9 +95,10 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_datazone.types.get_lineage_event_output.GetLineageEventOutput:
-    out: capo_datazone.types.get_lineage_event_output.GetLineageEventOutput = {
-        "event": b"".join([chunk async for chunk in response.async_iter_raw()])
-    }  # type: ignore[typeddict-item]
+    payload = b"".join([chunk async for chunk in response.async_iter_raw()])
+    out: capo_datazone.types.get_lineage_event_output.GetLineageEventOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["event"] = payload
     if "Domain-Id" in response.headers:
         out["domain_id"] = response.headers["Domain-Id"]
     if "Id" in response.headers:
