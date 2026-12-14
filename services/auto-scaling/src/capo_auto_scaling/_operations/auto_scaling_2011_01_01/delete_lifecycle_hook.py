@@ -41,22 +41,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_auto_scaling.types.delete_lifecycle_hook_answer.DeleteLifecycleHookAnswer:
-    root = fromstring(response.read())
-    result = root.find("DeleteLifecycleHookResult")
-    out: capo_auto_scaling.types.delete_lifecycle_hook_answer.DeleteLifecycleHookAnswer = capo_auto_scaling.types.delete_lifecycle_hook_answer.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_auto_scaling.types.delete_lifecycle_hook_answer.DeleteLifecycleHookAnswer = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_auto_scaling.types.delete_lifecycle_hook_answer.DeleteLifecycleHookAnswer:
-    root = fromstring(await response.aread())
-    result = root.find("DeleteLifecycleHookResult")
-    out: capo_auto_scaling.types.delete_lifecycle_hook_answer.DeleteLifecycleHookAnswer = capo_auto_scaling.types.delete_lifecycle_hook_answer.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_auto_scaling.types.delete_lifecycle_hook_answer.DeleteLifecycleHookAnswer = {}  # type: ignore[typeddict-item]
     return out
 
 

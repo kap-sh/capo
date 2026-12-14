@@ -49,22 +49,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_elastic_load_balancing_v2.types.delete_target_group_output.DeleteTargetGroupOutput:
-    root = fromstring(response.read())
-    result = root.find("DeleteTargetGroupResult")
-    out: capo_elastic_load_balancing_v2.types.delete_target_group_output.DeleteTargetGroupOutput = capo_elastic_load_balancing_v2.types.delete_target_group_output.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_elastic_load_balancing_v2.types.delete_target_group_output.DeleteTargetGroupOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_elastic_load_balancing_v2.types.delete_target_group_output.DeleteTargetGroupOutput:
-    root = fromstring(await response.aread())
-    result = root.find("DeleteTargetGroupResult")
-    out: capo_elastic_load_balancing_v2.types.delete_target_group_output.DeleteTargetGroupOutput = capo_elastic_load_balancing_v2.types.delete_target_group_output.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_elastic_load_balancing_v2.types.delete_target_group_output.DeleteTargetGroupOutput = {}  # type: ignore[typeddict-item]
     return out
 
 

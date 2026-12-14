@@ -42,11 +42,8 @@ def handle_response(
 ) -> (
     capo_elastic_load_balancing.types.delete_access_point_output.DeleteAccessPointOutput
 ):
-    root = fromstring(response.read())
-    result = root.find("DeleteLoadBalancerResult")
-    out: capo_elastic_load_balancing.types.delete_access_point_output.DeleteAccessPointOutput = capo_elastic_load_balancing.types.delete_access_point_output.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_elastic_load_balancing.types.delete_access_point_output.DeleteAccessPointOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
@@ -55,11 +52,8 @@ async def async_handle_response(
 ) -> (
     capo_elastic_load_balancing.types.delete_access_point_output.DeleteAccessPointOutput
 ):
-    root = fromstring(await response.aread())
-    result = root.find("DeleteLoadBalancerResult")
-    out: capo_elastic_load_balancing.types.delete_access_point_output.DeleteAccessPointOutput = capo_elastic_load_balancing.types.delete_access_point_output.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_elastic_load_balancing.types.delete_access_point_output.DeleteAccessPointOutput = {}  # type: ignore[typeddict-item]
     return out
 
 

@@ -41,26 +41,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ses.types.put_identity_policy_response.PutIdentityPolicyResponse:
-    root = fromstring(response.read())
-    result = root.find("PutIdentityPolicyResult")
-    out: capo_ses.types.put_identity_policy_response.PutIdentityPolicyResponse = (
-        capo_ses.types.put_identity_policy_response.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    response.read()
+    out: capo_ses.types.put_identity_policy_response.PutIdentityPolicyResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ses.types.put_identity_policy_response.PutIdentityPolicyResponse:
-    root = fromstring(await response.aread())
-    result = root.find("PutIdentityPolicyResult")
-    out: capo_ses.types.put_identity_policy_response.PutIdentityPolicyResponse = (
-        capo_ses.types.put_identity_policy_response.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    await response.aread()
+    out: capo_ses.types.put_identity_policy_response.PutIdentityPolicyResponse = {}  # type: ignore[typeddict-item]
     return out
 
 

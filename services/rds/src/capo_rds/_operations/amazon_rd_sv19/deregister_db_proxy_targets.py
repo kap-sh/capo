@@ -59,11 +59,8 @@ def handle_response(
 ) -> (
     capo_rds.types.deregister_db_proxy_targets_response.DeregisterDBProxyTargetsResponse
 ):
-    root = fromstring(response.read())
-    result = root.find("DeregisterDBProxyTargetsResult")
-    out: capo_rds.types.deregister_db_proxy_targets_response.DeregisterDBProxyTargetsResponse = capo_rds.types.deregister_db_proxy_targets_response.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_rds.types.deregister_db_proxy_targets_response.DeregisterDBProxyTargetsResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
@@ -72,11 +69,8 @@ async def async_handle_response(
 ) -> (
     capo_rds.types.deregister_db_proxy_targets_response.DeregisterDBProxyTargetsResponse
 ):
-    root = fromstring(await response.aread())
-    result = root.find("DeregisterDBProxyTargetsResult")
-    out: capo_rds.types.deregister_db_proxy_targets_response.DeregisterDBProxyTargetsResponse = capo_rds.types.deregister_db_proxy_targets_response.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_rds.types.deregister_db_proxy_targets_response.DeregisterDBProxyTargetsResponse = {}  # type: ignore[typeddict-item]
     return out
 
 

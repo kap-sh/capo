@@ -56,22 +56,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_iam.types.delete_workload_identity_provider_resource_policy_response.DeleteWorkloadIdentityProviderResourcePolicyResponse:
-    root = fromstring(response.read())
-    result = root.find("DeleteWorkloadIdentityProviderResourcePolicyResult")
-    out: capo_iam.types.delete_workload_identity_provider_resource_policy_response.DeleteWorkloadIdentityProviderResourcePolicyResponse = capo_iam.types.delete_workload_identity_provider_resource_policy_response.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_iam.types.delete_workload_identity_provider_resource_policy_response.DeleteWorkloadIdentityProviderResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iam.types.delete_workload_identity_provider_resource_policy_response.DeleteWorkloadIdentityProviderResourcePolicyResponse:
-    root = fromstring(await response.aread())
-    result = root.find("DeleteWorkloadIdentityProviderResourcePolicyResult")
-    out: capo_iam.types.delete_workload_identity_provider_resource_policy_response.DeleteWorkloadIdentityProviderResourcePolicyResponse = capo_iam.types.delete_workload_identity_provider_resource_policy_response.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_iam.types.delete_workload_identity_provider_resource_policy_response.DeleteWorkloadIdentityProviderResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     return out
 
 

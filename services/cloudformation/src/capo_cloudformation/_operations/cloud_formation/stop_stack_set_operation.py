@@ -55,22 +55,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudformation.types.stop_stack_set_operation_output.StopStackSetOperationOutput:
-    root = fromstring(response.read())
-    result = root.find("StopStackSetOperationResult")
-    out: capo_cloudformation.types.stop_stack_set_operation_output.StopStackSetOperationOutput = capo_cloudformation.types.stop_stack_set_operation_output.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_cloudformation.types.stop_stack_set_operation_output.StopStackSetOperationOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudformation.types.stop_stack_set_operation_output.StopStackSetOperationOutput:
-    root = fromstring(await response.aread())
-    result = root.find("StopStackSetOperationResult")
-    out: capo_cloudformation.types.stop_stack_set_operation_output.StopStackSetOperationOutput = capo_cloudformation.types.stop_stack_set_operation_output.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_cloudformation.types.stop_stack_set_operation_output.StopStackSetOperationOutput = {}  # type: ignore[typeddict-item]
     return out
 
 

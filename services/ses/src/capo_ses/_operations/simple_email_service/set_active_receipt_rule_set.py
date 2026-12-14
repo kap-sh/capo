@@ -43,11 +43,8 @@ def handle_response(
 ) -> (
     capo_ses.types.set_active_receipt_rule_set_response.SetActiveReceiptRuleSetResponse
 ):
-    root = fromstring(response.read())
-    result = root.find("SetActiveReceiptRuleSetResult")
-    out: capo_ses.types.set_active_receipt_rule_set_response.SetActiveReceiptRuleSetResponse = capo_ses.types.set_active_receipt_rule_set_response.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_ses.types.set_active_receipt_rule_set_response.SetActiveReceiptRuleSetResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
@@ -56,11 +53,8 @@ async def async_handle_response(
 ) -> (
     capo_ses.types.set_active_receipt_rule_set_response.SetActiveReceiptRuleSetResponse
 ):
-    root = fromstring(await response.aread())
-    result = root.find("SetActiveReceiptRuleSetResult")
-    out: capo_ses.types.set_active_receipt_rule_set_response.SetActiveReceiptRuleSetResponse = capo_ses.types.set_active_receipt_rule_set_response.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_ses.types.set_active_receipt_rule_set_response.SetActiveReceiptRuleSetResponse = {}  # type: ignore[typeddict-item]
     return out
 
 

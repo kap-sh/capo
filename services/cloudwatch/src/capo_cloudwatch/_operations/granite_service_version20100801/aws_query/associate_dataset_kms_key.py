@@ -63,11 +63,8 @@ def handle_response(
 ) -> (
     capo_cloudwatch.types.associate_dataset_kms_key_output.AssociateDatasetKmsKeyOutput
 ):
-    root = fromstring(response.read())
-    result = root.find("AssociateDatasetKmsKeyResult")
-    out: capo_cloudwatch.types.associate_dataset_kms_key_output.AssociateDatasetKmsKeyOutput = capo_cloudwatch.types.associate_dataset_kms_key_output.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_cloudwatch.types.associate_dataset_kms_key_output.AssociateDatasetKmsKeyOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
@@ -76,11 +73,8 @@ async def async_handle_response(
 ) -> (
     capo_cloudwatch.types.associate_dataset_kms_key_output.AssociateDatasetKmsKeyOutput
 ):
-    root = fromstring(await response.aread())
-    result = root.find("AssociateDatasetKmsKeyResult")
-    out: capo_cloudwatch.types.associate_dataset_kms_key_output.AssociateDatasetKmsKeyOutput = capo_cloudwatch.types.associate_dataset_kms_key_output.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_cloudwatch.types.associate_dataset_kms_key_output.AssociateDatasetKmsKeyOutput = {}  # type: ignore[typeddict-item]
     return out
 
 

@@ -55,26 +55,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudformation.types.put_type_policy_output.PutTypePolicyOutput:
-    root = fromstring(response.read())
-    result = root.find("PutTypePolicyResult")
-    out: capo_cloudformation.types.put_type_policy_output.PutTypePolicyOutput = (
-        capo_cloudformation.types.put_type_policy_output.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    response.read()
+    out: capo_cloudformation.types.put_type_policy_output.PutTypePolicyOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudformation.types.put_type_policy_output.PutTypePolicyOutput:
-    root = fromstring(await response.aread())
-    result = root.find("PutTypePolicyResult")
-    out: capo_cloudformation.types.put_type_policy_output.PutTypePolicyOutput = (
-        capo_cloudformation.types.put_type_policy_output.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    await response.aread()
+    out: capo_cloudformation.types.put_type_policy_output.PutTypePolicyOutput = {}  # type: ignore[typeddict-item]
     return out
 
 

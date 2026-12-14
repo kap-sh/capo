@@ -35,26 +35,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ses.types.delete_identity_response.DeleteIdentityResponse:
-    root = fromstring(response.read())
-    result = root.find("DeleteIdentityResult")
-    out: capo_ses.types.delete_identity_response.DeleteIdentityResponse = (
-        capo_ses.types.delete_identity_response.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    response.read()
+    out: capo_ses.types.delete_identity_response.DeleteIdentityResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ses.types.delete_identity_response.DeleteIdentityResponse:
-    root = fromstring(await response.aread())
-    result = root.find("DeleteIdentityResult")
-    out: capo_ses.types.delete_identity_response.DeleteIdentityResponse = (
-        capo_ses.types.delete_identity_response.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    await response.aread()
+    out: capo_ses.types.delete_identity_response.DeleteIdentityResponse = {}  # type: ignore[typeddict-item]
     return out
 
 

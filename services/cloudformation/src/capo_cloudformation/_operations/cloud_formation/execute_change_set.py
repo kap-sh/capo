@@ -59,26 +59,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudformation.types.execute_change_set_output.ExecuteChangeSetOutput:
-    root = fromstring(response.read())
-    result = root.find("ExecuteChangeSetResult")
-    out: capo_cloudformation.types.execute_change_set_output.ExecuteChangeSetOutput = (
-        capo_cloudformation.types.execute_change_set_output.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    response.read()
+    out: capo_cloudformation.types.execute_change_set_output.ExecuteChangeSetOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudformation.types.execute_change_set_output.ExecuteChangeSetOutput:
-    root = fromstring(await response.aread())
-    result = root.find("ExecuteChangeSetResult")
-    out: capo_cloudformation.types.execute_change_set_output.ExecuteChangeSetOutput = (
-        capo_cloudformation.types.execute_change_set_output.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    await response.aread()
+    out: capo_cloudformation.types.execute_change_set_output.ExecuteChangeSetOutput = {}  # type: ignore[typeddict-item]
     return out
 
 

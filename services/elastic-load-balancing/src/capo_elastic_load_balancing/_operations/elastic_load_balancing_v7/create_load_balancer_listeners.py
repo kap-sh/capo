@@ -70,22 +70,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_elastic_load_balancing.types.create_load_balancer_listener_output.CreateLoadBalancerListenerOutput:
-    root = fromstring(response.read())
-    result = root.find("CreateLoadBalancerListenersResult")
-    out: capo_elastic_load_balancing.types.create_load_balancer_listener_output.CreateLoadBalancerListenerOutput = capo_elastic_load_balancing.types.create_load_balancer_listener_output.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_elastic_load_balancing.types.create_load_balancer_listener_output.CreateLoadBalancerListenerOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_elastic_load_balancing.types.create_load_balancer_listener_output.CreateLoadBalancerListenerOutput:
-    root = fromstring(await response.aread())
-    result = root.find("CreateLoadBalancerListenersResult")
-    out: capo_elastic_load_balancing.types.create_load_balancer_listener_output.CreateLoadBalancerListenerOutput = capo_elastic_load_balancing.types.create_load_balancer_listener_output.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_elastic_load_balancing.types.create_load_balancer_listener_output.CreateLoadBalancerListenerOutput = {}  # type: ignore[typeddict-item]
     return out
 
 

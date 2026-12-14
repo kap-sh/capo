@@ -62,22 +62,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_iam.types.create_workload_identity_provider_outbound_signer_response.CreateWorkloadIdentityProviderOutboundSignerResponse:
-    root = fromstring(response.read())
-    result = root.find("CreateWorkloadIdentityProviderOutboundSignerResult")
-    out: capo_iam.types.create_workload_identity_provider_outbound_signer_response.CreateWorkloadIdentityProviderOutboundSignerResponse = capo_iam.types.create_workload_identity_provider_outbound_signer_response.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_iam.types.create_workload_identity_provider_outbound_signer_response.CreateWorkloadIdentityProviderOutboundSignerResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iam.types.create_workload_identity_provider_outbound_signer_response.CreateWorkloadIdentityProviderOutboundSignerResponse:
-    root = fromstring(await response.aread())
-    result = root.find("CreateWorkloadIdentityProviderOutboundSignerResult")
-    out: capo_iam.types.create_workload_identity_provider_outbound_signer_response.CreateWorkloadIdentityProviderOutboundSignerResponse = capo_iam.types.create_workload_identity_provider_outbound_signer_response.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_iam.types.create_workload_identity_provider_outbound_signer_response.CreateWorkloadIdentityProviderOutboundSignerResponse = {}  # type: ignore[typeddict-item]
     return out
 
 

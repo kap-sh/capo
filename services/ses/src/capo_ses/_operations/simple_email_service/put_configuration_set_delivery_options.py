@@ -47,22 +47,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ses.types.put_configuration_set_delivery_options_response.PutConfigurationSetDeliveryOptionsResponse:
-    root = fromstring(response.read())
-    result = root.find("PutConfigurationSetDeliveryOptionsResult")
-    out: capo_ses.types.put_configuration_set_delivery_options_response.PutConfigurationSetDeliveryOptionsResponse = capo_ses.types.put_configuration_set_delivery_options_response.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_ses.types.put_configuration_set_delivery_options_response.PutConfigurationSetDeliveryOptionsResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ses.types.put_configuration_set_delivery_options_response.PutConfigurationSetDeliveryOptionsResponse:
-    root = fromstring(await response.aread())
-    result = root.find("PutConfigurationSetDeliveryOptionsResult")
-    out: capo_ses.types.put_configuration_set_delivery_options_response.PutConfigurationSetDeliveryOptionsResponse = capo_ses.types.put_configuration_set_delivery_options_response.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_ses.types.put_configuration_set_delivery_options_response.PutConfigurationSetDeliveryOptionsResponse = {}  # type: ignore[typeddict-item]
     return out
 
 

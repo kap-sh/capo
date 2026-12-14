@@ -56,22 +56,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_iam.types.delete_workload_identity_template_attestation_policy_response.DeleteWorkloadIdentityTemplateAttestationPolicyResponse:
-    root = fromstring(response.read())
-    result = root.find("DeleteWorkloadIdentityTemplateAttestationPolicyResult")
-    out: capo_iam.types.delete_workload_identity_template_attestation_policy_response.DeleteWorkloadIdentityTemplateAttestationPolicyResponse = capo_iam.types.delete_workload_identity_template_attestation_policy_response.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_iam.types.delete_workload_identity_template_attestation_policy_response.DeleteWorkloadIdentityTemplateAttestationPolicyResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iam.types.delete_workload_identity_template_attestation_policy_response.DeleteWorkloadIdentityTemplateAttestationPolicyResponse:
-    root = fromstring(await response.aread())
-    result = root.find("DeleteWorkloadIdentityTemplateAttestationPolicyResult")
-    out: capo_iam.types.delete_workload_identity_template_attestation_policy_response.DeleteWorkloadIdentityTemplateAttestationPolicyResponse = capo_iam.types.delete_workload_identity_template_attestation_policy_response.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_iam.types.delete_workload_identity_template_attestation_policy_response.DeleteWorkloadIdentityTemplateAttestationPolicyResponse = {}  # type: ignore[typeddict-item]
     return out
 
 

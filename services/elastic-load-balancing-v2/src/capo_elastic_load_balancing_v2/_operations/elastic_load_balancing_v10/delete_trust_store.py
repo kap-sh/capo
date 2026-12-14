@@ -54,22 +54,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_elastic_load_balancing_v2.types.delete_trust_store_output.DeleteTrustStoreOutput:
-    root = fromstring(response.read())
-    result = root.find("DeleteTrustStoreResult")
-    out: capo_elastic_load_balancing_v2.types.delete_trust_store_output.DeleteTrustStoreOutput = capo_elastic_load_balancing_v2.types.delete_trust_store_output.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_elastic_load_balancing_v2.types.delete_trust_store_output.DeleteTrustStoreOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_elastic_load_balancing_v2.types.delete_trust_store_output.DeleteTrustStoreOutput:
-    root = fromstring(await response.aread())
-    result = root.find("DeleteTrustStoreResult")
-    out: capo_elastic_load_balancing_v2.types.delete_trust_store_output.DeleteTrustStoreOutput = capo_elastic_load_balancing_v2.types.delete_trust_store_output.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_elastic_load_balancing_v2.types.delete_trust_store_output.DeleteTrustStoreOutput = {}  # type: ignore[typeddict-item]
     return out
 
 

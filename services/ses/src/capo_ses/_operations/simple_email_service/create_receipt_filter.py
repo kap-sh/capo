@@ -47,26 +47,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ses.types.create_receipt_filter_response.CreateReceiptFilterResponse:
-    root = fromstring(response.read())
-    result = root.find("CreateReceiptFilterResult")
-    out: capo_ses.types.create_receipt_filter_response.CreateReceiptFilterResponse = (
-        capo_ses.types.create_receipt_filter_response.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    response.read()
+    out: capo_ses.types.create_receipt_filter_response.CreateReceiptFilterResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ses.types.create_receipt_filter_response.CreateReceiptFilterResponse:
-    root = fromstring(await response.aread())
-    result = root.find("CreateReceiptFilterResult")
-    out: capo_ses.types.create_receipt_filter_response.CreateReceiptFilterResponse = (
-        capo_ses.types.create_receipt_filter_response.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    await response.aread()
+    out: capo_ses.types.create_receipt_filter_response.CreateReceiptFilterResponse = {}  # type: ignore[typeddict-item]
     return out
 
 

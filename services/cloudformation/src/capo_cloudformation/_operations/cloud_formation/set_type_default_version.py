@@ -50,22 +50,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudformation.types.set_type_default_version_output.SetTypeDefaultVersionOutput:
-    root = fromstring(response.read())
-    result = root.find("SetTypeDefaultVersionResult")
-    out: capo_cloudformation.types.set_type_default_version_output.SetTypeDefaultVersionOutput = capo_cloudformation.types.set_type_default_version_output.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_cloudformation.types.set_type_default_version_output.SetTypeDefaultVersionOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudformation.types.set_type_default_version_output.SetTypeDefaultVersionOutput:
-    root = fromstring(await response.aread())
-    result = root.find("SetTypeDefaultVersionResult")
-    out: capo_cloudformation.types.set_type_default_version_output.SetTypeDefaultVersionOutput = capo_cloudformation.types.set_type_default_version_output.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_cloudformation.types.set_type_default_version_output.SetTypeDefaultVersionOutput = {}  # type: ignore[typeddict-item]
     return out
 
 

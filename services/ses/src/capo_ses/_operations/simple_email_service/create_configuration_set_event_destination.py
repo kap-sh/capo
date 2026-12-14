@@ -67,22 +67,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ses.types.create_configuration_set_event_destination_response.CreateConfigurationSetEventDestinationResponse:
-    root = fromstring(response.read())
-    result = root.find("CreateConfigurationSetEventDestinationResult")
-    out: capo_ses.types.create_configuration_set_event_destination_response.CreateConfigurationSetEventDestinationResponse = capo_ses.types.create_configuration_set_event_destination_response.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_ses.types.create_configuration_set_event_destination_response.CreateConfigurationSetEventDestinationResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ses.types.create_configuration_set_event_destination_response.CreateConfigurationSetEventDestinationResponse:
-    root = fromstring(await response.aread())
-    result = root.find("CreateConfigurationSetEventDestinationResult")
-    out: capo_ses.types.create_configuration_set_event_destination_response.CreateConfigurationSetEventDestinationResponse = capo_ses.types.create_configuration_set_event_destination_response.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_ses.types.create_configuration_set_event_destination_response.CreateConfigurationSetEventDestinationResponse = {}  # type: ignore[typeddict-item]
     return out
 
 

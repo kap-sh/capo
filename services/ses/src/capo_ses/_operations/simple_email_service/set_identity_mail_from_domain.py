@@ -36,22 +36,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ses.types.set_identity_mail_from_domain_response.SetIdentityMailFromDomainResponse:
-    root = fromstring(response.read())
-    result = root.find("SetIdentityMailFromDomainResult")
-    out: capo_ses.types.set_identity_mail_from_domain_response.SetIdentityMailFromDomainResponse = capo_ses.types.set_identity_mail_from_domain_response.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_ses.types.set_identity_mail_from_domain_response.SetIdentityMailFromDomainResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ses.types.set_identity_mail_from_domain_response.SetIdentityMailFromDomainResponse:
-    root = fromstring(await response.aread())
-    result = root.find("SetIdentityMailFromDomainResult")
-    out: capo_ses.types.set_identity_mail_from_domain_response.SetIdentityMailFromDomainResponse = capo_ses.types.set_identity_mail_from_domain_response.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_ses.types.set_identity_mail_from_domain_response.SetIdentityMailFromDomainResponse = {}  # type: ignore[typeddict-item]
     return out
 
 

@@ -51,26 +51,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.delete_metric_stream_output.DeleteMetricStreamOutput:
-    root = fromstring(response.read())
-    result = root.find("DeleteMetricStreamResult")
-    out: capo_cloudwatch.types.delete_metric_stream_output.DeleteMetricStreamOutput = (
-        capo_cloudwatch.types.delete_metric_stream_output.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    response.read()
+    out: capo_cloudwatch.types.delete_metric_stream_output.DeleteMetricStreamOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.delete_metric_stream_output.DeleteMetricStreamOutput:
-    root = fromstring(await response.aread())
-    result = root.find("DeleteMetricStreamResult")
-    out: capo_cloudwatch.types.delete_metric_stream_output.DeleteMetricStreamOutput = (
-        capo_cloudwatch.types.delete_metric_stream_output.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    await response.aread()
+    out: capo_cloudwatch.types.delete_metric_stream_output.DeleteMetricStreamOutput = {}  # type: ignore[typeddict-item]
     return out
 
 

@@ -35,26 +35,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ses.types.verify_email_identity_response.VerifyEmailIdentityResponse:
-    root = fromstring(response.read())
-    result = root.find("VerifyEmailIdentityResult")
-    out: capo_ses.types.verify_email_identity_response.VerifyEmailIdentityResponse = (
-        capo_ses.types.verify_email_identity_response.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    response.read()
+    out: capo_ses.types.verify_email_identity_response.VerifyEmailIdentityResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ses.types.verify_email_identity_response.VerifyEmailIdentityResponse:
-    root = fromstring(await response.aread())
-    result = root.find("VerifyEmailIdentityResult")
-    out: capo_ses.types.verify_email_identity_response.VerifyEmailIdentityResponse = (
-        capo_ses.types.verify_email_identity_response.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    await response.aread()
+    out: capo_ses.types.verify_email_identity_response.VerifyEmailIdentityResponse = {}  # type: ignore[typeddict-item]
     return out
 
 

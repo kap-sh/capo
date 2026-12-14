@@ -53,26 +53,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_auto_scaling.types.put_warm_pool_answer.PutWarmPoolAnswer:
-    root = fromstring(response.read())
-    result = root.find("PutWarmPoolResult")
-    out: capo_auto_scaling.types.put_warm_pool_answer.PutWarmPoolAnswer = (
-        capo_auto_scaling.types.put_warm_pool_answer.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    response.read()
+    out: capo_auto_scaling.types.put_warm_pool_answer.PutWarmPoolAnswer = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_auto_scaling.types.put_warm_pool_answer.PutWarmPoolAnswer:
-    root = fromstring(await response.aread())
-    result = root.find("PutWarmPoolResult")
-    out: capo_auto_scaling.types.put_warm_pool_answer.PutWarmPoolAnswer = (
-        capo_auto_scaling.types.put_warm_pool_answer.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    await response.aread()
+    out: capo_auto_scaling.types.put_warm_pool_answer.PutWarmPoolAnswer = {}  # type: ignore[typeddict-item]
     return out
 
 

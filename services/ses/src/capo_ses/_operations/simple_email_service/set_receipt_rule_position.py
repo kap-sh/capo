@@ -46,22 +46,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ses.types.set_receipt_rule_position_response.SetReceiptRulePositionResponse:
-    root = fromstring(response.read())
-    result = root.find("SetReceiptRulePositionResult")
-    out: capo_ses.types.set_receipt_rule_position_response.SetReceiptRulePositionResponse = capo_ses.types.set_receipt_rule_position_response.deserialize_query(
-        result if result is not None else root
-    )
+    response.read()
+    out: capo_ses.types.set_receipt_rule_position_response.SetReceiptRulePositionResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ses.types.set_receipt_rule_position_response.SetReceiptRulePositionResponse:
-    root = fromstring(await response.aread())
-    result = root.find("SetReceiptRulePositionResult")
-    out: capo_ses.types.set_receipt_rule_position_response.SetReceiptRulePositionResponse = capo_ses.types.set_receipt_rule_position_response.deserialize_query(
-        result if result is not None else root
-    )
+    await response.aread()
+    out: capo_ses.types.set_receipt_rule_position_response.SetReceiptRulePositionResponse = {}  # type: ignore[typeddict-item]
     return out
 
 

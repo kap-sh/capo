@@ -52,26 +52,16 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.put_insight_rule_output.PutInsightRuleOutput:
-    root = fromstring(response.read())
-    result = root.find("PutInsightRuleResult")
-    out: capo_cloudwatch.types.put_insight_rule_output.PutInsightRuleOutput = (
-        capo_cloudwatch.types.put_insight_rule_output.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    response.read()
+    out: capo_cloudwatch.types.put_insight_rule_output.PutInsightRuleOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.put_insight_rule_output.PutInsightRuleOutput:
-    root = fromstring(await response.aread())
-    result = root.find("PutInsightRuleResult")
-    out: capo_cloudwatch.types.put_insight_rule_output.PutInsightRuleOutput = (
-        capo_cloudwatch.types.put_insight_rule_output.deserialize_query(
-            result if result is not None else root
-        )
-    )
+    await response.aread()
+    out: capo_cloudwatch.types.put_insight_rule_output.PutInsightRuleOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
