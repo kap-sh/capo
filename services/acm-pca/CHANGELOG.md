@@ -1,5 +1,21 @@
 # aws-sdk-acm-pca
 
+## 0.19.0
+
+### Minor Changes
+
+- 3f4e2f2: fix: keep web identity credentials working with the latest capo-sts
+
+  STS no longer requires `RoleSessionName` on `AssumeRoleWithWebIdentity`, so in the latest capo-sts `role_session_name` became a keyword-only argument. The web identity credentials provider (`AWS_WEB_IDENTITY_TOKEN_FILE`, EKS IRSA) passed it positionally and would have failed with a `TypeError` once that capo-sts was installed. Every client now makes its internal STS, SSO and SSO OIDC calls, paginator and waiter calls, and S3 transfer manager calls with keyword arguments, so they work with both the earlier and the latest versions of those packages.
+
+- 4dacd9c: fix: raise the modeled error when a JSON error response has an empty body
+
+  Some services send an error with an empty body and the error code only in the `X-Amzn-Errortype` header. Such a response used to raise `UnknownServiceError` with no code; it now raises the matching modeled error, and is retried when the code is a throttling or transient one.
+
+- ae06fd2: fix: keep the trailing slash when a custom endpoint has a base path
+
+  With an endpoint URL that has a path, such as `https://example.com/custom`, JSON and Query protocol clients sent requests to `/custom` instead of `/custom/`. Endpoints without a path are unaffected.
+
 ## 0.18.0
 
 ### Minor Changes

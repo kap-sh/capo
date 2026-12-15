@@ -1,5 +1,32 @@
 # aws-sdk-apigatewayv2
 
+## 0.16.0
+
+### Minor Changes
+
+- 0d21bc3: fix: leave an optional binary response field unset when the response body is empty
+
+  When an operation returns its data as the raw response body, such as `payload` from Lambda `invoke` or `content` from AppConfig `get_configuration`, an empty body used to come back as `b""`. The field is now left out of the response instead, as the protocol expects, so check for it with `in` or `.get()`.
+
+  ```python
+  from capo_lambda import AsyncLambdaClient
+
+  async with AsyncLambdaClient(region="us-east-1") as lambda_:
+      response = await lambda_.invoke("my-function", invocation_type="Event")
+      print(response["status_code"])  # 202
+      print(response.get("payload"))  # None, was b""
+  ```
+
+  Streaming bodies, such as S3 `get_object`, are unchanged: an empty one is still a body that reads as `b""`.
+
+- 3f4e2f2: fix: keep web identity credentials working with the latest capo-sts
+
+  STS no longer requires `RoleSessionName` on `AssumeRoleWithWebIdentity`, so in the latest capo-sts `role_session_name` became a keyword-only argument. The web identity credentials provider (`AWS_WEB_IDENTITY_TOKEN_FILE`, EKS IRSA) passed it positionally and would have failed with a `TypeError` once that capo-sts was installed. Every client now makes its internal STS, SSO and SSO OIDC calls, paginator and waiter calls, and S3 transfer manager calls with keyword arguments, so they work with both the earlier and the latest versions of those packages.
+
+- 4dacd9c: fix: raise the modeled error when a JSON error response has an empty body
+
+  Some services send an error with an empty body and the error code only in the `X-Amzn-Errortype` header. Such a response used to raise `UnknownServiceError` with no code; it now raises the matching modeled error, and is retried when the code is a throttling or transient one.
+
 ## 0.15.0
 
 ### Minor Changes
