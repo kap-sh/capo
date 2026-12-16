@@ -161,6 +161,8 @@ def build_request(
     if "asset_sha256" in input_:
         headers["x-amz-content-sha256"] = input_["asset_sha256"]
     body = input_["asset_content"]
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_codeartifact._body.Body):
         body = cast(capo_codeartifact._body.Body[Iterator[bytes]], body)
         stream = body.stream
@@ -234,6 +236,8 @@ async def async_build_request(
     if "asset_sha256" in input_:
         headers["x-amz-content-sha256"] = input_["asset_sha256"]
     body = input_["asset_content"]
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_codeartifact._body.Body):
         body = cast(capo_codeartifact._body.Body[AsyncIterator[bytes]], body)
         stream = body.stream

@@ -422,6 +422,8 @@ def build_request(
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     body = input_.get("body", b"")
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_s3._body.Body):
         body = cast(capo_s3._body.Body[Iterator[bytes]], body)
         stream = body.stream
@@ -632,6 +634,8 @@ async def async_build_request(
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     body = input_.get("body", b"")
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_s3._body.Body):
         body = cast(capo_s3._body.Body[AsyncIterator[bytes]], body)
         stream = body.stream

@@ -151,6 +151,8 @@ def build_request(
         params.append(("partNumber", str(input_["part_number"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body = input_["payload"]
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_omics._body.Body):
         body = cast(capo_omics._body.Body[Iterator[bytes]], body)
         stream = body.stream
@@ -204,6 +206,8 @@ async def async_build_request(
         params.append(("partNumber", str(input_["part_number"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body = input_["payload"]
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_omics._body.Body):
         body = cast(capo_omics._body.Body[AsyncIterator[bytes]], body)
         stream = body.stream

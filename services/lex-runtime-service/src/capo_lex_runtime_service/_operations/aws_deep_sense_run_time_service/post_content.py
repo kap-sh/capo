@@ -271,6 +271,8 @@ def build_request(
     if "active_contexts" in input_:
         headers["x-amz-lex-active-contexts"] = input_["active_contexts"]
     body = input_["input_stream"]
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_lex_runtime_service._body.Body):
         body = cast(capo_lex_runtime_service._body.Body[Iterator[bytes]], body)
         stream = body.stream
@@ -333,6 +335,8 @@ async def async_build_request(
     if "active_contexts" in input_:
         headers["x-amz-lex-active-contexts"] = input_["active_contexts"]
     body = input_["input_stream"]
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_lex_runtime_service._body.Body):
         body = cast(capo_lex_runtime_service._body.Body[AsyncIterator[bytes]], body)
         stream = body.stream

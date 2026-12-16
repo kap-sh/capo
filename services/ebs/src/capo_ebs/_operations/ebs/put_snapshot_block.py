@@ -154,6 +154,8 @@ def build_request(
             )
         )
     body = input_["block_data"]
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_ebs._body.Body):
         body = cast(capo_ebs._body.Body[Iterator[bytes]], body)
         stream = body.stream
@@ -216,6 +218,8 @@ async def async_build_request(
             )
         )
     body = input_["block_data"]
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_ebs._body.Body):
         body = cast(capo_ebs._body.Body[AsyncIterator[bytes]], body)
         stream = body.stream

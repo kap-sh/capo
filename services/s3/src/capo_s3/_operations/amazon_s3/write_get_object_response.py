@@ -256,6 +256,8 @@ def build_request(
             "true" if input_["bucket_key_enabled"] else "false"
         )
     body = input_.get("body", b"")
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_s3._body.Body):
         body = cast(capo_s3._body.Body[Iterator[bytes]], body)
         stream = body.stream
@@ -455,6 +457,8 @@ async def async_build_request(
             "true" if input_["bucket_key_enabled"] else "false"
         )
     body = input_.get("body", b"")
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_s3._body.Body):
         body = cast(capo_s3._body.Body[AsyncIterator[bytes]], body)
         stream = body.stream

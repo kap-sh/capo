@@ -241,6 +241,8 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body = input_["invoke_args"]
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_lambda._body.Body):
         body = cast(capo_lambda._body.Body[Iterator[bytes]], body)
         stream = body.stream
@@ -288,6 +290,8 @@ async def async_build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body = input_["invoke_args"]
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_lambda._body.Body):
         body = cast(capo_lambda._body.Body[AsyncIterator[bytes]], body)
         stream = body.stream

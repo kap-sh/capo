@@ -137,6 +137,8 @@ def build_request(
     if "range" in input_:
         headers["Content-Range"] = input_["range"]
     body = input_.get("body", b"")
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_glacier._body.Body):
         body = cast(capo_glacier._body.Body[Iterator[bytes]], body)
         stream = body.stream
@@ -193,6 +195,8 @@ async def async_build_request(
     if "range" in input_:
         headers["Content-Range"] = input_["range"]
     body = input_.get("body", b"")
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_glacier._body.Body):
         body = cast(capo_glacier._body.Body[AsyncIterator[bytes]], body)
         stream = body.stream

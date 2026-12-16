@@ -196,6 +196,8 @@ def build_request(
     if "response_content_type" in input_:
         headers["Response-Content-Type"] = input_["response_content_type"]
     body = input_.get("input_stream", b"")
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_lex_runtime_v2._body.Body):
         body = cast(capo_lex_runtime_v2._body.Body[Iterator[bytes]], body)
         stream = body.stream
@@ -257,6 +259,8 @@ async def async_build_request(
     if "response_content_type" in input_:
         headers["Response-Content-Type"] = input_["response_content_type"]
     body = input_.get("input_stream", b"")
+    if "content-type" not in [header.lower() for header in headers]:
+        headers["content-type"] = "application/octet-stream"
     if isinstance(body, capo_lex_runtime_v2._body.Body):
         body = cast(capo_lex_runtime_v2._body.Body[AsyncIterator[bytes]], body)
         stream = body.stream
