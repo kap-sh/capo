@@ -4,8 +4,6 @@
 
 **The typed AWS SDK for Python. Async and sync, every service, one small package each.**
 
-Manage AWS services like a [capo](https://en.wikipedia.org/wiki/Caporegime).
-
 [![CI](https://github.com/kap-sh/capo/actions/workflows/ci.yml/badge.svg)](https://github.com/kap-sh/capo/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/pypi/pyversions/capo-s3?color=b42318)](https://pypi.org/project/capo-s3/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-b42318)](LICENSE)

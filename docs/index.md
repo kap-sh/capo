@@ -8,7 +8,7 @@ hide:
 
 <h1 class="capo-hero__title">capo</h1>
 
-<p class="capo-hero__tagline">Community-driven AWS SDK for Python.<br>Manage AWS services like a <a href="https://en.wikipedia.org/wiki/Caporegime">capo</a>.</p>
+<p class="capo-hero__tagline">Community-driven AWS SDK for Python.</p>
 
 <div class="capo-hero__actions" markdown>
 
