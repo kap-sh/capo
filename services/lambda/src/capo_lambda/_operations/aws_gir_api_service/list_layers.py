@@ -144,7 +144,7 @@ def build_request(
                 ("States", capo_lambda.types.layer_state_filter.serialize_json(item))
             )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -147,7 +147,7 @@ def build_request(
             ("type", capo_quicksight.types.theme_type.serialize_json(input_["type"]))
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

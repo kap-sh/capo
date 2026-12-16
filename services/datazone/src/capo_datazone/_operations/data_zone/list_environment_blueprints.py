@@ -133,7 +133,7 @@ def build_request(
     if "managed" in input_:
         params.append(("managed", "true" if input_["managed"] else "false"))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

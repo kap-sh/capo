@@ -126,7 +126,7 @@ def build_request(
     if "max_directory_buckets" in input_:
         params.append(("max-directory-buckets", str(input_["max_directory_buckets"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

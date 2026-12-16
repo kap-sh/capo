@@ -134,7 +134,7 @@ def build_request(
     if "group_id" in input_:
         params.append(("groupId", input_["group_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

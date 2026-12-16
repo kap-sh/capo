@@ -123,7 +123,7 @@ def build_request(
     if "name_prefix_filter" in input_:
         params.append(("namePrefixFilter", input_["name_prefix_filter"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -135,7 +135,7 @@ def build_request(
     if "listing_revision" in input_:
         params.append(("listingRevision", input_["listing_revision"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

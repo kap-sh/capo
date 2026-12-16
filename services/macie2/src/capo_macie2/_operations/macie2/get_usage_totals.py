@@ -135,7 +135,7 @@ def build_request(
     if "time_range" in input_:
         params.append(("timeRange", input_["time_range"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

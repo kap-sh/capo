@@ -105,7 +105,7 @@ def build_request(
     if "registry_name" in input_:
         params.append(("registryName", input_["registry_name"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

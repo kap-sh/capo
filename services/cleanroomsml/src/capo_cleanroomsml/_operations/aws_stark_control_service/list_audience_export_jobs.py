@@ -116,7 +116,7 @@ def build_request(
             ("audienceGenerationJobArn", input_["audience_generation_job_arn"])
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

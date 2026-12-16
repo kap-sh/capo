@@ -130,7 +130,7 @@ def build_request(
     if "source_arn_prefix" in input_:
         params.append(("sourceArnPrefix", input_["source_arn_prefix"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

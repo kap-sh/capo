@@ -131,7 +131,7 @@ def build_request(
     if "page_token" in input_:
         params.append(("PageToken", input_["page_token"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

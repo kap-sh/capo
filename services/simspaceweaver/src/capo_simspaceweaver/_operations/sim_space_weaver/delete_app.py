@@ -119,7 +119,7 @@ def build_request(
     if "app" in input_:
         params.append(("app", input_["app"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -129,7 +129,7 @@ def build_request(
     if "client_request_token" in input_:
         params.append(("clientRequestToken", input_["client_request_token"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

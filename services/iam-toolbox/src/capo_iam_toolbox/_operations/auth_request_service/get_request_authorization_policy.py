@@ -116,7 +116,7 @@ def build_request(
     if "policy_uri" in input_:
         params.append(("policyUri", input_["policy_uri"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

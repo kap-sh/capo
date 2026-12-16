@@ -131,7 +131,7 @@ def build_request(
             ("forceDeleteAWSJob", "true" if input_["force_delete_aws_job"] else "false")
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

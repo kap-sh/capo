@@ -136,7 +136,7 @@ def build_request(
     if "packaging_group_id" in input_:
         params.append(("packagingGroupId", input_["packaging_group_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

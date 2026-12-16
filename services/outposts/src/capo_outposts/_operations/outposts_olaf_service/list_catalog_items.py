@@ -146,7 +146,7 @@ def build_request(
         for item in input_["ec2_family_filter"]:
             params.append(("EC2FamilyFilter", item))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

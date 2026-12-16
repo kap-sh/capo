@@ -128,7 +128,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "account_id" in input_:
         headers["x-amz-account-id"] = input_["account_id"]
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

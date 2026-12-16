@@ -129,7 +129,7 @@ def build_request(
     if "skip_snapshot" in input_:
         params.append(("skipSnapshot", "true" if input_["skip_snapshot"] else "false"))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

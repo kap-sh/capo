@@ -156,7 +156,7 @@ def build_request(
             ("order", capo_mediaconvert.types.order.serialize_json(input_["order"]))
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

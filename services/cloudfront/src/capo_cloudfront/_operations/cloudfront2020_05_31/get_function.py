@@ -131,7 +131,7 @@ def build_request(
             ("Stage", capo_cloudfront.types.function_stage.to_xml_text(input_["stage"]))
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

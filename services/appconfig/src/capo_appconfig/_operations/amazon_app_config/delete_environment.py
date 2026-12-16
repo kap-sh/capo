@@ -108,7 +108,7 @@ def build_request(
                 input_["deletion_protection_check"]
             )
         )
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -125,7 +125,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "allow_revert" in input_:
         headers["Allow-Revert"] = "true" if input_["allow_revert"] else "false"
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

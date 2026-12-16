@@ -115,7 +115,7 @@ def build_request(
     if "verbose" in input_:
         params.append(("verbose", "true" if input_["verbose"] else "false"))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

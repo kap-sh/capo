@@ -171,7 +171,7 @@ def build_request(
     if "by_message_category" in input_:
         params.append(("messageCategory", input_["by_message_category"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

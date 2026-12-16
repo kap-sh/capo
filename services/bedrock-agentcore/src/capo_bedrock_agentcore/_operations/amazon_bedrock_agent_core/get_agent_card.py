@@ -156,7 +156,7 @@ def build_request(
         headers["X-Amzn-Bedrock-AgentCore-Runtime-Session-Id"] = input_[
             "runtime_session_id"
         ]
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -128,7 +128,7 @@ def build_request(
     if "is_recursive" in input_:
         params.append(("isRecursive", "true" if input_["is_recursive"] else "false"))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

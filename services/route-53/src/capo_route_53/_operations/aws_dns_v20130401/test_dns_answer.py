@@ -136,7 +136,7 @@ def build_request(
     if "edns0_client_subnet_mask" in input_:
         params.append(("edns0clientsubnetmask", input_["edns0_client_subnet_mask"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

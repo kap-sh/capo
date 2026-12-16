@@ -123,7 +123,7 @@ def build_request(
     if "acm_certificate_arn" in input_:
         params.append(("acmCertificateArn", input_["acm_certificate_arn"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

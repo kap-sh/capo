@@ -154,7 +154,7 @@ def build_request(
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     if "object_if_match" in input_:
         headers["x-amz-object-if-match"] = input_["object_if_match"]
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

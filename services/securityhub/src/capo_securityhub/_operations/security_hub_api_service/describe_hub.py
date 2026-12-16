@@ -124,7 +124,7 @@ def build_request(
     if "hub_arn" in input_:
         params.append(("HubArn", input_["hub_arn"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

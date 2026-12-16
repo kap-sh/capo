@@ -143,7 +143,7 @@ def build_request(
     if "session_name" in input_:
         params.append(("sessionName", input_["session_name"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

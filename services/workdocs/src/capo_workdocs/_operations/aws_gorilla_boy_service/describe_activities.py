@@ -160,7 +160,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "authentication_token" in input_:
         headers["Authentication"] = input_["authentication_token"]
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

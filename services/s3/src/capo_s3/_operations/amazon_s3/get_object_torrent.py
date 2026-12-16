@@ -140,7 +140,7 @@ def build_request(
         )
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

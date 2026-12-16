@@ -194,7 +194,7 @@ def build_request(
         headers["x-amz-server-side-encryption-bucket-key-enabled"] = (
             "true" if input_["bucket_key_enabled"] else "false"
         )
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -142,7 +142,7 @@ def build_request(
     if "max_namespaces" in input_:
         params.append(("maxNamespaces", str(input_["max_namespaces"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

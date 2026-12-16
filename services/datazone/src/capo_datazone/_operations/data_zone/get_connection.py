@@ -137,7 +137,7 @@ def build_request(
     if "with_secret" in input_:
         params.append(("withSecret", "true" if input_["with_secret"] else "false"))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

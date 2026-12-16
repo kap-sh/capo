@@ -112,7 +112,7 @@ def build_request(
     url = endpoint.url.rstrip("/") + "/2021-01-01/opensearch/defaultApplicationSetting"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

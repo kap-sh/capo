@@ -132,7 +132,7 @@ def build_request(
     for item in input_["metric_definition_ids"]:
         params.append(("metricDefinitionIds", item))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

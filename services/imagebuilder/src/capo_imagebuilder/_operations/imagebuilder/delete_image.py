@@ -133,7 +133,7 @@ def build_request(
     if "image_build_version_arn" in input_:
         params.append(("imageBuildVersionArn", input_["image_build_version_arn"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

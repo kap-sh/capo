@@ -128,7 +128,7 @@ def build_request(
         for item in input_["operating_address_city_filter"]:
             params.append(("OperatingAddressCityFilter", item))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

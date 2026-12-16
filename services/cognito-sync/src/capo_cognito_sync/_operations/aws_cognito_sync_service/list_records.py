@@ -133,7 +133,7 @@ def build_request(
     if "sync_session_token" in input_:
         params.append(("syncSessionToken", input_["sync_session_token"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

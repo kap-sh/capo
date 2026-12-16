@@ -112,7 +112,7 @@ def build_request(
         headers["x-amz-account-id"] = input_["account_id"]
     if "outpost_id" in input_:
         headers["x-amz-outpost-id"] = input_["outpost_id"]
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

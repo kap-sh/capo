@@ -130,7 +130,7 @@ def build_request(
     if "control_catalog_id" in input_:
         params.append(("controlCatalogId", input_["control_catalog_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

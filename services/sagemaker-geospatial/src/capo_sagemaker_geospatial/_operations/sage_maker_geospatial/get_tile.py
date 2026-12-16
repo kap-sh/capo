@@ -148,7 +148,7 @@ def build_request(
     if "execution_role_arn" in input_:
         params.append(("ExecutionRoleArn", input_["execution_role_arn"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

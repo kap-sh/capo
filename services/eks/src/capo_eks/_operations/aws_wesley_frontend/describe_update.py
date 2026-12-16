@@ -126,7 +126,7 @@ def build_request(
     if "capability_name" in input_:
         params.append(("capabilityName", input_["capability_name"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -105,7 +105,7 @@ def build_request(
     if "channel_subtype" in input_:
         params.append(("channelSubtype", input_["channel_subtype"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

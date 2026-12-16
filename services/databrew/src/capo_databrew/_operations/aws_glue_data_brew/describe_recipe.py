@@ -113,7 +113,7 @@ def build_request(
     if "recipe_version" in input_:
         params.append(("recipeVersion", input_["recipe_version"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -160,7 +160,7 @@ def build_request(
         headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
             input_["request_payer"]
         )
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -124,7 +124,7 @@ def build_request(
     if "outpost_id" in input_:
         params.append(("outpostId", input_["outpost_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

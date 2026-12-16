@@ -143,7 +143,7 @@ def build_request(
                 input_["iot_endpoint_type"]
             )
         )
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

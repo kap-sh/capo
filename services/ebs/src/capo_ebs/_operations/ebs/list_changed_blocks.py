@@ -140,7 +140,7 @@ def build_request(
     if "starting_block_index" in input_:
         params.append(("startingBlockIndex", str(input_["starting_block_index"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

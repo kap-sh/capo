@@ -124,7 +124,7 @@ def build_request(
     url = url.replace("{componentTypeId}", quote(input_["component_type_id"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

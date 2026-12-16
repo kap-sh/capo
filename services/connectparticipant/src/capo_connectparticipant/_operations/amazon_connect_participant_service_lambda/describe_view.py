@@ -129,7 +129,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "connection_token" in input_:
         headers["X-Amz-Bearer"] = input_["connection_token"]
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

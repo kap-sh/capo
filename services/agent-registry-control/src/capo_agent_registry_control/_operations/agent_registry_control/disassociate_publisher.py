@@ -93,7 +93,7 @@ def build_request(
     url = url.replace("{recordArn+}", quote(input_["record_arn"], safe="/"))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

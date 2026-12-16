@@ -122,7 +122,7 @@ def build_request(
     if "execution_number" in input_:
         params.append(("executionNumber", str(input_["execution_number"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

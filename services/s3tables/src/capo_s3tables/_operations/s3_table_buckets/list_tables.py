@@ -139,7 +139,7 @@ def build_request(
     if "max_tables" in input_:
         params.append(("maxTables", str(input_["max_tables"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

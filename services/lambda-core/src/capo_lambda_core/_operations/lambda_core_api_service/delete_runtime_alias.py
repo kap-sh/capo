@@ -120,7 +120,7 @@ def build_request(
         headers["x-amzn-runtime-recovery-window-in-days"] = str(
             input_["recovery_window_in_days"]
         )
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

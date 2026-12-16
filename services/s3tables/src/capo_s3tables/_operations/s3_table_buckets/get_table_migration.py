@@ -141,7 +141,7 @@ def build_request(
     if "table_arn" in input_:
         params.append(("tableARN", input_["table_arn"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

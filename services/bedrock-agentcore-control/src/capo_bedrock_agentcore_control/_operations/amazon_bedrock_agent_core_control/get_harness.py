@@ -127,7 +127,7 @@ def build_request(
     if "harness_version" in input_:
         params.append(("harnessVersion", input_["harness_version"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

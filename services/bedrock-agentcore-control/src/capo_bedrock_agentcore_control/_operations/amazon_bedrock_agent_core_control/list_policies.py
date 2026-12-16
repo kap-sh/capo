@@ -131,7 +131,7 @@ def build_request(
     if "target_resource_scope" in input_:
         params.append(("targetResourceScope", input_["target_resource_scope"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

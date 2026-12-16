@@ -150,7 +150,7 @@ def build_request(
     if "aws_application_arn" in input_:
         params.append(("awsApplicationArn", input_["aws_application_arn"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

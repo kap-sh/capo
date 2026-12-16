@@ -177,7 +177,7 @@ def build_request(
         headers["x-amz-server-side-encryption-customer-key-MD5"] = input_[
             "sse_customer_key_md5"
         ]
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

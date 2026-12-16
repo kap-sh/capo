@@ -131,7 +131,7 @@ def build_request(
     if "resolved" in input_:
         params.append(("resolved", "true" if input_["resolved"] else "false"))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

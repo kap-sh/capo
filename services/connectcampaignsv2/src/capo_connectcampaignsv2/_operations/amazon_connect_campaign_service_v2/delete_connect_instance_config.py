@@ -112,7 +112,7 @@ def build_request(
     if "campaign_deletion_policy" in input_:
         params.append(("campaignDeletionPolicy", input_["campaign_deletion_policy"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

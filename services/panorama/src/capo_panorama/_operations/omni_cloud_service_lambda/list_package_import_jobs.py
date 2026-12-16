@@ -120,7 +120,7 @@ def build_request(
         params.append(("NextToken", input_["next_token"]))
     params.append(("MaxResults", str(input_.get("max_results", 0))))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

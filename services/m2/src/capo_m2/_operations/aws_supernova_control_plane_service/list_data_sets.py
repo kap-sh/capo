@@ -147,7 +147,7 @@ def build_request(
     if "name_filter" in input_:
         params.append(("nameFilter", input_["name_filter"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

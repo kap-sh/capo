@@ -127,7 +127,7 @@ def build_request(
     if "owner_account" in input_:
         params.append(("OwnerAccount", input_["owner_account"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -161,7 +161,7 @@ def build_request(
         )
     if "if_match_size" in input_:
         headers["x-amz-if-match-size"] = str(input_["if_match_size"])
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

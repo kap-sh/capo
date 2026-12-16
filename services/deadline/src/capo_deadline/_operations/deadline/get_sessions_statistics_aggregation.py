@@ -129,7 +129,7 @@ def build_request(
     if "aggregation_id" in input_:
         params.append(("aggregationId", input_["aggregation_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

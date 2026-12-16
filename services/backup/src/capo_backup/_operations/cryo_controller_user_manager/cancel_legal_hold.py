@@ -119,7 +119,7 @@ def build_request(
     if "retain_record_in_days" in input_:
         params.append(("retainRecordInDays", str(input_["retain_record_in_days"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

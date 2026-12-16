@@ -156,7 +156,7 @@ def build_request(
         headers["x-amz-if-match-initiated-time"] = (
             capo_s3._protocol.serialize.fmt_http_date(input_["if_match_initiated_time"])
         )
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

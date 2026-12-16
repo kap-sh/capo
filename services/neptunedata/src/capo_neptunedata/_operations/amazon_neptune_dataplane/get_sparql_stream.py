@@ -182,7 +182,7 @@ def build_request(
         headers["Accept-Encoding"] = capo_neptunedata.types.encoding.serialize_json(
             input_["encoding"]
         )
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

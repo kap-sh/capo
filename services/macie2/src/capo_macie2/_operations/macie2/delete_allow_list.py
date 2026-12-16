@@ -117,7 +117,7 @@ def build_request(
     if "ignore_job_checks" in input_:
         params.append(("ignoreJobChecks", input_["ignore_job_checks"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

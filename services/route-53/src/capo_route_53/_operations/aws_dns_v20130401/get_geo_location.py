@@ -122,7 +122,7 @@ def build_request(
     if "subdivision_code" in input_:
         params.append(("subdivisioncode", input_["subdivision_code"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

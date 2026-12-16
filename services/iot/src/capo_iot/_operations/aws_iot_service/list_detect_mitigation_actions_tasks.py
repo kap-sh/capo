@@ -126,7 +126,7 @@ def build_request(
             ("endTime", capo_iot._protocol.serialize.fmt_date_time(input_["end_time"]))
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

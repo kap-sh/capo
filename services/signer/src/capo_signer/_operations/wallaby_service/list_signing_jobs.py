@@ -159,7 +159,7 @@ def build_request(
     if "job_invoker" in input_:
         params.append(("jobInvoker", input_["job_invoker"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

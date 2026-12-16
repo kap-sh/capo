@@ -126,7 +126,7 @@ def build_request(
             ("UpdatedLatestPatchVersion", input_["updated_latest_patch_version"])
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

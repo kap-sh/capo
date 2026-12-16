@@ -99,7 +99,7 @@ def build_request(
     if "force_delete" in input_:
         params.append(("forceDelete", "true" if input_["force_delete"] else "false"))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

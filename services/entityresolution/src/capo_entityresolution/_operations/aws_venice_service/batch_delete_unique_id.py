@@ -125,7 +125,7 @@ def build_request(
         headers["inputSource"] = input_["input_source"]
     if "unique_ids" in input_:
         headers["uniqueIds"] = ", ".join(item for item in input_["unique_ids"])
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -94,7 +94,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "access_token" in input_:
         headers["x-amz-sso_bearer_token"] = input_["access_token"]
-    body: bytes | None = b""
+    body: bytes | None = None
     normalized_url = zapros.URL(url)
     for k, v in params:
         normalized_url.search_params.append(k, v)

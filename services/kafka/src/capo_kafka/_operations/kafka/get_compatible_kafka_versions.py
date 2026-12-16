@@ -130,7 +130,7 @@ def build_request(
     if "cluster_arn" in input_:
         params.append(("clusterArn", input_["cluster_arn"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

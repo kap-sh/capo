@@ -140,7 +140,7 @@ def build_request(
     if "template_language_code" in input_:
         params.append(("templateLanguageCode", input_["template_language_code"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -128,7 +128,7 @@ def build_request(
     if "signal_map_identifier" in input_:
         params.append(("signalMapIdentifier", input_["signal_map_identifier"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

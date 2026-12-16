@@ -153,7 +153,7 @@ def build_request(
     if "reverse_order" in input_:
         params.append(("ReverseOrder", "true" if input_["reverse_order"] else "false"))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

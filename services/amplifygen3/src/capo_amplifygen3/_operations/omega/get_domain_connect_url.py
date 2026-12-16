@@ -122,7 +122,7 @@ def build_request(
     if "callback_url" in input_:
         params.append(("callbackUrl", input_["callback_url"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -121,7 +121,7 @@ def build_request(
     if "compliance_inquiry_id" in input_:
         params.append(("complianceInquiryId", input_["compliance_inquiry_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

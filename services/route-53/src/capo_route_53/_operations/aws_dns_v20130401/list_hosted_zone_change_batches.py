@@ -148,7 +148,7 @@ def build_request(
     if "next_token" in input_:
         params.append(("nexttoken", input_["next_token"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

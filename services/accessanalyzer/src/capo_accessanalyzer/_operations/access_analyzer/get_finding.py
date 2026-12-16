@@ -126,7 +126,7 @@ def build_request(
     if "analyzer_arn" in input_:
         params.append(("analyzerArn", input_["analyzer_arn"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

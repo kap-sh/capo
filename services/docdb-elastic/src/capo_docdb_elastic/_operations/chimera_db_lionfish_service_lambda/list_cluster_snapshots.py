@@ -121,7 +121,7 @@ def build_request(
     if "snapshot_type" in input_:
         params.append(("snapshotType", input_["snapshot_type"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

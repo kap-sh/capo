@@ -131,7 +131,7 @@ def build_request(
     if "resource_identifier" in input_:
         params.append(("resourceIdentifier", input_["resource_identifier"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

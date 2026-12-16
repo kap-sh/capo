@@ -301,7 +301,7 @@ def build_request(
         headers["x-amz-checksum-mode"] = capo_s3.types.checksum_mode.to_xml_text(
             input_["checksum_mode"]
         )
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

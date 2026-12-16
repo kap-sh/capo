@@ -133,7 +133,7 @@ def build_request(
             ("ConnectionFunctionIdentifier", input_["connection_function_identifier"])
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

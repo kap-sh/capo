@@ -135,7 +135,7 @@ def build_request(
     if "report_version" in input_:
         params.append(("reportVersion", str(input_["report_version"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

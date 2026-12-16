@@ -171,7 +171,7 @@ def build_request(
     if "silent" in input_:
         params.append(("silent", "true" if input_["silent"] else "false"))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

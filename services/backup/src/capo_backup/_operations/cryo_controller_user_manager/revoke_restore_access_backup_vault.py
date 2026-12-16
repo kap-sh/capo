@@ -109,7 +109,7 @@ def build_request(
     if "requester_comment" in input_:
         params.append(("requesterComment", input_["requester_comment"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

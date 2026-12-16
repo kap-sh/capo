@@ -132,7 +132,7 @@ def build_request(
     url = endpoint.url.rstrip("/") + "/2017-08-29/policy"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

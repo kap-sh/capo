@@ -131,7 +131,7 @@ def build_request(
         headers["x-amzn-app-auth-flow"] = (
             capo_devops_agent.types.auth_flow.serialize_json(input_["auth_flow"])
         )
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

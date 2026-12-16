@@ -135,7 +135,7 @@ def build_request(
     if "training_metrics_count" in input_:
         params.append(("training-metrics-count", str(input_["training_metrics_count"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -96,7 +96,7 @@ def build_request(
     if "domain_name_id" in input_:
         params.append(("domainNameId", input_["domain_name_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

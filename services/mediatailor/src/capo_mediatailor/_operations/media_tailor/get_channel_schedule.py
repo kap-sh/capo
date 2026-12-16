@@ -103,7 +103,7 @@ def build_request(
     if "audience" in input_:
         params.append(("audience", input_["audience"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

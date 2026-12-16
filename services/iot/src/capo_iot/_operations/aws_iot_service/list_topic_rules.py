@@ -125,7 +125,7 @@ def build_request(
     if "rule_disabled" in input_:
         params.append(("ruleDisabled", "true" if input_["rule_disabled"] else "false"))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

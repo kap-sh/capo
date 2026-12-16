@@ -194,7 +194,7 @@ def build_request(
             capo_s3.types.object_attributes.to_xml_text(item)
             for item in input_["object_attributes"]
         )
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

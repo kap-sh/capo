@@ -145,7 +145,7 @@ def build_request(
     if "recommendation_version" in input_:
         params.append(("recommendationVersion", str(input_["recommendation_version"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

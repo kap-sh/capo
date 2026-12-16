@@ -128,7 +128,7 @@ def build_request(
             ("loadDryRunConfig", "true" if input_["load_dry_run_config"] else "false")
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -122,7 +122,7 @@ def build_request(
         params.append(("maxResults", str(input_["max_results"])))
     params.append(("waitTimeSeconds", str(input_.get("wait_time_seconds", 0))))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

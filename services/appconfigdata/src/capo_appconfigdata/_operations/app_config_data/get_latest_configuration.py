@@ -145,7 +145,7 @@ def build_request(
     if "configuration_token" in input_:
         params.append(("configuration_token", input_["configuration_token"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

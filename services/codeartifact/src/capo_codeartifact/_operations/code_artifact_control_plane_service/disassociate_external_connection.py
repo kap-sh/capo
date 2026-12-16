@@ -136,7 +136,7 @@ def build_request(
     if "external_connection" in input_:
         params.append(("external-connection", input_["external_connection"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

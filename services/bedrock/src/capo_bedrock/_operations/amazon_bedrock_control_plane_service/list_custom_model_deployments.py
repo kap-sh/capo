@@ -171,7 +171,7 @@ def build_request(
     if "model_arn_equals" in input_:
         params.append(("modelArnEquals", input_["model_arn_equals"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -151,7 +151,7 @@ def build_request(
     if "video_quality" in input_:
         params.append(("videoQuality", input_["video_quality"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

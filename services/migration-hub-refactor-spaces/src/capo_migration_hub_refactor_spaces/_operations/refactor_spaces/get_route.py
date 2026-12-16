@@ -140,7 +140,7 @@ def build_request(
     url = url.replace("{RouteIdentifier}", quote(input_["route_identifier"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

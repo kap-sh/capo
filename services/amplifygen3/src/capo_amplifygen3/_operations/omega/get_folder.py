@@ -140,7 +140,7 @@ def build_request(
     if "branch" in input_:
         params.append(("branch", input_["branch"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -126,7 +126,7 @@ def build_request(
     if "model_source_equals" in input_:
         params.append(("modelSourceIdentifier", input_["model_source_equals"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

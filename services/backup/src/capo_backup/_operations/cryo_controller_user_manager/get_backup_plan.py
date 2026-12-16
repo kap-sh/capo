@@ -128,7 +128,7 @@ def build_request(
             ("MaxScheduledRunsPreview", str(input_["max_scheduled_runs_preview"]))
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

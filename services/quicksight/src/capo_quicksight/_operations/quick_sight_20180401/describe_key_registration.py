@@ -120,7 +120,7 @@ def build_request(
             ("default-key-only", "true" if input_["default_key_only"] else "false")
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

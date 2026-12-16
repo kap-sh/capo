@@ -162,7 +162,7 @@ def build_request(
         headers["accept"] = capo_medialive.types.accept_header.serialize_json(
             input_["accept"]
         )
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -137,7 +137,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "policy_name" in input_:
         headers["x-amzn-iot-policy"] = input_["policy_name"]
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

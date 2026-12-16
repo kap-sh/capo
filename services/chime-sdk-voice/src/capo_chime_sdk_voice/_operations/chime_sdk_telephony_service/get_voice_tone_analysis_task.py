@@ -151,7 +151,7 @@ def build_request(
     if "is_caller" in input_:
         params.append(("isCaller", "true" if input_["is_caller"] else "false"))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

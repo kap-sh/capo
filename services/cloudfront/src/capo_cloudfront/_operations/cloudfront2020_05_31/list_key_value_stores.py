@@ -127,7 +127,7 @@ def build_request(
     if "status" in input_:
         params.append(("Status", input_["status"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

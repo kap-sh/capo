@@ -146,7 +146,7 @@ def build_request(
                 input_["match_for_version_type"]
             )
         )
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

@@ -127,7 +127,7 @@ def build_request(
     if "data_source_id" in input_:
         params.append(("dataSourceId", input_["data_source_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

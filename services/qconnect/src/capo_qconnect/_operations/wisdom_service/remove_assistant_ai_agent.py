@@ -119,7 +119,7 @@ def build_request(
     if "orchestrator_use_case" in input_:
         params.append(("orchestratorUseCase", input_["orchestrator_use_case"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

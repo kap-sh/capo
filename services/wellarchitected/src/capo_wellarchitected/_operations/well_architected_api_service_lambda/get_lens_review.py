@@ -128,7 +128,7 @@ def build_request(
     if "milestone_number" in input_:
         params.append(("MilestoneNumber", str(input_["milestone_number"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

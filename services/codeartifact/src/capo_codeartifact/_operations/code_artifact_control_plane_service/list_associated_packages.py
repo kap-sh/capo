@@ -129,7 +129,7 @@ def build_request(
     if "preview" in input_:
         params.append(("preview", "true" if input_["preview"] else "false"))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

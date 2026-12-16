@@ -138,7 +138,7 @@ def build_request(
         headers["Accept"] = capo_tnb.types.package_content_type.serialize_json(
             input_["accept"]
         )
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous

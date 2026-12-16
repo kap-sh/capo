@@ -129,7 +129,7 @@ def build_request(
     if "bucket_region" in input_:
         params.append(("bucket-region", input_["bucket_region"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = b""
+    body: bytes | None = None
     signer = (
         None
         if options.anonymous
