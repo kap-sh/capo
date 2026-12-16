@@ -8743,6 +8743,10 @@ class AsyncS3Client:
             options_, input_
         )
         request = strip_checksum_headers(request)
+        if content_type is None:
+            # Leave the default application/octet-stream unsigned, so the URL
+            # takes an upload with any content type, or none.
+            request.headers.pop("content-type", None)
         signer = (request.context or {}).get("signer")
         if not isinstance(signer, SigV4Signer):
             raise RuntimeError("presign requires SigV4 credentials")
@@ -10237,6 +10241,9 @@ class AsyncS3Client:
             options_, input_
         )
         request = strip_checksum_headers(request)
+        # Leave the default application/octet-stream unsigned, so the URL
+        # takes an upload with any content type, or none.
+        request.headers.pop("content-type", None)
         signer = (request.context or {}).get("signer")
         if not isinstance(signer, SigV4Signer):
             raise RuntimeError("presign requires SigV4 credentials")
