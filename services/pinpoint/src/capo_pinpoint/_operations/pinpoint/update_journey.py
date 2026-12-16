@@ -150,7 +150,8 @@ def build_request(
         ).encode()
         headers["content-type"] = "application/json"
     else:
-        body = b""
+        body = b"{}"
+        headers["content-type"] = "application/json"
     signer = (
         None
         if options.anonymous
