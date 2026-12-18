@@ -32,4 +32,16 @@ def serialize_json(value: GetSearchResultsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSearchResultsRequest:
     out: GetSearchResultsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("searchId") is not None:
+        out["search_id"] = data["searchId"]
+    else:
+        out["search_id"] = ""
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

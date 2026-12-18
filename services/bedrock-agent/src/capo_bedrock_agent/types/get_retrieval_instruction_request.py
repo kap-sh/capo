@@ -28,4 +28,10 @@ def serialize_json(value: GetRetrievalInstructionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRetrievalInstructionRequest:
     out: GetRetrievalInstructionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("retrievalInstructionId") is not None:
+        out["retrieval_instruction_id"] = data["retrievalInstructionId"]
+    else:
+        out["retrieval_instruction_id"] = ""
+    if data.get("retrievalInstructionVersion") is not None:
+        out["retrieval_instruction_version"] = data["retrievalInstructionVersion"]
     return out

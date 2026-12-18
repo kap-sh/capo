@@ -87,7 +87,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cognito_identity_provider.types.start_web_authn_registration_response.StartWebAuthnRegistrationResponse:
     out: capo_cognito_identity_provider.types.start_web_authn_registration_response.StartWebAuthnRegistrationResponse = capo_cognito_identity_provider.types.start_web_authn_registration_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -96,7 +96,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cognito_identity_provider.types.start_web_authn_registration_response.StartWebAuthnRegistrationResponse:
     out: capo_cognito_identity_provider.types.start_web_authn_registration_response.StartWebAuthnRegistrationResponse = capo_cognito_identity_provider.types.start_web_authn_registration_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -24,4 +24,14 @@ def serialize_json(value: GetFlowRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetFlowRequest:
     out: GetFlowRequest = {}  # type: ignore[typeddict-item]
+    if data.get("flowIdentifier") is not None:
+        out["flow_identifier"] = data["flowIdentifier"]
+    else:
+        out["flow_identifier"] = ""
+    if data.get("includedData") is not None:
+        import capo_bedrock_agent.types.included_data
+
+        out["included_data"] = capo_bedrock_agent.types.included_data.deserialize_json(
+            data["includedData"]
+        )
     return out

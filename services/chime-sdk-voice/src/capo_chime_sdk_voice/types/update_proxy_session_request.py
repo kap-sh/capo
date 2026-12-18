@@ -39,6 +39,14 @@ def serialize_json(value: UpdateProxySessionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateProxySessionRequest:
     out: UpdateProxySessionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("VoiceConnectorId") is not None:
+        out["voice_connector_id"] = data["VoiceConnectorId"]
+    else:
+        out["voice_connector_id"] = ""
+    if data.get("ProxySessionId") is not None:
+        out["proxy_session_id"] = data["ProxySessionId"]
+    else:
+        out["proxy_session_id"] = ""
     if data.get("Capabilities") is not None:
         import capo_chime_sdk_voice.types.capability_list
 

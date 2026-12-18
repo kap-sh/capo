@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_efs.types.describe_replication_configurations_response.DescribeReplicationConfigurationsResponse:
     out: capo_efs.types.describe_replication_configurations_response.DescribeReplicationConfigurationsResponse = capo_efs.types.describe_replication_configurations_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_efs.types.describe_replication_configurations_response.DescribeReplicationConfigurationsResponse:
     out: capo_efs.types.describe_replication_configurations_response.DescribeReplicationConfigurationsResponse = capo_efs.types.describe_replication_configurations_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

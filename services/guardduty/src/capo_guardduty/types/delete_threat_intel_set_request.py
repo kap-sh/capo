@@ -24,4 +24,12 @@ def serialize_json(value: DeleteThreatIntelSetRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteThreatIntelSetRequest:
     out: DeleteThreatIntelSetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DetectorId") is not None:
+        out["detector_id"] = data["DetectorId"]
+    else:
+        out["detector_id"] = ""
+    if data.get("ThreatIntelSetId") is not None:
+        out["threat_intel_set_id"] = data["ThreatIntelSetId"]
+    else:
+        out["threat_intel_set_id"] = ""
     return out

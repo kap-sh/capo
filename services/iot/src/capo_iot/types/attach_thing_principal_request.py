@@ -29,4 +29,16 @@ def serialize_json(value: AttachThingPrincipalRequest) -> dict:
 
 def deserialize_json(data: dict) -> AttachThingPrincipalRequest:
     out: AttachThingPrincipalRequest = {}  # type: ignore[typeddict-item]
+    if data.get("thingName") is not None:
+        out["thing_name"] = data["thingName"]
+    else:
+        out["thing_name"] = ""
+    if data.get("thingPrincipalType") is not None:
+        import capo_iot.types.thing_principal_type
+
+        out["thing_principal_type"] = (
+            capo_iot.types.thing_principal_type.deserialize_json(
+                data["thingPrincipalType"]
+            )
+        )
     return out

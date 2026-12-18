@@ -31,4 +31,16 @@ def serialize_xml(value: ListBucketsRequest, parent: Element, tag: str) -> None:
 
 def deserialize_xml(el: Element) -> ListBucketsRequest:
     out: ListBucketsRequest = {}  # type: ignore[typeddict-item]
+    child_max_buckets = el.find("MaxBuckets")
+    if child_max_buckets is not None:
+        out["max_buckets"] = int(child_max_buckets.text or "")
+    child_continuation_token = el.find("ContinuationToken")
+    if child_continuation_token is not None:
+        out["continuation_token"] = str(child_continuation_token.text or "")
+    child_prefix = el.find("Prefix")
+    if child_prefix is not None:
+        out["prefix"] = str(child_prefix.text or "")
+    child_bucket_region = el.find("BucketRegion")
+    if child_bucket_region is not None:
+        out["bucket_region"] = str(child_bucket_region.text or "")
     return out

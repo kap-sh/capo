@@ -61,6 +61,14 @@ def serialize_json(value: UpdateMetricRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateMetricRequest:
     out: UpdateMetricRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
+    if data.get("metricId") is not None:
+        out["metric_id"] = data["metricId"]
+    else:
+        out["metric_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("description") is not None:

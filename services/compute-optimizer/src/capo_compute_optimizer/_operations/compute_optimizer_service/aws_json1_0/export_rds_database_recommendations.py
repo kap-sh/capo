@@ -85,7 +85,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_compute_optimizer.types.export_rds_database_recommendations_response.ExportRDSDatabaseRecommendationsResponse:
     out: capo_compute_optimizer.types.export_rds_database_recommendations_response.ExportRDSDatabaseRecommendationsResponse = capo_compute_optimizer.types.export_rds_database_recommendations_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -94,7 +94,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_compute_optimizer.types.export_rds_database_recommendations_response.ExportRDSDatabaseRecommendationsResponse:
     out: capo_compute_optimizer.types.export_rds_database_recommendations_response.ExportRDSDatabaseRecommendationsResponse = capo_compute_optimizer.types.export_rds_database_recommendations_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

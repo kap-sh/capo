@@ -28,4 +28,12 @@ def serialize_json(value: ListChannelsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListChannelsInput:
     out: ListChannelsInput = {}  # type: ignore[typeddict-item]
+    if data.get("spaceId") is not None:
+        out["space_id"] = data["spaceId"]
+    else:
+        out["space_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

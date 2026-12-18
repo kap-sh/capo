@@ -53,7 +53,7 @@ def handle_response(
 ) -> capo_wafv2.types.list_ip_sets_response.ListIPSetsResponse:
     out: capo_wafv2.types.list_ip_sets_response.ListIPSetsResponse = (
         capo_wafv2.types.list_ip_sets_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -64,7 +64,7 @@ async def async_handle_response(
 ) -> capo_wafv2.types.list_ip_sets_response.ListIPSetsResponse:
     out: capo_wafv2.types.list_ip_sets_response.ListIPSetsResponse = (
         capo_wafv2.types.list_ip_sets_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

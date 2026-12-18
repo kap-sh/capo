@@ -74,6 +74,10 @@ def serialize_json(value: UpdateIntegrationResponseRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateIntegrationResponseRequest:
     out: UpdateIntegrationResponseRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApiId") is not None:
+        out["api_id"] = data["ApiId"]
+    else:
+        out["api_id"] = ""
     if data.get("contentHandlingStrategy") is not None:
         import capo_apigatewayv2.types.content_handling_strategy
 
@@ -82,6 +86,14 @@ def deserialize_json(data: dict) -> UpdateIntegrationResponseRequest:
                 data["contentHandlingStrategy"]
             )
         )
+    if data.get("IntegrationId") is not None:
+        out["integration_id"] = data["IntegrationId"]
+    else:
+        out["integration_id"] = ""
+    if data.get("IntegrationResponseId") is not None:
+        out["integration_response_id"] = data["IntegrationResponseId"]
+    else:
+        out["integration_response_id"] = ""
     if data.get("integrationResponseKey") is not None:
         out["integration_response_key"] = data["integrationResponseKey"]
     if data.get("responseParameters") is not None:

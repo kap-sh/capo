@@ -40,7 +40,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.delete_maintenance_window_result.DeleteMaintenanceWindowResult:
     out: capo_ssm.types.delete_maintenance_window_result.DeleteMaintenanceWindowResult = capo_ssm.types.delete_maintenance_window_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -49,7 +49,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.delete_maintenance_window_result.DeleteMaintenanceWindowResult:
     out: capo_ssm.types.delete_maintenance_window_result.DeleteMaintenanceWindowResult = capo_ssm.types.delete_maintenance_window_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

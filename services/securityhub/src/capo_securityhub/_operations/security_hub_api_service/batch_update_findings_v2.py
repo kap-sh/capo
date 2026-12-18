@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_securityhub.types.batch_update_findings_v2_response.BatchUpdateFindingsV2Response:
     out: capo_securityhub.types.batch_update_findings_v2_response.BatchUpdateFindingsV2Response = capo_securityhub.types.batch_update_findings_v2_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_securityhub.types.batch_update_findings_v2_response.BatchUpdateFindingsV2Response:
     out: capo_securityhub.types.batch_update_findings_v2_response.BatchUpdateFindingsV2Response = capo_securityhub.types.batch_update_findings_v2_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

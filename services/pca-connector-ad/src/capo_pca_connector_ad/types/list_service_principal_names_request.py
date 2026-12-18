@@ -27,4 +27,12 @@ def serialize_json(value: ListServicePrincipalNamesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListServicePrincipalNamesRequest:
     out: ListServicePrincipalNamesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("DirectoryRegistrationArn") is not None:
+        out["directory_registration_arn"] = data["DirectoryRegistrationArn"]
+    else:
+        out["directory_registration_arn"] = ""
     return out

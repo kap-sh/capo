@@ -46,7 +46,7 @@ def handle_response(
 ) -> capo_connecthealth.types.get_domain_output.GetDomainOutput:
     out: capo_connecthealth.types.get_domain_output.GetDomainOutput = (
         capo_connecthealth.types.get_domain_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -57,7 +57,7 @@ async def async_handle_response(
 ) -> capo_connecthealth.types.get_domain_output.GetDomainOutput:
     out: capo_connecthealth.types.get_domain_output.GetDomainOutput = (
         capo_connecthealth.types.get_domain_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

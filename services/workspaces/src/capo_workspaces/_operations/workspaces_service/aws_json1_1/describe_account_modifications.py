@@ -41,7 +41,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.describe_account_modifications_result.DescribeAccountModificationsResult:
     out: capo_workspaces.types.describe_account_modifications_result.DescribeAccountModificationsResult = capo_workspaces.types.describe_account_modifications_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -50,7 +50,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.describe_account_modifications_result.DescribeAccountModificationsResult:
     out: capo_workspaces.types.describe_account_modifications_result.DescribeAccountModificationsResult = capo_workspaces.types.describe_account_modifications_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

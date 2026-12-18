@@ -33,6 +33,10 @@ def serialize_json(value: UpdatePhoneNumberMetadataRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdatePhoneNumberMetadataRequest:
     out: UpdatePhoneNumberMetadataRequest = {}  # type: ignore[typeddict-item]
+    if data.get("PhoneNumberId") is not None:
+        out["phone_number_id"] = data["PhoneNumberId"]
+    else:
+        out["phone_number_id"] = ""
     if data.get("PhoneNumberDescription") is not None:
         out["phone_number_description"] = data["PhoneNumberDescription"]
     if data.get("ClientToken") is not None:

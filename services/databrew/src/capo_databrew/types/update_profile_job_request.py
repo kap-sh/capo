@@ -125,6 +125,10 @@ def deserialize_json(data: dict) -> UpdateProfileJobRequest:
         out["encryption_mode"] = capo_databrew.types.encryption_mode.deserialize_json(
             data["EncryptionMode"]
         )
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     if data.get("LogSubscription") is not None:
         import capo_databrew.types.log_subscription
 

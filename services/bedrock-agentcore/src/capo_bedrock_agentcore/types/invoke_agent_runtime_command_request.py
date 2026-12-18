@@ -54,6 +54,14 @@ def serialize_json(value: InvokeAgentRuntimeCommandRequest) -> dict:
 
 def deserialize_json(data: dict) -> InvokeAgentRuntimeCommandRequest:
     out: InvokeAgentRuntimeCommandRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentRuntimeArn") is not None:
+        out["agent_runtime_arn"] = data["agentRuntimeArn"]
+    else:
+        out["agent_runtime_arn"] = ""
+    if data.get("qualifier") is not None:
+        out["qualifier"] = data["qualifier"]
+    if data.get("accountId") is not None:
+        out["account_id"] = data["accountId"]
     if data.get("body") is not None:
         import capo_bedrock_agentcore.types.invoke_agent_runtime_command_request_body
 

@@ -38,6 +38,14 @@ def serialize_json(value: ListConfigurationBundleVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListConfigurationBundleVersionsRequest:
     out: ListConfigurationBundleVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("bundleId") is not None:
+        out["bundle_id"] = data["bundleId"]
+    else:
+        out["bundle_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     if data.get("filter") is not None:
         import capo_bedrock_agentcore_control.types.version_filter
 

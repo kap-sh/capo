@@ -72,7 +72,7 @@ def handle_response(
 ) -> capo_resiliencehubv2.types.create_policy_response.CreatePolicyResponse:
     out: capo_resiliencehubv2.types.create_policy_response.CreatePolicyResponse = (
         capo_resiliencehubv2.types.create_policy_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -83,7 +83,7 @@ async def async_handle_response(
 ) -> capo_resiliencehubv2.types.create_policy_response.CreatePolicyResponse:
     out: capo_resiliencehubv2.types.create_policy_response.CreatePolicyResponse = (
         capo_resiliencehubv2.types.create_policy_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

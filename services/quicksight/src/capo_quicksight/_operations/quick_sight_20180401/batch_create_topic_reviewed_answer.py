@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.batch_create_topic_reviewed_answer_response.BatchCreateTopicReviewedAnswerResponse:
     out: capo_quicksight.types.batch_create_topic_reviewed_answer_response.BatchCreateTopicReviewedAnswerResponse = capo_quicksight.types.batch_create_topic_reviewed_answer_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     out["status"] = response.status
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.batch_create_topic_reviewed_answer_response.BatchCreateTopicReviewedAnswerResponse:
     out: capo_quicksight.types.batch_create_topic_reviewed_answer_response.BatchCreateTopicReviewedAnswerResponse = capo_quicksight.types.batch_create_topic_reviewed_answer_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     out["status"] = response.status
     return out

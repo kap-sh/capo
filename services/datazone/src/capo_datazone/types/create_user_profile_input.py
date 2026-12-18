@@ -42,6 +42,10 @@ def serialize_json(value: CreateUserProfileInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateUserProfileInput:
     out: CreateUserProfileInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("userIdentifier") is not None:
         out["user_identifier"] = data["userIdentifier"]
     else:

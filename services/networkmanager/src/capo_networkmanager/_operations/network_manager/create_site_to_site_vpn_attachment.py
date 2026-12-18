@@ -69,7 +69,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_networkmanager.types.create_site_to_site_vpn_attachment_response.CreateSiteToSiteVpnAttachmentResponse:
     out: capo_networkmanager.types.create_site_to_site_vpn_attachment_response.CreateSiteToSiteVpnAttachmentResponse = capo_networkmanager.types.create_site_to_site_vpn_attachment_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -78,7 +78,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_networkmanager.types.create_site_to_site_vpn_attachment_response.CreateSiteToSiteVpnAttachmentResponse:
     out: capo_networkmanager.types.create_site_to_site_vpn_attachment_response.CreateSiteToSiteVpnAttachmentResponse = capo_networkmanager.types.create_site_to_site_vpn_attachment_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

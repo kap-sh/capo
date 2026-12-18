@@ -47,6 +47,10 @@ def serialize_json(value: BatchUpdateAttendeeCapabilitiesExceptRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchUpdateAttendeeCapabilitiesExceptRequest:
     out: BatchUpdateAttendeeCapabilitiesExceptRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MeetingId") is not None:
+        out["meeting_id"] = data["MeetingId"]
+    else:
+        out["meeting_id"] = ""
     if data.get("ExcludedAttendeeIds") is not None:
         import capo_chime_sdk_meetings.types.attendee_ids_list
 

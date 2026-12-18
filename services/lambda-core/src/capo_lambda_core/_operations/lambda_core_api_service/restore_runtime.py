@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_lambda_core.types.restore_runtime_response.RestoreRuntimeResponse:
     out: capo_lambda_core.types.restore_runtime_response.RestoreRuntimeResponse = (
         capo_lambda_core.types.restore_runtime_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_lambda_core.types.restore_runtime_response.RestoreRuntimeResponse:
     out: capo_lambda_core.types.restore_runtime_response.RestoreRuntimeResponse = (
         capo_lambda_core.types.restore_runtime_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

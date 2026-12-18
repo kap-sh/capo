@@ -47,7 +47,7 @@ def handle_response(
 ) -> capo_databrew.types.list_rulesets_response.ListRulesetsResponse:
     out: capo_databrew.types.list_rulesets_response.ListRulesetsResponse = (
         capo_databrew.types.list_rulesets_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -58,7 +58,7 @@ async def async_handle_response(
 ) -> capo_databrew.types.list_rulesets_response.ListRulesetsResponse:
     out: capo_databrew.types.list_rulesets_response.ListRulesetsResponse = (
         capo_databrew.types.list_rulesets_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

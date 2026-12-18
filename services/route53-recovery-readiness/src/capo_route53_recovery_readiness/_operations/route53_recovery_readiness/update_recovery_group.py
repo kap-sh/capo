@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_route53_recovery_readiness.types.update_recovery_group_response.UpdateRecoveryGroupResponse:
     out: capo_route53_recovery_readiness.types.update_recovery_group_response.UpdateRecoveryGroupResponse = capo_route53_recovery_readiness.types.update_recovery_group_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route53_recovery_readiness.types.update_recovery_group_response.UpdateRecoveryGroupResponse:
     out: capo_route53_recovery_readiness.types.update_recovery_group_response.UpdateRecoveryGroupResponse = capo_route53_recovery_readiness.types.update_recovery_group_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

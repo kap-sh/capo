@@ -85,7 +85,7 @@ def handle_response(
     capo_lambda.types.event_source_mapping_configuration.EventSourceMappingConfiguration
 ):
     out: capo_lambda.types.event_source_mapping_configuration.EventSourceMappingConfiguration = capo_lambda.types.event_source_mapping_configuration.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -96,7 +96,7 @@ async def async_handle_response(
     capo_lambda.types.event_source_mapping_configuration.EventSourceMappingConfiguration
 ):
     out: capo_lambda.types.event_source_mapping_configuration.EventSourceMappingConfiguration = capo_lambda.types.event_source_mapping_configuration.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

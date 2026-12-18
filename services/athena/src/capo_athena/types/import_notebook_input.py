@@ -48,6 +48,10 @@ def serialize_json(value: ImportNotebookInput) -> dict:
 
 def deserialize_json(data: dict) -> ImportNotebookInput:
     out: ImportNotebookInput = {}  # type: ignore[typeddict-item]
+    if data.get("WorkGroup") is not None:
+        out["work_group"] = data["WorkGroup"]
+    else:
+        out["work_group"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

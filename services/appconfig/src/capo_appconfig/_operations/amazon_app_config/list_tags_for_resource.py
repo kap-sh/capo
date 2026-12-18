@@ -52,7 +52,9 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appconfig.types.resource_tags.ResourceTags:
     out: capo_appconfig.types.resource_tags.ResourceTags = (
-        capo_appconfig.types.resource_tags.deserialize_json(json.loads(response.read()))
+        capo_appconfig.types.resource_tags.deserialize_json(
+            json.loads(response.read() or b"{}")
+        )
     )
     return out
 
@@ -62,7 +64,7 @@ async def async_handle_response(
 ) -> capo_appconfig.types.resource_tags.ResourceTags:
     out: capo_appconfig.types.resource_tags.ResourceTags = (
         capo_appconfig.types.resource_tags.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

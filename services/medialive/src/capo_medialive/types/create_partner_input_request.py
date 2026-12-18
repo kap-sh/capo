@@ -32,6 +32,10 @@ def serialize_json(value: CreatePartnerInputRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreatePartnerInputRequest:
     out: CreatePartnerInputRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InputId") is not None:
+        out["input_id"] = data["InputId"]
+    else:
+        out["input_id"] = ""
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
     if data.get("tags") is not None:

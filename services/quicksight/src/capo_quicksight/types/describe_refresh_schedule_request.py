@@ -27,4 +27,16 @@ def serialize_json(value: DescribeRefreshScheduleRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeRefreshScheduleRequest:
     out: DescribeRefreshScheduleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("DataSetId") is not None:
+        out["data_set_id"] = data["DataSetId"]
+    else:
+        out["data_set_id"] = ""
+    if data.get("ScheduleId") is not None:
+        out["schedule_id"] = data["ScheduleId"]
+    else:
+        out["schedule_id"] = ""
     return out

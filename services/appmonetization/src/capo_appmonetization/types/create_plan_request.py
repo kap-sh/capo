@@ -43,6 +43,10 @@ def serialize_json(value: CreatePlanRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreatePlanRequest:
     out: CreatePlanRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
     if data.get("definition") is not None:
         import capo_appmonetization.types.plan_definition
 

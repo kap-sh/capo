@@ -46,6 +46,10 @@ def serialize_json(value: UpdateFileSystemRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateFileSystemRequest:
     out: UpdateFileSystemRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FileSystemId") is not None:
+        out["file_system_id"] = data["FileSystemId"]
+    else:
+        out["file_system_id"] = ""
     if data.get("ThroughputMode") is not None:
         import capo_efs.types.throughput_mode
 

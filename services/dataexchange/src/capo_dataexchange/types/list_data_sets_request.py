@@ -26,4 +26,12 @@ def serialize_json(value: ListDataSetsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDataSetsRequest:
     out: ListDataSetsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    else:
+        out["max_results"] = 0
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("Origin") is not None:
+        out["origin"] = data["Origin"]
     return out

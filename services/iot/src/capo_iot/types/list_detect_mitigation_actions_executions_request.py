@@ -42,4 +42,22 @@ def serialize_json(value: ListDetectMitigationActionsExecutionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDetectMitigationActionsExecutionsRequest:
     out: ListDetectMitigationActionsExecutionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("taskId") is not None:
+        out["task_id"] = data["taskId"]
+    if data.get("violationId") is not None:
+        out["violation_id"] = data["violationId"]
+    if data.get("thingName") is not None:
+        out["thing_name"] = data["thingName"]
+    if data.get("startTime") is not None:
+        import capo_iot.types.timestamp
+
+        out["start_time"] = capo_iot.types.timestamp.deserialize_json(data["startTime"])
+    if data.get("endTime") is not None:
+        import capo_iot.types.timestamp
+
+        out["end_time"] = capo_iot.types.timestamp.deserialize_json(data["endTime"])
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

@@ -35,6 +35,14 @@ def serialize_json(value: PopulateIdMappingTableInput) -> dict:
 
 def deserialize_json(data: dict) -> PopulateIdMappingTableInput:
     out: PopulateIdMappingTableInput = {}  # type: ignore[typeddict-item]
+    if data.get("idMappingTableIdentifier") is not None:
+        out["id_mapping_table_identifier"] = data["idMappingTableIdentifier"]
+    else:
+        out["id_mapping_table_identifier"] = ""
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
     if data.get("jobType") is not None:
         import capo_cleanrooms.types.job_type
 

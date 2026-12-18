@@ -64,6 +64,10 @@ def serialize_json(value: CreateIdNamespaceAssociationInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateIdNamespaceAssociationInput:
     out: CreateIdNamespaceAssociationInput = {}  # type: ignore[typeddict-item]
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
     if data.get("inputReferenceConfig") is not None:
         import capo_cleanrooms.types.id_namespace_association_input_reference_config
 

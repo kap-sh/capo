@@ -21,4 +21,8 @@ def serialize_json(value: DisableTopicRuleRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisableTopicRuleRequest:
     out: DisableTopicRuleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ruleName") is not None:
+        out["rule_name"] = data["ruleName"]
+    else:
+        out["rule_name"] = ""
     return out

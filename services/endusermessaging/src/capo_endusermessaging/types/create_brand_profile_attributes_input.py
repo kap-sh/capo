@@ -38,6 +38,10 @@ def serialize_json(value: CreateBrandProfileAttributesInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateBrandProfileAttributesInput:
     out: CreateBrandProfileAttributesInput = {}  # type: ignore[typeddict-item]
+    if data.get("brandProfileId") is not None:
+        out["brand_profile_id"] = data["brandProfileId"]
+    else:
+        out["brand_profile_id"] = ""
     if data.get("attributes") is not None:
         import capo_endusermessaging.types.brand_profile_attribute_input_list
 

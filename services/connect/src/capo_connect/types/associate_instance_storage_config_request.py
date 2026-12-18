@@ -48,6 +48,10 @@ def serialize_json(value: AssociateInstanceStorageConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateInstanceStorageConfigRequest:
     out: AssociateInstanceStorageConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("ResourceType") is not None:
         import capo_connect.types.instance_storage_resource_type
 

@@ -85,7 +85,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_chime_sdk_messaging.types.create_channel_response.CreateChannelResponse:
     out: capo_chime_sdk_messaging.types.create_channel_response.CreateChannelResponse = capo_chime_sdk_messaging.types.create_channel_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -94,7 +94,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_chime_sdk_messaging.types.create_channel_response.CreateChannelResponse:
     out: capo_chime_sdk_messaging.types.create_channel_response.CreateChannelResponse = capo_chime_sdk_messaging.types.create_channel_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

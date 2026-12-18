@@ -27,6 +27,10 @@ def serialize_json(value: PutDialRequestBatchRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutDialRequestBatchRequest:
     out: PutDialRequestBatchRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("dialRequests") is not None:
         import capo_connectcampaigns.types.dial_request_list
 

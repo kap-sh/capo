@@ -71,6 +71,10 @@ def serialize_json(value: QueryAssistantRequest) -> dict:
 
 def deserialize_json(data: dict) -> QueryAssistantRequest:
     out: QueryAssistantRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
     if data.get("queryText") is not None:
         out["query_text"] = data["queryText"]
     if data.get("nextToken") is not None:

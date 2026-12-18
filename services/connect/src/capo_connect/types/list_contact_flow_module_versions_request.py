@@ -30,4 +30,16 @@ def serialize_json(value: ListContactFlowModuleVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListContactFlowModuleVersionsRequest:
     out: ListContactFlowModuleVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("ContactFlowModuleId") is not None:
+        out["contact_flow_module_id"] = data["ContactFlowModuleId"]
+    else:
+        out["contact_flow_module_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

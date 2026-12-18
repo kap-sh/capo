@@ -73,6 +73,10 @@ def deserialize_json(data: dict) -> UpdatePromptRequest:
         out["variants"] = capo_bedrock_agent.types.prompt_variant_list.deserialize_json(
             data["variants"]
         )
+    if data.get("promptIdentifier") is not None:
+        out["prompt_identifier"] = data["promptIdentifier"]
+    else:
+        out["prompt_identifier"] = ""
     return out
 
 

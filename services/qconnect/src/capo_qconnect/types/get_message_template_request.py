@@ -24,4 +24,12 @@ def serialize_json(value: GetMessageTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetMessageTemplateRequest:
     out: GetMessageTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("messageTemplateId") is not None:
+        out["message_template_id"] = data["messageTemplateId"]
+    else:
+        out["message_template_id"] = ""
+    if data.get("knowledgeBaseId") is not None:
+        out["knowledge_base_id"] = data["knowledgeBaseId"]
+    else:
+        out["knowledge_base_id"] = ""
     return out

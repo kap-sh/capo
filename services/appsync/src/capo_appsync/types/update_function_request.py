@@ -77,12 +77,20 @@ def serialize_json(value: UpdateFunctionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateFunctionRequest:
     out: UpdateFunctionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("apiId") is not None:
+        out["api_id"] = data["apiId"]
+    else:
+        out["api_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     else:
         out["name"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
+    if data.get("functionId") is not None:
+        out["function_id"] = data["functionId"]
+    else:
+        out["function_id"] = ""
     if data.get("dataSourceName") is not None:
         out["data_source_name"] = data["dataSourceName"]
     else:

@@ -48,7 +48,7 @@ def handle_response(
 ) -> capo_health.types.describe_event_types_response.DescribeEventTypesResponse:
     out: capo_health.types.describe_event_types_response.DescribeEventTypesResponse = (
         capo_health.types.describe_event_types_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -59,7 +59,7 @@ async def async_handle_response(
 ) -> capo_health.types.describe_event_types_response.DescribeEventTypesResponse:
     out: capo_health.types.describe_event_types_response.DescribeEventTypesResponse = (
         capo_health.types.describe_event_types_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

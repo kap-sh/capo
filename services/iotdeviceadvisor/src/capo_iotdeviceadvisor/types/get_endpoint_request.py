@@ -36,4 +36,18 @@ def serialize_json(value: GetEndpointRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetEndpointRequest:
     out: GetEndpointRequest = {}  # type: ignore[typeddict-item]
+    if data.get("thingArn") is not None:
+        out["thing_arn"] = data["thingArn"]
+    if data.get("certificateArn") is not None:
+        out["certificate_arn"] = data["certificateArn"]
+    if data.get("deviceRoleArn") is not None:
+        out["device_role_arn"] = data["deviceRoleArn"]
+    if data.get("authenticationMethod") is not None:
+        import capo_iotdeviceadvisor.types.authentication_method
+
+        out["authentication_method"] = (
+            capo_iotdeviceadvisor.types.authentication_method.deserialize_json(
+                data["authenticationMethod"]
+            )
+        )
     return out

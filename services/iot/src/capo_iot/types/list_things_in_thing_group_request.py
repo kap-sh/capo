@@ -30,4 +30,14 @@ def serialize_json(value: ListThingsInThingGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListThingsInThingGroupRequest:
     out: ListThingsInThingGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("thingGroupName") is not None:
+        out["thing_group_name"] = data["thingGroupName"]
+    else:
+        out["thing_group_name"] = ""
+    if data.get("recursive") is not None:
+        out["recursive"] = data["recursive"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

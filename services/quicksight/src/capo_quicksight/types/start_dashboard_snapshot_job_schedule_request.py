@@ -30,4 +30,16 @@ def serialize_json(value: StartDashboardSnapshotJobScheduleRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartDashboardSnapshotJobScheduleRequest:
     out: StartDashboardSnapshotJobScheduleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("DashboardId") is not None:
+        out["dashboard_id"] = data["DashboardId"]
+    else:
+        out["dashboard_id"] = ""
+    if data.get("ScheduleId") is not None:
+        out["schedule_id"] = data["ScheduleId"]
+    else:
+        out["schedule_id"] = ""
     return out

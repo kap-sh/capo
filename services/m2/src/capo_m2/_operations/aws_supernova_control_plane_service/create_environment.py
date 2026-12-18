@@ -70,7 +70,7 @@ def handle_response(
 ) -> capo_m2.types.create_environment_response.CreateEnvironmentResponse:
     out: capo_m2.types.create_environment_response.CreateEnvironmentResponse = (
         capo_m2.types.create_environment_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -81,7 +81,7 @@ async def async_handle_response(
 ) -> capo_m2.types.create_environment_response.CreateEnvironmentResponse:
     out: capo_m2.types.create_environment_response.CreateEnvironmentResponse = (
         capo_m2.types.create_environment_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -23,4 +23,8 @@ def serialize_json(value: DeleteCoreDeviceRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteCoreDeviceRequest:
     out: DeleteCoreDeviceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("coreDeviceThingName") is not None:
+        out["core_device_thing_name"] = data["coreDeviceThingName"]
+    else:
+        out["core_device_thing_name"] = ""
     return out

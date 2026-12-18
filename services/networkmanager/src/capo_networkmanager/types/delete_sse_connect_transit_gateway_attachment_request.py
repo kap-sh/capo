@@ -24,4 +24,12 @@ def serialize_json(value: DeleteSseConnectTransitGatewayAttachmentRequest) -> di
 
 def deserialize_json(data: dict) -> DeleteSseConnectTransitGatewayAttachmentRequest:
     out: DeleteSseConnectTransitGatewayAttachmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SseConnectTransitGatewayAttachmentId") is not None:
+        out["sse_connect_transit_gateway_attachment_id"] = data[
+            "SseConnectTransitGatewayAttachmentId"
+        ]
+    else:
+        out["sse_connect_transit_gateway_attachment_id"] = ""
+    if data.get("DryRun") is not None:
+        out["dry_run"] = data["DryRun"]
     return out

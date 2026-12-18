@@ -24,4 +24,10 @@ def serialize_json(value: ListExperimentTargetAccountConfigurationsRequest) -> d
 
 def deserialize_json(data: dict) -> ListExperimentTargetAccountConfigurationsRequest:
     out: ListExperimentTargetAccountConfigurationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("experimentId") is not None:
+        out["experiment_id"] = data["experimentId"]
+    else:
+        out["experiment_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

@@ -27,6 +27,14 @@ def serialize_json(value: CloneBackendRequest) -> dict:
 
 def deserialize_json(data: dict) -> CloneBackendRequest:
     out: CloneBackendRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppId") is not None:
+        out["app_id"] = data["AppId"]
+    else:
+        out["app_id"] = ""
+    if data.get("BackendEnvironmentName") is not None:
+        out["backend_environment_name"] = data["BackendEnvironmentName"]
+    else:
+        out["backend_environment_name"] = ""
     if data.get("targetEnvironmentName") is not None:
         out["target_environment_name"] = data["targetEnvironmentName"]
     return out

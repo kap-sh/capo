@@ -62,6 +62,14 @@ def serialize_json(value: AssociateAgentCollaboratorRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateAgentCollaboratorRequest:
     out: AssociateAgentCollaboratorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentId") is not None:
+        out["agent_id"] = data["agentId"]
+    else:
+        out["agent_id"] = ""
+    if data.get("agentVersion") is not None:
+        out["agent_version"] = data["agentVersion"]
+    else:
+        out["agent_version"] = ""
     if data.get("agentDescriptor") is not None:
         import capo_bedrock_agent.types.agent_descriptor
 

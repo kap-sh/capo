@@ -30,4 +30,12 @@ def serialize_json(value: ListAssociatedRoute53HealthChecksRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAssociatedRoute53HealthChecksRequest:
     out: ListAssociatedRoute53HealthChecksRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("RoutingControlArn") is not None:
+        out["routing_control_arn"] = data["RoutingControlArn"]
+    else:
+        out["routing_control_arn"] = ""
     return out

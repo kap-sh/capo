@@ -36,6 +36,14 @@ def serialize_json(value: SubmitFeedbackRequest) -> dict:
 
 def deserialize_json(data: dict) -> SubmitFeedbackRequest:
     out: SubmitFeedbackRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profilingGroupName") is not None:
+        out["profiling_group_name"] = data["profilingGroupName"]
+    else:
+        out["profiling_group_name"] = ""
+    if data.get("anomalyInstanceId") is not None:
+        out["anomaly_instance_id"] = data["anomalyInstanceId"]
+    else:
+        out["anomaly_instance_id"] = ""
     if data.get("type") is not None:
         out["type"] = data["type"]
     else:

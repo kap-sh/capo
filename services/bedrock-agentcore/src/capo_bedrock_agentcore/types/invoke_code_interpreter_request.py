@@ -44,6 +44,10 @@ def serialize_json(value: InvokeCodeInterpreterRequest) -> dict:
 
 def deserialize_json(data: dict) -> InvokeCodeInterpreterRequest:
     out: InvokeCodeInterpreterRequest = {}  # type: ignore[typeddict-item]
+    if data.get("codeInterpreterIdentifier") is not None:
+        out["code_interpreter_identifier"] = data["codeInterpreterIdentifier"]
+    else:
+        out["code_interpreter_identifier"] = ""
     if data.get("name") is not None:
         import capo_bedrock_agentcore.types.tool_name
 

@@ -29,6 +29,14 @@ def serialize_json(value: UpdateQueueMaxContactsRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateQueueMaxContactsRequest:
     out: UpdateQueueMaxContactsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("QueueId") is not None:
+        out["queue_id"] = data["QueueId"]
+    else:
+        out["queue_id"] = ""
     if data.get("MaxContacts") is not None:
         out["max_contacts"] = data["MaxContacts"]
     return out

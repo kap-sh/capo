@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_budgets.types.execute_budget_action_response.ExecuteBudgetActionResponse:
     out: capo_budgets.types.execute_budget_action_response.ExecuteBudgetActionResponse = capo_budgets.types.execute_budget_action_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_budgets.types.execute_budget_action_response.ExecuteBudgetActionResponse:
     out: capo_budgets.types.execute_budget_action_response.ExecuteBudgetActionResponse = capo_budgets.types.execute_budget_action_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

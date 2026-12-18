@@ -76,7 +76,7 @@ def handle_response(
     capo_mediapackage.types.create_origin_endpoint_response.CreateOriginEndpointResponse
 ):
     out: capo_mediapackage.types.create_origin_endpoint_response.CreateOriginEndpointResponse = capo_mediapackage.types.create_origin_endpoint_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -87,7 +87,7 @@ async def async_handle_response(
     capo_mediapackage.types.create_origin_endpoint_response.CreateOriginEndpointResponse
 ):
     out: capo_mediapackage.types.create_origin_endpoint_response.CreateOriginEndpointResponse = capo_mediapackage.types.create_origin_endpoint_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

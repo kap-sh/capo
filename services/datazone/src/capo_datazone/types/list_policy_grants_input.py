@@ -37,4 +37,40 @@ def serialize_json(value: ListPolicyGrantsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListPolicyGrantsInput:
     out: ListPolicyGrantsInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("entityType") is not None:
+        import capo_datazone.types.target_entity_type
+
+        out["entity_type"] = capo_datazone.types.target_entity_type.deserialize_json(
+            data["entityType"]
+        )
+    else:
+        import typing
+
+        out["entity_type"] = typing.cast(
+            "capo_datazone.types.target_entity_type.TargetEntityType", ""
+        )
+    if data.get("entityIdentifier") is not None:
+        out["entity_identifier"] = data["entityIdentifier"]
+    else:
+        out["entity_identifier"] = ""
+    if data.get("policyType") is not None:
+        import capo_datazone.types.managed_policy_type
+
+        out["policy_type"] = capo_datazone.types.managed_policy_type.deserialize_json(
+            data["policyType"]
+        )
+    else:
+        import typing
+
+        out["policy_type"] = typing.cast(
+            "capo_datazone.types.managed_policy_type.ManagedPolicyType", ""
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

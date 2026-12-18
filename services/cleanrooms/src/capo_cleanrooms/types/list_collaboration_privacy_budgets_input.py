@@ -37,4 +37,28 @@ def serialize_json(value: ListCollaborationPrivacyBudgetsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListCollaborationPrivacyBudgetsInput:
     out: ListCollaborationPrivacyBudgetsInput = {}  # type: ignore[typeddict-item]
+    if data.get("collaborationIdentifier") is not None:
+        out["collaboration_identifier"] = data["collaborationIdentifier"]
+    else:
+        out["collaboration_identifier"] = ""
+    if data.get("privacyBudgetType") is not None:
+        import capo_cleanrooms.types.privacy_budget_type
+
+        out["privacy_budget_type"] = (
+            capo_cleanrooms.types.privacy_budget_type.deserialize_json(
+                data["privacyBudgetType"]
+            )
+        )
+    else:
+        import typing
+
+        out["privacy_budget_type"] = typing.cast(
+            "capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType", ""
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("accessBudgetResourceArn") is not None:
+        out["access_budget_resource_arn"] = data["accessBudgetResourceArn"]
     return out

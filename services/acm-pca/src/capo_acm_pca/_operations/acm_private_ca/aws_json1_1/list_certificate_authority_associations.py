@@ -52,7 +52,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_acm_pca.types.list_certificate_authority_associations_response.ListCertificateAuthorityAssociationsResponse:
     out: capo_acm_pca.types.list_certificate_authority_associations_response.ListCertificateAuthorityAssociationsResponse = capo_acm_pca.types.list_certificate_authority_associations_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -61,7 +61,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_acm_pca.types.list_certificate_authority_associations_response.ListCertificateAuthorityAssociationsResponse:
     out: capo_acm_pca.types.list_certificate_authority_associations_response.ListCertificateAuthorityAssociationsResponse = capo_acm_pca.types.list_certificate_authority_associations_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

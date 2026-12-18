@@ -44,6 +44,10 @@ def serialize_json(value: UpdateTrustAnchorRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateTrustAnchorRequest:
     out: UpdateTrustAnchorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("trustAnchorId") is not None:
+        out["trust_anchor_id"] = data["trustAnchorId"]
+    else:
+        out["trust_anchor_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("source") is not None:

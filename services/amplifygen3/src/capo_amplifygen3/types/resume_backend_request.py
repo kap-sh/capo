@@ -21,4 +21,8 @@ def serialize_json(value: ResumeBackendRequest) -> dict:
 
 def deserialize_json(data: dict) -> ResumeBackendRequest:
     out: ResumeBackendRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppName") is not None:
+        out["app_name"] = data["AppName"]
+    else:
+        out["app_name"] = ""
     return out

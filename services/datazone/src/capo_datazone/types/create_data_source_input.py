@@ -114,6 +114,10 @@ def deserialize_json(data: dict) -> CreateDataSourceInput:
         out["name"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("projectIdentifier") is not None:
         out["project_identifier"] = data["projectIdentifier"]
     else:

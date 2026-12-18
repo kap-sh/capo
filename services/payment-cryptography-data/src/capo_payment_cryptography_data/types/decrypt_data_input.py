@@ -48,6 +48,10 @@ def serialize_json(value: DecryptDataInput) -> dict:
 
 def deserialize_json(data: dict) -> DecryptDataInput:
     out: DecryptDataInput = {}  # type: ignore[typeddict-item]
+    if data.get("KeyIdentifier") is not None:
+        out["key_identifier"] = data["KeyIdentifier"]
+    else:
+        out["key_identifier"] = ""
     if data.get("CipherText") is not None:
         out["cipher_text"] = data["CipherText"]
     else:

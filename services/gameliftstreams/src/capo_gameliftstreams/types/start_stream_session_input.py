@@ -135,6 +135,10 @@ def deserialize_json(data: dict) -> StartStreamSessionInput:
         out["client_token"] = data["ClientToken"]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("Protocol") is not None:
         import capo_gameliftstreams.types.protocol
 

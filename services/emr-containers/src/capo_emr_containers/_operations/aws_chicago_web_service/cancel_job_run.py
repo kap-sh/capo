@@ -47,7 +47,7 @@ def handle_response(
 ) -> capo_emr_containers.types.cancel_job_run_response.CancelJobRunResponse:
     out: capo_emr_containers.types.cancel_job_run_response.CancelJobRunResponse = (
         capo_emr_containers.types.cancel_job_run_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -58,7 +58,7 @@ async def async_handle_response(
 ) -> capo_emr_containers.types.cancel_job_run_response.CancelJobRunResponse:
     out: capo_emr_containers.types.cancel_job_run_response.CancelJobRunResponse = (
         capo_emr_containers.types.cancel_job_run_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

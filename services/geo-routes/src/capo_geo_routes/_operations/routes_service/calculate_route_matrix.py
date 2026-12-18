@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_geo_routes.types.calculate_route_matrix_response.CalculateRouteMatrixResponse:
     out: capo_geo_routes.types.calculate_route_matrix_response.CalculateRouteMatrixResponse = capo_geo_routes.types.calculate_route_matrix_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     if "x-amz-geo-pricing-bucket" in response.headers:
         out["pricing_bucket"] = response.headers["x-amz-geo-pricing-bucket"]
@@ -79,7 +79,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_geo_routes.types.calculate_route_matrix_response.CalculateRouteMatrixResponse:
     out: capo_geo_routes.types.calculate_route_matrix_response.CalculateRouteMatrixResponse = capo_geo_routes.types.calculate_route_matrix_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     if "x-amz-geo-pricing-bucket" in response.headers:
         out["pricing_bucket"] = response.headers["x-amz-geo-pricing-bucket"]

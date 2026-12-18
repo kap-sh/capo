@@ -24,4 +24,12 @@ def serialize_json(value: GetRequestAuthorizationPolicyInput) -> dict:
 
 def deserialize_json(data: dict) -> GetRequestAuthorizationPolicyInput:
     out: GetRequestAuthorizationPolicyInput = {}  # type: ignore[typeddict-item]
+    if data.get("authorizationId") is not None:
+        out["authorization_id"] = data["authorizationId"]
+    else:
+        out["authorization_id"] = ""
+    if data.get("policyUri") is not None:
+        out["policy_uri"] = data["policyUri"]
+    else:
+        out["policy_uri"] = ""
     return out

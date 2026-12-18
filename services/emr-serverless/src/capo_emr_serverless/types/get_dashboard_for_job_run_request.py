@@ -29,4 +29,16 @@ def serialize_json(value: GetDashboardForJobRunRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDashboardForJobRunRequest:
     out: GetDashboardForJobRunRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("jobRunId") is not None:
+        out["job_run_id"] = data["jobRunId"]
+    else:
+        out["job_run_id"] = ""
+    if data.get("attempt") is not None:
+        out["attempt"] = data["attempt"]
+    if data.get("accessSystemProfileLogs") is not None:
+        out["access_system_profile_logs"] = data["accessSystemProfileLogs"]
     return out

@@ -42,6 +42,11 @@ def serialize_xml(value: PutBucketWebsiteRequest, parent: Element, tag: str) -> 
 
 def deserialize_xml(el: Element) -> PutBucketWebsiteRequest:
     out: PutBucketWebsiteRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     child_website_configuration = el.find("WebsiteConfiguration")
     if child_website_configuration is not None:
         import capo_s3.types.website_configuration

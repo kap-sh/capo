@@ -60,7 +60,7 @@ def handle_response(
 ) -> capo_workspaces_instances.types.list_regions_response.ListRegionsResponse:
     out: capo_workspaces_instances.types.list_regions_response.ListRegionsResponse = (
         capo_workspaces_instances.types.list_regions_response.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -71,7 +71,7 @@ async def async_handle_response(
 ) -> capo_workspaces_instances.types.list_regions_response.ListRegionsResponse:
     out: capo_workspaces_instances.types.list_regions_response.ListRegionsResponse = (
         capo_workspaces_instances.types.list_regions_response.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

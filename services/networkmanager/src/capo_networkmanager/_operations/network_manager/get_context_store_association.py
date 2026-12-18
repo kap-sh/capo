@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_networkmanager.types.get_context_store_association_response.GetContextStoreAssociationResponse:
     out: capo_networkmanager.types.get_context_store_association_response.GetContextStoreAssociationResponse = capo_networkmanager.types.get_context_store_association_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_networkmanager.types.get_context_store_association_response.GetContextStoreAssociationResponse:
     out: capo_networkmanager.types.get_context_store_association_response.GetContextStoreAssociationResponse = capo_networkmanager.types.get_context_store_association_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

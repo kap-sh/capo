@@ -23,4 +23,12 @@ def serialize_json(value: GetQueryStatusPerformanceMonitorInput) -> dict:
 
 def deserialize_json(data: dict) -> GetQueryStatusPerformanceMonitorInput:
     out: GetQueryStatusPerformanceMonitorInput = {}  # type: ignore[typeddict-item]
+    if data.get("monitorName") is not None:
+        out["monitor_name"] = data["monitorName"]
+    else:
+        out["monitor_name"] = ""
+    if data.get("queryId") is not None:
+        out["query_id"] = data["queryId"]
+    else:
+        out["query_id"] = ""
     return out

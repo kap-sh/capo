@@ -31,6 +31,10 @@ def deserialize_json(
     data: dict,
 ) -> DisassociateManagedNotificationAdditionalChannelRequest:
     out: DisassociateManagedNotificationAdditionalChannelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("channelArn") is not None:
+        out["channel_arn"] = data["channelArn"]
+    else:
+        out["channel_arn"] = ""
     if data.get("managedNotificationConfigurationArn") is not None:
         out["managed_notification_configuration_arn"] = data[
             "managedNotificationConfigurationArn"

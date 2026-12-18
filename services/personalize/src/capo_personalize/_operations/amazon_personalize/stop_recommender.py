@@ -51,7 +51,7 @@ def handle_response(
 ) -> capo_personalize.types.stop_recommender_response.StopRecommenderResponse:
     out: capo_personalize.types.stop_recommender_response.StopRecommenderResponse = (
         capo_personalize.types.stop_recommender_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -62,7 +62,7 @@ async def async_handle_response(
 ) -> capo_personalize.types.stop_recommender_response.StopRecommenderResponse:
     out: capo_personalize.types.stop_recommender_response.StopRecommenderResponse = (
         capo_personalize.types.stop_recommender_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

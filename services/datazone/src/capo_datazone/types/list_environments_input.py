@@ -53,4 +53,34 @@ def serialize_json(value: ListEnvironmentsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListEnvironmentsInput:
     out: ListEnvironmentsInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("awsAccountId") is not None:
+        out["aws_account_id"] = data["awsAccountId"]
+    if data.get("status") is not None:
+        import capo_datazone.types.environment_status
+
+        out["status"] = capo_datazone.types.environment_status.deserialize_json(
+            data["status"]
+        )
+    if data.get("awsAccountRegion") is not None:
+        out["aws_account_region"] = data["awsAccountRegion"]
+    if data.get("projectIdentifier") is not None:
+        out["project_identifier"] = data["projectIdentifier"]
+    else:
+        out["project_identifier"] = ""
+    if data.get("environmentProfileIdentifier") is not None:
+        out["environment_profile_identifier"] = data["environmentProfileIdentifier"]
+    if data.get("environmentBlueprintIdentifier") is not None:
+        out["environment_blueprint_identifier"] = data["environmentBlueprintIdentifier"]
+    if data.get("provider") is not None:
+        out["provider"] = data["provider"]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

@@ -42,4 +42,38 @@ def serialize_json(value: ListExecutionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListExecutionsRequest:
     out: ListExecutionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("targetResourceType") is not None:
+        import capo_iotsitewise.types.target_resource_type
+
+        out["target_resource_type"] = (
+            capo_iotsitewise.types.target_resource_type.deserialize_json(
+                data["targetResourceType"]
+            )
+        )
+    else:
+        import typing
+
+        out["target_resource_type"] = typing.cast(
+            "capo_iotsitewise.types.target_resource_type.TargetResourceType", ""
+        )
+    if data.get("targetResourceId") is not None:
+        out["target_resource_id"] = data["targetResourceId"]
+    else:
+        out["target_resource_id"] = ""
+    if data.get("resolveToResourceType") is not None:
+        import capo_iotsitewise.types.resolve_to_resource_type
+
+        out["resolve_to_resource_type"] = (
+            capo_iotsitewise.types.resolve_to_resource_type.deserialize_json(
+                data["resolveToResourceType"]
+            )
+        )
+    if data.get("resolveToResourceId") is not None:
+        out["resolve_to_resource_id"] = data["resolveToResourceId"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("actionType") is not None:
+        out["action_type"] = data["actionType"]
     return out

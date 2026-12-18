@@ -57,6 +57,10 @@ def serialize_json(value: ListCoverageRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListCoverageRequest:
     out: ListCoverageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DetectorId") is not None:
+        out["detector_id"] = data["DetectorId"]
+    else:
+        out["detector_id"] = ""
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("maxResults") is not None:

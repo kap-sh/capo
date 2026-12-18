@@ -46,7 +46,7 @@ def handle_response(
 ) -> capo_mediatailor.types.put_function_response.PutFunctionResponse:
     out: capo_mediatailor.types.put_function_response.PutFunctionResponse = (
         capo_mediatailor.types.put_function_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -57,7 +57,7 @@ async def async_handle_response(
 ) -> capo_mediatailor.types.put_function_response.PutFunctionResponse:
     out: capo_mediatailor.types.put_function_response.PutFunctionResponse = (
         capo_mediatailor.types.put_function_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

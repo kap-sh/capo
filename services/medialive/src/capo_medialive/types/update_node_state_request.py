@@ -34,6 +34,14 @@ def serialize_json(value: UpdateNodeStateRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateNodeStateRequest:
     out: UpdateNodeStateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ClusterId") is not None:
+        out["cluster_id"] = data["ClusterId"]
+    else:
+        out["cluster_id"] = ""
+    if data.get("NodeId") is not None:
+        out["node_id"] = data["NodeId"]
+    else:
+        out["node_id"] = ""
     if data.get("state") is not None:
         import capo_medialive.types.update_node_state_shape
 

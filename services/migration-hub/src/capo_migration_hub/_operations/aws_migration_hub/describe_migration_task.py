@@ -73,7 +73,7 @@ def handle_response(
     capo_migration_hub.types.describe_migration_task_result.DescribeMigrationTaskResult
 ):
     out: capo_migration_hub.types.describe_migration_task_result.DescribeMigrationTaskResult = capo_migration_hub.types.describe_migration_task_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -84,7 +84,7 @@ async def async_handle_response(
     capo_migration_hub.types.describe_migration_task_result.DescribeMigrationTaskResult
 ):
     out: capo_migration_hub.types.describe_migration_task_result.DescribeMigrationTaskResult = capo_migration_hub.types.describe_migration_task_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

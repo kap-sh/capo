@@ -30,4 +30,18 @@ def serialize_json(value: ListKxVolumesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListKxVolumesRequest:
     out: ListKxVolumesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("volumeType") is not None:
+        import capo_finspace.types.kx_volume_type
+
+        out["volume_type"] = capo_finspace.types.kx_volume_type.deserialize_json(
+            data["volumeType"]
+        )
     return out

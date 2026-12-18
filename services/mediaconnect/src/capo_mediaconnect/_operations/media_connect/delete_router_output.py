@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mediaconnect.types.delete_router_output_response.DeleteRouterOutputResponse:
     out: capo_mediaconnect.types.delete_router_output_response.DeleteRouterOutputResponse = capo_mediaconnect.types.delete_router_output_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -81,7 +81,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mediaconnect.types.delete_router_output_response.DeleteRouterOutputResponse:
     out: capo_mediaconnect.types.delete_router_output_response.DeleteRouterOutputResponse = capo_mediaconnect.types.delete_router_output_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

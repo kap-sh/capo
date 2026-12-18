@@ -60,7 +60,7 @@ def handle_response(
 ) -> capo_lex_model_building_service.types.get_bots_response.GetBotsResponse:
     out: capo_lex_model_building_service.types.get_bots_response.GetBotsResponse = (
         capo_lex_model_building_service.types.get_bots_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -71,7 +71,7 @@ async def async_handle_response(
 ) -> capo_lex_model_building_service.types.get_bots_response.GetBotsResponse:
     out: capo_lex_model_building_service.types.get_bots_response.GetBotsResponse = (
         capo_lex_model_building_service.types.get_bots_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

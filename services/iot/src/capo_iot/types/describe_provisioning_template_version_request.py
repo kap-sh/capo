@@ -24,4 +24,12 @@ def serialize_json(value: DescribeProvisioningTemplateVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeProvisioningTemplateVersionRequest:
     out: DescribeProvisioningTemplateVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("templateName") is not None:
+        out["template_name"] = data["templateName"]
+    else:
+        out["template_name"] = ""
+    if data.get("versionId") is not None:
+        out["version_id"] = data["versionId"]
+    else:
+        out["version_id"] = 0
     return out

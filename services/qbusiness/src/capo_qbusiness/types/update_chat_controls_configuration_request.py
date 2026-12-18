@@ -112,6 +112,10 @@ def serialize_json(value: UpdateChatControlsConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateChatControlsConfigurationRequest:
     out: UpdateChatControlsConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("responseScope") is not None:

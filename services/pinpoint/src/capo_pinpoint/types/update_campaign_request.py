@@ -35,6 +35,14 @@ def serialize_json(value: UpdateCampaignRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCampaignRequest:
     out: UpdateCampaignRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("CampaignId") is not None:
+        out["campaign_id"] = data["CampaignId"]
+    else:
+        out["campaign_id"] = ""
     if data.get("WriteCampaignRequest") is not None:
         import capo_pinpoint.types.write_campaign_request
 

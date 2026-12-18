@@ -111,7 +111,7 @@ def handle_response(
 ) -> capo_rds_data.types.begin_transaction_response.BeginTransactionResponse:
     out: capo_rds_data.types.begin_transaction_response.BeginTransactionResponse = (
         capo_rds_data.types.begin_transaction_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -122,7 +122,7 @@ async def async_handle_response(
 ) -> capo_rds_data.types.begin_transaction_response.BeginTransactionResponse:
     out: capo_rds_data.types.begin_transaction_response.BeginTransactionResponse = (
         capo_rds_data.types.begin_transaction_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

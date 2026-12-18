@@ -50,4 +50,36 @@ def serialize_json(value: ListAppAssessmentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAppAssessmentsRequest:
     out: ListAppAssessmentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appArn") is not None:
+        out["app_arn"] = data["appArn"]
+    if data.get("assessmentName") is not None:
+        out["assessment_name"] = data["assessmentName"]
+    if data.get("assessmentStatus") is not None:
+        import capo_resiliencehub.types.assessment_status_list
+
+        out["assessment_status"] = (
+            capo_resiliencehub.types.assessment_status_list.deserialize_json(
+                data["assessmentStatus"]
+            )
+        )
+    if data.get("complianceStatus") is not None:
+        import capo_resiliencehub.types.compliance_status
+
+        out["compliance_status"] = (
+            capo_resiliencehub.types.compliance_status.deserialize_json(
+                data["complianceStatus"]
+            )
+        )
+    if data.get("invoker") is not None:
+        import capo_resiliencehub.types.assessment_invoker
+
+        out["invoker"] = capo_resiliencehub.types.assessment_invoker.deserialize_json(
+            data["invoker"]
+        )
+    if data.get("reverseOrder") is not None:
+        out["reverse_order"] = data["reverseOrder"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

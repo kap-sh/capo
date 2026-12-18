@@ -29,4 +29,14 @@ def serialize_json(value: ListClustersRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListClustersRequest:
     out: ListClustersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("include") is not None:
+        import capo_eks.types.include_clusters_list
+
+        out["include"] = capo_eks.types.include_clusters_list.deserialize_json(
+            data["include"]
+        )
     return out

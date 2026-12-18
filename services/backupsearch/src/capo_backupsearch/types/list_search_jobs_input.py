@@ -25,4 +25,14 @@ def serialize_json(value: ListSearchJobsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListSearchJobsInput:
     out: ListSearchJobsInput = {}  # type: ignore[typeddict-item]
+    if data.get("ByStatus") is not None:
+        import capo_backupsearch.types.search_job_state
+
+        out["by_status"] = capo_backupsearch.types.search_job_state.deserialize_json(
+            data["ByStatus"]
+        )
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

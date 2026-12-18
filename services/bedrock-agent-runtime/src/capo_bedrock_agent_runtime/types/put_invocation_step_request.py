@@ -58,6 +58,10 @@ def serialize_json(value: PutInvocationStepRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutInvocationStepRequest:
     out: PutInvocationStepRequest = {}  # type: ignore[typeddict-item]
+    if data.get("sessionIdentifier") is not None:
+        out["session_identifier"] = data["sessionIdentifier"]
+    else:
+        out["session_identifier"] = ""
     if data.get("invocationIdentifier") is not None:
         out["invocation_identifier"] = data["invocationIdentifier"]
     else:

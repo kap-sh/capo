@@ -34,4 +34,30 @@ def serialize_json(value: ListSessionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSessionsRequest:
     out: ListSessionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("states") is not None:
+        import capo_emr_serverless.types.session_state_set
+
+        out["states"] = capo_emr_serverless.types.session_state_set.deserialize_json(
+            data["states"]
+        )
+    if data.get("createdAtAfter") is not None:
+        import capo_emr_serverless.types.date
+
+        out["created_at_after"] = capo_emr_serverless.types.date.deserialize_json(
+            data["createdAtAfter"]
+        )
+    if data.get("createdAtBefore") is not None:
+        import capo_emr_serverless.types.date
+
+        out["created_at_before"] = capo_emr_serverless.types.date.deserialize_json(
+            data["createdAtBefore"]
+        )
     return out

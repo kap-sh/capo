@@ -27,4 +27,32 @@ def serialize_json(value: GetUtterancesViewRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetUtterancesViewRequest:
     out: GetUtterancesViewRequest = {}  # type: ignore[typeddict-item]
+    if data.get("botName") is not None:
+        out["bot_name"] = data["botName"]
+    else:
+        out["bot_name"] = ""
+    if data.get("botVersions") is not None:
+        import capo_lex_model_building_service.types.bot_versions
+
+        out["bot_versions"] = (
+            capo_lex_model_building_service.types.bot_versions.deserialize_json(
+                data["botVersions"]
+            )
+        )
+    else:
+        out["bot_versions"] = []
+    if data.get("statusType") is not None:
+        import capo_lex_model_building_service.types.status_type
+
+        out["status_type"] = (
+            capo_lex_model_building_service.types.status_type.deserialize_json(
+                data["statusType"]
+            )
+        )
+    else:
+        import typing
+
+        out["status_type"] = typing.cast(
+            "capo_lex_model_building_service.types.status_type.StatusType", ""
+        )
     return out

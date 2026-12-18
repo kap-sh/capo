@@ -78,6 +78,14 @@ def deserialize_json(data: dict) -> CreateAssetRevisionInput:
         out["name"] = data["name"]
     else:
         out["name"] = ""
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("typeRevision") is not None:
         out["type_revision"] = data["typeRevision"]
     if data.get("description") is not None:

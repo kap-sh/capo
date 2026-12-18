@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_lakeformation.types.get_lf_tag_response.GetLFTagResponse:
     out: capo_lakeformation.types.get_lf_tag_response.GetLFTagResponse = (
         capo_lakeformation.types.get_lf_tag_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> capo_lakeformation.types.get_lf_tag_response.GetLFTagResponse:
     out: capo_lakeformation.types.get_lf_tag_response.GetLFTagResponse = (
         capo_lakeformation.types.get_lf_tag_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

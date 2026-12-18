@@ -33,6 +33,10 @@ def serialize_json(value: UpdateDashboardsQAConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDashboardsQAConfigurationRequest:
     out: UpdateDashboardsQAConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
     if data.get("DashboardsQAStatus") is not None:
         import capo_quicksight.types.dashboards_qa_status
 

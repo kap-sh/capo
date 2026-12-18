@@ -41,6 +41,16 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> PutBucketInventoryConfigurationRequest:
     out: PutBucketInventoryConfigurationRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
+    child_id = el.find("Id")
+    if child_id is not None:
+        out["id"] = str(child_id.text or "")
+    else:
+        out["id"] = ""
     child_inventory_configuration = el.find("InventoryConfiguration")
     if child_inventory_configuration is not None:
         import capo_s3.types.inventory_configuration

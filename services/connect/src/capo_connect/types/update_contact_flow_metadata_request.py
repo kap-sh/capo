@@ -47,6 +47,14 @@ def serialize_json(value: UpdateContactFlowMetadataRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateContactFlowMetadataRequest:
     out: UpdateContactFlowMetadataRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("ContactFlowId") is not None:
+        out["contact_flow_id"] = data["ContactFlowId"]
+    else:
+        out["contact_flow_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Description") is not None:

@@ -29,4 +29,14 @@ def serialize_json(value: DeleteEvaluationFormRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteEvaluationFormRequest:
     out: DeleteEvaluationFormRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("EvaluationFormId") is not None:
+        out["evaluation_form_id"] = data["EvaluationFormId"]
+    else:
+        out["evaluation_form_id"] = ""
+    if data.get("EvaluationFormVersion") is not None:
+        out["evaluation_form_version"] = data["EvaluationFormVersion"]
     return out

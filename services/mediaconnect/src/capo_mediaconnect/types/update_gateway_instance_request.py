@@ -44,4 +44,8 @@ def deserialize_json(data: dict) -> UpdateGatewayInstanceRequest:
                 data["bridgePlacement"]
             )
         )
+    if data.get("GatewayInstanceArn") is not None:
+        out["gateway_instance_arn"] = data["GatewayInstanceArn"]
+    else:
+        out["gateway_instance_arn"] = ""
     return out

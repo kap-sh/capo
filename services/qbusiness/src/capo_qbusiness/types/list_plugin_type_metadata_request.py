@@ -26,4 +26,8 @@ def serialize_json(value: ListPluginTypeMetadataRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListPluginTypeMetadataRequest:
     out: ListPluginTypeMetadataRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

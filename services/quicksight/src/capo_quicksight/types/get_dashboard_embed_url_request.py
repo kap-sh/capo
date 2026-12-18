@@ -52,4 +52,46 @@ def serialize_json(value: GetDashboardEmbedUrlRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDashboardEmbedUrlRequest:
     out: GetDashboardEmbedUrlRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("DashboardId") is not None:
+        out["dashboard_id"] = data["DashboardId"]
+    else:
+        out["dashboard_id"] = ""
+    if data.get("IdentityType") is not None:
+        import capo_quicksight.types.embedding_identity_type
+
+        out["identity_type"] = (
+            capo_quicksight.types.embedding_identity_type.deserialize_json(
+                data["IdentityType"]
+            )
+        )
+    else:
+        import typing
+
+        out["identity_type"] = typing.cast(
+            "capo_quicksight.types.embedding_identity_type.EmbeddingIdentityType", ""
+        )
+    if data.get("SessionLifetimeInMinutes") is not None:
+        out["session_lifetime_in_minutes"] = data["SessionLifetimeInMinutes"]
+    if data.get("UndoRedoDisabled") is not None:
+        out["undo_redo_disabled"] = data["UndoRedoDisabled"]
+    if data.get("ResetDisabled") is not None:
+        out["reset_disabled"] = data["ResetDisabled"]
+    if data.get("StatePersistenceEnabled") is not None:
+        out["state_persistence_enabled"] = data["StatePersistenceEnabled"]
+    if data.get("UserArn") is not None:
+        out["user_arn"] = data["UserArn"]
+    if data.get("Namespace") is not None:
+        out["namespace"] = data["Namespace"]
+    if data.get("AdditionalDashboardIds") is not None:
+        import capo_quicksight.types.additional_dashboard_id_list
+
+        out["additional_dashboard_ids"] = (
+            capo_quicksight.types.additional_dashboard_id_list.deserialize_json(
+                data["AdditionalDashboardIds"]
+            )
+        )
     return out

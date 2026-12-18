@@ -47,6 +47,10 @@ def serialize_json(value: StartAgentRecommendationGenerationRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartAgentRecommendationGenerationRequest:
     out: StartAgentRecommendationGenerationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profileArn") is not None:
+        out["profile_arn"] = data["profileArn"]
+    else:
+        out["profile_arn"] = ""
     if data.get("types") is not None:
         import capo_wellarchitected.types.recommendation_types
 

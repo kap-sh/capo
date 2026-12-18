@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_lightsail.types.delete_distribution_result.DeleteDistributionResult:
     out: capo_lightsail.types.delete_distribution_result.DeleteDistributionResult = (
         capo_lightsail.types.delete_distribution_result.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_lightsail.types.delete_distribution_result.DeleteDistributionResult:
     out: capo_lightsail.types.delete_distribution_result.DeleteDistributionResult = (
         capo_lightsail.types.delete_distribution_result.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

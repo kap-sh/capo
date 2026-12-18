@@ -44,6 +44,12 @@ def serialize_json(value: UpdateIPSetRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateIPSetRequest:
     out: UpdateIPSetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DetectorId") is not None:
+        out["detector_id"] = data["DetectorId"]
+    else:
+        out["detector_id"] = ""
+    if data.get("IpSetId") is not None:
+        out["ip_set_id"] = data["IpSetId"]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("location") is not None:

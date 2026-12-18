@@ -52,4 +52,40 @@ def serialize_json(value: ListConnectionsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListConnectionsInput:
     out: ListConnectionsInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("sortBy") is not None:
+        import capo_datazone.types.sort_field_connection
+
+        out["sort_by"] = capo_datazone.types.sort_field_connection.deserialize_json(
+            data["sortBy"]
+        )
+    if data.get("sortOrder") is not None:
+        import capo_datazone.types.sort_order
+
+        out["sort_order"] = capo_datazone.types.sort_order.deserialize_json(
+            data["sortOrder"]
+        )
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    if data.get("environmentIdentifier") is not None:
+        out["environment_identifier"] = data["environmentIdentifier"]
+    if data.get("projectIdentifier") is not None:
+        out["project_identifier"] = data["projectIdentifier"]
+    if data.get("type") is not None:
+        import capo_datazone.types.connection_type
+
+        out["type"] = capo_datazone.types.connection_type.deserialize_json(data["type"])
+    if data.get("scope") is not None:
+        import capo_datazone.types.connection_scope
+
+        out["scope"] = capo_datazone.types.connection_scope.deserialize_json(
+            data["scope"]
+        )
     return out

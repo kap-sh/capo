@@ -31,6 +31,10 @@ def serialize_json(value: UpdateNetworkSettingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateNetworkSettingsRequest:
     out: UpdateNetworkSettingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkId") is not None:
+        out["network_id"] = data["networkId"]
+    else:
+        out["network_id"] = ""
     if data.get("settings") is not None:
         import capo_wickr.types.network_settings
 

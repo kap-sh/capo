@@ -29,4 +29,10 @@ def serialize_json(value: ListImportTasksInput) -> dict:
 
 def deserialize_json(data: dict) -> ListImportTasksInput:
     out: ListImportTasksInput = {}  # type: ignore[typeddict-item]
+    if data.get("graphIdentifier") is not None:
+        out["graph_identifier"] = data["graphIdentifier"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

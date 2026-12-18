@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_gamelift.types.start_match_backfill_output.StartMatchBackfillOutput:
     out: capo_gamelift.types.start_match_backfill_output.StartMatchBackfillOutput = (
         capo_gamelift.types.start_match_backfill_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_gamelift.types.start_match_backfill_output.StartMatchBackfillOutput:
     out: capo_gamelift.types.start_match_backfill_output.StartMatchBackfillOutput = (
         capo_gamelift.types.start_match_backfill_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

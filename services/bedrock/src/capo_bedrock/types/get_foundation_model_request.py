@@ -26,4 +26,10 @@ def serialize_json(value: GetFoundationModelRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetFoundationModelRequest:
     out: GetFoundationModelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("modelIdentifier") is not None:
+        out["model_identifier"] = data["modelIdentifier"]
+    else:
+        out["model_identifier"] = ""
+    if data.get("projectIdentifier") is not None:
+        out["project_identifier"] = data["projectIdentifier"]
     return out

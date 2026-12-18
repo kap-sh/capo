@@ -21,4 +21,8 @@ def serialize_json(value: GetScheduleGroupInput) -> dict:
 
 def deserialize_json(data: dict) -> GetScheduleGroupInput:
     out: GetScheduleGroupInput = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     return out

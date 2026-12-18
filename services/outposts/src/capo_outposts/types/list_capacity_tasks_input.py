@@ -32,4 +32,18 @@ def serialize_json(value: ListCapacityTasksInput) -> dict:
 
 def deserialize_json(data: dict) -> ListCapacityTasksInput:
     out: ListCapacityTasksInput = {}  # type: ignore[typeddict-item]
+    if data.get("OutpostIdentifierFilter") is not None:
+        out["outpost_identifier_filter"] = data["OutpostIdentifierFilter"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("CapacityTaskStatusFilter") is not None:
+        import capo_outposts.types.capacity_task_status_list
+
+        out["capacity_task_status_filter"] = (
+            capo_outposts.types.capacity_task_status_list.deserialize_json(
+                data["CapacityTaskStatusFilter"]
+            )
+        )
     return out

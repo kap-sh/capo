@@ -38,6 +38,10 @@ def serialize_json(value: ListSessionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSessionsRequest:
     out: ListSessionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApprovalTeamArn") is not None:
+        out["approval_team_arn"] = data["ApprovalTeamArn"]
+    else:
+        out["approval_team_arn"] = ""
     if data.get("MaxResults") is not None:
         out["max_results"] = data["MaxResults"]
     if data.get("NextToken") is not None:

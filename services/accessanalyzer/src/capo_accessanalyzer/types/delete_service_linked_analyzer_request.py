@@ -23,4 +23,10 @@ def serialize_json(value: DeleteServiceLinkedAnalyzerRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteServiceLinkedAnalyzerRequest:
     out: DeleteServiceLinkedAnalyzerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("analyzerName") is not None:
+        out["analyzer_name"] = data["analyzerName"]
+    else:
+        out["analyzer_name"] = ""
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

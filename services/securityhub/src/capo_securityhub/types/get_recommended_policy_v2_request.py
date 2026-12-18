@@ -27,4 +27,12 @@ def serialize_json(value: GetRecommendedPolicyV2Request) -> dict:
 
 def deserialize_json(data: dict) -> GetRecommendedPolicyV2Request:
     out: GetRecommendedPolicyV2Request = {}  # type: ignore[typeddict-item]
+    if data.get("MetadataUid") is not None:
+        out["metadata_uid"] = data["MetadataUid"]
+    else:
+        out["metadata_uid"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

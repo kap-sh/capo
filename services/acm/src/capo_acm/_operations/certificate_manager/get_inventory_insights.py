@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_acm.types.get_inventory_insights_output.GetInventoryInsightsOutput:
     out: capo_acm.types.get_inventory_insights_output.GetInventoryInsightsOutput = (
         capo_acm.types.get_inventory_insights_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_acm.types.get_inventory_insights_output.GetInventoryInsightsOutput:
     out: capo_acm.types.get_inventory_insights_output.GetInventoryInsightsOutput = (
         capo_acm.types.get_inventory_insights_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

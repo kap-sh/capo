@@ -71,7 +71,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_wellarchitected.types.create_profile_share_output.CreateProfileShareOutput:
     out: capo_wellarchitected.types.create_profile_share_output.CreateProfileShareOutput = capo_wellarchitected.types.create_profile_share_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -80,7 +80,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_wellarchitected.types.create_profile_share_output.CreateProfileShareOutput:
     out: capo_wellarchitected.types.create_profile_share_output.CreateProfileShareOutput = capo_wellarchitected.types.create_profile_share_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

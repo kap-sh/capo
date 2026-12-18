@@ -31,6 +31,10 @@ def serialize_json(value: PutConnectInstanceIntegrationRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutConnectInstanceIntegrationRequest:
     out: PutConnectInstanceIntegrationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("connectInstanceId") is not None:
+        out["connect_instance_id"] = data["connectInstanceId"]
+    else:
+        out["connect_instance_id"] = ""
     if data.get("integrationConfig") is not None:
         import capo_connectcampaignsv2.types.integration_config
 

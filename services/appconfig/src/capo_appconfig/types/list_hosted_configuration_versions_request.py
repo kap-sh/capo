@@ -33,4 +33,18 @@ def serialize_json(value: ListHostedConfigurationVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListHostedConfigurationVersionsRequest:
     out: ListHostedConfigurationVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("ConfigurationProfileId") is not None:
+        out["configuration_profile_id"] = data["ConfigurationProfileId"]
+    else:
+        out["configuration_profile_id"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("VersionLabel") is not None:
+        out["version_label"] = data["VersionLabel"]
     return out

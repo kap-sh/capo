@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_wisdom.types.create_quick_response_response.CreateQuickResponseResponse:
     out: capo_wisdom.types.create_quick_response_response.CreateQuickResponseResponse = capo_wisdom.types.create_quick_response_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_wisdom.types.create_quick_response_response.CreateQuickResponseResponse:
     out: capo_wisdom.types.create_quick_response_response.CreateQuickResponseResponse = capo_wisdom.types.create_quick_response_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

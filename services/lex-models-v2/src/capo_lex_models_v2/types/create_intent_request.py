@@ -267,6 +267,18 @@ def deserialize_json(data: dict) -> CreateIntentRequest:
                 data["kendraConfiguration"]
             )
         )
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
+    if data.get("botVersion") is not None:
+        out["bot_version"] = data["botVersion"]
+    else:
+        out["bot_version"] = ""
+    if data.get("localeId") is not None:
+        out["locale_id"] = data["localeId"]
+    else:
+        out["locale_id"] = ""
     if data.get("initialResponseSetting") is not None:
         import capo_lex_models_v2.types.initial_response_setting
 

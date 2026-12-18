@@ -21,4 +21,8 @@ def serialize_json(value: GetLicenseEndpointRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetLicenseEndpointRequest:
     out: GetLicenseEndpointRequest = {}  # type: ignore[typeddict-item]
+    if data.get("licenseEndpointId") is not None:
+        out["license_endpoint_id"] = data["licenseEndpointId"]
+    else:
+        out["license_endpoint_id"] = ""
     return out

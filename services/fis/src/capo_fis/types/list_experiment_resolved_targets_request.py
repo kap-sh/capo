@@ -32,4 +32,14 @@ def serialize_json(value: ListExperimentResolvedTargetsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListExperimentResolvedTargetsRequest:
     out: ListExperimentResolvedTargetsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("experimentId") is not None:
+        out["experiment_id"] = data["experimentId"]
+    else:
+        out["experiment_id"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("targetName") is not None:
+        out["target_name"] = data["targetName"]
     return out

@@ -39,6 +39,10 @@ def serialize_json(value: AssociateFeedRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateFeedRequest:
     out: AssociateFeedRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("associatedResourceName") is not None:
         out["associated_resource_name"] = data["associatedResourceName"]
     else:

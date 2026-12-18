@@ -27,4 +27,22 @@ def serialize_json(value: DeleteEnvironmentVariablesRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteEnvironmentVariablesRequest:
     out: DeleteEnvironmentVariablesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppName") is not None:
+        out["app_name"] = data["AppName"]
+    else:
+        out["app_name"] = ""
+    if data.get("EnvironmentName") is not None:
+        out["environment_name"] = data["EnvironmentName"]
+    else:
+        out["environment_name"] = ""
+    if data.get("Keys") is not None:
+        import capo_amplifygen3.types.environment_variable_key_list
+
+        out["keys"] = (
+            capo_amplifygen3.types.environment_variable_key_list.deserialize_json(
+                data["Keys"]
+            )
+        )
+    else:
+        out["keys"] = []
     return out

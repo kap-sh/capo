@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_athena.types.get_calculation_execution_code_response.GetCalculationExecutionCodeResponse:
     out: capo_athena.types.get_calculation_execution_code_response.GetCalculationExecutionCodeResponse = capo_athena.types.get_calculation_execution_code_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_athena.types.get_calculation_execution_code_response.GetCalculationExecutionCodeResponse:
     out: capo_athena.types.get_calculation_execution_code_response.GetCalculationExecutionCodeResponse = capo_athena.types.get_calculation_execution_code_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

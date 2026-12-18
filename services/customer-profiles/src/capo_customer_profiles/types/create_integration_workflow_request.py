@@ -58,6 +58,10 @@ def serialize_json(value: CreateIntegrationWorkflowRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateIntegrationWorkflowRequest:
     out: CreateIntegrationWorkflowRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("WorkflowType") is not None:
         import capo_customer_profiles.types.workflow_type
 

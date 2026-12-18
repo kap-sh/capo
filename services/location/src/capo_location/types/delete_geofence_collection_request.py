@@ -21,4 +21,8 @@ def serialize_json(value: DeleteGeofenceCollectionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteGeofenceCollectionRequest:
     out: DeleteGeofenceCollectionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CollectionName") is not None:
+        out["collection_name"] = data["CollectionName"]
+    else:
+        out["collection_name"] = ""
     return out

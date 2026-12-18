@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_lex_models_v2.types.stop_bot_analyzer_response.StopBotAnalyzerResponse:
     out: capo_lex_models_v2.types.stop_bot_analyzer_response.StopBotAnalyzerResponse = (
         capo_lex_models_v2.types.stop_bot_analyzer_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_lex_models_v2.types.stop_bot_analyzer_response.StopBotAnalyzerResponse:
     out: capo_lex_models_v2.types.stop_bot_analyzer_response.StopBotAnalyzerResponse = (
         capo_lex_models_v2.types.stop_bot_analyzer_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

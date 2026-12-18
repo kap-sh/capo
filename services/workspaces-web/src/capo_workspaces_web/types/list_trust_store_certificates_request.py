@@ -29,4 +29,12 @@ def serialize_json(value: ListTrustStoreCertificatesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTrustStoreCertificatesRequest:
     out: ListTrustStoreCertificatesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("trustStoreArn") is not None:
+        out["trust_store_arn"] = data["trustStoreArn"]
+    else:
+        out["trust_store_arn"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

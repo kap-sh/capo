@@ -75,7 +75,7 @@ def handle_response(
 ) -> capo_timestream_write.types.update_database_response.UpdateDatabaseResponse:
     out: capo_timestream_write.types.update_database_response.UpdateDatabaseResponse = (
         capo_timestream_write.types.update_database_response.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -86,7 +86,7 @@ async def async_handle_response(
 ) -> capo_timestream_write.types.update_database_response.UpdateDatabaseResponse:
     out: capo_timestream_write.types.update_database_response.UpdateDatabaseResponse = (
         capo_timestream_write.types.update_database_response.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

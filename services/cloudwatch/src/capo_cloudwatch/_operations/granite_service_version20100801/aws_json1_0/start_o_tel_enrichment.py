@@ -42,7 +42,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.start_o_tel_enrichment_output.StartOTelEnrichmentOutput:
     out: capo_cloudwatch.types.start_o_tel_enrichment_output.StartOTelEnrichmentOutput = capo_cloudwatch.types.start_o_tel_enrichment_output.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -51,7 +51,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.start_o_tel_enrichment_output.StartOTelEnrichmentOutput:
     out: capo_cloudwatch.types.start_o_tel_enrichment_output.StartOTelEnrichmentOutput = capo_cloudwatch.types.start_o_tel_enrichment_output.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

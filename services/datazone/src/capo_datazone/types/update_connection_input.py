@@ -64,6 +64,14 @@ def deserialize_json(data: dict) -> UpdateConnectionInput:
         out["configurations"] = capo_datazone.types.configurations.deserialize_json(
             data["configurations"]
         )
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("awsLocation") is not None:

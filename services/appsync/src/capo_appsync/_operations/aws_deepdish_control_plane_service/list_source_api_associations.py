@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appsync.types.list_source_api_associations_response.ListSourceApiAssociationsResponse:
     out: capo_appsync.types.list_source_api_associations_response.ListSourceApiAssociationsResponse = capo_appsync.types.list_source_api_associations_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appsync.types.list_source_api_associations_response.ListSourceApiAssociationsResponse:
     out: capo_appsync.types.list_source_api_associations_response.ListSourceApiAssociationsResponse = capo_appsync.types.list_source_api_associations_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

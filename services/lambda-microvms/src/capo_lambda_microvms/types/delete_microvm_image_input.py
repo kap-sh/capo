@@ -23,4 +23,8 @@ def serialize_json(value: DeleteMicrovmImageInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteMicrovmImageInput:
     out: DeleteMicrovmImageInput = {}  # type: ignore[typeddict-item]
+    if data.get("imageIdentifier") is not None:
+        out["image_identifier"] = data["imageIdentifier"]
+    else:
+        out["image_identifier"] = ""
     return out

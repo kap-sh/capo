@@ -61,7 +61,7 @@ def handle_response(
     capo_marketplace_reporting.types.get_buyer_dashboard_output.GetBuyerDashboardOutput
 ):
     out: capo_marketplace_reporting.types.get_buyer_dashboard_output.GetBuyerDashboardOutput = capo_marketplace_reporting.types.get_buyer_dashboard_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -72,7 +72,7 @@ async def async_handle_response(
     capo_marketplace_reporting.types.get_buyer_dashboard_output.GetBuyerDashboardOutput
 ):
     out: capo_marketplace_reporting.types.get_buyer_dashboard_output.GetBuyerDashboardOutput = capo_marketplace_reporting.types.get_buyer_dashboard_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

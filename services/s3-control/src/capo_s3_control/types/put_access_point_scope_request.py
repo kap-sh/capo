@@ -32,6 +32,11 @@ def serialize_xml(value: PutAccessPointScopeRequest, parent: Element, tag: str) 
 
 def deserialize_xml(el: Element) -> PutAccessPointScopeRequest:
     out: PutAccessPointScopeRequest = {}  # type: ignore[typeddict-item]
+    child_name = el.find("Name")
+    if child_name is not None:
+        out["name"] = str(child_name.text or "")
+    else:
+        out["name"] = ""
     child_scope = el.find("Scope")
     if child_scope is not None:
         import capo_s3_control.types.scope

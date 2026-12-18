@@ -54,6 +54,22 @@ def serialize_json(value: PutMethodResponseRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutMethodResponseRequest:
     out: PutMethodResponseRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
+    if data.get("resourceId") is not None:
+        out["resource_id"] = data["resourceId"]
+    else:
+        out["resource_id"] = ""
+    if data.get("httpMethod") is not None:
+        out["http_method"] = data["httpMethod"]
+    else:
+        out["http_method"] = ""
+    if data.get("statusCode") is not None:
+        out["status_code"] = data["statusCode"]
+    else:
+        out["status_code"] = ""
     if data.get("responseParameters") is not None:
         import capo_api_gateway.types.map_of_string_to_boolean
 

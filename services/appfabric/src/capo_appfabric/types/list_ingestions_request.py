@@ -26,4 +26,12 @@ def serialize_json(value: ListIngestionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListIngestionsRequest:
     out: ListIngestionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appBundleIdentifier") is not None:
+        out["app_bundle_identifier"] = data["appBundleIdentifier"]
+    else:
+        out["app_bundle_identifier"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

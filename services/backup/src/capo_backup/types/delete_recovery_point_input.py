@@ -24,4 +24,12 @@ def serialize_json(value: DeleteRecoveryPointInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteRecoveryPointInput:
     out: DeleteRecoveryPointInput = {}  # type: ignore[typeddict-item]
+    if data.get("BackupVaultName") is not None:
+        out["backup_vault_name"] = data["BackupVaultName"]
+    else:
+        out["backup_vault_name"] = ""
+    if data.get("RecoveryPointArn") is not None:
+        out["recovery_point_arn"] = data["RecoveryPointArn"]
+    else:
+        out["recovery_point_arn"] = ""
     return out

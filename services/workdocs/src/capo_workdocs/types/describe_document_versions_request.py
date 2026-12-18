@@ -37,6 +37,18 @@ def serialize_json(value: DescribeDocumentVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeDocumentVersionsRequest:
     out: DescribeDocumentVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DocumentId") is not None:
+        out["document_id"] = data["DocumentId"]
+    else:
+        out["document_id"] = ""
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("Limit") is not None:
+        out["limit"] = data["Limit"]
+    if data.get("Include") is not None:
+        out["include"] = data["Include"]
+    if data.get("Fields") is not None:
+        out["fields"] = data["Fields"]
     return out
 
 

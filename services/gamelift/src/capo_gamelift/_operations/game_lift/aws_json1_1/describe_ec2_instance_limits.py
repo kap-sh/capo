@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_gamelift.types.describe_ec2_instance_limits_output.DescribeEC2InstanceLimitsOutput:
     out: capo_gamelift.types.describe_ec2_instance_limits_output.DescribeEC2InstanceLimitsOutput = capo_gamelift.types.describe_ec2_instance_limits_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_gamelift.types.describe_ec2_instance_limits_output.DescribeEC2InstanceLimitsOutput:
     out: capo_gamelift.types.describe_ec2_instance_limits_output.DescribeEC2InstanceLimitsOutput = capo_gamelift.types.describe_ec2_instance_limits_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

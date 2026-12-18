@@ -73,6 +73,14 @@ def deserialize_json(data: dict) -> UpdateAIPromptRequest:
     out: UpdateAIPromptRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
+    if data.get("aiPromptId") is not None:
+        out["ai_prompt_id"] = data["aiPromptId"]
+    else:
+        out["ai_prompt_id"] = ""
     if data.get("visibilityStatus") is not None:
         out["visibility_status"] = data["visibilityStatus"]
     else:

@@ -32,4 +32,20 @@ def serialize_json(value: ListAgentStatusRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAgentStatusRequest:
     out: ListAgentStatusRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("AgentStatusTypes") is not None:
+        import capo_connect.types.agent_status_types
+
+        out["agent_status_types"] = (
+            capo_connect.types.agent_status_types.deserialize_json(
+                data["AgentStatusTypes"]
+            )
+        )
     return out

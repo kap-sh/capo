@@ -25,4 +25,12 @@ def serialize_json(value: ListResourceDefinitionVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListResourceDefinitionVersionsRequest:
     out: ListResourceDefinitionVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("ResourceDefinitionId") is not None:
+        out["resource_definition_id"] = data["ResourceDefinitionId"]
+    else:
+        out["resource_definition_id"] = ""
     return out

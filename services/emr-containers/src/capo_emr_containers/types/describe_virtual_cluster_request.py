@@ -21,4 +21,8 @@ def serialize_json(value: DescribeVirtualClusterRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeVirtualClusterRequest:
     out: DescribeVirtualClusterRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     return out

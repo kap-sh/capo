@@ -37,4 +37,26 @@ def serialize_json(value: ListRulesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRulesRequest:
     out: ListRulesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("PublishStatus") is not None:
+        import capo_connect.types.rule_publish_status
+
+        out["publish_status"] = capo_connect.types.rule_publish_status.deserialize_json(
+            data["PublishStatus"]
+        )
+    if data.get("EventSourceName") is not None:
+        import capo_connect.types.event_source_name
+
+        out["event_source_name"] = (
+            capo_connect.types.event_source_name.deserialize_json(
+                data["EventSourceName"]
+            )
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

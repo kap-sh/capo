@@ -62,6 +62,10 @@ def serialize_json(value: UpdateDirectQueryDataSourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDirectQueryDataSourceRequest:
     out: UpdateDirectQueryDataSourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DataSourceName") is not None:
+        out["data_source_name"] = data["DataSourceName"]
+    else:
+        out["data_source_name"] = ""
     if data.get("DataSourceType") is not None:
         import capo_opensearch.types.direct_query_data_source_type
 

@@ -47,6 +47,10 @@ def serialize_json(value: SendManagedThingCommandRequest) -> dict:
 
 def deserialize_json(data: dict) -> SendManagedThingCommandRequest:
     out: SendManagedThingCommandRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ManagedThingId") is not None:
+        out["managed_thing_id"] = data["ManagedThingId"]
+    else:
+        out["managed_thing_id"] = ""
     if data.get("Endpoints") is not None:
         import capo_iot_managed_integrations.types.command_endpoints
 

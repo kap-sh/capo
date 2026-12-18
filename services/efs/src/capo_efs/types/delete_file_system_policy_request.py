@@ -21,4 +21,8 @@ def serialize_json(value: DeleteFileSystemPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteFileSystemPolicyRequest:
     out: DeleteFileSystemPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FileSystemId") is not None:
+        out["file_system_id"] = data["FileSystemId"]
+    else:
+        out["file_system_id"] = ""
     return out

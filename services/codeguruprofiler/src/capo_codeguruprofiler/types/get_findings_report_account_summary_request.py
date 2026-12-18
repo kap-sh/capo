@@ -28,4 +28,10 @@ def serialize_json(value: GetFindingsReportAccountSummaryRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetFindingsReportAccountSummaryRequest:
     out: GetFindingsReportAccountSummaryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("dailyReportsOnly") is not None:
+        out["daily_reports_only"] = data["dailyReportsOnly"]
     return out

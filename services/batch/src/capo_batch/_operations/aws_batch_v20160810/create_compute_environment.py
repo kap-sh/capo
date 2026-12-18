@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_batch.types.create_compute_environment_response.CreateComputeEnvironmentResponse:
     out: capo_batch.types.create_compute_environment_response.CreateComputeEnvironmentResponse = capo_batch.types.create_compute_environment_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_batch.types.create_compute_environment_response.CreateComputeEnvironmentResponse:
     out: capo_batch.types.create_compute_environment_response.CreateComputeEnvironmentResponse = capo_batch.types.create_compute_environment_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

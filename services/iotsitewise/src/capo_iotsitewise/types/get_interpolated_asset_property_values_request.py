@@ -64,4 +64,46 @@ def serialize_json(value: GetInterpolatedAssetPropertyValuesRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetInterpolatedAssetPropertyValuesRequest:
     out: GetInterpolatedAssetPropertyValuesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assetId") is not None:
+        out["asset_id"] = data["assetId"]
+    if data.get("propertyId") is not None:
+        out["property_id"] = data["propertyId"]
+    if data.get("propertyAlias") is not None:
+        out["property_alias"] = data["propertyAlias"]
+    if data.get("startTimeInSeconds") is not None:
+        out["start_time_in_seconds"] = data["startTimeInSeconds"]
+    else:
+        out["start_time_in_seconds"] = 0
+    if data.get("startTimeOffsetInNanos") is not None:
+        out["start_time_offset_in_nanos"] = data["startTimeOffsetInNanos"]
+    if data.get("endTimeInSeconds") is not None:
+        out["end_time_in_seconds"] = data["endTimeInSeconds"]
+    else:
+        out["end_time_in_seconds"] = 0
+    if data.get("endTimeOffsetInNanos") is not None:
+        out["end_time_offset_in_nanos"] = data["endTimeOffsetInNanos"]
+    if data.get("quality") is not None:
+        import capo_iotsitewise.types.quality
+
+        out["quality"] = capo_iotsitewise.types.quality.deserialize_json(
+            data["quality"]
+        )
+    else:
+        import typing
+
+        out["quality"] = typing.cast("capo_iotsitewise.types.quality.Quality", "")
+    if data.get("intervalInSeconds") is not None:
+        out["interval_in_seconds"] = data["intervalInSeconds"]
+    else:
+        out["interval_in_seconds"] = 0
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("type") is not None:
+        out["type"] = data["type"]
+    else:
+        out["type"] = ""
+    if data.get("intervalWindowInSeconds") is not None:
+        out["interval_window_in_seconds"] = data["intervalWindowInSeconds"]
     return out

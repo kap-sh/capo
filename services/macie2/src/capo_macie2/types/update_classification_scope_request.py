@@ -32,6 +32,10 @@ def serialize_json(value: UpdateClassificationScopeRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateClassificationScopeRequest:
     out: UpdateClassificationScopeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("s3") is not None:
         import capo_macie2.types.s3_classification_scope_update
 

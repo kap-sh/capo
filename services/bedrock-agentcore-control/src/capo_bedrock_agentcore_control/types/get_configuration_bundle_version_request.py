@@ -24,4 +24,12 @@ def serialize_json(value: GetConfigurationBundleVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetConfigurationBundleVersionRequest:
     out: GetConfigurationBundleVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("bundleId") is not None:
+        out["bundle_id"] = data["bundleId"]
+    else:
+        out["bundle_id"] = ""
+    if data.get("versionId") is not None:
+        out["version_id"] = data["versionId"]
+    else:
+        out["version_id"] = ""
     return out

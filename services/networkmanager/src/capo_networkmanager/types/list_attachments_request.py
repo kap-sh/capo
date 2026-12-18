@@ -42,4 +42,26 @@ def serialize_json(value: ListAttachmentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAttachmentsRequest:
     out: ListAttachmentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CoreNetworkId") is not None:
+        out["core_network_id"] = data["CoreNetworkId"]
+    if data.get("AttachmentType") is not None:
+        import capo_networkmanager.types.attachment_type
+
+        out["attachment_type"] = (
+            capo_networkmanager.types.attachment_type.deserialize_json(
+                data["AttachmentType"]
+            )
+        )
+    if data.get("EdgeLocation") is not None:
+        out["edge_location"] = data["EdgeLocation"]
+    if data.get("State") is not None:
+        import capo_networkmanager.types.attachment_state
+
+        out["state"] = capo_networkmanager.types.attachment_state.deserialize_json(
+            data["State"]
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

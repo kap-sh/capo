@@ -74,7 +74,7 @@ def handle_response(
 ) -> capo_iotsitewise.types.execute_query_response.ExecuteQueryResponse:
     out: capo_iotsitewise.types.execute_query_response.ExecuteQueryResponse = (
         capo_iotsitewise.types.execute_query_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -85,7 +85,7 @@ async def async_handle_response(
 ) -> capo_iotsitewise.types.execute_query_response.ExecuteQueryResponse:
     out: capo_iotsitewise.types.execute_query_response.ExecuteQueryResponse = (
         capo_iotsitewise.types.execute_query_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -23,4 +23,10 @@ def serialize_json(value: GetRequestAuthorizationDetailsInput) -> dict:
 
 def deserialize_json(data: dict) -> GetRequestAuthorizationDetailsInput:
     out: GetRequestAuthorizationDetailsInput = {}  # type: ignore[typeddict-item]
+    if data.get("authorizationId") is not None:
+        out["authorization_id"] = data["authorizationId"]
+    else:
+        out["authorization_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

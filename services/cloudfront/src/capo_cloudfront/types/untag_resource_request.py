@@ -29,6 +29,11 @@ def serialize_xml(value: UntagResourceRequest, parent: Element, tag: str) -> Non
 
 def deserialize_xml(el: Element) -> UntagResourceRequest:
     out: UntagResourceRequest = {}  # type: ignore[typeddict-item]
+    child_resource = el.find("Resource")
+    if child_resource is not None:
+        out["resource"] = str(child_resource.text or "")
+    else:
+        out["resource"] = ""
     child_tag_keys = el.find("TagKeys")
     if child_tag_keys is not None:
         import capo_cloudfront.types.tag_keys

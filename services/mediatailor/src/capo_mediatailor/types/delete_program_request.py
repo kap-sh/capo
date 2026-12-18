@@ -23,4 +23,12 @@ def serialize_json(value: DeleteProgramRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteProgramRequest:
     out: DeleteProgramRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelName") is not None:
+        out["channel_name"] = data["ChannelName"]
+    else:
+        out["channel_name"] = ""
+    if data.get("ProgramName") is not None:
+        out["program_name"] = data["ProgramName"]
+    else:
+        out["program_name"] = ""
     return out

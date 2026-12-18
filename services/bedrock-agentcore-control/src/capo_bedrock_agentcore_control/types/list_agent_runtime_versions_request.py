@@ -31,4 +31,12 @@ def serialize_json(value: ListAgentRuntimeVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAgentRuntimeVersionsRequest:
     out: ListAgentRuntimeVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentRuntimeId") is not None:
+        out["agent_runtime_id"] = data["agentRuntimeId"]
+    else:
+        out["agent_runtime_id"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

@@ -49,6 +49,10 @@ def serialize_json(value: UpdateDomainInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDomainInput:
     out: UpdateDomainInput = {}  # type: ignore[typeddict-item]
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("singleSignOn") is not None:
@@ -63,4 +67,6 @@ def deserialize_json(data: dict) -> UpdateDomainInput:
         out["service_role"] = data["serviceRole"]
     if data.get("name") is not None:
         out["name"] = data["name"]
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

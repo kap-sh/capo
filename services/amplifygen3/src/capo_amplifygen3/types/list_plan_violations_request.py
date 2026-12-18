@@ -27,4 +27,20 @@ def serialize_json(value: ListPlanViolationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListPlanViolationsRequest:
     out: ListPlanViolationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TargetPlan") is not None:
+        import capo_amplifygen3.types.plan_tier
+
+        out["target_plan"] = capo_amplifygen3.types.plan_tier.deserialize_json(
+            data["TargetPlan"]
+        )
+    else:
+        import typing
+
+        out["target_plan"] = typing.cast(
+            "capo_amplifygen3.types.plan_tier.PlanTier", ""
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

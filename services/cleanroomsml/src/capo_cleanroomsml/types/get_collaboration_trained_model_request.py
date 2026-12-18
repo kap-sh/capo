@@ -26,4 +26,14 @@ def serialize_json(value: GetCollaborationTrainedModelRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCollaborationTrainedModelRequest:
     out: GetCollaborationTrainedModelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("trainedModelArn") is not None:
+        out["trained_model_arn"] = data["trainedModelArn"]
+    else:
+        out["trained_model_arn"] = ""
+    if data.get("collaborationIdentifier") is not None:
+        out["collaboration_identifier"] = data["collaborationIdentifier"]
+    else:
+        out["collaboration_identifier"] = ""
+    if data.get("versionIdentifier") is not None:
+        out["version_identifier"] = data["versionIdentifier"]
     return out

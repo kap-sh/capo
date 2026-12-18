@@ -52,6 +52,10 @@ def serialize_json(value: UpdateAccessPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAccessPolicyRequest:
     out: UpdateAccessPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("accessPolicyId") is not None:
+        out["access_policy_id"] = data["accessPolicyId"]
+    else:
+        out["access_policy_id"] = ""
     if data.get("accessPolicyIdentity") is not None:
         import capo_iotsitewise.types.identity
 

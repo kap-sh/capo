@@ -21,4 +21,8 @@ def serialize_json(value: DescribeScheduledAuditRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeScheduledAuditRequest:
     out: DescribeScheduledAuditRequest = {}  # type: ignore[typeddict-item]
+    if data.get("scheduledAuditName") is not None:
+        out["scheduled_audit_name"] = data["scheduledAuditName"]
+    else:
+        out["scheduled_audit_name"] = ""
     return out

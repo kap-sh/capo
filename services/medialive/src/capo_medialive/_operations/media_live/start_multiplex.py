@@ -82,7 +82,7 @@ def handle_response(
 ) -> capo_medialive.types.start_multiplex_response.StartMultiplexResponse:
     out: capo_medialive.types.start_multiplex_response.StartMultiplexResponse = (
         capo_medialive.types.start_multiplex_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -93,7 +93,7 @@ async def async_handle_response(
 ) -> capo_medialive.types.start_multiplex_response.StartMultiplexResponse:
     out: capo_medialive.types.start_multiplex_response.StartMultiplexResponse = (
         capo_medialive.types.start_multiplex_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

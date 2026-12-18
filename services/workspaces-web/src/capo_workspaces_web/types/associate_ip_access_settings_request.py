@@ -23,4 +23,12 @@ def serialize_json(value: AssociateIpAccessSettingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateIpAccessSettingsRequest:
     out: AssociateIpAccessSettingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("portalArn") is not None:
+        out["portal_arn"] = data["portalArn"]
+    else:
+        out["portal_arn"] = ""
+    if data.get("ipAccessSettingsArn") is not None:
+        out["ip_access_settings_arn"] = data["ipAccessSettingsArn"]
+    else:
+        out["ip_access_settings_arn"] = ""
     return out

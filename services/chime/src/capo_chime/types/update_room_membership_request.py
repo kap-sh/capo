@@ -34,6 +34,18 @@ def serialize_json(value: UpdateRoomMembershipRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRoomMembershipRequest:
     out: UpdateRoomMembershipRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
+    if data.get("RoomId") is not None:
+        out["room_id"] = data["RoomId"]
+    else:
+        out["room_id"] = ""
+    if data.get("MemberId") is not None:
+        out["member_id"] = data["MemberId"]
+    else:
+        out["member_id"] = ""
     if data.get("Role") is not None:
         import capo_chime.types.room_membership_role
 

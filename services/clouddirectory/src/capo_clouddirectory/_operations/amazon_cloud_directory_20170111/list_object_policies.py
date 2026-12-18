@@ -83,7 +83,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_clouddirectory.types.list_object_policies_response.ListObjectPoliciesResponse:
     out: capo_clouddirectory.types.list_object_policies_response.ListObjectPoliciesResponse = capo_clouddirectory.types.list_object_policies_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -92,7 +92,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_clouddirectory.types.list_object_policies_response.ListObjectPoliciesResponse:
     out: capo_clouddirectory.types.list_object_policies_response.ListObjectPoliciesResponse = capo_clouddirectory.types.list_object_policies_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

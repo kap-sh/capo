@@ -24,4 +24,10 @@ def serialize_json(value: DeleteWorkGroupInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteWorkGroupInput:
     out: DeleteWorkGroupInput = {}  # type: ignore[typeddict-item]
+    if data.get("WorkGroup") is not None:
+        out["work_group"] = data["WorkGroup"]
+    else:
+        out["work_group"] = ""
+    if data.get("RecursiveDeleteOption") is not None:
+        out["recursive_delete_option"] = data["RecursiveDeleteOption"]
     return out

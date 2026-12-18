@@ -21,4 +21,8 @@ def serialize_json(value: GetDataAutomationLibraryRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDataAutomationLibraryRequest:
     out: GetDataAutomationLibraryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("libraryArn") is not None:
+        out["library_arn"] = data["libraryArn"]
+    else:
+        out["library_arn"] = ""
     return out

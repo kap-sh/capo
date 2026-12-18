@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_simspaceweaver.types.list_apps_output.ListAppsOutput:
     out: capo_simspaceweaver.types.list_apps_output.ListAppsOutput = (
         capo_simspaceweaver.types.list_apps_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_simspaceweaver.types.list_apps_output.ListAppsOutput:
     out: capo_simspaceweaver.types.list_apps_output.ListAppsOutput = (
         capo_simspaceweaver.types.list_apps_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

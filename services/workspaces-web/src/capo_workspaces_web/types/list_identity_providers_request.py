@@ -29,4 +29,12 @@ def serialize_json(value: ListIdentityProvidersRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListIdentityProvidersRequest:
     out: ListIdentityProvidersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("portalArn") is not None:
+        out["portal_arn"] = data["portalArn"]
+    else:
+        out["portal_arn"] = ""
     return out

@@ -24,4 +24,14 @@ def serialize_json(value: GetAgentSpaceInput) -> dict:
 
 def deserialize_json(data: dict) -> GetAgentSpaceInput:
     out: GetAgentSpaceInput = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
+    if data.get("includedData") is not None:
+        import capo_devops_agent.types.included_data
+
+        out["included_data"] = capo_devops_agent.types.included_data.deserialize_json(
+            data["includedData"]
+        )
     return out

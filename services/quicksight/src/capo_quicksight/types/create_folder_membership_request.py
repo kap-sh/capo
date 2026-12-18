@@ -29,4 +29,28 @@ def serialize_json(value: CreateFolderMembershipRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateFolderMembershipRequest:
     out: CreateFolderMembershipRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("FolderId") is not None:
+        out["folder_id"] = data["FolderId"]
+    else:
+        out["folder_id"] = ""
+    if data.get("MemberId") is not None:
+        out["member_id"] = data["MemberId"]
+    else:
+        out["member_id"] = ""
+    if data.get("MemberType") is not None:
+        import capo_quicksight.types.member_type
+
+        out["member_type"] = capo_quicksight.types.member_type.deserialize_json(
+            data["MemberType"]
+        )
+    else:
+        import typing
+
+        out["member_type"] = typing.cast(
+            "capo_quicksight.types.member_type.MemberType", ""
+        )
     return out

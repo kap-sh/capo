@@ -40,4 +40,24 @@ def serialize_json(value: GetLinksRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetLinksRequest:
     out: GetLinksRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GlobalNetworkId") is not None:
+        out["global_network_id"] = data["GlobalNetworkId"]
+    else:
+        out["global_network_id"] = ""
+    if data.get("LinkIds") is not None:
+        import capo_networkmanager.types.link_id_list
+
+        out["link_ids"] = capo_networkmanager.types.link_id_list.deserialize_json(
+            data["LinkIds"]
+        )
+    if data.get("SiteId") is not None:
+        out["site_id"] = data["SiteId"]
+    if data.get("Type") is not None:
+        out["type"] = data["Type"]
+    if data.get("Provider") is not None:
+        out["provider"] = data["Provider"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

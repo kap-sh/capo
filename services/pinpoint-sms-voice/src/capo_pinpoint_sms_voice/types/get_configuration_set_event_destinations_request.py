@@ -21,4 +21,8 @@ def serialize_json(value: GetConfigurationSetEventDestinationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetConfigurationSetEventDestinationsRequest:
     out: GetConfigurationSetEventDestinationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ConfigurationSetName") is not None:
+        out["configuration_set_name"] = data["ConfigurationSetName"]
+    else:
+        out["configuration_set_name"] = ""
     return out

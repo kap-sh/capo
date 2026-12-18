@@ -44,6 +44,10 @@ def serialize_json(value: PutStorageLensConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutStorageLensConfigurationRequest:
     out: PutStorageLensConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("storageLensId") is not None:
+        out["storage_lens_id"] = data["storageLensId"]
+    else:
+        out["storage_lens_id"] = ""
     if data.get("storageLensConfiguration") is not None:
         import capo_s3tables.types.storage_lens_configuration
 

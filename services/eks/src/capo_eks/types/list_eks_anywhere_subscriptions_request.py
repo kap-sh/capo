@@ -31,4 +31,16 @@ def serialize_json(value: ListEksAnywhereSubscriptionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListEksAnywhereSubscriptionsRequest:
     out: ListEksAnywhereSubscriptionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("includeStatus") is not None:
+        import capo_eks.types.eks_anywhere_subscription_status_values
+
+        out["include_status"] = (
+            capo_eks.types.eks_anywhere_subscription_status_values.deserialize_json(
+                data["includeStatus"]
+            )
+        )
     return out

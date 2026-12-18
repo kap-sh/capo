@@ -49,4 +49,40 @@ def serialize_json(value: ListVirtualClustersRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListVirtualClustersRequest:
     out: ListVirtualClustersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("containerProviderId") is not None:
+        out["container_provider_id"] = data["containerProviderId"]
+    if data.get("containerProviderType") is not None:
+        import capo_emr_containers.types.container_provider_type
+
+        out["container_provider_type"] = (
+            capo_emr_containers.types.container_provider_type.deserialize_json(
+                data["containerProviderType"]
+            )
+        )
+    if data.get("createdAfter") is not None:
+        import capo_emr_containers.types.date
+
+        out["created_after"] = capo_emr_containers.types.date.deserialize_json(
+            data["createdAfter"]
+        )
+    if data.get("createdBefore") is not None:
+        import capo_emr_containers.types.date
+
+        out["created_before"] = capo_emr_containers.types.date.deserialize_json(
+            data["createdBefore"]
+        )
+    if data.get("states") is not None:
+        import capo_emr_containers.types.virtual_cluster_states
+
+        out["states"] = (
+            capo_emr_containers.types.virtual_cluster_states.deserialize_json(
+                data["states"]
+            )
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("eksAccessEntryIntegrated") is not None:
+        out["eks_access_entry_integrated"] = data["eksAccessEntryIntegrated"]
     return out

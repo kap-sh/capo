@@ -28,4 +28,18 @@ def serialize_json(value: ListDatasetsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListDatasetsInput:
     out: ListDatasetsInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainId") is not None:
+        out["domain_id"] = data["domainId"]
+    else:
+        out["domain_id"] = ""
+    if data.get("type") is not None:
+        import capo_connecthealth.types.dataset_type
+
+        out["type"] = capo_connecthealth.types.dataset_type.deserialize_json(
+            data["type"]
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

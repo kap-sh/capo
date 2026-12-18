@@ -26,6 +26,10 @@ def serialize_json(value: StartReportJobInput) -> dict:
 
 def deserialize_json(data: dict) -> StartReportJobInput:
     out: StartReportJobInput = {}  # type: ignore[typeddict-item]
+    if data.get("ReportPlanName") is not None:
+        out["report_plan_name"] = data["ReportPlanName"]
+    else:
+        out["report_plan_name"] = ""
     if data.get("IdempotencyToken") is not None:
         out["idempotency_token"] = data["IdempotencyToken"]
     return out

@@ -100,7 +100,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_neptunedata.types.delete_propertygraph_statistics_output.DeletePropertygraphStatisticsOutput:
     out: capo_neptunedata.types.delete_propertygraph_statistics_output.DeletePropertygraphStatisticsOutput = capo_neptunedata.types.delete_propertygraph_statistics_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     out["status_code"] = response.status
     return out
@@ -110,7 +110,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_neptunedata.types.delete_propertygraph_statistics_output.DeletePropertygraphStatisticsOutput:
     out: capo_neptunedata.types.delete_propertygraph_statistics_output.DeletePropertygraphStatisticsOutput = capo_neptunedata.types.delete_propertygraph_statistics_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     out["status_code"] = response.status
     return out

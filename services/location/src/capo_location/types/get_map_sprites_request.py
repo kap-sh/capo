@@ -26,6 +26,16 @@ def serialize_json(value: GetMapSpritesRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetMapSpritesRequest:
     out: GetMapSpritesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MapName") is not None:
+        out["map_name"] = data["MapName"]
+    else:
+        out["map_name"] = ""
+    if data.get("FileName") is not None:
+        out["file_name"] = data["FileName"]
+    else:
+        out["file_name"] = ""
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     return out
 
 

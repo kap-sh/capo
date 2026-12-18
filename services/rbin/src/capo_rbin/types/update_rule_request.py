@@ -66,6 +66,10 @@ def serialize_json(value: UpdateRuleRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRuleRequest:
     out: UpdateRuleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("RetentionPeriod") is not None:
         import capo_rbin.types.retention_period
 

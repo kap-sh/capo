@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codecatalyst.types.create_access_token_response.CreateAccessTokenResponse:
     out: capo_codecatalyst.types.create_access_token_response.CreateAccessTokenResponse = capo_codecatalyst.types.create_access_token_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codecatalyst.types.create_access_token_response.CreateAccessTokenResponse:
     out: capo_codecatalyst.types.create_access_token_response.CreateAccessTokenResponse = capo_codecatalyst.types.create_access_token_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

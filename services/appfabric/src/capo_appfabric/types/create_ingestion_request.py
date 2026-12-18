@@ -49,6 +49,10 @@ def serialize_json(value: CreateIngestionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateIngestionRequest:
     out: CreateIngestionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appBundleIdentifier") is not None:
+        out["app_bundle_identifier"] = data["appBundleIdentifier"]
+    else:
+        out["app_bundle_identifier"] = ""
     if data.get("app") is not None:
         out["app"] = data["app"]
     else:

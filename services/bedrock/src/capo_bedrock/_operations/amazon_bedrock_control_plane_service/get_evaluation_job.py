@@ -70,7 +70,7 @@ def handle_response(
 ) -> capo_bedrock.types.get_evaluation_job_response.GetEvaluationJobResponse:
     out: capo_bedrock.types.get_evaluation_job_response.GetEvaluationJobResponse = (
         capo_bedrock.types.get_evaluation_job_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -81,7 +81,7 @@ async def async_handle_response(
 ) -> capo_bedrock.types.get_evaluation_job_response.GetEvaluationJobResponse:
     out: capo_bedrock.types.get_evaluation_job_response.GetEvaluationJobResponse = (
         capo_bedrock.types.get_evaluation_job_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

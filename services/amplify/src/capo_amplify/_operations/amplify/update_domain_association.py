@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_amplify.types.update_domain_association_result.UpdateDomainAssociationResult:
     out: capo_amplify.types.update_domain_association_result.UpdateDomainAssociationResult = capo_amplify.types.update_domain_association_result.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_amplify.types.update_domain_association_result.UpdateDomainAssociationResult:
     out: capo_amplify.types.update_domain_association_result.UpdateDomainAssociationResult = capo_amplify.types.update_domain_association_result.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

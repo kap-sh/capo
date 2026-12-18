@@ -26,4 +26,16 @@ def serialize_json(value: GetEvaluatorRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetEvaluatorRequest:
     out: GetEvaluatorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("evaluatorId") is not None:
+        out["evaluator_id"] = data["evaluatorId"]
+    else:
+        out["evaluator_id"] = ""
+    if data.get("includedData") is not None:
+        import capo_bedrock_agentcore_control.types.included_data
+
+        out["included_data"] = (
+            capo_bedrock_agentcore_control.types.included_data.deserialize_json(
+                data["includedData"]
+            )
+        )
     return out

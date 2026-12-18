@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_customer_profiles.types.get_calculated_attribute_for_profile_response.GetCalculatedAttributeForProfileResponse:
     out: capo_customer_profiles.types.get_calculated_attribute_for_profile_response.GetCalculatedAttributeForProfileResponse = capo_customer_profiles.types.get_calculated_attribute_for_profile_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_customer_profiles.types.get_calculated_attribute_for_profile_response.GetCalculatedAttributeForProfileResponse:
     out: capo_customer_profiles.types.get_calculated_attribute_for_profile_response.GetCalculatedAttributeForProfileResponse = capo_customer_profiles.types.get_calculated_attribute_for_profile_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

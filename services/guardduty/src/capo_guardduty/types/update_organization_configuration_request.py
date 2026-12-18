@@ -65,6 +65,10 @@ def serialize_json(value: UpdateOrganizationConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateOrganizationConfigurationRequest:
     out: UpdateOrganizationConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DetectorId") is not None:
+        out["detector_id"] = data["DetectorId"]
+    else:
+        out["detector_id"] = ""
     if data.get("autoEnable") is not None:
         out["auto_enable"] = data["autoEnable"]
     if data.get("dataSources") is not None:

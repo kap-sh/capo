@@ -48,4 +48,44 @@ def serialize_json(value: ListCustomModelDeploymentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListCustomModelDeploymentsRequest:
     out: ListCustomModelDeploymentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("createdBefore") is not None:
+        import capo_bedrock.types.timestamp
+
+        out["created_before"] = capo_bedrock.types.timestamp.deserialize_json(
+            data["createdBefore"]
+        )
+    if data.get("createdAfter") is not None:
+        import capo_bedrock.types.timestamp
+
+        out["created_after"] = capo_bedrock.types.timestamp.deserialize_json(
+            data["createdAfter"]
+        )
+    if data.get("nameContains") is not None:
+        out["name_contains"] = data["nameContains"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("sortBy") is not None:
+        import capo_bedrock.types.sort_models_by
+
+        out["sort_by"] = capo_bedrock.types.sort_models_by.deserialize_json(
+            data["sortBy"]
+        )
+    if data.get("sortOrder") is not None:
+        import capo_bedrock.types.sort_order
+
+        out["sort_order"] = capo_bedrock.types.sort_order.deserialize_json(
+            data["sortOrder"]
+        )
+    if data.get("statusEquals") is not None:
+        import capo_bedrock.types.custom_model_deployment_status
+
+        out["status_equals"] = (
+            capo_bedrock.types.custom_model_deployment_status.deserialize_json(
+                data["statusEquals"]
+            )
+        )
+    if data.get("modelArnEquals") is not None:
+        out["model_arn_equals"] = data["modelArnEquals"]
     return out

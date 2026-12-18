@@ -26,4 +26,12 @@ def serialize_json(value: DeleteOAuthClientApplicationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteOAuthClientApplicationRequest:
     out: DeleteOAuthClientApplicationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("OAuthClientApplicationId") is not None:
+        out["o_auth_client_application_id"] = data["OAuthClientApplicationId"]
+    else:
+        out["o_auth_client_application_id"] = ""
     return out

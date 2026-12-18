@@ -29,4 +29,14 @@ def serialize_json(value: DescribeStandardsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeStandardsRequest:
     out: DescribeStandardsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("Providers") is not None:
+        import capo_securityhub.types.standards_providers
+
+        out["providers"] = capo_securityhub.types.standards_providers.deserialize_json(
+            data["Providers"]
+        )
     return out

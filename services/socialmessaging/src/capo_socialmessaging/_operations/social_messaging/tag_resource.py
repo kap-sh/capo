@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_socialmessaging.types.tag_resource_output.TagResourceOutput:
     out: capo_socialmessaging.types.tag_resource_output.TagResourceOutput = (
         capo_socialmessaging.types.tag_resource_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> capo_socialmessaging.types.tag_resource_output.TagResourceOutput:
     out: capo_socialmessaging.types.tag_resource_output.TagResourceOutput = (
         capo_socialmessaging.types.tag_resource_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

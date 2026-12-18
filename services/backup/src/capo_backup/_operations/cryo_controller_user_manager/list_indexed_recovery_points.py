@@ -53,7 +53,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_backup.types.list_indexed_recovery_points_output.ListIndexedRecoveryPointsOutput:
     out: capo_backup.types.list_indexed_recovery_points_output.ListIndexedRecoveryPointsOutput = capo_backup.types.list_indexed_recovery_points_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_backup.types.list_indexed_recovery_points_output.ListIndexedRecoveryPointsOutput:
     out: capo_backup.types.list_indexed_recovery_points_output.ListIndexedRecoveryPointsOutput = capo_backup.types.list_indexed_recovery_points_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

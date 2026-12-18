@@ -33,4 +33,18 @@ def serialize_json(value: ListResourceTargetsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListResourceTargetsInput:
     out: ListResourceTargetsInput = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("ResourceProviderArn") is not None:
+        out["resource_provider_arn"] = data["ResourceProviderArn"]
+    if data.get("ResourceTargetType") is not None:
+        import capo_backup_external.types.resource_target_type
+
+        out["resource_target_type"] = (
+            capo_backup_external.types.resource_target_type.deserialize_json(
+                data["ResourceTargetType"]
+            )
+        )
     return out

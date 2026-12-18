@@ -27,4 +27,16 @@ def serialize_json(value: DeleteUserByPrincipalIdRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteUserByPrincipalIdRequest:
     out: DeleteUserByPrincipalIdRequest = {}  # type: ignore[typeddict-item]
+    if data.get("PrincipalId") is not None:
+        out["principal_id"] = data["PrincipalId"]
+    else:
+        out["principal_id"] = ""
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("Namespace") is not None:
+        out["namespace"] = data["Namespace"]
+    else:
+        out["namespace"] = ""
     return out

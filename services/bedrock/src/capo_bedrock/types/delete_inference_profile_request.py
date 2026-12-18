@@ -23,4 +23,8 @@ def serialize_json(value: DeleteInferenceProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteInferenceProfileRequest:
     out: DeleteInferenceProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("inferenceProfileIdentifier") is not None:
+        out["inference_profile_identifier"] = data["inferenceProfileIdentifier"]
+    else:
+        out["inference_profile_identifier"] = ""
     return out

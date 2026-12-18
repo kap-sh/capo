@@ -53,6 +53,10 @@ def serialize_json(value: UpdateVpcAttachmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateVpcAttachmentRequest:
     out: UpdateVpcAttachmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AttachmentId") is not None:
+        out["attachment_id"] = data["AttachmentId"]
+    else:
+        out["attachment_id"] = ""
     if data.get("AddSubnetArns") is not None:
         import capo_networkmanager.types.subnet_arn_list
 

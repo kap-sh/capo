@@ -80,7 +80,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cognito_identity_provider.types.set_user_pool_session_configuration_response.SetUserPoolSessionConfigurationResponse:
     out: capo_cognito_identity_provider.types.set_user_pool_session_configuration_response.SetUserPoolSessionConfigurationResponse = capo_cognito_identity_provider.types.set_user_pool_session_configuration_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -89,7 +89,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cognito_identity_provider.types.set_user_pool_session_configuration_response.SetUserPoolSessionConfigurationResponse:
     out: capo_cognito_identity_provider.types.set_user_pool_session_configuration_response.SetUserPoolSessionConfigurationResponse = capo_cognito_identity_provider.types.set_user_pool_session_configuration_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

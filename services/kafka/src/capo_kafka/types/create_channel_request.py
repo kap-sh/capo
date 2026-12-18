@@ -97,6 +97,10 @@ def deserialize_json(data: dict) -> CreateChannelRequest:
     out: CreateChannelRequest = {}  # type: ignore[typeddict-item]
     if data.get("channelName") is not None:
         out["channel_name"] = data["channelName"]
+    if data.get("ClusterArn") is not None:
+        out["cluster_arn"] = data["ClusterArn"]
+    else:
+        out["cluster_arn"] = ""
     if data.get("encryptionConfiguration") is not None:
         import capo_kafka.types.encryption_configuration
 

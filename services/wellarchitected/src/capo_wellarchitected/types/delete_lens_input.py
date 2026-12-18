@@ -29,4 +29,18 @@ def serialize_json(value: DeleteLensInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteLensInput:
     out: DeleteLensInput = {}  # type: ignore[typeddict-item]
+    if data.get("LensAlias") is not None:
+        out["lens_alias"] = data["LensAlias"]
+    else:
+        out["lens_alias"] = ""
+    if data.get("ClientRequestToken") is not None:
+        out["client_request_token"] = data["ClientRequestToken"]
+    if data.get("LensStatus") is not None:
+        import capo_wellarchitected.types.lens_status_type
+
+        out["lens_status"] = (
+            capo_wellarchitected.types.lens_status_type.deserialize_json(
+                data["LensStatus"]
+            )
+        )
     return out

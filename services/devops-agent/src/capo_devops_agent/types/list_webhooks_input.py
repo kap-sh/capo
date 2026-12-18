@@ -24,4 +24,12 @@ def serialize_json(value: ListWebhooksInput) -> dict:
 
 def deserialize_json(data: dict) -> ListWebhooksInput:
     out: ListWebhooksInput = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
+    if data.get("associationId") is not None:
+        out["association_id"] = data["associationId"]
+    else:
+        out["association_id"] = ""
     return out

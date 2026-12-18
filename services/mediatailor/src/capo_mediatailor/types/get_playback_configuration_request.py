@@ -21,4 +21,8 @@ def serialize_json(value: GetPlaybackConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetPlaybackConfigurationRequest:
     out: GetPlaybackConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     return out

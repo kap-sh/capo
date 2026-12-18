@@ -21,4 +21,8 @@ def serialize_json(value: DisassociateFromAdministratorAccountRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateFromAdministratorAccountRequest:
     out: DisassociateFromAdministratorAccountRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DetectorId") is not None:
+        out["detector_id"] = data["DetectorId"]
+    else:
+        out["detector_id"] = ""
     return out

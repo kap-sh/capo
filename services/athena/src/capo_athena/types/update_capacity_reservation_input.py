@@ -29,4 +29,8 @@ def deserialize_json(data: dict) -> UpdateCapacityReservationInput:
         out["target_dpus"] = data["TargetDpus"]
     else:
         out["target_dpus"] = 0
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     return out

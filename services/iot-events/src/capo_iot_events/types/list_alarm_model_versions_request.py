@@ -27,4 +27,12 @@ def serialize_json(value: ListAlarmModelVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAlarmModelVersionsRequest:
     out: ListAlarmModelVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("alarmModelName") is not None:
+        out["alarm_model_name"] = data["alarmModelName"]
+    else:
+        out["alarm_model_name"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

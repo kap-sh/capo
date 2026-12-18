@@ -27,6 +27,10 @@ def serialize_json(value: UntagResourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> UntagResourceRequest:
     out: UntagResourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Arn") is not None:
+        out["arn"] = data["Arn"]
+    else:
+        out["arn"] = ""
     if data.get("TagKeys") is not None:
         import capo_osis.types.string_list
 

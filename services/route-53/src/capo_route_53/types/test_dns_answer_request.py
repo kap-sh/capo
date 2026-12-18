@@ -36,4 +36,34 @@ def serialize_xml(value: TestDNSAnswerRequest, parent: Element, tag: str) -> Non
 
 def deserialize_xml(el: Element) -> TestDNSAnswerRequest:
     out: TestDNSAnswerRequest = {}  # type: ignore[typeddict-item]
+    child_hosted_zone_id = el.find("HostedZoneId")
+    if child_hosted_zone_id is not None:
+        out["hosted_zone_id"] = str(child_hosted_zone_id.text or "")
+    else:
+        out["hosted_zone_id"] = ""
+    child_record_name = el.find("RecordName")
+    if child_record_name is not None:
+        out["record_name"] = str(child_record_name.text or "")
+    else:
+        out["record_name"] = ""
+    child_record_type = el.find("RecordType")
+    if child_record_type is not None:
+        import capo_route_53.types.rr_type
+
+        out["record_type"] = capo_route_53.types.rr_type.deserialize_xml(
+            child_record_type
+        )
+    else:
+        import typing
+
+        out["record_type"] = typing.cast("capo_route_53.types.rr_type.RRType", "")
+    child_resolver_ip = el.find("ResolverIP")
+    if child_resolver_ip is not None:
+        out["resolver_ip"] = str(child_resolver_ip.text or "")
+    child_edns0_client_subnet_ip = el.find("EDNS0ClientSubnetIP")
+    if child_edns0_client_subnet_ip is not None:
+        out["edns0_client_subnet_ip"] = str(child_edns0_client_subnet_ip.text or "")
+    child_edns0_client_subnet_mask = el.find("EDNS0ClientSubnetMask")
+    if child_edns0_client_subnet_mask is not None:
+        out["edns0_client_subnet_mask"] = str(child_edns0_client_subnet_mask.text or "")
     return out

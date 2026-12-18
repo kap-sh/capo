@@ -35,4 +35,18 @@ def serialize_json(value: ListRunsInBatchRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRunsInBatchRequest:
     out: ListRunsInBatchRequest = {}  # type: ignore[typeddict-item]
+    if data.get("batchId") is not None:
+        out["batch_id"] = data["batchId"]
+    else:
+        out["batch_id"] = ""
+    if data.get("maxItems") is not None:
+        out["max_items"] = data["maxItems"]
+    if data.get("startingToken") is not None:
+        out["starting_token"] = data["startingToken"]
+    if data.get("submissionStatus") is not None:
+        out["submission_status"] = data["submissionStatus"]
+    if data.get("runSettingId") is not None:
+        out["run_setting_id"] = data["runSettingId"]
+    if data.get("runId") is not None:
+        out["run_id"] = data["runId"]
     return out

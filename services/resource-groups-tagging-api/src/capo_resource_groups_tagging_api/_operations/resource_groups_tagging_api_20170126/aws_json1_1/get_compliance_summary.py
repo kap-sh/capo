@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_resource_groups_tagging_api.types.get_compliance_summary_output.GetComplianceSummaryOutput:
     out: capo_resource_groups_tagging_api.types.get_compliance_summary_output.GetComplianceSummaryOutput = capo_resource_groups_tagging_api.types.get_compliance_summary_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_resource_groups_tagging_api.types.get_compliance_summary_output.GetComplianceSummaryOutput:
     out: capo_resource_groups_tagging_api.types.get_compliance_summary_output.GetComplianceSummaryOutput = capo_resource_groups_tagging_api.types.get_compliance_summary_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

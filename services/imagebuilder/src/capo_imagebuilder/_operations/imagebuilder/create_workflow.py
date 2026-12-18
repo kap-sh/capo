@@ -99,7 +99,7 @@ def handle_response(
 ) -> capo_imagebuilder.types.create_workflow_response.CreateWorkflowResponse:
     out: capo_imagebuilder.types.create_workflow_response.CreateWorkflowResponse = (
         capo_imagebuilder.types.create_workflow_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -110,7 +110,7 @@ async def async_handle_response(
 ) -> capo_imagebuilder.types.create_workflow_response.CreateWorkflowResponse:
     out: capo_imagebuilder.types.create_workflow_response.CreateWorkflowResponse = (
         capo_imagebuilder.types.create_workflow_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

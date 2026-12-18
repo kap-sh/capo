@@ -21,4 +21,8 @@ def serialize_json(value: DeleteTrafficDistributionGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteTrafficDistributionGroupRequest:
     out: DeleteTrafficDistributionGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TrafficDistributionGroupId") is not None:
+        out["traffic_distribution_group_id"] = data["TrafficDistributionGroupId"]
+    else:
+        out["traffic_distribution_group_id"] = ""
     return out

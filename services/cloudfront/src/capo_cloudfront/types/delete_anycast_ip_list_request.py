@@ -24,4 +24,9 @@ def serialize_xml(value: DeleteAnycastIpListRequest, parent: Element, tag: str) 
 
 def deserialize_xml(el: Element) -> DeleteAnycastIpListRequest:
     out: DeleteAnycastIpListRequest = {}  # type: ignore[typeddict-item]
+    child_id = el.find("Id")
+    if child_id is not None:
+        out["id"] = str(child_id.text or "")
+    else:
+        out["id"] = ""
     return out

@@ -48,7 +48,7 @@ def handle_response(
     capo_direct_connect.types.associate_mac_sec_key_response.AssociateMacSecKeyResponse
 ):
     out: capo_direct_connect.types.associate_mac_sec_key_response.AssociateMacSecKeyResponse = capo_direct_connect.types.associate_mac_sec_key_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -59,7 +59,7 @@ async def async_handle_response(
     capo_direct_connect.types.associate_mac_sec_key_response.AssociateMacSecKeyResponse
 ):
     out: capo_direct_connect.types.associate_mac_sec_key_response.AssociateMacSecKeyResponse = capo_direct_connect.types.associate_mac_sec_key_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

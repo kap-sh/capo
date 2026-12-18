@@ -25,4 +25,10 @@ def serialize_json(value: ListGatewayInstancesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListGatewayInstancesRequest:
     out: ListGatewayInstancesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FilterArn") is not None:
+        out["filter_arn"] = data["FilterArn"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

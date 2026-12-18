@@ -34,6 +34,14 @@ def serialize_json(value: DisassociateWorkspaceRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateWorkspaceRequest:
     out: DisassociateWorkspaceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("WorkspaceId") is not None:
+        out["workspace_id"] = data["WorkspaceId"]
+    else:
+        out["workspace_id"] = ""
     if data.get("ResourceArns") is not None:
         import capo_connect.types.workspace_resource_arn_list
 

@@ -35,4 +35,8 @@ def deserialize_json(
         out["scan_configuration_arn"] = data["scanConfigurationArn"]
     else:
         out["scan_configuration_arn"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

@@ -33,6 +33,14 @@ def serialize_json(value: ListKnowledgeBaseDocumentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListKnowledgeBaseDocumentsRequest:
     out: ListKnowledgeBaseDocumentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("knowledgeBaseId") is not None:
+        out["knowledge_base_id"] = data["knowledgeBaseId"]
+    else:
+        out["knowledge_base_id"] = ""
+    if data.get("dataSourceId") is not None:
+        out["data_source_id"] = data["dataSourceId"]
+    else:
+        out["data_source_id"] = ""
     if data.get("maxResults") is not None:
         out["max_results"] = data["maxResults"]
     if data.get("nextToken") is not None:

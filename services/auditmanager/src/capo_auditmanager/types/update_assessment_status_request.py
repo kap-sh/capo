@@ -29,6 +29,10 @@ def serialize_json(value: UpdateAssessmentStatusRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAssessmentStatusRequest:
     out: UpdateAssessmentStatusRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assessmentId") is not None:
+        out["assessment_id"] = data["assessmentId"]
+    else:
+        out["assessment_id"] = ""
     if data.get("status") is not None:
         import capo_auditmanager.types.assessment_status
 

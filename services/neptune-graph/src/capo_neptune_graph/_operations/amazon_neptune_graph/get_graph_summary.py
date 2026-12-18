@@ -64,7 +64,7 @@ def handle_response(
 ) -> capo_neptune_graph.types.get_graph_summary_output.GetGraphSummaryOutput:
     out: capo_neptune_graph.types.get_graph_summary_output.GetGraphSummaryOutput = (
         capo_neptune_graph.types.get_graph_summary_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -75,7 +75,7 @@ async def async_handle_response(
 ) -> capo_neptune_graph.types.get_graph_summary_output.GetGraphSummaryOutput:
     out: capo_neptune_graph.types.get_graph_summary_output.GetGraphSummaryOutput = (
         capo_neptune_graph.types.get_graph_summary_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

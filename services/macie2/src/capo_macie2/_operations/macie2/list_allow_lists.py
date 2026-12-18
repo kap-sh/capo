@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_macie2.types.list_allow_lists_response.ListAllowListsResponse:
     out: capo_macie2.types.list_allow_lists_response.ListAllowListsResponse = (
         capo_macie2.types.list_allow_lists_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_macie2.types.list_allow_lists_response.ListAllowListsResponse:
     out: capo_macie2.types.list_allow_lists_response.ListAllowListsResponse = (
         capo_macie2.types.list_allow_lists_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

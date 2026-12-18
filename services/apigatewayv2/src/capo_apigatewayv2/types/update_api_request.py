@@ -105,6 +105,10 @@ def serialize_json(value: UpdateApiRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateApiRequest:
     out: UpdateApiRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApiId") is not None:
+        out["api_id"] = data["ApiId"]
+    else:
+        out["api_id"] = ""
     if data.get("apiKeySelectionExpression") is not None:
         out["api_key_selection_expression"] = data["apiKeySelectionExpression"]
     if data.get("corsConfiguration") is not None:

@@ -28,6 +28,10 @@ def serialize_json(value: SendDurableExecutionCallbackFailureRequest) -> dict:
 
 def deserialize_json(data: dict) -> SendDurableExecutionCallbackFailureRequest:
     out: SendDurableExecutionCallbackFailureRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CallbackId") is not None:
+        out["callback_id"] = data["CallbackId"]
+    else:
+        out["callback_id"] = ""
     if data.get("Error") is not None:
         import capo_lambda.types.error_object
 

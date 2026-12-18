@@ -28,6 +28,10 @@ def serialize_json(value: PromoteRequest) -> dict:
 
 def deserialize_json(data: dict) -> PromoteRequest:
     out: PromoteRequest = {}  # type: ignore[typeddict-item]
+    if data.get("BrokerId") is not None:
+        out["broker_id"] = data["BrokerId"]
+    else:
+        out["broker_id"] = ""
     if data.get("mode") is not None:
         import capo_mq.types.promote_mode
 

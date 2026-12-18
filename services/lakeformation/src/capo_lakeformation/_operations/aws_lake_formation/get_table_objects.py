@@ -73,7 +73,7 @@ def handle_response(
 ) -> capo_lakeformation.types.get_table_objects_response.GetTableObjectsResponse:
     out: capo_lakeformation.types.get_table_objects_response.GetTableObjectsResponse = (
         capo_lakeformation.types.get_table_objects_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_lakeformation.types.get_table_objects_response.GetTableObjectsResponse:
     out: capo_lakeformation.types.get_table_objects_response.GetTableObjectsResponse = (
         capo_lakeformation.types.get_table_objects_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

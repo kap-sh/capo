@@ -21,4 +21,8 @@ def serialize_json(value: GetResourceDefinitionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetResourceDefinitionRequest:
     out: GetResourceDefinitionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceDefinitionId") is not None:
+        out["resource_definition_id"] = data["ResourceDefinitionId"]
+    else:
+        out["resource_definition_id"] = ""
     return out

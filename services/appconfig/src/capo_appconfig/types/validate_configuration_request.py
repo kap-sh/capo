@@ -27,4 +27,16 @@ def serialize_json(value: ValidateConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> ValidateConfigurationRequest:
     out: ValidateConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("ConfigurationProfileId") is not None:
+        out["configuration_profile_id"] = data["ConfigurationProfileId"]
+    else:
+        out["configuration_profile_id"] = ""
+    if data.get("ConfigurationVersion") is not None:
+        out["configuration_version"] = data["ConfigurationVersion"]
+    else:
+        out["configuration_version"] = ""
     return out

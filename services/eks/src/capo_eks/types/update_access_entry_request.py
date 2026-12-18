@@ -40,6 +40,14 @@ def serialize_json(value: UpdateAccessEntryRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAccessEntryRequest:
     out: UpdateAccessEntryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clusterName") is not None:
+        out["cluster_name"] = data["clusterName"]
+    else:
+        out["cluster_name"] = ""
+    if data.get("principalArn") is not None:
+        out["principal_arn"] = data["principalArn"]
+    else:
+        out["principal_arn"] = ""
     if data.get("kubernetesGroups") is not None:
         import capo_eks.types.string_list
 

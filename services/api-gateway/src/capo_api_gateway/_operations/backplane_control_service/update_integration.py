@@ -75,7 +75,9 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_api_gateway.types.integration.Integration:
     out: capo_api_gateway.types.integration.Integration = (
-        capo_api_gateway.types.integration.deserialize_json(json.loads(response.read()))
+        capo_api_gateway.types.integration.deserialize_json(
+            json.loads(response.read() or b"{}")
+        )
     )
     return out
 
@@ -85,7 +87,7 @@ async def async_handle_response(
 ) -> capo_api_gateway.types.integration.Integration:
     out: capo_api_gateway.types.integration.Integration = (
         capo_api_gateway.types.integration.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

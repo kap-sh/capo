@@ -57,6 +57,18 @@ def serialize_json(value: AssociateMemberToJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateMemberToJobRequest:
     out: AssociateMemberToJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("queueId") is not None:
+        out["queue_id"] = data["queueId"]
+    else:
+        out["queue_id"] = ""
+    if data.get("jobId") is not None:
+        out["job_id"] = data["jobId"]
+    else:
+        out["job_id"] = ""
     if data.get("principalType") is not None:
         import capo_deadline.types.deadline_principal_type
 
@@ -87,6 +99,10 @@ def deserialize_json(data: dict) -> AssociateMemberToJobRequest:
         out["membership_level"] = typing.cast(
             "capo_deadline.types.membership_level.MembershipLevel", ""
         )
+    if data.get("principalId") is not None:
+        out["principal_id"] = data["principalId"]
+    else:
+        out["principal_id"] = ""
     if data.get("identityCenterRegion") is not None:
         out["identity_center_region"] = data["identityCenterRegion"]
     return out

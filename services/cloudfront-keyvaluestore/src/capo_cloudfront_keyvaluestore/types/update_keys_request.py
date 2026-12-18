@@ -50,6 +50,10 @@ def serialize_json(value: UpdateKeysRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateKeysRequest:
     out: UpdateKeysRequest = {}  # type: ignore[typeddict-item]
+    if data.get("KvsARN") is not None:
+        out["kvs_arn"] = data["KvsARN"]
+    else:
+        out["kvs_arn"] = ""
     if data.get("Puts") is not None:
         import capo_cloudfront_keyvaluestore.types.put_key_requests_list
 

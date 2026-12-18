@@ -46,7 +46,9 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_xray.types.get_insight_result.GetInsightResult:
     out: capo_xray.types.get_insight_result.GetInsightResult = (
-        capo_xray.types.get_insight_result.deserialize_json(json.loads(response.read()))
+        capo_xray.types.get_insight_result.deserialize_json(
+            json.loads(response.read() or b"{}")
+        )
     )
     return out
 
@@ -56,7 +58,7 @@ async def async_handle_response(
 ) -> capo_xray.types.get_insight_result.GetInsightResult:
     out: capo_xray.types.get_insight_result.GetInsightResult = (
         capo_xray.types.get_insight_result.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

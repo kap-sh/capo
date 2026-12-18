@@ -21,4 +21,8 @@ def serialize_json(value: GetCustomModelRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCustomModelRequest:
     out: GetCustomModelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("modelIdentifier") is not None:
+        out["model_identifier"] = data["modelIdentifier"]
+    else:
+        out["model_identifier"] = ""
     return out

@@ -46,6 +46,10 @@ def deserialize_json(data: dict) -> UpdateFeedRequest:
         out["name"] = ""
     if data.get("accessRoleArn") is not None:
         out["access_role_arn"] = data["accessRoleArn"]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("outputs") is not None:
         import capo_elementalinference.types.update_output_list
 

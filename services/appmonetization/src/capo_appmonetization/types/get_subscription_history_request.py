@@ -38,4 +38,40 @@ def serialize_json(value: GetSubscriptionHistoryRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSubscriptionHistoryRequest:
     out: GetSubscriptionHistoryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
+    if data.get("userId") is not None:
+        out["user_id"] = data["userId"]
+    else:
+        out["user_id"] = ""
+    if data.get("effectiveAfter") is not None:
+        import capo_appmonetization.types.timestamp
+
+        out["effective_after"] = capo_appmonetization.types.timestamp.deserialize_json(
+            data["effectiveAfter"]
+        )
+    if data.get("effectiveBefore") is not None:
+        import capo_appmonetization.types.timestamp
+
+        out["effective_before"] = capo_appmonetization.types.timestamp.deserialize_json(
+            data["effectiveBefore"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("scope") is not None:
+        import capo_appmonetization.types.request_scope
+
+        out["scope"] = capo_appmonetization.types.request_scope.deserialize_json(
+            data["scope"]
+        )
+    else:
+        import typing
+
+        out["scope"] = typing.cast(
+            "capo_appmonetization.types.request_scope.RequestScope", ""
+        )
     return out

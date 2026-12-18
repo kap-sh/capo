@@ -60,6 +60,10 @@ def deserialize_json(data: dict) -> CreateSipMediaApplicationCallRequest:
         out["to_phone_number"] = data["ToPhoneNumber"]
     else:
         out["to_phone_number"] = ""
+    if data.get("SipMediaApplicationId") is not None:
+        out["sip_media_application_id"] = data["SipMediaApplicationId"]
+    else:
+        out["sip_media_application_id"] = ""
     if data.get("SipHeaders") is not None:
         import capo_chime_sdk_voice.types.sip_headers_map
 

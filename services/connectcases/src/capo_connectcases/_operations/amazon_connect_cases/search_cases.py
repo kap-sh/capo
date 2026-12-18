@@ -66,7 +66,7 @@ def handle_response(
 ) -> capo_connectcases.types.search_cases_response.SearchCasesResponse:
     out: capo_connectcases.types.search_cases_response.SearchCasesResponse = (
         capo_connectcases.types.search_cases_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -77,7 +77,7 @@ async def async_handle_response(
 ) -> capo_connectcases.types.search_cases_response.SearchCasesResponse:
     out: capo_connectcases.types.search_cases_response.SearchCasesResponse = (
         capo_connectcases.types.search_cases_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -50,4 +50,8 @@ def deserialize_json(data: dict) -> ListNotebookMetadataInput:
         out["next_token"] = data["NextToken"]
     if data.get("MaxResults") is not None:
         out["max_results"] = data["MaxResults"]
+    if data.get("WorkGroup") is not None:
+        out["work_group"] = data["WorkGroup"]
+    else:
+        out["work_group"] = ""
     return out

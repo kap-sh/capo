@@ -21,4 +21,6 @@ def serialize_json(value: GetResourceProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetResourceProfileRequest:
     out: GetResourceProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("resourceArn") is not None:
+        out["resource_arn"] = data["resourceArn"]
     return out

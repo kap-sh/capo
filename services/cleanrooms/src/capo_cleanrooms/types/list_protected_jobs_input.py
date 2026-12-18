@@ -32,4 +32,18 @@ def serialize_json(value: ListProtectedJobsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListProtectedJobsInput:
     out: ListProtectedJobsInput = {}  # type: ignore[typeddict-item]
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
+    if data.get("status") is not None:
+        import capo_cleanrooms.types.protected_job_status
+
+        out["status"] = capo_cleanrooms.types.protected_job_status.deserialize_json(
+            data["status"]
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

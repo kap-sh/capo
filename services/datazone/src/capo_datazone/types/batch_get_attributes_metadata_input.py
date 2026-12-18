@@ -33,4 +33,36 @@ def serialize_json(value: BatchGetAttributesMetadataInput) -> dict:
 
 def deserialize_json(data: dict) -> BatchGetAttributesMetadataInput:
     out: BatchGetAttributesMetadataInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("entityType") is not None:
+        import capo_datazone.types.attribute_entity_type
+
+        out["entity_type"] = capo_datazone.types.attribute_entity_type.deserialize_json(
+            data["entityType"]
+        )
+    else:
+        import typing
+
+        out["entity_type"] = typing.cast(
+            "capo_datazone.types.attribute_entity_type.AttributeEntityType", ""
+        )
+    if data.get("entityIdentifier") is not None:
+        out["entity_identifier"] = data["entityIdentifier"]
+    else:
+        out["entity_identifier"] = ""
+    if data.get("entityRevision") is not None:
+        out["entity_revision"] = data["entityRevision"]
+    if data.get("attributeIdentifiers") is not None:
+        import capo_datazone.types.attributes_list
+
+        out["attribute_identifiers"] = (
+            capo_datazone.types.attributes_list.deserialize_json(
+                data["attributeIdentifiers"]
+            )
+        )
+    else:
+        out["attribute_identifiers"] = []
     return out

@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appmonetization.types.get_app_revenue_summary_response.GetAppRevenueSummaryResponse:
     out: capo_appmonetization.types.get_app_revenue_summary_response.GetAppRevenueSummaryResponse = capo_appmonetization.types.get_app_revenue_summary_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -76,7 +76,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appmonetization.types.get_app_revenue_summary_response.GetAppRevenueSummaryResponse:
     out: capo_appmonetization.types.get_app_revenue_summary_response.GetAppRevenueSummaryResponse = capo_appmonetization.types.get_app_revenue_summary_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

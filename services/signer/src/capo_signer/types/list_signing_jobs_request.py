@@ -44,4 +44,34 @@ def serialize_json(value: ListSigningJobsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSigningJobsRequest:
     out: ListSigningJobsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("status") is not None:
+        import capo_signer.types.signing_status
+
+        out["status"] = capo_signer.types.signing_status.deserialize_json(
+            data["status"]
+        )
+    if data.get("platformId") is not None:
+        out["platform_id"] = data["platformId"]
+    if data.get("requestedBy") is not None:
+        out["requested_by"] = data["requestedBy"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("isRevoked") is not None:
+        out["is_revoked"] = data["isRevoked"]
+    if data.get("signatureExpiresBefore") is not None:
+        import capo_signer.types.timestamp
+
+        out["signature_expires_before"] = capo_signer.types.timestamp.deserialize_json(
+            data["signatureExpiresBefore"]
+        )
+    if data.get("signatureExpiresAfter") is not None:
+        import capo_signer.types.timestamp
+
+        out["signature_expires_after"] = capo_signer.types.timestamp.deserialize_json(
+            data["signatureExpiresAfter"]
+        )
+    if data.get("jobInvoker") is not None:
+        out["job_invoker"] = data["jobInvoker"]
     return out

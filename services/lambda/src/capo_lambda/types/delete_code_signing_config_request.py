@@ -23,4 +23,8 @@ def serialize_json(value: DeleteCodeSigningConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteCodeSigningConfigRequest:
     out: DeleteCodeSigningConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CodeSigningConfigArn") is not None:
+        out["code_signing_config_arn"] = data["CodeSigningConfigArn"]
+    else:
+        out["code_signing_config_arn"] = ""
     return out

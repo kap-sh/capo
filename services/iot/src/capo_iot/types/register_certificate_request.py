@@ -44,6 +44,8 @@ def deserialize_json(data: dict) -> RegisterCertificateRequest:
         out["certificate_pem"] = ""
     if data.get("caCertificatePem") is not None:
         out["ca_certificate_pem"] = data["caCertificatePem"]
+    if data.get("setAsActive") is not None:
+        out["set_as_active"] = data["setAsActive"]
     if data.get("status") is not None:
         import capo_iot.types.certificate_status
 

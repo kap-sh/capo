@@ -101,6 +101,10 @@ def deserialize_json(data: dict) -> CreateConnectionInput:
         )
     if data.get("description") is not None:
         out["description"] = data["description"]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("environmentIdentifier") is not None:
         out["environment_identifier"] = data["environmentIdentifier"]
     if data.get("name") is not None:

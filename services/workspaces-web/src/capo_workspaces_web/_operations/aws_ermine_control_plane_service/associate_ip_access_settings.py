@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workspaces_web.types.associate_ip_access_settings_response.AssociateIpAccessSettingsResponse:
     out: capo_workspaces_web.types.associate_ip_access_settings_response.AssociateIpAccessSettingsResponse = capo_workspaces_web.types.associate_ip_access_settings_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workspaces_web.types.associate_ip_access_settings_response.AssociateIpAccessSettingsResponse:
     out: capo_workspaces_web.types.associate_ip_access_settings_response.AssociateIpAccessSettingsResponse = capo_workspaces_web.types.associate_ip_access_settings_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

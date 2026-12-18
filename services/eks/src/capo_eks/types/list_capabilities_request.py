@@ -28,4 +28,12 @@ def serialize_json(value: ListCapabilitiesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListCapabilitiesRequest:
     out: ListCapabilitiesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clusterName") is not None:
+        out["cluster_name"] = data["clusterName"]
+    else:
+        out["cluster_name"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

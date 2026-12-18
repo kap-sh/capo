@@ -42,4 +42,6 @@ def deserialize_json(data: dict) -> UpdatePackageConfigurationRequest:
                 data["versionUpdateByJobsConfig"]
             )
         )
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

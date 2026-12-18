@@ -24,4 +24,10 @@ def serialize_json(value: DeleteFleetMetricRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteFleetMetricRequest:
     out: DeleteFleetMetricRequest = {}  # type: ignore[typeddict-item]
+    if data.get("metricName") is not None:
+        out["metric_name"] = data["metricName"]
+    else:
+        out["metric_name"] = ""
+    if data.get("expectedVersion") is not None:
+        out["expected_version"] = data["expectedVersion"]
     return out

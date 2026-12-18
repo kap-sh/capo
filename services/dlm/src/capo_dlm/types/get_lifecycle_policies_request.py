@@ -49,4 +49,50 @@ def serialize_json(value: GetLifecyclePoliciesRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetLifecyclePoliciesRequest:
     out: GetLifecyclePoliciesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("PolicyIds") is not None:
+        import capo_dlm.types.policy_id_list
+
+        out["policy_ids"] = capo_dlm.types.policy_id_list.deserialize_json(
+            data["PolicyIds"]
+        )
+    if data.get("State") is not None:
+        import capo_dlm.types.gettable_policy_state_values
+
+        out["state"] = capo_dlm.types.gettable_policy_state_values.deserialize_json(
+            data["State"]
+        )
+    if data.get("ResourceTypes") is not None:
+        import capo_dlm.types.resource_type_values_list
+
+        out["resource_types"] = (
+            capo_dlm.types.resource_type_values_list.deserialize_json(
+                data["ResourceTypes"]
+            )
+        )
+    if data.get("TargetTags") is not None:
+        import capo_dlm.types.target_tags_filter_list
+
+        out["target_tags"] = capo_dlm.types.target_tags_filter_list.deserialize_json(
+            data["TargetTags"]
+        )
+    if data.get("TagsToAdd") is not None:
+        import capo_dlm.types.tags_to_add_filter_list
+
+        out["tags_to_add"] = capo_dlm.types.tags_to_add_filter_list.deserialize_json(
+            data["TagsToAdd"]
+        )
+    if data.get("DefaultPolicyType") is not None:
+        import capo_dlm.types.default_policies_type_values
+
+        out["default_policy_type"] = (
+            capo_dlm.types.default_policies_type_values.deserialize_json(
+                data["DefaultPolicyType"]
+            )
+        )
+    if data.get("PolicyClass") is not None:
+        import capo_dlm.types.policy_class_values
+
+        out["policy_class"] = capo_dlm.types.policy_class_values.deserialize_json(
+            data["PolicyClass"]
+        )
     return out

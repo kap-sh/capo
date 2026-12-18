@@ -25,4 +25,12 @@ def serialize_json(value: ListSubscriptionsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListSubscriptionsInput:
     out: ListSubscriptionsInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainId") is not None:
+        out["domain_id"] = data["domainId"]
+    else:
+        out["domain_id"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

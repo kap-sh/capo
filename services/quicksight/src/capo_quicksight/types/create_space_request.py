@@ -34,6 +34,10 @@ def serialize_json(value: CreateSpaceRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateSpaceRequest:
     out: CreateSpaceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
     if data.get("SpaceId") is not None:
         out["space_id"] = data["SpaceId"]
     else:

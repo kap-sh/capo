@@ -81,7 +81,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_response.BatchCreateWorkloadEstimateUsageResponse:
     out: capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_response.BatchCreateWorkloadEstimateUsageResponse = capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -90,7 +90,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_response.BatchCreateWorkloadEstimateUsageResponse:
     out: capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_response.BatchCreateWorkloadEstimateUsageResponse = capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

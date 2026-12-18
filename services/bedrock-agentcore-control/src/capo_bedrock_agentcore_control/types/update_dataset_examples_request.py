@@ -40,6 +40,10 @@ def serialize_json(value: UpdateDatasetExamplesRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDatasetExamplesRequest:
     out: UpdateDatasetExamplesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("datasetId") is not None:
+        out["dataset_id"] = data["datasetId"]
+    else:
+        out["dataset_id"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("examples") is not None:

@@ -34,4 +34,30 @@ def serialize_json(value: ListAssetsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListAssetsInput:
     out: ListAssetsInput = {}  # type: ignore[typeddict-item]
+    if data.get("OutpostIdentifier") is not None:
+        out["outpost_identifier"] = data["OutpostIdentifier"]
+    else:
+        out["outpost_identifier"] = ""
+    if data.get("HostIdFilter") is not None:
+        import capo_outposts.types.host_id_list
+
+        out["host_id_filter"] = capo_outposts.types.host_id_list.deserialize_json(
+            data["HostIdFilter"]
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("StatusFilter") is not None:
+        import capo_outposts.types.status_list
+
+        out["status_filter"] = capo_outposts.types.status_list.deserialize_json(
+            data["StatusFilter"]
+        )
+    if data.get("AssetTypeFilter") is not None:
+        import capo_outposts.types.asset_type_list
+
+        out["asset_type_filter"] = capo_outposts.types.asset_type_list.deserialize_json(
+            data["AssetTypeFilter"]
+        )
     return out

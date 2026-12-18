@@ -44,7 +44,7 @@ def handle_response(
     capo_mediatailor.types.update_source_location_response.UpdateSourceLocationResponse
 ):
     out: capo_mediatailor.types.update_source_location_response.UpdateSourceLocationResponse = capo_mediatailor.types.update_source_location_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -55,7 +55,7 @@ async def async_handle_response(
     capo_mediatailor.types.update_source_location_response.UpdateSourceLocationResponse
 ):
     out: capo_mediatailor.types.update_source_location_response.UpdateSourceLocationResponse = capo_mediatailor.types.update_source_location_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

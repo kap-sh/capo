@@ -46,4 +46,31 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ListMultipartUploadsRequest:
     out: ListMultipartUploadsRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
+    child_delimiter = el.find("Delimiter")
+    if child_delimiter is not None:
+        out["delimiter"] = str(child_delimiter.text or "")
+    child_encoding_type = el.find("EncodingType")
+    if child_encoding_type is not None:
+        import capo_s3.types.encoding_type
+
+        out["encoding_type"] = capo_s3.types.encoding_type.deserialize_xml(
+            child_encoding_type
+        )
+    child_key_marker = el.find("KeyMarker")
+    if child_key_marker is not None:
+        out["key_marker"] = str(child_key_marker.text or "")
+    child_max_uploads = el.find("MaxUploads")
+    if child_max_uploads is not None:
+        out["max_uploads"] = int(child_max_uploads.text or "")
+    child_prefix = el.find("Prefix")
+    if child_prefix is not None:
+        out["prefix"] = str(child_prefix.text or "")
+    child_upload_id_marker = el.find("UploadIdMarker")
+    if child_upload_id_marker is not None:
+        out["upload_id_marker"] = str(child_upload_id_marker.text or "")
     return out

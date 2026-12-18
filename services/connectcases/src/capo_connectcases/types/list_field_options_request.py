@@ -33,4 +33,22 @@ def serialize_json(value: ListFieldOptionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListFieldOptionsRequest:
     out: ListFieldOptionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainId") is not None:
+        out["domain_id"] = data["domainId"]
+    else:
+        out["domain_id"] = ""
+    if data.get("fieldId") is not None:
+        out["field_id"] = data["fieldId"]
+    else:
+        out["field_id"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("values") is not None:
+        import capo_connectcases.types.values_list
+
+        out["values"] = capo_connectcases.types.values_list.deserialize_json(
+            data["values"]
+        )
     return out

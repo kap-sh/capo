@@ -36,4 +36,34 @@ def serialize_json(value: GetAgentMemoryRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAgentMemoryRequest:
     out: GetAgentMemoryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxItems") is not None:
+        out["max_items"] = data["maxItems"]
+    if data.get("agentId") is not None:
+        out["agent_id"] = data["agentId"]
+    else:
+        out["agent_id"] = ""
+    if data.get("agentAliasId") is not None:
+        out["agent_alias_id"] = data["agentAliasId"]
+    else:
+        out["agent_alias_id"] = ""
+    if data.get("memoryType") is not None:
+        import capo_bedrock_agent_runtime.types.memory_type
+
+        out["memory_type"] = (
+            capo_bedrock_agent_runtime.types.memory_type.deserialize_json(
+                data["memoryType"]
+            )
+        )
+    else:
+        import typing
+
+        out["memory_type"] = typing.cast(
+            "capo_bedrock_agent_runtime.types.memory_type.MemoryType", ""
+        )
+    if data.get("memoryId") is not None:
+        out["memory_id"] = data["memoryId"]
+    else:
+        out["memory_id"] = ""
     return out

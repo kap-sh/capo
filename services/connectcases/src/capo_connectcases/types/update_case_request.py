@@ -40,6 +40,14 @@ def serialize_json(value: UpdateCaseRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCaseRequest:
     out: UpdateCaseRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainId") is not None:
+        out["domain_id"] = data["domainId"]
+    else:
+        out["domain_id"] = ""
+    if data.get("caseId") is not None:
+        out["case_id"] = data["caseId"]
+    else:
+        out["case_id"] = ""
     if data.get("fields") is not None:
         import capo_connectcases.types.field_value_list
 

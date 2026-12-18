@@ -35,4 +35,22 @@ def serialize_json(value: ListTrainedModelVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTrainedModelVersionsRequest:
     out: ListTrainedModelVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
+    if data.get("trainedModelArn") is not None:
+        out["trained_model_arn"] = data["trainedModelArn"]
+    else:
+        out["trained_model_arn"] = ""
+    if data.get("status") is not None:
+        import capo_cleanroomsml.types.trained_model_status
+
+        out["status"] = capo_cleanroomsml.types.trained_model_status.deserialize_json(
+            data["status"]
+        )
     return out

@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.update_public_sharing_settings_response.UpdatePublicSharingSettingsResponse:
     out: capo_quicksight.types.update_public_sharing_settings_response.UpdatePublicSharingSettingsResponse = capo_quicksight.types.update_public_sharing_settings_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     out["status"] = response.status
     return out
@@ -76,7 +76,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.update_public_sharing_settings_response.UpdatePublicSharingSettingsResponse:
     out: capo_quicksight.types.update_public_sharing_settings_response.UpdatePublicSharingSettingsResponse = capo_quicksight.types.update_public_sharing_settings_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     out["status"] = response.status
     return out

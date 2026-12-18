@@ -33,4 +33,16 @@ def serialize_json(value: ListSigningProfilesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSigningProfilesRequest:
     out: ListSigningProfilesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("includeCanceled") is not None:
+        out["include_canceled"] = data["includeCanceled"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("platformId") is not None:
+        out["platform_id"] = data["platformId"]
+    if data.get("statuses") is not None:
+        import capo_signer.types.statuses
+
+        out["statuses"] = capo_signer.types.statuses.deserialize_json(data["statuses"])
     return out

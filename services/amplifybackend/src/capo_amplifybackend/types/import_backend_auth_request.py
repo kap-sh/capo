@@ -39,6 +39,14 @@ def serialize_json(value: ImportBackendAuthRequest) -> dict:
 
 def deserialize_json(data: dict) -> ImportBackendAuthRequest:
     out: ImportBackendAuthRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppId") is not None:
+        out["app_id"] = data["AppId"]
+    else:
+        out["app_id"] = ""
+    if data.get("BackendEnvironmentName") is not None:
+        out["backend_environment_name"] = data["BackendEnvironmentName"]
+    else:
+        out["backend_environment_name"] = ""
     if data.get("identityPoolId") is not None:
         out["identity_pool_id"] = data["identityPoolId"]
     if data.get("nativeClientId") is not None:

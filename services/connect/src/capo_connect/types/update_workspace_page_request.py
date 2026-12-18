@@ -46,6 +46,18 @@ def serialize_json(value: UpdateWorkspacePageRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateWorkspacePageRequest:
     out: UpdateWorkspacePageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("WorkspaceId") is not None:
+        out["workspace_id"] = data["WorkspaceId"]
+    else:
+        out["workspace_id"] = ""
+    if data.get("Page") is not None:
+        out["page"] = data["Page"]
+    else:
+        out["page"] = ""
     if data.get("NewPage") is not None:
         out["new_page"] = data["NewPage"]
     if data.get("ResourceArn") is not None:

@@ -61,7 +61,7 @@ def handle_response(
 ) -> capo_machine_learning.types.delete_tags_output.DeleteTagsOutput:
     out: capo_machine_learning.types.delete_tags_output.DeleteTagsOutput = (
         capo_machine_learning.types.delete_tags_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -72,7 +72,7 @@ async def async_handle_response(
 ) -> capo_machine_learning.types.delete_tags_output.DeleteTagsOutput:
     out: capo_machine_learning.types.delete_tags_output.DeleteTagsOutput = (
         capo_machine_learning.types.delete_tags_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

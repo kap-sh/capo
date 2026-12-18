@@ -46,7 +46,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_storage_gateway.types.describe_maintenance_start_time_output.DescribeMaintenanceStartTimeOutput:
     out: capo_storage_gateway.types.describe_maintenance_start_time_output.DescribeMaintenanceStartTimeOutput = capo_storage_gateway.types.describe_maintenance_start_time_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -55,7 +55,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_storage_gateway.types.describe_maintenance_start_time_output.DescribeMaintenanceStartTimeOutput:
     out: capo_storage_gateway.types.describe_maintenance_start_time_output.DescribeMaintenanceStartTimeOutput = capo_storage_gateway.types.describe_maintenance_start_time_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

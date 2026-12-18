@@ -48,7 +48,7 @@ def handle_response(
     capo_rtbfabric.types.list_responder_gateways_response.ListResponderGatewaysResponse
 ):
     out: capo_rtbfabric.types.list_responder_gateways_response.ListResponderGatewaysResponse = capo_rtbfabric.types.list_responder_gateways_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -59,7 +59,7 @@ async def async_handle_response(
     capo_rtbfabric.types.list_responder_gateways_response.ListResponderGatewaysResponse
 ):
     out: capo_rtbfabric.types.list_responder_gateways_response.ListResponderGatewaysResponse = capo_rtbfabric.types.list_responder_gateways_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

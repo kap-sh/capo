@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workspaces_web.types.create_network_settings_response.CreateNetworkSettingsResponse:
     out: capo_workspaces_web.types.create_network_settings_response.CreateNetworkSettingsResponse = capo_workspaces_web.types.create_network_settings_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workspaces_web.types.create_network_settings_response.CreateNetworkSettingsResponse:
     out: capo_workspaces_web.types.create_network_settings_response.CreateNetworkSettingsResponse = capo_workspaces_web.types.create_network_settings_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

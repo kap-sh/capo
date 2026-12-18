@@ -35,6 +35,14 @@ def serialize_json(value: NotifyRecommendationsReceivedRequest) -> dict:
 
 def deserialize_json(data: dict) -> NotifyRecommendationsReceivedRequest:
     out: NotifyRecommendationsReceivedRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
+    else:
+        out["session_id"] = ""
     if data.get("recommendationIds") is not None:
         import capo_qconnect.types.recommendation_id_list
 

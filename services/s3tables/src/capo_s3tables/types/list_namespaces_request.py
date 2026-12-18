@@ -31,4 +31,14 @@ def serialize_json(value: ListNamespacesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListNamespacesRequest:
     out: ListNamespacesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableBucketARN") is not None:
+        out["table_bucket_arn"] = data["tableBucketARN"]
+    else:
+        out["table_bucket_arn"] = ""
+    if data.get("prefix") is not None:
+        out["prefix"] = data["prefix"]
+    if data.get("continuationToken") is not None:
+        out["continuation_token"] = data["continuationToken"]
+    if data.get("maxNamespaces") is not None:
+        out["max_namespaces"] = data["maxNamespaces"]
     return out

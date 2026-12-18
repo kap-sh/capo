@@ -46,6 +46,10 @@ def serialize_json(value: UpdateApplicationInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateApplicationInput:
     out: UpdateApplicationInput = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("ApplicationLogPaths") is not None:

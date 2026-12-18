@@ -33,6 +33,18 @@ def serialize_json(value: UpdateUserCustomPermissionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateUserCustomPermissionRequest:
     out: UpdateUserCustomPermissionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("UserName") is not None:
+        out["user_name"] = data["UserName"]
+    else:
+        out["user_name"] = ""
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("Namespace") is not None:
+        out["namespace"] = data["Namespace"]
+    else:
+        out["namespace"] = ""
     if data.get("CustomPermissionsName") is not None:
         out["custom_permissions_name"] = data["CustomPermissionsName"]
     else:

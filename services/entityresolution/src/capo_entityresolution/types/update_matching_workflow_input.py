@@ -80,6 +80,10 @@ def serialize_json(value: UpdateMatchingWorkflowInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateMatchingWorkflowInput:
     out: UpdateMatchingWorkflowInput = {}  # type: ignore[typeddict-item]
+    if data.get("workflowName") is not None:
+        out["workflow_name"] = data["workflowName"]
+    else:
+        out["workflow_name"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("inputSourceConfig") is not None:

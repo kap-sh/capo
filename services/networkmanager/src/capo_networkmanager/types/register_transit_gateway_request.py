@@ -27,6 +27,10 @@ def serialize_json(value: RegisterTransitGatewayRequest) -> dict:
 
 def deserialize_json(data: dict) -> RegisterTransitGatewayRequest:
     out: RegisterTransitGatewayRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GlobalNetworkId") is not None:
+        out["global_network_id"] = data["GlobalNetworkId"]
+    else:
+        out["global_network_id"] = ""
     if data.get("TransitGatewayArn") is not None:
         out["transit_gateway_arn"] = data["TransitGatewayArn"]
     else:

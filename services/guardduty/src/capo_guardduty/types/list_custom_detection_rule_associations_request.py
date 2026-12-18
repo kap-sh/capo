@@ -32,4 +32,16 @@ def serialize_json(value: ListCustomDetectionRuleAssociationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListCustomDetectionRuleAssociationsRequest:
     out: ListCustomDetectionRuleAssociationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("RuleId") is not None:
+        out["rule_id"] = data["RuleId"]
+    if data.get("Mode") is not None:
+        import capo_guardduty.types.association_mode
+
+        out["mode"] = capo_guardduty.types.association_mode.deserialize_json(
+            data["Mode"]
+        )
     return out

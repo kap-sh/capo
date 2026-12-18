@@ -21,4 +21,8 @@ def serialize_json(value: PromoteResourceShareCreatedFromPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> PromoteResourceShareCreatedFromPolicyRequest:
     out: PromoteResourceShareCreatedFromPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("resourceShareArn") is not None:
+        out["resource_share_arn"] = data["resourceShareArn"]
+    else:
+        out["resource_share_arn"] = ""
     return out

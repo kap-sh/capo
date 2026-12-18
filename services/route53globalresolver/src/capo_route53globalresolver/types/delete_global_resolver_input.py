@@ -21,4 +21,8 @@ def serialize_json(value: DeleteGlobalResolverInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteGlobalResolverInput:
     out: DeleteGlobalResolverInput = {}  # type: ignore[typeddict-item]
+    if data.get("globalResolverId") is not None:
+        out["global_resolver_id"] = data["globalResolverId"]
+    else:
+        out["global_resolver_id"] = ""
     return out

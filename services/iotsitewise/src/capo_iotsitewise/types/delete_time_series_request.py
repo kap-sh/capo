@@ -34,6 +34,14 @@ def serialize_json(value: DeleteTimeSeriesRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteTimeSeriesRequest:
     out: DeleteTimeSeriesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("alias") is not None:
+        out["alias"] = data["alias"]
+    if data.get("assetId") is not None:
+        out["asset_id"] = data["assetId"]
+    if data.get("propertyId") is not None:
+        out["property_id"] = data["propertyId"]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
     return out

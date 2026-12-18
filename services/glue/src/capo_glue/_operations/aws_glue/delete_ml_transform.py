@@ -56,7 +56,7 @@ def handle_response(
 ) -> capo_glue.types.delete_ml_transform_response.DeleteMLTransformResponse:
     out: capo_glue.types.delete_ml_transform_response.DeleteMLTransformResponse = (
         capo_glue.types.delete_ml_transform_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -67,7 +67,7 @@ async def async_handle_response(
 ) -> capo_glue.types.delete_ml_transform_response.DeleteMLTransformResponse:
     out: capo_glue.types.delete_ml_transform_response.DeleteMLTransformResponse = (
         capo_glue.types.delete_ml_transform_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

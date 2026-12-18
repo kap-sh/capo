@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_panorama.types.list_nodes_response.ListNodesResponse:
     out: capo_panorama.types.list_nodes_response.ListNodesResponse = (
         capo_panorama.types.list_nodes_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_panorama.types.list_nodes_response.ListNodesResponse:
     out: capo_panorama.types.list_nodes_response.ListNodesResponse = (
         capo_panorama.types.list_nodes_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

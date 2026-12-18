@@ -37,6 +37,14 @@ def serialize_json(value: SendFeedbackRequest) -> dict:
 
 def deserialize_json(data: dict) -> SendFeedbackRequest:
     out: SendFeedbackRequest = {}  # type: ignore[typeddict-item]
+    if data.get("caseId") is not None:
+        out["case_id"] = data["caseId"]
+    else:
+        out["case_id"] = ""
+    if data.get("resultId") is not None:
+        out["result_id"] = data["resultId"]
+    else:
+        out["result_id"] = ""
     if data.get("usefulness") is not None:
         import capo_security_ir.types.usefulness_rating
 

@@ -21,4 +21,8 @@ def serialize_json(value: GetSynchronizationConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSynchronizationConfigurationRequest:
     out: GetSynchronizationConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("fileSystemId") is not None:
+        out["file_system_id"] = data["fileSystemId"]
+    else:
+        out["file_system_id"] = ""
     return out

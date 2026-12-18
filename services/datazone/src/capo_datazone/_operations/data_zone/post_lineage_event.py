@@ -78,7 +78,7 @@ def handle_response(
 ) -> capo_datazone.types.post_lineage_event_output.PostLineageEventOutput:
     out: capo_datazone.types.post_lineage_event_output.PostLineageEventOutput = (
         capo_datazone.types.post_lineage_event_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -89,7 +89,7 @@ async def async_handle_response(
 ) -> capo_datazone.types.post_lineage_event_output.PostLineageEventOutput:
     out: capo_datazone.types.post_lineage_event_output.PostLineageEventOutput = (
         capo_datazone.types.post_lineage_event_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

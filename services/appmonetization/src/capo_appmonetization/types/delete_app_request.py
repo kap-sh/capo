@@ -27,4 +27,14 @@ def serialize_json(value: DeleteAppRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteAppRequest:
     out: DeleteAppRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
+    if data.get("scope") is not None:
+        import capo_appmonetization.types.request_scope
+
+        out["scope"] = capo_appmonetization.types.request_scope.deserialize_json(
+            data["scope"]
+        )
     return out

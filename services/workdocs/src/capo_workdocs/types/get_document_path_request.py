@@ -35,6 +35,16 @@ def serialize_json(value: GetDocumentPathRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDocumentPathRequest:
     out: GetDocumentPathRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DocumentId") is not None:
+        out["document_id"] = data["DocumentId"]
+    else:
+        out["document_id"] = ""
+    if data.get("Limit") is not None:
+        out["limit"] = data["Limit"]
+    if data.get("Fields") is not None:
+        out["fields"] = data["Fields"]
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
     return out
 
 

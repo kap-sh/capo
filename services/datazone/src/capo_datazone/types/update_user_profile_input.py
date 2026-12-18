@@ -45,6 +45,14 @@ def serialize_json(value: UpdateUserProfileInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateUserProfileInput:
     out: UpdateUserProfileInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("userIdentifier") is not None:
+        out["user_identifier"] = data["userIdentifier"]
+    else:
+        out["user_identifier"] = ""
     if data.get("type") is not None:
         import capo_datazone.types.user_profile_type
 

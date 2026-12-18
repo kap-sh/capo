@@ -31,4 +31,20 @@ def serialize_json(value: ListSecurityGroupsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSecurityGroupsRequest:
     out: ListSecurityGroupsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkId") is not None:
+        out["network_id"] = data["networkId"]
+    else:
+        out["network_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("sortFields") is not None:
+        out["sort_fields"] = data["sortFields"]
+    if data.get("sortDirection") is not None:
+        import capo_wickr.types.sort_direction
+
+        out["sort_direction"] = capo_wickr.types.sort_direction.deserialize_json(
+            data["sortDirection"]
+        )
     return out

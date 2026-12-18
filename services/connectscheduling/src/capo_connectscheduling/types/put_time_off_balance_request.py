@@ -39,6 +39,18 @@ def serialize_json(value: PutTimeOffBalanceRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutTimeOffBalanceRequest:
     out: PutTimeOffBalanceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("UserId") is not None:
+        out["user_id"] = data["UserId"]
+    else:
+        out["user_id"] = ""
+    if data.get("ShiftActivityId") is not None:
+        out["shift_activity_id"] = data["ShiftActivityId"]
+    else:
+        out["shift_activity_id"] = ""
     if data.get("Balance") is not None:
         import capo_connectscheduling.types.duration
 

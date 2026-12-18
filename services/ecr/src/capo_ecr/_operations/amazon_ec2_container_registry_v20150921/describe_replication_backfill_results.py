@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ecr.types.describe_replication_backfill_results_response.DescribeReplicationBackfillResultsResponse:
     out: capo_ecr.types.describe_replication_backfill_results_response.DescribeReplicationBackfillResultsResponse = capo_ecr.types.describe_replication_backfill_results_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ecr.types.describe_replication_backfill_results_response.DescribeReplicationBackfillResultsResponse:
     out: capo_ecr.types.describe_replication_backfill_results_response.DescribeReplicationBackfillResultsResponse = capo_ecr.types.describe_replication_backfill_results_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

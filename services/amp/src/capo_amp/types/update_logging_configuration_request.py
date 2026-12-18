@@ -30,6 +30,10 @@ def serialize_json(value: UpdateLoggingConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateLoggingConfigurationRequest:
     out: UpdateLoggingConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
     if data.get("logGroupArn") is not None:
         out["log_group_arn"] = data["logGroupArn"]
     else:

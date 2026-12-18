@@ -24,4 +24,12 @@ def serialize_json(value: GetCapacityTaskInput) -> dict:
 
 def deserialize_json(data: dict) -> GetCapacityTaskInput:
     out: GetCapacityTaskInput = {}  # type: ignore[typeddict-item]
+    if data.get("CapacityTaskId") is not None:
+        out["capacity_task_id"] = data["CapacityTaskId"]
+    else:
+        out["capacity_task_id"] = ""
+    if data.get("OutpostIdentifier") is not None:
+        out["outpost_identifier"] = data["OutpostIdentifier"]
+    else:
+        out["outpost_identifier"] = ""
     return out

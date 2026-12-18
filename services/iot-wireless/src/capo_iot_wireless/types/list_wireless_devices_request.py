@@ -50,4 +50,26 @@ def serialize_json(value: ListWirelessDevicesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListWirelessDevicesRequest:
     out: ListWirelessDevicesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("DestinationName") is not None:
+        out["destination_name"] = data["DestinationName"]
+    if data.get("DeviceProfileId") is not None:
+        out["device_profile_id"] = data["DeviceProfileId"]
+    if data.get("ServiceProfileId") is not None:
+        out["service_profile_id"] = data["ServiceProfileId"]
+    if data.get("WirelessDeviceType") is not None:
+        import capo_iot_wireless.types.wireless_device_type
+
+        out["wireless_device_type"] = (
+            capo_iot_wireless.types.wireless_device_type.deserialize_json(
+                data["WirelessDeviceType"]
+            )
+        )
+    if data.get("FuotaTaskId") is not None:
+        out["fuota_task_id"] = data["FuotaTaskId"]
+    if data.get("MulticastGroupId") is not None:
+        out["multicast_group_id"] = data["MulticastGroupId"]
     return out

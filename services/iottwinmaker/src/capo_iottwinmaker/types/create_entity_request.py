@@ -75,6 +75,10 @@ def serialize_json(value: CreateEntityRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateEntityRequest:
     out: CreateEntityRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
     if data.get("entityId") is not None:
         out["entity_id"] = data["entityId"]
     if data.get("entityName") is not None:

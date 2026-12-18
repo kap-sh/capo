@@ -71,7 +71,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mediaconnect.types.disconnect_endpoints_response.DisconnectEndpointsResponse:
     out: capo_mediaconnect.types.disconnect_endpoints_response.DisconnectEndpointsResponse = capo_mediaconnect.types.disconnect_endpoints_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -80,7 +80,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mediaconnect.types.disconnect_endpoints_response.DisconnectEndpointsResponse:
     out: capo_mediaconnect.types.disconnect_endpoints_response.DisconnectEndpointsResponse = capo_mediaconnect.types.disconnect_endpoints_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

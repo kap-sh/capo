@@ -23,4 +23,12 @@ def serialize_json(value: DeleteApiMappingRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteApiMappingRequest:
     out: DeleteApiMappingRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApiMappingId") is not None:
+        out["api_mapping_id"] = data["ApiMappingId"]
+    else:
+        out["api_mapping_id"] = ""
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     return out

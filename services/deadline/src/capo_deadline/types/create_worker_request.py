@@ -47,6 +47,14 @@ def serialize_json(value: CreateWorkerRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateWorkerRequest:
     out: CreateWorkerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("fleetId") is not None:
+        out["fleet_id"] = data["fleetId"]
+    else:
+        out["fleet_id"] = ""
     if data.get("hostProperties") is not None:
         import capo_deadline.types.host_properties_request
 

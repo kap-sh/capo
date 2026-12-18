@@ -73,7 +73,7 @@ def handle_response(
 ) -> capo_bedrock_agentcore.types.invoke_web_search_output.InvokeWebSearchOutput:
     out: capo_bedrock_agentcore.types.invoke_web_search_output.InvokeWebSearchOutput = (
         capo_bedrock_agentcore.types.invoke_web_search_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_bedrock_agentcore.types.invoke_web_search_output.InvokeWebSearchOutput:
     out: capo_bedrock_agentcore.types.invoke_web_search_output.InvokeWebSearchOutput = (
         capo_bedrock_agentcore.types.invoke_web_search_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

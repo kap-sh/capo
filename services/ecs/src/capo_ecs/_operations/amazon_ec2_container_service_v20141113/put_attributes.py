@@ -72,7 +72,7 @@ def handle_response(
 ) -> capo_ecs.types.put_attributes_response.PutAttributesResponse:
     out: capo_ecs.types.put_attributes_response.PutAttributesResponse = (
         capo_ecs.types.put_attributes_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -83,7 +83,7 @@ async def async_handle_response(
 ) -> capo_ecs.types.put_attributes_response.PutAttributesResponse:
     out: capo_ecs.types.put_attributes_response.PutAttributesResponse = (
         capo_ecs.types.put_attributes_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

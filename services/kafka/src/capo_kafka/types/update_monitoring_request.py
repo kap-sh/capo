@@ -55,6 +55,10 @@ def serialize_json(value: UpdateMonitoringRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateMonitoringRequest:
     out: UpdateMonitoringRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ClusterArn") is not None:
+        out["cluster_arn"] = data["ClusterArn"]
+    else:
+        out["cluster_arn"] = ""
     if data.get("currentVersion") is not None:
         out["current_version"] = data["currentVersion"]
     if data.get("enhancedMonitoring") is not None:

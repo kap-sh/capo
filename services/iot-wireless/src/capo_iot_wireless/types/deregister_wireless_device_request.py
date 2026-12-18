@@ -26,4 +26,16 @@ def serialize_json(value: DeregisterWirelessDeviceRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeregisterWirelessDeviceRequest:
     out: DeregisterWirelessDeviceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("WirelessDeviceType") is not None:
+        import capo_iot_wireless.types.wireless_device_type
+
+        out["wireless_device_type"] = (
+            capo_iot_wireless.types.wireless_device_type.deserialize_json(
+                data["WirelessDeviceType"]
+            )
+        )
     return out

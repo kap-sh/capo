@@ -21,4 +21,8 @@ def serialize_json(value: RemoveBackendConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> RemoveBackendConfigRequest:
     out: RemoveBackendConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppId") is not None:
+        out["app_id"] = data["AppId"]
+    else:
+        out["app_id"] = ""
     return out

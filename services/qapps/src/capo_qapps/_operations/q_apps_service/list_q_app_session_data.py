@@ -72,7 +72,7 @@ def handle_response(
 ) -> capo_qapps.types.list_q_app_session_data_output.ListQAppSessionDataOutput:
     out: capo_qapps.types.list_q_app_session_data_output.ListQAppSessionDataOutput = (
         capo_qapps.types.list_q_app_session_data_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -83,7 +83,7 @@ async def async_handle_response(
 ) -> capo_qapps.types.list_q_app_session_data_output.ListQAppSessionDataOutput:
     out: capo_qapps.types.list_q_app_session_data_output.ListQAppSessionDataOutput = (
         capo_qapps.types.list_q_app_session_data_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

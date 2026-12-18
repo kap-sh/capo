@@ -30,4 +30,16 @@ def serialize_json(value: ListUserProficienciesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListUserProficienciesRequest:
     out: ListUserProficienciesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("UserId") is not None:
+        out["user_id"] = data["UserId"]
+    else:
+        out["user_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

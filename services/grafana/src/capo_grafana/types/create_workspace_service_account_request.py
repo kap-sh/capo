@@ -37,4 +37,8 @@ def deserialize_json(data: dict) -> CreateWorkspaceServiceAccountRequest:
         out["grafana_role"] = data["grafanaRole"]
     else:
         out["grafana_role"] = ""
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
     return out

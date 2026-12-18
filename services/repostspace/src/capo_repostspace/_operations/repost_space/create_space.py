@@ -74,7 +74,7 @@ def handle_response(
 ) -> capo_repostspace.types.create_space_output.CreateSpaceOutput:
     out: capo_repostspace.types.create_space_output.CreateSpaceOutput = (
         capo_repostspace.types.create_space_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -85,7 +85,7 @@ async def async_handle_response(
 ) -> capo_repostspace.types.create_space_output.CreateSpaceOutput:
     out: capo_repostspace.types.create_space_output.CreateSpaceOutput = (
         capo_repostspace.types.create_space_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

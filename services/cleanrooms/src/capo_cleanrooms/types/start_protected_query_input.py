@@ -76,6 +76,10 @@ def deserialize_json(data: dict) -> StartProtectedQueryInput:
         out["type"] = data["type"]
     else:
         out["type"] = ""
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
     if data.get("sqlParameters") is not None:
         import capo_cleanrooms.types.protected_query_sql_parameters
 

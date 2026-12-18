@@ -24,4 +24,10 @@ def serialize_json(value: DescribeInsightRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeInsightRequest:
     out: DescribeInsightRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
     return out

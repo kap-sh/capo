@@ -34,6 +34,18 @@ def serialize_json(value: BatchImportEvidenceToAssessmentControlRequest) -> dict
 
 def deserialize_json(data: dict) -> BatchImportEvidenceToAssessmentControlRequest:
     out: BatchImportEvidenceToAssessmentControlRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assessmentId") is not None:
+        out["assessment_id"] = data["assessmentId"]
+    else:
+        out["assessment_id"] = ""
+    if data.get("controlSetId") is not None:
+        out["control_set_id"] = data["controlSetId"]
+    else:
+        out["control_set_id"] = ""
+    if data.get("controlId") is not None:
+        out["control_id"] = data["controlId"]
+    else:
+        out["control_id"] = ""
     if data.get("manualEvidence") is not None:
         import capo_auditmanager.types.manual_evidence_list
 

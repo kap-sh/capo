@@ -23,4 +23,10 @@ def serialize_json(value: DeleteReplicatorRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteReplicatorRequest:
     out: DeleteReplicatorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CurrentVersion") is not None:
+        out["current_version"] = data["CurrentVersion"]
+    if data.get("ReplicatorArn") is not None:
+        out["replicator_arn"] = data["ReplicatorArn"]
+    else:
+        out["replicator_arn"] = ""
     return out

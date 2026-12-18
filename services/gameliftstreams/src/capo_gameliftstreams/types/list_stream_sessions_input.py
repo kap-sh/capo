@@ -37,4 +37,28 @@ def serialize_json(value: ListStreamSessionsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListStreamSessionsInput:
     out: ListStreamSessionsInput = {}  # type: ignore[typeddict-item]
+    if data.get("Status") is not None:
+        import capo_gameliftstreams.types.stream_session_status
+
+        out["status"] = (
+            capo_gameliftstreams.types.stream_session_status.deserialize_json(
+                data["Status"]
+            )
+        )
+    if data.get("ExportFilesStatus") is not None:
+        import capo_gameliftstreams.types.export_files_status
+
+        out["export_files_status"] = (
+            capo_gameliftstreams.types.export_files_status.deserialize_json(
+                data["ExportFilesStatus"]
+            )
+        )
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     return out

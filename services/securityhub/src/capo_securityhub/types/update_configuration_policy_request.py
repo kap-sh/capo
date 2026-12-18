@@ -44,6 +44,10 @@ def serialize_json(value: UpdateConfigurationPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateConfigurationPolicyRequest:
     out: UpdateConfigurationPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Description") is not None:

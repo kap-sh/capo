@@ -29,6 +29,24 @@ def serialize_json(value: AssociateDefaultVocabularyRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateDefaultVocabularyRequest:
     out: AssociateDefaultVocabularyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("LanguageCode") is not None:
+        import capo_connect.types.vocabulary_language_code
+
+        out["language_code"] = (
+            capo_connect.types.vocabulary_language_code.deserialize_json(
+                data["LanguageCode"]
+            )
+        )
+    else:
+        import typing
+
+        out["language_code"] = typing.cast(
+            "capo_connect.types.vocabulary_language_code.VocabularyLanguageCode", ""
+        )
     if data.get("VocabularyId") is not None:
         out["vocabulary_id"] = data["VocabularyId"]
     return out

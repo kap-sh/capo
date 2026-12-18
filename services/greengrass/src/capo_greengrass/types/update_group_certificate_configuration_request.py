@@ -33,4 +33,8 @@ def deserialize_json(data: dict) -> UpdateGroupCertificateConfigurationRequest:
         out["certificate_expiry_in_milliseconds"] = data[
             "CertificateExpiryInMilliseconds"
         ]
+    if data.get("GroupId") is not None:
+        out["group_id"] = data["GroupId"]
+    else:
+        out["group_id"] = ""
     return out

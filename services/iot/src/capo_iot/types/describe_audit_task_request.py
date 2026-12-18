@@ -21,4 +21,8 @@ def serialize_json(value: DescribeAuditTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeAuditTaskRequest:
     out: DescribeAuditTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("taskId") is not None:
+        out["task_id"] = data["taskId"]
+    else:
+        out["task_id"] = ""
     return out

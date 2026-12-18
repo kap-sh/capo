@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_gameliftstreams.types.list_applications_output.ListApplicationsOutput:
     out: capo_gameliftstreams.types.list_applications_output.ListApplicationsOutput = (
         capo_gameliftstreams.types.list_applications_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_gameliftstreams.types.list_applications_output.ListApplicationsOutput:
     out: capo_gameliftstreams.types.list_applications_output.ListApplicationsOutput = (
         capo_gameliftstreams.types.list_applications_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

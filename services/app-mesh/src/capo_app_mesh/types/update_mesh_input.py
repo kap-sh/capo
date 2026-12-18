@@ -32,6 +32,10 @@ def serialize_json(value: UpdateMeshInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateMeshInput:
     out: UpdateMeshInput = {}  # type: ignore[typeddict-item]
+    if data.get("meshName") is not None:
+        out["mesh_name"] = data["meshName"]
+    else:
+        out["mesh_name"] = ""
     if data.get("spec") is not None:
         import capo_app_mesh.types.mesh_spec
 

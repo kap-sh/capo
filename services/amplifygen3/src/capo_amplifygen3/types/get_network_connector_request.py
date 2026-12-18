@@ -23,4 +23,8 @@ def serialize_json(value: GetNetworkConnectorRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetNetworkConnectorRequest:
     out: GetNetworkConnectorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("NetworkConnectorName") is not None:
+        out["network_connector_name"] = data["NetworkConnectorName"]
+    else:
+        out["network_connector_name"] = ""
     return out

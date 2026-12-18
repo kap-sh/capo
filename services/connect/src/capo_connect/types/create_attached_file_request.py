@@ -50,6 +50,10 @@ def deserialize_json(data: dict) -> CreateAttachedFileRequest:
     out: CreateAttachedFileRequest = {}  # type: ignore[typeddict-item]
     if data.get("ClientToken") is not None:
         out["client_token"] = data["ClientToken"]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("FileUseCaseType") is not None:
         import capo_connect.types.file_use_case_type
 
@@ -68,6 +72,10 @@ def deserialize_json(data: dict) -> CreateAttachedFileRequest:
         out["file_source_uri"] = data["FileSourceUri"]
     else:
         out["file_source_uri"] = ""
+    if data.get("AssociatedResourceArn") is not None:
+        out["associated_resource_arn"] = data["AssociatedResourceArn"]
+    else:
+        out["associated_resource_arn"] = ""
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 

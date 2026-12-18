@@ -82,6 +82,10 @@ def serialize_json(value: SearchListingsInput) -> dict:
 
 def deserialize_json(data: dict) -> SearchListingsInput:
     out: SearchListingsInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("searchText") is not None:
         out["search_text"] = data["searchText"]
     if data.get("searchIn") is not None:

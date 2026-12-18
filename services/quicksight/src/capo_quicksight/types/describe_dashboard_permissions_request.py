@@ -26,4 +26,12 @@ def serialize_json(value: DescribeDashboardPermissionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeDashboardPermissionsRequest:
     out: DescribeDashboardPermissionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("DashboardId") is not None:
+        out["dashboard_id"] = data["DashboardId"]
+    else:
+        out["dashboard_id"] = ""
     return out

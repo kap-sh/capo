@@ -60,7 +60,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_route53globalresolver.types.list_core_network_endpoints_output.ListCoreNetworkEndpointsOutput:
     out: capo_route53globalresolver.types.list_core_network_endpoints_output.ListCoreNetworkEndpointsOutput = capo_route53globalresolver.types.list_core_network_endpoints_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -69,7 +69,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route53globalresolver.types.list_core_network_endpoints_output.ListCoreNetworkEndpointsOutput:
     out: capo_route53globalresolver.types.list_core_network_endpoints_output.ListCoreNetworkEndpointsOutput = capo_route53globalresolver.types.list_core_network_endpoints_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

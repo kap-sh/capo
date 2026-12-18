@@ -54,7 +54,7 @@ def handle_response(
 ) -> capo_evs.types.delete_entitlement_response.DeleteEntitlementResponse:
     out: capo_evs.types.delete_entitlement_response.DeleteEntitlementResponse = (
         capo_evs.types.delete_entitlement_response.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -65,7 +65,7 @@ async def async_handle_response(
 ) -> capo_evs.types.delete_entitlement_response.DeleteEntitlementResponse:
     out: capo_evs.types.delete_entitlement_response.DeleteEntitlementResponse = (
         capo_evs.types.delete_entitlement_response.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

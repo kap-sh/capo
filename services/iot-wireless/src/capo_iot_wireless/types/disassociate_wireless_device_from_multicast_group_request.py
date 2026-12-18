@@ -22,4 +22,12 @@ def serialize_json(value: DisassociateWirelessDeviceFromMulticastGroupRequest) -
 
 def deserialize_json(data: dict) -> DisassociateWirelessDeviceFromMulticastGroupRequest:
     out: DisassociateWirelessDeviceFromMulticastGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
+    if data.get("WirelessDeviceId") is not None:
+        out["wireless_device_id"] = data["WirelessDeviceId"]
+    else:
+        out["wireless_device_id"] = ""
     return out

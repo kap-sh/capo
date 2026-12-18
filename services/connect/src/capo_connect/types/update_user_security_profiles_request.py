@@ -42,4 +42,12 @@ def deserialize_json(data: dict) -> UpdateUserSecurityProfilesRequest:
         )
     else:
         out["security_profile_ids"] = []
+    if data.get("UserId") is not None:
+        out["user_id"] = data["UserId"]
+    else:
+        out["user_id"] = ""
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     return out

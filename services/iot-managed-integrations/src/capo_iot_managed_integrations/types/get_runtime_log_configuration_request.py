@@ -23,4 +23,8 @@ def serialize_json(value: GetRuntimeLogConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRuntimeLogConfigurationRequest:
     out: GetRuntimeLogConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ManagedThingId") is not None:
+        out["managed_thing_id"] = data["ManagedThingId"]
+    else:
+        out["managed_thing_id"] = ""
     return out

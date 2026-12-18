@@ -27,4 +27,12 @@ def serialize_json(value: ListWhatsAppFlowsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListWhatsAppFlowsInput:
     out: ListWhatsAppFlowsInput = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

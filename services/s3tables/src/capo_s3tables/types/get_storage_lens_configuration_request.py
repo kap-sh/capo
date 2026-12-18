@@ -23,4 +23,8 @@ def serialize_json(value: GetStorageLensConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetStorageLensConfigurationRequest:
     out: GetStorageLensConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("storageLensId") is not None:
+        out["storage_lens_id"] = data["storageLensId"]
+    else:
+        out["storage_lens_id"] = ""
     return out

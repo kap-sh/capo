@@ -29,4 +29,14 @@ def serialize_json(value: RemoveAssistantAIAgentRequest) -> dict:
 
 def deserialize_json(data: dict) -> RemoveAssistantAIAgentRequest:
     out: RemoveAssistantAIAgentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
+    if data.get("aiAgentType") is not None:
+        out["ai_agent_type"] = data["aiAgentType"]
+    else:
+        out["ai_agent_type"] = ""
+    if data.get("orchestratorUseCase") is not None:
+        out["orchestrator_use_case"] = data["orchestratorUseCase"]
     return out

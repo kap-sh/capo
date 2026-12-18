@@ -26,4 +26,12 @@ def serialize_json(value: DescribeAssetBundleImportJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeAssetBundleImportJobRequest:
     out: DescribeAssetBundleImportJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("AssetBundleImportJobId") is not None:
+        out["asset_bundle_import_job_id"] = data["AssetBundleImportJobId"]
+    else:
+        out["asset_bundle_import_job_id"] = ""
     return out

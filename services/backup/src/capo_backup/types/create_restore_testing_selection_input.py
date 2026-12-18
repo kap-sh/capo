@@ -38,6 +38,10 @@ def deserialize_json(data: dict) -> CreateRestoreTestingSelectionInput:
     out: CreateRestoreTestingSelectionInput = {}  # type: ignore[typeddict-item]
     if data.get("CreatorRequestId") is not None:
         out["creator_request_id"] = data["CreatorRequestId"]
+    if data.get("RestoreTestingPlanName") is not None:
+        out["restore_testing_plan_name"] = data["RestoreTestingPlanName"]
+    else:
+        out["restore_testing_plan_name"] = ""
     if data.get("RestoreTestingSelection") is not None:
         import capo_backup.types.restore_testing_selection_for_create
 

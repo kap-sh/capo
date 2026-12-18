@@ -39,4 +39,8 @@ def deserialize_json(data: dict) -> UpdateProjectRequest:
         out["role_arn"] = data["RoleArn"]
     else:
         out["role_arn"] = ""
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     return out

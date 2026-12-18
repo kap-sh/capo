@@ -59,6 +59,10 @@ def serialize_json(value: CreateResourcePolicyStatementRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateResourcePolicyStatementRequest:
     out: CreateResourcePolicyStatementRequest = {}  # type: ignore[typeddict-item]
+    if data.get("resourceArn") is not None:
+        out["resource_arn"] = data["resourceArn"]
+    else:
+        out["resource_arn"] = ""
     if data.get("statementId") is not None:
         out["statement_id"] = data["statementId"]
     else:
@@ -93,4 +97,6 @@ def deserialize_json(data: dict) -> CreateResourcePolicyStatementRequest:
         out["condition"] = capo_lex_models_v2.types.condition_map.deserialize_json(
             data["condition"]
         )
+    if data.get("expectedRevisionId") is not None:
+        out["expected_revision_id"] = data["expectedRevisionId"]
     return out

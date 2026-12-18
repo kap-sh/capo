@@ -81,7 +81,7 @@ def handle_response(
 ) -> capo_directory_service.types.create_computer_result.CreateComputerResult:
     out: capo_directory_service.types.create_computer_result.CreateComputerResult = (
         capo_directory_service.types.create_computer_result.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -92,7 +92,7 @@ async def async_handle_response(
 ) -> capo_directory_service.types.create_computer_result.CreateComputerResult:
     out: capo_directory_service.types.create_computer_result.CreateComputerResult = (
         capo_directory_service.types.create_computer_result.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

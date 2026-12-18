@@ -21,4 +21,8 @@ def serialize_json(value: GetDistributionConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDistributionConfigurationRequest:
     out: GetDistributionConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("distributionConfigurationArn") is not None:
+        out["distribution_configuration_arn"] = data["distributionConfigurationArn"]
+    else:
+        out["distribution_configuration_arn"] = ""
     return out

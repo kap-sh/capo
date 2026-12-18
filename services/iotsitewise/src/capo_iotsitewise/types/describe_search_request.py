@@ -24,4 +24,12 @@ def serialize_json(value: DescribeSearchRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeSearchRequest:
     out: DescribeSearchRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
+    if data.get("searchId") is not None:
+        out["search_id"] = data["searchId"]
+    else:
+        out["search_id"] = ""
     return out

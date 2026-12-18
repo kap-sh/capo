@@ -43,4 +43,8 @@ def deserialize_json(data: dict) -> CreateWorkspaceApiKeyRequest:
         out["seconds_to_live"] = data["secondsToLive"]
     else:
         out["seconds_to_live"] = 0
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
     return out

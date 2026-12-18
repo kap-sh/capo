@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_fsx.types.create_data_repository_association_response.CreateDataRepositoryAssociationResponse:
     out: capo_fsx.types.create_data_repository_association_response.CreateDataRepositoryAssociationResponse = capo_fsx.types.create_data_repository_association_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_fsx.types.create_data_repository_association_response.CreateDataRepositoryAssociationResponse:
     out: capo_fsx.types.create_data_repository_association_response.CreateDataRepositoryAssociationResponse = capo_fsx.types.create_data_repository_association_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -26,4 +26,10 @@ def serialize_json(value: GetProfileInput) -> dict:
 
 def deserialize_json(data: dict) -> GetProfileInput:
     out: GetProfileInput = {}  # type: ignore[typeddict-item]
+    if data.get("ProfileArn") is not None:
+        out["profile_arn"] = data["ProfileArn"]
+    else:
+        out["profile_arn"] = ""
+    if data.get("ProfileVersion") is not None:
+        out["profile_version"] = data["ProfileVersion"]
     return out

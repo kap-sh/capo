@@ -38,6 +38,10 @@ def serialize_json(value: CreateAttendeeRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateAttendeeRequest:
     out: CreateAttendeeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MeetingId") is not None:
+        out["meeting_id"] = data["MeetingId"]
+    else:
+        out["meeting_id"] = ""
     if data.get("ExternalUserId") is not None:
         out["external_user_id"] = data["ExternalUserId"]
     else:

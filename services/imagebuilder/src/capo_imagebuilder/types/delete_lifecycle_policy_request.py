@@ -23,4 +23,8 @@ def serialize_json(value: DeleteLifecyclePolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteLifecyclePolicyRequest:
     out: DeleteLifecyclePolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("lifecyclePolicyArn") is not None:
+        out["lifecycle_policy_arn"] = data["lifecyclePolicyArn"]
+    else:
+        out["lifecycle_policy_arn"] = ""
     return out

@@ -106,6 +106,10 @@ def serialize_json(value: CreateGatewayTargetRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateGatewayTargetRequest:
     out: CreateGatewayTargetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("gatewayIdentifier") is not None:
+        out["gateway_identifier"] = data["gatewayIdentifier"]
+    else:
+        out["gateway_identifier"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("description") is not None:

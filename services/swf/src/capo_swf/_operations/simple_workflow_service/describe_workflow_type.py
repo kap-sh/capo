@@ -49,7 +49,7 @@ def handle_response(
 ) -> capo_swf.types.workflow_type_detail.WorkflowTypeDetail:
     out: capo_swf.types.workflow_type_detail.WorkflowTypeDetail = (
         capo_swf.types.workflow_type_detail.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -60,7 +60,7 @@ async def async_handle_response(
 ) -> capo_swf.types.workflow_type_detail.WorkflowTypeDetail:
     out: capo_swf.types.workflow_type_detail.WorkflowTypeDetail = (
         capo_swf.types.workflow_type_detail.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

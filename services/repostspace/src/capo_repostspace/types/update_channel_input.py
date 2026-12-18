@@ -35,6 +35,14 @@ def serialize_json(value: UpdateChannelInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateChannelInput:
     out: UpdateChannelInput = {}  # type: ignore[typeddict-item]
+    if data.get("spaceId") is not None:
+        out["space_id"] = data["spaceId"]
+    else:
+        out["space_id"] = ""
+    if data.get("channelId") is not None:
+        out["channel_id"] = data["channelId"]
+    else:
+        out["channel_id"] = ""
     if data.get("channelName") is not None:
         out["channel_name"] = data["channelName"]
     else:

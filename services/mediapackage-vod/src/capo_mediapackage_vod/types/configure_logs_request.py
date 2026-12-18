@@ -41,4 +41,8 @@ def deserialize_json(data: dict) -> ConfigureLogsRequest:
                 data["egressAccessLogs"]
             )
         )
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     return out

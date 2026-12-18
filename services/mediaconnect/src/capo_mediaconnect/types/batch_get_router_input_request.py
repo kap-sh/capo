@@ -21,4 +21,12 @@ def serialize_json(value: BatchGetRouterInputRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchGetRouterInputRequest:
     out: BatchGetRouterInputRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Arns") is not None:
+        import capo_mediaconnect.types.router_input_arn_list
+
+        out["arns"] = capo_mediaconnect.types.router_input_arn_list.deserialize_json(
+            data["Arns"]
+        )
+    else:
+        out["arns"] = []
     return out

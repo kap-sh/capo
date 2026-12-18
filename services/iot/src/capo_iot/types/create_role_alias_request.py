@@ -39,6 +39,10 @@ def serialize_json(value: CreateRoleAliasRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateRoleAliasRequest:
     out: CreateRoleAliasRequest = {}  # type: ignore[typeddict-item]
+    if data.get("roleAlias") is not None:
+        out["role_alias"] = data["roleAlias"]
+    else:
+        out["role_alias"] = ""
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
     else:

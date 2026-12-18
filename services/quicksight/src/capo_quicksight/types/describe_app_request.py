@@ -24,4 +24,12 @@ def serialize_json(value: DescribeAppRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeAppRequest:
     out: DescribeAppRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("AppId") is not None:
+        out["app_id"] = data["AppId"]
+    else:
+        out["app_id"] = ""
     return out

@@ -86,6 +86,10 @@ def deserialize_json(data: dict) -> UpdateReplicationInfoRequest:
         )
     if data.get("currentVersion") is not None:
         out["current_version"] = data["currentVersion"]
+    if data.get("ReplicatorArn") is not None:
+        out["replicator_arn"] = data["ReplicatorArn"]
+    else:
+        out["replicator_arn"] = ""
     if data.get("sourceKafkaClusterArn") is not None:
         out["source_kafka_cluster_arn"] = data["sourceKafkaClusterArn"]
     if data.get("sourceKafkaClusterId") is not None:

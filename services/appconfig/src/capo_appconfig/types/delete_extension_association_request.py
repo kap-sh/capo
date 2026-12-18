@@ -21,4 +21,8 @@ def serialize_json(value: DeleteExtensionAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteExtensionAssociationRequest:
     out: DeleteExtensionAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ExtensionAssociationId") is not None:
+        out["extension_association_id"] = data["ExtensionAssociationId"]
+    else:
+        out["extension_association_id"] = ""
     return out

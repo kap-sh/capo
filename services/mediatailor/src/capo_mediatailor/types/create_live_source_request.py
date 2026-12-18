@@ -54,6 +54,14 @@ def deserialize_json(data: dict) -> CreateLiveSourceRequest:
         )
     else:
         out["http_package_configurations"] = []
+    if data.get("LiveSourceName") is not None:
+        out["live_source_name"] = data["LiveSourceName"]
+    else:
+        out["live_source_name"] = ""
+    if data.get("SourceLocationName") is not None:
+        out["source_location_name"] = data["SourceLocationName"]
+    else:
+        out["source_location_name"] = ""
     if data.get("tags") is not None:
         import capo_mediatailor.types.__map_of__string
 

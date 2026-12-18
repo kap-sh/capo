@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_cloudextensions.types.list_profiles_output.ListProfilesOutput:
     out: capo_cloudextensions.types.list_profiles_output.ListProfilesOutput = (
         capo_cloudextensions.types.list_profiles_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_cloudextensions.types.list_profiles_output.ListProfilesOutput:
     out: capo_cloudextensions.types.list_profiles_output.ListProfilesOutput = (
         capo_cloudextensions.types.list_profiles_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

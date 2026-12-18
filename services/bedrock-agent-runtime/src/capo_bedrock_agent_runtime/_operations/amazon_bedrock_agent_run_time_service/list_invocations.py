@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_bedrock_agent_runtime.types.list_invocations_response.ListInvocationsResponse:
     out: capo_bedrock_agent_runtime.types.list_invocations_response.ListInvocationsResponse = capo_bedrock_agent_runtime.types.list_invocations_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_bedrock_agent_runtime.types.list_invocations_response.ListInvocationsResponse:
     out: capo_bedrock_agent_runtime.types.list_invocations_response.ListInvocationsResponse = capo_bedrock_agent_runtime.types.list_invocations_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

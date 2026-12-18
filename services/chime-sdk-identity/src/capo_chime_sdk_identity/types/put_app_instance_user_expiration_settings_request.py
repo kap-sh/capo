@@ -34,6 +34,10 @@ def serialize_json(value: PutAppInstanceUserExpirationSettingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutAppInstanceUserExpirationSettingsRequest:
     out: PutAppInstanceUserExpirationSettingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppInstanceUserArn") is not None:
+        out["app_instance_user_arn"] = data["AppInstanceUserArn"]
+    else:
+        out["app_instance_user_arn"] = ""
     if data.get("ExpirationSettings") is not None:
         import capo_chime_sdk_identity.types.expiration_settings
 

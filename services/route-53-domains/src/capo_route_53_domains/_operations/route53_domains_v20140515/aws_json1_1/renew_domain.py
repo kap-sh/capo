@@ -65,7 +65,7 @@ def handle_response(
 ) -> capo_route_53_domains.types.renew_domain_response.RenewDomainResponse:
     out: capo_route_53_domains.types.renew_domain_response.RenewDomainResponse = (
         capo_route_53_domains.types.renew_domain_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -76,7 +76,7 @@ async def async_handle_response(
 ) -> capo_route_53_domains.types.renew_domain_response.RenewDomainResponse:
     out: capo_route_53_domains.types.renew_domain_response.RenewDomainResponse = (
         capo_route_53_domains.types.renew_domain_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

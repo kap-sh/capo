@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_lambda_web.types.list_web_functions_response.ListWebFunctionsResponse:
     out: capo_lambda_web.types.list_web_functions_response.ListWebFunctionsResponse = (
         capo_lambda_web.types.list_web_functions_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_lambda_web.types.list_web_functions_response.ListWebFunctionsResponse:
     out: capo_lambda_web.types.list_web_functions_response.ListWebFunctionsResponse = (
         capo_lambda_web.types.list_web_functions_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

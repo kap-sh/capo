@@ -23,4 +23,10 @@ def serialize_json(value: DeleteApplianceInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteApplianceInput:
     out: DeleteApplianceInput = {}  # type: ignore[typeddict-item]
+    if data.get("ApplianceArn") is not None:
+        out["appliance_arn"] = data["ApplianceArn"]
+    else:
+        out["appliance_arn"] = ""
+    if data.get("Force") is not None:
+        out["force"] = data["Force"]
     return out

@@ -36,6 +36,10 @@ def serialize_json(value: ListExecutionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListExecutionsRequest:
     out: ListExecutionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
     else:

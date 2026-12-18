@@ -56,6 +56,10 @@ def deserialize_json(data: dict) -> UpdateAgentInsightStoreRequest:
     out: UpdateAgentInsightStoreRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("agentInsightStoreId") is not None:
+        out["agent_insight_store_id"] = data["agentInsightStoreId"]
+    else:
+        out["agent_insight_store_id"] = ""
     if data.get("enablementStatus") is not None:
         import capo_bedrock_agentcore_control.types.agent_insight_store_enablement_status
 

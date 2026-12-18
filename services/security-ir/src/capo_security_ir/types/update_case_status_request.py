@@ -29,6 +29,10 @@ def serialize_json(value: UpdateCaseStatusRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCaseStatusRequest:
     out: UpdateCaseStatusRequest = {}  # type: ignore[typeddict-item]
+    if data.get("caseId") is not None:
+        out["case_id"] = data["caseId"]
+    else:
+        out["case_id"] = ""
     if data.get("caseStatus") is not None:
         import capo_security_ir.types.self_managed_case_status
 

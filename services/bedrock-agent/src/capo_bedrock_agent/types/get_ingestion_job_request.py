@@ -25,4 +25,16 @@ def serialize_json(value: GetIngestionJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetIngestionJobRequest:
     out: GetIngestionJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("knowledgeBaseId") is not None:
+        out["knowledge_base_id"] = data["knowledgeBaseId"]
+    else:
+        out["knowledge_base_id"] = ""
+    if data.get("dataSourceId") is not None:
+        out["data_source_id"] = data["dataSourceId"]
+    else:
+        out["data_source_id"] = ""
+    if data.get("ingestionJobId") is not None:
+        out["ingestion_job_id"] = data["ingestionJobId"]
+    else:
+        out["ingestion_job_id"] = ""
     return out

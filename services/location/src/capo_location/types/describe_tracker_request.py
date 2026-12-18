@@ -21,4 +21,8 @@ def serialize_json(value: DescribeTrackerRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeTrackerRequest:
     out: DescribeTrackerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TrackerName") is not None:
+        out["tracker_name"] = data["TrackerName"]
+    else:
+        out["tracker_name"] = ""
     return out

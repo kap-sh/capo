@@ -21,4 +21,8 @@ def serialize_json(value: DeleteControlPanelRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteControlPanelRequest:
     out: DeleteControlPanelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ControlPanelArn") is not None:
+        out["control_panel_arn"] = data["ControlPanelArn"]
+    else:
+        out["control_panel_arn"] = ""
     return out

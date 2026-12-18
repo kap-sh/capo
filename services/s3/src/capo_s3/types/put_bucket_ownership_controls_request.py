@@ -44,6 +44,11 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> PutBucketOwnershipControlsRequest:
     out: PutBucketOwnershipControlsRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     child_ownership_controls = el.find("OwnershipControls")
     if child_ownership_controls is not None:
         import capo_s3.types.ownership_controls

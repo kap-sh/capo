@@ -33,6 +33,10 @@ def serialize_json(value: UpdateBaiduChannelRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateBaiduChannelRequest:
     out: UpdateBaiduChannelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("BaiduChannelRequest") is not None:
         import capo_pinpoint.types.baidu_channel_request
 

@@ -21,4 +21,8 @@ def serialize_json(value: GetSubscriptionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSubscriptionRequest:
     out: GetSubscriptionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("spaceName") is not None:
+        out["space_name"] = data["spaceName"]
+    else:
+        out["space_name"] = ""
     return out

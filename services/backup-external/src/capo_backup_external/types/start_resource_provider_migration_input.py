@@ -25,6 +25,10 @@ def serialize_json(value: StartResourceProviderMigrationInput) -> dict:
 
 def deserialize_json(data: dict) -> StartResourceProviderMigrationInput:
     out: StartResourceProviderMigrationInput = {}  # type: ignore[typeddict-item]
+    if data.get("Arn") is not None:
+        out["arn"] = data["Arn"]
+    else:
+        out["arn"] = ""
     if data.get("DestinationApplianceArn") is not None:
         out["destination_appliance_arn"] = data["DestinationApplianceArn"]
     else:

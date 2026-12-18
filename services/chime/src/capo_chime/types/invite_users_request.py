@@ -36,6 +36,10 @@ def serialize_json(value: InviteUsersRequest) -> dict:
 
 def deserialize_json(data: dict) -> InviteUsersRequest:
     out: InviteUsersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
     if data.get("UserEmailList") is not None:
         import capo_chime.types.user_email_list
 

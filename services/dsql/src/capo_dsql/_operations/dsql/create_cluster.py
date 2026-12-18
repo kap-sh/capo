@@ -81,7 +81,7 @@ def handle_response(
 ) -> capo_dsql.types.create_cluster_output.CreateClusterOutput:
     out: capo_dsql.types.create_cluster_output.CreateClusterOutput = (
         capo_dsql.types.create_cluster_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -92,7 +92,7 @@ async def async_handle_response(
 ) -> capo_dsql.types.create_cluster_output.CreateClusterOutput:
     out: capo_dsql.types.create_cluster_output.CreateClusterOutput = (
         capo_dsql.types.create_cluster_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

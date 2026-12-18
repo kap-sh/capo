@@ -68,7 +68,7 @@ def handle_response(
 ) -> capo_nova_act.types.delete_workflow_run_response.DeleteWorkflowRunResponse:
     out: capo_nova_act.types.delete_workflow_run_response.DeleteWorkflowRunResponse = (
         capo_nova_act.types.delete_workflow_run_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -79,7 +79,7 @@ async def async_handle_response(
 ) -> capo_nova_act.types.delete_workflow_run_response.DeleteWorkflowRunResponse:
     out: capo_nova_act.types.delete_workflow_run_response.DeleteWorkflowRunResponse = (
         capo_nova_act.types.delete_workflow_run_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

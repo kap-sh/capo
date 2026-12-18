@@ -28,4 +28,12 @@ def serialize_json(value: ListMicrovmImageVersionsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListMicrovmImageVersionsInput:
     out: ListMicrovmImageVersionsInput = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("imageIdentifier") is not None:
+        out["image_identifier"] = data["imageIdentifier"]
+    else:
+        out["image_identifier"] = ""
     return out

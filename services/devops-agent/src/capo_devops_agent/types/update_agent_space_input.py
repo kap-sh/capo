@@ -60,6 +60,10 @@ def serialize_json(value: UpdateAgentSpaceInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAgentSpaceInput:
     out: UpdateAgentSpaceInput = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("description") is not None:

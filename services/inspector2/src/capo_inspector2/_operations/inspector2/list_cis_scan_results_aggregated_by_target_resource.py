@@ -59,7 +59,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_inspector2.types.list_cis_scan_results_aggregated_by_target_resource_response.ListCisScanResultsAggregatedByTargetResourceResponse:
     out: capo_inspector2.types.list_cis_scan_results_aggregated_by_target_resource_response.ListCisScanResultsAggregatedByTargetResourceResponse = capo_inspector2.types.list_cis_scan_results_aggregated_by_target_resource_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -68,7 +68,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_inspector2.types.list_cis_scan_results_aggregated_by_target_resource_response.ListCisScanResultsAggregatedByTargetResourceResponse:
     out: capo_inspector2.types.list_cis_scan_results_aggregated_by_target_resource_response.ListCisScanResultsAggregatedByTargetResourceResponse = capo_inspector2.types.list_cis_scan_results_aggregated_by_target_resource_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

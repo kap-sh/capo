@@ -74,6 +74,16 @@ def deserialize_json(data: dict) -> PutRoutingRuleRequest:
                 data["conditions"]
             )
         )
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("DomainNameId") is not None:
+        out["domain_name_id"] = data["DomainNameId"]
     if data.get("priority") is not None:
         out["priority"] = data["priority"]
+    if data.get("RoutingRuleId") is not None:
+        out["routing_rule_id"] = data["RoutingRuleId"]
+    else:
+        out["routing_rule_id"] = ""
     return out

@@ -53,7 +53,7 @@ def handle_response(
 ) -> capo_wafv2.types.list_rule_groups_response.ListRuleGroupsResponse:
     out: capo_wafv2.types.list_rule_groups_response.ListRuleGroupsResponse = (
         capo_wafv2.types.list_rule_groups_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -64,7 +64,7 @@ async def async_handle_response(
 ) -> capo_wafv2.types.list_rule_groups_response.ListRuleGroupsResponse:
     out: capo_wafv2.types.list_rule_groups_response.ListRuleGroupsResponse = (
         capo_wafv2.types.list_rule_groups_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

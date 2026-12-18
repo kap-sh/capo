@@ -39,4 +39,20 @@ def serialize_json(value: ListDeploymentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDeploymentsRequest:
     out: ListDeploymentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("targetArn") is not None:
+        out["target_arn"] = data["targetArn"]
+    if data.get("historyFilter") is not None:
+        import capo_greengrassv2.types.deployment_history_filter
+
+        out["history_filter"] = (
+            capo_greengrassv2.types.deployment_history_filter.deserialize_json(
+                data["historyFilter"]
+            )
+        )
+    if data.get("parentTargetArn") is not None:
+        out["parent_target_arn"] = data["parentTargetArn"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

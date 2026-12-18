@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_apiportal.types.list_managed_apis_response.ListManagedApisResponse:
     out: capo_apiportal.types.list_managed_apis_response.ListManagedApisResponse = (
         capo_apiportal.types.list_managed_apis_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_apiportal.types.list_managed_apis_response.ListManagedApisResponse:
     out: capo_apiportal.types.list_managed_apis_response.ListManagedApisResponse = (
         capo_apiportal.types.list_managed_apis_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

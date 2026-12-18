@@ -47,7 +47,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codebuild.types.start_command_execution_output.StartCommandExecutionOutput:
     out: capo_codebuild.types.start_command_execution_output.StartCommandExecutionOutput = capo_codebuild.types.start_command_execution_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -56,7 +56,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codebuild.types.start_command_execution_output.StartCommandExecutionOutput:
     out: capo_codebuild.types.start_command_execution_output.StartCommandExecutionOutput = capo_codebuild.types.start_command_execution_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

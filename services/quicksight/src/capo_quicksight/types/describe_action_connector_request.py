@@ -26,4 +26,12 @@ def serialize_json(value: DescribeActionConnectorRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeActionConnectorRequest:
     out: DescribeActionConnectorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("ActionConnectorId") is not None:
+        out["action_connector_id"] = data["ActionConnectorId"]
+    else:
+        out["action_connector_id"] = ""
     return out

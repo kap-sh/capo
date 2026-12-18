@@ -29,6 +29,10 @@ def serialize_json(value: AssociateTrafficDistributionGroupUserRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateTrafficDistributionGroupUserRequest:
     out: AssociateTrafficDistributionGroupUserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TrafficDistributionGroupId") is not None:
+        out["traffic_distribution_group_id"] = data["TrafficDistributionGroupId"]
+    else:
+        out["traffic_distribution_group_id"] = ""
     if data.get("UserId") is not None:
         out["user_id"] = data["UserId"]
     else:

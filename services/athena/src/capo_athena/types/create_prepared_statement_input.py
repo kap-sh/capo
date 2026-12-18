@@ -38,6 +38,10 @@ def deserialize_json(data: dict) -> CreatePreparedStatementInput:
         out["statement_name"] = data["StatementName"]
     else:
         out["statement_name"] = ""
+    if data.get("WorkGroup") is not None:
+        out["work_group"] = data["WorkGroup"]
+    else:
+        out["work_group"] = ""
     if data.get("QueryStatement") is not None:
         out["query_statement"] = data["QueryStatement"]
     else:

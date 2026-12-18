@@ -34,6 +34,14 @@ def deserialize_json(data: dict) -> CreateStreamSessionConnectionInput:
     out: CreateStreamSessionConnectionInput = {}  # type: ignore[typeddict-item]
     if data.get("ClientToken") is not None:
         out["client_token"] = data["ClientToken"]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("StreamSessionIdentifier") is not None:
+        out["stream_session_identifier"] = data["StreamSessionIdentifier"]
+    else:
+        out["stream_session_identifier"] = ""
     if data.get("SignalRequest") is not None:
         out["signal_request"] = data["SignalRequest"]
     else:

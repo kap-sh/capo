@@ -27,4 +27,16 @@ def serialize_json(value: GetQueueLimitAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetQueueLimitAssociationRequest:
     out: GetQueueLimitAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("queueId") is not None:
+        out["queue_id"] = data["queueId"]
+    else:
+        out["queue_id"] = ""
+    if data.get("limitId") is not None:
+        out["limit_id"] = data["limitId"]
+    else:
+        out["limit_id"] = ""
     return out

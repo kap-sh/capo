@@ -35,6 +35,18 @@ def serialize_json(value: GetDocumentVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDocumentVersionRequest:
     out: GetDocumentVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DocumentId") is not None:
+        out["document_id"] = data["DocumentId"]
+    else:
+        out["document_id"] = ""
+    if data.get("VersionId") is not None:
+        out["version_id"] = data["VersionId"]
+    else:
+        out["version_id"] = ""
+    if data.get("Fields") is not None:
+        out["fields"] = data["Fields"]
+    if data.get("IncludeCustomMetadata") is not None:
+        out["include_custom_metadata"] = data["IncludeCustomMetadata"]
     return out
 
 

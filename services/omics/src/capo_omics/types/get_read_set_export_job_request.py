@@ -24,4 +24,12 @@ def serialize_json(value: GetReadSetExportJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetReadSetExportJobRequest:
     out: GetReadSetExportJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("sequenceStoreId") is not None:
+        out["sequence_store_id"] = data["sequenceStoreId"]
+    else:
+        out["sequence_store_id"] = ""
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     return out

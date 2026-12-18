@@ -29,4 +29,20 @@ def serialize_json(value: GetJourneyExecutionActivityMetricsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetJourneyExecutionActivityMetricsRequest:
     out: GetJourneyExecutionActivityMetricsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("JourneyActivityId") is not None:
+        out["journey_activity_id"] = data["JourneyActivityId"]
+    else:
+        out["journey_activity_id"] = ""
+    if data.get("JourneyId") is not None:
+        out["journey_id"] = data["JourneyId"]
+    else:
+        out["journey_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("PageSize") is not None:
+        out["page_size"] = data["PageSize"]
     return out

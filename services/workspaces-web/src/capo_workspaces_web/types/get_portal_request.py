@@ -21,4 +21,8 @@ def serialize_json(value: GetPortalRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetPortalRequest:
     out: GetPortalRequest = {}  # type: ignore[typeddict-item]
+    if data.get("portalArn") is not None:
+        out["portal_arn"] = data["portalArn"]
+    else:
+        out["portal_arn"] = ""
     return out

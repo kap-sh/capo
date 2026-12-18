@@ -29,4 +29,16 @@ def serialize_json(value: ListImageSetVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListImageSetVersionsRequest:
     out: ListImageSetVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("datastoreId") is not None:
+        out["datastore_id"] = data["datastoreId"]
+    else:
+        out["datastore_id"] = ""
+    if data.get("imageSetId") is not None:
+        out["image_set_id"] = data["imageSetId"]
+    else:
+        out["image_set_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

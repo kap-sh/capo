@@ -49,6 +49,10 @@ def serialize_json(value: CreateListingChangeSetInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateListingChangeSetInput:
     out: CreateListingChangeSetInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("entityIdentifier") is not None:
         out["entity_identifier"] = data["entityIdentifier"]
     else:

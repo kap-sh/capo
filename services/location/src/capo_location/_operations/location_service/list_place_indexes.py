@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_location.types.list_place_indexes_response.ListPlaceIndexesResponse:
     out: capo_location.types.list_place_indexes_response.ListPlaceIndexesResponse = (
         capo_location.types.list_place_indexes_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_location.types.list_place_indexes_response.ListPlaceIndexesResponse:
     out: capo_location.types.list_place_indexes_response.ListPlaceIndexesResponse = (
         capo_location.types.list_place_indexes_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -69,7 +69,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_customer_profiles.types.get_event_trigger_response.GetEventTriggerResponse:
     out: capo_customer_profiles.types.get_event_trigger_response.GetEventTriggerResponse = capo_customer_profiles.types.get_event_trigger_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -78,7 +78,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_customer_profiles.types.get_event_trigger_response.GetEventTriggerResponse:
     out: capo_customer_profiles.types.get_event_trigger_response.GetEventTriggerResponse = capo_customer_profiles.types.get_event_trigger_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

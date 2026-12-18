@@ -30,6 +30,10 @@ def serialize_json(value: ListGeofencesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListGeofencesRequest:
     out: ListGeofencesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CollectionName") is not None:
+        out["collection_name"] = data["CollectionName"]
+    else:
+        out["collection_name"] = ""
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("MaxResults") is not None:

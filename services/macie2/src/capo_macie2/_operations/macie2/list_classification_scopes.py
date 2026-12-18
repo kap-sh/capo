@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_macie2.types.list_classification_scopes_response.ListClassificationScopesResponse:
     out: capo_macie2.types.list_classification_scopes_response.ListClassificationScopesResponse = capo_macie2.types.list_classification_scopes_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_macie2.types.list_classification_scopes_response.ListClassificationScopesResponse:
     out: capo_macie2.types.list_classification_scopes_response.ListClassificationScopesResponse = capo_macie2.types.list_classification_scopes_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

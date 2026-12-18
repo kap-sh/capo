@@ -60,7 +60,7 @@ def handle_response(
 ) -> capo_elastic_transcoder.types.list_presets_response.ListPresetsResponse:
     out: capo_elastic_transcoder.types.list_presets_response.ListPresetsResponse = (
         capo_elastic_transcoder.types.list_presets_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -71,7 +71,7 @@ async def async_handle_response(
 ) -> capo_elastic_transcoder.types.list_presets_response.ListPresetsResponse:
     out: capo_elastic_transcoder.types.list_presets_response.ListPresetsResponse = (
         capo_elastic_transcoder.types.list_presets_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

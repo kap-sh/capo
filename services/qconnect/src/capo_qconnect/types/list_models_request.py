@@ -33,4 +33,16 @@ def serialize_json(value: ListModelsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListModelsRequest:
     out: ListModelsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
+    if data.get("aiPromptType") is not None:
+        out["ai_prompt_type"] = data["aiPromptType"]
+    if data.get("modelLifecycle") is not None:
+        out["model_lifecycle"] = data["modelLifecycle"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

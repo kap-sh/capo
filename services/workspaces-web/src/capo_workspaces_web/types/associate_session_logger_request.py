@@ -23,4 +23,12 @@ def serialize_json(value: AssociateSessionLoggerRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateSessionLoggerRequest:
     out: AssociateSessionLoggerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("portalArn") is not None:
+        out["portal_arn"] = data["portalArn"]
+    else:
+        out["portal_arn"] = ""
+    if data.get("sessionLoggerArn") is not None:
+        out["session_logger_arn"] = data["sessionLoggerArn"]
+    else:
+        out["session_logger_arn"] = ""
     return out

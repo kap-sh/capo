@@ -21,4 +21,8 @@ def serialize_json(value: DeleteCoreNetworkEndpointInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteCoreNetworkEndpointInput:
     out: DeleteCoreNetworkEndpointInput = {}  # type: ignore[typeddict-item]
+    if data.get("coreNetworkEndpointId") is not None:
+        out["core_network_endpoint_id"] = data["coreNetworkEndpointId"]
+    else:
+        out["core_network_endpoint_id"] = ""
     return out

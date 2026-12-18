@@ -203,6 +203,10 @@ def serialize_json(value: UpdateFunctionConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateFunctionConfigurationRequest:
     out: UpdateFunctionConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FunctionName") is not None:
+        out["function_name"] = data["FunctionName"]
+    else:
+        out["function_name"] = ""
     if data.get("Role") is not None:
         out["role"] = data["Role"]
     if data.get("Handler") is not None:

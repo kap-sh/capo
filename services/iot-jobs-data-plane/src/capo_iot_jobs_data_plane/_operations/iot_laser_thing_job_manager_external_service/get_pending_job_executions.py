@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iot_jobs_data_plane.types.get_pending_job_executions_response.GetPendingJobExecutionsResponse:
     out: capo_iot_jobs_data_plane.types.get_pending_job_executions_response.GetPendingJobExecutionsResponse = capo_iot_jobs_data_plane.types.get_pending_job_executions_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot_jobs_data_plane.types.get_pending_job_executions_response.GetPendingJobExecutionsResponse:
     out: capo_iot_jobs_data_plane.types.get_pending_job_executions_response.GetPendingJobExecutionsResponse = capo_iot_jobs_data_plane.types.get_pending_job_executions_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

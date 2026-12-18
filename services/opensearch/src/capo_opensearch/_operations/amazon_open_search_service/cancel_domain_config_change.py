@@ -63,7 +63,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_opensearch.types.cancel_domain_config_change_response.CancelDomainConfigChangeResponse:
     out: capo_opensearch.types.cancel_domain_config_change_response.CancelDomainConfigChangeResponse = capo_opensearch.types.cancel_domain_config_change_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_opensearch.types.cancel_domain_config_change_response.CancelDomainConfigChangeResponse:
     out: capo_opensearch.types.cancel_domain_config_change_response.CancelDomainConfigChangeResponse = capo_opensearch.types.cancel_domain_config_change_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

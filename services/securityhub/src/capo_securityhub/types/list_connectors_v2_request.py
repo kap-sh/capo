@@ -39,4 +39,32 @@ def serialize_json(value: ListConnectorsV2Request) -> dict:
 
 def deserialize_json(data: dict) -> ListConnectorsV2Request:
     out: ListConnectorsV2Request = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("ProviderName") is not None:
+        import capo_securityhub.types.connector_provider_name
+
+        out["provider_name"] = (
+            capo_securityhub.types.connector_provider_name.deserialize_json(
+                data["ProviderName"]
+            )
+        )
+    if data.get("ConnectorStatus") is not None:
+        import capo_securityhub.types.connector_status
+
+        out["connector_status"] = (
+            capo_securityhub.types.connector_status.deserialize_json(
+                data["ConnectorStatus"]
+            )
+        )
+    if data.get("EnablementStatus") is not None:
+        import capo_securityhub.types.enablement_status
+
+        out["enablement_status"] = (
+            capo_securityhub.types.enablement_status.deserialize_json(
+                data["EnablementStatus"]
+            )
+        )
     return out

@@ -41,6 +41,10 @@ def serialize_json(value: SetIdentityPoolConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> SetIdentityPoolConfigurationRequest:
     out: SetIdentityPoolConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("IdentityPoolId") is not None:
+        out["identity_pool_id"] = data["IdentityPoolId"]
+    else:
+        out["identity_pool_id"] = ""
     if data.get("PushSync") is not None:
         import capo_cognito_sync.types.push_sync
 

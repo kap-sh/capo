@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_api_gateway.types.documentation_part.DocumentationPart:
     out: capo_api_gateway.types.documentation_part.DocumentationPart = (
         capo_api_gateway.types.documentation_part.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_api_gateway.types.documentation_part.DocumentationPart:
     out: capo_api_gateway.types.documentation_part.DocumentationPart = (
         capo_api_gateway.types.documentation_part.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -27,4 +27,12 @@ def serialize_json(value: GetServerDetailsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetServerDetailsRequest:
     out: GetServerDetailsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("serverId") is not None:
+        out["server_id"] = data["serverId"]
+    else:
+        out["server_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

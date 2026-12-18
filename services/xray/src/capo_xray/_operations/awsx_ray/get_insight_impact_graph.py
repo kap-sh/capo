@@ -48,7 +48,7 @@ def handle_response(
 ) -> capo_xray.types.get_insight_impact_graph_result.GetInsightImpactGraphResult:
     out: capo_xray.types.get_insight_impact_graph_result.GetInsightImpactGraphResult = (
         capo_xray.types.get_insight_impact_graph_result.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -59,7 +59,7 @@ async def async_handle_response(
 ) -> capo_xray.types.get_insight_impact_graph_result.GetInsightImpactGraphResult:
     out: capo_xray.types.get_insight_impact_graph_result.GetInsightImpactGraphResult = (
         capo_xray.types.get_insight_impact_graph_result.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

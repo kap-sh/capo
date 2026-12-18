@@ -44,7 +44,7 @@ def handle_response(
 ) -> capo_codebuild.types.list_build_batches_output.ListBuildBatchesOutput:
     out: capo_codebuild.types.list_build_batches_output.ListBuildBatchesOutput = (
         capo_codebuild.types.list_build_batches_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -55,7 +55,7 @@ async def async_handle_response(
 ) -> capo_codebuild.types.list_build_batches_output.ListBuildBatchesOutput:
     out: capo_codebuild.types.list_build_batches_output.ListBuildBatchesOutput = (
         capo_codebuild.types.list_build_batches_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

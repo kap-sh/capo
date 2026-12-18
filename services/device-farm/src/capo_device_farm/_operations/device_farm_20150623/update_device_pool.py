@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_device_farm.types.update_device_pool_result.UpdateDevicePoolResult:
     out: capo_device_farm.types.update_device_pool_result.UpdateDevicePoolResult = (
         capo_device_farm.types.update_device_pool_result.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_device_farm.types.update_device_pool_result.UpdateDevicePoolResult:
     out: capo_device_farm.types.update_device_pool_result.UpdateDevicePoolResult = (
         capo_device_farm.types.update_device_pool_result.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

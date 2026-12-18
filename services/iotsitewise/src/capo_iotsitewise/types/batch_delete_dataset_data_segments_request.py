@@ -42,6 +42,10 @@ def serialize_json(value: BatchDeleteDatasetDataSegmentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchDeleteDatasetDataSegmentsRequest:
     out: BatchDeleteDatasetDataSegmentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("datasetId") is not None:
+        out["dataset_id"] = data["datasetId"]
+    else:
+        out["dataset_id"] = ""
     if data.get("workspaceName") is not None:
         out["workspace_name"] = data["workspaceName"]
     else:

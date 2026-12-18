@@ -37,6 +37,10 @@ def serialize_json(value: CreateArchiveRuleRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateArchiveRuleRequest:
     out: CreateArchiveRuleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("analyzerName") is not None:
+        out["analyzer_name"] = data["analyzerName"]
+    else:
+        out["analyzer_name"] = ""
     if data.get("ruleName") is not None:
         out["rule_name"] = data["ruleName"]
     else:

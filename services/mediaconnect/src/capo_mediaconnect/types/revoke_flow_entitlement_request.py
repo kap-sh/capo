@@ -23,4 +23,12 @@ def serialize_json(value: RevokeFlowEntitlementRequest) -> dict:
 
 def deserialize_json(data: dict) -> RevokeFlowEntitlementRequest:
     out: RevokeFlowEntitlementRequest = {}  # type: ignore[typeddict-item]
+    if data.get("EntitlementArn") is not None:
+        out["entitlement_arn"] = data["EntitlementArn"]
+    else:
+        out["entitlement_arn"] = ""
+    if data.get("FlowArn") is not None:
+        out["flow_arn"] = data["FlowArn"]
+    else:
+        out["flow_arn"] = ""
     return out

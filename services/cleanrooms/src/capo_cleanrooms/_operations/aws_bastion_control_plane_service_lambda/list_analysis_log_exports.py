@@ -65,7 +65,7 @@ def handle_response(
     capo_cleanrooms.types.list_analysis_log_exports_output.ListAnalysisLogExportsOutput
 ):
     out: capo_cleanrooms.types.list_analysis_log_exports_output.ListAnalysisLogExportsOutput = capo_cleanrooms.types.list_analysis_log_exports_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -76,7 +76,7 @@ async def async_handle_response(
     capo_cleanrooms.types.list_analysis_log_exports_output.ListAnalysisLogExportsOutput
 ):
     out: capo_cleanrooms.types.list_analysis_log_exports_output.ListAnalysisLogExportsOutput = capo_cleanrooms.types.list_analysis_log_exports_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

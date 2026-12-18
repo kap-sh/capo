@@ -63,7 +63,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_continuum.types.list_decision_evidence_response.ListDecisionEvidenceResponse:
     out: capo_continuum.types.list_decision_evidence_response.ListDecisionEvidenceResponse = capo_continuum.types.list_decision_evidence_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_continuum.types.list_decision_evidence_response.ListDecisionEvidenceResponse:
     out: capo_continuum.types.list_decision_evidence_response.ListDecisionEvidenceResponse = capo_continuum.types.list_decision_evidence_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

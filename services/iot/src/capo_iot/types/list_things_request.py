@@ -38,4 +38,16 @@ def serialize_json(value: ListThingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListThingsRequest:
     out: ListThingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("attributeName") is not None:
+        out["attribute_name"] = data["attributeName"]
+    if data.get("attributeValue") is not None:
+        out["attribute_value"] = data["attributeValue"]
+    if data.get("thingTypeName") is not None:
+        out["thing_type_name"] = data["thingTypeName"]
+    if data.get("usePrefixAttributeValue") is not None:
+        out["use_prefix_attribute_value"] = data["usePrefixAttributeValue"]
     return out

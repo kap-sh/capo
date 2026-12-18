@@ -52,6 +52,10 @@ def serialize_json(value: UpdateDatasetRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDatasetRequest:
     out: UpdateDatasetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     if data.get("Format") is not None:
         import capo_databrew.types.input_format
 

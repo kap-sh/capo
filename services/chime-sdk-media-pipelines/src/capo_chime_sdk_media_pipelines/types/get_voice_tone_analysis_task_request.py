@@ -26,4 +26,12 @@ def serialize_json(value: GetVoiceToneAnalysisTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetVoiceToneAnalysisTaskRequest:
     out: GetVoiceToneAnalysisTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("VoiceToneAnalysisTaskId") is not None:
+        out["voice_tone_analysis_task_id"] = data["VoiceToneAnalysisTaskId"]
+    else:
+        out["voice_tone_analysis_task_id"] = ""
     return out

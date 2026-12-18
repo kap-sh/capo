@@ -31,6 +31,10 @@ def serialize_json(value: ExecuteSamplingOperationInput) -> dict:
 
 def deserialize_json(data: dict) -> ExecuteSamplingOperationInput:
     out: ExecuteSamplingOperationInput = {}  # type: ignore[typeddict-item]
+    if data.get("trainingSessionName") is not None:
+        out["training_session_name"] = data["trainingSessionName"]
+    else:
+        out["training_session_name"] = ""
     if data.get("operationConfig") is not None:
         import capo_sagemakertrainingsessionruntime.types.sample_operation_config
 

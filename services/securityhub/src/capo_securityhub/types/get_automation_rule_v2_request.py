@@ -21,4 +21,8 @@ def serialize_json(value: GetAutomationRuleV2Request) -> dict:
 
 def deserialize_json(data: dict) -> GetAutomationRuleV2Request:
     out: GetAutomationRuleV2Request = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     return out

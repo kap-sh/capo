@@ -25,4 +25,16 @@ def serialize_json(value: GetCampaignVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCampaignVersionRequest:
     out: GetCampaignVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("CampaignId") is not None:
+        out["campaign_id"] = data["CampaignId"]
+    else:
+        out["campaign_id"] = ""
+    if data.get("Version") is not None:
+        out["version"] = data["Version"]
+    else:
+        out["version"] = ""
     return out

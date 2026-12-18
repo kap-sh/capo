@@ -65,7 +65,7 @@ def handle_response(
 ) -> capo_directory_service.types.list_ip_routes_result.ListIpRoutesResult:
     out: capo_directory_service.types.list_ip_routes_result.ListIpRoutesResult = (
         capo_directory_service.types.list_ip_routes_result.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -76,7 +76,7 @@ async def async_handle_response(
 ) -> capo_directory_service.types.list_ip_routes_result.ListIpRoutesResult:
     out: capo_directory_service.types.list_ip_routes_result.ListIpRoutesResult = (
         capo_directory_service.types.list_ip_routes_result.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

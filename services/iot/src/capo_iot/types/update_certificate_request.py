@@ -24,4 +24,20 @@ def serialize_json(value: UpdateCertificateRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCertificateRequest:
     out: UpdateCertificateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("certificateId") is not None:
+        out["certificate_id"] = data["certificateId"]
+    else:
+        out["certificate_id"] = ""
+    if data.get("newStatus") is not None:
+        import capo_iot.types.certificate_status
+
+        out["new_status"] = capo_iot.types.certificate_status.deserialize_json(
+            data["newStatus"]
+        )
+    else:
+        import typing
+
+        out["new_status"] = typing.cast(
+            "capo_iot.types.certificate_status.CertificateStatus", ""
+        )
     return out

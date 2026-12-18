@@ -62,7 +62,9 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.source_server.SourceServer:
     out: capo_mgn.types.source_server.SourceServer = (
-        capo_mgn.types.source_server.deserialize_json(json.loads(response.read()))
+        capo_mgn.types.source_server.deserialize_json(
+            json.loads(response.read() or b"{}")
+        )
     )
     return out
 
@@ -72,7 +74,7 @@ async def async_handle_response(
 ) -> capo_mgn.types.source_server.SourceServer:
     out: capo_mgn.types.source_server.SourceServer = (
         capo_mgn.types.source_server.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

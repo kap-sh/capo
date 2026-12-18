@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_b2bi.types.generate_mapping_response.GenerateMappingResponse:
     out: capo_b2bi.types.generate_mapping_response.GenerateMappingResponse = (
         capo_b2bi.types.generate_mapping_response.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_b2bi.types.generate_mapping_response.GenerateMappingResponse:
     out: capo_b2bi.types.generate_mapping_response.GenerateMappingResponse = (
         capo_b2bi.types.generate_mapping_response.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

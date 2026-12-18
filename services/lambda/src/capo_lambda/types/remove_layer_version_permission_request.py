@@ -30,4 +30,18 @@ def serialize_json(value: RemoveLayerVersionPermissionRequest) -> dict:
 
 def deserialize_json(data: dict) -> RemoveLayerVersionPermissionRequest:
     out: RemoveLayerVersionPermissionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("LayerName") is not None:
+        out["layer_name"] = data["LayerName"]
+    else:
+        out["layer_name"] = ""
+    if data.get("VersionNumber") is not None:
+        out["version_number"] = data["VersionNumber"]
+    else:
+        out["version_number"] = 0
+    if data.get("StatementId") is not None:
+        out["statement_id"] = data["StatementId"]
+    else:
+        out["statement_id"] = ""
+    if data.get("RevisionId") is not None:
+        out["revision_id"] = data["RevisionId"]
     return out

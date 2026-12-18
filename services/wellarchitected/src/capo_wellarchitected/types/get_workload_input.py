@@ -20,4 +20,8 @@ def serialize_json(value: GetWorkloadInput) -> dict:
 
 def deserialize_json(data: dict) -> GetWorkloadInput:
     out: GetWorkloadInput = {}  # type: ignore[typeddict-item]
+    if data.get("WorkloadId") is not None:
+        out["workload_id"] = data["WorkloadId"]
+    else:
+        out["workload_id"] = ""
     return out

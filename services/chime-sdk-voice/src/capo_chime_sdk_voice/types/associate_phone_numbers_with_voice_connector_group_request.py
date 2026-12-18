@@ -42,6 +42,10 @@ def serialize_json(value: AssociatePhoneNumbersWithVoiceConnectorGroupRequest) -
 
 def deserialize_json(data: dict) -> AssociatePhoneNumbersWithVoiceConnectorGroupRequest:
     out: AssociatePhoneNumbersWithVoiceConnectorGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("VoiceConnectorGroupId") is not None:
+        out["voice_connector_group_id"] = data["VoiceConnectorGroupId"]
+    else:
+        out["voice_connector_group_id"] = ""
     if data.get("E164PhoneNumbers") is not None:
         import capo_chime_sdk_voice.types.e164_phone_number_list
 

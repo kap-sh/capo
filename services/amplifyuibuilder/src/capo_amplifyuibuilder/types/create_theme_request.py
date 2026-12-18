@@ -34,6 +34,16 @@ def serialize_json(value: CreateThemeRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateThemeRequest:
     out: CreateThemeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
+    if data.get("environmentName") is not None:
+        out["environment_name"] = data["environmentName"]
+    else:
+        out["environment_name"] = ""
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     if data.get("themeToCreate") is not None:
         import capo_amplifyuibuilder.types.create_theme_data
 

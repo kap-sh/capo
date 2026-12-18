@@ -21,4 +21,8 @@ def serialize_json(value: PauseConnectorRequest) -> dict:
 
 def deserialize_json(data: dict) -> PauseConnectorRequest:
     out: PauseConnectorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("connectorArn") is not None:
+        out["connector_arn"] = data["connectorArn"]
+    else:
+        out["connector_arn"] = ""
     return out

@@ -36,7 +36,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.list_metric_data_query_definitions_output.ListMetricDataQueryDefinitionsOutput:
     out: capo_cloudwatch.types.list_metric_data_query_definitions_output.ListMetricDataQueryDefinitionsOutput = capo_cloudwatch.types.list_metric_data_query_definitions_output.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -45,7 +45,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.list_metric_data_query_definitions_output.ListMetricDataQueryDefinitionsOutput:
     out: capo_cloudwatch.types.list_metric_data_query_definitions_output.ListMetricDataQueryDefinitionsOutput = capo_cloudwatch.types.list_metric_data_query_definitions_output.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

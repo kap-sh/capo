@@ -58,6 +58,14 @@ def serialize_json(value: InvokeFlowRequest) -> dict:
 
 def deserialize_json(data: dict) -> InvokeFlowRequest:
     out: InvokeFlowRequest = {}  # type: ignore[typeddict-item]
+    if data.get("flowIdentifier") is not None:
+        out["flow_identifier"] = data["flowIdentifier"]
+    else:
+        out["flow_identifier"] = ""
+    if data.get("flowAliasIdentifier") is not None:
+        out["flow_alias_identifier"] = data["flowAliasIdentifier"]
+    else:
+        out["flow_alias_identifier"] = ""
     if data.get("inputs") is not None:
         import capo_bedrock_agent_runtime.types.flow_inputs
 

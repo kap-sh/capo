@@ -40,4 +40,28 @@ def serialize_json(value: ListHealthEventsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListHealthEventsInput:
     out: ListHealthEventsInput = {}  # type: ignore[typeddict-item]
+    if data.get("MonitorName") is not None:
+        out["monitor_name"] = data["MonitorName"]
+    else:
+        out["monitor_name"] = ""
+    if data.get("StartTime") is not None:
+        import datetime
+
+        out["start_time"] = datetime.datetime.fromisoformat(
+            data["StartTime"].replace("Z", "+00:00")
+        )
+    if data.get("EndTime") is not None:
+        import datetime
+
+        out["end_time"] = datetime.datetime.fromisoformat(
+            data["EndTime"].replace("Z", "+00:00")
+        )
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("EventStatus") is not None:
+        out["event_status"] = data["EventStatus"]
+    if data.get("LinkedAccountId") is not None:
+        out["linked_account_id"] = data["LinkedAccountId"]
     return out

@@ -27,4 +27,16 @@ def serialize_json(value: GetVolumeRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetVolumeRequest:
     out: GetVolumeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("fleetId") is not None:
+        out["fleet_id"] = data["fleetId"]
+    else:
+        out["fleet_id"] = ""
+    if data.get("volumeId") is not None:
+        out["volume_id"] = data["volumeId"]
+    else:
+        out["volume_id"] = ""
     return out

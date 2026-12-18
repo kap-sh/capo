@@ -69,7 +69,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_bcm_pricing_calculator.types.update_preferences_response.UpdatePreferencesResponse:
     out: capo_bcm_pricing_calculator.types.update_preferences_response.UpdatePreferencesResponse = capo_bcm_pricing_calculator.types.update_preferences_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -78,7 +78,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_bcm_pricing_calculator.types.update_preferences_response.UpdatePreferencesResponse:
     out: capo_bcm_pricing_calculator.types.update_preferences_response.UpdatePreferencesResponse = capo_bcm_pricing_calculator.types.update_preferences_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -64,7 +64,7 @@ def handle_response(
 ) -> capo_simspaceweaver.types.start_simulation_output.StartSimulationOutput:
     out: capo_simspaceweaver.types.start_simulation_output.StartSimulationOutput = (
         capo_simspaceweaver.types.start_simulation_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -75,7 +75,7 @@ async def async_handle_response(
 ) -> capo_simspaceweaver.types.start_simulation_output.StartSimulationOutput:
     out: capo_simspaceweaver.types.start_simulation_output.StartSimulationOutput = (
         capo_simspaceweaver.types.start_simulation_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

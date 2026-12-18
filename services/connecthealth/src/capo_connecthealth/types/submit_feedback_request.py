@@ -64,6 +64,10 @@ def serialize_json(value: SubmitFeedbackRequest) -> dict:
 
 def deserialize_json(data: dict) -> SubmitFeedbackRequest:
     out: SubmitFeedbackRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainId") is not None:
+        out["domain_id"] = data["domainId"]
+    else:
+        out["domain_id"] = ""
     if data.get("artifactSourceId") is not None:
         out["artifact_source_id"] = data["artifactSourceId"]
     else:

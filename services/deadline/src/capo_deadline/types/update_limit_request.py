@@ -39,6 +39,14 @@ def serialize_json(value: UpdateLimitRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateLimitRequest:
     out: UpdateLimitRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("limitId") is not None:
+        out["limit_id"] = data["limitId"]
+    else:
+        out["limit_id"] = ""
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
     if data.get("description") is not None:

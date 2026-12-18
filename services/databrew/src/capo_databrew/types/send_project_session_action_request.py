@@ -56,6 +56,10 @@ def deserialize_json(data: dict) -> SendProjectSessionActionRequest:
     out: SendProjectSessionActionRequest = {}  # type: ignore[typeddict-item]
     if data.get("Preview") is not None:
         out["preview"] = data["Preview"]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     if data.get("RecipeStep") is not None:
         import capo_databrew.types.recipe_step
 

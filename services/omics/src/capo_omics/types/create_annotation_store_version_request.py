@@ -46,6 +46,10 @@ def serialize_json(value: CreateAnnotationStoreVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateAnnotationStoreVersionRequest:
     out: CreateAnnotationStoreVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
     if data.get("versionName") is not None:
         out["version_name"] = data["versionName"]
     else:

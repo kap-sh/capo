@@ -33,6 +33,10 @@ def serialize_json(value: PutTableRecordExpirationConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutTableRecordExpirationConfigurationRequest:
     out: PutTableRecordExpirationConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableArn") is not None:
+        out["table_arn"] = data["tableArn"]
+    else:
+        out["table_arn"] = ""
     if data.get("value") is not None:
         import capo_s3tables.types.table_record_expiration_configuration_value
 

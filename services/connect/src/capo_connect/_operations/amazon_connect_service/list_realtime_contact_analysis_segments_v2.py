@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.list_realtime_contact_analysis_segments_v2_response.ListRealtimeContactAnalysisSegmentsV2Response:
     out: capo_connect.types.list_realtime_contact_analysis_segments_v2_response.ListRealtimeContactAnalysisSegmentsV2Response = capo_connect.types.list_realtime_contact_analysis_segments_v2_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -81,7 +81,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.list_realtime_contact_analysis_segments_v2_response.ListRealtimeContactAnalysisSegmentsV2Response:
     out: capo_connect.types.list_realtime_contact_analysis_segments_v2_response.ListRealtimeContactAnalysisSegmentsV2Response = capo_connect.types.list_realtime_contact_analysis_segments_v2_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

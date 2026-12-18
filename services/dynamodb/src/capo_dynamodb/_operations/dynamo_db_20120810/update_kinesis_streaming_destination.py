@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_dynamodb.types.update_kinesis_streaming_destination_output.UpdateKinesisStreamingDestinationOutput:
     out: capo_dynamodb.types.update_kinesis_streaming_destination_output.UpdateKinesisStreamingDestinationOutput = capo_dynamodb.types.update_kinesis_streaming_destination_output.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_dynamodb.types.update_kinesis_streaming_destination_output.UpdateKinesisStreamingDestinationOutput:
     out: capo_dynamodb.types.update_kinesis_streaming_destination_output.UpdateKinesisStreamingDestinationOutput = capo_dynamodb.types.update_kinesis_streaming_destination_output.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

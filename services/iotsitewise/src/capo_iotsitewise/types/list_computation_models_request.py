@@ -29,4 +29,16 @@ def serialize_json(value: ListComputationModelsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListComputationModelsRequest:
     out: ListComputationModelsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("computationModelType") is not None:
+        import capo_iotsitewise.types.computation_model_type
+
+        out["computation_model_type"] = (
+            capo_iotsitewise.types.computation_model_type.deserialize_json(
+                data["computationModelType"]
+            )
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

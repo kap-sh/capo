@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appflow.types.cancel_flow_executions_response.CancelFlowExecutionsResponse:
     out: capo_appflow.types.cancel_flow_executions_response.CancelFlowExecutionsResponse = capo_appflow.types.cancel_flow_executions_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appflow.types.cancel_flow_executions_response.CancelFlowExecutionsResponse:
     out: capo_appflow.types.cancel_flow_executions_response.CancelFlowExecutionsResponse = capo_appflow.types.cancel_flow_executions_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

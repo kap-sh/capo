@@ -59,6 +59,14 @@ def serialize_json(value: CreateIngestionDestinationRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateIngestionDestinationRequest:
     out: CreateIngestionDestinationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appBundleIdentifier") is not None:
+        out["app_bundle_identifier"] = data["appBundleIdentifier"]
+    else:
+        out["app_bundle_identifier"] = ""
+    if data.get("ingestionIdentifier") is not None:
+        out["ingestion_identifier"] = data["ingestionIdentifier"]
+    else:
+        out["ingestion_identifier"] = ""
     if data.get("processingConfiguration") is not None:
         import capo_appfabric.types.processing_configuration
 

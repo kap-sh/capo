@@ -30,4 +30,40 @@ def serialize_json(value: GetExportRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetExportRequest:
     out: GetExportRequest = {}  # type: ignore[typeddict-item]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
+    if data.get("version") is not None:
+        out["version"] = data["version"]
+    else:
+        out["version"] = ""
+    if data.get("resourceType") is not None:
+        import capo_lex_model_building_service.types.resource_type
+
+        out["resource_type"] = (
+            capo_lex_model_building_service.types.resource_type.deserialize_json(
+                data["resourceType"]
+            )
+        )
+    else:
+        import typing
+
+        out["resource_type"] = typing.cast(
+            "capo_lex_model_building_service.types.resource_type.ResourceType", ""
+        )
+    if data.get("exportType") is not None:
+        import capo_lex_model_building_service.types.export_type
+
+        out["export_type"] = (
+            capo_lex_model_building_service.types.export_type.deserialize_json(
+                data["exportType"]
+            )
+        )
+    else:
+        import typing
+
+        out["export_type"] = typing.cast(
+            "capo_lex_model_building_service.types.export_type.ExportType", ""
+        )
     return out

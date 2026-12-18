@@ -46,6 +46,10 @@ def serialize_json(value: UpdateScopeInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateScopeInput:
     out: UpdateScopeInput = {}  # type: ignore[typeddict-item]
+    if data.get("scopeId") is not None:
+        out["scope_id"] = data["scopeId"]
+    else:
+        out["scope_id"] = ""
     if data.get("resourcesToAdd") is not None:
         import capo_networkflowmonitor.types.target_resource_list
 

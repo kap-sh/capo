@@ -39,6 +39,14 @@ def serialize_json(value: ListComponentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListComponentsRequest:
     out: ListComponentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
+    if data.get("entityId") is not None:
+        out["entity_id"] = data["entityId"]
+    else:
+        out["entity_id"] = ""
     if data.get("componentPath") is not None:
         out["component_path"] = data["componentPath"]
     if data.get("maxResults") is not None:

@@ -35,6 +35,10 @@ def serialize_json(value: ReplicateInstanceRequest) -> dict:
 
 def deserialize_json(data: dict) -> ReplicateInstanceRequest:
     out: ReplicateInstanceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("ReplicaRegion") is not None:
         out["replica_region"] = data["ReplicaRegion"]
     else:

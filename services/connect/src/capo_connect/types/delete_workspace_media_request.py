@@ -27,4 +27,22 @@ def serialize_json(value: DeleteWorkspaceMediaRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteWorkspaceMediaRequest:
     out: DeleteWorkspaceMediaRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("WorkspaceId") is not None:
+        out["workspace_id"] = data["WorkspaceId"]
+    else:
+        out["workspace_id"] = ""
+    if data.get("MediaType") is not None:
+        import capo_connect.types.media_type
+
+        out["media_type"] = capo_connect.types.media_type.deserialize_json(
+            data["MediaType"]
+        )
+    else:
+        import typing
+
+        out["media_type"] = typing.cast("capo_connect.types.media_type.MediaType", "")
     return out

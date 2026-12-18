@@ -24,4 +24,12 @@ def serialize_json(value: GetAccessPreviewRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAccessPreviewRequest:
     out: GetAccessPreviewRequest = {}  # type: ignore[typeddict-item]
+    if data.get("accessPreviewId") is not None:
+        out["access_preview_id"] = data["accessPreviewId"]
+    else:
+        out["access_preview_id"] = ""
+    if data.get("analyzerArn") is not None:
+        out["analyzer_arn"] = data["analyzerArn"]
+    else:
+        out["analyzer_arn"] = ""
     return out

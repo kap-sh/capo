@@ -93,6 +93,10 @@ def serialize_json(value: CreateProfileEntryInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateProfileEntryInput:
     out: CreateProfileEntryInput = {}  # type: ignore[typeddict-item]
+    if data.get("profileIdentifier") is not None:
+        out["profile_identifier"] = data["profileIdentifier"]
+    else:
+        out["profile_identifier"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("extensionIdentifier") is not None:

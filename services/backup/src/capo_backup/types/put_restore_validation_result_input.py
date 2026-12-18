@@ -38,6 +38,10 @@ def serialize_json(value: PutRestoreValidationResultInput) -> dict:
 
 def deserialize_json(data: dict) -> PutRestoreValidationResultInput:
     out: PutRestoreValidationResultInput = {}  # type: ignore[typeddict-item]
+    if data.get("RestoreJobId") is not None:
+        out["restore_job_id"] = data["RestoreJobId"]
+    else:
+        out["restore_job_id"] = ""
     if data.get("ValidationStatus") is not None:
         import capo_backup.types.restore_validation_status
 

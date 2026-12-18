@@ -56,6 +56,10 @@ def serialize_json(value: PutRecordRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutRecordRequest:
     out: PutRecordRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FeatureGroupName") is not None:
+        out["feature_group_name"] = data["FeatureGroupName"]
+    else:
+        out["feature_group_name"] = ""
     if data.get("Record") is not None:
         import capo_sagemaker_featurestore_runtime.types.record
 

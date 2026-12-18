@@ -48,4 +48,34 @@ def serialize_json(value: GetMigrationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetMigrationsRequest:
     out: GetMigrationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("sortByAttribute") is not None:
+        import capo_lex_model_building_service.types.migration_sort_attribute
+
+        out["sort_by_attribute"] = (
+            capo_lex_model_building_service.types.migration_sort_attribute.deserialize_json(
+                data["sortByAttribute"]
+            )
+        )
+    if data.get("sortByOrder") is not None:
+        import capo_lex_model_building_service.types.sort_order
+
+        out["sort_by_order"] = (
+            capo_lex_model_building_service.types.sort_order.deserialize_json(
+                data["sortByOrder"]
+            )
+        )
+    if data.get("v1BotNameContains") is not None:
+        out["v1_bot_name_contains"] = data["v1BotNameContains"]
+    if data.get("migrationStatusEquals") is not None:
+        import capo_lex_model_building_service.types.migration_status
+
+        out["migration_status_equals"] = (
+            capo_lex_model_building_service.types.migration_status.deserialize_json(
+                data["migrationStatusEquals"]
+            )
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

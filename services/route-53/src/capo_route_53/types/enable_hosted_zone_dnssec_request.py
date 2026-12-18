@@ -24,4 +24,9 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> EnableHostedZoneDNSSECRequest:
     out: EnableHostedZoneDNSSECRequest = {}  # type: ignore[typeddict-item]
+    child_hosted_zone_id = el.find("HostedZoneId")
+    if child_hosted_zone_id is not None:
+        out["hosted_zone_id"] = str(child_hosted_zone_id.text or "")
+    else:
+        out["hosted_zone_id"] = ""
     return out

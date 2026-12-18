@@ -29,4 +29,10 @@ def serialize_json(value: GetBehaviorModelTrainingSummariesRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetBehaviorModelTrainingSummariesRequest:
     out: GetBehaviorModelTrainingSummariesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("securityProfileName") is not None:
+        out["security_profile_name"] = data["securityProfileName"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

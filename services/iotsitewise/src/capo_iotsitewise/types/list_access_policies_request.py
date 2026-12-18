@@ -39,4 +39,26 @@ def serialize_json(value: ListAccessPoliciesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAccessPoliciesRequest:
     out: ListAccessPoliciesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("identityType") is not None:
+        import capo_iotsitewise.types.identity_type
+
+        out["identity_type"] = capo_iotsitewise.types.identity_type.deserialize_json(
+            data["identityType"]
+        )
+    if data.get("identityId") is not None:
+        out["identity_id"] = data["identityId"]
+    if data.get("resourceType") is not None:
+        import capo_iotsitewise.types.resource_type
+
+        out["resource_type"] = capo_iotsitewise.types.resource_type.deserialize_json(
+            data["resourceType"]
+        )
+    if data.get("resourceId") is not None:
+        out["resource_id"] = data["resourceId"]
+    if data.get("iamArn") is not None:
+        out["iam_arn"] = data["iamArn"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

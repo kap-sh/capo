@@ -31,6 +31,10 @@ def serialize_json(value: UpdateEmailTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateEmailTemplateRequest:
     out: UpdateEmailTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TemplateName") is not None:
+        out["template_name"] = data["TemplateName"]
+    else:
+        out["template_name"] = ""
     if data.get("TemplateContent") is not None:
         import capo_sesv2.types.email_template_content
 

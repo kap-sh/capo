@@ -90,6 +90,10 @@ def serialize_json(value: UpdateQuoteInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateQuoteInput:
     out: UpdateQuoteInput = {}  # type: ignore[typeddict-item]
+    if data.get("QuoteIdentifier") is not None:
+        out["quote_identifier"] = data["QuoteIdentifier"]
+    else:
+        out["quote_identifier"] = ""
     if data.get("OutpostIdentifier") is not None:
         out["outpost_identifier"] = data["OutpostIdentifier"]
     if data.get("CountryCode") is not None:

@@ -24,4 +24,12 @@ def serialize_json(value: DescribeChangeSetRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeChangeSetRequest:
     out: DescribeChangeSetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Catalog") is not None:
+        out["catalog"] = data["Catalog"]
+    else:
+        out["catalog"] = ""
+    if data.get("ChangeSetId") is not None:
+        out["change_set_id"] = data["ChangeSetId"]
+    else:
+        out["change_set_id"] = ""
     return out

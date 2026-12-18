@@ -34,6 +34,22 @@ def serialize_json(value: ListChannelsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListChannelsRequest:
     out: ListChannelsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppInstanceArn") is not None:
+        out["app_instance_arn"] = data["AppInstanceArn"]
+    else:
+        out["app_instance_arn"] = ""
+    if data.get("Privacy") is not None:
+        import capo_chime_sdk_messaging.types.channel_privacy
+
+        out["privacy"] = (
+            capo_chime_sdk_messaging.types.channel_privacy.deserialize_json(
+                data["Privacy"]
+            )
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out
 
 

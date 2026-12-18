@@ -28,4 +28,16 @@ def serialize_json(value: ListOrganizationRecommendationAccountsRequest) -> dict
 
 def deserialize_json(data: dict) -> ListOrganizationRecommendationAccountsRequest:
     out: ListOrganizationRecommendationAccountsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("organizationRecommendationIdentifier") is not None:
+        out["organization_recommendation_identifier"] = data[
+            "organizationRecommendationIdentifier"
+        ]
+    else:
+        out["organization_recommendation_identifier"] = ""
+    if data.get("affectedAccountId") is not None:
+        out["affected_account_id"] = data["affectedAccountId"]
     return out

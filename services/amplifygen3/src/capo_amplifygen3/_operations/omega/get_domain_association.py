@@ -70,7 +70,7 @@ def handle_response(
     capo_amplifygen3.types.get_domain_association_response.GetDomainAssociationResponse
 ):
     out: capo_amplifygen3.types.get_domain_association_response.GetDomainAssociationResponse = capo_amplifygen3.types.get_domain_association_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -81,7 +81,7 @@ async def async_handle_response(
     capo_amplifygen3.types.get_domain_association_response.GetDomainAssociationResponse
 ):
     out: capo_amplifygen3.types.get_domain_association_response.GetDomainAssociationResponse = capo_amplifygen3.types.get_domain_association_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

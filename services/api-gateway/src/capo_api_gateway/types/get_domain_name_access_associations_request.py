@@ -27,4 +27,14 @@ def serialize_json(value: GetDomainNameAccessAssociationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDomainNameAccessAssociationsRequest:
     out: GetDomainNameAccessAssociationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("position") is not None:
+        out["position"] = data["position"]
+    if data.get("limit") is not None:
+        out["limit"] = data["limit"]
+    if data.get("resourceOwner") is not None:
+        import capo_api_gateway.types.resource_owner
+
+        out["resource_owner"] = capo_api_gateway.types.resource_owner.deserialize_json(
+            data["resourceOwner"]
+        )
     return out

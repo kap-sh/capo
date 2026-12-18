@@ -26,4 +26,14 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> GetInvalidationForDistributionTenantRequest:
     out: GetInvalidationForDistributionTenantRequest = {}  # type: ignore[typeddict-item]
+    child_distribution_tenant_id = el.find("DistributionTenantId")
+    if child_distribution_tenant_id is not None:
+        out["distribution_tenant_id"] = str(child_distribution_tenant_id.text or "")
+    else:
+        out["distribution_tenant_id"] = ""
+    child_id = el.find("Id")
+    if child_id is not None:
+        out["id"] = str(child_id.text or "")
+    else:
+        out["id"] = ""
     return out

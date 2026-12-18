@@ -59,6 +59,10 @@ def serialize_json(value: UpdateDetectorModelRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDetectorModelRequest:
     out: UpdateDetectorModelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("detectorModelName") is not None:
+        out["detector_model_name"] = data["detectorModelName"]
+    else:
+        out["detector_model_name"] = ""
     if data.get("detectorModelDefinition") is not None:
         import capo_iot_events.types.detector_model_definition
 

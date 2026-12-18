@@ -42,4 +42,8 @@ def deserialize_json(data: dict) -> GrantFlowEntitlementsRequest:
                 data["entitlements"]
             )
         )
+    if data.get("FlowArn") is not None:
+        out["flow_arn"] = data["FlowArn"]
+    else:
+        out["flow_arn"] = ""
     return out

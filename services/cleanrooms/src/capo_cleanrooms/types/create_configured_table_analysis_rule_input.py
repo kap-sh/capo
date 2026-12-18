@@ -43,6 +43,10 @@ def serialize_json(value: CreateConfiguredTableAnalysisRuleInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateConfiguredTableAnalysisRuleInput:
     out: CreateConfiguredTableAnalysisRuleInput = {}  # type: ignore[typeddict-item]
+    if data.get("configuredTableIdentifier") is not None:
+        out["configured_table_identifier"] = data["configuredTableIdentifier"]
+    else:
+        out["configured_table_identifier"] = ""
     if data.get("analysisRuleType") is not None:
         import capo_cleanrooms.types.configured_table_analysis_rule_type
 

@@ -24,4 +24,8 @@ def serialize_json(value: ListGitConnectionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListGitConnectionsRequest:
     out: ListGitConnectionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

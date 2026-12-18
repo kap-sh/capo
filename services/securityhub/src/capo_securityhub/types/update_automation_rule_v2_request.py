@@ -75,6 +75,10 @@ def serialize_json(value: UpdateAutomationRuleV2Request) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAutomationRuleV2Request:
     out: UpdateAutomationRuleV2Request = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("RuleStatus") is not None:
         import capo_securityhub.types.rule_status_v2
 

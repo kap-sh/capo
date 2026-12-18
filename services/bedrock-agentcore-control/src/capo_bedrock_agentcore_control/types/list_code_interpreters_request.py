@@ -29,4 +29,16 @@ def serialize_json(value: ListCodeInterpretersRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListCodeInterpretersRequest:
     out: ListCodeInterpretersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("type") is not None:
+        import capo_bedrock_agentcore_control.types.resource_type
+
+        out["type"] = (
+            capo_bedrock_agentcore_control.types.resource_type.deserialize_json(
+                data["type"]
+            )
+        )
     return out

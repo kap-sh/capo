@@ -32,4 +32,18 @@ def serialize_json(value: ListSecurityControlDefinitionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSecurityControlDefinitionsRequest:
     out: ListSecurityControlDefinitionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("StandardsArn") is not None:
+        out["standards_arn"] = data["StandardsArn"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("Providers") is not None:
+        import capo_securityhub.types.security_controls_providers
+
+        out["providers"] = (
+            capo_securityhub.types.security_controls_providers.deserialize_json(
+                data["Providers"]
+            )
+        )
     return out

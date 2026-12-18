@@ -52,7 +52,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.list_remote_source_action_invocations_response.ListRemoteSourceActionInvocationsResponse:
     out: capo_mgn.types.list_remote_source_action_invocations_response.ListRemoteSourceActionInvocationsResponse = capo_mgn.types.list_remote_source_action_invocations_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -61,7 +61,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.list_remote_source_action_invocations_response.ListRemoteSourceActionInvocationsResponse:
     out: capo_mgn.types.list_remote_source_action_invocations_response.ListRemoteSourceActionInvocationsResponse = capo_mgn.types.list_remote_source_action_invocations_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

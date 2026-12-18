@@ -32,4 +32,14 @@ def serialize_json(value: ListBatchRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListBatchRequest:
     out: ListBatchRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxItems") is not None:
+        out["max_items"] = data["maxItems"]
+    if data.get("startingToken") is not None:
+        out["starting_token"] = data["startingToken"]
+    if data.get("status") is not None:
+        out["status"] = data["status"]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    if data.get("runGroupId") is not None:
+        out["run_group_id"] = data["runGroupId"]
     return out

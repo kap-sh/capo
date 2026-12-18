@@ -42,6 +42,10 @@ def deserialize_json(data: dict) -> UpdateRunCacheRequest:
         out["cache_behavior"] = data["cacheBehavior"]
     if data.get("description") is not None:
         out["description"] = data["description"]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     return out

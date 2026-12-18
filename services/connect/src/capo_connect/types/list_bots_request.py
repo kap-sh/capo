@@ -30,4 +30,24 @@ def serialize_json(value: ListBotsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListBotsRequest:
     out: ListBotsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("LexVersion") is not None:
+        import capo_connect.types.lex_version
+
+        out["lex_version"] = capo_connect.types.lex_version.deserialize_json(
+            data["LexVersion"]
+        )
+    else:
+        import typing
+
+        out["lex_version"] = typing.cast(
+            "capo_connect.types.lex_version.LexVersion", ""
+        )
     return out

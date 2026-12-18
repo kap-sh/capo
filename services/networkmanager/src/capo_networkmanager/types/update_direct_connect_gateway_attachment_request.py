@@ -34,6 +34,10 @@ def serialize_json(value: UpdateDirectConnectGatewayAttachmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDirectConnectGatewayAttachmentRequest:
     out: UpdateDirectConnectGatewayAttachmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AttachmentId") is not None:
+        out["attachment_id"] = data["AttachmentId"]
+    else:
+        out["attachment_id"] = ""
     if data.get("EdgeLocations") is not None:
         import capo_networkmanager.types.external_region_code_list
 

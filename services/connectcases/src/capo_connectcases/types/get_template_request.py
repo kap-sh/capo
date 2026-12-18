@@ -24,4 +24,12 @@ def serialize_json(value: GetTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetTemplateRequest:
     out: GetTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainId") is not None:
+        out["domain_id"] = data["domainId"]
+    else:
+        out["domain_id"] = ""
+    if data.get("templateId") is not None:
+        out["template_id"] = data["templateId"]
+    else:
+        out["template_id"] = ""
     return out

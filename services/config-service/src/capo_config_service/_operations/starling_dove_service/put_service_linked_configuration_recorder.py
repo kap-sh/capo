@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.put_service_linked_configuration_recorder_response.PutServiceLinkedConfigurationRecorderResponse:
     out: capo_config_service.types.put_service_linked_configuration_recorder_response.PutServiceLinkedConfigurationRecorderResponse = capo_config_service.types.put_service_linked_configuration_recorder_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.put_service_linked_configuration_recorder_response.PutServiceLinkedConfigurationRecorderResponse:
     out: capo_config_service.types.put_service_linked_configuration_recorder_response.PutServiceLinkedConfigurationRecorderResponse = capo_config_service.types.put_service_linked_configuration_recorder_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

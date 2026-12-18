@@ -120,6 +120,12 @@ def serialize_json(value: InvokeHarnessRequest) -> dict:
 
 def deserialize_json(data: dict) -> InvokeHarnessRequest:
     out: InvokeHarnessRequest = {}  # type: ignore[typeddict-item]
+    if data.get("harnessArn") is not None:
+        out["harness_arn"] = data["harnessArn"]
+    else:
+        out["harness_arn"] = ""
+    if data.get("qualifier") is not None:
+        out["qualifier"] = data["qualifier"]
     if data.get("messages") is not None:
         import capo_bedrock_agentcore.types.harness_messages
 

@@ -30,4 +30,24 @@ def serialize_json(value: CreateRoleMembershipRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateRoleMembershipRequest:
     out: CreateRoleMembershipRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MemberName") is not None:
+        out["member_name"] = data["MemberName"]
+    else:
+        out["member_name"] = ""
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("Namespace") is not None:
+        out["namespace"] = data["Namespace"]
+    else:
+        out["namespace"] = ""
+    if data.get("Role") is not None:
+        import capo_quicksight.types.role
+
+        out["role"] = capo_quicksight.types.role.deserialize_json(data["Role"])
+    else:
+        import typing
+
+        out["role"] = typing.cast("capo_quicksight.types.role.Role", "")
     return out

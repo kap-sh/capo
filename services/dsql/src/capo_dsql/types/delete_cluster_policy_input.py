@@ -25,4 +25,12 @@ def serialize_json(value: DeleteClusterPolicyInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteClusterPolicyInput:
     out: DeleteClusterPolicyInput = {}  # type: ignore[typeddict-item]
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("expectedPolicyVersion") is not None:
+        out["expected_policy_version"] = data["expectedPolicyVersion"]
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

@@ -21,4 +21,10 @@ def serialize_json(value: ListDataLakesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDataLakesRequest:
     out: ListDataLakesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("regions") is not None:
+        import capo_securitylake.types.region_list
+
+        out["regions"] = capo_securitylake.types.region_list.deserialize_json(
+            data["regions"]
+        )
     return out

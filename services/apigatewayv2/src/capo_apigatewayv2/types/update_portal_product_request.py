@@ -54,4 +54,8 @@ def deserialize_json(data: dict) -> UpdatePortalProductRequest:
         out["display_order"] = capo_apigatewayv2.types.display_order.deserialize_json(
             data["displayOrder"]
         )
+    if data.get("PortalProductId") is not None:
+        out["portal_product_id"] = data["PortalProductId"]
+    else:
+        out["portal_product_id"] = ""
     return out

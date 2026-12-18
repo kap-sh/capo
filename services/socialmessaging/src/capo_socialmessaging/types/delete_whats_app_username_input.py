@@ -23,4 +23,8 @@ def serialize_json(value: DeleteWhatsAppUsernameInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteWhatsAppUsernameInput:
     out: DeleteWhatsAppUsernameInput = {}  # type: ignore[typeddict-item]
+    if data.get("originationPhoneNumberId") is not None:
+        out["origination_phone_number_id"] = data["originationPhoneNumberId"]
+    else:
+        out["origination_phone_number_id"] = ""
     return out

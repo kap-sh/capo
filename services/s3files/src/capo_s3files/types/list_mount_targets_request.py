@@ -28,4 +28,12 @@ def serialize_json(value: ListMountTargetsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListMountTargetsRequest:
     out: ListMountTargetsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("fileSystemId") is not None:
+        out["file_system_id"] = data["fileSystemId"]
+    if data.get("accessPointId") is not None:
+        out["access_point_id"] = data["accessPointId"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

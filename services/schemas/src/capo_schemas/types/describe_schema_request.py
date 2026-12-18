@@ -25,4 +25,14 @@ def serialize_json(value: DescribeSchemaRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeSchemaRequest:
     out: DescribeSchemaRequest = {}  # type: ignore[typeddict-item]
+    if data.get("RegistryName") is not None:
+        out["registry_name"] = data["RegistryName"]
+    else:
+        out["registry_name"] = ""
+    if data.get("SchemaName") is not None:
+        out["schema_name"] = data["SchemaName"]
+    else:
+        out["schema_name"] = ""
+    if data.get("SchemaVersion") is not None:
+        out["schema_version"] = data["SchemaVersion"]
     return out

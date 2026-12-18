@@ -115,6 +115,10 @@ def serialize_json(value: UpdateRouteRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRouteRequest:
     out: UpdateRouteRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApiId") is not None:
+        out["api_id"] = data["ApiId"]
+    else:
+        out["api_id"] = ""
     if data.get("apiKeyRequired") is not None:
         out["api_key_required"] = data["apiKeyRequired"]
     if data.get("authorizationScopes") is not None:
@@ -153,6 +157,10 @@ def deserialize_json(data: dict) -> UpdateRouteRequest:
                 data["requestParameters"]
             )
         )
+    if data.get("RouteId") is not None:
+        out["route_id"] = data["RouteId"]
+    else:
+        out["route_id"] = ""
     if data.get("routeKey") is not None:
         out["route_key"] = data["routeKey"]
     if data.get("routeResponseSelectionExpression") is not None:

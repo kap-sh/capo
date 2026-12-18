@@ -41,6 +41,18 @@ def serialize_json(value: UpdateUserNotificationStatusRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateUserNotificationStatusRequest:
     out: UpdateUserNotificationStatusRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("NotificationId") is not None:
+        out["notification_id"] = data["NotificationId"]
+    else:
+        out["notification_id"] = ""
+    if data.get("UserId") is not None:
+        out["user_id"] = data["UserId"]
+    else:
+        out["user_id"] = ""
     if data.get("Status") is not None:
         import capo_connect.types.notification_status
 

@@ -86,7 +86,7 @@ def handle_response(
     capo_devops_agent.types.update_recommendation_response.UpdateRecommendationResponse
 ):
     out: capo_devops_agent.types.update_recommendation_response.UpdateRecommendationResponse = capo_devops_agent.types.update_recommendation_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -97,7 +97,7 @@ async def async_handle_response(
     capo_devops_agent.types.update_recommendation_response.UpdateRecommendationResponse
 ):
     out: capo_devops_agent.types.update_recommendation_response.UpdateRecommendationResponse = capo_devops_agent.types.update_recommendation_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

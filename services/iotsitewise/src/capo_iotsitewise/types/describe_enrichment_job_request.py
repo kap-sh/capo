@@ -24,4 +24,12 @@ def serialize_json(value: DescribeEnrichmentJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeEnrichmentJobRequest:
     out: DescribeEnrichmentJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
+    if data.get("jobId") is not None:
+        out["job_id"] = data["jobId"]
+    else:
+        out["job_id"] = ""
     return out

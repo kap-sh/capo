@@ -65,7 +65,7 @@ def handle_response(
     capo_outposts.types.start_outpost_decommission_output.StartOutpostDecommissionOutput
 ):
     out: capo_outposts.types.start_outpost_decommission_output.StartOutpostDecommissionOutput = capo_outposts.types.start_outpost_decommission_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -76,7 +76,7 @@ async def async_handle_response(
     capo_outposts.types.start_outpost_decommission_output.StartOutpostDecommissionOutput
 ):
     out: capo_outposts.types.start_outpost_decommission_output.StartOutpostDecommissionOutput = capo_outposts.types.start_outpost_decommission_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

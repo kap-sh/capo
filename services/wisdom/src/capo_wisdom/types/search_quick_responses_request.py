@@ -48,6 +48,10 @@ def serialize_json(value: SearchQuickResponsesRequest) -> dict:
 
 def deserialize_json(data: dict) -> SearchQuickResponsesRequest:
     out: SearchQuickResponsesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("knowledgeBaseId") is not None:
+        out["knowledge_base_id"] = data["knowledgeBaseId"]
+    else:
+        out["knowledge_base_id"] = ""
     if data.get("searchExpression") is not None:
         import capo_wisdom.types.quick_response_search_expression
 
@@ -60,6 +64,10 @@ def deserialize_json(data: dict) -> SearchQuickResponsesRequest:
         raise DeserializationError(
             "SearchQuickResponsesRequest.search_expression required"
         )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     if data.get("attributes") is not None:
         import capo_wisdom.types.contact_attributes
 

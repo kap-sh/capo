@@ -71,7 +71,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.delete_knowledge_base_refresh_schedule_response.DeleteKnowledgeBaseRefreshScheduleResponse:
     out: capo_quicksight.types.delete_knowledge_base_refresh_schedule_response.DeleteKnowledgeBaseRefreshScheduleResponse = capo_quicksight.types.delete_knowledge_base_refresh_schedule_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     out["status"] = response.status
     return out
@@ -81,7 +81,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.delete_knowledge_base_refresh_schedule_response.DeleteKnowledgeBaseRefreshScheduleResponse:
     out: capo_quicksight.types.delete_knowledge_base_refresh_schedule_response.DeleteKnowledgeBaseRefreshScheduleResponse = capo_quicksight.types.delete_knowledge_base_refresh_schedule_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     out["status"] = response.status
     return out

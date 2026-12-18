@@ -69,7 +69,7 @@ def handle_response(
 ) -> capo_location.types.create_tracker_response.CreateTrackerResponse:
     out: capo_location.types.create_tracker_response.CreateTrackerResponse = (
         capo_location.types.create_tracker_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -80,7 +80,7 @@ async def async_handle_response(
 ) -> capo_location.types.create_tracker_response.CreateTrackerResponse:
     out: capo_location.types.create_tracker_response.CreateTrackerResponse = (
         capo_location.types.create_tracker_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

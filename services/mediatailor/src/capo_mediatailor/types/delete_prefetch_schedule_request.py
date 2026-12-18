@@ -23,4 +23,12 @@ def serialize_json(value: DeletePrefetchScheduleRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeletePrefetchScheduleRequest:
     out: DeletePrefetchScheduleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
+    if data.get("PlaybackConfigurationName") is not None:
+        out["playback_configuration_name"] = data["PlaybackConfigurationName"]
+    else:
+        out["playback_configuration_name"] = ""
     return out

@@ -25,6 +25,10 @@ def serialize_json(value: AssociateRoleToGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateRoleToGroupRequest:
     out: AssociateRoleToGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GroupId") is not None:
+        out["group_id"] = data["GroupId"]
+    else:
+        out["group_id"] = ""
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]
     return out

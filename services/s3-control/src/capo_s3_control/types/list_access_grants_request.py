@@ -49,4 +49,33 @@ def serialize_xml(value: ListAccessGrantsRequest, parent: Element, tag: str) -> 
 
 def deserialize_xml(el: Element) -> ListAccessGrantsRequest:
     out: ListAccessGrantsRequest = {}  # type: ignore[typeddict-item]
+    child_next_token = el.find("NextToken")
+    if child_next_token is not None:
+        out["next_token"] = str(child_next_token.text or "")
+    child_max_results = el.find("MaxResults")
+    if child_max_results is not None:
+        out["max_results"] = int(child_max_results.text or "")
+    child_grantee_type = el.find("GranteeType")
+    if child_grantee_type is not None:
+        import capo_s3_control.types.grantee_type
+
+        out["grantee_type"] = capo_s3_control.types.grantee_type.deserialize_xml(
+            child_grantee_type
+        )
+    child_grantee_identifier = el.find("GranteeIdentifier")
+    if child_grantee_identifier is not None:
+        out["grantee_identifier"] = str(child_grantee_identifier.text or "")
+    child_permission = el.find("Permission")
+    if child_permission is not None:
+        import capo_s3_control.types.permission
+
+        out["permission"] = capo_s3_control.types.permission.deserialize_xml(
+            child_permission
+        )
+    child_grant_scope = el.find("GrantScope")
+    if child_grant_scope is not None:
+        out["grant_scope"] = str(child_grant_scope.text or "")
+    child_application_arn = el.find("ApplicationArn")
+    if child_application_arn is not None:
+        out["application_arn"] = str(child_application_arn.text or "")
     return out

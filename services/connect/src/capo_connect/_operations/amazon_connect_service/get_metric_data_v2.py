@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_connect.types.get_metric_data_v2_response.GetMetricDataV2Response:
     out: capo_connect.types.get_metric_data_v2_response.GetMetricDataV2Response = (
         capo_connect.types.get_metric_data_v2_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_connect.types.get_metric_data_v2_response.GetMetricDataV2Response:
     out: capo_connect.types.get_metric_data_v2_response.GetMetricDataV2Response = (
         capo_connect.types.get_metric_data_v2_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

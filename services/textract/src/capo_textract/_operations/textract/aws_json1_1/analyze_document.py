@@ -94,7 +94,7 @@ def handle_response(
 ) -> capo_textract.types.analyze_document_response.AnalyzeDocumentResponse:
     out: capo_textract.types.analyze_document_response.AnalyzeDocumentResponse = (
         capo_textract.types.analyze_document_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -105,7 +105,7 @@ async def async_handle_response(
 ) -> capo_textract.types.analyze_document_response.AnalyzeDocumentResponse:
     out: capo_textract.types.analyze_document_response.AnalyzeDocumentResponse = (
         capo_textract.types.analyze_document_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -24,4 +24,14 @@ def serialize_xml(value: GetInvalidationRequest, parent: Element, tag: str) -> N
 
 def deserialize_xml(el: Element) -> GetInvalidationRequest:
     out: GetInvalidationRequest = {}  # type: ignore[typeddict-item]
+    child_distribution_id = el.find("DistributionId")
+    if child_distribution_id is not None:
+        out["distribution_id"] = str(child_distribution_id.text or "")
+    else:
+        out["distribution_id"] = ""
+    child_id = el.find("Id")
+    if child_id is not None:
+        out["id"] = str(child_id.text or "")
+    else:
+        out["id"] = ""
     return out

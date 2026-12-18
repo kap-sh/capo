@@ -39,4 +39,16 @@ def serialize_json(value: ListManagedThingSchemasRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListManagedThingSchemasRequest:
     out: ListManagedThingSchemasRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("EndpointIdFilter") is not None:
+        out["endpoint_id_filter"] = data["EndpointIdFilter"]
+    if data.get("CapabilityIdFilter") is not None:
+        out["capability_id_filter"] = data["CapabilityIdFilter"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

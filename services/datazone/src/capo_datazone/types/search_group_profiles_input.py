@@ -44,6 +44,10 @@ def serialize_json(value: SearchGroupProfilesInput) -> dict:
 
 def deserialize_json(data: dict) -> SearchGroupProfilesInput:
     out: SearchGroupProfilesInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("groupType") is not None:
         import capo_datazone.types.group_search_type
 

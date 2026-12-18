@@ -27,4 +27,24 @@ def serialize_json(value: GetPolicyAssignmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetPolicyAssignmentRequest:
     out: GetPolicyAssignmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
+    if data.get("PolicyType") is not None:
+        import capo_quicksight.types.policy_type
+
+        out["policy_type"] = capo_quicksight.types.policy_type.deserialize_json(
+            data["PolicyType"]
+        )
+    else:
+        import typing
+
+        out["policy_type"] = typing.cast(
+            "capo_quicksight.types.policy_type.PolicyType", ""
+        )
+    if data.get("PrincipalArn") is not None:
+        out["principal_arn"] = data["PrincipalArn"]
+    else:
+        out["principal_arn"] = ""
     return out

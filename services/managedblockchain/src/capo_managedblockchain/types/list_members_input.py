@@ -40,4 +40,22 @@ def serialize_json(value: ListMembersInput) -> dict:
 
 def deserialize_json(data: dict) -> ListMembersInput:
     out: ListMembersInput = {}  # type: ignore[typeddict-item]
+    if data.get("NetworkId") is not None:
+        out["network_id"] = data["NetworkId"]
+    else:
+        out["network_id"] = ""
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    if data.get("Status") is not None:
+        import capo_managedblockchain.types.member_status
+
+        out["status"] = capo_managedblockchain.types.member_status.deserialize_json(
+            data["Status"]
+        )
+    if data.get("IsOwned") is not None:
+        out["is_owned"] = data["IsOwned"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

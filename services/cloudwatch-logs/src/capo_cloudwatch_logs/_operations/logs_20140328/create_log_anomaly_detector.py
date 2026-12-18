@@ -63,7 +63,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch_logs.types.create_log_anomaly_detector_response.CreateLogAnomalyDetectorResponse:
     out: capo_cloudwatch_logs.types.create_log_anomaly_detector_response.CreateLogAnomalyDetectorResponse = capo_cloudwatch_logs.types.create_log_anomaly_detector_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch_logs.types.create_log_anomaly_detector_response.CreateLogAnomalyDetectorResponse:
     out: capo_cloudwatch_logs.types.create_log_anomaly_detector_response.CreateLogAnomalyDetectorResponse = capo_cloudwatch_logs.types.create_log_anomaly_detector_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

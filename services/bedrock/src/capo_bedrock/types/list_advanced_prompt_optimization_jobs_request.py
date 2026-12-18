@@ -30,4 +30,20 @@ def serialize_json(value: ListAdvancedPromptOptimizationJobsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAdvancedPromptOptimizationJobsRequest:
     out: ListAdvancedPromptOptimizationJobsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("sortBy") is not None:
+        import capo_bedrock.types.sort_jobs_by
+
+        out["sort_by"] = capo_bedrock.types.sort_jobs_by.deserialize_json(
+            data["sortBy"]
+        )
+    if data.get("sortOrder") is not None:
+        import capo_bedrock.types.sort_order
+
+        out["sort_order"] = capo_bedrock.types.sort_order.deserialize_json(
+            data["sortOrder"]
+        )
     return out

@@ -29,4 +29,29 @@ def serialize_json(value: DeleteConfiguredTableAssociationAnalysisRuleInput) -> 
 
 def deserialize_json(data: dict) -> DeleteConfiguredTableAssociationAnalysisRuleInput:
     out: DeleteConfiguredTableAssociationAnalysisRuleInput = {}  # type: ignore[typeddict-item]
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
+    if data.get("configuredTableAssociationIdentifier") is not None:
+        out["configured_table_association_identifier"] = data[
+            "configuredTableAssociationIdentifier"
+        ]
+    else:
+        out["configured_table_association_identifier"] = ""
+    if data.get("analysisRuleType") is not None:
+        import capo_cleanrooms.types.configured_table_association_analysis_rule_type
+
+        out["analysis_rule_type"] = (
+            capo_cleanrooms.types.configured_table_association_analysis_rule_type.deserialize_json(
+                data["analysisRuleType"]
+            )
+        )
+    else:
+        import typing
+
+        out["analysis_rule_type"] = typing.cast(
+            "capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType",
+            "",
+        )
     return out

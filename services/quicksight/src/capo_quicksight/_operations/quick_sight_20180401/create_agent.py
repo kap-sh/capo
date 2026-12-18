@@ -83,7 +83,7 @@ def handle_response(
 ) -> capo_quicksight.types.create_agent_response.CreateAgentResponse:
     out: capo_quicksight.types.create_agent_response.CreateAgentResponse = (
         capo_quicksight.types.create_agent_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -94,7 +94,7 @@ async def async_handle_response(
 ) -> capo_quicksight.types.create_agent_response.CreateAgentResponse:
     out: capo_quicksight.types.create_agent_response.CreateAgentResponse = (
         capo_quicksight.types.create_agent_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

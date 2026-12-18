@@ -23,4 +23,12 @@ def serialize_json(value: DeleteApplicationFromEnvironmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteApplicationFromEnvironmentRequest:
     out: DeleteApplicationFromEnvironmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
     return out

@@ -35,6 +35,10 @@ def serialize_json(value: UpdateSupplyChainPolicyExceptionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSupplyChainPolicyExceptionRequest:
     out: UpdateSupplyChainPolicyExceptionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("exception") is not None:
         import capo_continuum.types.supply_chain_policy_exception
 

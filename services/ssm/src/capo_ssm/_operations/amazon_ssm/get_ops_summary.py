@@ -70,7 +70,7 @@ def handle_response(
 ) -> capo_ssm.types.get_ops_summary_result.GetOpsSummaryResult:
     out: capo_ssm.types.get_ops_summary_result.GetOpsSummaryResult = (
         capo_ssm.types.get_ops_summary_result.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -81,7 +81,7 @@ async def async_handle_response(
 ) -> capo_ssm.types.get_ops_summary_result.GetOpsSummaryResult:
     out: capo_ssm.types.get_ops_summary_result.GetOpsSummaryResult = (
         capo_ssm.types.get_ops_summary_result.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

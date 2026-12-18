@@ -23,4 +23,8 @@ def serialize_json(value: DeleteWorkflowRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteWorkflowRequest:
     out: DeleteWorkflowRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workflowBuildVersionArn") is not None:
+        out["workflow_build_version_arn"] = data["workflowBuildVersionArn"]
+    else:
+        out["workflow_build_version_arn"] = ""
     return out

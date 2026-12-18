@@ -65,6 +65,10 @@ def serialize_json(value: UpdateIpRestrictionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateIpRestrictionRequest:
     out: UpdateIpRestrictionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
     if data.get("IpRestrictionRuleMap") is not None:
         import capo_quicksight.types.ip_restriction_rule_map
 

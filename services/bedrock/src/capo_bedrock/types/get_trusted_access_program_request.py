@@ -26,4 +26,10 @@ def serialize_json(value: GetTrustedAccessProgramRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetTrustedAccessProgramRequest:
     out: GetTrustedAccessProgramRequest = {}  # type: ignore[typeddict-item]
+    if data.get("programIdentifier") is not None:
+        out["program_identifier"] = data["programIdentifier"]
+    else:
+        out["program_identifier"] = ""
+    if data.get("projectIdentifier") is not None:
+        out["project_identifier"] = data["projectIdentifier"]
     return out

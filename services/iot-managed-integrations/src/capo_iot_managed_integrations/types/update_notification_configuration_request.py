@@ -27,6 +27,20 @@ def serialize_json(value: UpdateNotificationConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateNotificationConfigurationRequest:
     out: UpdateNotificationConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("EventType") is not None:
+        import capo_iot_managed_integrations.types.event_type
+
+        out["event_type"] = (
+            capo_iot_managed_integrations.types.event_type.deserialize_json(
+                data["EventType"]
+            )
+        )
+    else:
+        import typing
+
+        out["event_type"] = typing.cast(
+            "capo_iot_managed_integrations.types.event_type.EventType", ""
+        )
     if data.get("DestinationName") is not None:
         out["destination_name"] = data["DestinationName"]
     else:

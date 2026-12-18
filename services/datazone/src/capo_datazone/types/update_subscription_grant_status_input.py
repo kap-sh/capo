@@ -48,6 +48,18 @@ def serialize_json(value: UpdateSubscriptionGrantStatusInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSubscriptionGrantStatusInput:
     out: UpdateSubscriptionGrantStatusInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("assetIdentifier") is not None:
+        out["asset_identifier"] = data["assetIdentifier"]
+    else:
+        out["asset_identifier"] = ""
     if data.get("status") is not None:
         import capo_datazone.types.subscription_grant_status
 

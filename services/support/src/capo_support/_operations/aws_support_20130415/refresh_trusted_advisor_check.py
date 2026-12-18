@@ -41,7 +41,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_support.types.refresh_trusted_advisor_check_response.RefreshTrustedAdvisorCheckResponse:
     out: capo_support.types.refresh_trusted_advisor_check_response.RefreshTrustedAdvisorCheckResponse = capo_support.types.refresh_trusted_advisor_check_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -50,7 +50,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_support.types.refresh_trusted_advisor_check_response.RefreshTrustedAdvisorCheckResponse:
     out: capo_support.types.refresh_trusted_advisor_check_response.RefreshTrustedAdvisorCheckResponse = capo_support.types.refresh_trusted_advisor_check_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

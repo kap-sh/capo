@@ -70,6 +70,10 @@ def serialize_json(value: PutAwsServiceEventRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutAwsServiceEventRequest:
     out: PutAwsServiceEventRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("userId") is not None:
@@ -105,5 +109,17 @@ def deserialize_json(data: dict) -> PutAwsServiceEventRequest:
             capo_appmonetization.types.event_properties.deserialize_json(
                 data["properties"]
             )
+        )
+    if data.get("scope") is not None:
+        import capo_appmonetization.types.request_scope
+
+        out["scope"] = capo_appmonetization.types.request_scope.deserialize_json(
+            data["scope"]
+        )
+    else:
+        import typing
+
+        out["scope"] = typing.cast(
+            "capo_appmonetization.types.request_scope.RequestScope", ""
         )
     return out

@@ -149,6 +149,8 @@ def deserialize_json(data: dict) -> ReverseGeocodeRequest:
                 data["IntendedUse"]
             )
         )
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     if data.get("Heading") is not None:
         out["heading"] = float(data["Heading"])
     if data.get("AddressNamesMode") is not None:

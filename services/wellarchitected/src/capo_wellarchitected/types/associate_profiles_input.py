@@ -29,6 +29,10 @@ def serialize_json(value: AssociateProfilesInput) -> dict:
 
 def deserialize_json(data: dict) -> AssociateProfilesInput:
     out: AssociateProfilesInput = {}  # type: ignore[typeddict-item]
+    if data.get("WorkloadId") is not None:
+        out["workload_id"] = data["WorkloadId"]
+    else:
+        out["workload_id"] = ""
     if data.get("ProfileArns") is not None:
         import capo_wellarchitected.types.profile_arns
 

@@ -83,7 +83,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_rekognition.types.start_text_detection_response.StartTextDetectionResponse:
     out: capo_rekognition.types.start_text_detection_response.StartTextDetectionResponse = capo_rekognition.types.start_text_detection_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -92,7 +92,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_rekognition.types.start_text_detection_response.StartTextDetectionResponse:
     out: capo_rekognition.types.start_text_detection_response.StartTextDetectionResponse = capo_rekognition.types.start_text_detection_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

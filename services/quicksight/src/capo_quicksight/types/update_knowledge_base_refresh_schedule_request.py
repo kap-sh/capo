@@ -59,6 +59,18 @@ def serialize_json(value: UpdateKnowledgeBaseRefreshScheduleRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateKnowledgeBaseRefreshScheduleRequest:
     out: UpdateKnowledgeBaseRefreshScheduleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("KnowledgeBaseId") is not None:
+        out["knowledge_base_id"] = data["KnowledgeBaseId"]
+    else:
+        out["knowledge_base_id"] = ""
+    if data.get("ScheduleId") is not None:
+        out["schedule_id"] = data["ScheduleId"]
+    else:
+        out["schedule_id"] = ""
     if data.get("ScheduleFrequency") is not None:
         import capo_quicksight.types.knowledge_base_refresh_frequency
 

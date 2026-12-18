@@ -26,4 +26,16 @@ def serialize_json(value: GetComponentRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetComponentRequest:
     out: GetComponentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("recipeOutputFormat") is not None:
+        import capo_greengrassv2.types.recipe_output_format
+
+        out["recipe_output_format"] = (
+            capo_greengrassv2.types.recipe_output_format.deserialize_json(
+                data["recipeOutputFormat"]
+            )
+        )
+    if data.get("arn") is not None:
+        out["arn"] = data["arn"]
+    else:
+        out["arn"] = ""
     return out

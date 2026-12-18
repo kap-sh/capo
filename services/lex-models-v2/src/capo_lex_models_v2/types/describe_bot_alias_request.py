@@ -24,4 +24,12 @@ def serialize_json(value: DescribeBotAliasRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeBotAliasRequest:
     out: DescribeBotAliasRequest = {}  # type: ignore[typeddict-item]
+    if data.get("botAliasId") is not None:
+        out["bot_alias_id"] = data["botAliasId"]
+    else:
+        out["bot_alias_id"] = ""
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
     return out

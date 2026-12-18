@@ -68,7 +68,7 @@ def handle_response(
 ) -> capo_dax.types.create_subnet_group_response.CreateSubnetGroupResponse:
     out: capo_dax.types.create_subnet_group_response.CreateSubnetGroupResponse = (
         capo_dax.types.create_subnet_group_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -79,7 +79,7 @@ async def async_handle_response(
 ) -> capo_dax.types.create_subnet_group_response.CreateSubnetGroupResponse:
     out: capo_dax.types.create_subnet_group_response.CreateSubnetGroupResponse = (
         capo_dax.types.create_subnet_group_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

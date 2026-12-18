@@ -29,4 +29,12 @@ def serialize_json(value: ListFunctionUrlConfigsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListFunctionUrlConfigsRequest:
     out: ListFunctionUrlConfigsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FunctionName") is not None:
+        out["function_name"] = data["FunctionName"]
+    else:
+        out["function_name"] = ""
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("MaxItems") is not None:
+        out["max_items"] = data["MaxItems"]
     return out

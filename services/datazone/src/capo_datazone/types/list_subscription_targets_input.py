@@ -36,4 +36,26 @@ def serialize_json(value: ListSubscriptionTargetsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListSubscriptionTargetsInput:
     out: ListSubscriptionTargetsInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("environmentIdentifier") is not None:
+        out["environment_identifier"] = data["environmentIdentifier"]
+    else:
+        out["environment_identifier"] = ""
+    if data.get("sortBy") is not None:
+        import capo_datazone.types.sort_key
+
+        out["sort_by"] = capo_datazone.types.sort_key.deserialize_json(data["sortBy"])
+    if data.get("sortOrder") is not None:
+        import capo_datazone.types.sort_order
+
+        out["sort_order"] = capo_datazone.types.sort_order.deserialize_json(
+            data["sortOrder"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

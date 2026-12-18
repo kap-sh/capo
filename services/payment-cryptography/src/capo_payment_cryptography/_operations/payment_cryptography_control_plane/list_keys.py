@@ -70,7 +70,7 @@ def handle_response(
 ) -> capo_payment_cryptography.types.list_keys_output.ListKeysOutput:
     out: capo_payment_cryptography.types.list_keys_output.ListKeysOutput = (
         capo_payment_cryptography.types.list_keys_output.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -81,7 +81,7 @@ async def async_handle_response(
 ) -> capo_payment_cryptography.types.list_keys_output.ListKeysOutput:
     out: capo_payment_cryptography.types.list_keys_output.ListKeysOutput = (
         capo_payment_cryptography.types.list_keys_output.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

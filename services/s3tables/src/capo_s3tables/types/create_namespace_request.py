@@ -29,6 +29,10 @@ def serialize_json(value: CreateNamespaceRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateNamespaceRequest:
     out: CreateNamespaceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableBucketARN") is not None:
+        out["table_bucket_arn"] = data["tableBucketARN"]
+    else:
+        out["table_bucket_arn"] = ""
     if data.get("namespace") is not None:
         import capo_s3tables.types.namespace_list
 

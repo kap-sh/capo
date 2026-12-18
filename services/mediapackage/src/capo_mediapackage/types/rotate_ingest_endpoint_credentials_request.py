@@ -23,4 +23,12 @@ def serialize_json(value: RotateIngestEndpointCredentialsRequest) -> dict:
 
 def deserialize_json(data: dict) -> RotateIngestEndpointCredentialsRequest:
     out: RotateIngestEndpointCredentialsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
+    if data.get("IngestEndpointId") is not None:
+        out["ingest_endpoint_id"] = data["IngestEndpointId"]
+    else:
+        out["ingest_endpoint_id"] = ""
     return out

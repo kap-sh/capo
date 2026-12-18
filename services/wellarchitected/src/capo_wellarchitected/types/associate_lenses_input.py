@@ -28,6 +28,10 @@ def serialize_json(value: AssociateLensesInput) -> dict:
 
 def deserialize_json(data: dict) -> AssociateLensesInput:
     out: AssociateLensesInput = {}  # type: ignore[typeddict-item]
+    if data.get("WorkloadId") is not None:
+        out["workload_id"] = data["WorkloadId"]
+    else:
+        out["workload_id"] = ""
     if data.get("LensAliases") is not None:
         import capo_wellarchitected.types.lens_aliases
 

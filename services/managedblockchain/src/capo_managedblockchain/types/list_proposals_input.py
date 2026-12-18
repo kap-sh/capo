@@ -31,4 +31,12 @@ def serialize_json(value: ListProposalsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListProposalsInput:
     out: ListProposalsInput = {}  # type: ignore[typeddict-item]
+    if data.get("NetworkId") is not None:
+        out["network_id"] = data["NetworkId"]
+    else:
+        out["network_id"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

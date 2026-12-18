@@ -36,6 +36,10 @@ def serialize_json(value: UpdateMultiplexProgramRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateMultiplexProgramRequest:
     out: UpdateMultiplexProgramRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MultiplexId") is not None:
+        out["multiplex_id"] = data["MultiplexId"]
+    else:
+        out["multiplex_id"] = ""
     if data.get("multiplexProgramSettings") is not None:
         import capo_medialive.types.multiplex_program_settings
 
@@ -44,4 +48,8 @@ def deserialize_json(data: dict) -> UpdateMultiplexProgramRequest:
                 data["multiplexProgramSettings"]
             )
         )
+    if data.get("ProgramName") is not None:
+        out["program_name"] = data["ProgramName"]
+    else:
+        out["program_name"] = ""
     return out

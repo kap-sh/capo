@@ -110,6 +110,14 @@ def serialize_json(value: CreateAgentActionGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateAgentActionGroupRequest:
     out: CreateAgentActionGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentId") is not None:
+        out["agent_id"] = data["agentId"]
+    else:
+        out["agent_id"] = ""
+    if data.get("agentVersion") is not None:
+        out["agent_version"] = data["agentVersion"]
+    else:
+        out["agent_version"] = ""
     if data.get("actionGroupName") is not None:
         out["action_group_name"] = data["actionGroupName"]
     else:

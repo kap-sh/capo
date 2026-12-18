@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_lakeformation.types.start_query_planning_response.StartQueryPlanningResponse:
     out: capo_lakeformation.types.start_query_planning_response.StartQueryPlanningResponse = capo_lakeformation.types.start_query_planning_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_lakeformation.types.start_query_planning_response.StartQueryPlanningResponse:
     out: capo_lakeformation.types.start_query_planning_response.StartQueryPlanningResponse = capo_lakeformation.types.start_query_planning_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

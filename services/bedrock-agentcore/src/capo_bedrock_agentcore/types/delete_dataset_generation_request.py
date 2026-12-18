@@ -26,4 +26,12 @@ def serialize_json(value: DeleteDatasetGenerationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteDatasetGenerationRequest:
     out: DeleteDatasetGenerationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("datasetId") is not None:
+        out["dataset_id"] = data["datasetId"]
+    else:
+        out["dataset_id"] = ""
+    if data.get("generationId") is not None:
+        out["generation_id"] = data["generationId"]
+    else:
+        out["generation_id"] = ""
     return out

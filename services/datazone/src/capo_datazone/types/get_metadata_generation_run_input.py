@@ -29,4 +29,18 @@ def serialize_json(value: GetMetadataGenerationRunInput) -> dict:
 
 def deserialize_json(data: dict) -> GetMetadataGenerationRunInput:
     out: GetMetadataGenerationRunInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("type") is not None:
+        import capo_datazone.types.metadata_generation_run_type
+
+        out["type"] = capo_datazone.types.metadata_generation_run_type.deserialize_json(
+            data["type"]
+        )
     return out

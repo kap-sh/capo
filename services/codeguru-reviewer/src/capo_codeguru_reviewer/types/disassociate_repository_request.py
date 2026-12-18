@@ -21,4 +21,8 @@ def serialize_json(value: DisassociateRepositoryRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateRepositoryRequest:
     out: DisassociateRepositoryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AssociationArn") is not None:
+        out["association_arn"] = data["AssociationArn"]
+    else:
+        out["association_arn"] = ""
     return out

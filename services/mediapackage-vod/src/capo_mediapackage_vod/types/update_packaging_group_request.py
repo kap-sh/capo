@@ -39,4 +39,8 @@ def deserialize_json(data: dict) -> UpdatePackagingGroupRequest:
                 data["authorization"]
             )
         )
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     return out

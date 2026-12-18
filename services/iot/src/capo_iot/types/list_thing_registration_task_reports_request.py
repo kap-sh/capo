@@ -30,4 +30,22 @@ def serialize_json(value: ListThingRegistrationTaskReportsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListThingRegistrationTaskReportsRequest:
     out: ListThingRegistrationTaskReportsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("taskId") is not None:
+        out["task_id"] = data["taskId"]
+    else:
+        out["task_id"] = ""
+    if data.get("reportType") is not None:
+        import capo_iot.types.report_type
+
+        out["report_type"] = capo_iot.types.report_type.deserialize_json(
+            data["reportType"]
+        )
+    else:
+        import typing
+
+        out["report_type"] = typing.cast("capo_iot.types.report_type.ReportType", "")
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

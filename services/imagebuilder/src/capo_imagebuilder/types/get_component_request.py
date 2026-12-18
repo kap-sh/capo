@@ -21,4 +21,8 @@ def serialize_json(value: GetComponentRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetComponentRequest:
     out: GetComponentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("componentBuildVersionArn") is not None:
+        out["component_build_version_arn"] = data["componentBuildVersionArn"]
+    else:
+        out["component_build_version_arn"] = ""
     return out

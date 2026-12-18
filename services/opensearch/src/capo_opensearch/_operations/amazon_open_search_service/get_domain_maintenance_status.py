@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_opensearch.types.get_domain_maintenance_status_response.GetDomainMaintenanceStatusResponse:
     out: capo_opensearch.types.get_domain_maintenance_status_response.GetDomainMaintenanceStatusResponse = capo_opensearch.types.get_domain_maintenance_status_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_opensearch.types.get_domain_maintenance_status_response.GetDomainMaintenanceStatusResponse:
     out: capo_opensearch.types.get_domain_maintenance_status_response.GetDomainMaintenanceStatusResponse = capo_opensearch.types.get_domain_maintenance_status_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

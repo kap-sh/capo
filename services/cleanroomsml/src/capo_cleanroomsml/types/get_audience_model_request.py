@@ -21,4 +21,8 @@ def serialize_json(value: GetAudienceModelRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAudienceModelRequest:
     out: GetAudienceModelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("audienceModelArn") is not None:
+        out["audience_model_arn"] = data["audienceModelArn"]
+    else:
+        out["audience_model_arn"] = ""
     return out

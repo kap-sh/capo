@@ -26,4 +26,8 @@ def serialize_json(value: ListUserAccessLoggingSettingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListUserAccessLoggingSettingsRequest:
     out: ListUserAccessLoggingSettingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

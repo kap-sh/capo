@@ -24,4 +24,16 @@ def serialize_json(value: RemoveStreamGroupLocationsInput) -> dict:
 
 def deserialize_json(data: dict) -> RemoveStreamGroupLocationsInput:
     out: RemoveStreamGroupLocationsInput = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("Locations") is not None:
+        import capo_gameliftstreams.types.locations_list
+
+        out["locations"] = capo_gameliftstreams.types.locations_list.deserialize_json(
+            data["Locations"]
+        )
+    else:
+        out["locations"] = []
     return out

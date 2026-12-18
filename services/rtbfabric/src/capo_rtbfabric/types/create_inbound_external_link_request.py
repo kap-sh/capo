@@ -54,6 +54,10 @@ def deserialize_json(data: dict) -> CreateInboundExternalLinkRequest:
         out["client_token"] = data["clientToken"]
     else:
         out["client_token"] = ""
+    if data.get("gatewayId") is not None:
+        out["gateway_id"] = data["gatewayId"]
+    else:
+        out["gateway_id"] = ""
     if data.get("attributes") is not None:
         import capo_rtbfabric.types.link_attributes
 

@@ -149,6 +149,18 @@ def serialize_json(value: PutIntegrationRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutIntegrationRequest:
     out: PutIntegrationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
+    if data.get("resourceId") is not None:
+        out["resource_id"] = data["resourceId"]
+    else:
+        out["resource_id"] = ""
+    if data.get("requestHttpMethod") is not None:
+        out["http_method"] = data["requestHttpMethod"]
+    else:
+        out["http_method"] = ""
     if data.get("type") is not None:
         import capo_api_gateway.types.integration_type
 

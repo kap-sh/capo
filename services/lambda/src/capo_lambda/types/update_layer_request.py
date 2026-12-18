@@ -26,6 +26,10 @@ def serialize_json(value: UpdateLayerRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateLayerRequest:
     out: UpdateLayerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("LayerName") is not None:
+        out["layer_name"] = data["LayerName"]
+    else:
+        out["layer_name"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     return out

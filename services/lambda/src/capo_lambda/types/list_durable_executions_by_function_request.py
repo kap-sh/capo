@@ -52,4 +52,36 @@ def serialize_json(value: ListDurableExecutionsByFunctionRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDurableExecutionsByFunctionRequest:
     out: ListDurableExecutionsByFunctionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FunctionName") is not None:
+        out["function_name"] = data["FunctionName"]
+    else:
+        out["function_name"] = ""
+    if data.get("Qualifier") is not None:
+        out["qualifier"] = data["Qualifier"]
+    if data.get("DurableExecutionName") is not None:
+        out["durable_execution_name"] = data["DurableExecutionName"]
+    if data.get("Statuses") is not None:
+        import capo_lambda.types.execution_status_list
+
+        out["statuses"] = capo_lambda.types.execution_status_list.deserialize_json(
+            data["Statuses"]
+        )
+    if data.get("StartedAfter") is not None:
+        import capo_lambda.types.execution_timestamp
+
+        out["started_after"] = capo_lambda.types.execution_timestamp.deserialize_json(
+            data["StartedAfter"]
+        )
+    if data.get("StartedBefore") is not None:
+        import capo_lambda.types.execution_timestamp
+
+        out["started_before"] = capo_lambda.types.execution_timestamp.deserialize_json(
+            data["StartedBefore"]
+        )
+    if data.get("ReverseOrder") is not None:
+        out["reverse_order"] = data["ReverseOrder"]
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("MaxItems") is not None:
+        out["max_items"] = data["MaxItems"]
     return out

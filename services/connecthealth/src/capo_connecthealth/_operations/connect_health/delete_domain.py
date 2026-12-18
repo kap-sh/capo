@@ -43,7 +43,7 @@ def handle_response(
 ) -> capo_connecthealth.types.delete_domain_output.DeleteDomainOutput:
     out: capo_connecthealth.types.delete_domain_output.DeleteDomainOutput = (
         capo_connecthealth.types.delete_domain_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -54,7 +54,7 @@ async def async_handle_response(
 ) -> capo_connecthealth.types.delete_domain_output.DeleteDomainOutput:
     out: capo_connecthealth.types.delete_domain_output.DeleteDomainOutput = (
         capo_connecthealth.types.delete_domain_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

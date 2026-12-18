@@ -44,6 +44,10 @@ def serialize_json(value: CreateUploadJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateUploadJobRequest:
     out: CreateUploadJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("DisplayName") is not None:
         out["display_name"] = data["DisplayName"]
     else:

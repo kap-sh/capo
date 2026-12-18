@@ -29,4 +29,14 @@ def serialize_json(value: ListMigrationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListMigrationsRequest:
     out: ListMigrationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("status") is not None:
+        out["status"] = data["status"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

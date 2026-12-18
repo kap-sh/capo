@@ -21,4 +21,8 @@ def serialize_json(value: DisassociateDataProtectionSettingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateDataProtectionSettingsRequest:
     out: DisassociateDataProtectionSettingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("portalArn") is not None:
+        out["portal_arn"] = data["portalArn"]
+    else:
+        out["portal_arn"] = ""
     return out

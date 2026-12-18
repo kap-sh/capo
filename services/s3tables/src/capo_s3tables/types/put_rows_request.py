@@ -37,6 +37,12 @@ def serialize_json(value: PutRowsRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutRowsRequest:
     out: PutRowsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableARN") is not None:
+        out["table_arn"] = data["tableARN"]
+    else:
+        out["table_arn"] = ""
+    if data.get("channelId") is not None:
+        out["channel_id"] = data["channelId"]
     if data.get("payload") is not None:
         import capo_s3tables.types._prelude.blob
 

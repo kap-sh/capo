@@ -120,6 +120,10 @@ def serialize_json(value: CreateWebExperienceRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateWebExperienceRequest:
     out: CreateWebExperienceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("title") is not None:
         out["title"] = data["title"]
     if data.get("subtitle") is not None:

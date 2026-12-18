@@ -51,6 +51,10 @@ def serialize_json(value: ListFindingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListFindingsRequest:
     out: ListFindingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DetectorId") is not None:
+        out["detector_id"] = data["DetectorId"]
+    else:
+        out["detector_id"] = ""
     if data.get("findingCriteria") is not None:
         import capo_guardduty.types.finding_criteria
 

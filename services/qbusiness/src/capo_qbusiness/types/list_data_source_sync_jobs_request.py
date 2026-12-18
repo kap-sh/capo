@@ -45,4 +45,40 @@ def serialize_json(value: ListDataSourceSyncJobsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDataSourceSyncJobsRequest:
     out: ListDataSourceSyncJobsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("dataSourceId") is not None:
+        out["data_source_id"] = data["dataSourceId"]
+    else:
+        out["data_source_id"] = ""
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("indexId") is not None:
+        out["index_id"] = data["indexId"]
+    else:
+        out["index_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("startTime") is not None:
+        import capo_qbusiness.types.timestamp
+
+        out["start_time"] = capo_qbusiness.types.timestamp.deserialize_json(
+            data["startTime"]
+        )
+    if data.get("endTime") is not None:
+        import capo_qbusiness.types.timestamp
+
+        out["end_time"] = capo_qbusiness.types.timestamp.deserialize_json(
+            data["endTime"]
+        )
+    if data.get("statusFilter") is not None:
+        import capo_qbusiness.types.data_source_sync_job_status
+
+        out["status_filter"] = (
+            capo_qbusiness.types.data_source_sync_job_status.deserialize_json(
+                data["statusFilter"]
+            )
+        )
     return out

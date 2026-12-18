@@ -21,4 +21,8 @@ def serialize_json(value: DescribeCertificateRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeCertificateRequest:
     out: DescribeCertificateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("certificateId") is not None:
+        out["certificate_id"] = data["certificateId"]
+    else:
+        out["certificate_id"] = ""
     return out

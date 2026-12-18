@@ -29,6 +29,16 @@ def serialize_json(value: RevokeRestoreAccessBackupVaultInput) -> dict:
 
 def deserialize_json(data: dict) -> RevokeRestoreAccessBackupVaultInput:
     out: RevokeRestoreAccessBackupVaultInput = {}  # type: ignore[typeddict-item]
+    if data.get("BackupVaultName") is not None:
+        out["backup_vault_name"] = data["BackupVaultName"]
+    else:
+        out["backup_vault_name"] = ""
+    if data.get("RestoreAccessBackupVaultArn") is not None:
+        out["restore_access_backup_vault_arn"] = data["RestoreAccessBackupVaultArn"]
+    else:
+        out["restore_access_backup_vault_arn"] = ""
+    if data.get("RequesterComment") is not None:
+        out["requester_comment"] = data["RequesterComment"]
     return out
 
 

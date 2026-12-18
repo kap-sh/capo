@@ -50,6 +50,10 @@ def deserialize_json(data: dict) -> CreateMemberInput:
         out["invitation_id"] = data["InvitationId"]
     else:
         out["invitation_id"] = ""
+    if data.get("NetworkId") is not None:
+        out["network_id"] = data["NetworkId"]
+    else:
+        out["network_id"] = ""
     if data.get("MemberConfiguration") is not None:
         import capo_managedblockchain.types.member_configuration
 

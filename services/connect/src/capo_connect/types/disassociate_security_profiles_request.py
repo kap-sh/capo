@@ -41,6 +41,10 @@ def serialize_json(value: DisassociateSecurityProfilesRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateSecurityProfilesRequest:
     out: DisassociateSecurityProfilesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("SecurityProfiles") is not None:
         import capo_connect.types.security_profiles
 

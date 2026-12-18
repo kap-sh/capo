@@ -24,4 +24,12 @@ def serialize_json(value: GetApplicationVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetApplicationVersionRequest:
     out: GetApplicationVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("applicationVersion") is not None:
+        out["application_version"] = data["applicationVersion"]
+    else:
+        out["application_version"] = 0
     return out

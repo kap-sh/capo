@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_drs.types.export_source_network_cfn_template_response.ExportSourceNetworkCfnTemplateResponse:
     out: capo_drs.types.export_source_network_cfn_template_response.ExportSourceNetworkCfnTemplateResponse = capo_drs.types.export_source_network_cfn_template_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_drs.types.export_source_network_cfn_template_response.ExportSourceNetworkCfnTemplateResponse:
     out: capo_drs.types.export_source_network_cfn_template_response.ExportSourceNetworkCfnTemplateResponse = capo_drs.types.export_source_network_cfn_template_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

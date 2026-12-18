@@ -64,6 +64,22 @@ def serialize_json(value: SendDirectMessageRequest) -> dict:
 
 def deserialize_json(data: dict) -> SendDirectMessageRequest:
     out: SendDirectMessageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clientId") is not None:
+        out["client_id"] = data["clientId"]
+    else:
+        out["client_id"] = ""
+    if data.get("topic") is not None:
+        out["topic"] = data["topic"]
+    else:
+        out["topic"] = ""
+    if data.get("contentType") is not None:
+        out["content_type"] = data["contentType"]
+    if data.get("responseTopic") is not None:
+        out["response_topic"] = data["responseTopic"]
+    if data.get("confirmation") is not None:
+        out["confirmation"] = data["confirmation"]
+    if data.get("timeout") is not None:
+        out["timeout"] = data["timeout"]
     if data.get("payload") is not None:
         import capo_iot_data_plane.types.payload
 

@@ -23,4 +23,8 @@ def serialize_json(value: DeleteCrossAccountAuthorizationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteCrossAccountAuthorizationRequest:
     out: DeleteCrossAccountAuthorizationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CrossAccountAuthorization") is not None:
+        out["cross_account_authorization"] = data["CrossAccountAuthorization"]
+    else:
+        out["cross_account_authorization"] = ""
     return out

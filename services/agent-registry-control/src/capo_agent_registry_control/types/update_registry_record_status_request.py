@@ -41,6 +41,14 @@ def serialize_json(value: UpdateRegistryRecordStatusRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRegistryRecordStatusRequest:
     out: UpdateRegistryRecordStatusRequest = {}  # type: ignore[typeddict-item]
+    if data.get("registryId") is not None:
+        out["registry_id"] = data["registryId"]
+    else:
+        out["registry_id"] = ""
+    if data.get("recordId") is not None:
+        out["record_id"] = data["recordId"]
+    else:
+        out["record_id"] = ""
     if data.get("status") is not None:
         import capo_agent_registry_control.types.registry_record_status
 

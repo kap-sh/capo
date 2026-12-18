@@ -45,6 +45,12 @@ def serialize_json(value: CreateAccountCustomizationRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateAccountCustomizationRequest:
     out: CreateAccountCustomizationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("Namespace") is not None:
+        out["namespace"] = data["Namespace"]
     if data.get("AccountCustomization") is not None:
         import capo_quicksight.types.account_customization
 

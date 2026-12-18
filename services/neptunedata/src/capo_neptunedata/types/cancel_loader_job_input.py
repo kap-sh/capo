@@ -16,4 +16,8 @@ def serialize_json(value: CancelLoaderJobInput) -> dict:
 
 def deserialize_json(data: dict) -> CancelLoaderJobInput:
     out: CancelLoaderJobInput = {}  # type: ignore[typeddict-item]
+    if data.get("loadId") is not None:
+        out["load_id"] = data["loadId"]
+    else:
+        out["load_id"] = ""
     return out

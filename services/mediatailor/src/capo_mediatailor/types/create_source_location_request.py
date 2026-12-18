@@ -115,6 +115,10 @@ def deserialize_json(data: dict) -> CreateSourceLocationRequest:
                 data["SegmentDeliveryConfigurations"]
             )
         )
+    if data.get("SourceLocationName") is not None:
+        out["source_location_name"] = data["SourceLocationName"]
+    else:
+        out["source_location_name"] = ""
     if data.get("tags") is not None:
         import capo_mediatailor.types.__map_of__string
 

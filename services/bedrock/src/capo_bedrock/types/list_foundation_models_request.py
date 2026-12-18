@@ -37,4 +37,28 @@ def serialize_json(value: ListFoundationModelsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListFoundationModelsRequest:
     out: ListFoundationModelsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("byProvider") is not None:
+        out["by_provider"] = data["byProvider"]
+    if data.get("byCustomizationType") is not None:
+        import capo_bedrock.types.model_customization
+
+        out["by_customization_type"] = (
+            capo_bedrock.types.model_customization.deserialize_json(
+                data["byCustomizationType"]
+            )
+        )
+    if data.get("byOutputModality") is not None:
+        import capo_bedrock.types.model_modality
+
+        out["by_output_modality"] = capo_bedrock.types.model_modality.deserialize_json(
+            data["byOutputModality"]
+        )
+    if data.get("byInferenceType") is not None:
+        import capo_bedrock.types.inference_type
+
+        out["by_inference_type"] = capo_bedrock.types.inference_type.deserialize_json(
+            data["byInferenceType"]
+        )
+    if data.get("projectIdentifier") is not None:
+        out["project_identifier"] = data["projectIdentifier"]
     return out

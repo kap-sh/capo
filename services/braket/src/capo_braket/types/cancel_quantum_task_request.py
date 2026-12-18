@@ -25,6 +25,10 @@ def serialize_json(value: CancelQuantumTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> CancelQuantumTaskRequest:
     out: CancelQuantumTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("quantumTaskArn") is not None:
+        out["quantum_task_arn"] = data["quantumTaskArn"]
+    else:
+        out["quantum_task_arn"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     else:

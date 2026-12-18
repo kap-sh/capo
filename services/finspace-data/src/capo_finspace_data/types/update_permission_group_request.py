@@ -55,6 +55,10 @@ def serialize_json(value: UpdatePermissionGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdatePermissionGroupRequest:
     out: UpdatePermissionGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("permissionGroupId") is not None:
+        out["permission_group_id"] = data["permissionGroupId"]
+    else:
+        out["permission_group_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("description") is not None:

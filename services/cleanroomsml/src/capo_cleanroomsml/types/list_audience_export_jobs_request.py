@@ -29,4 +29,10 @@ def serialize_json(value: ListAudienceExportJobsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAudienceExportJobsRequest:
     out: ListAudienceExportJobsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("audienceGenerationJobArn") is not None:
+        out["audience_generation_job_arn"] = data["audienceGenerationJobArn"]
     return out

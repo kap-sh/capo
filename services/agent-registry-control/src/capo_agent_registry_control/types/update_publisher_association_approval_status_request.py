@@ -39,6 +39,10 @@ def serialize_json(value: UpdatePublisherAssociationApprovalStatusRequest) -> di
 
 def deserialize_json(data: dict) -> UpdatePublisherAssociationApprovalStatusRequest:
     out: UpdatePublisherAssociationApprovalStatusRequest = {}  # type: ignore[typeddict-item]
+    if data.get("recordArn") is not None:
+        out["record_arn"] = data["recordArn"]
+    else:
+        out["record_arn"] = ""
     if data.get("approvalStatus") is not None:
         import capo_agent_registry_control.types.association_approval_status
 

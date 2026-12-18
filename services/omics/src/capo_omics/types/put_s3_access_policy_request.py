@@ -25,6 +25,10 @@ def serialize_json(value: PutS3AccessPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutS3AccessPolicyRequest:
     out: PutS3AccessPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("s3AccessPointArn") is not None:
+        out["s3_access_point_arn"] = data["s3AccessPointArn"]
+    else:
+        out["s3_access_point_arn"] = ""
     if data.get("s3AccessPolicy") is not None:
         out["s3_access_policy"] = data["s3AccessPolicy"]
     else:

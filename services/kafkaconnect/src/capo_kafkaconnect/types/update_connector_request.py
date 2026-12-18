@@ -96,6 +96,14 @@ def deserialize_json(data: dict) -> UpdateConnectorRequest:
         )
     if data.get("skipHealthValidation") is not None:
         out["skip_health_validation"] = data["skipHealthValidation"]
+    if data.get("connectorArn") is not None:
+        out["connector_arn"] = data["connectorArn"]
+    else:
+        out["connector_arn"] = ""
+    if data.get("currentVersion") is not None:
+        out["current_version"] = data["currentVersion"]
+    else:
+        out["current_version"] = ""
     if data.get("plugins") is not None:
         import capo_kafkaconnect.types.__list_of_plugin_update
 

@@ -34,4 +34,16 @@ def serialize_json(value: DescribePackageVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribePackageVersionRequest:
     out: DescribePackageVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("OwnerAccount") is not None:
+        out["owner_account"] = data["OwnerAccount"]
+    if data.get("PackageId") is not None:
+        out["package_id"] = data["PackageId"]
+    else:
+        out["package_id"] = ""
+    if data.get("PackageVersion") is not None:
+        out["package_version"] = data["PackageVersion"]
+    else:
+        out["package_version"] = ""
+    if data.get("PatchVersion") is not None:
+        out["patch_version"] = data["PatchVersion"]
     return out

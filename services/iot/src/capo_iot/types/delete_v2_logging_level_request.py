@@ -24,4 +24,20 @@ def serialize_json(value: DeleteV2LoggingLevelRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteV2LoggingLevelRequest:
     out: DeleteV2LoggingLevelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("targetType") is not None:
+        import capo_iot.types.log_target_type
+
+        out["target_type"] = capo_iot.types.log_target_type.deserialize_json(
+            data["targetType"]
+        )
+    else:
+        import typing
+
+        out["target_type"] = typing.cast(
+            "capo_iot.types.log_target_type.LogTargetType", ""
+        )
+    if data.get("targetName") is not None:
+        out["target_name"] = data["targetName"]
+    else:
+        out["target_name"] = ""
     return out

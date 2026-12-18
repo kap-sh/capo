@@ -23,4 +23,8 @@ def serialize_json(value: GetImportedModelRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetImportedModelRequest:
     out: GetImportedModelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("modelIdentifier") is not None:
+        out["model_identifier"] = data["modelIdentifier"]
+    else:
+        out["model_identifier"] = ""
     return out

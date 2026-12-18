@@ -75,7 +75,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_partnercentral_selling.types.create_resource_snapshot_job_response.CreateResourceSnapshotJobResponse:
     out: capo_partnercentral_selling.types.create_resource_snapshot_job_response.CreateResourceSnapshotJobResponse = capo_partnercentral_selling.types.create_resource_snapshot_job_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -84,7 +84,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_partnercentral_selling.types.create_resource_snapshot_job_response.CreateResourceSnapshotJobResponse:
     out: capo_partnercentral_selling.types.create_resource_snapshot_job_response.CreateResourceSnapshotJobResponse = capo_partnercentral_selling.types.create_resource_snapshot_job_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

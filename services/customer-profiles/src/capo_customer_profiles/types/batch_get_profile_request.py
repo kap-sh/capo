@@ -33,6 +33,10 @@ def serialize_json(value: BatchGetProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchGetProfileRequest:
     out: BatchGetProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("ProfileIds") is not None:
         import capo_customer_profiles.types.batch_get_profile_id_list
 

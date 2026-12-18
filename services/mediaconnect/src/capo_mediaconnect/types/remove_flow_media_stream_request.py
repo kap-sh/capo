@@ -23,4 +23,12 @@ def serialize_json(value: RemoveFlowMediaStreamRequest) -> dict:
 
 def deserialize_json(data: dict) -> RemoveFlowMediaStreamRequest:
     out: RemoveFlowMediaStreamRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FlowArn") is not None:
+        out["flow_arn"] = data["FlowArn"]
+    else:
+        out["flow_arn"] = ""
+    if data.get("MediaStreamName") is not None:
+        out["media_stream_name"] = data["MediaStreamName"]
+    else:
+        out["media_stream_name"] = ""
     return out

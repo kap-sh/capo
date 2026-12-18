@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_glacier.types.list_parts_output.ListPartsOutput:
     out: capo_glacier.types.list_parts_output.ListPartsOutput = (
         capo_glacier.types.list_parts_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_glacier.types.list_parts_output.ListPartsOutput:
     out: capo_glacier.types.list_parts_output.ListPartsOutput = (
         capo_glacier.types.list_parts_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

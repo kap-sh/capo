@@ -103,6 +103,10 @@ def serialize_json(value: UpdateFunctionCodeRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateFunctionCodeRequest:
     out: UpdateFunctionCodeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FunctionName") is not None:
+        out["function_name"] = data["FunctionName"]
+    else:
+        out["function_name"] = ""
     if data.get("ZipFile") is not None:
         import capo_lambda.types.blob
 

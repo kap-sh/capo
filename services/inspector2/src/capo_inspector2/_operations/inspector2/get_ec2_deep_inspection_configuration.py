@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_inspector2.types.get_ec2_deep_inspection_configuration_response.GetEc2DeepInspectionConfigurationResponse:
     out: capo_inspector2.types.get_ec2_deep_inspection_configuration_response.GetEc2DeepInspectionConfigurationResponse = capo_inspector2.types.get_ec2_deep_inspection_configuration_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_inspector2.types.get_ec2_deep_inspection_configuration_response.GetEc2DeepInspectionConfigurationResponse:
     out: capo_inspector2.types.get_ec2_deep_inspection_configuration_response.GetEc2DeepInspectionConfigurationResponse = capo_inspector2.types.get_ec2_deep_inspection_configuration_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -33,6 +33,10 @@ def serialize_json(value: UpdateResourcePermissionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateResourcePermissionsRequest:
     out: UpdateResourcePermissionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
     if data.get("RoleType") is not None:
         import capo_quicksight.types.service_role_type
 

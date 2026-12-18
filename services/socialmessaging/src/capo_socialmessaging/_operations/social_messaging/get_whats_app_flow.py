@@ -82,7 +82,7 @@ def handle_response(
 ) -> capo_socialmessaging.types.get_whats_app_flow_output.GetWhatsAppFlowOutput:
     out: capo_socialmessaging.types.get_whats_app_flow_output.GetWhatsAppFlowOutput = (
         capo_socialmessaging.types.get_whats_app_flow_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -93,7 +93,7 @@ async def async_handle_response(
 ) -> capo_socialmessaging.types.get_whats_app_flow_output.GetWhatsAppFlowOutput:
     out: capo_socialmessaging.types.get_whats_app_flow_output.GetWhatsAppFlowOutput = (
         capo_socialmessaging.types.get_whats_app_flow_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

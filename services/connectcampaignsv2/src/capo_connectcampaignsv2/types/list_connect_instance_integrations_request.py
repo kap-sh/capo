@@ -24,4 +24,12 @@ def serialize_json(value: ListConnectInstanceIntegrationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListConnectInstanceIntegrationsRequest:
     out: ListConnectInstanceIntegrationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("connectInstanceId") is not None:
+        out["connect_instance_id"] = data["connectInstanceId"]
+    else:
+        out["connect_instance_id"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

@@ -26,4 +26,10 @@ def serialize_json(value: GetQuestionSetRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetQuestionSetRequest:
     out: GetQuestionSetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
+    if data.get("questionSetVersion") is not None:
+        out["question_set_version"] = data["questionSetVersion"]
     return out

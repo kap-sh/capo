@@ -79,7 +79,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_textract.types.get_lending_analysis_summary_response.GetLendingAnalysisSummaryResponse:
     out: capo_textract.types.get_lending_analysis_summary_response.GetLendingAnalysisSummaryResponse = capo_textract.types.get_lending_analysis_summary_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -88,7 +88,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_textract.types.get_lending_analysis_summary_response.GetLendingAnalysisSummaryResponse:
     out: capo_textract.types.get_lending_analysis_summary_response.GetLendingAnalysisSummaryResponse = capo_textract.types.get_lending_analysis_summary_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

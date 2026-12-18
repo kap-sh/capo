@@ -53,6 +53,10 @@ def serialize_json(value: UpdateWorkspaceConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateWorkspaceConfigurationRequest:
     out: UpdateWorkspaceConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("limitsPerLabelSet") is not None:

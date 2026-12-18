@@ -21,4 +21,8 @@ def serialize_json(value: DeleteBackupVaultAccessPolicyInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteBackupVaultAccessPolicyInput:
     out: DeleteBackupVaultAccessPolicyInput = {}  # type: ignore[typeddict-item]
+    if data.get("BackupVaultName") is not None:
+        out["backup_vault_name"] = data["BackupVaultName"]
+    else:
+        out["backup_vault_name"] = ""
     return out

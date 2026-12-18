@@ -41,6 +41,10 @@ def serialize_json(value: SendDataToWirelessDeviceRequest) -> dict:
 
 def deserialize_json(data: dict) -> SendDataToWirelessDeviceRequest:
     out: SendDataToWirelessDeviceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     if data.get("TransmitMode") is not None:
         out["transmit_mode"] = data["TransmitMode"]
     else:

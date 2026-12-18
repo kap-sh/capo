@@ -24,4 +24,12 @@ def serialize_json(value: DescribeAddonRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeAddonRequest:
     out: DescribeAddonRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clusterName") is not None:
+        out["cluster_name"] = data["clusterName"]
+    else:
+        out["cluster_name"] = ""
+    if data.get("addonName") is not None:
+        out["addon_name"] = data["addonName"]
+    else:
+        out["addon_name"] = ""
     return out

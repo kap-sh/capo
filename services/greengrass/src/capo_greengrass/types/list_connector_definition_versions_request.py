@@ -25,4 +25,12 @@ def serialize_json(value: ListConnectorDefinitionVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListConnectorDefinitionVersionsRequest:
     out: ListConnectorDefinitionVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ConnectorDefinitionId") is not None:
+        out["connector_definition_id"] = data["ConnectorDefinitionId"]
+    else:
+        out["connector_definition_id"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

@@ -23,4 +23,12 @@ def serialize_json(value: DeleteStageRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteStageRequest:
     out: DeleteStageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApiId") is not None:
+        out["api_id"] = data["ApiId"]
+    else:
+        out["api_id"] = ""
+    if data.get("StageName") is not None:
+        out["stage_name"] = data["StageName"]
+    else:
+        out["stage_name"] = ""
     return out

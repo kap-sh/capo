@@ -78,6 +78,10 @@ def serialize_json(value: UpdateServiceLevelObjectiveInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateServiceLevelObjectiveInput:
     out: UpdateServiceLevelObjectiveInput = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("SliConfig") is not None:

@@ -64,7 +64,7 @@ def handle_response(
     capo_amplify.types.create_backend_environment_result.CreateBackendEnvironmentResult
 ):
     out: capo_amplify.types.create_backend_environment_result.CreateBackendEnvironmentResult = capo_amplify.types.create_backend_environment_result.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     capo_amplify.types.create_backend_environment_result.CreateBackendEnvironmentResult
 ):
     out: capo_amplify.types.create_backend_environment_result.CreateBackendEnvironmentResult = capo_amplify.types.create_backend_environment_result.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_batch.types.create_job_queue_response.CreateJobQueueResponse:
     out: capo_batch.types.create_job_queue_response.CreateJobQueueResponse = (
         capo_batch.types.create_job_queue_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_batch.types.create_job_queue_response.CreateJobQueueResponse:
     out: capo_batch.types.create_job_queue_response.CreateJobQueueResponse = (
         capo_batch.types.create_job_queue_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -30,4 +30,14 @@ def serialize_json(value: ListAttachedPoliciesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAttachedPoliciesRequest:
     out: ListAttachedPoliciesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("target") is not None:
+        out["target"] = data["target"]
+    else:
+        out["target"] = ""
+    if data.get("recursive") is not None:
+        out["recursive"] = data["recursive"]
+    if data.get("marker") is not None:
+        out["marker"] = data["marker"]
+    if data.get("pageSize") is not None:
+        out["page_size"] = data["pageSize"]
     return out

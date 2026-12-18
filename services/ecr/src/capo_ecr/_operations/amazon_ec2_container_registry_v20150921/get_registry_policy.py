@@ -56,7 +56,7 @@ def handle_response(
 ) -> capo_ecr.types.get_registry_policy_response.GetRegistryPolicyResponse:
     out: capo_ecr.types.get_registry_policy_response.GetRegistryPolicyResponse = (
         capo_ecr.types.get_registry_policy_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -67,7 +67,7 @@ async def async_handle_response(
 ) -> capo_ecr.types.get_registry_policy_response.GetRegistryPolicyResponse:
     out: capo_ecr.types.get_registry_policy_response.GetRegistryPolicyResponse = (
         capo_ecr.types.get_registry_policy_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

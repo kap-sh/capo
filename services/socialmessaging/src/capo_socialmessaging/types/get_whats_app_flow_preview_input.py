@@ -26,4 +26,14 @@ def serialize_json(value: GetWhatsAppFlowPreviewInput) -> dict:
 
 def deserialize_json(data: dict) -> GetWhatsAppFlowPreviewInput:
     out: GetWhatsAppFlowPreviewInput = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
+    if data.get("flowId") is not None:
+        out["flow_id"] = data["flowId"]
+    else:
+        out["flow_id"] = ""
+    if data.get("invalidate") is not None:
+        out["invalidate"] = data["invalidate"]
     return out

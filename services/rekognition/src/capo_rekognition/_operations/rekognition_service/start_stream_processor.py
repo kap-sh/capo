@@ -74,7 +74,7 @@ def handle_response(
     capo_rekognition.types.start_stream_processor_response.StartStreamProcessorResponse
 ):
     out: capo_rekognition.types.start_stream_processor_response.StartStreamProcessorResponse = capo_rekognition.types.start_stream_processor_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -85,7 +85,7 @@ async def async_handle_response(
     capo_rekognition.types.start_stream_processor_response.StartStreamProcessorResponse
 ):
     out: capo_rekognition.types.start_stream_processor_response.StartStreamProcessorResponse = capo_rekognition.types.start_stream_processor_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

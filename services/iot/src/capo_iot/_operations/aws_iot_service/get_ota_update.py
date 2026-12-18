@@ -68,7 +68,7 @@ def handle_response(
 ) -> capo_iot.types.get_ota_update_response.GetOTAUpdateResponse:
     out: capo_iot.types.get_ota_update_response.GetOTAUpdateResponse = (
         capo_iot.types.get_ota_update_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -79,7 +79,7 @@ async def async_handle_response(
 ) -> capo_iot.types.get_ota_update_response.GetOTAUpdateResponse:
     out: capo_iot.types.get_ota_update_response.GetOTAUpdateResponse = (
         capo_iot.types.get_ota_update_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

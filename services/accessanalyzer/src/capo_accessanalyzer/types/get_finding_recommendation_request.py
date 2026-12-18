@@ -28,4 +28,16 @@ def serialize_json(value: GetFindingRecommendationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetFindingRecommendationRequest:
     out: GetFindingRecommendationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("analyzerArn") is not None:
+        out["analyzer_arn"] = data["analyzerArn"]
+    else:
+        out["analyzer_arn"] = ""
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

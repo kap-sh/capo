@@ -73,7 +73,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mediaconnect.types.register_source_endpoint_response.RegisterSourceEndpointResponse:
     out: capo_mediaconnect.types.register_source_endpoint_response.RegisterSourceEndpointResponse = capo_mediaconnect.types.register_source_endpoint_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -82,7 +82,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mediaconnect.types.register_source_endpoint_response.RegisterSourceEndpointResponse:
     out: capo_mediaconnect.types.register_source_endpoint_response.RegisterSourceEndpointResponse = capo_mediaconnect.types.register_source_endpoint_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

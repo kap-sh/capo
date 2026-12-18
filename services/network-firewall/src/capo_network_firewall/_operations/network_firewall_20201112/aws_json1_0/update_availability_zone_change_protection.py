@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_network_firewall.types.update_availability_zone_change_protection_response.UpdateAvailabilityZoneChangeProtectionResponse:
     out: capo_network_firewall.types.update_availability_zone_change_protection_response.UpdateAvailabilityZoneChangeProtectionResponse = capo_network_firewall.types.update_availability_zone_change_protection_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_network_firewall.types.update_availability_zone_change_protection_response.UpdateAvailabilityZoneChangeProtectionResponse:
     out: capo_network_firewall.types.update_availability_zone_change_protection_response.UpdateAvailabilityZoneChangeProtectionResponse = capo_network_firewall.types.update_availability_zone_change_protection_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

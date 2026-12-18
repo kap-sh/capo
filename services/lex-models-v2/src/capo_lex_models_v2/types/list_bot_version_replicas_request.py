@@ -47,6 +47,14 @@ def serialize_json(value: ListBotVersionReplicasRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListBotVersionReplicasRequest:
     out: ListBotVersionReplicasRequest = {}  # type: ignore[typeddict-item]
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
+    if data.get("replicaRegion") is not None:
+        out["replica_region"] = data["replicaRegion"]
+    else:
+        out["replica_region"] = ""
     if data.get("maxResults") is not None:
         out["max_results"] = data["maxResults"]
     if data.get("nextToken") is not None:

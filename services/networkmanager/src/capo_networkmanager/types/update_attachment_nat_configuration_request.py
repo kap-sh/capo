@@ -59,6 +59,10 @@ def serialize_json(value: UpdateAttachmentNatConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAttachmentNatConfigurationRequest:
     out: UpdateAttachmentNatConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AttachmentId") is not None:
+        out["attachment_id"] = data["AttachmentId"]
+    else:
+        out["attachment_id"] = ""
     if data.get("NatGatewaySupport") is not None:
         import capo_networkmanager.types.nat_gateway_support_value
 

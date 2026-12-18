@@ -76,6 +76,10 @@ def serialize_json(value: ListUsersIndexCapacityRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListUsersIndexCapacityRequest:
     out: ListUsersIndexCapacityRequest = {}  # type: ignore[typeddict-item]
+    if data.get("awsAccountId") is not None:
+        out["aws_account_id"] = data["awsAccountId"]
+    else:
+        out["aws_account_id"] = ""
     if data.get("namespace") is not None:
         out["namespace"] = data["namespace"]
     if data.get("filters") is not None:

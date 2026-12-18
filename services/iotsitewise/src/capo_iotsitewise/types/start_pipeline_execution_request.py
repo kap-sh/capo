@@ -75,6 +75,14 @@ def serialize_json(value: StartPipelineExecutionRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartPipelineExecutionRequest:
     out: StartPipelineExecutionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
+    if data.get("pipelineName") is not None:
+        out["pipeline_name"] = data["pipelineName"]
+    else:
+        out["pipeline_name"] = ""
     if data.get("executionEnvironmentVariableOverrides") is not None:
         import capo_iotsitewise.types.execution_environment_variables
 

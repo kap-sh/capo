@@ -27,4 +27,18 @@ def serialize_json(value: DeleteAttributeMappingRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteAttributeMappingRequest:
     out: DeleteAttributeMappingRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profileId") is not None:
+        out["profile_id"] = data["profileId"]
+    else:
+        out["profile_id"] = ""
+    if data.get("certificateField") is not None:
+        out["certificate_field"] = data["certificateField"]
+    else:
+        out["certificate_field"] = ""
+    if data.get("specifiers") is not None:
+        import capo_rolesanywhere.types.specifier_list
+
+        out["specifiers"] = capo_rolesanywhere.types.specifier_list.deserialize_json(
+            data["specifiers"]
+        )
     return out

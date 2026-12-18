@@ -42,6 +42,10 @@ def serialize_json(value: CreateThingRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateThingRequest:
     out: CreateThingRequest = {}  # type: ignore[typeddict-item]
+    if data.get("thingName") is not None:
+        out["thing_name"] = data["thingName"]
+    else:
+        out["thing_name"] = ""
     if data.get("thingTypeName") is not None:
         out["thing_type_name"] = data["thingTypeName"]
     if data.get("attributePayload") is not None:

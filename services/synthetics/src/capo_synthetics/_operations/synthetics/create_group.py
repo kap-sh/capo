@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_synthetics.types.create_group_response.CreateGroupResponse:
     out: capo_synthetics.types.create_group_response.CreateGroupResponse = (
         capo_synthetics.types.create_group_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_synthetics.types.create_group_response.CreateGroupResponse:
     out: capo_synthetics.types.create_group_response.CreateGroupResponse = (
         capo_synthetics.types.create_group_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

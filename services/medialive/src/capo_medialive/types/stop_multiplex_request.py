@@ -21,4 +21,8 @@ def serialize_json(value: StopMultiplexRequest) -> dict:
 
 def deserialize_json(data: dict) -> StopMultiplexRequest:
     out: StopMultiplexRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MultiplexId") is not None:
+        out["multiplex_id"] = data["MultiplexId"]
+    else:
+        out["multiplex_id"] = ""
     return out

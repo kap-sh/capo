@@ -70,7 +70,7 @@ def handle_response(
 ) -> capo_datazone.types.get_domain_unit_output.GetDomainUnitOutput:
     out: capo_datazone.types.get_domain_unit_output.GetDomainUnitOutput = (
         capo_datazone.types.get_domain_unit_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -81,7 +81,7 @@ async def async_handle_response(
 ) -> capo_datazone.types.get_domain_unit_output.GetDomainUnitOutput:
     out: capo_datazone.types.get_domain_unit_output.GetDomainUnitOutput = (
         capo_datazone.types.get_domain_unit_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

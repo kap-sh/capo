@@ -29,4 +29,18 @@ def serialize_json(value: GetResourcesRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetResourcesRequest:
     out: GetResourcesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
+    if data.get("position") is not None:
+        out["position"] = data["position"]
+    if data.get("limit") is not None:
+        out["limit"] = data["limit"]
+    if data.get("embed") is not None:
+        import capo_api_gateway.types.list_of_string
+
+        out["embed"] = capo_api_gateway.types.list_of_string.deserialize_json(
+            data["embed"]
+        )
     return out

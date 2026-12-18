@@ -41,4 +41,8 @@ def deserialize_json(data: dict) -> ListSharesRequest:
         import capo_omics.types.filter
 
         out["filter"] = capo_omics.types.filter.deserialize_json(data["filter"])
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

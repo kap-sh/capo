@@ -75,7 +75,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.update_workspaces_pool_result.UpdateWorkspacesPoolResult:
     out: capo_workspaces.types.update_workspaces_pool_result.UpdateWorkspacesPoolResult = capo_workspaces.types.update_workspaces_pool_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -84,7 +84,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.update_workspaces_pool_result.UpdateWorkspacesPoolResult:
     out: capo_workspaces.types.update_workspaces_pool_result.UpdateWorkspacesPoolResult = capo_workspaces.types.update_workspaces_pool_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

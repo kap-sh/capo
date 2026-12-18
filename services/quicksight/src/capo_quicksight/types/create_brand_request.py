@@ -44,6 +44,14 @@ def serialize_json(value: CreateBrandRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateBrandRequest:
     out: CreateBrandRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("BrandId") is not None:
+        out["brand_id"] = data["BrandId"]
+    else:
+        out["brand_id"] = ""
     if data.get("BrandDefinition") is not None:
         import capo_quicksight.types.brand_definition
 

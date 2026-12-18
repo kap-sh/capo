@@ -39,6 +39,14 @@ def serialize_json(value: UpdateBacklogTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateBacklogTaskRequest:
     out: UpdateBacklogTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
+    if data.get("taskId") is not None:
+        out["task_id"] = data["taskId"]
+    else:
+        out["task_id"] = ""
     if data.get("taskStatus") is not None:
         import capo_devops_agent.types.task_status
 

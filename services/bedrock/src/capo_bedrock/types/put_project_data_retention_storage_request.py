@@ -47,6 +47,25 @@ def serialize_json(value: PutProjectDataRetentionStorageRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutProjectDataRetentionStorageRequest:
     out: PutProjectDataRetentionStorageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("projectIdentifier") is not None:
+        out["project_identifier"] = data["projectIdentifier"]
+    else:
+        out["project_identifier"] = ""
+    if data.get("modelProvider") is not None:
+        import capo_bedrock.types.data_retention_storage_model_provider
+
+        out["model_provider"] = (
+            capo_bedrock.types.data_retention_storage_model_provider.deserialize_json(
+                data["modelProvider"]
+            )
+        )
+    else:
+        import typing
+
+        out["model_provider"] = typing.cast(
+            "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
+            "",
+        )
     if data.get("storageDestination") is not None:
         import capo_bedrock.types.data_retention_storage_destination
 

@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_redshift_data.types.list_tables_response.ListTablesResponse:
     out: capo_redshift_data.types.list_tables_response.ListTablesResponse = (
         capo_redshift_data.types.list_tables_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> capo_redshift_data.types.list_tables_response.ListTablesResponse:
     out: capo_redshift_data.types.list_tables_response.ListTablesResponse = (
         capo_redshift_data.types.list_tables_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

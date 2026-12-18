@@ -27,4 +27,12 @@ def serialize_json(value: DeleteKeyRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteKeyRequest:
     out: DeleteKeyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("KvsARN") is not None:
+        out["kvs_arn"] = data["KvsARN"]
+    else:
+        out["kvs_arn"] = ""
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
+    else:
+        out["key"] = ""
     return out

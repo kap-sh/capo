@@ -32,6 +32,10 @@ def serialize_json(value: BatchDisassociateProjectAssetsRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchDisassociateProjectAssetsRequest:
     out: BatchDisassociateProjectAssetsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("projectId") is not None:
+        out["project_id"] = data["projectId"]
+    else:
+        out["project_id"] = ""
     if data.get("assetIds") is not None:
         import capo_iotsitewise.types.i_ds
 

@@ -38,6 +38,14 @@ def serialize_json(value: UpdateQueueOutboundEmailConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateQueueOutboundEmailConfigRequest:
     out: UpdateQueueOutboundEmailConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("QueueId") is not None:
+        out["queue_id"] = data["QueueId"]
+    else:
+        out["queue_id"] = ""
     if data.get("OutboundEmailConfig") is not None:
         import capo_connect.types.outbound_email_config
 

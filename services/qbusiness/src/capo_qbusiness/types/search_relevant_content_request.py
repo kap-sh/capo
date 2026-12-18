@@ -53,6 +53,10 @@ def serialize_json(value: SearchRelevantContentRequest) -> dict:
 
 def deserialize_json(data: dict) -> SearchRelevantContentRequest:
     out: SearchRelevantContentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("queryText") is not None:
         out["query_text"] = data["queryText"]
     else:

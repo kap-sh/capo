@@ -29,4 +29,20 @@ def serialize_json(value: ListPartsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListPartsInput:
     out: ListPartsInput = {}  # type: ignore[typeddict-item]
+    if data.get("accountId") is not None:
+        out["account_id"] = data["accountId"]
+    else:
+        out["account_id"] = ""
+    if data.get("vaultName") is not None:
+        out["vault_name"] = data["vaultName"]
+    else:
+        out["vault_name"] = ""
+    if data.get("uploadId") is not None:
+        out["upload_id"] = data["uploadId"]
+    else:
+        out["upload_id"] = ""
+    if data.get("marker") is not None:
+        out["marker"] = data["marker"]
+    if data.get("limit") is not None:
+        out["limit"] = data["limit"]
     return out

@@ -50,6 +50,14 @@ def serialize_json(value: UpdateFlowRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateFlowRequest:
     out: UpdateFlowRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("FlowId") is not None:
+        out["flow_id"] = data["FlowId"]
+    else:
+        out["flow_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Description") is not None:

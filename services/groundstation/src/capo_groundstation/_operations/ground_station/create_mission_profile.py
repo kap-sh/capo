@@ -53,7 +53,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_groundstation.types.mission_profile_id_response.MissionProfileIdResponse:
     out: capo_groundstation.types.mission_profile_id_response.MissionProfileIdResponse = capo_groundstation.types.mission_profile_id_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_groundstation.types.mission_profile_id_response.MissionProfileIdResponse:
     out: capo_groundstation.types.mission_profile_id_response.MissionProfileIdResponse = capo_groundstation.types.mission_profile_id_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

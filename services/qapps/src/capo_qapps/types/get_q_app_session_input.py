@@ -24,4 +24,8 @@ def serialize_json(value: GetQAppSessionInput) -> dict:
 
 def deserialize_json(data: dict) -> GetQAppSessionInput:
     out: GetQAppSessionInput = {}  # type: ignore[typeddict-item]
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
+    else:
+        out["session_id"] = ""
     return out

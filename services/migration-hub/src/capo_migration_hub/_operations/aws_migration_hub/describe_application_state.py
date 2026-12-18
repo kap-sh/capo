@@ -77,7 +77,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_migration_hub.types.describe_application_state_result.DescribeApplicationStateResult:
     out: capo_migration_hub.types.describe_application_state_result.DescribeApplicationStateResult = capo_migration_hub.types.describe_application_state_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -86,7 +86,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_migration_hub.types.describe_application_state_result.DescribeApplicationStateResult:
     out: capo_migration_hub.types.describe_application_state_result.DescribeApplicationStateResult = capo_migration_hub.types.describe_application_state_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

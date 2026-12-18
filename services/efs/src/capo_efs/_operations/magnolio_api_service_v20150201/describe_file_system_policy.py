@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_efs.types.file_system_policy_description.FileSystemPolicyDescription:
     out: capo_efs.types.file_system_policy_description.FileSystemPolicyDescription = (
         capo_efs.types.file_system_policy_description.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_efs.types.file_system_policy_description.FileSystemPolicyDescription:
     out: capo_efs.types.file_system_policy_description.FileSystemPolicyDescription = (
         capo_efs.types.file_system_policy_description.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

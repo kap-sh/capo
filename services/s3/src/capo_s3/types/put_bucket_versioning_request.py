@@ -47,6 +47,11 @@ def serialize_xml(value: PutBucketVersioningRequest, parent: Element, tag: str) 
 
 def deserialize_xml(el: Element) -> PutBucketVersioningRequest:
     out: PutBucketVersioningRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     child_versioning_configuration = el.find("VersioningConfiguration")
     if child_versioning_configuration is not None:
         import capo_s3.types.versioning_configuration

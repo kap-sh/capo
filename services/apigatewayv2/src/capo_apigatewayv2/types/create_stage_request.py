@@ -116,6 +116,10 @@ def deserialize_json(data: dict) -> CreateStageRequest:
                 data["accessLogSettings"]
             )
         )
+    if data.get("ApiId") is not None:
+        out["api_id"] = data["ApiId"]
+    else:
+        out["api_id"] = ""
     if data.get("autoDeploy") is not None:
         out["auto_deploy"] = data["autoDeploy"]
     if data.get("clientCertificateId") is not None:

@@ -36,4 +36,26 @@ def serialize_json(value: GetRecordRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRecordRequest:
     out: GetRecordRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FeatureGroupName") is not None:
+        out["feature_group_name"] = data["FeatureGroupName"]
+    else:
+        out["feature_group_name"] = ""
+    if data.get("RecordIdentifierValueAsString") is not None:
+        out["record_identifier_value_as_string"] = data["RecordIdentifierValueAsString"]
+    if data.get("FeatureNames") is not None:
+        import capo_sagemaker_featurestore_runtime.types.feature_names
+
+        out["feature_names"] = (
+            capo_sagemaker_featurestore_runtime.types.feature_names.deserialize_json(
+                data["FeatureNames"]
+            )
+        )
+    if data.get("ExpirationTimeResponse") is not None:
+        import capo_sagemaker_featurestore_runtime.types.expiration_time_response
+
+        out["expiration_time_response"] = (
+            capo_sagemaker_featurestore_runtime.types.expiration_time_response.deserialize_json(
+                data["ExpirationTimeResponse"]
+            )
+        )
     return out

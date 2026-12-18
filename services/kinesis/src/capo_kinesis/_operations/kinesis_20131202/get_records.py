@@ -103,7 +103,7 @@ def handle_response(
 ) -> capo_kinesis.types.get_records_output.GetRecordsOutput:
     out: capo_kinesis.types.get_records_output.GetRecordsOutput = (
         capo_kinesis.types.get_records_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -114,7 +114,7 @@ async def async_handle_response(
 ) -> capo_kinesis.types.get_records_output.GetRecordsOutput:
     out: capo_kinesis.types.get_records_output.GetRecordsOutput = (
         capo_kinesis.types.get_records_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

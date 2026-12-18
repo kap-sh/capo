@@ -65,6 +65,18 @@ def serialize_json(value: UpdateReviewTemplateAnswerInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateReviewTemplateAnswerInput:
     out: UpdateReviewTemplateAnswerInput = {}  # type: ignore[typeddict-item]
+    if data.get("TemplateArn") is not None:
+        out["template_arn"] = data["TemplateArn"]
+    else:
+        out["template_arn"] = ""
+    if data.get("LensAlias") is not None:
+        out["lens_alias"] = data["LensAlias"]
+    else:
+        out["lens_alias"] = ""
+    if data.get("QuestionId") is not None:
+        out["question_id"] = data["QuestionId"]
+    else:
+        out["question_id"] = ""
     if data.get("SelectedChoices") is not None:
         import capo_wellarchitected.types.selected_choices
 

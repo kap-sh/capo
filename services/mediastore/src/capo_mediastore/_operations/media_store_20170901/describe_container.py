@@ -47,7 +47,7 @@ def handle_response(
 ) -> capo_mediastore.types.describe_container_output.DescribeContainerOutput:
     out: capo_mediastore.types.describe_container_output.DescribeContainerOutput = (
         capo_mediastore.types.describe_container_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -58,7 +58,7 @@ async def async_handle_response(
 ) -> capo_mediastore.types.describe_container_output.DescribeContainerOutput:
     out: capo_mediastore.types.describe_container_output.DescribeContainerOutput = (
         capo_mediastore.types.describe_container_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

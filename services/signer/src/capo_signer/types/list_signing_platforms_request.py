@@ -30,4 +30,14 @@ def serialize_json(value: ListSigningPlatformsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSigningPlatformsRequest:
     out: ListSigningPlatformsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("category") is not None:
+        out["category"] = data["category"]
+    if data.get("partner") is not None:
+        out["partner"] = data["partner"]
+    if data.get("target") is not None:
+        out["target"] = data["target"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

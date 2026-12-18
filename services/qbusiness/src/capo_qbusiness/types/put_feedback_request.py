@@ -52,6 +52,20 @@ def serialize_json(value: PutFeedbackRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutFeedbackRequest:
     out: PutFeedbackRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("userId") is not None:
+        out["user_id"] = data["userId"]
+    if data.get("conversationId") is not None:
+        out["conversation_id"] = data["conversationId"]
+    else:
+        out["conversation_id"] = ""
+    if data.get("messageId") is not None:
+        out["message_id"] = data["messageId"]
+    else:
+        out["message_id"] = ""
     if data.get("messageCopiedAt") is not None:
         import capo_qbusiness.types.timestamp
 

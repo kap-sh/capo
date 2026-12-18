@@ -34,6 +34,14 @@ def serialize_json(value: UpdateQuickConnectConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateQuickConnectConfigRequest:
     out: UpdateQuickConnectConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("QuickConnectId") is not None:
+        out["quick_connect_id"] = data["QuickConnectId"]
+    else:
+        out["quick_connect_id"] = ""
     if data.get("QuickConnectConfig") is not None:
         import capo_connect.types.quick_connect_config
 

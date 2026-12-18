@@ -32,6 +32,18 @@ def serialize_json(value: DeleteLabelsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteLabelsRequest:
     out: DeleteLabelsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceId") is not None:
+        out["resource_id"] = data["ResourceId"]
+    else:
+        out["resource_id"] = ""
+    if data.get("Labels") is not None:
+        import capo_workdocs.types.shared_labels
+
+        out["labels"] = capo_workdocs.types.shared_labels.deserialize_json(
+            data["Labels"]
+        )
+    if data.get("DeleteAll") is not None:
+        out["delete_all"] = data["DeleteAll"]
     return out
 
 

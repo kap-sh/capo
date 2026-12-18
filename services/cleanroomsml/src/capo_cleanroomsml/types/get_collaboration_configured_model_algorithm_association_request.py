@@ -30,4 +30,14 @@ def deserialize_json(
     data: dict,
 ) -> GetCollaborationConfiguredModelAlgorithmAssociationRequest:
     out: GetCollaborationConfiguredModelAlgorithmAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("configuredModelAlgorithmAssociationArn") is not None:
+        out["configured_model_algorithm_association_arn"] = data[
+            "configuredModelAlgorithmAssociationArn"
+        ]
+    else:
+        out["configured_model_algorithm_association_arn"] = ""
+    if data.get("collaborationIdentifier") is not None:
+        out["collaboration_identifier"] = data["collaborationIdentifier"]
+    else:
+        out["collaboration_identifier"] = ""
     return out

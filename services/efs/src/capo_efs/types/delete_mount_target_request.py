@@ -21,4 +21,8 @@ def serialize_json(value: DeleteMountTargetRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteMountTargetRequest:
     out: DeleteMountTargetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MountTargetId") is not None:
+        out["mount_target_id"] = data["MountTargetId"]
+    else:
+        out["mount_target_id"] = ""
     return out

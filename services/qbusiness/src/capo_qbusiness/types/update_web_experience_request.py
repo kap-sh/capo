@@ -124,6 +124,14 @@ def serialize_json(value: UpdateWebExperienceRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateWebExperienceRequest:
     out: UpdateWebExperienceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("webExperienceId") is not None:
+        out["web_experience_id"] = data["webExperienceId"]
+    else:
+        out["web_experience_id"] = ""
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
     if data.get("authenticationConfiguration") is not None:

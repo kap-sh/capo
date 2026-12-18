@@ -64,7 +64,7 @@ def handle_response(
 ) -> capo_codebuild.types.create_project_output.CreateProjectOutput:
     out: capo_codebuild.types.create_project_output.CreateProjectOutput = (
         capo_codebuild.types.create_project_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -75,7 +75,7 @@ async def async_handle_response(
 ) -> capo_codebuild.types.create_project_output.CreateProjectOutput:
     out: capo_codebuild.types.create_project_output.CreateProjectOutput = (
         capo_codebuild.types.create_project_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

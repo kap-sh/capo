@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_amplifygen3.types.put_identity_provider_config_response.PutIdentityProviderConfigResponse:
     out: capo_amplifygen3.types.put_identity_provider_config_response.PutIdentityProviderConfigResponse = capo_amplifygen3.types.put_identity_provider_config_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_amplifygen3.types.put_identity_provider_config_response.PutIdentityProviderConfigResponse:
     out: capo_amplifygen3.types.put_identity_provider_config_response.PutIdentityProviderConfigResponse = capo_amplifygen3.types.put_identity_provider_config_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

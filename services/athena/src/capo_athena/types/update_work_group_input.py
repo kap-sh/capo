@@ -48,6 +48,10 @@ def serialize_json(value: UpdateWorkGroupInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateWorkGroupInput:
     out: UpdateWorkGroupInput = {}  # type: ignore[typeddict-item]
+    if data.get("WorkGroup") is not None:
+        out["work_group"] = data["WorkGroup"]
+    else:
+        out["work_group"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("ConfigurationUpdates") is not None:

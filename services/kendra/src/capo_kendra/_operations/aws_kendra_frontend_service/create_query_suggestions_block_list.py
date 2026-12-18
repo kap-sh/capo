@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_kendra.types.create_query_suggestions_block_list_response.CreateQuerySuggestionsBlockListResponse:
     out: capo_kendra.types.create_query_suggestions_block_list_response.CreateQuerySuggestionsBlockListResponse = capo_kendra.types.create_query_suggestions_block_list_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -81,7 +81,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kendra.types.create_query_suggestions_block_list_response.CreateQuerySuggestionsBlockListResponse:
     out: capo_kendra.types.create_query_suggestions_block_list_response.CreateQuerySuggestionsBlockListResponse = capo_kendra.types.create_query_suggestions_block_list_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

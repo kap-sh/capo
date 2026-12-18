@@ -26,4 +26,14 @@ def serialize_json(value: DeleteVirtualNodeInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteVirtualNodeInput:
     out: DeleteVirtualNodeInput = {}  # type: ignore[typeddict-item]
+    if data.get("virtualNodeName") is not None:
+        out["virtual_node_name"] = data["virtualNodeName"]
+    else:
+        out["virtual_node_name"] = ""
+    if data.get("meshName") is not None:
+        out["mesh_name"] = data["meshName"]
+    else:
+        out["mesh_name"] = ""
+    if data.get("meshOwner") is not None:
+        out["mesh_owner"] = data["meshOwner"]
     return out

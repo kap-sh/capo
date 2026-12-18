@@ -60,7 +60,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_support_app.types.register_slack_workspace_for_organization_result.RegisterSlackWorkspaceForOrganizationResult:
     out: capo_support_app.types.register_slack_workspace_for_organization_result.RegisterSlackWorkspaceForOrganizationResult = capo_support_app.types.register_slack_workspace_for_organization_result.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -69,7 +69,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_support_app.types.register_slack_workspace_for_organization_result.RegisterSlackWorkspaceForOrganizationResult:
     out: capo_support_app.types.register_slack_workspace_for_organization_result.RegisterSlackWorkspaceForOrganizationResult = capo_support_app.types.register_slack_workspace_for_organization_result.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

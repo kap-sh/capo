@@ -61,6 +61,10 @@ def serialize_json(value: StartQueryWorkloadInsightsTopContributorsDataInput) ->
 
 def deserialize_json(data: dict) -> StartQueryWorkloadInsightsTopContributorsDataInput:
     out: StartQueryWorkloadInsightsTopContributorsDataInput = {}  # type: ignore[typeddict-item]
+    if data.get("scopeId") is not None:
+        out["scope_id"] = data["scopeId"]
+    else:
+        out["scope_id"] = ""
     if data.get("startTime") is not None:
         import datetime
 

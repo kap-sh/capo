@@ -42,4 +42,36 @@ def serialize_json(value: ListNotebooksInput) -> dict:
 
 def deserialize_json(data: dict) -> ListNotebooksInput:
     out: ListNotebooksInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("owningProjectIdentifier") is not None:
+        out["owning_project_identifier"] = data["owningProjectIdentifier"]
+    else:
+        out["owning_project_identifier"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("sortOrder") is not None:
+        import capo_datazone.types.sort_order
+
+        out["sort_order"] = capo_datazone.types.sort_order.deserialize_json(
+            data["sortOrder"]
+        )
+    if data.get("sortBy") is not None:
+        import capo_datazone.types.sort_key
+
+        out["sort_by"] = capo_datazone.types.sort_key.deserialize_json(data["sortBy"])
+    if data.get("status") is not None:
+        import capo_datazone.types.notebook_status
+
+        out["status"] = capo_datazone.types.notebook_status.deserialize_json(
+            data["status"]
+        )
+    if data.get("type") is not None:
+        import capo_datazone.types.notebook_type
+
+        out["type"] = capo_datazone.types.notebook_type.deserialize_json(data["type"])
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

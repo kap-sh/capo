@@ -32,6 +32,14 @@ def serialize_json(value: UpdateRoutingProfileConcurrencyRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRoutingProfileConcurrencyRequest:
     out: UpdateRoutingProfileConcurrencyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("RoutingProfileId") is not None:
+        out["routing_profile_id"] = data["RoutingProfileId"]
+    else:
+        out["routing_profile_id"] = ""
     if data.get("MediaConcurrencies") is not None:
         import capo_connect.types.media_concurrencies
 

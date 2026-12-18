@@ -67,6 +67,14 @@ def serialize_json(value: UpdatePluginRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdatePluginRequest:
     out: UpdatePluginRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("pluginId") is not None:
+        out["plugin_id"] = data["pluginId"]
+    else:
+        out["plugin_id"] = ""
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
     if data.get("state") is not None:

@@ -26,4 +26,10 @@ def serialize_xml(value: ListTrafficPoliciesRequest, parent: Element, tag: str) 
 
 def deserialize_xml(el: Element) -> ListTrafficPoliciesRequest:
     out: ListTrafficPoliciesRequest = {}  # type: ignore[typeddict-item]
+    child_traffic_policy_id_marker = el.find("TrafficPolicyIdMarker")
+    if child_traffic_policy_id_marker is not None:
+        out["traffic_policy_id_marker"] = str(child_traffic_policy_id_marker.text or "")
+    child_max_items = el.find("MaxItems")
+    if child_max_items is not None:
+        out["max_items"] = int(child_max_items.text or "")
     return out

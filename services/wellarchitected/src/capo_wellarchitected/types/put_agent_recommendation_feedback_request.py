@@ -51,6 +51,10 @@ def serialize_json(value: PutAgentRecommendationFeedbackRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutAgentRecommendationFeedbackRequest:
     out: PutAgentRecommendationFeedbackRequest = {}  # type: ignore[typeddict-item]
+    if data.get("recommendationArn") is not None:
+        out["recommendation_arn"] = data["recommendationArn"]
+    else:
+        out["recommendation_arn"] = ""
     if data.get("type") is not None:
         import capo_wellarchitected.types.recommendation_feedback_type
 

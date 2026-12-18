@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3tables.types.get_table_bucket_storage_class_response.GetTableBucketStorageClassResponse:
     out: capo_s3tables.types.get_table_bucket_storage_class_response.GetTableBucketStorageClassResponse = capo_s3tables.types.get_table_bucket_storage_class_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -76,7 +76,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3tables.types.get_table_bucket_storage_class_response.GetTableBucketStorageClassResponse:
     out: capo_s3tables.types.get_table_bucket_storage_class_response.GetTableBucketStorageClassResponse = capo_s3tables.types.get_table_bucket_storage_class_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

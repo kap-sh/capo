@@ -64,7 +64,7 @@ def handle_response(
     capo_iot_wireless.types.create_service_profile_response.CreateServiceProfileResponse
 ):
     out: capo_iot_wireless.types.create_service_profile_response.CreateServiceProfileResponse = capo_iot_wireless.types.create_service_profile_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     capo_iot_wireless.types.create_service_profile_response.CreateServiceProfileResponse
 ):
     out: capo_iot_wireless.types.create_service_profile_response.CreateServiceProfileResponse = capo_iot_wireless.types.create_service_profile_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -69,7 +69,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_kendra.types.update_featured_results_set_response.UpdateFeaturedResultsSetResponse:
     out: capo_kendra.types.update_featured_results_set_response.UpdateFeaturedResultsSetResponse = capo_kendra.types.update_featured_results_set_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -78,7 +78,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kendra.types.update_featured_results_set_response.UpdateFeaturedResultsSetResponse:
     out: capo_kendra.types.update_featured_results_set_response.UpdateFeaturedResultsSetResponse = capo_kendra.types.update_featured_results_set_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

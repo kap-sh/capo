@@ -42,7 +42,7 @@ def handle_response(
 ) -> capo_greengrass.types.reset_deployments_response.ResetDeploymentsResponse:
     out: capo_greengrass.types.reset_deployments_response.ResetDeploymentsResponse = (
         capo_greengrass.types.reset_deployments_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -53,7 +53,7 @@ async def async_handle_response(
 ) -> capo_greengrass.types.reset_deployments_response.ResetDeploymentsResponse:
     out: capo_greengrass.types.reset_deployments_response.ResetDeploymentsResponse = (
         capo_greengrass.types.reset_deployments_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -38,4 +38,34 @@ def serialize_json(value: ListFindingsReportsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListFindingsReportsRequest:
     out: ListFindingsReportsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profilingGroupName") is not None:
+        out["profiling_group_name"] = data["profilingGroupName"]
+    else:
+        out["profiling_group_name"] = ""
+    if data.get("startTime") is not None:
+        import capo_codeguruprofiler.types.timestamp
+
+        out["start_time"] = capo_codeguruprofiler.types.timestamp.deserialize_json(
+            data["startTime"]
+        )
+    else:
+        import datetime
+
+        out["start_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("endTime") is not None:
+        import capo_codeguruprofiler.types.timestamp
+
+        out["end_time"] = capo_codeguruprofiler.types.timestamp.deserialize_json(
+            data["endTime"]
+        )
+    else:
+        import datetime
+
+        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("dailyReportsOnly") is not None:
+        out["daily_reports_only"] = data["dailyReportsOnly"]
     return out

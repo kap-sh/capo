@@ -59,7 +59,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_location.types.list_device_positions_response.ListDevicePositionsResponse:
     out: capo_location.types.list_device_positions_response.ListDevicePositionsResponse = capo_location.types.list_device_positions_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -68,7 +68,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_location.types.list_device_positions_response.ListDevicePositionsResponse:
     out: capo_location.types.list_device_positions_response.ListDevicePositionsResponse = capo_location.types.list_device_positions_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

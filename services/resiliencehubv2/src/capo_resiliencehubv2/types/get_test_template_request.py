@@ -21,4 +21,8 @@ def serialize_json(value: GetTestTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetTestTemplateRequest:
     out: GetTestTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("testTemplateArn") is not None:
+        out["test_template_arn"] = data["testTemplateArn"]
+    else:
+        out["test_template_arn"] = ""
     return out

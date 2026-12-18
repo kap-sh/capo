@@ -124,6 +124,22 @@ def deserialize_json(data: dict) -> CreateSlotRequest:
                 data["obfuscationSetting"]
             )
         )
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
+    if data.get("botVersion") is not None:
+        out["bot_version"] = data["botVersion"]
+    else:
+        out["bot_version"] = ""
+    if data.get("localeId") is not None:
+        out["locale_id"] = data["localeId"]
+    else:
+        out["locale_id"] = ""
+    if data.get("intentId") is not None:
+        out["intent_id"] = data["intentId"]
+    else:
+        out["intent_id"] = ""
     if data.get("multipleValuesSetting") is not None:
         import capo_lex_models_v2.types.multiple_values_setting
 

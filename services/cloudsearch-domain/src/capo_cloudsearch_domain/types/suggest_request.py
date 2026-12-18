@@ -27,4 +27,14 @@ def serialize_json(value: SuggestRequest) -> dict:
 
 def deserialize_json(data: dict) -> SuggestRequest:
     out: SuggestRequest = {}  # type: ignore[typeddict-item]
+    if data.get("query") is not None:
+        out["query"] = data["query"]
+    else:
+        out["query"] = ""
+    if data.get("suggester") is not None:
+        out["suggester"] = data["suggester"]
+    else:
+        out["suggester"] = ""
+    if data.get("size") is not None:
+        out["size"] = data["size"]
     return out

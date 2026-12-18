@@ -21,4 +21,8 @@ def serialize_json(value: DeleteIdentityProviderRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteIdentityProviderRequest:
     out: DeleteIdentityProviderRequest = {}  # type: ignore[typeddict-item]
+    if data.get("identityProviderArn") is not None:
+        out["identity_provider_arn"] = data["identityProviderArn"]
+    else:
+        out["identity_provider_arn"] = ""
     return out

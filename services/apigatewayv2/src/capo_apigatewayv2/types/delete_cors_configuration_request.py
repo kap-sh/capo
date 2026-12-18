@@ -21,4 +21,8 @@ def serialize_json(value: DeleteCorsConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteCorsConfigurationRequest:
     out: DeleteCorsConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApiId") is not None:
+        out["api_id"] = data["ApiId"]
+    else:
+        out["api_id"] = ""
     return out

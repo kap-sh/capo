@@ -71,6 +71,10 @@ def deserialize_json(data: dict) -> StartDICOMImportJobRequest:
         out["client_token"] = data["clientToken"]
     else:
         out["client_token"] = ""
+    if data.get("datastoreId") is not None:
+        out["datastore_id"] = data["datastoreId"]
+    else:
+        out["datastore_id"] = ""
     if data.get("inputS3Uri") is not None:
         out["input_s3_uri"] = data["inputS3Uri"]
     else:

@@ -24,4 +24,12 @@ def serialize_json(value: GetFunctionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetFunctionRequest:
     out: GetFunctionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("apiId") is not None:
+        out["api_id"] = data["apiId"]
+    else:
+        out["api_id"] = ""
+    if data.get("functionId") is not None:
+        out["function_id"] = data["functionId"]
+    else:
+        out["function_id"] = ""
     return out

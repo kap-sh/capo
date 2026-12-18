@@ -21,4 +21,8 @@ def serialize_json(value: GetDirectoryRegistrationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDirectoryRegistrationRequest:
     out: GetDirectoryRegistrationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DirectoryRegistrationArn") is not None:
+        out["directory_registration_arn"] = data["DirectoryRegistrationArn"]
+    else:
+        out["directory_registration_arn"] = ""
     return out

@@ -40,6 +40,11 @@ def serialize_xml(value: TestFunctionRequest, parent: Element, tag: str) -> None
 
 def deserialize_xml(el: Element) -> TestFunctionRequest:
     out: TestFunctionRequest = {}  # type: ignore[typeddict-item]
+    child_name = el.find("Name")
+    if child_name is not None:
+        out["name"] = str(child_name.text or "")
+    else:
+        out["name"] = ""
     child_stage = el.find("Stage")
     if child_stage is not None:
         import capo_cloudfront.types.function_stage

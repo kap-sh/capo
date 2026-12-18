@@ -23,4 +23,8 @@ def serialize_json(value: GetTieringConfigurationInput) -> dict:
 
 def deserialize_json(data: dict) -> GetTieringConfigurationInput:
     out: GetTieringConfigurationInput = {}  # type: ignore[typeddict-item]
+    if data.get("TieringConfigurationName") is not None:
+        out["tiering_configuration_name"] = data["TieringConfigurationName"]
+    else:
+        out["tiering_configuration_name"] = ""
     return out

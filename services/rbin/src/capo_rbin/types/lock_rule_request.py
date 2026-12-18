@@ -31,6 +31,10 @@ def serialize_json(value: LockRuleRequest) -> dict:
 
 def deserialize_json(data: dict) -> LockRuleRequest:
     out: LockRuleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("LockConfiguration") is not None:
         import capo_rbin.types.lock_configuration
 

@@ -21,4 +21,8 @@ def serialize_json(value: GetAccessPointRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAccessPointRequest:
     out: GetAccessPointRequest = {}  # type: ignore[typeddict-item]
+    if data.get("accessPointId") is not None:
+        out["access_point_id"] = data["accessPointId"]
+    else:
+        out["access_point_id"] = ""
     return out

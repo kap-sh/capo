@@ -40,4 +40,48 @@ def serialize_json(value: GetMetricUsageRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetMetricUsageRequest:
     out: GetMetricUsageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
+    if data.get("userId") is not None:
+        out["user_id"] = data["userId"]
+    else:
+        out["user_id"] = ""
+    if data.get("startedAt") is not None:
+        import capo_appmonetization.types.timestamp
+
+        out["started_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+            data["startedAt"]
+        )
+    else:
+        import datetime
+
+        out["started_at"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("endedAt") is not None:
+        import capo_appmonetization.types.timestamp
+
+        out["ended_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+            data["endedAt"]
+        )
+    else:
+        import datetime
+
+        out["ended_at"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("scope") is not None:
+        import capo_appmonetization.types.request_scope
+
+        out["scope"] = capo_appmonetization.types.request_scope.deserialize_json(
+            data["scope"]
+        )
+    else:
+        import typing
+
+        out["scope"] = typing.cast(
+            "capo_appmonetization.types.request_scope.RequestScope", ""
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

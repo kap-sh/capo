@@ -29,4 +29,18 @@ def serialize_json(value: GetReadSetRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetReadSetRequest:
     out: GetReadSetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
+    if data.get("sequenceStoreId") is not None:
+        out["sequence_store_id"] = data["sequenceStoreId"]
+    else:
+        out["sequence_store_id"] = ""
+    if data.get("file") is not None:
+        out["file"] = data["file"]
+    if data.get("partNumber") is not None:
+        out["part_number"] = data["partNumber"]
+    else:
+        out["part_number"] = 0
     return out

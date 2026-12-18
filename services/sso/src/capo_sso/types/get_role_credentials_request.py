@@ -27,6 +27,14 @@ def serialize_json(value: GetRoleCredentialsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRoleCredentialsRequest:
     out: GetRoleCredentialsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("roleName") is not None:
+        out["role_name"] = data["roleName"]
+    else:
+        out["role_name"] = ""
+    if data.get("accountId") is not None:
+        out["account_id"] = data["accountId"]
+    else:
+        out["account_id"] = ""
     return out
 
 

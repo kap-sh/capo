@@ -55,6 +55,14 @@ def deserialize_json(data: dict) -> CreateSchemaRequest:
         out["content"] = data["Content"]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
+    if data.get("RegistryName") is not None:
+        out["registry_name"] = data["RegistryName"]
+    else:
+        out["registry_name"] = ""
+    if data.get("SchemaName") is not None:
+        out["schema_name"] = data["SchemaName"]
+    else:
+        out["schema_name"] = ""
     if data.get("tags") is not None:
         import capo_schemas.types.tags
 

@@ -46,6 +46,10 @@ def serialize_json(value: UpdateCollaborationInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCollaborationInput:
     out: UpdateCollaborationInput = {}  # type: ignore[typeddict-item]
+    if data.get("collaborationIdentifier") is not None:
+        out["collaboration_identifier"] = data["collaborationIdentifier"]
+    else:
+        out["collaboration_identifier"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("description") is not None:

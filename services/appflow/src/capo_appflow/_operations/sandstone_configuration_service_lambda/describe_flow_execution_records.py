@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appflow.types.describe_flow_execution_records_response.DescribeFlowExecutionRecordsResponse:
     out: capo_appflow.types.describe_flow_execution_records_response.DescribeFlowExecutionRecordsResponse = capo_appflow.types.describe_flow_execution_records_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appflow.types.describe_flow_execution_records_response.DescribeFlowExecutionRecordsResponse:
     out: capo_appflow.types.describe_flow_execution_records_response.DescribeFlowExecutionRecordsResponse = capo_appflow.types.describe_flow_execution_records_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

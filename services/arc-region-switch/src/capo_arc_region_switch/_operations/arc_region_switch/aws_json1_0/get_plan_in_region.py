@@ -49,7 +49,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_arc_region_switch.types.get_plan_in_region_response.GetPlanInRegionResponse:
     out: capo_arc_region_switch.types.get_plan_in_region_response.GetPlanInRegionResponse = capo_arc_region_switch.types.get_plan_in_region_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -58,7 +58,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_arc_region_switch.types.get_plan_in_region_response.GetPlanInRegionResponse:
     out: capo_arc_region_switch.types.get_plan_in_region_response.GetPlanInRegionResponse = capo_arc_region_switch.types.get_plan_in_region_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

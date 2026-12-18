@@ -37,6 +37,10 @@ def serialize_json(value: PutFeedbackRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutFeedbackRequest:
     out: PutFeedbackRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
     if data.get("targetId") is not None:
         out["target_id"] = data["targetId"]
     else:

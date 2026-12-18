@@ -133,6 +133,10 @@ def serialize_json(value: GetNetworkRoutesRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetNetworkRoutesRequest:
     out: GetNetworkRoutesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GlobalNetworkId") is not None:
+        out["global_network_id"] = data["GlobalNetworkId"]
+    else:
+        out["global_network_id"] = ""
     if data.get("RouteTableIdentifier") is not None:
         import capo_networkmanager.types.route_table_identifier
 

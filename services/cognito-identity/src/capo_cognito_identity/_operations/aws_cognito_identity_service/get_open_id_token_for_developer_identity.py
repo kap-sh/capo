@@ -75,7 +75,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cognito_identity.types.get_open_id_token_for_developer_identity_response.GetOpenIdTokenForDeveloperIdentityResponse:
     out: capo_cognito_identity.types.get_open_id_token_for_developer_identity_response.GetOpenIdTokenForDeveloperIdentityResponse = capo_cognito_identity.types.get_open_id_token_for_developer_identity_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -84,7 +84,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cognito_identity.types.get_open_id_token_for_developer_identity_response.GetOpenIdTokenForDeveloperIdentityResponse:
     out: capo_cognito_identity.types.get_open_id_token_for_developer_identity_response.GetOpenIdTokenForDeveloperIdentityResponse = capo_cognito_identity.types.get_open_id_token_for_developer_identity_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

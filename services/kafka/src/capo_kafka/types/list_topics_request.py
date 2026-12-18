@@ -28,4 +28,14 @@ def serialize_json(value: ListTopicsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTopicsRequest:
     out: ListTopicsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ClusterArn") is not None:
+        out["cluster_arn"] = data["ClusterArn"]
+    else:
+        out["cluster_arn"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("TopicNameFilter") is not None:
+        out["topic_name_filter"] = data["TopicNameFilter"]
     return out

@@ -23,4 +23,12 @@ def serialize_json(value: DescribeMultiplexProgramRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeMultiplexProgramRequest:
     out: DescribeMultiplexProgramRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MultiplexId") is not None:
+        out["multiplex_id"] = data["MultiplexId"]
+    else:
+        out["multiplex_id"] = ""
+    if data.get("ProgramName") is not None:
+        out["program_name"] = data["ProgramName"]
+    else:
+        out["program_name"] = ""
     return out

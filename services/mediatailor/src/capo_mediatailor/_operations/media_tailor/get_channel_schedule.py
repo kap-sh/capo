@@ -37,7 +37,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mediatailor.types.get_channel_schedule_response.GetChannelScheduleResponse:
     out: capo_mediatailor.types.get_channel_schedule_response.GetChannelScheduleResponse = capo_mediatailor.types.get_channel_schedule_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -46,7 +46,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mediatailor.types.get_channel_schedule_response.GetChannelScheduleResponse:
     out: capo_mediatailor.types.get_channel_schedule_response.GetChannelScheduleResponse = capo_mediatailor.types.get_channel_schedule_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

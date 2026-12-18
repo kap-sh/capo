@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_athena.types.create_presigned_notebook_url_response.CreatePresignedNotebookUrlResponse:
     out: capo_athena.types.create_presigned_notebook_url_response.CreatePresignedNotebookUrlResponse = capo_athena.types.create_presigned_notebook_url_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_athena.types.create_presigned_notebook_url_response.CreatePresignedNotebookUrlResponse:
     out: capo_athena.types.create_presigned_notebook_url_response.CreatePresignedNotebookUrlResponse = capo_athena.types.create_presigned_notebook_url_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

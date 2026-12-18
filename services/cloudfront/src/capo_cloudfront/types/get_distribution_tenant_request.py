@@ -24,4 +24,9 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> GetDistributionTenantRequest:
     out: GetDistributionTenantRequest = {}  # type: ignore[typeddict-item]
+    child_identifier = el.find("Identifier")
+    if child_identifier is not None:
+        out["identifier"] = str(child_identifier.text or "")
+    else:
+        out["identifier"] = ""
     return out

@@ -48,6 +48,10 @@ def serialize_json(value: UpdateMediaInsightsPipelineConfigurationRequest) -> di
 
 def deserialize_json(data: dict) -> UpdateMediaInsightsPipelineConfigurationRequest:
     out: UpdateMediaInsightsPipelineConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("ResourceAccessRoleArn") is not None:
         out["resource_access_role_arn"] = data["ResourceAccessRoleArn"]
     else:

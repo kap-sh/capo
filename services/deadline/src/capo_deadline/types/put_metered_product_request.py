@@ -24,4 +24,12 @@ def serialize_json(value: PutMeteredProductRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutMeteredProductRequest:
     out: PutMeteredProductRequest = {}  # type: ignore[typeddict-item]
+    if data.get("licenseEndpointId") is not None:
+        out["license_endpoint_id"] = data["licenseEndpointId"]
+    else:
+        out["license_endpoint_id"] = ""
+    if data.get("productId") is not None:
+        out["product_id"] = data["productId"]
+    else:
+        out["product_id"] = ""
     return out

@@ -40,4 +40,32 @@ def serialize_json(value: ListJobRunsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListJobRunsRequest:
     out: ListJobRunsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("virtualClusterId") is not None:
+        out["virtual_cluster_id"] = data["virtualClusterId"]
+    else:
+        out["virtual_cluster_id"] = ""
+    if data.get("createdBefore") is not None:
+        import capo_emr_containers.types.date
+
+        out["created_before"] = capo_emr_containers.types.date.deserialize_json(
+            data["createdBefore"]
+        )
+    if data.get("createdAfter") is not None:
+        import capo_emr_containers.types.date
+
+        out["created_after"] = capo_emr_containers.types.date.deserialize_json(
+            data["createdAfter"]
+        )
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    if data.get("states") is not None:
+        import capo_emr_containers.types.job_run_states
+
+        out["states"] = capo_emr_containers.types.job_run_states.deserialize_json(
+            data["states"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

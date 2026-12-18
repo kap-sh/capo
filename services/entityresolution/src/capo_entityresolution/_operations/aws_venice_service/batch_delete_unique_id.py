@@ -61,7 +61,7 @@ def handle_response(
     capo_entityresolution.types.batch_delete_unique_id_output.BatchDeleteUniqueIdOutput
 ):
     out: capo_entityresolution.types.batch_delete_unique_id_output.BatchDeleteUniqueIdOutput = capo_entityresolution.types.batch_delete_unique_id_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -72,7 +72,7 @@ async def async_handle_response(
     capo_entityresolution.types.batch_delete_unique_id_output.BatchDeleteUniqueIdOutput
 ):
     out: capo_entityresolution.types.batch_delete_unique_id_output.BatchDeleteUniqueIdOutput = capo_entityresolution.types.batch_delete_unique_id_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

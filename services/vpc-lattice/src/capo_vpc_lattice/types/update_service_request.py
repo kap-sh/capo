@@ -40,6 +40,10 @@ def serialize_json(value: UpdateServiceRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateServiceRequest:
     out: UpdateServiceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("serviceIdentifier") is not None:
+        out["service_identifier"] = data["serviceIdentifier"]
+    else:
+        out["service_identifier"] = ""
     if data.get("certificateArn") is not None:
         out["certificate_arn"] = data["certificateArn"]
     if data.get("authType") is not None:

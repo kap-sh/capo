@@ -30,4 +30,18 @@ def serialize_json(value: ListNetworkScopePrincipalsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListNetworkScopePrincipalsRequest:
     out: ListNetworkScopePrincipalsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("NetworkScopeId") is not None:
+        out["network_scope_id"] = data["NetworkScopeId"]
+    else:
+        out["network_scope_id"] = ""
+    if data.get("Principals") is not None:
+        import capo_networkmanager.types.principal_list
+
+        out["principals"] = capo_networkmanager.types.principal_list.deserialize_json(
+            data["Principals"]
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

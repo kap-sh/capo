@@ -31,4 +31,12 @@ def serialize_json(value: ListScopeSnapshotsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListScopeSnapshotsInput:
     out: ListScopeSnapshotsInput = {}  # type: ignore[typeddict-item]
+    if data.get("scopeIdentifier") is not None:
+        out["scope_identifier"] = data["scopeIdentifier"]
+    else:
+        out["scope_identifier"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

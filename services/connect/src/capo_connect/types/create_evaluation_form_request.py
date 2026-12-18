@@ -129,6 +129,10 @@ def serialize_json(value: CreateEvaluationFormRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateEvaluationFormRequest:
     out: CreateEvaluationFormRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("Title") is not None:
         out["title"] = data["Title"]
     else:

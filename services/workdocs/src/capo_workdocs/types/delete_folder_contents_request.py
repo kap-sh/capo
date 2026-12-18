@@ -26,6 +26,10 @@ def serialize_json(value: DeleteFolderContentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteFolderContentsRequest:
     out: DeleteFolderContentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FolderId") is not None:
+        out["folder_id"] = data["FolderId"]
+    else:
+        out["folder_id"] = ""
     return out
 
 

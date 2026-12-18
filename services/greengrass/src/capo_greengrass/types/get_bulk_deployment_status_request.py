@@ -21,4 +21,8 @@ def serialize_json(value: GetBulkDeploymentStatusRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetBulkDeploymentStatusRequest:
     out: GetBulkDeploymentStatusRequest = {}  # type: ignore[typeddict-item]
+    if data.get("BulkDeploymentId") is not None:
+        out["bulk_deployment_id"] = data["BulkDeploymentId"]
+    else:
+        out["bulk_deployment_id"] = ""
     return out

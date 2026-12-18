@@ -35,4 +35,32 @@ def serialize_json(value: ListFailureModeFindingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListFailureModeFindingsRequest:
     out: ListFailureModeFindingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("serviceArn") is not None:
+        out["service_arn"] = data["serviceArn"]
+    else:
+        out["service_arn"] = ""
+    if data.get("severity") is not None:
+        import capo_resiliencehubv2.types.finding_severity
+
+        out["severity"] = capo_resiliencehubv2.types.finding_severity.deserialize_json(
+            data["severity"]
+        )
+    if data.get("failureCategory") is not None:
+        import capo_resiliencehubv2.types.failure_category
+
+        out["failure_category"] = (
+            capo_resiliencehubv2.types.failure_category.deserialize_json(
+                data["failureCategory"]
+            )
+        )
+    if data.get("status") is not None:
+        import capo_resiliencehubv2.types.finding_status
+
+        out["status"] = capo_resiliencehubv2.types.finding_status.deserialize_json(
+            data["status"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

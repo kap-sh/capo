@@ -46,6 +46,10 @@ def serialize_json(value: AssociateServiceInput) -> dict:
 
 def deserialize_json(data: dict) -> AssociateServiceInput:
     out: AssociateServiceInput = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
     if data.get("serviceId") is not None:
         out["service_id"] = data["serviceId"]
     else:

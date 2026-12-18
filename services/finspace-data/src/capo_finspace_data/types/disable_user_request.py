@@ -26,6 +26,10 @@ def serialize_json(value: DisableUserRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisableUserRequest:
     out: DisableUserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("userId") is not None:
+        out["user_id"] = data["userId"]
+    else:
+        out["user_id"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     return out

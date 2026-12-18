@@ -78,6 +78,10 @@ def serialize_json(value: UpdateProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateProfileRequest:
     out: UpdateProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profileId") is not None:
+        out["profile_id"] = data["profileId"]
+    else:
+        out["profile_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("sessionPolicy") is not None:

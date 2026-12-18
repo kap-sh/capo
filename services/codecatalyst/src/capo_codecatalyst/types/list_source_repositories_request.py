@@ -31,6 +31,14 @@ def serialize_json(value: ListSourceRepositoriesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSourceRepositoriesRequest:
     out: ListSourceRepositoriesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("spaceName") is not None:
+        out["space_name"] = data["spaceName"]
+    else:
+        out["space_name"] = ""
+    if data.get("projectName") is not None:
+        out["project_name"] = data["projectName"]
+    else:
+        out["project_name"] = ""
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("maxResults") is not None:

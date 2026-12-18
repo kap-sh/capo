@@ -29,4 +29,12 @@ def serialize_json(value: DeleteConnectionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteConnectionRequest:
     out: DeleteConnectionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clientId") is not None:
+        out["client_id"] = data["clientId"]
+    else:
+        out["client_id"] = ""
+    if data.get("cleanSession") is not None:
+        out["clean_session"] = data["cleanSession"]
+    if data.get("preventWillMessage") is not None:
+        out["prevent_will_message"] = data["preventWillMessage"]
     return out

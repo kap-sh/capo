@@ -22,4 +22,12 @@ def serialize_json(value: DeleteCampaignCommunicationTimeRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteCampaignCommunicationTimeRequest:
     out: DeleteCampaignCommunicationTimeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
+    if data.get("config") is not None:
+        out["config"] = data["config"]
+    else:
+        out["config"] = ""
     return out

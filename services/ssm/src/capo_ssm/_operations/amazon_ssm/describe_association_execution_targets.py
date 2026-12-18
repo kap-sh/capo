@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.describe_association_execution_targets_result.DescribeAssociationExecutionTargetsResult:
     out: capo_ssm.types.describe_association_execution_targets_result.DescribeAssociationExecutionTargetsResult = capo_ssm.types.describe_association_execution_targets_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.describe_association_execution_targets_result.DescribeAssociationExecutionTargetsResult:
     out: capo_ssm.types.describe_association_execution_targets_result.DescribeAssociationExecutionTargetsResult = capo_ssm.types.describe_association_execution_targets_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

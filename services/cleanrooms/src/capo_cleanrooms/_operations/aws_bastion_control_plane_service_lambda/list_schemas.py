@@ -64,7 +64,7 @@ def handle_response(
 ) -> capo_cleanrooms.types.list_schemas_output.ListSchemasOutput:
     out: capo_cleanrooms.types.list_schemas_output.ListSchemasOutput = (
         capo_cleanrooms.types.list_schemas_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -75,7 +75,7 @@ async def async_handle_response(
 ) -> capo_cleanrooms.types.list_schemas_output.ListSchemasOutput:
     out: capo_cleanrooms.types.list_schemas_output.ListSchemasOutput = (
         capo_cleanrooms.types.list_schemas_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

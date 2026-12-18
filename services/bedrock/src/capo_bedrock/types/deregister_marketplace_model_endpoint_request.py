@@ -21,4 +21,8 @@ def serialize_json(value: DeregisterMarketplaceModelEndpointRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeregisterMarketplaceModelEndpointRequest:
     out: DeregisterMarketplaceModelEndpointRequest = {}  # type: ignore[typeddict-item]
+    if data.get("endpointArn") is not None:
+        out["endpoint_arn"] = data["endpointArn"]
+    else:
+        out["endpoint_arn"] = ""
     return out

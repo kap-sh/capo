@@ -77,7 +77,7 @@ def handle_response(
     capo_waf_regional.types.delete_rate_based_rule_response.DeleteRateBasedRuleResponse
 ):
     out: capo_waf_regional.types.delete_rate_based_rule_response.DeleteRateBasedRuleResponse = capo_waf_regional.types.delete_rate_based_rule_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -88,7 +88,7 @@ async def async_handle_response(
     capo_waf_regional.types.delete_rate_based_rule_response.DeleteRateBasedRuleResponse
 ):
     out: capo_waf_regional.types.delete_rate_based_rule_response.DeleteRateBasedRuleResponse = capo_waf_regional.types.delete_rate_based_rule_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

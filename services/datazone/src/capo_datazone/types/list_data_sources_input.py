@@ -42,6 +42,32 @@ def serialize_json(value: ListDataSourcesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListDataSourcesInput:
     out: ListDataSourcesInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("projectIdentifier") is not None:
+        out["project_identifier"] = data["projectIdentifier"]
+    else:
+        out["project_identifier"] = ""
+    if data.get("environmentIdentifier") is not None:
+        out["environment_identifier"] = data["environmentIdentifier"]
+    if data.get("connectionIdentifier") is not None:
+        out["connection_identifier"] = data["connectionIdentifier"]
+    if data.get("type") is not None:
+        out["type"] = data["type"]
+    if data.get("status") is not None:
+        import capo_datazone.types.data_source_status
+
+        out["status"] = capo_datazone.types.data_source_status.deserialize_json(
+            data["status"]
+        )
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out
 
 

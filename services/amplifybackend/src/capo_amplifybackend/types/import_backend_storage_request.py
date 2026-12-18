@@ -36,6 +36,14 @@ def serialize_json(value: ImportBackendStorageRequest) -> dict:
 
 def deserialize_json(data: dict) -> ImportBackendStorageRequest:
     out: ImportBackendStorageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppId") is not None:
+        out["app_id"] = data["AppId"]
+    else:
+        out["app_id"] = ""
+    if data.get("BackendEnvironmentName") is not None:
+        out["backend_environment_name"] = data["BackendEnvironmentName"]
+    else:
+        out["backend_environment_name"] = ""
     if data.get("bucketName") is not None:
         out["bucket_name"] = data["bucketName"]
     if data.get("serviceName") is not None:

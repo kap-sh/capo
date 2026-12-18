@@ -73,7 +73,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_output.InvokeInferenceRouterAsyncOutput:
     out: capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_output.InvokeInferenceRouterAsyncOutput = capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     if "X-Amzn-SageMaker-OutputLocation" in response.headers:
         out["output_location"] = response.headers["X-Amzn-SageMaker-OutputLocation"]
@@ -86,7 +86,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_output.InvokeInferenceRouterAsyncOutput:
     out: capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_output.InvokeInferenceRouterAsyncOutput = capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     if "X-Amzn-SageMaker-OutputLocation" in response.headers:
         out["output_location"] = response.headers["X-Amzn-SageMaker-OutputLocation"]

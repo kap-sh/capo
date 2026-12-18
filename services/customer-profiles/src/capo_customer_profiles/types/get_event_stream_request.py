@@ -23,4 +23,12 @@ def serialize_json(value: GetEventStreamRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetEventStreamRequest:
     out: GetEventStreamRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("EventStreamName") is not None:
+        out["event_stream_name"] = data["EventStreamName"]
+    else:
+        out["event_stream_name"] = ""
     return out

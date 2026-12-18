@@ -43,6 +43,10 @@ def serialize_json(value: ListDevicePositionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDevicePositionsRequest:
     out: ListDevicePositionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TrackerName") is not None:
+        out["tracker_name"] = data["TrackerName"]
+    else:
+        out["tracker_name"] = ""
     if data.get("MaxResults") is not None:
         out["max_results"] = data["MaxResults"]
     if data.get("NextToken") is not None:

@@ -39,6 +39,14 @@ def serialize_json(value: UpdateAppAuthorizationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAppAuthorizationRequest:
     out: UpdateAppAuthorizationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appBundleIdentifier") is not None:
+        out["app_bundle_identifier"] = data["appBundleIdentifier"]
+    else:
+        out["app_bundle_identifier"] = ""
+    if data.get("appAuthorizationIdentifier") is not None:
+        out["app_authorization_identifier"] = data["appAuthorizationIdentifier"]
+    else:
+        out["app_authorization_identifier"] = ""
     if data.get("credential") is not None:
         import capo_appfabric.types.credential
 

@@ -31,6 +31,10 @@ def serialize_json(value: UpdateAccountSettingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAccountSettingsRequest:
     out: UpdateAccountSettingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
     if data.get("AccountSettings") is not None:
         import capo_chime.types.account_settings
 

@@ -24,4 +24,10 @@ def serialize_json(value: GetManagedNotificationEventRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetManagedNotificationEventRequest:
     out: GetManagedNotificationEventRequest = {}  # type: ignore[typeddict-item]
+    if data.get("arn") is not None:
+        out["arn"] = data["arn"]
+    else:
+        out["arn"] = ""
+    if data.get("locale") is not None:
+        out["locale"] = data["locale"]
     return out

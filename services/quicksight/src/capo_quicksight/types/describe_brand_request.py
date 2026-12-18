@@ -30,4 +30,14 @@ def serialize_json(value: DescribeBrandRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeBrandRequest:
     out: DescribeBrandRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("BrandId") is not None:
+        out["brand_id"] = data["BrandId"]
+    else:
+        out["brand_id"] = ""
+    if data.get("VersionId") is not None:
+        out["version_id"] = data["VersionId"]
     return out

@@ -46,7 +46,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workmail.types.list_access_control_rules_response.ListAccessControlRulesResponse:
     out: capo_workmail.types.list_access_control_rules_response.ListAccessControlRulesResponse = capo_workmail.types.list_access_control_rules_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -55,7 +55,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workmail.types.list_access_control_rules_response.ListAccessControlRulesResponse:
     out: capo_workmail.types.list_access_control_rules_response.ListAccessControlRulesResponse = capo_workmail.types.list_access_control_rules_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

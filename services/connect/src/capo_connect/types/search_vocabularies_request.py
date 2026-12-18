@@ -60,6 +60,10 @@ def serialize_json(value: SearchVocabulariesRequest) -> dict:
 
 def deserialize_json(data: dict) -> SearchVocabulariesRequest:
     out: SearchVocabulariesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("MaxResults") is not None:
         out["max_results"] = data["MaxResults"]
     if data.get("NextToken") is not None:

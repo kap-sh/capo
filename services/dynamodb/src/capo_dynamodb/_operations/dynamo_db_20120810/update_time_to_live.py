@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_dynamodb.types.update_time_to_live_output.UpdateTimeToLiveOutput:
     out: capo_dynamodb.types.update_time_to_live_output.UpdateTimeToLiveOutput = (
         capo_dynamodb.types.update_time_to_live_output.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> capo_dynamodb.types.update_time_to_live_output.UpdateTimeToLiveOutput:
     out: capo_dynamodb.types.update_time_to_live_output.UpdateTimeToLiveOutput = (
         capo_dynamodb.types.update_time_to_live_output.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

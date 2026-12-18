@@ -23,4 +23,12 @@ def serialize_json(value: GetGroupVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetGroupVersionRequest:
     out: GetGroupVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GroupId") is not None:
+        out["group_id"] = data["GroupId"]
+    else:
+        out["group_id"] = ""
+    if data.get("GroupVersionId") is not None:
+        out["group_version_id"] = data["GroupVersionId"]
+    else:
+        out["group_version_id"] = ""
     return out

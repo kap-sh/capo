@@ -23,4 +23,12 @@ def serialize_json(value: DeletePodIdentityAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeletePodIdentityAssociationRequest:
     out: DeletePodIdentityAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clusterName") is not None:
+        out["cluster_name"] = data["clusterName"]
+    else:
+        out["cluster_name"] = ""
+    if data.get("associationId") is not None:
+        out["association_id"] = data["associationId"]
+    else:
+        out["association_id"] = ""
     return out

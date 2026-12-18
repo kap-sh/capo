@@ -26,4 +26,12 @@ def serialize_json(value: DeleteIntegrationAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteIntegrationAssociationRequest:
     out: DeleteIntegrationAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("IntegrationAssociationId") is not None:
+        out["integration_association_id"] = data["IntegrationAssociationId"]
+    else:
+        out["integration_association_id"] = ""
     return out

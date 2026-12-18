@@ -24,4 +24,12 @@ def serialize_json(value: GetSegmentEstimateRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSegmentEstimateRequest:
     out: GetSegmentEstimateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("EstimateId") is not None:
+        out["estimate_id"] = data["EstimateId"]
+    else:
+        out["estimate_id"] = ""
     return out

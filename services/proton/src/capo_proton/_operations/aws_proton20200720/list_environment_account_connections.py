@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_proton.types.list_environment_account_connections_output.ListEnvironmentAccountConnectionsOutput:
     out: capo_proton.types.list_environment_account_connections_output.ListEnvironmentAccountConnectionsOutput = capo_proton.types.list_environment_account_connections_output.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_proton.types.list_environment_account_connections_output.ListEnvironmentAccountConnectionsOutput:
     out: capo_proton.types.list_environment_account_connections_output.ListEnvironmentAccountConnectionsOutput = capo_proton.types.list_environment_account_connections_output.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

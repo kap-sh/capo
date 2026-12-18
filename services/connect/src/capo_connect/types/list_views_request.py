@@ -30,4 +30,16 @@ def serialize_json(value: ListViewsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListViewsRequest:
     out: ListViewsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("Type") is not None:
+        import capo_connect.types.view_type
+
+        out["type"] = capo_connect.types.view_type.deserialize_json(data["Type"])
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

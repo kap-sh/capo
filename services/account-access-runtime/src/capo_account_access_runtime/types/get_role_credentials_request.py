@@ -33,4 +33,30 @@ def serialize_json(value: GetRoleCredentialsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRoleCredentialsRequest:
     out: GetRoleCredentialsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tenantId") is not None:
+        out["tenant_id"] = data["tenantId"]
+    else:
+        out["tenant_id"] = ""
+    if data.get("roleArn") is not None:
+        out["role_arn"] = data["roleArn"]
+    else:
+        out["role_arn"] = ""
+    if data.get("accessType") is not None:
+        import capo_account_access_runtime.types.access_type
+
+        out["access_type"] = (
+            capo_account_access_runtime.types.access_type.deserialize_json(
+                data["accessType"]
+            )
+        )
+    else:
+        import typing
+
+        out["access_type"] = typing.cast(
+            "capo_account_access_runtime.types.access_type.AccessType", ""
+        )
+    if data.get("sessionName") is not None:
+        out["session_name"] = data["sessionName"]
+    if data.get("sessionDuration") is not None:
+        out["session_duration"] = data["sessionDuration"]
     return out

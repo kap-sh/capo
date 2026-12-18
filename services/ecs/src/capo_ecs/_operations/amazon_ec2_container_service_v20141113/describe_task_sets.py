@@ -80,7 +80,7 @@ def handle_response(
 ) -> capo_ecs.types.describe_task_sets_response.DescribeTaskSetsResponse:
     out: capo_ecs.types.describe_task_sets_response.DescribeTaskSetsResponse = (
         capo_ecs.types.describe_task_sets_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -91,7 +91,7 @@ async def async_handle_response(
 ) -> capo_ecs.types.describe_task_sets_response.DescribeTaskSetsResponse:
     out: capo_ecs.types.describe_task_sets_response.DescribeTaskSetsResponse = (
         capo_ecs.types.describe_task_sets_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

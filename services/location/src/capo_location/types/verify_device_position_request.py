@@ -36,6 +36,10 @@ def serialize_json(value: VerifyDevicePositionRequest) -> dict:
 
 def deserialize_json(data: dict) -> VerifyDevicePositionRequest:
     out: VerifyDevicePositionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TrackerName") is not None:
+        out["tracker_name"] = data["TrackerName"]
+    else:
+        out["tracker_name"] = ""
     if data.get("DeviceState") is not None:
         import capo_location.types.device_state
 

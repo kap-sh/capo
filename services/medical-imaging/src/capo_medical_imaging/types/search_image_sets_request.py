@@ -39,6 +39,10 @@ def serialize_json(value: SearchImageSetsRequest) -> dict:
 
 def deserialize_json(data: dict) -> SearchImageSetsRequest:
     out: SearchImageSetsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("datastoreId") is not None:
+        out["datastore_id"] = data["datastoreId"]
+    else:
+        out["datastore_id"] = ""
     if data.get("searchCriteria") is not None:
         import capo_medical_imaging.types.search_criteria
 
@@ -47,6 +51,10 @@ def deserialize_json(data: dict) -> SearchImageSetsRequest:
                 data["searchCriteria"]
             )
         )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out
 
 

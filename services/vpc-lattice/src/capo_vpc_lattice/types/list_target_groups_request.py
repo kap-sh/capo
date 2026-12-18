@@ -32,4 +32,12 @@ def serialize_json(value: ListTargetGroupsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTargetGroupsRequest:
     out: ListTargetGroupsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("vpcIdentifier") is not None:
+        out["vpc_identifier"] = data["vpcIdentifier"]
+    if data.get("targetGroupType") is not None:
+        out["target_group_type"] = data["targetGroupType"]
     return out

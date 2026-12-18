@@ -47,6 +47,10 @@ def serialize_json(value: CreateAssistantAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateAssistantAssociationRequest:
     out: CreateAssistantAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
     if data.get("associationType") is not None:
         out["association_type"] = data["associationType"]
     else:

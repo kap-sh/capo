@@ -60,7 +60,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_comprehendmedical.types.list_icd10_cm_inference_jobs_response.ListICD10CMInferenceJobsResponse:
     out: capo_comprehendmedical.types.list_icd10_cm_inference_jobs_response.ListICD10CMInferenceJobsResponse = capo_comprehendmedical.types.list_icd10_cm_inference_jobs_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -69,7 +69,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_comprehendmedical.types.list_icd10_cm_inference_jobs_response.ListICD10CMInferenceJobsResponse:
     out: capo_comprehendmedical.types.list_icd10_cm_inference_jobs_response.ListICD10CMInferenceJobsResponse = capo_comprehendmedical.types.list_icd10_cm_inference_jobs_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

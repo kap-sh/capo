@@ -27,4 +27,10 @@ def serialize_json(value: ListEngineVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListEngineVersionsRequest:
     out: ListEngineVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("engineType") is not None:
+        out["engine_type"] = data["engineType"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

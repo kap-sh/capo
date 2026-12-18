@@ -41,7 +41,7 @@ def handle_response(
 ) -> capo_sagemaker.types.list_model_cards_response.ListModelCardsResponse:
     out: capo_sagemaker.types.list_model_cards_response.ListModelCardsResponse = (
         capo_sagemaker.types.list_model_cards_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -52,7 +52,7 @@ async def async_handle_response(
 ) -> capo_sagemaker.types.list_model_cards_response.ListModelCardsResponse:
     out: capo_sagemaker.types.list_model_cards_response.ListModelCardsResponse = (
         capo_sagemaker.types.list_model_cards_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

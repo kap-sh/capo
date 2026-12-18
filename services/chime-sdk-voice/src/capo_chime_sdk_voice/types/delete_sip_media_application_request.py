@@ -23,4 +23,8 @@ def serialize_json(value: DeleteSipMediaApplicationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteSipMediaApplicationRequest:
     out: DeleteSipMediaApplicationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SipMediaApplicationId") is not None:
+        out["sip_media_application_id"] = data["SipMediaApplicationId"]
+    else:
+        out["sip_media_application_id"] = ""
     return out

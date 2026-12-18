@@ -68,6 +68,10 @@ def serialize_json(value: GetCaptureDataRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCaptureDataRequest:
     out: GetCaptureDataRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
     if data.get("startTime") is not None:
         import capo_iotsitewise.types.time_in_nanos
 

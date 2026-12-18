@@ -55,7 +55,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_opensearch.types.put_default_application_setting_response.PutDefaultApplicationSettingResponse:
     out: capo_opensearch.types.put_default_application_setting_response.PutDefaultApplicationSettingResponse = capo_opensearch.types.put_default_application_setting_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -64,7 +64,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_opensearch.types.put_default_application_setting_response.PutDefaultApplicationSettingResponse:
     out: capo_opensearch.types.put_default_application_setting_response.PutDefaultApplicationSettingResponse = capo_opensearch.types.put_default_application_setting_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

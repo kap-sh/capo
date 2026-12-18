@@ -29,4 +29,18 @@ def serialize_json(value: GetFindingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetFindingsRequest:
     out: GetFindingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("scanName") is not None:
+        out["scan_name"] = data["scanName"]
+    else:
+        out["scan_name"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("status") is not None:
+        import capo_codeguru_security.types.status
+
+        out["status"] = capo_codeguru_security.types.status.deserialize_json(
+            data["status"]
+        )
     return out

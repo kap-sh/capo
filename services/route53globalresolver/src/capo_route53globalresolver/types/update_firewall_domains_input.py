@@ -40,6 +40,10 @@ def deserialize_json(data: dict) -> UpdateFirewallDomainsInput:
         )
     else:
         out["domains"] = []
+    if data.get("firewallDomainListId") is not None:
+        out["firewall_domain_list_id"] = data["firewallDomainListId"]
+    else:
+        out["firewall_domain_list_id"] = ""
     if data.get("operation") is not None:
         out["operation"] = data["operation"]
     else:

@@ -37,4 +37,8 @@ def serialize_json(value: CompleteSnapshotRequest) -> dict:
 
 def deserialize_json(data: dict) -> CompleteSnapshotRequest:
     out: CompleteSnapshotRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SnapshotId") is not None:
+        out["snapshot_id"] = data["SnapshotId"]
+    else:
+        out["snapshot_id"] = ""
     return out

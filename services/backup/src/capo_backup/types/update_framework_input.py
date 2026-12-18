@@ -44,6 +44,10 @@ def serialize_json(value: UpdateFrameworkInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateFrameworkInput:
     out: UpdateFrameworkInput = {}  # type: ignore[typeddict-item]
+    if data.get("FrameworkName") is not None:
+        out["framework_name"] = data["FrameworkName"]
+    else:
+        out["framework_name"] = ""
     if data.get("FrameworkDescription") is not None:
         out["framework_description"] = data["FrameworkDescription"]
     if data.get("FrameworkControls") is not None:

@@ -35,6 +35,10 @@ def serialize_json(value: BatchPutProfileObjectRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchPutProfileObjectRequest:
     out: BatchPutProfileObjectRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("ObjectTypeName") is not None:
         out["object_type_name"] = data["ObjectTypeName"]
     else:

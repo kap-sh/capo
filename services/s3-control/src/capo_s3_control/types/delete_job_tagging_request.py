@@ -25,4 +25,9 @@ def serialize_xml(value: DeleteJobTaggingRequest, parent: Element, tag: str) -> 
 
 def deserialize_xml(el: Element) -> DeleteJobTaggingRequest:
     out: DeleteJobTaggingRequest = {}  # type: ignore[typeddict-item]
+    child_job_id = el.find("JobId")
+    if child_job_id is not None:
+        out["job_id"] = str(child_job_id.text or "")
+    else:
+        out["job_id"] = ""
     return out

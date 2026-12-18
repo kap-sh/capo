@@ -21,4 +21,8 @@ def serialize_json(value: DeleteQueueRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteQueueRequest:
     out: DeleteQueueRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     return out

@@ -30,4 +30,23 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ListDistributionsByConnectionModeRequest:
     out: ListDistributionsByConnectionModeRequest = {}  # type: ignore[typeddict-item]
+    child_marker = el.find("Marker")
+    if child_marker is not None:
+        out["marker"] = str(child_marker.text or "")
+    child_max_items = el.find("MaxItems")
+    if child_max_items is not None:
+        out["max_items"] = int(child_max_items.text or "")
+    child_connection_mode = el.find("ConnectionMode")
+    if child_connection_mode is not None:
+        import capo_cloudfront.types.connection_mode
+
+        out["connection_mode"] = capo_cloudfront.types.connection_mode.deserialize_xml(
+            child_connection_mode
+        )
+    else:
+        import typing
+
+        out["connection_mode"] = typing.cast(
+            "capo_cloudfront.types.connection_mode.ConnectionMode", ""
+        )
     return out

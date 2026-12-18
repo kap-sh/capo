@@ -30,4 +30,24 @@ def serialize_json(value: BatchDeleteRumMetricDefinitionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchDeleteRumMetricDefinitionsRequest:
     out: BatchDeleteRumMetricDefinitionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppMonitorName") is not None:
+        out["app_monitor_name"] = data["AppMonitorName"]
+    else:
+        out["app_monitor_name"] = ""
+    if data.get("Destination") is not None:
+        out["destination"] = data["Destination"]
+    else:
+        out["destination"] = ""
+    if data.get("DestinationArn") is not None:
+        out["destination_arn"] = data["DestinationArn"]
+    if data.get("MetricDefinitionIds") is not None:
+        import capo_rum.types.metric_definition_ids
+
+        out["metric_definition_ids"] = (
+            capo_rum.types.metric_definition_ids.deserialize_json(
+                data["MetricDefinitionIds"]
+            )
+        )
+    else:
+        out["metric_definition_ids"] = []
     return out

@@ -24,4 +24,10 @@ def serialize_json(value: DescribeRecipeRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeRecipeRequest:
     out: DescribeRecipeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
+    if data.get("RecipeVersion") is not None:
+        out["recipe_version"] = data["RecipeVersion"]
     return out

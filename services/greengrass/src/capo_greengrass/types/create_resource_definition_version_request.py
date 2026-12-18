@@ -32,6 +32,10 @@ def serialize_json(value: CreateResourceDefinitionVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateResourceDefinitionVersionRequest:
     out: CreateResourceDefinitionVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceDefinitionId") is not None:
+        out["resource_definition_id"] = data["ResourceDefinitionId"]
+    else:
+        out["resource_definition_id"] = ""
     if data.get("Resources") is not None:
         import capo_greengrass.types.__list_of_resource
 

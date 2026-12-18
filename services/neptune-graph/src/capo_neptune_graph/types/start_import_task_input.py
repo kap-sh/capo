@@ -102,6 +102,10 @@ def deserialize_json(data: dict) -> StartImportTaskInput:
                 data["blankNodeHandling"]
             )
         )
+    if data.get("graphIdentifier") is not None:
+        out["graph_identifier"] = data["graphIdentifier"]
+    else:
+        out["graph_identifier"] = ""
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
     else:

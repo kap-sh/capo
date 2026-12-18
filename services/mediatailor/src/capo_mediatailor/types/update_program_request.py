@@ -72,6 +72,14 @@ def deserialize_json(data: dict) -> UpdateProgramRequest:
         out["ad_breaks"] = capo_mediatailor.types.__list_of_ad_break.deserialize_json(
             data["AdBreaks"]
         )
+    if data.get("ChannelName") is not None:
+        out["channel_name"] = data["ChannelName"]
+    else:
+        out["channel_name"] = ""
+    if data.get("ProgramName") is not None:
+        out["program_name"] = data["ProgramName"]
+    else:
+        out["program_name"] = ""
     if data.get("ScheduleConfiguration") is not None:
         import capo_mediatailor.types.update_program_schedule_configuration
 

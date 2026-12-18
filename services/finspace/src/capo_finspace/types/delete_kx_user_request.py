@@ -27,4 +27,14 @@ def serialize_json(value: DeleteKxUserRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteKxUserRequest:
     out: DeleteKxUserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("userName") is not None:
+        out["user_name"] = data["userName"]
+    else:
+        out["user_name"] = ""
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

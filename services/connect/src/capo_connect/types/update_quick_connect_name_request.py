@@ -36,6 +36,14 @@ def serialize_json(value: UpdateQuickConnectNameRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateQuickConnectNameRequest:
     out: UpdateQuickConnectNameRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("QuickConnectId") is not None:
+        out["quick_connect_id"] = data["QuickConnectId"]
+    else:
+        out["quick_connect_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Description") is not None:

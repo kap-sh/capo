@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_xray.types.put_resource_policy_result.PutResourcePolicyResult:
     out: capo_xray.types.put_resource_policy_result.PutResourcePolicyResult = (
         capo_xray.types.put_resource_policy_result.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_xray.types.put_resource_policy_result.PutResourcePolicyResult:
     out: capo_xray.types.put_resource_policy_result.PutResourcePolicyResult = (
         capo_xray.types.put_resource_policy_result.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

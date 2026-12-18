@@ -29,4 +29,16 @@ def serialize_json(value: GetTestCaseExecutionSummaryRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetTestCaseExecutionSummaryRequest:
     out: GetTestCaseExecutionSummaryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("TestCaseId") is not None:
+        out["test_case_id"] = data["TestCaseId"]
+    else:
+        out["test_case_id"] = ""
+    if data.get("TestCaseExecutionId") is not None:
+        out["test_case_execution_id"] = data["TestCaseExecutionId"]
+    else:
+        out["test_case_execution_id"] = ""
     return out

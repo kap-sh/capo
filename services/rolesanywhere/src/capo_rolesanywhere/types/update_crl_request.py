@@ -39,6 +39,10 @@ def serialize_json(value: UpdateCrlRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCrlRequest:
     out: UpdateCrlRequest = {}  # type: ignore[typeddict-item]
+    if data.get("crlId") is not None:
+        out["crl_id"] = data["crlId"]
+    else:
+        out["crl_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("crlData") is not None:

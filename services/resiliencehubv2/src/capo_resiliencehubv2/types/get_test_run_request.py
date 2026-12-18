@@ -24,4 +24,12 @@ def serialize_json(value: GetTestRunRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetTestRunRequest:
     out: GetTestRunRequest = {}  # type: ignore[typeddict-item]
+    if data.get("testRunId") is not None:
+        out["test_run_id"] = data["testRunId"]
+    else:
+        out["test_run_id"] = ""
+    if data.get("serviceArn") is not None:
+        out["service_arn"] = data["serviceArn"]
+    else:
+        out["service_arn"] = ""
     return out

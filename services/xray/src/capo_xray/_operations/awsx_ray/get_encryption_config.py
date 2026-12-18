@@ -47,7 +47,7 @@ def handle_response(
 ) -> capo_xray.types.get_encryption_config_result.GetEncryptionConfigResult:
     out: capo_xray.types.get_encryption_config_result.GetEncryptionConfigResult = (
         capo_xray.types.get_encryption_config_result.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -58,7 +58,7 @@ async def async_handle_response(
 ) -> capo_xray.types.get_encryption_config_result.GetEncryptionConfigResult:
     out: capo_xray.types.get_encryption_config_result.GetEncryptionConfigResult = (
         capo_xray.types.get_encryption_config_result.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

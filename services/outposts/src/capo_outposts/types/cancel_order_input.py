@@ -21,4 +21,8 @@ def serialize_json(value: CancelOrderInput) -> dict:
 
 def deserialize_json(data: dict) -> CancelOrderInput:
     out: CancelOrderInput = {}  # type: ignore[typeddict-item]
+    if data.get("OrderId") is not None:
+        out["order_id"] = data["OrderId"]
+    else:
+        out["order_id"] = ""
     return out

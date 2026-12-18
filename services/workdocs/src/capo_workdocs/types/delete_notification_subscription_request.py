@@ -23,4 +23,12 @@ def serialize_json(value: DeleteNotificationSubscriptionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteNotificationSubscriptionRequest:
     out: DeleteNotificationSubscriptionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SubscriptionId") is not None:
+        out["subscription_id"] = data["SubscriptionId"]
+    else:
+        out["subscription_id"] = ""
+    if data.get("OrganizationId") is not None:
+        out["organization_id"] = data["OrganizationId"]
+    else:
+        out["organization_id"] = ""
     return out

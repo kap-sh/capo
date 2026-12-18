@@ -80,7 +80,7 @@ def handle_response(
 ) -> capo_directory_service.types.update_settings_result.UpdateSettingsResult:
     out: capo_directory_service.types.update_settings_result.UpdateSettingsResult = (
         capo_directory_service.types.update_settings_result.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -91,7 +91,7 @@ async def async_handle_response(
 ) -> capo_directory_service.types.update_settings_result.UpdateSettingsResult:
     out: capo_directory_service.types.update_settings_result.UpdateSettingsResult = (
         capo_directory_service.types.update_settings_result.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

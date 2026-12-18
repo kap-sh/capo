@@ -83,7 +83,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_bedrock_agentcore.types.start_browser_session_response.StartBrowserSessionResponse:
     out: capo_bedrock_agentcore.types.start_browser_session_response.StartBrowserSessionResponse = capo_bedrock_agentcore.types.start_browser_session_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -92,7 +92,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_bedrock_agentcore.types.start_browser_session_response.StartBrowserSessionResponse:
     out: capo_bedrock_agentcore.types.start_browser_session_response.StartBrowserSessionResponse = capo_bedrock_agentcore.types.start_browser_session_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

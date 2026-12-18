@@ -37,4 +37,22 @@ def serialize_json(value: GetRecommendationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRecommendationsRequest:
     out: GetRecommendationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
+    else:
+        out["session_id"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("waitTimeSeconds") is not None:
+        out["wait_time_seconds"] = data["waitTimeSeconds"]
+    else:
+        out["wait_time_seconds"] = 0
+    if data.get("nextChunkToken") is not None:
+        out["next_chunk_token"] = data["nextChunkToken"]
+    if data.get("recommendationType") is not None:
+        out["recommendation_type"] = data["recommendationType"]
     return out

@@ -193,6 +193,8 @@ def deserialize_json(data: dict) -> CalculateRouteMatrixRequest:
                 data["Exclude"]
             )
         )
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     if data.get("OptimizeRoutingFor") is not None:
         import capo_geo_routes.types.routing_objective
 

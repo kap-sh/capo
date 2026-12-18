@@ -76,6 +76,10 @@ def serialize_json(value: UpdateBotAliasRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateBotAliasRequest:
     out: UpdateBotAliasRequest = {}  # type: ignore[typeddict-item]
+    if data.get("botAliasId") is not None:
+        out["bot_alias_id"] = data["botAliasId"]
+    else:
+        out["bot_alias_id"] = ""
     if data.get("botAliasName") is not None:
         out["bot_alias_name"] = data["botAliasName"]
     else:
@@ -108,4 +112,8 @@ def deserialize_json(data: dict) -> UpdateBotAliasRequest:
                 data["sentimentAnalysisSettings"]
             )
         )
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
     return out

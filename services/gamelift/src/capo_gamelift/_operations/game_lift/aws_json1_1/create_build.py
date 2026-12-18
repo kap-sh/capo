@@ -66,7 +66,7 @@ def handle_response(
 ) -> capo_gamelift.types.create_build_output.CreateBuildOutput:
     out: capo_gamelift.types.create_build_output.CreateBuildOutput = (
         capo_gamelift.types.create_build_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -77,7 +77,7 @@ async def async_handle_response(
 ) -> capo_gamelift.types.create_build_output.CreateBuildOutput:
     out: capo_gamelift.types.create_build_output.CreateBuildOutput = (
         capo_gamelift.types.create_build_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

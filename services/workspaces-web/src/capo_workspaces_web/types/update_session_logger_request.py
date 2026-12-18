@@ -50,6 +50,10 @@ def serialize_json(value: UpdateSessionLoggerRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSessionLoggerRequest:
     out: UpdateSessionLoggerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("sessionLoggerArn") is not None:
+        out["session_logger_arn"] = data["sessionLoggerArn"]
+    else:
+        out["session_logger_arn"] = ""
     if data.get("eventFilter") is not None:
         import capo_workspaces_web.types.event_filter
 

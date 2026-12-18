@@ -53,6 +53,14 @@ def serialize_json(value: UpdateNodegroupVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateNodegroupVersionRequest:
     out: UpdateNodegroupVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clusterName") is not None:
+        out["cluster_name"] = data["clusterName"]
+    else:
+        out["cluster_name"] = ""
+    if data.get("nodegroupName") is not None:
+        out["nodegroup_name"] = data["nodegroupName"]
+    else:
+        out["nodegroup_name"] = ""
     if data.get("version") is not None:
         out["version"] = data["version"]
     if data.get("releaseVersion") is not None:

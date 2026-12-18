@@ -24,4 +24,10 @@ def serialize_json(value: GetSyncJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSyncJobRequest:
     out: GetSyncJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("syncSource") is not None:
+        out["sync_source"] = data["syncSource"]
+    else:
+        out["sync_source"] = ""
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
     return out

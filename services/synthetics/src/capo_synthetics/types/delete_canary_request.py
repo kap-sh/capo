@@ -24,4 +24,10 @@ def serialize_json(value: DeleteCanaryRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteCanaryRequest:
     out: DeleteCanaryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
+    if data.get("DeleteLambda") is not None:
+        out["delete_lambda"] = data["DeleteLambda"]
     return out

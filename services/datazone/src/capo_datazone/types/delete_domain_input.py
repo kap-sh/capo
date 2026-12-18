@@ -27,4 +27,14 @@ def serialize_json(value: DeleteDomainInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteDomainInput:
     out: DeleteDomainInput = {}  # type: ignore[typeddict-item]
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
+    if data.get("skipDeletionCheck") is not None:
+        out["skip_deletion_check"] = data["skipDeletionCheck"]
+    if data.get("cascadeDelete") is not None:
+        out["cascade_delete"] = data["cascadeDelete"]
     return out

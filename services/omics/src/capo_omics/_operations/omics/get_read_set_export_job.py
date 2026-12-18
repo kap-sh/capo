@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_omics.types.get_read_set_export_job_response.GetReadSetExportJobResponse:
     out: capo_omics.types.get_read_set_export_job_response.GetReadSetExportJobResponse = capo_omics.types.get_read_set_export_job_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_omics.types.get_read_set_export_job_response.GetReadSetExportJobResponse:
     out: capo_omics.types.get_read_set_export_job_response.GetReadSetExportJobResponse = capo_omics.types.get_read_set_export_job_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

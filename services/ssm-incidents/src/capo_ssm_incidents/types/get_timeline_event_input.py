@@ -24,4 +24,12 @@ def serialize_json(value: GetTimelineEventInput) -> dict:
 
 def deserialize_json(data: dict) -> GetTimelineEventInput:
     out: GetTimelineEventInput = {}  # type: ignore[typeddict-item]
+    if data.get("incidentRecordArn") is not None:
+        out["incident_record_arn"] = data["incidentRecordArn"]
+    else:
+        out["incident_record_arn"] = ""
+    if data.get("eventId") is not None:
+        out["event_id"] = data["eventId"]
+    else:
+        out["event_id"] = ""
     return out

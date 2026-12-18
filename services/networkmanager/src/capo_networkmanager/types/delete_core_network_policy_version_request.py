@@ -24,4 +24,12 @@ def serialize_json(value: DeleteCoreNetworkPolicyVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteCoreNetworkPolicyVersionRequest:
     out: DeleteCoreNetworkPolicyVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CoreNetworkId") is not None:
+        out["core_network_id"] = data["CoreNetworkId"]
+    else:
+        out["core_network_id"] = ""
+    if data.get("PolicyVersionId") is not None:
+        out["policy_version_id"] = data["PolicyVersionId"]
+    else:
+        out["policy_version_id"] = 0
     return out

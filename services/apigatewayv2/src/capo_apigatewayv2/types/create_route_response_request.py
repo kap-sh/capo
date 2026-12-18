@@ -59,6 +59,10 @@ def serialize_json(value: CreateRouteResponseRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateRouteResponseRequest:
     out: CreateRouteResponseRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApiId") is not None:
+        out["api_id"] = data["ApiId"]
+    else:
+        out["api_id"] = ""
     if data.get("modelSelectionExpression") is not None:
         out["model_selection_expression"] = data["modelSelectionExpression"]
     if data.get("responseModels") is not None:
@@ -75,6 +79,10 @@ def deserialize_json(data: dict) -> CreateRouteResponseRequest:
                 data["responseParameters"]
             )
         )
+    if data.get("RouteId") is not None:
+        out["route_id"] = data["RouteId"]
+    else:
+        out["route_id"] = ""
     if data.get("routeResponseKey") is not None:
         out["route_response_key"] = data["routeResponseKey"]
     return out

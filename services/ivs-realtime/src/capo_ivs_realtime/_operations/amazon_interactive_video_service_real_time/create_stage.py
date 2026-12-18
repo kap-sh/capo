@@ -61,7 +61,7 @@ def handle_response(
 ) -> capo_ivs_realtime.types.create_stage_response.CreateStageResponse:
     out: capo_ivs_realtime.types.create_stage_response.CreateStageResponse = (
         capo_ivs_realtime.types.create_stage_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -72,7 +72,7 @@ async def async_handle_response(
 ) -> capo_ivs_realtime.types.create_stage_response.CreateStageResponse:
     out: capo_ivs_realtime.types.create_stage_response.CreateStageResponse = (
         capo_ivs_realtime.types.create_stage_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

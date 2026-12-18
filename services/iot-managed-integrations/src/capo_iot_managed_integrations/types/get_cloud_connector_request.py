@@ -23,4 +23,8 @@ def serialize_json(value: GetCloudConnectorRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCloudConnectorRequest:
     out: GetCloudConnectorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     return out

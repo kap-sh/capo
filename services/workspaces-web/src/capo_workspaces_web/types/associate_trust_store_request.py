@@ -23,4 +23,12 @@ def serialize_json(value: AssociateTrustStoreRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateTrustStoreRequest:
     out: AssociateTrustStoreRequest = {}  # type: ignore[typeddict-item]
+    if data.get("portalArn") is not None:
+        out["portal_arn"] = data["portalArn"]
+    else:
+        out["portal_arn"] = ""
+    if data.get("trustStoreArn") is not None:
+        out["trust_store_arn"] = data["trustStoreArn"]
+    else:
+        out["trust_store_arn"] = ""
     return out

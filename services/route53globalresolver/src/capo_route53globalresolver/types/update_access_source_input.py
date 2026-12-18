@@ -59,6 +59,10 @@ def serialize_json(value: UpdateAccessSourceInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAccessSourceInput:
     out: UpdateAccessSourceInput = {}  # type: ignore[typeddict-item]
+    if data.get("accessSourceId") is not None:
+        out["access_source_id"] = data["accessSourceId"]
+    else:
+        out["access_source_id"] = ""
     if data.get("cidr") is not None:
         out["cidr"] = data["cidr"]
     if data.get("dnsViewId") is not None:

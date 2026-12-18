@@ -21,4 +21,8 @@ def serialize_json(value: GetPublisherRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetPublisherRequest:
     out: GetPublisherRequest = {}  # type: ignore[typeddict-item]
+    if data.get("publisherArn") is not None:
+        out["publisher_arn"] = data["publisherArn"]
+    else:
+        out["publisher_arn"] = ""
     return out

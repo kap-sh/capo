@@ -78,7 +78,7 @@ def handle_response(
 ) -> capo_timestream_influxdb.types.get_db_backup_output.GetDbBackupOutput:
     out: capo_timestream_influxdb.types.get_db_backup_output.GetDbBackupOutput = (
         capo_timestream_influxdb.types.get_db_backup_output.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -89,7 +89,7 @@ async def async_handle_response(
 ) -> capo_timestream_influxdb.types.get_db_backup_output.GetDbBackupOutput:
     out: capo_timestream_influxdb.types.get_db_backup_output.GetDbBackupOutput = (
         capo_timestream_influxdb.types.get_db_backup_output.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

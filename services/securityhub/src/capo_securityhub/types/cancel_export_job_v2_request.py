@@ -21,4 +21,8 @@ def serialize_json(value: CancelExportJobV2Request) -> dict:
 
 def deserialize_json(data: dict) -> CancelExportJobV2Request:
     out: CancelExportJobV2Request = {}  # type: ignore[typeddict-item]
+    if data.get("ExportJobId") is not None:
+        out["export_job_id"] = data["ExportJobId"]
+    else:
+        out["export_job_id"] = ""
     return out

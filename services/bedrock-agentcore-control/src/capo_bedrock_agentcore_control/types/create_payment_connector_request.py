@@ -77,6 +77,10 @@ def serialize_json(value: CreatePaymentConnectorRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreatePaymentConnectorRequest:
     out: CreatePaymentConnectorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("paymentManagerId") is not None:
+        out["payment_manager_id"] = data["paymentManagerId"]
+    else:
+        out["payment_manager_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     else:

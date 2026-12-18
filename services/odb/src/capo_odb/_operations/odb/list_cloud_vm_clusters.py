@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_odb.types.list_cloud_vm_clusters_output.ListCloudVmClustersOutput:
     out: capo_odb.types.list_cloud_vm_clusters_output.ListCloudVmClustersOutput = (
         capo_odb.types.list_cloud_vm_clusters_output.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> capo_odb.types.list_cloud_vm_clusters_output.ListCloudVmClustersOutput:
     out: capo_odb.types.list_cloud_vm_clusters_output.ListCloudVmClustersOutput = (
         capo_odb.types.list_cloud_vm_clusters_output.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

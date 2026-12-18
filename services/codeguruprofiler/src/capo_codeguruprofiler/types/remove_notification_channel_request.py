@@ -26,4 +26,12 @@ def serialize_json(value: RemoveNotificationChannelRequest) -> dict:
 
 def deserialize_json(data: dict) -> RemoveNotificationChannelRequest:
     out: RemoveNotificationChannelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profilingGroupName") is not None:
+        out["profiling_group_name"] = data["profilingGroupName"]
+    else:
+        out["profiling_group_name"] = ""
+    if data.get("channelId") is not None:
+        out["channel_id"] = data["channelId"]
+    else:
+        out["channel_id"] = ""
     return out

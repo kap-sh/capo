@@ -27,4 +27,14 @@ def serialize_json(value: ListPromptRoutersRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListPromptRoutersRequest:
     out: ListPromptRoutersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("type") is not None:
+        import capo_bedrock.types.prompt_router_type
+
+        out["type"] = capo_bedrock.types.prompt_router_type.deserialize_json(
+            data["type"]
+        )
     return out

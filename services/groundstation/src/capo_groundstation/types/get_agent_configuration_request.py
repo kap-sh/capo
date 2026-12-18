@@ -21,4 +21,8 @@ def serialize_json(value: GetAgentConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAgentConfigurationRequest:
     out: GetAgentConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentId") is not None:
+        out["agent_id"] = data["agentId"]
+    else:
+        out["agent_id"] = ""
     return out

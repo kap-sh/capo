@@ -38,4 +38,26 @@ def serialize_json(value: ListRestoreJobSummariesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListRestoreJobSummariesInput:
     out: ListRestoreJobSummariesInput = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    if data.get("State") is not None:
+        import capo_backup.types.restore_job_state
+
+        out["state"] = capo_backup.types.restore_job_state.deserialize_json(
+            data["State"]
+        )
+    if data.get("ResourceType") is not None:
+        out["resource_type"] = data["ResourceType"]
+    if data.get("AggregationPeriod") is not None:
+        import capo_backup.types.aggregation_period
+
+        out["aggregation_period"] = (
+            capo_backup.types.aggregation_period.deserialize_json(
+                data["AggregationPeriod"]
+            )
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

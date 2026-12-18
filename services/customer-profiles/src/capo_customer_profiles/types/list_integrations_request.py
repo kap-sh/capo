@@ -32,4 +32,14 @@ def serialize_json(value: ListIntegrationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListIntegrationsRequest:
     out: ListIntegrationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("IncludeHidden") is not None:
+        out["include_hidden"] = data["IncludeHidden"]
     return out

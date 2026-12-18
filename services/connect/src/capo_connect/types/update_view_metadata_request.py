@@ -34,6 +34,14 @@ def serialize_json(value: UpdateViewMetadataRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateViewMetadataRequest:
     out: UpdateViewMetadataRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("ViewId") is not None:
+        out["view_id"] = data["ViewId"]
+    else:
+        out["view_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Description") is not None:

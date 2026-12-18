@@ -151,6 +151,11 @@ def serialize_xml(value: UpdateHealthCheckRequest, parent: Element, tag: str) ->
 
 def deserialize_xml(el: Element) -> UpdateHealthCheckRequest:
     out: UpdateHealthCheckRequest = {}  # type: ignore[typeddict-item]
+    child_health_check_id = el.find("HealthCheckId")
+    if child_health_check_id is not None:
+        out["health_check_id"] = str(child_health_check_id.text or "")
+    else:
+        out["health_check_id"] = ""
     child_health_check_version = el.find("HealthCheckVersion")
     if child_health_check_version is not None:
         out["health_check_version"] = int(child_health_check_version.text or "")

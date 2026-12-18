@@ -30,4 +30,12 @@ def serialize_json(value: DescribeFileSystemsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeFileSystemsRequest:
     out: DescribeFileSystemsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxItems") is not None:
+        out["max_items"] = data["MaxItems"]
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("CreationToken") is not None:
+        out["creation_token"] = data["CreationToken"]
+    if data.get("FileSystemId") is not None:
+        out["file_system_id"] = data["FileSystemId"]
     return out

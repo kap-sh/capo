@@ -63,7 +63,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_resiliencehub.types.batch_update_recommendation_status_response.BatchUpdateRecommendationStatusResponse:
     out: capo_resiliencehub.types.batch_update_recommendation_status_response.BatchUpdateRecommendationStatusResponse = capo_resiliencehub.types.batch_update_recommendation_status_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_resiliencehub.types.batch_update_recommendation_status_response.BatchUpdateRecommendationStatusResponse:
     out: capo_resiliencehub.types.batch_update_recommendation_status_response.BatchUpdateRecommendationStatusResponse = capo_resiliencehub.types.batch_update_recommendation_status_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

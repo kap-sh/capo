@@ -175,6 +175,10 @@ def serialize_json(value: CreateIntegrationRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateIntegrationRequest:
     out: CreateIntegrationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApiId") is not None:
+        out["api_id"] = data["ApiId"]
+    else:
+        out["api_id"] = ""
     if data.get("connectionId") is not None:
         out["connection_id"] = data["connectionId"]
     if data.get("connectionType") is not None:

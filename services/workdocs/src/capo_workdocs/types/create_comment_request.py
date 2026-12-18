@@ -58,6 +58,14 @@ def serialize_json(value: CreateCommentRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateCommentRequest:
     out: CreateCommentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DocumentId") is not None:
+        out["document_id"] = data["DocumentId"]
+    else:
+        out["document_id"] = ""
+    if data.get("VersionId") is not None:
+        out["version_id"] = data["VersionId"]
+    else:
+        out["version_id"] = ""
     if data.get("ParentId") is not None:
         out["parent_id"] = data["ParentId"]
     if data.get("ThreadId") is not None:

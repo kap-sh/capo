@@ -30,6 +30,10 @@ def serialize_json(value: AssociateSecurityKeyRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateSecurityKeyRequest:
     out: AssociateSecurityKeyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("Key") is not None:
         out["key"] = data["Key"]
     else:

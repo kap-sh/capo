@@ -58,6 +58,10 @@ def serialize_json(value: PutRumEventsRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutRumEventsRequest:
     out: PutRumEventsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     if data.get("BatchId") is not None:
         out["batch_id"] = data["BatchId"]
     else:

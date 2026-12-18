@@ -47,7 +47,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.describe_configuration_recorders_response.DescribeConfigurationRecordersResponse:
     out: capo_config_service.types.describe_configuration_recorders_response.DescribeConfigurationRecordersResponse = capo_config_service.types.describe_configuration_recorders_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -56,7 +56,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.describe_configuration_recorders_response.DescribeConfigurationRecordersResponse:
     out: capo_config_service.types.describe_configuration_recorders_response.DescribeConfigurationRecordersResponse = capo_config_service.types.describe_configuration_recorders_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

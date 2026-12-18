@@ -47,7 +47,7 @@ def handle_response(
 ) -> capo_config_service.types.get_connector_response.GetConnectorResponse:
     out: capo_config_service.types.get_connector_response.GetConnectorResponse = (
         capo_config_service.types.get_connector_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -58,7 +58,7 @@ async def async_handle_response(
 ) -> capo_config_service.types.get_connector_response.GetConnectorResponse:
     out: capo_config_service.types.get_connector_response.GetConnectorResponse = (
         capo_config_service.types.get_connector_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

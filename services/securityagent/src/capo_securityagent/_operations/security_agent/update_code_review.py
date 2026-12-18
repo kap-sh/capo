@@ -42,7 +42,7 @@ def handle_response(
 ) -> capo_securityagent.types.update_code_review_output.UpdateCodeReviewOutput:
     out: capo_securityagent.types.update_code_review_output.UpdateCodeReviewOutput = (
         capo_securityagent.types.update_code_review_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -53,7 +53,7 @@ async def async_handle_response(
 ) -> capo_securityagent.types.update_code_review_output.UpdateCodeReviewOutput:
     out: capo_securityagent.types.update_code_review_output.UpdateCodeReviewOutput = (
         capo_securityagent.types.update_code_review_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

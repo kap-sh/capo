@@ -37,4 +37,32 @@ def serialize_json(value: ListOutpostsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListOutpostsInput:
     out: ListOutpostsInput = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("LifeCycleStatusFilter") is not None:
+        import capo_outposts.types.life_cycle_status_list
+
+        out["life_cycle_status_filter"] = (
+            capo_outposts.types.life_cycle_status_list.deserialize_json(
+                data["LifeCycleStatusFilter"]
+            )
+        )
+    if data.get("AvailabilityZoneFilter") is not None:
+        import capo_outposts.types.availability_zone_list
+
+        out["availability_zone_filter"] = (
+            capo_outposts.types.availability_zone_list.deserialize_json(
+                data["AvailabilityZoneFilter"]
+            )
+        )
+    if data.get("AvailabilityZoneIdFilter") is not None:
+        import capo_outposts.types.availability_zone_id_list
+
+        out["availability_zone_id_filter"] = (
+            capo_outposts.types.availability_zone_id_list.deserialize_json(
+                data["AvailabilityZoneIdFilter"]
+            )
+        )
     return out

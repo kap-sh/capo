@@ -26,4 +26,12 @@ def serialize_json(value: DeleteTriggerRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteTriggerRequest:
     out: DeleteTriggerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
+    if data.get("triggerId") is not None:
+        out["trigger_id"] = data["triggerId"]
+    else:
+        out["trigger_id"] = ""
     return out

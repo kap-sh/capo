@@ -83,7 +83,7 @@ def handle_response(
 ) -> capo_budgets.types.create_budget_action_response.CreateBudgetActionResponse:
     out: capo_budgets.types.create_budget_action_response.CreateBudgetActionResponse = (
         capo_budgets.types.create_budget_action_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -94,7 +94,7 @@ async def async_handle_response(
 ) -> capo_budgets.types.create_budget_action_response.CreateBudgetActionResponse:
     out: capo_budgets.types.create_budget_action_response.CreateBudgetActionResponse = (
         capo_budgets.types.create_budget_action_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

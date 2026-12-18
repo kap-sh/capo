@@ -24,4 +24,12 @@ def serialize_json(value: GetPrivateGraphEndpointInput) -> dict:
 
 def deserialize_json(data: dict) -> GetPrivateGraphEndpointInput:
     out: GetPrivateGraphEndpointInput = {}  # type: ignore[typeddict-item]
+    if data.get("graphIdentifier") is not None:
+        out["graph_identifier"] = data["graphIdentifier"]
+    else:
+        out["graph_identifier"] = ""
+    if data.get("vpcId") is not None:
+        out["vpc_id"] = data["vpcId"]
+    else:
+        out["vpc_id"] = ""
     return out

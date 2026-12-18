@@ -59,7 +59,7 @@ def handle_response(
     capo_lakeformation.types.list_data_cells_filter_response.ListDataCellsFilterResponse
 ):
     out: capo_lakeformation.types.list_data_cells_filter_response.ListDataCellsFilterResponse = capo_lakeformation.types.list_data_cells_filter_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -70,7 +70,7 @@ async def async_handle_response(
     capo_lakeformation.types.list_data_cells_filter_response.ListDataCellsFilterResponse
 ):
     out: capo_lakeformation.types.list_data_cells_filter_response.ListDataCellsFilterResponse = capo_lakeformation.types.list_data_cells_filter_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

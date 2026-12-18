@@ -23,4 +23,8 @@ def serialize_json(value: GetMembershipInput) -> dict:
 
 def deserialize_json(data: dict) -> GetMembershipInput:
     out: GetMembershipInput = {}  # type: ignore[typeddict-item]
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
     return out

@@ -24,4 +24,12 @@ def serialize_json(value: DeleteProductApiPageRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteProductApiPageRequest:
     out: DeleteProductApiPageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("productId") is not None:
+        out["product_id"] = data["productId"]
+    else:
+        out["product_id"] = ""
+    if data.get("productApiPageId") is not None:
+        out["product_api_page_id"] = data["productApiPageId"]
+    else:
+        out["product_api_page_id"] = ""
     return out

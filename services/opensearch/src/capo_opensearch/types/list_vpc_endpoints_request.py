@@ -21,4 +21,6 @@ def serialize_json(value: ListVpcEndpointsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListVpcEndpointsRequest:
     out: ListVpcEndpointsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

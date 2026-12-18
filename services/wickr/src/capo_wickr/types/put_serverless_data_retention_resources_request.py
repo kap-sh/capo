@@ -34,6 +34,10 @@ def serialize_json(value: PutServerlessDataRetentionResourcesRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutServerlessDataRetentionResourcesRequest:
     out: PutServerlessDataRetentionResourcesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkId") is not None:
+        out["network_id"] = data["networkId"]
+    else:
+        out["network_id"] = ""
     if data.get("s3BucketName") is not None:
         out["s3_bucket_name"] = data["s3BucketName"]
     else:

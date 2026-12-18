@@ -26,4 +26,12 @@ def serialize_json(value: GetSpeakerSearchTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSpeakerSearchTaskRequest:
     out: GetSpeakerSearchTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("SpeakerSearchTaskId") is not None:
+        out["speaker_search_task_id"] = data["SpeakerSearchTaskId"]
+    else:
+        out["speaker_search_task_id"] = ""
     return out

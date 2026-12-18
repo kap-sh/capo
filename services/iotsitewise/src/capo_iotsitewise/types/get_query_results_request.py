@@ -30,4 +30,16 @@ def serialize_json(value: GetQueryResultsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetQueryResultsRequest:
     out: GetQueryResultsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
+    if data.get("queryId") is not None:
+        out["query_id"] = data["queryId"]
+    else:
+        out["query_id"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

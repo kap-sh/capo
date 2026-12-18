@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_translate.types.delete_parallel_data_response.DeleteParallelDataResponse:
     out: capo_translate.types.delete_parallel_data_response.DeleteParallelDataResponse = capo_translate.types.delete_parallel_data_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_translate.types.delete_parallel_data_response.DeleteParallelDataResponse:
     out: capo_translate.types.delete_parallel_data_response.DeleteParallelDataResponse = capo_translate.types.delete_parallel_data_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -27,4 +27,16 @@ def serialize_json(value: ListAvailableModulesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAvailableModulesRequest:
     out: ListAvailableModulesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("subscriptionType") is not None:
+        import capo_rtbfabric.types.subscription_type
+
+        out["subscription_type"] = (
+            capo_rtbfabric.types.subscription_type.deserialize_json(
+                data["subscriptionType"]
+            )
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

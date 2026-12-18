@@ -45,6 +45,10 @@ def serialize_json(value: UpdateCustomVerificationEmailTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCustomVerificationEmailTemplateRequest:
     out: UpdateCustomVerificationEmailTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TemplateName") is not None:
+        out["template_name"] = data["TemplateName"]
+    else:
+        out["template_name"] = ""
     if data.get("FromEmailAddress") is not None:
         out["from_email_address"] = data["FromEmailAddress"]
     else:

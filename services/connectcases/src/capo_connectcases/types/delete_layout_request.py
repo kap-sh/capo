@@ -24,4 +24,12 @@ def serialize_json(value: DeleteLayoutRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteLayoutRequest:
     out: DeleteLayoutRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainId") is not None:
+        out["domain_id"] = data["domainId"]
+    else:
+        out["domain_id"] = ""
+    if data.get("layoutId") is not None:
+        out["layout_id"] = data["layoutId"]
+    else:
+        out["layout_id"] = ""
     return out

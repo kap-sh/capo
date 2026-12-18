@@ -77,6 +77,10 @@ def serialize_json(value: CreateExperimentDefinitionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateExperimentDefinitionRequest:
     out: CreateExperimentDefinitionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationIdentifier") is not None:
+        out["application_identifier"] = data["ApplicationIdentifier"]
+    else:
+        out["application_identifier"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

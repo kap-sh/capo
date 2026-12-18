@@ -25,6 +25,10 @@ def serialize_json(value: StopDataRetentionBotDeviceRequest) -> dict:
 
 def deserialize_json(data: dict) -> StopDataRetentionBotDeviceRequest:
     out: StopDataRetentionBotDeviceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkId") is not None:
+        out["network_id"] = data["networkId"]
+    else:
+        out["network_id"] = ""
     if data.get("dataRetentionType") is not None:
         out["data_retention_type"] = data["dataRetentionType"]
     else:

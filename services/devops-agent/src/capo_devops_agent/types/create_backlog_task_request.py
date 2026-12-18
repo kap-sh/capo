@@ -61,6 +61,10 @@ def serialize_json(value: CreateBacklogTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateBacklogTaskRequest:
     out: CreateBacklogTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
     if data.get("reference") is not None:
         import capo_devops_agent.types.reference_input
 

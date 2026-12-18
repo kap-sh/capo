@@ -33,6 +33,10 @@ def serialize_json(value: BatchUpdateUserRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchUpdateUserRequest:
     out: BatchUpdateUserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
     if data.get("UpdateUserRequestItems") is not None:
         import capo_chime.types.update_user_request_item_list
 

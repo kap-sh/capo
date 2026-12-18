@@ -38,6 +38,10 @@ def serialize_json(value: CreateTopicRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateTopicRequest:
     out: CreateTopicRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ClusterArn") is not None:
+        out["cluster_arn"] = data["ClusterArn"]
+    else:
+        out["cluster_arn"] = ""
     if data.get("topicName") is not None:
         out["topic_name"] = data["topicName"]
     if data.get("partitionCount") is not None:

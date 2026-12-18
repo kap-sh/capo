@@ -42,6 +42,10 @@ def serialize_json(value: CreateMitigationActionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateMitigationActionRequest:
     out: CreateMitigationActionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("actionName") is not None:
+        out["action_name"] = data["actionName"]
+    else:
+        out["action_name"] = ""
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
     else:

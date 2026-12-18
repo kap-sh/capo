@@ -35,6 +35,10 @@ def serialize_json(value: CreateBackupSelectionInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateBackupSelectionInput:
     out: CreateBackupSelectionInput = {}  # type: ignore[typeddict-item]
+    if data.get("BackupPlanId") is not None:
+        out["backup_plan_id"] = data["BackupPlanId"]
+    else:
+        out["backup_plan_id"] = ""
     if data.get("BackupSelection") is not None:
         import capo_backup.types.backup_selection
 

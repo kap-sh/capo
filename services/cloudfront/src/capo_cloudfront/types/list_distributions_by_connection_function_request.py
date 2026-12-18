@@ -29,4 +29,17 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ListDistributionsByConnectionFunctionRequest:
     out: ListDistributionsByConnectionFunctionRequest = {}  # type: ignore[typeddict-item]
+    child_marker = el.find("Marker")
+    if child_marker is not None:
+        out["marker"] = str(child_marker.text or "")
+    child_max_items = el.find("MaxItems")
+    if child_max_items is not None:
+        out["max_items"] = int(child_max_items.text or "")
+    child_connection_function_identifier = el.find("ConnectionFunctionIdentifier")
+    if child_connection_function_identifier is not None:
+        out["connection_function_identifier"] = str(
+            child_connection_function_identifier.text or ""
+        )
+    else:
+        out["connection_function_identifier"] = ""
     return out

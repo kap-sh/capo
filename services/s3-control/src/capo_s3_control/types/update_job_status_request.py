@@ -35,4 +35,27 @@ def serialize_xml(value: UpdateJobStatusRequest, parent: Element, tag: str) -> N
 
 def deserialize_xml(el: Element) -> UpdateJobStatusRequest:
     out: UpdateJobStatusRequest = {}  # type: ignore[typeddict-item]
+    child_job_id = el.find("JobId")
+    if child_job_id is not None:
+        out["job_id"] = str(child_job_id.text or "")
+    else:
+        out["job_id"] = ""
+    child_requested_job_status = el.find("RequestedJobStatus")
+    if child_requested_job_status is not None:
+        import capo_s3_control.types.requested_job_status
+
+        out["requested_job_status"] = (
+            capo_s3_control.types.requested_job_status.deserialize_xml(
+                child_requested_job_status
+            )
+        )
+    else:
+        import typing
+
+        out["requested_job_status"] = typing.cast(
+            "capo_s3_control.types.requested_job_status.RequestedJobStatus", ""
+        )
+    child_status_update_reason = el.find("StatusUpdateReason")
+    if child_status_update_reason is not None:
+        out["status_update_reason"] = str(child_status_update_reason.text or "")
     return out

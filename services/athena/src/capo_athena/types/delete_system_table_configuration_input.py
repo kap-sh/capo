@@ -21,4 +21,16 @@ def serialize_json(value: DeleteSystemTableConfigurationInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteSystemTableConfigurationInput:
     out: DeleteSystemTableConfigurationInput = {}  # type: ignore[typeddict-item]
+    if data.get("TableName") is not None:
+        import capo_athena.types.system_table_name
+
+        out["table_name"] = capo_athena.types.system_table_name.deserialize_json(
+            data["TableName"]
+        )
+    else:
+        import typing
+
+        out["table_name"] = typing.cast(
+            "capo_athena.types.system_table_name.SystemTableName", ""
+        )
     return out

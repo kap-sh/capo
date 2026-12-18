@@ -40,7 +40,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker.types.create_presigned_domain_url_response.CreatePresignedDomainUrlResponse:
     out: capo_sagemaker.types.create_presigned_domain_url_response.CreatePresignedDomainUrlResponse = capo_sagemaker.types.create_presigned_domain_url_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -49,7 +49,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker.types.create_presigned_domain_url_response.CreatePresignedDomainUrlResponse:
     out: capo_sagemaker.types.create_presigned_domain_url_response.CreatePresignedDomainUrlResponse = capo_sagemaker.types.create_presigned_domain_url_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

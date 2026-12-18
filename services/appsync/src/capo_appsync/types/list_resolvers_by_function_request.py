@@ -29,4 +29,16 @@ def serialize_json(value: ListResolversByFunctionRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListResolversByFunctionRequest:
     out: ListResolversByFunctionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("apiId") is not None:
+        out["api_id"] = data["apiId"]
+    else:
+        out["api_id"] = ""
+    if data.get("functionId") is not None:
+        out["function_id"] = data["functionId"]
+    else:
+        out["function_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

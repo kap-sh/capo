@@ -41,6 +41,14 @@ def serialize_json(value: AssociateQueueEmailAddressesRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateQueueEmailAddressesRequest:
     out: AssociateQueueEmailAddressesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("QueueId") is not None:
+        out["queue_id"] = data["QueueId"]
+    else:
+        out["queue_id"] = ""
     if data.get("EmailAddressesConfig") is not None:
         import capo_connect.types.email_address_config_list
 

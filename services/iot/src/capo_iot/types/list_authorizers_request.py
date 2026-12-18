@@ -30,4 +30,16 @@ def serialize_json(value: ListAuthorizersRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAuthorizersRequest:
     out: ListAuthorizersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("pageSize") is not None:
+        out["page_size"] = data["pageSize"]
+    if data.get("marker") is not None:
+        out["marker"] = data["marker"]
+    if data.get("ascendingOrder") is not None:
+        out["ascending_order"] = data["ascendingOrder"]
+    if data.get("status") is not None:
+        import capo_iot.types.authorizer_status
+
+        out["status"] = capo_iot.types.authorizer_status.deserialize_json(
+            data["status"]
+        )
     return out

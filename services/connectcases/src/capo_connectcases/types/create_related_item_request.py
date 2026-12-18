@@ -47,6 +47,14 @@ def serialize_json(value: CreateRelatedItemRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateRelatedItemRequest:
     out: CreateRelatedItemRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainId") is not None:
+        out["domain_id"] = data["domainId"]
+    else:
+        out["domain_id"] = ""
+    if data.get("caseId") is not None:
+        out["case_id"] = data["caseId"]
+    else:
+        out["case_id"] = ""
     if data.get("type") is not None:
         out["type"] = data["type"]
     else:

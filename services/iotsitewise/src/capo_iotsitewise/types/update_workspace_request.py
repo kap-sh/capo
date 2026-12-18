@@ -44,6 +44,10 @@ def serialize_json(value: UpdateWorkspaceRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateWorkspaceRequest:
     out: UpdateWorkspaceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
     if data.get("workspaceDescription") is not None:
         out["workspace_description"] = data["workspaceDescription"]
     if data.get("encryptionConfiguration") is not None:

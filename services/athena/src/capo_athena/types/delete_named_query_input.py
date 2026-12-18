@@ -21,4 +21,8 @@ def serialize_json(value: DeleteNamedQueryInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteNamedQueryInput:
     out: DeleteNamedQueryInput = {}  # type: ignore[typeddict-item]
+    if data.get("NamedQueryId") is not None:
+        out["named_query_id"] = data["NamedQueryId"]
+    else:
+        out["named_query_id"] = ""
     return out

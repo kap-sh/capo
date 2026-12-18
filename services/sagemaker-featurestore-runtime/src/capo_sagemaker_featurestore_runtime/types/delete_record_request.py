@@ -40,4 +40,28 @@ def serialize_json(value: DeleteRecordRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteRecordRequest:
     out: DeleteRecordRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FeatureGroupName") is not None:
+        out["feature_group_name"] = data["FeatureGroupName"]
+    else:
+        out["feature_group_name"] = ""
+    if data.get("RecordIdentifierValueAsString") is not None:
+        out["record_identifier_value_as_string"] = data["RecordIdentifierValueAsString"]
+    if data.get("EventTime") is not None:
+        out["event_time"] = data["EventTime"]
+    if data.get("TargetStores") is not None:
+        import capo_sagemaker_featurestore_runtime.types.target_stores
+
+        out["target_stores"] = (
+            capo_sagemaker_featurestore_runtime.types.target_stores.deserialize_json(
+                data["TargetStores"]
+            )
+        )
+    if data.get("DeletionMode") is not None:
+        import capo_sagemaker_featurestore_runtime.types.deletion_mode
+
+        out["deletion_mode"] = (
+            capo_sagemaker_featurestore_runtime.types.deletion_mode.deserialize_json(
+                data["DeletionMode"]
+            )
+        )
     return out

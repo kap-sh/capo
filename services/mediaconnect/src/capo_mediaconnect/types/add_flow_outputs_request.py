@@ -34,6 +34,10 @@ def serialize_json(value: AddFlowOutputsRequest) -> dict:
 
 def deserialize_json(data: dict) -> AddFlowOutputsRequest:
     out: AddFlowOutputsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FlowArn") is not None:
+        out["flow_arn"] = data["FlowArn"]
+    else:
+        out["flow_arn"] = ""
     if data.get("outputs") is not None:
         import capo_mediaconnect.types.__list_of_add_output_request
 

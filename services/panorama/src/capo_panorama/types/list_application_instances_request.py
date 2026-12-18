@@ -30,4 +30,14 @@ def serialize_json(value: ListApplicationInstancesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListApplicationInstancesRequest:
     out: ListApplicationInstancesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DeviceId") is not None:
+        out["device_id"] = data["DeviceId"]
+    if data.get("StatusFilter") is not None:
+        out["status_filter"] = data["StatusFilter"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    else:
+        out["max_results"] = 0
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

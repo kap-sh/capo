@@ -69,7 +69,7 @@ def handle_response(
 ) -> capo_appsync.types.create_resolver_response.CreateResolverResponse:
     out: capo_appsync.types.create_resolver_response.CreateResolverResponse = (
         capo_appsync.types.create_resolver_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -80,7 +80,7 @@ async def async_handle_response(
 ) -> capo_appsync.types.create_resolver_response.CreateResolverResponse:
     out: capo_appsync.types.create_resolver_response.CreateResolverResponse = (
         capo_appsync.types.create_resolver_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

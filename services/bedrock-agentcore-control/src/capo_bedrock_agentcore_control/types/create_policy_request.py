@@ -109,6 +109,10 @@ def deserialize_json(data: dict) -> CreatePolicyRequest:
                 data["enforcementMode"]
             )
         )
+    if data.get("policyEngineId") is not None:
+        out["policy_engine_id"] = data["policyEngineId"]
+    else:
+        out["policy_engine_id"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     return out

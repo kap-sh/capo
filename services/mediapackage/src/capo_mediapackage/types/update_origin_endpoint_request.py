@@ -128,6 +128,10 @@ def deserialize_json(data: dict) -> UpdateOriginEndpointRequest:
         out["hls_package"] = capo_mediapackage.types.hls_package.deserialize_json(
             data["hlsPackage"]
         )
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     if data.get("manifestName") is not None:
         out["manifest_name"] = data["manifestName"]
     if data.get("mssPackage") is not None:

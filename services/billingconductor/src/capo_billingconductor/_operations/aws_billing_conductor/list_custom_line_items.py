@@ -67,7 +67,7 @@ def handle_response(
     capo_billingconductor.types.list_custom_line_items_output.ListCustomLineItemsOutput
 ):
     out: capo_billingconductor.types.list_custom_line_items_output.ListCustomLineItemsOutput = capo_billingconductor.types.list_custom_line_items_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -78,7 +78,7 @@ async def async_handle_response(
     capo_billingconductor.types.list_custom_line_items_output.ListCustomLineItemsOutput
 ):
     out: capo_billingconductor.types.list_custom_line_items_output.ListCustomLineItemsOutput = capo_billingconductor.types.list_custom_line_items_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

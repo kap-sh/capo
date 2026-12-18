@@ -109,6 +109,10 @@ def deserialize_json(data: dict) -> UpdatePortalRequest:
         out["portal_content"] = capo_apigatewayv2.types.portal_content.deserialize_json(
             data["portalContent"]
         )
+    if data.get("PortalId") is not None:
+        out["portal_id"] = data["PortalId"]
+    else:
+        out["portal_id"] = ""
     if data.get("rumAppMonitorName") is not None:
         out["rum_app_monitor_name"] = data["rumAppMonitorName"]
     return out

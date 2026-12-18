@@ -54,7 +54,7 @@ def handle_response(
     capo_apprunner.types.describe_custom_domains_response.DescribeCustomDomainsResponse
 ):
     out: capo_apprunner.types.describe_custom_domains_response.DescribeCustomDomainsResponse = capo_apprunner.types.describe_custom_domains_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -65,7 +65,7 @@ async def async_handle_response(
     capo_apprunner.types.describe_custom_domains_response.DescribeCustomDomainsResponse
 ):
     out: capo_apprunner.types.describe_custom_domains_response.DescribeCustomDomainsResponse = capo_apprunner.types.describe_custom_domains_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

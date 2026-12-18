@@ -32,4 +32,12 @@ def serialize_json(value: ListServiceNetworkVpcAssociationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListServiceNetworkVpcAssociationsRequest:
     out: ListServiceNetworkVpcAssociationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("serviceNetworkIdentifier") is not None:
+        out["service_network_identifier"] = data["serviceNetworkIdentifier"]
+    if data.get("vpcIdentifier") is not None:
+        out["vpc_identifier"] = data["vpcIdentifier"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

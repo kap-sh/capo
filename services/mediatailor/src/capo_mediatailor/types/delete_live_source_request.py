@@ -23,4 +23,12 @@ def serialize_json(value: DeleteLiveSourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteLiveSourceRequest:
     out: DeleteLiveSourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("LiveSourceName") is not None:
+        out["live_source_name"] = data["LiveSourceName"]
+    else:
+        out["live_source_name"] = ""
+    if data.get("SourceLocationName") is not None:
+        out["source_location_name"] = data["SourceLocationName"]
+    else:
+        out["source_location_name"] = ""
     return out

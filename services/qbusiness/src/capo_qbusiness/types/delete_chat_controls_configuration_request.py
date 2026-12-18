@@ -21,4 +21,8 @@ def serialize_json(value: DeleteChatControlsConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteChatControlsConfigurationRequest:
     out: DeleteChatControlsConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
     return out

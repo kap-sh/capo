@@ -27,4 +27,12 @@ def serialize_json(value: AssociateLicenseRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateLicenseRequest:
     out: AssociateLicenseRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
+    if data.get("licenseType") is not None:
+        out["license_type"] = data["licenseType"]
+    else:
+        out["license_type"] = ""
     return out

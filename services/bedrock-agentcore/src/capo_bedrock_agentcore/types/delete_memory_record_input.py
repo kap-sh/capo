@@ -27,4 +27,14 @@ def serialize_json(value: DeleteMemoryRecordInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteMemoryRecordInput:
     out: DeleteMemoryRecordInput = {}  # type: ignore[typeddict-item]
+    if data.get("memoryId") is not None:
+        out["memory_id"] = data["memoryId"]
+    else:
+        out["memory_id"] = ""
+    if data.get("memoryRecordId") is not None:
+        out["memory_record_id"] = data["memoryRecordId"]
+    else:
+        out["memory_record_id"] = ""
+    if data.get("namespace") is not None:
+        out["namespace"] = data["namespace"]
     return out

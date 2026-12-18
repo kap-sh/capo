@@ -68,6 +68,10 @@ def deserialize_json(data: dict) -> UpdateFlowEntitlementRequest:
         out["encryption"] = capo_mediaconnect.types.update_encryption.deserialize_json(
             data["encryption"]
         )
+    if data.get("EntitlementArn") is not None:
+        out["entitlement_arn"] = data["EntitlementArn"]
+    else:
+        out["entitlement_arn"] = ""
     if data.get("entitlementStatus") is not None:
         import capo_mediaconnect.types.entitlement_status
 
@@ -76,6 +80,10 @@ def deserialize_json(data: dict) -> UpdateFlowEntitlementRequest:
                 data["entitlementStatus"]
             )
         )
+    if data.get("FlowArn") is not None:
+        out["flow_arn"] = data["FlowArn"]
+    else:
+        out["flow_arn"] = ""
     if data.get("subscribers") is not None:
         import capo_mediaconnect.types.__list_of_string
 

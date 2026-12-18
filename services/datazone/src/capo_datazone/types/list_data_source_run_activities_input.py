@@ -35,4 +35,22 @@ def serialize_json(value: ListDataSourceRunActivitiesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListDataSourceRunActivitiesInput:
     out: ListDataSourceRunActivitiesInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("status") is not None:
+        import capo_datazone.types.data_asset_activity_status
+
+        out["status"] = capo_datazone.types.data_asset_activity_status.deserialize_json(
+            data["status"]
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

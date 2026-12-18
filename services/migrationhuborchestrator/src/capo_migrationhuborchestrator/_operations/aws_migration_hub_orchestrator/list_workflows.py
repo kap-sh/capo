@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_migrationhuborchestrator.types.list_migration_workflows_response.ListMigrationWorkflowsResponse:
     out: capo_migrationhuborchestrator.types.list_migration_workflows_response.ListMigrationWorkflowsResponse = capo_migrationhuborchestrator.types.list_migration_workflows_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_migrationhuborchestrator.types.list_migration_workflows_response.ListMigrationWorkflowsResponse:
     out: capo_migrationhuborchestrator.types.list_migration_workflows_response.ListMigrationWorkflowsResponse = capo_migrationhuborchestrator.types.list_migration_workflows_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

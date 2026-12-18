@@ -37,4 +37,26 @@ def serialize_json(value: ListSuppressedDestinationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSuppressedDestinationsRequest:
     out: ListSuppressedDestinationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TenantName") is not None:
+        out["tenant_name"] = data["TenantName"]
+    if data.get("Reasons") is not None:
+        import capo_sesv2.types.suppression_list_reasons
+
+        out["reasons"] = capo_sesv2.types.suppression_list_reasons.deserialize_json(
+            data["Reasons"]
+        )
+    if data.get("StartDate") is not None:
+        import capo_sesv2.types.timestamp
+
+        out["start_date"] = capo_sesv2.types.timestamp.deserialize_json(
+            data["StartDate"]
+        )
+    if data.get("EndDate") is not None:
+        import capo_sesv2.types.timestamp
+
+        out["end_date"] = capo_sesv2.types.timestamp.deserialize_json(data["EndDate"])
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("PageSize") is not None:
+        out["page_size"] = data["PageSize"]
     return out

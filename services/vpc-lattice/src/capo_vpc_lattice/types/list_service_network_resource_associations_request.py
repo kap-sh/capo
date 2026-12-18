@@ -36,4 +36,16 @@ def serialize_json(value: ListServiceNetworkResourceAssociationsRequest) -> dict
 
 def deserialize_json(data: dict) -> ListServiceNetworkResourceAssociationsRequest:
     out: ListServiceNetworkResourceAssociationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("serviceNetworkIdentifier") is not None:
+        out["service_network_identifier"] = data["serviceNetworkIdentifier"]
+    if data.get("resourceConfigurationIdentifier") is not None:
+        out["resource_configuration_identifier"] = data[
+            "resourceConfigurationIdentifier"
+        ]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("includeChildren") is not None:
+        out["include_children"] = data["includeChildren"]
     return out

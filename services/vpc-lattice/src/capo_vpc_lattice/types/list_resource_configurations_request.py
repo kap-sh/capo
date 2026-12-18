@@ -39,4 +39,16 @@ def serialize_json(value: ListResourceConfigurationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListResourceConfigurationsRequest:
     out: ListResourceConfigurationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("resourceGatewayIdentifier") is not None:
+        out["resource_gateway_identifier"] = data["resourceGatewayIdentifier"]
+    if data.get("resourceConfigurationGroupIdentifier") is not None:
+        out["resource_configuration_group_identifier"] = data[
+            "resourceConfigurationGroupIdentifier"
+        ]
+    if data.get("domainVerificationIdentifier") is not None:
+        out["domain_verification_identifier"] = data["domainVerificationIdentifier"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

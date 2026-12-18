@@ -26,6 +26,14 @@ def serialize_json(value: CreateResourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateResourceRequest:
     out: CreateResourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
+    if data.get("parentId") is not None:
+        out["parent_id"] = data["parentId"]
+    else:
+        out["parent_id"] = ""
     if data.get("pathPart") is not None:
         out["path_part"] = data["pathPart"]
     else:

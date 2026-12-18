@@ -31,6 +31,10 @@ def serialize_json(value: PutMessagingStreamingConfigurationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutMessagingStreamingConfigurationsRequest:
     out: PutMessagingStreamingConfigurationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppInstanceArn") is not None:
+        out["app_instance_arn"] = data["AppInstanceArn"]
+    else:
+        out["app_instance_arn"] = ""
     if data.get("StreamingConfigurations") is not None:
         import capo_chime_sdk_messaging.types.streaming_configuration_list
 

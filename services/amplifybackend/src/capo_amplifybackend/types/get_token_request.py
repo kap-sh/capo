@@ -23,4 +23,12 @@ def serialize_json(value: GetTokenRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetTokenRequest:
     out: GetTokenRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppId") is not None:
+        out["app_id"] = data["AppId"]
+    else:
+        out["app_id"] = ""
+    if data.get("SessionId") is not None:
+        out["session_id"] = data["SessionId"]
+    else:
+        out["session_id"] = ""
     return out

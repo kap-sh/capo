@@ -40,4 +40,36 @@ def serialize_json(value: ListRepositoryAssociationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRepositoryAssociationsRequest:
     out: ListRepositoryAssociationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ProviderTypes") is not None:
+        import capo_codeguru_reviewer.types.provider_types
+
+        out["provider_types"] = (
+            capo_codeguru_reviewer.types.provider_types.deserialize_json(
+                data["ProviderTypes"]
+            )
+        )
+    if data.get("States") is not None:
+        import capo_codeguru_reviewer.types.repository_association_states
+
+        out["states"] = (
+            capo_codeguru_reviewer.types.repository_association_states.deserialize_json(
+                data["States"]
+            )
+        )
+    if data.get("Names") is not None:
+        import capo_codeguru_reviewer.types.names
+
+        out["names"] = capo_codeguru_reviewer.types.names.deserialize_json(
+            data["Names"]
+        )
+    if data.get("Owners") is not None:
+        import capo_codeguru_reviewer.types.owners
+
+        out["owners"] = capo_codeguru_reviewer.types.owners.deserialize_json(
+            data["Owners"]
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

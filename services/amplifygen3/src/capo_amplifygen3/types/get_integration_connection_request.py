@@ -21,4 +21,8 @@ def serialize_json(value: GetIntegrationConnectionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetIntegrationConnectionRequest:
     out: GetIntegrationConnectionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ConnectionId") is not None:
+        out["connection_id"] = data["ConnectionId"]
+    else:
+        out["connection_id"] = ""
     return out

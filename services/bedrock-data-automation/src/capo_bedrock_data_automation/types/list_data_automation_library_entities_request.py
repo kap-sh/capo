@@ -35,6 +35,24 @@ def serialize_json(value: ListDataAutomationLibraryEntitiesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDataAutomationLibraryEntitiesRequest:
     out: ListDataAutomationLibraryEntitiesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("libraryArn") is not None:
+        out["library_arn"] = data["libraryArn"]
+    else:
+        out["library_arn"] = ""
+    if data.get("entityType") is not None:
+        import capo_bedrock_data_automation.types.entity_type
+
+        out["entity_type"] = (
+            capo_bedrock_data_automation.types.entity_type.deserialize_json(
+                data["entityType"]
+            )
+        )
+    else:
+        import typing
+
+        out["entity_type"] = typing.cast(
+            "capo_bedrock_data_automation.types.entity_type.EntityType", ""
+        )
     if data.get("maxResults") is not None:
         out["max_results"] = data["maxResults"]
     if data.get("nextToken") is not None:

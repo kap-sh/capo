@@ -34,6 +34,10 @@ def serialize_json(value: UpdateRestoreTestingSelectionInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRestoreTestingSelectionInput:
     out: UpdateRestoreTestingSelectionInput = {}  # type: ignore[typeddict-item]
+    if data.get("RestoreTestingPlanName") is not None:
+        out["restore_testing_plan_name"] = data["RestoreTestingPlanName"]
+    else:
+        out["restore_testing_plan_name"] = ""
     if data.get("RestoreTestingSelection") is not None:
         import capo_backup.types.restore_testing_selection_for_update
 
@@ -46,6 +50,10 @@ def deserialize_json(data: dict) -> UpdateRestoreTestingSelectionInput:
         raise DeserializationError(
             "UpdateRestoreTestingSelectionInput.restore_testing_selection required"
         )
+    if data.get("RestoreTestingSelectionName") is not None:
+        out["restore_testing_selection_name"] = data["RestoreTestingSelectionName"]
+    else:
+        out["restore_testing_selection_name"] = ""
     return out
 
 

@@ -25,6 +25,10 @@ def serialize_json(value: ListInvestigationGroupsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListInvestigationGroupsInput:
     out: ListInvestigationGroupsInput = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out
 
 

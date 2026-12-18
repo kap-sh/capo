@@ -77,6 +77,10 @@ def deserialize_json(data: dict) -> CreateManagedEndpointRequest:
         out["name"] = data["name"]
     else:
         out["name"] = ""
+    if data.get("virtualClusterId") is not None:
+        out["virtual_cluster_id"] = data["virtualClusterId"]
+    else:
+        out["virtual_cluster_id"] = ""
     if data.get("type") is not None:
         out["type"] = data["type"]
     else:

@@ -33,6 +33,10 @@ def serialize_json(value: DescribeDeviceEc2Input) -> dict:
 
 def deserialize_json(data: dict) -> DescribeDeviceEc2Input:
     out: DescribeDeviceEc2Input = {}  # type: ignore[typeddict-item]
+    if data.get("managedDeviceId") is not None:
+        out["managed_device_id"] = data["managedDeviceId"]
+    else:
+        out["managed_device_id"] = ""
     if data.get("instanceIds") is not None:
         import capo_snow_device_management.types.instance_ids_list
 

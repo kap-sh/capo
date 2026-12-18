@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_macie2.types.list_resource_profile_artifacts_response.ListResourceProfileArtifactsResponse:
     out: capo_macie2.types.list_resource_profile_artifacts_response.ListResourceProfileArtifactsResponse = capo_macie2.types.list_resource_profile_artifacts_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_macie2.types.list_resource_profile_artifacts_response.ListResourceProfileArtifactsResponse:
     out: capo_macie2.types.list_resource_profile_artifacts_response.ListResourceProfileArtifactsResponse = capo_macie2.types.list_resource_profile_artifacts_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

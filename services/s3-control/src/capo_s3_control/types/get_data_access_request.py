@@ -45,4 +45,49 @@ def serialize_xml(value: GetDataAccessRequest, parent: Element, tag: str) -> Non
 
 def deserialize_xml(el: Element) -> GetDataAccessRequest:
     out: GetDataAccessRequest = {}  # type: ignore[typeddict-item]
+    child_target = el.find("Target")
+    if child_target is not None:
+        out["target"] = str(child_target.text or "")
+    else:
+        out["target"] = ""
+    child_permission = el.find("Permission")
+    if child_permission is not None:
+        import capo_s3_control.types.permission
+
+        out["permission"] = capo_s3_control.types.permission.deserialize_xml(
+            child_permission
+        )
+    else:
+        import typing
+
+        out["permission"] = typing.cast(
+            "capo_s3_control.types.permission.Permission", ""
+        )
+    child_duration_seconds = el.find("DurationSeconds")
+    if child_duration_seconds is not None:
+        out["duration_seconds"] = int(child_duration_seconds.text or "")
+    child_privilege = el.find("Privilege")
+    if child_privilege is not None:
+        import capo_s3_control.types.privilege
+
+        out["privilege"] = capo_s3_control.types.privilege.deserialize_xml(
+            child_privilege
+        )
+    child_target_type = el.find("TargetType")
+    if child_target_type is not None:
+        import capo_s3_control.types.s3_prefix_type
+
+        out["target_type"] = capo_s3_control.types.s3_prefix_type.deserialize_xml(
+            child_target_type
+        )
+    child_audit_context = el.find("AuditContext")
+    if child_audit_context is not None:
+        out["audit_context"] = str(child_audit_context.text or "")
+    child_instance_scope = el.find("InstanceScope")
+    if child_instance_scope is not None:
+        import capo_s3_control.types.instance_scope
+
+        out["instance_scope"] = capo_s3_control.types.instance_scope.deserialize_xml(
+            child_instance_scope
+        )
     return out

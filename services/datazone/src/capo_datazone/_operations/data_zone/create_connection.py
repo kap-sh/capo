@@ -84,7 +84,7 @@ def handle_response(
 ) -> capo_datazone.types.create_connection_output.CreateConnectionOutput:
     out: capo_datazone.types.create_connection_output.CreateConnectionOutput = (
         capo_datazone.types.create_connection_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -95,7 +95,7 @@ async def async_handle_response(
 ) -> capo_datazone.types.create_connection_output.CreateConnectionOutput:
     out: capo_datazone.types.create_connection_output.CreateConnectionOutput = (
         capo_datazone.types.create_connection_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

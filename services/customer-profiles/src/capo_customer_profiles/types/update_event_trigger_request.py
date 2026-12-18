@@ -78,6 +78,14 @@ def serialize_json(value: UpdateEventTriggerRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateEventTriggerRequest:
     out: UpdateEventTriggerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("EventTriggerName") is not None:
+        out["event_trigger_name"] = data["EventTriggerName"]
+    else:
+        out["event_trigger_name"] = ""
     if data.get("ObjectTypeName") is not None:
         out["object_type_name"] = data["ObjectTypeName"]
     if data.get("Description") is not None:

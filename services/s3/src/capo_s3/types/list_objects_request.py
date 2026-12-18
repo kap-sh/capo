@@ -47,4 +47,28 @@ def serialize_xml(value: ListObjectsRequest, parent: Element, tag: str) -> None:
 
 def deserialize_xml(el: Element) -> ListObjectsRequest:
     out: ListObjectsRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
+    child_delimiter = el.find("Delimiter")
+    if child_delimiter is not None:
+        out["delimiter"] = str(child_delimiter.text or "")
+    child_encoding_type = el.find("EncodingType")
+    if child_encoding_type is not None:
+        import capo_s3.types.encoding_type
+
+        out["encoding_type"] = capo_s3.types.encoding_type.deserialize_xml(
+            child_encoding_type
+        )
+    child_marker = el.find("Marker")
+    if child_marker is not None:
+        out["marker"] = str(child_marker.text or "")
+    child_max_keys = el.find("MaxKeys")
+    if child_max_keys is not None:
+        out["max_keys"] = int(child_max_keys.text or "")
+    child_prefix = el.find("Prefix")
+    if child_prefix is not None:
+        out["prefix"] = str(child_prefix.text or "")
     return out

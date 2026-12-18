@@ -88,6 +88,10 @@ def serialize_json(value: CreateVpcConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateVpcConfigurationRequest:
     out: CreateVpcConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("knowledgeBaseId") is not None:
+        out["knowledge_base_id"] = data["knowledgeBaseId"]
+    else:
+        out["knowledge_base_id"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("vpcId") is not None:

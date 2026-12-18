@@ -74,7 +74,7 @@ def handle_response(
 ) -> capo_nova_act.types.invoke_act_step_response.InvokeActStepResponse:
     out: capo_nova_act.types.invoke_act_step_response.InvokeActStepResponse = (
         capo_nova_act.types.invoke_act_step_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -85,7 +85,7 @@ async def async_handle_response(
 ) -> capo_nova_act.types.invoke_act_step_response.InvokeActStepResponse:
     out: capo_nova_act.types.invoke_act_step_response.InvokeActStepResponse = (
         capo_nova_act.types.invoke_act_step_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

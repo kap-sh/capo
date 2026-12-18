@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_backup_external.types.get_agent_upgrade_settings_output.GetAgentUpgradeSettingsOutput:
     out: capo_backup_external.types.get_agent_upgrade_settings_output.GetAgentUpgradeSettingsOutput = capo_backup_external.types.get_agent_upgrade_settings_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_backup_external.types.get_agent_upgrade_settings_output.GetAgentUpgradeSettingsOutput:
     out: capo_backup_external.types.get_agent_upgrade_settings_output.GetAgentUpgradeSettingsOutput = capo_backup_external.types.get_agent_upgrade_settings_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

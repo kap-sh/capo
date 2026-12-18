@@ -21,4 +21,10 @@ def serialize_json(value: GetAccessLogSubscriptionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAccessLogSubscriptionRequest:
     out: GetAccessLogSubscriptionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("accessLogSubscriptionIdentifier") is not None:
+        out["access_log_subscription_identifier"] = data[
+            "accessLogSubscriptionIdentifier"
+        ]
+    else:
+        out["access_log_subscription_identifier"] = ""
     return out

@@ -29,4 +29,10 @@ def serialize_json(value: ListCollaborationsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListCollaborationsInput:
     out: ListCollaborationsInput = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("memberStatus") is not None:
+        out["member_status"] = data["memberStatus"]
     return out

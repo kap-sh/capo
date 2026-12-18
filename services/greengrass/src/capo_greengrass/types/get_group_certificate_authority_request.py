@@ -23,4 +23,12 @@ def serialize_json(value: GetGroupCertificateAuthorityRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetGroupCertificateAuthorityRequest:
     out: GetGroupCertificateAuthorityRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CertificateAuthorityId") is not None:
+        out["certificate_authority_id"] = data["CertificateAuthorityId"]
+    else:
+        out["certificate_authority_id"] = ""
+    if data.get("GroupId") is not None:
+        out["group_id"] = data["GroupId"]
+    else:
+        out["group_id"] = ""
     return out

@@ -148,6 +148,10 @@ def deserialize_json(data: dict) -> CreateAccountSubscriptionRequest:
             "capo_quicksight.types.authentication_method_option.AuthenticationMethodOption",
             "",
         )
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
     if data.get("AccountName") is not None:
         out["account_name"] = data["AccountName"]
     else:

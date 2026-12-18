@@ -35,6 +35,10 @@ def serialize_json(value: UpdateWirelessDeviceImportTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateWirelessDeviceImportTaskRequest:
     out: UpdateWirelessDeviceImportTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     if data.get("Sidewalk") is not None:
         import capo_iot_wireless.types.sidewalk_update_import_info
 

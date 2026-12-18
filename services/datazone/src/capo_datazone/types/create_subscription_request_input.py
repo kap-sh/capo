@@ -99,6 +99,10 @@ def serialize_json(value: CreateSubscriptionRequestInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateSubscriptionRequestInput:
     out: CreateSubscriptionRequestInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("subscribedPrincipals") is not None:
         import capo_datazone.types.subscribed_principal_inputs
 

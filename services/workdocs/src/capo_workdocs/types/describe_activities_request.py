@@ -51,6 +51,32 @@ def serialize_json(value: DescribeActivitiesRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeActivitiesRequest:
     out: DescribeActivitiesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("StartTime") is not None:
+        import capo_workdocs.types.timestamp_type
+
+        out["start_time"] = capo_workdocs.types.timestamp_type.deserialize_json(
+            data["StartTime"]
+        )
+    if data.get("EndTime") is not None:
+        import capo_workdocs.types.timestamp_type
+
+        out["end_time"] = capo_workdocs.types.timestamp_type.deserialize_json(
+            data["EndTime"]
+        )
+    if data.get("OrganizationId") is not None:
+        out["organization_id"] = data["OrganizationId"]
+    if data.get("ActivityTypes") is not None:
+        out["activity_types"] = data["ActivityTypes"]
+    if data.get("ResourceId") is not None:
+        out["resource_id"] = data["ResourceId"]
+    if data.get("UserId") is not None:
+        out["user_id"] = data["UserId"]
+    if data.get("IncludeIndirectActivities") is not None:
+        out["include_indirect_activities"] = data["IncludeIndirectActivities"]
+    if data.get("Limit") is not None:
+        out["limit"] = data["Limit"]
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
     return out
 
 

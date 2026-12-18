@@ -35,6 +35,10 @@ def serialize_json(value: RegisterCapabilityRequest) -> dict:
 
 def deserialize_json(data: dict) -> RegisterCapabilityRequest:
     out: RegisterCapabilityRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("capabilityName") is not None:
         out["capability_name"] = data["capabilityName"]
     else:

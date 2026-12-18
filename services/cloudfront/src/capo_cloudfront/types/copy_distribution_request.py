@@ -34,6 +34,11 @@ def serialize_xml(value: CopyDistributionRequest, parent: Element, tag: str) -> 
 
 def deserialize_xml(el: Element) -> CopyDistributionRequest:
     out: CopyDistributionRequest = {}  # type: ignore[typeddict-item]
+    child_primary_distribution_id = el.find("PrimaryDistributionId")
+    if child_primary_distribution_id is not None:
+        out["primary_distribution_id"] = str(child_primary_distribution_id.text or "")
+    else:
+        out["primary_distribution_id"] = ""
     child_caller_reference = el.find("CallerReference")
     if child_caller_reference is not None:
         out["caller_reference"] = str(child_caller_reference.text or "")

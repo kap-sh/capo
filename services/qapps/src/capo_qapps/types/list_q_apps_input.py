@@ -27,4 +27,8 @@ def serialize_json(value: ListQAppsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListQAppsInput:
     out: ListQAppsInput = {}  # type: ignore[typeddict-item]
+    if data.get("limit") is not None:
+        out["limit"] = data["limit"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

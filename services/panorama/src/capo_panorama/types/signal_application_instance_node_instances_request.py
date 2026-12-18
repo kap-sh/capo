@@ -31,6 +31,10 @@ def serialize_json(value: SignalApplicationInstanceNodeInstancesRequest) -> dict
 
 def deserialize_json(data: dict) -> SignalApplicationInstanceNodeInstancesRequest:
     out: SignalApplicationInstanceNodeInstancesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationInstanceId") is not None:
+        out["application_instance_id"] = data["ApplicationInstanceId"]
+    else:
+        out["application_instance_id"] = ""
     if data.get("NodeSignals") is not None:
         import capo_panorama.types.node_signal_list
 

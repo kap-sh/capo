@@ -21,4 +21,8 @@ def serialize_json(value: DeleteWirelessGatewayRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteWirelessGatewayRequest:
     out: DeleteWirelessGatewayRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     return out

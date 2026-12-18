@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_bedrock.types.put_trusted_access_program_organization_enrollment_response.PutTrustedAccessProgramOrganizationEnrollmentResponse:
     out: capo_bedrock.types.put_trusted_access_program_organization_enrollment_response.PutTrustedAccessProgramOrganizationEnrollmentResponse = capo_bedrock.types.put_trusted_access_program_organization_enrollment_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_bedrock.types.put_trusted_access_program_organization_enrollment_response.PutTrustedAccessProgramOrganizationEnrollmentResponse:
     out: capo_bedrock.types.put_trusted_access_program_organization_enrollment_response.PutTrustedAccessProgramOrganizationEnrollmentResponse = capo_bedrock.types.put_trusted_access_program_organization_enrollment_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

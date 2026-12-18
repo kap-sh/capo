@@ -110,6 +110,14 @@ def serialize_json(value: PutEnvironmentBlueprintConfigurationInput) -> dict:
 
 def deserialize_json(data: dict) -> PutEnvironmentBlueprintConfigurationInput:
     out: PutEnvironmentBlueprintConfigurationInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("environmentBlueprintIdentifier") is not None:
+        out["environment_blueprint_identifier"] = data["environmentBlueprintIdentifier"]
+    else:
+        out["environment_blueprint_identifier"] = ""
     if data.get("provisioningRoleArn") is not None:
         out["provisioning_role_arn"] = data["provisioningRoleArn"]
     if data.get("manageAccessRoleArn") is not None:

@@ -73,7 +73,7 @@ def handle_response(
 ) -> capo_iot.types.list_attached_policies_response.ListAttachedPoliciesResponse:
     out: capo_iot.types.list_attached_policies_response.ListAttachedPoliciesResponse = (
         capo_iot.types.list_attached_policies_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_iot.types.list_attached_policies_response.ListAttachedPoliciesResponse:
     out: capo_iot.types.list_attached_policies_response.ListAttachedPoliciesResponse = (
         capo_iot.types.list_attached_policies_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

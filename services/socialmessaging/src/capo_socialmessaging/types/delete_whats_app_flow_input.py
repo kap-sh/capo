@@ -24,4 +24,12 @@ def serialize_json(value: DeleteWhatsAppFlowInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteWhatsAppFlowInput:
     out: DeleteWhatsAppFlowInput = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
+    if data.get("flowId") is not None:
+        out["flow_id"] = data["flowId"]
+    else:
+        out["flow_id"] = ""
     return out

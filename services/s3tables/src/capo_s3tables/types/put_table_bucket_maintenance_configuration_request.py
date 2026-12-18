@@ -36,6 +36,25 @@ def serialize_json(value: PutTableBucketMaintenanceConfigurationRequest) -> dict
 
 def deserialize_json(data: dict) -> PutTableBucketMaintenanceConfigurationRequest:
     out: PutTableBucketMaintenanceConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableBucketARN") is not None:
+        out["table_bucket_arn"] = data["tableBucketARN"]
+    else:
+        out["table_bucket_arn"] = ""
+    if data.get("type") is not None:
+        import capo_s3tables.types.table_bucket_maintenance_type
+
+        out["type"] = (
+            capo_s3tables.types.table_bucket_maintenance_type.deserialize_json(
+                data["type"]
+            )
+        )
+    else:
+        import typing
+
+        out["type"] = typing.cast(
+            "capo_s3tables.types.table_bucket_maintenance_type.TableBucketMaintenanceType",
+            "",
+        )
     if data.get("value") is not None:
         import capo_s3tables.types.table_bucket_maintenance_configuration_value
 

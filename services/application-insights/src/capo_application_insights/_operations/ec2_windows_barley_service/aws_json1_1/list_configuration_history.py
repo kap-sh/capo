@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_application_insights.types.list_configuration_history_response.ListConfigurationHistoryResponse:
     out: capo_application_insights.types.list_configuration_history_response.ListConfigurationHistoryResponse = capo_application_insights.types.list_configuration_history_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_application_insights.types.list_configuration_history_response.ListConfigurationHistoryResponse:
     out: capo_application_insights.types.list_configuration_history_response.ListConfigurationHistoryResponse = capo_application_insights.types.list_configuration_history_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

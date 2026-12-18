@@ -27,4 +27,10 @@ def serialize_json(value: DescribeReservedInstanceOfferingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeReservedInstanceOfferingsRequest:
     out: DescribeReservedInstanceOfferingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ReservedInstanceOfferingId") is not None:
+        out["reserved_instance_offering_id"] = data["ReservedInstanceOfferingId"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

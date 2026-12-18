@@ -32,4 +32,20 @@ def serialize_json(value: ListQueuedMessagesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListQueuedMessagesRequest:
     out: ListQueuedMessagesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("WirelessDeviceType") is not None:
+        import capo_iot_wireless.types.wireless_device_type
+
+        out["wireless_device_type"] = (
+            capo_iot_wireless.types.wireless_device_type.deserialize_json(
+                data["WirelessDeviceType"]
+            )
+        )
     return out

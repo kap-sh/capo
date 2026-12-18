@@ -29,6 +29,14 @@ def serialize_json(value: AbortDocumentVersionUploadRequest) -> dict:
 
 def deserialize_json(data: dict) -> AbortDocumentVersionUploadRequest:
     out: AbortDocumentVersionUploadRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DocumentId") is not None:
+        out["document_id"] = data["DocumentId"]
+    else:
+        out["document_id"] = ""
+    if data.get("VersionId") is not None:
+        out["version_id"] = data["VersionId"]
+    else:
+        out["version_id"] = ""
     return out
 
 

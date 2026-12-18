@@ -73,7 +73,7 @@ def handle_response(
 ) -> capo_iot.types.update_stream_response.UpdateStreamResponse:
     out: capo_iot.types.update_stream_response.UpdateStreamResponse = (
         capo_iot.types.update_stream_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_iot.types.update_stream_response.UpdateStreamResponse:
     out: capo_iot.types.update_stream_response.UpdateStreamResponse = (
         capo_iot.types.update_stream_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

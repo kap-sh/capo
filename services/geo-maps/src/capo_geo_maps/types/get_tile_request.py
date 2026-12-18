@@ -36,6 +36,32 @@ def serialize_json(value: GetTileRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetTileRequest:
     out: GetTileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AdditionalFeatures") is not None:
+        import capo_geo_maps.types.tile_additional_feature_list
+
+        out["additional_features"] = (
+            capo_geo_maps.types.tile_additional_feature_list.deserialize_json(
+                data["AdditionalFeatures"]
+            )
+        )
+    if data.get("Tileset") is not None:
+        out["tileset"] = data["Tileset"]
+    else:
+        out["tileset"] = ""
+    if data.get("Z") is not None:
+        out["z"] = data["Z"]
+    else:
+        out["z"] = ""
+    if data.get("X") is not None:
+        out["x"] = data["X"]
+    else:
+        out["x"] = ""
+    if data.get("Y") is not None:
+        out["y"] = data["Y"]
+    else:
+        out["y"] = ""
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     return out
 
 

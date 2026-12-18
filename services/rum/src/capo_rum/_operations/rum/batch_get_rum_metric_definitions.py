@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_rum.types.batch_get_rum_metric_definitions_response.BatchGetRumMetricDefinitionsResponse:
     out: capo_rum.types.batch_get_rum_metric_definitions_response.BatchGetRumMetricDefinitionsResponse = capo_rum.types.batch_get_rum_metric_definitions_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_rum.types.batch_get_rum_metric_definitions_response.BatchGetRumMetricDefinitionsResponse:
     out: capo_rum.types.batch_get_rum_metric_definitions_response.BatchGetRumMetricDefinitionsResponse = capo_rum.types.batch_get_rum_metric_definitions_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -38,4 +38,24 @@ def serialize_json(value: ListReservationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListReservationsRequest:
     out: ListReservationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelClass") is not None:
+        out["channel_class"] = data["ChannelClass"]
+    if data.get("Codec") is not None:
+        out["codec"] = data["Codec"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("MaximumBitrate") is not None:
+        out["maximum_bitrate"] = data["MaximumBitrate"]
+    if data.get("MaximumFramerate") is not None:
+        out["maximum_framerate"] = data["MaximumFramerate"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("Resolution") is not None:
+        out["resolution"] = data["Resolution"]
+    if data.get("ResourceType") is not None:
+        out["resource_type"] = data["ResourceType"]
+    if data.get("SpecialFeature") is not None:
+        out["special_feature"] = data["SpecialFeature"]
+    if data.get("VideoQuality") is not None:
+        out["video_quality"] = data["VideoQuality"]
     return out

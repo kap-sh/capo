@@ -28,4 +28,10 @@ def serialize_json(value: DeletePaymentManagerRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeletePaymentManagerRequest:
     out: DeletePaymentManagerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("paymentManagerId") is not None:
+        out["payment_manager_id"] = data["paymentManagerId"]
+    else:
+        out["payment_manager_id"] = ""
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

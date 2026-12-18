@@ -29,4 +29,7 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ListStorageLensConfigurationsRequest:
     out: ListStorageLensConfigurationsRequest = {}  # type: ignore[typeddict-item]
+    child_next_token = el.find("NextToken")
+    if child_next_token is not None:
+        out["next_token"] = str(child_next_token.text or "")
     return out

@@ -30,4 +30,14 @@ def serialize_json(value: ListAttachmentRoutingPolicyAssociationsRequest) -> dic
 
 def deserialize_json(data: dict) -> ListAttachmentRoutingPolicyAssociationsRequest:
     out: ListAttachmentRoutingPolicyAssociationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CoreNetworkId") is not None:
+        out["core_network_id"] = data["CoreNetworkId"]
+    else:
+        out["core_network_id"] = ""
+    if data.get("AttachmentId") is not None:
+        out["attachment_id"] = data["AttachmentId"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

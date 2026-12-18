@@ -50,7 +50,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_datasync.types.describe_location_fsx_windows_response.DescribeLocationFsxWindowsResponse:
     out: capo_datasync.types.describe_location_fsx_windows_response.DescribeLocationFsxWindowsResponse = capo_datasync.types.describe_location_fsx_windows_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -59,7 +59,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_datasync.types.describe_location_fsx_windows_response.DescribeLocationFsxWindowsResponse:
     out: capo_datasync.types.describe_location_fsx_windows_response.DescribeLocationFsxWindowsResponse = capo_datasync.types.describe_location_fsx_windows_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

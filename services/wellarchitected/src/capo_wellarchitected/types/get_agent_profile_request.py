@@ -21,4 +21,8 @@ def serialize_json(value: GetAgentProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAgentProfileRequest:
     out: GetAgentProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profileArn") is not None:
+        out["profile_arn"] = data["profileArn"]
+    else:
+        out["profile_arn"] = ""
     return out

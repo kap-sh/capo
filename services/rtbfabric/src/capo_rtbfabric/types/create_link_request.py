@@ -61,6 +61,10 @@ def serialize_json(value: CreateLinkRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateLinkRequest:
     out: CreateLinkRequest = {}  # type: ignore[typeddict-item]
+    if data.get("gatewayId") is not None:
+        out["gateway_id"] = data["gatewayId"]
+    else:
+        out["gateway_id"] = ""
     if data.get("peerGatewayId") is not None:
         out["peer_gateway_id"] = data["peerGatewayId"]
     else:

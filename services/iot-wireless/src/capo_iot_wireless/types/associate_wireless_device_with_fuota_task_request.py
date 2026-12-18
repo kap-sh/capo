@@ -23,6 +23,10 @@ def serialize_json(value: AssociateWirelessDeviceWithFuotaTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateWirelessDeviceWithFuotaTaskRequest:
     out: AssociateWirelessDeviceWithFuotaTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     if data.get("WirelessDeviceId") is not None:
         out["wireless_device_id"] = data["WirelessDeviceId"]
     else:

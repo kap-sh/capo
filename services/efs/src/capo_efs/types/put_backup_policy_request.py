@@ -31,6 +31,10 @@ def serialize_json(value: PutBackupPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutBackupPolicyRequest:
     out: PutBackupPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FileSystemId") is not None:
+        out["file_system_id"] = data["FileSystemId"]
+    else:
+        out["file_system_id"] = ""
     if data.get("BackupPolicy") is not None:
         import capo_efs.types.backup_policy
 

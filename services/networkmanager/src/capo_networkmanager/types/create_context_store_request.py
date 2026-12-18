@@ -40,6 +40,10 @@ def serialize_json(value: CreateContextStoreRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateContextStoreRequest:
     out: CreateContextStoreRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GlobalNetworkId") is not None:
+        out["global_network_id"] = data["GlobalNetworkId"]
+    else:
+        out["global_network_id"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("Tags") is not None:

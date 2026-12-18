@@ -59,7 +59,7 @@ def handle_response(
 ) -> capo_eks.types.update_access_entry_response.UpdateAccessEntryResponse:
     out: capo_eks.types.update_access_entry_response.UpdateAccessEntryResponse = (
         capo_eks.types.update_access_entry_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -70,7 +70,7 @@ async def async_handle_response(
 ) -> capo_eks.types.update_access_entry_response.UpdateAccessEntryResponse:
     out: capo_eks.types.update_access_entry_response.UpdateAccessEntryResponse = (
         capo_eks.types.update_access_entry_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

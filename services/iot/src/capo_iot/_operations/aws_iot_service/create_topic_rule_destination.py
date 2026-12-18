@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iot.types.create_topic_rule_destination_response.CreateTopicRuleDestinationResponse:
     out: capo_iot.types.create_topic_rule_destination_response.CreateTopicRuleDestinationResponse = capo_iot.types.create_topic_rule_destination_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -76,7 +76,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot.types.create_topic_rule_destination_response.CreateTopicRuleDestinationResponse:
     out: capo_iot.types.create_topic_rule_destination_response.CreateTopicRuleDestinationResponse = capo_iot.types.create_topic_rule_destination_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

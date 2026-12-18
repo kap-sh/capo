@@ -27,4 +27,20 @@ def serialize_json(value: ListAssessmentFrameworksRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAssessmentFrameworksRequest:
     out: ListAssessmentFrameworksRequest = {}  # type: ignore[typeddict-item]
+    if data.get("frameworkType") is not None:
+        import capo_auditmanager.types.framework_type
+
+        out["framework_type"] = capo_auditmanager.types.framework_type.deserialize_json(
+            data["frameworkType"]
+        )
+    else:
+        import typing
+
+        out["framework_type"] = typing.cast(
+            "capo_auditmanager.types.framework_type.FrameworkType", ""
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

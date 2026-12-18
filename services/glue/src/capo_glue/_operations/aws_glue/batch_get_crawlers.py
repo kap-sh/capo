@@ -48,7 +48,7 @@ def handle_response(
 ) -> capo_glue.types.batch_get_crawlers_response.BatchGetCrawlersResponse:
     out: capo_glue.types.batch_get_crawlers_response.BatchGetCrawlersResponse = (
         capo_glue.types.batch_get_crawlers_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -59,7 +59,7 @@ async def async_handle_response(
 ) -> capo_glue.types.batch_get_crawlers_response.BatchGetCrawlersResponse:
     out: capo_glue.types.batch_get_crawlers_response.BatchGetCrawlersResponse = (
         capo_glue.types.batch_get_crawlers_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

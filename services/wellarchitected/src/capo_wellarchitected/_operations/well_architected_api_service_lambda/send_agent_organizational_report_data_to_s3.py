@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_wellarchitected.types.send_agent_organizational_report_data_to_s3_response.SendAgentOrganizationalReportDataToS3Response:
     out: capo_wellarchitected.types.send_agent_organizational_report_data_to_s3_response.SendAgentOrganizationalReportDataToS3Response = capo_wellarchitected.types.send_agent_organizational_report_data_to_s3_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_wellarchitected.types.send_agent_organizational_report_data_to_s3_response.SendAgentOrganizationalReportDataToS3Response:
     out: capo_wellarchitected.types.send_agent_organizational_report_data_to_s3_response.SendAgentOrganizationalReportDataToS3Response = capo_wellarchitected.types.send_agent_organizational_report_data_to_s3_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

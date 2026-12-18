@@ -72,7 +72,7 @@ def handle_response(
 ) -> capo_codedeploy.types.get_deployment_group_output.GetDeploymentGroupOutput:
     out: capo_codedeploy.types.get_deployment_group_output.GetDeploymentGroupOutput = (
         capo_codedeploy.types.get_deployment_group_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -83,7 +83,7 @@ async def async_handle_response(
 ) -> capo_codedeploy.types.get_deployment_group_output.GetDeploymentGroupOutput:
     out: capo_codedeploy.types.get_deployment_group_output.GetDeploymentGroupOutput = (
         capo_codedeploy.types.get_deployment_group_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

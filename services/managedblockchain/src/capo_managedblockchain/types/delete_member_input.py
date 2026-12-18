@@ -23,4 +23,12 @@ def serialize_json(value: DeleteMemberInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteMemberInput:
     out: DeleteMemberInput = {}  # type: ignore[typeddict-item]
+    if data.get("NetworkId") is not None:
+        out["network_id"] = data["NetworkId"]
+    else:
+        out["network_id"] = ""
+    if data.get("MemberId") is not None:
+        out["member_id"] = data["MemberId"]
+    else:
+        out["member_id"] = ""
     return out

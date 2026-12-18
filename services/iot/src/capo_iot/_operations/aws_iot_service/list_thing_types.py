@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_iot.types.list_thing_types_response.ListThingTypesResponse:
     out: capo_iot.types.list_thing_types_response.ListThingTypesResponse = (
         capo_iot.types.list_thing_types_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> capo_iot.types.list_thing_types_response.ListThingTypesResponse:
     out: capo_iot.types.list_thing_types_response.ListThingTypesResponse = (
         capo_iot.types.list_thing_types_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

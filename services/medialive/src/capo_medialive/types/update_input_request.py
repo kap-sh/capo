@@ -168,6 +168,10 @@ def deserialize_json(data: dict) -> UpdateInputRequest:
                 data["inputDevices"]
             )
         )
+    if data.get("InputId") is not None:
+        out["input_id"] = data["InputId"]
+    else:
+        out["input_id"] = ""
     if data.get("inputSecurityGroups") is not None:
         import capo_medialive.types.__list_of__string
 

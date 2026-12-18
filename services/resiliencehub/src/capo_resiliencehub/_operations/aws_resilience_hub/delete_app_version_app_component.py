@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_resiliencehub.types.delete_app_version_app_component_response.DeleteAppVersionAppComponentResponse:
     out: capo_resiliencehub.types.delete_app_version_app_component_response.DeleteAppVersionAppComponentResponse = capo_resiliencehub.types.delete_app_version_app_component_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_resiliencehub.types.delete_app_version_app_component_response.DeleteAppVersionAppComponentResponse:
     out: capo_resiliencehub.types.delete_app_version_app_component_response.DeleteAppVersionAppComponentResponse = capo_resiliencehub.types.delete_app_version_app_component_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

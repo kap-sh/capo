@@ -36,6 +36,10 @@ def serialize_json(value: RegisterKnowledgeBaseReplicaKeyRequest) -> dict:
 
 def deserialize_json(data: dict) -> RegisterKnowledgeBaseReplicaKeyRequest:
     out: RegisterKnowledgeBaseReplicaKeyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("knowledgeBaseId") is not None:
+        out["knowledge_base_id"] = data["knowledgeBaseId"]
+    else:
+        out["knowledge_base_id"] = ""
     if data.get("replicaKmsKey") is not None:
         import capo_qconnect.types.replica_kms_key
 

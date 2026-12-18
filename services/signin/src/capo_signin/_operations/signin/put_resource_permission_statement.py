@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_signin.types.put_resource_permission_statement_output.PutResourcePermissionStatementOutput:
     out: capo_signin.types.put_resource_permission_statement_output.PutResourcePermissionStatementOutput = capo_signin.types.put_resource_permission_statement_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_signin.types.put_resource_permission_statement_output.PutResourcePermissionStatementOutput:
     out: capo_signin.types.put_resource_permission_statement_output.PutResourcePermissionStatementOutput = capo_signin.types.put_resource_permission_statement_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

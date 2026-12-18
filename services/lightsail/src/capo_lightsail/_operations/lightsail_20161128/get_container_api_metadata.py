@@ -58,7 +58,7 @@ def handle_response(
     capo_lightsail.types.get_container_api_metadata_result.GetContainerAPIMetadataResult
 ):
     out: capo_lightsail.types.get_container_api_metadata_result.GetContainerAPIMetadataResult = capo_lightsail.types.get_container_api_metadata_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -69,7 +69,7 @@ async def async_handle_response(
     capo_lightsail.types.get_container_api_metadata_result.GetContainerAPIMetadataResult
 ):
     out: capo_lightsail.types.get_container_api_metadata_result.GetContainerAPIMetadataResult = capo_lightsail.types.get_container_api_metadata_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

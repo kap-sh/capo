@@ -71,6 +71,10 @@ def serialize_json(value: UpdateScraperRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateScraperRequest:
     out: UpdateScraperRequest = {}  # type: ignore[typeddict-item]
+    if data.get("scraperId") is not None:
+        out["scraper_id"] = data["scraperId"]
+    else:
+        out["scraper_id"] = ""
     if data.get("alias") is not None:
         out["alias"] = data["alias"]
     if data.get("scrapeConfiguration") is not None:

@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_cloudfront_keyvaluestore.types.list_keys_response.ListKeysResponse:
     out: capo_cloudfront_keyvaluestore.types.list_keys_response.ListKeysResponse = (
         capo_cloudfront_keyvaluestore.types.list_keys_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_cloudfront_keyvaluestore.types.list_keys_response.ListKeysResponse:
     out: capo_cloudfront_keyvaluestore.types.list_keys_response.ListKeysResponse = (
         capo_cloudfront_keyvaluestore.types.list_keys_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

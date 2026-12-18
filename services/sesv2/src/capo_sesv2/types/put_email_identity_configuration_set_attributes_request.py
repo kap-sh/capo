@@ -28,6 +28,10 @@ def serialize_json(value: PutEmailIdentityConfigurationSetAttributesRequest) -> 
 
 def deserialize_json(data: dict) -> PutEmailIdentityConfigurationSetAttributesRequest:
     out: PutEmailIdentityConfigurationSetAttributesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("EmailIdentity") is not None:
+        out["email_identity"] = data["EmailIdentity"]
+    else:
+        out["email_identity"] = ""
     if data.get("ConfigurationSetName") is not None:
         out["configuration_set_name"] = data["ConfigurationSetName"]
     return out

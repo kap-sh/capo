@@ -32,6 +32,10 @@ def serialize_json(value: CreateLoggerDefinitionVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateLoggerDefinitionVersionRequest:
     out: CreateLoggerDefinitionVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("LoggerDefinitionId") is not None:
+        out["logger_definition_id"] = data["LoggerDefinitionId"]
+    else:
+        out["logger_definition_id"] = ""
     if data.get("Loggers") is not None:
         import capo_greengrass.types.__list_of_logger
 

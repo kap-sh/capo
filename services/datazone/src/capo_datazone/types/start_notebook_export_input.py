@@ -42,6 +42,10 @@ def serialize_json(value: StartNotebookExportInput) -> dict:
 
 def deserialize_json(data: dict) -> StartNotebookExportInput:
     out: StartNotebookExportInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("notebookIdentifier") is not None:
         out["notebook_identifier"] = data["notebookIdentifier"]
     else:

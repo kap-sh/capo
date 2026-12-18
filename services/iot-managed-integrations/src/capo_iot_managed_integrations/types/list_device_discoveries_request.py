@@ -36,4 +36,24 @@ def serialize_json(value: ListDeviceDiscoveriesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDeviceDiscoveriesRequest:
     out: ListDeviceDiscoveriesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("TypeFilter") is not None:
+        import capo_iot_managed_integrations.types.discovery_type
+
+        out["type_filter"] = (
+            capo_iot_managed_integrations.types.discovery_type.deserialize_json(
+                data["TypeFilter"]
+            )
+        )
+    if data.get("StatusFilter") is not None:
+        import capo_iot_managed_integrations.types.device_discovery_status
+
+        out["status_filter"] = (
+            capo_iot_managed_integrations.types.device_discovery_status.deserialize_json(
+                data["StatusFilter"]
+            )
+        )
     return out

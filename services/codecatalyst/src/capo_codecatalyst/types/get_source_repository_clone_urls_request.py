@@ -26,4 +26,16 @@ def serialize_json(value: GetSourceRepositoryCloneUrlsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSourceRepositoryCloneUrlsRequest:
     out: GetSourceRepositoryCloneUrlsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("spaceName") is not None:
+        out["space_name"] = data["spaceName"]
+    else:
+        out["space_name"] = ""
+    if data.get("projectName") is not None:
+        out["project_name"] = data["projectName"]
+    else:
+        out["project_name"] = ""
+    if data.get("sourceRepositoryName") is not None:
+        out["source_repository_name"] = data["sourceRepositoryName"]
+    else:
+        out["source_repository_name"] = ""
     return out

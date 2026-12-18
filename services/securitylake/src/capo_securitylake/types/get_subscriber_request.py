@@ -21,4 +21,8 @@ def serialize_json(value: GetSubscriberRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSubscriberRequest:
     out: GetSubscriberRequest = {}  # type: ignore[typeddict-item]
+    if data.get("subscriberId") is not None:
+        out["subscriber_id"] = data["subscriberId"]
+    else:
+        out["subscriber_id"] = ""
     return out

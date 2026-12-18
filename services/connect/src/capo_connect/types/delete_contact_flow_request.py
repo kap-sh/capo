@@ -24,4 +24,12 @@ def serialize_json(value: DeleteContactFlowRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteContactFlowRequest:
     out: DeleteContactFlowRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("ContactFlowId") is not None:
+        out["contact_flow_id"] = data["ContactFlowId"]
+    else:
+        out["contact_flow_id"] = ""
     return out

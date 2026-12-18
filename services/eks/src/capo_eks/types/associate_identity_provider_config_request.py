@@ -42,6 +42,10 @@ def serialize_json(value: AssociateIdentityProviderConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateIdentityProviderConfigRequest:
     out: AssociateIdentityProviderConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clusterName") is not None:
+        out["cluster_name"] = data["clusterName"]
+    else:
+        out["cluster_name"] = ""
     if data.get("oidc") is not None:
         import capo_eks.types.oidc_identity_provider_config_request
 

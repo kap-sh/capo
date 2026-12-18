@@ -38,4 +38,22 @@ def serialize_json(value: ListExperimentDefinitionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListExperimentDefinitionsRequest:
     out: ListExperimentDefinitionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationIdentifier") is not None:
+        out["application_identifier"] = data["ApplicationIdentifier"]
+    if data.get("ConfigurationProfileIdentifier") is not None:
+        out["configuration_profile_identifier"] = data["ConfigurationProfileIdentifier"]
+    if data.get("EnvironmentIdentifier") is not None:
+        out["environment_identifier"] = data["EnvironmentIdentifier"]
+    if data.get("Status") is not None:
+        import capo_appconfig.types.experiment_definition_status
+
+        out["status"] = (
+            capo_appconfig.types.experiment_definition_status.deserialize_json(
+                data["Status"]
+            )
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

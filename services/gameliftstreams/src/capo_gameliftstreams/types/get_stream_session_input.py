@@ -23,4 +23,12 @@ def serialize_json(value: GetStreamSessionInput) -> dict:
 
 def deserialize_json(data: dict) -> GetStreamSessionInput:
     out: GetStreamSessionInput = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("StreamSessionIdentifier") is not None:
+        out["stream_session_identifier"] = data["StreamSessionIdentifier"]
+    else:
+        out["stream_session_identifier"] = ""
     return out

@@ -29,4 +29,14 @@ def serialize_json(value: RestoreAnalysisRequest) -> dict:
 
 def deserialize_json(data: dict) -> RestoreAnalysisRequest:
     out: RestoreAnalysisRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("AnalysisId") is not None:
+        out["analysis_id"] = data["AnalysisId"]
+    else:
+        out["analysis_id"] = ""
+    if data.get("RestoreToFolders") is not None:
+        out["restore_to_folders"] = data["RestoreToFolders"]
     return out

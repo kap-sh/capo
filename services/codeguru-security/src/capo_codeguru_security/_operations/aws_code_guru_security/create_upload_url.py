@@ -59,7 +59,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codeguru_security.types.create_upload_url_response.CreateUploadUrlResponse:
     out: capo_codeguru_security.types.create_upload_url_response.CreateUploadUrlResponse = capo_codeguru_security.types.create_upload_url_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -68,7 +68,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codeguru_security.types.create_upload_url_response.CreateUploadUrlResponse:
     out: capo_codeguru_security.types.create_upload_url_response.CreateUploadUrlResponse = capo_codeguru_security.types.create_upload_url_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

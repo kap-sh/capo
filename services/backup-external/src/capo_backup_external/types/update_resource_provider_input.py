@@ -91,6 +91,10 @@ def serialize_json(value: UpdateResourceProviderInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateResourceProviderInput:
     out: UpdateResourceProviderInput = {}  # type: ignore[typeddict-item]
+    if data.get("Arn") is not None:
+        out["arn"] = data["Arn"]
+    else:
+        out["arn"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("ProviderConfiguration") is not None:

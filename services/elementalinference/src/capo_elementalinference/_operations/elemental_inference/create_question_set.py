@@ -75,7 +75,7 @@ def handle_response(
     capo_elementalinference.types.create_question_set_response.CreateQuestionSetResponse
 ):
     out: capo_elementalinference.types.create_question_set_response.CreateQuestionSetResponse = capo_elementalinference.types.create_question_set_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -86,7 +86,7 @@ async def async_handle_response(
     capo_elementalinference.types.create_question_set_response.CreateQuestionSetResponse
 ):
     out: capo_elementalinference.types.create_question_set_response.CreateQuestionSetResponse = capo_elementalinference.types.create_question_set_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

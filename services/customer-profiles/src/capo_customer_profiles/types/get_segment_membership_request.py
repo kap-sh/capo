@@ -31,6 +31,14 @@ def serialize_json(value: GetSegmentMembershipRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSegmentMembershipRequest:
     out: GetSegmentMembershipRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("SegmentDefinitionName") is not None:
+        out["segment_definition_name"] = data["SegmentDefinitionName"]
+    else:
+        out["segment_definition_name"] = ""
     if data.get("ProfileIds") is not None:
         import capo_customer_profiles.types.profile_ids
 

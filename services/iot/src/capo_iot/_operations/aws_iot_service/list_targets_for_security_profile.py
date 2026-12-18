@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iot.types.list_targets_for_security_profile_response.ListTargetsForSecurityProfileResponse:
     out: capo_iot.types.list_targets_for_security_profile_response.ListTargetsForSecurityProfileResponse = capo_iot.types.list_targets_for_security_profile_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot.types.list_targets_for_security_profile_response.ListTargetsForSecurityProfileResponse:
     out: capo_iot.types.list_targets_for_security_profile_response.ListTargetsForSecurityProfileResponse = capo_iot.types.list_targets_for_security_profile_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

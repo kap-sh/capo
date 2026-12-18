@@ -30,6 +30,14 @@ def serialize_json(value: UpdateSubscriptionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSubscriptionRequest:
     out: UpdateSubscriptionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("subscriptionId") is not None:
+        out["subscription_id"] = data["subscriptionId"]
+    else:
+        out["subscription_id"] = ""
     if data.get("type") is not None:
         import capo_qbusiness.types.subscription_type
 

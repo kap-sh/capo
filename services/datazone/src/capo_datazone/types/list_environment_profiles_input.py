@@ -46,6 +46,24 @@ def serialize_json(value: ListEnvironmentProfilesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListEnvironmentProfilesInput:
     out: ListEnvironmentProfilesInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("awsAccountId") is not None:
+        out["aws_account_id"] = data["awsAccountId"]
+    if data.get("awsAccountRegion") is not None:
+        out["aws_account_region"] = data["awsAccountRegion"]
+    if data.get("environmentBlueprintIdentifier") is not None:
+        out["environment_blueprint_identifier"] = data["environmentBlueprintIdentifier"]
+    if data.get("projectIdentifier") is not None:
+        out["project_identifier"] = data["projectIdentifier"]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out
 
 

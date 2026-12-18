@@ -74,7 +74,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_chime_sdk_messaging.types.update_channel_read_marker_response.UpdateChannelReadMarkerResponse:
     out: capo_chime_sdk_messaging.types.update_channel_read_marker_response.UpdateChannelReadMarkerResponse = capo_chime_sdk_messaging.types.update_channel_read_marker_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -83,7 +83,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_chime_sdk_messaging.types.update_channel_read_marker_response.UpdateChannelReadMarkerResponse:
     out: capo_chime_sdk_messaging.types.update_channel_read_marker_response.UpdateChannelReadMarkerResponse = capo_chime_sdk_messaging.types.update_channel_read_marker_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

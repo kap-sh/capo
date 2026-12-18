@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_partnercentral_channel.types.reject_channel_handshake_response.RejectChannelHandshakeResponse:
     out: capo_partnercentral_channel.types.reject_channel_handshake_response.RejectChannelHandshakeResponse = capo_partnercentral_channel.types.reject_channel_handshake_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_partnercentral_channel.types.reject_channel_handshake_response.RejectChannelHandshakeResponse:
     out: capo_partnercentral_channel.types.reject_channel_handshake_response.RejectChannelHandshakeResponse = capo_partnercentral_channel.types.reject_channel_handshake_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

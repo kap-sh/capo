@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_tnb.types.put_sol_function_package_content_output.PutSolFunctionPackageContentOutput:
     out: capo_tnb.types.put_sol_function_package_content_output.PutSolFunctionPackageContentOutput = capo_tnb.types.put_sol_function_package_content_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_tnb.types.put_sol_function_package_content_output.PutSolFunctionPackageContentOutput:
     out: capo_tnb.types.put_sol_function_package_content_output.PutSolFunctionPackageContentOutput = capo_tnb.types.put_sol_function_package_content_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

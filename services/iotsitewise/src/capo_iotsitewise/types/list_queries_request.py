@@ -32,4 +32,14 @@ def serialize_json(value: ListQueriesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListQueriesRequest:
     out: ListQueriesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
+    if data.get("filter") is not None:
+        out["filter"] = data["filter"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

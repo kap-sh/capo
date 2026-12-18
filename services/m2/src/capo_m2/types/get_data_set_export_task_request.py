@@ -23,4 +23,12 @@ def serialize_json(value: GetDataSetExportTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDataSetExportTaskRequest:
     out: GetDataSetExportTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("taskId") is not None:
+        out["task_id"] = data["taskId"]
+    else:
+        out["task_id"] = ""
     return out

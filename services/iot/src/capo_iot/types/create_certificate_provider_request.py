@@ -49,6 +49,10 @@ def serialize_json(value: CreateCertificateProviderRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateCertificateProviderRequest:
     out: CreateCertificateProviderRequest = {}  # type: ignore[typeddict-item]
+    if data.get("certificateProviderName") is not None:
+        out["certificate_provider_name"] = data["certificateProviderName"]
+    else:
+        out["certificate_provider_name"] = ""
     if data.get("lambdaFunctionArn") is not None:
         out["lambda_function_arn"] = data["lambdaFunctionArn"]
     else:

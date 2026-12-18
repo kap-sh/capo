@@ -51,6 +51,10 @@ def serialize_json(value: UpdateBrandProfileFromRegistrationInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateBrandProfileFromRegistrationInput:
     out: UpdateBrandProfileFromRegistrationInput = {}  # type: ignore[typeddict-item]
+    if data.get("brandProfileId") is not None:
+        out["brand_profile_id"] = data["brandProfileId"]
+    else:
+        out["brand_profile_id"] = ""
     if data.get("registrationId") is not None:
         out["registration_id"] = data["registrationId"]
     else:

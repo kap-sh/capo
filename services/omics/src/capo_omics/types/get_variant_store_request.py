@@ -16,4 +16,8 @@ def serialize_json(value: GetVariantStoreRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetVariantStoreRequest:
     out: GetVariantStoreRequest = {}  # type: ignore[typeddict-item]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
     return out

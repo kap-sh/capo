@@ -75,7 +75,7 @@ def handle_response(
     capo_route53resolver.types.update_firewall_rule_response.UpdateFirewallRuleResponse
 ):
     out: capo_route53resolver.types.update_firewall_rule_response.UpdateFirewallRuleResponse = capo_route53resolver.types.update_firewall_rule_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -86,7 +86,7 @@ async def async_handle_response(
     capo_route53resolver.types.update_firewall_rule_response.UpdateFirewallRuleResponse
 ):
     out: capo_route53resolver.types.update_firewall_rule_response.UpdateFirewallRuleResponse = capo_route53resolver.types.update_firewall_rule_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

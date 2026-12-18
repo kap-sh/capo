@@ -30,4 +30,16 @@ def serialize_json(value: DeleteAgentMemoryRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteAgentMemoryRequest:
     out: DeleteAgentMemoryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentId") is not None:
+        out["agent_id"] = data["agentId"]
+    else:
+        out["agent_id"] = ""
+    if data.get("agentAliasId") is not None:
+        out["agent_alias_id"] = data["agentAliasId"]
+    else:
+        out["agent_alias_id"] = ""
+    if data.get("memoryId") is not None:
+        out["memory_id"] = data["memoryId"]
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
     return out

@@ -27,4 +27,12 @@ def serialize_json(value: ListContextStoreAssociationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListContextStoreAssociationsRequest:
     out: ListContextStoreAssociationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ContextStoreId") is not None:
+        out["context_store_id"] = data["ContextStoreId"]
+    else:
+        out["context_store_id"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

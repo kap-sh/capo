@@ -26,4 +26,14 @@ def serialize_json(value: DeleteLensShareInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteLensShareInput:
     out: DeleteLensShareInput = {}  # type: ignore[typeddict-item]
+    if data.get("ShareId") is not None:
+        out["share_id"] = data["ShareId"]
+    else:
+        out["share_id"] = ""
+    if data.get("LensAlias") is not None:
+        out["lens_alias"] = data["LensAlias"]
+    else:
+        out["lens_alias"] = ""
+    if data.get("ClientRequestToken") is not None:
+        out["client_request_token"] = data["ClientRequestToken"]
     return out

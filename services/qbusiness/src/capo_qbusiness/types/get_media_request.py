@@ -30,4 +30,20 @@ def serialize_json(value: GetMediaRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetMediaRequest:
     out: GetMediaRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("conversationId") is not None:
+        out["conversation_id"] = data["conversationId"]
+    else:
+        out["conversation_id"] = ""
+    if data.get("messageId") is not None:
+        out["message_id"] = data["messageId"]
+    else:
+        out["message_id"] = ""
+    if data.get("mediaId") is not None:
+        out["media_id"] = data["mediaId"]
+    else:
+        out["media_id"] = ""
     return out

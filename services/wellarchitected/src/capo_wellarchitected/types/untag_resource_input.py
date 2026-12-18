@@ -23,4 +23,14 @@ def serialize_json(value: UntagResourceInput) -> dict:
 
 def deserialize_json(data: dict) -> UntagResourceInput:
     out: UntagResourceInput = {}  # type: ignore[typeddict-item]
+    if data.get("WorkloadArn") is not None:
+        out["workload_arn"] = data["WorkloadArn"]
+    else:
+        out["workload_arn"] = ""
+    if data.get("TagKeys") is not None:
+        import capo_wellarchitected.types.tag_key_list
+
+        out["tag_keys"] = capo_wellarchitected.types.tag_key_list.deserialize_json(
+            data["TagKeys"]
+        )
     return out

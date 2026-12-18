@@ -27,6 +27,10 @@ def serialize_json(value: CreateCloudFormationTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateCloudFormationTemplateRequest:
     out: CreateCloudFormationTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("semanticVersion") is not None:
         out["semantic_version"] = data["semanticVersion"]
     return out

@@ -57,7 +57,7 @@ def handle_response(
     capo_sagemaker_runtime.types.invoke_endpoint_async_output.InvokeEndpointAsyncOutput
 ):
     out: capo_sagemaker_runtime.types.invoke_endpoint_async_output.InvokeEndpointAsyncOutput = capo_sagemaker_runtime.types.invoke_endpoint_async_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     if "X-Amzn-SageMaker-OutputLocation" in response.headers:
         out["output_location"] = response.headers["X-Amzn-SageMaker-OutputLocation"]
@@ -72,7 +72,7 @@ async def async_handle_response(
     capo_sagemaker_runtime.types.invoke_endpoint_async_output.InvokeEndpointAsyncOutput
 ):
     out: capo_sagemaker_runtime.types.invoke_endpoint_async_output.InvokeEndpointAsyncOutput = capo_sagemaker_runtime.types.invoke_endpoint_async_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     if "X-Amzn-SageMaker-OutputLocation" in response.headers:
         out["output_location"] = response.headers["X-Amzn-SageMaker-OutputLocation"]

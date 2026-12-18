@@ -33,6 +33,10 @@ def serialize_json(value: PutGraphqlApiEnvironmentVariablesRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutGraphqlApiEnvironmentVariablesRequest:
     out: PutGraphqlApiEnvironmentVariablesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("apiId") is not None:
+        out["api_id"] = data["apiId"]
+    else:
+        out["api_id"] = ""
     if data.get("environmentVariables") is not None:
         import capo_appsync.types.environment_variable_map
 

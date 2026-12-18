@@ -70,7 +70,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_emr_serverless.types.create_application_response.CreateApplicationResponse:
     out: capo_emr_serverless.types.create_application_response.CreateApplicationResponse = capo_emr_serverless.types.create_application_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -79,7 +79,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_emr_serverless.types.create_application_response.CreateApplicationResponse:
     out: capo_emr_serverless.types.create_application_response.CreateApplicationResponse = capo_emr_serverless.types.create_application_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

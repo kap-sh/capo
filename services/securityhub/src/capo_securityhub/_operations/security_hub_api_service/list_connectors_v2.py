@@ -70,7 +70,7 @@ def handle_response(
 ) -> capo_securityhub.types.list_connectors_v2_response.ListConnectorsV2Response:
     out: capo_securityhub.types.list_connectors_v2_response.ListConnectorsV2Response = (
         capo_securityhub.types.list_connectors_v2_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -81,7 +81,7 @@ async def async_handle_response(
 ) -> capo_securityhub.types.list_connectors_v2_response.ListConnectorsV2Response:
     out: capo_securityhub.types.list_connectors_v2_response.ListConnectorsV2Response = (
         capo_securityhub.types.list_connectors_v2_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

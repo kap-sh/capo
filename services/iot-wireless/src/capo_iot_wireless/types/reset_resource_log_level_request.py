@@ -25,4 +25,12 @@ def serialize_json(value: ResetResourceLogLevelRequest) -> dict:
 
 def deserialize_json(data: dict) -> ResetResourceLogLevelRequest:
     out: ResetResourceLogLevelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceIdentifier") is not None:
+        out["resource_identifier"] = data["ResourceIdentifier"]
+    else:
+        out["resource_identifier"] = ""
+    if data.get("ResourceType") is not None:
+        out["resource_type"] = data["ResourceType"]
+    else:
+        out["resource_type"] = ""
     return out

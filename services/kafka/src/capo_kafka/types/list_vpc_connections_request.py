@@ -24,4 +24,8 @@ def serialize_json(value: ListVpcConnectionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListVpcConnectionsRequest:
     out: ListVpcConnectionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

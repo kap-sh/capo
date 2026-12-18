@@ -21,4 +21,10 @@ def serialize_json(value: GetSseConnectTransitGatewayAttachmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSseConnectTransitGatewayAttachmentRequest:
     out: GetSseConnectTransitGatewayAttachmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SseConnectTransitGatewayAttachmentId") is not None:
+        out["sse_connect_transit_gateway_attachment_id"] = data[
+            "SseConnectTransitGatewayAttachmentId"
+        ]
+    else:
+        out["sse_connect_transit_gateway_attachment_id"] = ""
     return out

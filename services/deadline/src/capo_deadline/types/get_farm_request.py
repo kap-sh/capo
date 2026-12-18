@@ -21,4 +21,8 @@ def serialize_json(value: GetFarmRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetFarmRequest:
     out: GetFarmRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
     return out

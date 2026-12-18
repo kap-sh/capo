@@ -29,4 +29,12 @@ def serialize_json(value: ListServiceLevelObjectiveExclusionWindowsInput) -> dic
 
 def deserialize_json(data: dict) -> ListServiceLevelObjectiveExclusionWindowsInput:
     out: ListServiceLevelObjectiveExclusionWindowsInput = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

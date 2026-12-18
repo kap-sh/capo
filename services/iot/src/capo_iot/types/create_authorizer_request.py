@@ -67,6 +67,10 @@ def serialize_json(value: CreateAuthorizerRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateAuthorizerRequest:
     out: CreateAuthorizerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("authorizerName") is not None:
+        out["authorizer_name"] = data["authorizerName"]
+    else:
+        out["authorizer_name"] = ""
     if data.get("authorizerFunctionArn") is not None:
         out["authorizer_function_arn"] = data["authorizerFunctionArn"]
     else:

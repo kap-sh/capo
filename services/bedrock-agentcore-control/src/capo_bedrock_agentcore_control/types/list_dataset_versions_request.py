@@ -42,6 +42,10 @@ def serialize_json(value: ListDatasetVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDatasetVersionsRequest:
     out: ListDatasetVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("datasetId") is not None:
+        out["dataset_id"] = data["datasetId"]
+    else:
+        out["dataset_id"] = ""
     if data.get("filter") is not None:
         import capo_bedrock_agentcore_control.types.list_dataset_versions_filter
 

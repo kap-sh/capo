@@ -60,7 +60,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_bedrock_agentcore_control.types.list_payment_connectors_response.ListPaymentConnectorsResponse:
     out: capo_bedrock_agentcore_control.types.list_payment_connectors_response.ListPaymentConnectorsResponse = capo_bedrock_agentcore_control.types.list_payment_connectors_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -69,7 +69,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_bedrock_agentcore_control.types.list_payment_connectors_response.ListPaymentConnectorsResponse:
     out: capo_bedrock_agentcore_control.types.list_payment_connectors_response.ListPaymentConnectorsResponse = capo_bedrock_agentcore_control.types.list_payment_connectors_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

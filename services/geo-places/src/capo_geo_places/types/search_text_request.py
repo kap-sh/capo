@@ -154,6 +154,8 @@ def deserialize_json(data: dict) -> SearchTextRequest:
                 data["TravelMode"]
             )
         )
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     return out
 
 

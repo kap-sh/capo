@@ -53,7 +53,7 @@ def handle_response(
 ) -> capo_apiportal.types.list_products_response.ListProductsResponse:
     out: capo_apiportal.types.list_products_response.ListProductsResponse = (
         capo_apiportal.types.list_products_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -64,7 +64,7 @@ async def async_handle_response(
 ) -> capo_apiportal.types.list_products_response.ListProductsResponse:
     out: capo_apiportal.types.list_products_response.ListProductsResponse = (
         capo_apiportal.types.list_products_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

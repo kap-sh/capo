@@ -70,7 +70,7 @@ def handle_response(
 ) -> capo_iottwinmaker.types.create_sync_job_response.CreateSyncJobResponse:
     out: capo_iottwinmaker.types.create_sync_job_response.CreateSyncJobResponse = (
         capo_iottwinmaker.types.create_sync_job_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -81,7 +81,7 @@ async def async_handle_response(
 ) -> capo_iottwinmaker.types.create_sync_job_response.CreateSyncJobResponse:
     out: capo_iottwinmaker.types.create_sync_job_response.CreateSyncJobResponse = (
         capo_iottwinmaker.types.create_sync_job_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

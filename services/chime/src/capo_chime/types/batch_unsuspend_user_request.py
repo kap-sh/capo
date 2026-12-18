@@ -29,6 +29,10 @@ def serialize_json(value: BatchUnsuspendUserRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchUnsuspendUserRequest:
     out: BatchUnsuspendUserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
     if data.get("UserIdList") is not None:
         import capo_chime.types.user_id_list
 

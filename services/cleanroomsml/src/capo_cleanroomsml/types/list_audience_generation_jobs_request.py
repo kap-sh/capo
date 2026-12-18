@@ -32,4 +32,12 @@ def serialize_json(value: ListAudienceGenerationJobsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAudienceGenerationJobsRequest:
     out: ListAudienceGenerationJobsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("configuredAudienceModelArn") is not None:
+        out["configured_audience_model_arn"] = data["configuredAudienceModelArn"]
+    if data.get("collaborationId") is not None:
+        out["collaboration_id"] = data["collaborationId"]
     return out

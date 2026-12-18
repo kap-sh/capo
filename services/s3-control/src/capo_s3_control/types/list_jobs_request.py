@@ -33,4 +33,17 @@ def serialize_xml(value: ListJobsRequest, parent: Element, tag: str) -> None:
 
 def deserialize_xml(el: Element) -> ListJobsRequest:
     out: ListJobsRequest = {}  # type: ignore[typeddict-item]
+    child_job_statuses = el.find("JobStatuses")
+    if child_job_statuses is not None:
+        import capo_s3_control.types.job_status_list
+
+        out["job_statuses"] = capo_s3_control.types.job_status_list.deserialize_xml(
+            child_job_statuses
+        )
+    child_next_token = el.find("NextToken")
+    if child_next_token is not None:
+        out["next_token"] = str(child_next_token.text or "")
+    child_max_results = el.find("MaxResults")
+    if child_max_results is not None:
+        out["max_results"] = int(child_max_results.text or "")
     return out

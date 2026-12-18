@@ -36,6 +36,10 @@ def serialize_json(value: RegisterAssistantReplicaKeyRequest) -> dict:
 
 def deserialize_json(data: dict) -> RegisterAssistantReplicaKeyRequest:
     out: RegisterAssistantReplicaKeyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
     if data.get("replicaKmsKey") is not None:
         import capo_qconnect.types.replica_kms_key
 

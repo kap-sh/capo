@@ -67,6 +67,14 @@ def serialize_json(value: ListRealtimeContactAnalysisSegmentsV2Request) -> dict:
 
 def deserialize_json(data: dict) -> ListRealtimeContactAnalysisSegmentsV2Request:
     out: ListRealtimeContactAnalysisSegmentsV2Request = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("ContactId") is not None:
+        out["contact_id"] = data["ContactId"]
+    else:
+        out["contact_id"] = ""
     if data.get("MaxResults") is not None:
         out["max_results"] = data["MaxResults"]
     if data.get("NextToken") is not None:

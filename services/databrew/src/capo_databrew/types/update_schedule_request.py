@@ -44,4 +44,8 @@ def deserialize_json(data: dict) -> UpdateScheduleRequest:
         out["cron_expression"] = data["CronExpression"]
     else:
         out["cron_expression"] = ""
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     return out

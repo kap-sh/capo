@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_frauddetector.types.delete_events_by_event_type_result.DeleteEventsByEventTypeResult:
     out: capo_frauddetector.types.delete_events_by_event_type_result.DeleteEventsByEventTypeResult = capo_frauddetector.types.delete_events_by_event_type_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_frauddetector.types.delete_events_by_event_type_result.DeleteEventsByEventTypeResult:
     out: capo_frauddetector.types.delete_events_by_event_type_result.DeleteEventsByEventTypeResult = capo_frauddetector.types.delete_events_by_event_type_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

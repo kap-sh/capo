@@ -91,6 +91,10 @@ def serialize_json(value: UpdateABTestRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateABTestRequest:
     out: UpdateABTestRequest = {}  # type: ignore[typeddict-item]
+    if data.get("abTestId") is not None:
+        out["ab_test_id"] = data["abTestId"]
+    else:
+        out["ab_test_id"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("name") is not None:

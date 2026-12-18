@@ -27,4 +27,14 @@ def serialize_json(value: DeleteResourcePolicyStatementRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteResourcePolicyStatementRequest:
     out: DeleteResourcePolicyStatementRequest = {}  # type: ignore[typeddict-item]
+    if data.get("resourceArn") is not None:
+        out["resource_arn"] = data["resourceArn"]
+    else:
+        out["resource_arn"] = ""
+    if data.get("statementId") is not None:
+        out["statement_id"] = data["statementId"]
+    else:
+        out["statement_id"] = ""
+    if data.get("expectedRevisionId") is not None:
+        out["expected_revision_id"] = data["expectedRevisionId"]
     return out

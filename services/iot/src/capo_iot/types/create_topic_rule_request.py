@@ -34,6 +34,10 @@ def serialize_json(value: CreateTopicRuleRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateTopicRuleRequest:
     out: CreateTopicRuleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ruleName") is not None:
+        out["rule_name"] = data["ruleName"]
+    else:
+        out["rule_name"] = ""
     if data.get("topicRulePayload") is not None:
         import capo_iot.types.topic_rule_payload
 

@@ -36,6 +36,11 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> UpdateStorageLensGroupRequest:
     out: UpdateStorageLensGroupRequest = {}  # type: ignore[typeddict-item]
+    child_name = el.find("Name")
+    if child_name is not None:
+        out["name"] = str(child_name.text or "")
+    else:
+        out["name"] = ""
     child_storage_lens_group = el.find("StorageLensGroup")
     if child_storage_lens_group is not None:
         import capo_s3_control.types.storage_lens_group

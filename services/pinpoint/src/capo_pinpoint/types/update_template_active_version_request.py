@@ -43,4 +43,12 @@ def deserialize_json(data: dict) -> UpdateTemplateActiveVersionRequest:
                 data["TemplateActiveVersionRequest"]
             )
         )
+    if data.get("TemplateName") is not None:
+        out["template_name"] = data["TemplateName"]
+    else:
+        out["template_name"] = ""
+    if data.get("TemplateType") is not None:
+        out["template_type"] = data["TemplateType"]
+    else:
+        out["template_type"] = ""
     return out

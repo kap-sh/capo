@@ -32,4 +32,22 @@ def serialize_json(value: ListControlsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListControlsRequest:
     out: ListControlsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("controlType") is not None:
+        import capo_auditmanager.types.control_type
+
+        out["control_type"] = capo_auditmanager.types.control_type.deserialize_json(
+            data["controlType"]
+        )
+    else:
+        import typing
+
+        out["control_type"] = typing.cast(
+            "capo_auditmanager.types.control_type.ControlType", ""
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("controlCatalogId") is not None:
+        out["control_catalog_id"] = data["controlCatalogId"]
     return out

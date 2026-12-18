@@ -86,6 +86,10 @@ def deserialize_json(data: dict) -> UpdateEventBridgeRuleTemplateRequest:
         )
     if data.get("groupIdentifier") is not None:
         out["group_identifier"] = data["groupIdentifier"]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     return out

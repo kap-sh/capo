@@ -31,6 +31,11 @@ def serialize_xml(value: CreateInvalidationRequest, parent: Element, tag: str) -
 
 def deserialize_xml(el: Element) -> CreateInvalidationRequest:
     out: CreateInvalidationRequest = {}  # type: ignore[typeddict-item]
+    child_distribution_id = el.find("DistributionId")
+    if child_distribution_id is not None:
+        out["distribution_id"] = str(child_distribution_id.text or "")
+    else:
+        out["distribution_id"] = ""
     child_invalidation_batch = el.find("InvalidationBatch")
     if child_invalidation_batch is not None:
         import capo_cloudfront.types.invalidation_batch

@@ -29,4 +29,12 @@ def serialize_json(value: DeleteScheduleInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteScheduleInput:
     out: DeleteScheduleInput = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
+    if data.get("GroupName") is not None:
+        out["group_name"] = data["GroupName"]
+    if data.get("ClientToken") is not None:
+        out["client_token"] = data["ClientToken"]
     return out

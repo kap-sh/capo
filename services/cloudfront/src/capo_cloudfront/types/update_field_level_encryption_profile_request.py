@@ -52,4 +52,9 @@ def deserialize_xml(el: Element) -> UpdateFieldLevelEncryptionProfileRequest:
         raise DeserializationError(
             "UpdateFieldLevelEncryptionProfileRequest.field_level_encryption_profile_config required"
         )
+    child_id = el.find("Id")
+    if child_id is not None:
+        out["id"] = str(child_id.text or "")
+    else:
+        out["id"] = ""
     return out

@@ -29,4 +29,12 @@ def serialize_json(value: ListHarnessEndpointsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListHarnessEndpointsRequest:
     out: ListHarnessEndpointsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("harnessId") is not None:
+        out["harness_id"] = data["harnessId"]
+    else:
+        out["harness_id"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

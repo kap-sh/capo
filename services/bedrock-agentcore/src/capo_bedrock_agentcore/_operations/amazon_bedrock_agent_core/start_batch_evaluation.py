@@ -81,7 +81,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_bedrock_agentcore.types.start_batch_evaluation_response.StartBatchEvaluationResponse:
     out: capo_bedrock_agentcore.types.start_batch_evaluation_response.StartBatchEvaluationResponse = capo_bedrock_agentcore.types.start_batch_evaluation_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -90,7 +90,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_bedrock_agentcore.types.start_batch_evaluation_response.StartBatchEvaluationResponse:
     out: capo_bedrock_agentcore.types.start_batch_evaluation_response.StartBatchEvaluationResponse = capo_bedrock_agentcore.types.start_batch_evaluation_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

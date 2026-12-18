@@ -82,7 +82,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.batch_get_deployment_targets_output.BatchGetDeploymentTargetsOutput:
     out: capo_codedeploy.types.batch_get_deployment_targets_output.BatchGetDeploymentTargetsOutput = capo_codedeploy.types.batch_get_deployment_targets_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -91,7 +91,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.batch_get_deployment_targets_output.BatchGetDeploymentTargetsOutput:
     out: capo_codedeploy.types.batch_get_deployment_targets_output.BatchGetDeploymentTargetsOutput = capo_codedeploy.types.batch_get_deployment_targets_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

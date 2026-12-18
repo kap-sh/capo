@@ -39,6 +39,26 @@ def serialize_json(value: GetOidcInfoRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetOidcInfoRequest:
     out: GetOidcInfoRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkId") is not None:
+        out["network_id"] = data["networkId"]
+    else:
+        out["network_id"] = ""
+    if data.get("clientId") is not None:
+        out["client_id"] = data["clientId"]
+    if data.get("code") is not None:
+        out["code"] = data["code"]
+    if data.get("grantType") is not None:
+        out["grant_type"] = data["grantType"]
+    if data.get("redirectUri") is not None:
+        out["redirect_uri"] = data["redirectUri"]
+    if data.get("url") is not None:
+        out["url"] = data["url"]
+    if data.get("clientSecret") is not None:
+        out["client_secret"] = data["clientSecret"]
+    if data.get("codeVerifier") is not None:
+        out["code_verifier"] = data["codeVerifier"]
+    if data.get("certificate") is not None:
+        out["certificate"] = data["certificate"]
     return out
 
 

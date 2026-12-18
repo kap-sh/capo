@@ -32,4 +32,20 @@ def serialize_json(value: ListTemplatesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTemplatesRequest:
     out: ListTemplatesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainId") is not None:
+        out["domain_id"] = data["domainId"]
+    else:
+        out["domain_id"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("status") is not None:
+        import capo_connectcases.types.template_status_filters
+
+        out["status"] = (
+            capo_connectcases.types.template_status_filters.deserialize_json(
+                data["status"]
+            )
+        )
     return out

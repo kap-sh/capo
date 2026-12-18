@@ -62,6 +62,10 @@ def serialize_json(value: ListMemoryRecordsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListMemoryRecordsInput:
     out: ListMemoryRecordsInput = {}  # type: ignore[typeddict-item]
+    if data.get("memoryId") is not None:
+        out["memory_id"] = data["memoryId"]
+    else:
+        out["memory_id"] = ""
     if data.get("namespace") is not None:
         out["namespace"] = data["namespace"]
     if data.get("namespacePath") is not None:

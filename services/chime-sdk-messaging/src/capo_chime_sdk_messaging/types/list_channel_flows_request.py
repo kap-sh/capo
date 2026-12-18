@@ -27,6 +27,14 @@ def serialize_json(value: ListChannelFlowsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListChannelFlowsRequest:
     out: ListChannelFlowsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppInstanceArn") is not None:
+        out["app_instance_arn"] = data["AppInstanceArn"]
+    else:
+        out["app_instance_arn"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out
 
 

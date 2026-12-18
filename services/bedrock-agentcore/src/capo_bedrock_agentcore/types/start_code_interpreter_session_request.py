@@ -63,6 +63,10 @@ def serialize_json(value: StartCodeInterpreterSessionRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartCodeInterpreterSessionRequest:
     out: StartCodeInterpreterSessionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("codeInterpreterIdentifier") is not None:
+        out["code_interpreter_identifier"] = data["codeInterpreterIdentifier"]
+    else:
+        out["code_interpreter_identifier"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("sessionTimeoutSeconds") is not None:

@@ -55,4 +55,56 @@ def serialize_json(value: ListScanJobsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListScanJobsInput:
     out: ListScanJobsInput = {}  # type: ignore[typeddict-item]
+    if data.get("ByAccountId") is not None:
+        out["by_account_id"] = data["ByAccountId"]
+    if data.get("ByBackupVaultName") is not None:
+        out["by_backup_vault_name"] = data["ByBackupVaultName"]
+    if data.get("ByCompleteAfter") is not None:
+        import capo_backup.types._prelude.timestamp
+
+        out["by_complete_after"] = (
+            capo_backup.types._prelude.timestamp.deserialize_json(
+                data["ByCompleteAfter"]
+            )
+        )
+    if data.get("ByCompleteBefore") is not None:
+        import capo_backup.types._prelude.timestamp
+
+        out["by_complete_before"] = (
+            capo_backup.types._prelude.timestamp.deserialize_json(
+                data["ByCompleteBefore"]
+            )
+        )
+    if data.get("ByMalwareScanner") is not None:
+        import capo_backup.types.malware_scanner
+
+        out["by_malware_scanner"] = capo_backup.types.malware_scanner.deserialize_json(
+            data["ByMalwareScanner"]
+        )
+    if data.get("ByRecoveryPointArn") is not None:
+        out["by_recovery_point_arn"] = data["ByRecoveryPointArn"]
+    if data.get("ByResourceArn") is not None:
+        out["by_resource_arn"] = data["ByResourceArn"]
+    if data.get("ByResourceType") is not None:
+        import capo_backup.types.scan_resource_type
+
+        out["by_resource_type"] = capo_backup.types.scan_resource_type.deserialize_json(
+            data["ByResourceType"]
+        )
+    if data.get("ByScanResultStatus") is not None:
+        import capo_backup.types.scan_result_status
+
+        out["by_scan_result_status"] = (
+            capo_backup.types.scan_result_status.deserialize_json(
+                data["ByScanResultStatus"]
+            )
+        )
+    if data.get("ByState") is not None:
+        import capo_backup.types.scan_state
+
+        out["by_state"] = capo_backup.types.scan_state.deserialize_json(data["ByState"])
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

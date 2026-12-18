@@ -31,6 +31,10 @@ def serialize_json(value: UpdateMediaInsightsPipelineStatusRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateMediaInsightsPipelineStatusRequest:
     out: UpdateMediaInsightsPipelineStatusRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("UpdateStatus") is not None:
         import capo_chime_sdk_media_pipelines.types.media_pipeline_status_update
 

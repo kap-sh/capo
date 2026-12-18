@@ -41,6 +41,10 @@ def serialize_json(value: StartBotAnalyzerRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartBotAnalyzerRequest:
     out: StartBotAnalyzerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
     if data.get("analysisScope") is not None:
         import capo_lex_models_v2.types.analysis_scope
 

@@ -35,6 +35,10 @@ def serialize_json(value: CreateQuestionSetVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateQuestionSetVersionRequest:
     out: CreateQuestionSetVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("sha256") is not None:
         out["sha256"] = data["sha256"]
     if data.get("description") is not None:

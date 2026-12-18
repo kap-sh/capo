@@ -29,6 +29,14 @@ def serialize_json(value: UpgradeReviewTemplateLensReviewInput) -> dict:
 
 def deserialize_json(data: dict) -> UpgradeReviewTemplateLensReviewInput:
     out: UpgradeReviewTemplateLensReviewInput = {}  # type: ignore[typeddict-item]
+    if data.get("TemplateArn") is not None:
+        out["template_arn"] = data["TemplateArn"]
+    else:
+        out["template_arn"] = ""
+    if data.get("LensAlias") is not None:
+        out["lens_alias"] = data["LensAlias"]
+    else:
+        out["lens_alias"] = ""
     if data.get("ClientRequestToken") is not None:
         out["client_request_token"] = data["ClientRequestToken"]
     return out

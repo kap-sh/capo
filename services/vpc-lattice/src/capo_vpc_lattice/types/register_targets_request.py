@@ -29,6 +29,10 @@ def serialize_json(value: RegisterTargetsRequest) -> dict:
 
 def deserialize_json(data: dict) -> RegisterTargetsRequest:
     out: RegisterTargetsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("targetGroupIdentifier") is not None:
+        out["target_group_identifier"] = data["targetGroupIdentifier"]
+    else:
+        out["target_group_identifier"] = ""
     if data.get("targets") is not None:
         import capo_vpc_lattice.types.target_list
 

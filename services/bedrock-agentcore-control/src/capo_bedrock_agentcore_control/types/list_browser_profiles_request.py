@@ -33,6 +33,10 @@ def serialize_json(value: ListBrowserProfilesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListBrowserProfilesRequest:
     out: ListBrowserProfilesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     if data.get("name") is not None:
         out["name"] = data["name"]
     return out

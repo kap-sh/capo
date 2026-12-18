@@ -24,4 +24,8 @@ def serialize_json(value: GetSolFunctionPackageDescriptorInput) -> dict:
 
 def deserialize_json(data: dict) -> GetSolFunctionPackageDescriptorInput:
     out: GetSolFunctionPackageDescriptorInput = {}  # type: ignore[typeddict-item]
+    if data.get("vnfPkgId") is not None:
+        out["vnf_pkg_id"] = data["vnfPkgId"]
+    else:
+        out["vnf_pkg_id"] = ""
     return out

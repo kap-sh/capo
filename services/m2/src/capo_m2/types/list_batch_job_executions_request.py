@@ -43,4 +43,34 @@ def serialize_json(value: ListBatchJobExecutionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListBatchJobExecutionsRequest:
     out: ListBatchJobExecutionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("executionIds") is not None:
+        import capo_m2.types.identifier_list
+
+        out["execution_ids"] = capo_m2.types.identifier_list.deserialize_json(
+            data["executionIds"]
+        )
+    if data.get("jobName") is not None:
+        out["job_name"] = data["jobName"]
+    if data.get("status") is not None:
+        out["status"] = data["status"]
+    if data.get("startedAfter") is not None:
+        import capo_m2.types.timestamp
+
+        out["started_after"] = capo_m2.types.timestamp.deserialize_json(
+            data["startedAfter"]
+        )
+    if data.get("startedBefore") is not None:
+        import capo_m2.types.timestamp
+
+        out["started_before"] = capo_m2.types.timestamp.deserialize_json(
+            data["startedBefore"]
+        )
     return out

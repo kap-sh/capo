@@ -32,4 +32,16 @@ def serialize_json(value: DescribeThemeRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeThemeRequest:
     out: DescribeThemeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("ThemeId") is not None:
+        out["theme_id"] = data["ThemeId"]
+    else:
+        out["theme_id"] = ""
+    if data.get("VersionNumber") is not None:
+        out["version_number"] = data["VersionNumber"]
+    if data.get("AliasName") is not None:
+        out["alias_name"] = data["AliasName"]
     return out

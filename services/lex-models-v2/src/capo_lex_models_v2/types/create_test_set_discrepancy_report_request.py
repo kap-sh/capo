@@ -33,6 +33,10 @@ def serialize_json(value: CreateTestSetDiscrepancyReportRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateTestSetDiscrepancyReportRequest:
     out: CreateTestSetDiscrepancyReportRequest = {}  # type: ignore[typeddict-item]
+    if data.get("testSetId") is not None:
+        out["test_set_id"] = data["testSetId"]
+    else:
+        out["test_set_id"] = ""
     if data.get("target") is not None:
         import capo_lex_models_v2.types.test_set_discrepancy_report_resource_target
 

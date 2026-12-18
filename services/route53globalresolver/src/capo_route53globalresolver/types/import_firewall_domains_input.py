@@ -31,6 +31,10 @@ def deserialize_json(data: dict) -> ImportFirewallDomainsInput:
         out["domain_file_url"] = data["domainFileUrl"]
     else:
         out["domain_file_url"] = ""
+    if data.get("firewallDomainListId") is not None:
+        out["firewall_domain_list_id"] = data["firewallDomainListId"]
+    else:
+        out["firewall_domain_list_id"] = ""
     if data.get("operation") is not None:
         out["operation"] = data["operation"]
     else:

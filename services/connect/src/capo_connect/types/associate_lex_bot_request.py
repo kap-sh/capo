@@ -34,6 +34,10 @@ def serialize_json(value: AssociateLexBotRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateLexBotRequest:
     out: AssociateLexBotRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("LexBot") is not None:
         import capo_connect.types.lex_bot
 

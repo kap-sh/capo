@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_chatbot.types.list_custom_actions_result.ListCustomActionsResult:
     out: capo_chatbot.types.list_custom_actions_result.ListCustomActionsResult = (
         capo_chatbot.types.list_custom_actions_result.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_chatbot.types.list_custom_actions_result.ListCustomActionsResult:
     out: capo_chatbot.types.list_custom_actions_result.ListCustomActionsResult = (
         capo_chatbot.types.list_custom_actions_result.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

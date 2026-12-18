@@ -21,4 +21,8 @@ def serialize_json(value: DescribeDomainConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeDomainConfigurationRequest:
     out: DescribeDomainConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainConfigurationName") is not None:
+        out["domain_configuration_name"] = data["domainConfigurationName"]
+    else:
+        out["domain_configuration_name"] = ""
     return out

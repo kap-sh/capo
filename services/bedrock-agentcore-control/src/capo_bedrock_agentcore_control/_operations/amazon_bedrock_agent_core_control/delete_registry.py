@@ -72,7 +72,7 @@ def handle_response(
     capo_bedrock_agentcore_control.types.delete_registry_response.DeleteRegistryResponse
 ):
     out: capo_bedrock_agentcore_control.types.delete_registry_response.DeleteRegistryResponse = capo_bedrock_agentcore_control.types.delete_registry_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -83,7 +83,7 @@ async def async_handle_response(
     capo_bedrock_agentcore_control.types.delete_registry_response.DeleteRegistryResponse
 ):
     out: capo_bedrock_agentcore_control.types.delete_registry_response.DeleteRegistryResponse = capo_bedrock_agentcore_control.types.delete_registry_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

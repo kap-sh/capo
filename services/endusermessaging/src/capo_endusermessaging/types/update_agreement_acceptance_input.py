@@ -41,6 +41,10 @@ def serialize_json(value: UpdateAgreementAcceptanceInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAgreementAcceptanceInput:
     out: UpdateAgreementAcceptanceInput = {}  # type: ignore[typeddict-item]
+    if data.get("acceptanceId") is not None:
+        out["acceptance_id"] = data["acceptanceId"]
+    else:
+        out["acceptance_id"] = ""
     if data.get("acceptanceStatus") is not None:
         import capo_endusermessaging.types.acceptance_status
 

@@ -73,7 +73,7 @@ def handle_response(
 ) -> capo_notifications.types.create_event_rule_response.CreateEventRuleResponse:
     out: capo_notifications.types.create_event_rule_response.CreateEventRuleResponse = (
         capo_notifications.types.create_event_rule_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_notifications.types.create_event_rule_response.CreateEventRuleResponse:
     out: capo_notifications.types.create_event_rule_response.CreateEventRuleResponse = (
         capo_notifications.types.create_event_rule_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

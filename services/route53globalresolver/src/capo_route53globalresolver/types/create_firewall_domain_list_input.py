@@ -50,6 +50,10 @@ def deserialize_json(data: dict) -> CreateFirewallDomainListInput:
     out: CreateFirewallDomainListInput = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("globalResolverId") is not None:
+        out["global_resolver_id"] = data["globalResolverId"]
+    else:
+        out["global_resolver_id"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("name") is not None:

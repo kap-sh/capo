@@ -47,6 +47,10 @@ def deserialize_json(data: dict) -> UpdateSdiSourceRequest:
         )
     if data.get("name") is not None:
         out["name"] = data["name"]
+    if data.get("SdiSourceId") is not None:
+        out["sdi_source_id"] = data["SdiSourceId"]
+    else:
+        out["sdi_source_id"] = ""
     if data.get("type") is not None:
         import capo_medialive.types.sdi_source_type
 

@@ -111,6 +111,10 @@ def serialize_json(value: UpdateExperimentTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateExperimentTemplateRequest:
     out: UpdateExperimentTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("stopConditions") is not None:

@@ -41,6 +41,10 @@ def serialize_json(value: SearchDataSourcesRequest) -> dict:
 
 def deserialize_json(data: dict) -> SearchDataSourcesRequest:
     out: SearchDataSourcesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
     if data.get("Filters") is not None:
         import capo_quicksight.types.data_source_search_filter_list
 

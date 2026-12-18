@@ -21,4 +21,8 @@ def serialize_json(value: AcceptInputDeviceTransferRequest) -> dict:
 
 def deserialize_json(data: dict) -> AcceptInputDeviceTransferRequest:
     out: AcceptInputDeviceTransferRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InputDeviceId") is not None:
+        out["input_device_id"] = data["InputDeviceId"]
+    else:
+        out["input_device_id"] = ""
     return out

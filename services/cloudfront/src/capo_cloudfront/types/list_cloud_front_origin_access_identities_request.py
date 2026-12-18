@@ -27,4 +27,10 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ListCloudFrontOriginAccessIdentitiesRequest:
     out: ListCloudFrontOriginAccessIdentitiesRequest = {}  # type: ignore[typeddict-item]
+    child_marker = el.find("Marker")
+    if child_marker is not None:
+        out["marker"] = str(child_marker.text or "")
+    child_max_items = el.find("MaxItems")
+    if child_max_items is not None:
+        out["max_items"] = int(child_max_items.text or "")
     return out

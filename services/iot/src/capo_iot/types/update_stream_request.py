@@ -38,6 +38,10 @@ def serialize_json(value: UpdateStreamRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateStreamRequest:
     out: UpdateStreamRequest = {}  # type: ignore[typeddict-item]
+    if data.get("streamId") is not None:
+        out["stream_id"] = data["streamId"]
+    else:
+        out["stream_id"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("files") is not None:

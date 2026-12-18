@@ -29,4 +29,30 @@ def serialize_json(value: GetResourceEventConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetResourceEventConfigurationRequest:
     out: GetResourceEventConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("IdentifierType") is not None:
+        import capo_iot_wireless.types.identifier_type
+
+        out["identifier_type"] = (
+            capo_iot_wireless.types.identifier_type.deserialize_json(
+                data["IdentifierType"]
+            )
+        )
+    else:
+        import typing
+
+        out["identifier_type"] = typing.cast(
+            "capo_iot_wireless.types.identifier_type.IdentifierType", ""
+        )
+    if data.get("PartnerType") is not None:
+        import capo_iot_wireless.types.event_notification_partner_type
+
+        out["partner_type"] = (
+            capo_iot_wireless.types.event_notification_partner_type.deserialize_json(
+                data["PartnerType"]
+            )
+        )
     return out

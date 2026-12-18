@@ -50,6 +50,10 @@ def serialize_json(value: ListGoalsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListGoalsRequest:
     out: ListGoalsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
     if data.get("status") is not None:
         import capo_devops_agent.types.goal_status
 

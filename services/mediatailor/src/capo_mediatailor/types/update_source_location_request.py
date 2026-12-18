@@ -106,4 +106,8 @@ def deserialize_json(data: dict) -> UpdateSourceLocationRequest:
                 data["SegmentDeliveryConfigurations"]
             )
         )
+    if data.get("SourceLocationName") is not None:
+        out["source_location_name"] = data["SourceLocationName"]
+    else:
+        out["source_location_name"] = ""
     return out

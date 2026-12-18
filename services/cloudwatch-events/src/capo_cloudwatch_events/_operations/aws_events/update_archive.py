@@ -66,7 +66,7 @@ def handle_response(
 ) -> capo_cloudwatch_events.types.update_archive_response.UpdateArchiveResponse:
     out: capo_cloudwatch_events.types.update_archive_response.UpdateArchiveResponse = (
         capo_cloudwatch_events.types.update_archive_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -77,7 +77,7 @@ async def async_handle_response(
 ) -> capo_cloudwatch_events.types.update_archive_response.UpdateArchiveResponse:
     out: capo_cloudwatch_events.types.update_archive_response.UpdateArchiveResponse = (
         capo_cloudwatch_events.types.update_archive_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

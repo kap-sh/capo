@@ -33,6 +33,10 @@ def serialize_json(value: CreateSubscriberNotificationRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateSubscriberNotificationRequest:
     out: CreateSubscriberNotificationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("subscriberId") is not None:
+        out["subscriber_id"] = data["subscriberId"]
+    else:
+        out["subscriber_id"] = ""
     if data.get("configuration") is not None:
         import capo_securitylake.types.notification_configuration
 

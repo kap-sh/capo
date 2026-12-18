@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.describe_contact_flow_alias_response.DescribeContactFlowAliasResponse:
     out: capo_connect.types.describe_contact_flow_alias_response.DescribeContactFlowAliasResponse = capo_connect.types.describe_contact_flow_alias_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -76,7 +76,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.describe_contact_flow_alias_response.DescribeContactFlowAliasResponse:
     out: capo_connect.types.describe_contact_flow_alias_response.DescribeContactFlowAliasResponse = capo_connect.types.describe_contact_flow_alias_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

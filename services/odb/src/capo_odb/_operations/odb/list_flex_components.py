@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_odb.types.list_flex_components_output.ListFlexComponentsOutput:
     out: capo_odb.types.list_flex_components_output.ListFlexComponentsOutput = (
         capo_odb.types.list_flex_components_output.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_odb.types.list_flex_components_output.ListFlexComponentsOutput:
     out: capo_odb.types.list_flex_components_output.ListFlexComponentsOutput = (
         capo_odb.types.list_flex_components_output.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -63,6 +63,14 @@ def serialize_json(value: UpdateVPCConnectionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateVPCConnectionRequest:
     out: UpdateVPCConnectionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("VPCConnectionId") is not None:
+        out["vpc_connection_id"] = data["VPCConnectionId"]
+    else:
+        out["vpc_connection_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

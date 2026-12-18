@@ -25,4 +25,12 @@ def serialize_json(value: ListCoreDefinitionVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListCoreDefinitionVersionsRequest:
     out: ListCoreDefinitionVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CoreDefinitionId") is not None:
+        out["core_definition_id"] = data["CoreDefinitionId"]
+    else:
+        out["core_definition_id"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

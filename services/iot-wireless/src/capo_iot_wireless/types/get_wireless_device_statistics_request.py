@@ -21,4 +21,8 @@ def serialize_json(value: GetWirelessDeviceStatisticsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetWirelessDeviceStatisticsRequest:
     out: GetWirelessDeviceStatisticsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("WirelessDeviceId") is not None:
+        out["wireless_device_id"] = data["WirelessDeviceId"]
+    else:
+        out["wireless_device_id"] = ""
     return out

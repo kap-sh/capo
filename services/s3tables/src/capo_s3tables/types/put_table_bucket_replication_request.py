@@ -36,6 +36,12 @@ def serialize_json(value: PutTableBucketReplicationRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutTableBucketReplicationRequest:
     out: PutTableBucketReplicationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableBucketARN") is not None:
+        out["table_bucket_arn"] = data["tableBucketARN"]
+    else:
+        out["table_bucket_arn"] = ""
+    if data.get("versionToken") is not None:
+        out["version_token"] = data["versionToken"]
     if data.get("configuration") is not None:
         import capo_s3tables.types.table_bucket_replication_configuration
 

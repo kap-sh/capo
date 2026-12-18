@@ -43,6 +43,10 @@ def serialize_json(value: InvokeGlobalInferenceGatewayWithResponseStreamInput) -
 
 def deserialize_json(data: dict) -> InvokeGlobalInferenceGatewayWithResponseStreamInput:
     out: InvokeGlobalInferenceGatewayWithResponseStreamInput = {}  # type: ignore[typeddict-item]
+    if data.get("GatewayId") is not None:
+        out["gateway_id"] = data["GatewayId"]
+    else:
+        out["gateway_id"] = ""
     if data.get("Body") is not None:
         import capo_sagemaker_gateway_runtime.types.request_payload_blob
 

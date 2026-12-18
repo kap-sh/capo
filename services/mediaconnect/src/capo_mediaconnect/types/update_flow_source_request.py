@@ -183,6 +183,10 @@ def deserialize_json(data: dict) -> UpdateFlowSourceRequest:
         out["description"] = data["description"]
     if data.get("entitlementArn") is not None:
         out["entitlement_arn"] = data["entitlementArn"]
+    if data.get("FlowArn") is not None:
+        out["flow_arn"] = data["FlowArn"]
+    else:
+        out["flow_arn"] = ""
     if data.get("ingestPort") is not None:
         out["ingest_port"] = data["ingestPort"]
     if data.get("maxBitrate") is not None:
@@ -211,6 +215,10 @@ def deserialize_json(data: dict) -> UpdateFlowSourceRequest:
         out["sender_control_port"] = data["senderControlPort"]
     if data.get("senderIpAddress") is not None:
         out["sender_ip_address"] = data["senderIpAddress"]
+    if data.get("SourceArn") is not None:
+        out["source_arn"] = data["SourceArn"]
+    else:
+        out["source_arn"] = ""
     if data.get("sourceListenerAddress") is not None:
         out["source_listener_address"] = data["sourceListenerAddress"]
     if data.get("sourceListenerPort") is not None:

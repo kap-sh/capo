@@ -32,4 +32,18 @@ def serialize_json(value: DisassociateExternalConnectionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateExternalConnectionRequest:
     out: DisassociateExternalConnectionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domain") is not None:
+        out["domain"] = data["domain"]
+    else:
+        out["domain"] = ""
+    if data.get("domainOwner") is not None:
+        out["domain_owner"] = data["domainOwner"]
+    if data.get("repository") is not None:
+        out["repository"] = data["repository"]
+    else:
+        out["repository"] = ""
+    if data.get("externalConnection") is not None:
+        out["external_connection"] = data["externalConnection"]
+    else:
+        out["external_connection"] = ""
     return out

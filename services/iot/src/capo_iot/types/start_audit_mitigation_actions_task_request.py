@@ -47,6 +47,10 @@ def serialize_json(value: StartAuditMitigationActionsTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartAuditMitigationActionsTaskRequest:
     out: StartAuditMitigationActionsTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("taskId") is not None:
+        out["task_id"] = data["taskId"]
+    else:
+        out["task_id"] = ""
     if data.get("target") is not None:
         import capo_iot.types.audit_mitigation_actions_task_target
 

@@ -29,4 +29,10 @@ def serialize_json(value: ListAutomatedReasoningPoliciesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAutomatedReasoningPoliciesRequest:
     out: ListAutomatedReasoningPoliciesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("policyArn") is not None:
+        out["policy_arn"] = data["policyArn"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

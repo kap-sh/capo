@@ -21,4 +21,8 @@ def serialize_json(value: GetGuestUserHistoryCountRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetGuestUserHistoryCountRequest:
     out: GetGuestUserHistoryCountRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkId") is not None:
+        out["network_id"] = data["networkId"]
+    else:
+        out["network_id"] = ""
     return out

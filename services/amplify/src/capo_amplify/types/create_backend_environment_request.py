@@ -37,6 +37,10 @@ def serialize_json(value: CreateBackendEnvironmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateBackendEnvironmentRequest:
     out: CreateBackendEnvironmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
     if data.get("environmentName") is not None:
         out["environment_name"] = data["environmentName"]
     else:

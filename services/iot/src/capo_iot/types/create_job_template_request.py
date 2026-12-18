@@ -122,6 +122,10 @@ def serialize_json(value: CreateJobTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateJobTemplateRequest:
     out: CreateJobTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("jobTemplateId") is not None:
+        out["job_template_id"] = data["jobTemplateId"]
+    else:
+        out["job_template_id"] = ""
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]
     if data.get("documentSource") is not None:

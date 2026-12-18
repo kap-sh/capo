@@ -33,4 +33,22 @@ def serialize_json(value: ListTestRunSourcesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTestRunSourcesRequest:
     out: ListTestRunSourcesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("testRunId") is not None:
+        out["test_run_id"] = data["testRunId"]
+    else:
+        out["test_run_id"] = ""
+    if data.get("serviceArn") is not None:
+        out["service_arn"] = data["serviceArn"]
+    else:
+        out["service_arn"] = ""
+    if data.get("type") is not None:
+        import capo_resiliencehubv2.types.test_run_source_type
+
+        out["type"] = capo_resiliencehubv2.types.test_run_source_type.deserialize_json(
+            data["type"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

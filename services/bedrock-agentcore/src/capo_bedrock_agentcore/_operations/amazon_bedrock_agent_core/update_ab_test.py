@@ -85,7 +85,7 @@ def handle_response(
 ) -> capo_bedrock_agentcore.types.update_ab_test_response.UpdateABTestResponse:
     out: capo_bedrock_agentcore.types.update_ab_test_response.UpdateABTestResponse = (
         capo_bedrock_agentcore.types.update_ab_test_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -96,7 +96,7 @@ async def async_handle_response(
 ) -> capo_bedrock_agentcore.types.update_ab_test_response.UpdateABTestResponse:
     out: capo_bedrock_agentcore.types.update_ab_test_response.UpdateABTestResponse = (
         capo_bedrock_agentcore.types.update_ab_test_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

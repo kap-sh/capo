@@ -47,6 +47,10 @@ def serialize_json(value: CopyBlueprintStageRequest) -> dict:
 
 def deserialize_json(data: dict) -> CopyBlueprintStageRequest:
     out: CopyBlueprintStageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("blueprintArn") is not None:
+        out["blueprint_arn"] = data["blueprintArn"]
+    else:
+        out["blueprint_arn"] = ""
     if data.get("sourceStage") is not None:
         import capo_bedrock_data_automation.types.blueprint_stage
 

@@ -27,4 +27,28 @@ def serialize_json(value: GetFindingMetricsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetFindingMetricsRequest:
     out: GetFindingMetricsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("membershipId") is not None:
+        out["membership_id"] = data["membershipId"]
+    else:
+        out["membership_id"] = ""
+    if data.get("startDate") is not None:
+        import capo_security_ir.types._prelude.timestamp
+
+        out["start_date"] = capo_security_ir.types._prelude.timestamp.deserialize_json(
+            data["startDate"]
+        )
+    else:
+        import datetime
+
+        out["start_date"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("endDate") is not None:
+        import capo_security_ir.types._prelude.timestamp
+
+        out["end_date"] = capo_security_ir.types._prelude.timestamp.deserialize_json(
+            data["endDate"]
+        )
+    else:
+        import datetime
+
+        out["end_date"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
     return out

@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_comprehend.types.detect_syntax_response.DetectSyntaxResponse:
     out: capo_comprehend.types.detect_syntax_response.DetectSyntaxResponse = (
         capo_comprehend.types.detect_syntax_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_comprehend.types.detect_syntax_response.DetectSyntaxResponse:
     out: capo_comprehend.types.detect_syntax_response.DetectSyntaxResponse = (
         capo_comprehend.types.detect_syntax_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

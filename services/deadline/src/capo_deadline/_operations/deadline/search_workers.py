@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_deadline.types.search_workers_response.SearchWorkersResponse:
     out: capo_deadline.types.search_workers_response.SearchWorkersResponse = (
         capo_deadline.types.search_workers_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_deadline.types.search_workers_response.SearchWorkersResponse:
     out: capo_deadline.types.search_workers_response.SearchWorkersResponse = (
         capo_deadline.types.search_workers_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -76,6 +76,10 @@ def deserialize_json(data: dict) -> UpdateRecommendationLifecycleRequest:
                 data["updateReasonCode"]
             )
         )
+    if data.get("recommendationIdentifier") is not None:
+        out["recommendation_identifier"] = data["recommendationIdentifier"]
+    else:
+        out["recommendation_identifier"] = ""
     return out
 
 

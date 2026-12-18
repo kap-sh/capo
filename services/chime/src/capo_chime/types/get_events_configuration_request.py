@@ -23,4 +23,12 @@ def serialize_json(value: GetEventsConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetEventsConfigurationRequest:
     out: GetEventsConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
+    if data.get("BotId") is not None:
+        out["bot_id"] = data["BotId"]
+    else:
+        out["bot_id"] = ""
     return out

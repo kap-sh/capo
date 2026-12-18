@@ -32,4 +32,14 @@ def serialize_json(value: ListAliasesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAliasesRequest:
     out: ListAliasesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FunctionName") is not None:
+        out["function_name"] = data["FunctionName"]
+    else:
+        out["function_name"] = ""
+    if data.get("FunctionVersion") is not None:
+        out["function_version"] = data["FunctionVersion"]
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("MaxItems") is not None:
+        out["max_items"] = data["MaxItems"]
     return out

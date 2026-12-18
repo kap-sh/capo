@@ -34,4 +34,14 @@ def serialize_json(value: ListEntityCoveragesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListEntityCoveragesInput:
     out: ListEntityCoveragesInput = {}  # type: ignore[typeddict-item]
+    if data.get("entityArn") is not None:
+        out["entity_arn"] = data["entityArn"]
+    else:
+        out["entity_arn"] = ""
+    if data.get("resourceOwnerAccountId") is not None:
+        out["resource_owner_account_id"] = data["resourceOwnerAccountId"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

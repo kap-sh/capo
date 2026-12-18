@@ -21,4 +21,8 @@ def serialize_json(value: DisableImportFindingsForProductRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisableImportFindingsForProductRequest:
     out: DisableImportFindingsForProductRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ProductSubscriptionArn") is not None:
+        out["product_subscription_arn"] = data["ProductSubscriptionArn"]
+    else:
+        out["product_subscription_arn"] = ""
     return out

@@ -45,6 +45,14 @@ def serialize_json(value: UpdateAssociationInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAssociationInput:
     out: UpdateAssociationInput = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
+    if data.get("associationId") is not None:
+        out["association_id"] = data["associationId"]
+    else:
+        out["association_id"] = ""
     if data.get("configuration") is not None:
         import capo_devops_agent.types.service_configuration
 

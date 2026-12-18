@@ -52,6 +52,14 @@ def deserialize_json(data: dict) -> CreateRouteInput:
         out["route_name"] = data["routeName"]
     else:
         out["route_name"] = ""
+    if data.get("meshName") is not None:
+        out["mesh_name"] = data["meshName"]
+    else:
+        out["mesh_name"] = ""
+    if data.get("virtualRouterName") is not None:
+        out["virtual_router_name"] = data["virtualRouterName"]
+    else:
+        out["virtual_router_name"] = ""
     if data.get("spec") is not None:
         import capo_app_mesh.types.route_spec
 
@@ -64,4 +72,6 @@ def deserialize_json(data: dict) -> CreateRouteInput:
         out["tags"] = capo_app_mesh.types.tag_list.deserialize_json(data["tags"])
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("meshOwner") is not None:
+        out["mesh_owner"] = data["meshOwner"]
     return out

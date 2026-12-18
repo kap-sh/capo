@@ -40,6 +40,10 @@ def serialize_json(value: ListWebFunctionRevisionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListWebFunctionRevisionsRequest:
     out: ListWebFunctionRevisionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("functionName") is not None:
+        out["function_name"] = data["functionName"]
+    else:
+        out["function_name"] = ""
     if data.get("filters") is not None:
         import capo_lambda_web.types.filter_list
 

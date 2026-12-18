@@ -23,4 +23,8 @@ def serialize_json(value: GetDirectQueryDataSourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDirectQueryDataSourceRequest:
     out: GetDirectQueryDataSourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DataSourceName") is not None:
+        out["data_source_name"] = data["DataSourceName"]
+    else:
+        out["data_source_name"] = ""
     return out

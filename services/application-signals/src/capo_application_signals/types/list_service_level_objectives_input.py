@@ -94,6 +94,8 @@ def deserialize_json(data: dict) -> ListServiceLevelObjectivesInput:
                 data["KeyAttributes"]
             )
         )
+    if data.get("OperationName") is not None:
+        out["operation_name"] = data["OperationName"]
     if data.get("DependencyConfig") is not None:
         import capo_application_signals.types.dependency_config
 
@@ -102,6 +104,10 @@ def deserialize_json(data: dict) -> ListServiceLevelObjectivesInput:
                 data["DependencyConfig"]
             )
         )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     if data.get("MetricSourceTypes") is not None:
         import capo_application_signals.types.metric_source_types
 
@@ -110,6 +116,10 @@ def deserialize_json(data: dict) -> ListServiceLevelObjectivesInput:
                 data["MetricSourceTypes"]
             )
         )
+    if data.get("IncludeLinkedAccounts") is not None:
+        out["include_linked_accounts"] = data["IncludeLinkedAccounts"]
+    if data.get("SloOwnerAwsAccountId") is not None:
+        out["slo_owner_aws_account_id"] = data["SloOwnerAwsAccountId"]
     if data.get("MetricSource") is not None:
         import capo_application_signals.types.metric_source
 

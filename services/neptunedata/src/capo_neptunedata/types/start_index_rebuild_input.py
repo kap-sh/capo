@@ -35,6 +35,20 @@ def serialize_json(value: StartIndexRebuildInput) -> dict:
 
 def deserialize_json(data: dict) -> StartIndexRebuildInput:
     out: StartIndexRebuildInput = {}  # type: ignore[typeddict-item]
+    if data.get("scope") is not None:
+        import capo_neptunedata.types.scope
+
+        out["scope"] = capo_neptunedata.types.scope.deserialize_json(data["scope"])
+    if data.get("concurrency") is not None:
+        out["concurrency"] = data["concurrency"]
+    if data.get("writeBufferSize") is not None:
+        import capo_neptunedata.types.write_buffer_size
+
+        out["write_buffer_size"] = (
+            capo_neptunedata.types.write_buffer_size.deserialize_json(
+                data["writeBufferSize"]
+            )
+        )
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     return out

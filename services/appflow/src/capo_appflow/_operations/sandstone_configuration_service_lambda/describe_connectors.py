@@ -49,7 +49,7 @@ def handle_response(
 ) -> capo_appflow.types.describe_connectors_response.DescribeConnectorsResponse:
     out: capo_appflow.types.describe_connectors_response.DescribeConnectorsResponse = (
         capo_appflow.types.describe_connectors_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -60,7 +60,7 @@ async def async_handle_response(
 ) -> capo_appflow.types.describe_connectors_response.DescribeConnectorsResponse:
     out: capo_appflow.types.describe_connectors_response.DescribeConnectorsResponse = (
         capo_appflow.types.describe_connectors_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

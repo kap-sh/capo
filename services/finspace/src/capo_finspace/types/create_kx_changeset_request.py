@@ -36,6 +36,14 @@ def serialize_json(value: CreateKxChangesetRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateKxChangesetRequest:
     out: CreateKxChangesetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
+    if data.get("databaseName") is not None:
+        out["database_name"] = data["databaseName"]
+    else:
+        out["database_name"] = ""
     if data.get("changeRequests") is not None:
         import capo_finspace.types.change_requests
 

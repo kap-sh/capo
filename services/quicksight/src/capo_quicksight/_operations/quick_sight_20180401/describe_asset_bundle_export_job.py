@@ -60,7 +60,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.describe_asset_bundle_export_job_response.DescribeAssetBundleExportJobResponse:
     out: capo_quicksight.types.describe_asset_bundle_export_job_response.DescribeAssetBundleExportJobResponse = capo_quicksight.types.describe_asset_bundle_export_job_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     out["status"] = response.status
     return out
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.describe_asset_bundle_export_job_response.DescribeAssetBundleExportJobResponse:
     out: capo_quicksight.types.describe_asset_bundle_export_job_response.DescribeAssetBundleExportJobResponse = capo_quicksight.types.describe_asset_bundle_export_job_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     out["status"] = response.status
     return out

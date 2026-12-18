@@ -24,4 +24,10 @@ def serialize_json(value: DeleteThingRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteThingRequest:
     out: DeleteThingRequest = {}  # type: ignore[typeddict-item]
+    if data.get("thingName") is not None:
+        out["thing_name"] = data["thingName"]
+    else:
+        out["thing_name"] = ""
+    if data.get("expectedVersion") is not None:
+        out["expected_version"] = data["expectedVersion"]
     return out

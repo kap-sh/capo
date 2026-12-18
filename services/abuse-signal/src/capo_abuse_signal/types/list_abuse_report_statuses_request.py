@@ -26,4 +26,10 @@ def serialize_json(value: ListAbuseReportStatusesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAbuseReportStatusesRequest:
     out: ListAbuseReportStatusesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("correlationId") is not None:
+        out["correlation_id"] = data["correlationId"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

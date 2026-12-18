@@ -42,6 +42,10 @@ def serialize_json(value: GenerateMatchIdInput) -> dict:
 
 def deserialize_json(data: dict) -> GenerateMatchIdInput:
     out: GenerateMatchIdInput = {}  # type: ignore[typeddict-item]
+    if data.get("workflowName") is not None:
+        out["workflow_name"] = data["workflowName"]
+    else:
+        out["workflow_name"] = ""
     if data.get("records") is not None:
         import capo_entityresolution.types.record_list
 

@@ -36,4 +36,16 @@ def serialize_xml(value: ListGeoLocationsRequest, parent: Element, tag: str) -> 
 
 def deserialize_xml(el: Element) -> ListGeoLocationsRequest:
     out: ListGeoLocationsRequest = {}  # type: ignore[typeddict-item]
+    child_start_continent_code = el.find("StartContinentCode")
+    if child_start_continent_code is not None:
+        out["start_continent_code"] = str(child_start_continent_code.text or "")
+    child_start_country_code = el.find("StartCountryCode")
+    if child_start_country_code is not None:
+        out["start_country_code"] = str(child_start_country_code.text or "")
+    child_start_subdivision_code = el.find("StartSubdivisionCode")
+    if child_start_subdivision_code is not None:
+        out["start_subdivision_code"] = str(child_start_subdivision_code.text or "")
+    child_max_items = el.find("MaxItems")
+    if child_max_items is not None:
+        out["max_items"] = int(child_max_items.text or "")
     return out

@@ -42,7 +42,7 @@ def handle_response(
 ) -> capo_sagemaker.types.describe_model_output.DescribeModelOutput:
     out: capo_sagemaker.types.describe_model_output.DescribeModelOutput = (
         capo_sagemaker.types.describe_model_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -53,7 +53,7 @@ async def async_handle_response(
 ) -> capo_sagemaker.types.describe_model_output.DescribeModelOutput:
     out: capo_sagemaker.types.describe_model_output.DescribeModelOutput = (
         capo_sagemaker.types.describe_model_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

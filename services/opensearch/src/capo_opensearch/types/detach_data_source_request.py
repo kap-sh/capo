@@ -24,6 +24,10 @@ def serialize_json(value: DetachDataSourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> DetachDataSourceRequest:
     out: DetachDataSourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("dataSourceArn") is not None:
         out["data_source_arn"] = data["dataSourceArn"]
     else:

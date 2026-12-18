@@ -65,6 +65,10 @@ def serialize_json(value: ListRecommendationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRecommendationsRequest:
     out: ListRecommendationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
     if data.get("goalId") is not None:

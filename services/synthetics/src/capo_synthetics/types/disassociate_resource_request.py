@@ -25,6 +25,10 @@ def serialize_json(value: DisassociateResourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateResourceRequest:
     out: DisassociateResourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GroupIdentifier") is not None:
+        out["group_identifier"] = data["GroupIdentifier"]
+    else:
+        out["group_identifier"] = ""
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
     else:

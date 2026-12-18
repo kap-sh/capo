@@ -29,4 +29,10 @@ def serialize_json(value: ListMembersRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListMembersRequest:
     out: ListMembersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("OnlyAssociated") is not None:
+        out["only_associated"] = data["OnlyAssociated"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

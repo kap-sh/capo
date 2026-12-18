@@ -21,4 +21,6 @@ def serialize_json(value: DescribeLoggingOptionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeLoggingOptionsRequest:
     out: DescribeLoggingOptionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
     return out

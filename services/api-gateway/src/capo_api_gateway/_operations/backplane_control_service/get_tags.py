@@ -55,7 +55,9 @@ def handle_error(response: zapros.Response) -> Never:
 
 def handle_response(response: zapros.Response) -> capo_api_gateway.types.tags.Tags:
     out: capo_api_gateway.types.tags.Tags = (
-        capo_api_gateway.types.tags.deserialize_json(json.loads(response.read()))
+        capo_api_gateway.types.tags.deserialize_json(
+            json.loads(response.read() or b"{}")
+        )
     )
     return out
 
@@ -64,7 +66,9 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_api_gateway.types.tags.Tags:
     out: capo_api_gateway.types.tags.Tags = (
-        capo_api_gateway.types.tags.deserialize_json(json.loads(await response.aread()))
+        capo_api_gateway.types.tags.deserialize_json(
+            json.loads(await response.aread() or b"{}")
+        )
     )
     return out
 

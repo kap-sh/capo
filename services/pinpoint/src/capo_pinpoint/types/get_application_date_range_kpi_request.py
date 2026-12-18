@@ -34,4 +34,28 @@ def serialize_json(value: GetApplicationDateRangeKpiRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetApplicationDateRangeKpiRequest:
     out: GetApplicationDateRangeKpiRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("EndTime") is not None:
+        import capo_pinpoint.types.__timestamp_iso8601
+
+        out["end_time"] = capo_pinpoint.types.__timestamp_iso8601.deserialize_json(
+            data["EndTime"]
+        )
+    if data.get("KpiName") is not None:
+        out["kpi_name"] = data["KpiName"]
+    else:
+        out["kpi_name"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("PageSize") is not None:
+        out["page_size"] = data["PageSize"]
+    if data.get("StartTime") is not None:
+        import capo_pinpoint.types.__timestamp_iso8601
+
+        out["start_time"] = capo_pinpoint.types.__timestamp_iso8601.deserialize_json(
+            data["StartTime"]
+        )
     return out

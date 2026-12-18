@@ -77,6 +77,10 @@ def serialize_json(value: UpdatePipelineRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdatePipelineRequest:
     out: UpdatePipelineRequest = {}  # type: ignore[typeddict-item]
+    if data.get("PipelineName") is not None:
+        out["pipeline_name"] = data["PipelineName"]
+    else:
+        out["pipeline_name"] = ""
     if data.get("MinUnits") is not None:
         out["min_units"] = data["MinUnits"]
     if data.get("MaxUnits") is not None:

@@ -64,7 +64,7 @@ def handle_response(
 ) -> capo_opensearchmemory.types.delete_event_output.DeleteEventOutput:
     out: capo_opensearchmemory.types.delete_event_output.DeleteEventOutput = (
         capo_opensearchmemory.types.delete_event_output.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -75,7 +75,7 @@ async def async_handle_response(
 ) -> capo_opensearchmemory.types.delete_event_output.DeleteEventOutput:
     out: capo_opensearchmemory.types.delete_event_output.DeleteEventOutput = (
         capo_opensearchmemory.types.delete_event_output.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

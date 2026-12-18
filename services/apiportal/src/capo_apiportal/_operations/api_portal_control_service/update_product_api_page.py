@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_apiportal.types.update_product_api_page_response.UpdateProductApiPageResponse:
     out: capo_apiportal.types.update_product_api_page_response.UpdateProductApiPageResponse = capo_apiportal.types.update_product_api_page_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_apiportal.types.update_product_api_page_response.UpdateProductApiPageResponse:
     out: capo_apiportal.types.update_product_api_page_response.UpdateProductApiPageResponse = capo_apiportal.types.update_product_api_page_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

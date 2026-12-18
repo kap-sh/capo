@@ -38,4 +38,12 @@ def deserialize_json(data: dict) -> BatchGetAttachedFileMetadataRequest:
         )
     else:
         out["file_ids"] = []
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("AssociatedResourceArn") is not None:
+        out["associated_resource_arn"] = data["AssociatedResourceArn"]
+    else:
+        out["associated_resource_arn"] = ""
     return out

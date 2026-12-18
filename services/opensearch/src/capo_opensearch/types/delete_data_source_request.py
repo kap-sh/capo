@@ -24,4 +24,12 @@ def serialize_json(value: DeleteDataSourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteDataSourceRequest:
     out: DeleteDataSourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     return out

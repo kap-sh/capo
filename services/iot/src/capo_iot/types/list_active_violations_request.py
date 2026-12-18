@@ -49,4 +49,28 @@ def serialize_json(value: ListActiveViolationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListActiveViolationsRequest:
     out: ListActiveViolationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("thingName") is not None:
+        out["thing_name"] = data["thingName"]
+    if data.get("securityProfileName") is not None:
+        out["security_profile_name"] = data["securityProfileName"]
+    if data.get("behaviorCriteriaType") is not None:
+        import capo_iot.types.behavior_criteria_type
+
+        out["behavior_criteria_type"] = (
+            capo_iot.types.behavior_criteria_type.deserialize_json(
+                data["behaviorCriteriaType"]
+            )
+        )
+    if data.get("listSuppressedAlerts") is not None:
+        out["list_suppressed_alerts"] = data["listSuppressedAlerts"]
+    if data.get("verificationState") is not None:
+        import capo_iot.types.verification_state
+
+        out["verification_state"] = capo_iot.types.verification_state.deserialize_json(
+            data["verificationState"]
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

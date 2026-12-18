@@ -24,4 +24,12 @@ def serialize_json(value: GetDomainAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDomainAssociationRequest:
     out: GetDomainAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
+    if data.get("domainName") is not None:
+        out["domain_name"] = data["domainName"]
+    else:
+        out["domain_name"] = ""
     return out

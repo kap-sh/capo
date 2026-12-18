@@ -64,7 +64,7 @@ def handle_response(
     capo_bedrock_agent.types.get_agent_action_group_response.GetAgentActionGroupResponse
 ):
     out: capo_bedrock_agent.types.get_agent_action_group_response.GetAgentActionGroupResponse = capo_bedrock_agent.types.get_agent_action_group_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     capo_bedrock_agent.types.get_agent_action_group_response.GetAgentActionGroupResponse
 ):
     out: capo_bedrock_agent.types.get_agent_action_group_response.GetAgentActionGroupResponse = capo_bedrock_agent.types.get_agent_action_group_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

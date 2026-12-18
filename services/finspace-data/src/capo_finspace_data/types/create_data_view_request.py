@@ -76,6 +76,10 @@ def deserialize_json(data: dict) -> CreateDataViewRequest:
     out: CreateDataViewRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("datasetId") is not None:
+        out["dataset_id"] = data["datasetId"]
+    else:
+        out["dataset_id"] = ""
     if data.get("autoUpdate") is not None:
         out["auto_update"] = data["autoUpdate"]
     if data.get("sortColumns") is not None:

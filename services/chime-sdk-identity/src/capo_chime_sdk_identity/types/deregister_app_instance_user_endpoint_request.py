@@ -24,4 +24,12 @@ def serialize_json(value: DeregisterAppInstanceUserEndpointRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeregisterAppInstanceUserEndpointRequest:
     out: DeregisterAppInstanceUserEndpointRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppInstanceUserArn") is not None:
+        out["app_instance_user_arn"] = data["AppInstanceUserArn"]
+    else:
+        out["app_instance_user_arn"] = ""
+    if data.get("EndpointId") is not None:
+        out["endpoint_id"] = data["EndpointId"]
+    else:
+        out["endpoint_id"] = ""
     return out

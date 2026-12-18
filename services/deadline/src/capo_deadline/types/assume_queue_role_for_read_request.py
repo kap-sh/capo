@@ -24,4 +24,12 @@ def serialize_json(value: AssumeQueueRoleForReadRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssumeQueueRoleForReadRequest:
     out: AssumeQueueRoleForReadRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("queueId") is not None:
+        out["queue_id"] = data["queueId"]
+    else:
+        out["queue_id"] = ""
     return out

@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iotsitewise.types.describe_pipeline_execution_response.DescribePipelineExecutionResponse:
     out: capo_iotsitewise.types.describe_pipeline_execution_response.DescribePipelineExecutionResponse = capo_iotsitewise.types.describe_pipeline_execution_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iotsitewise.types.describe_pipeline_execution_response.DescribePipelineExecutionResponse:
     out: capo_iotsitewise.types.describe_pipeline_execution_response.DescribePipelineExecutionResponse = capo_iotsitewise.types.describe_pipeline_execution_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

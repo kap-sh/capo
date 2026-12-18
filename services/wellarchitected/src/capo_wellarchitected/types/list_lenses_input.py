@@ -32,4 +32,24 @@ def serialize_json(value: ListLensesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListLensesInput:
     out: ListLensesInput = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("LensType") is not None:
+        import capo_wellarchitected.types.lens_type
+
+        out["lens_type"] = capo_wellarchitected.types.lens_type.deserialize_json(
+            data["LensType"]
+        )
+    if data.get("LensStatus") is not None:
+        import capo_wellarchitected.types.lens_status_type
+
+        out["lens_status"] = (
+            capo_wellarchitected.types.lens_status_type.deserialize_json(
+                data["LensStatus"]
+            )
+        )
+    if data.get("LensName") is not None:
+        out["lens_name"] = data["LensName"]
     return out

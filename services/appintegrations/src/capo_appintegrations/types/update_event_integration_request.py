@@ -26,6 +26,10 @@ def serialize_json(value: UpdateEventIntegrationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateEventIntegrationRequest:
     out: UpdateEventIntegrationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     return out

@@ -41,4 +41,8 @@ def deserialize_json(data: dict) -> CreateSmsTemplateRequest:
                 data["SMSTemplateRequest"]
             )
         )
+    if data.get("TemplateName") is not None:
+        out["template_name"] = data["TemplateName"]
+    else:
+        out["template_name"] = ""
     return out

@@ -27,4 +27,12 @@ def serialize_json(value: ListTrustedEntitySetsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTrustedEntitySetsRequest:
     out: ListTrustedEntitySetsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DetectorId") is not None:
+        out["detector_id"] = data["DetectorId"]
+    else:
+        out["detector_id"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

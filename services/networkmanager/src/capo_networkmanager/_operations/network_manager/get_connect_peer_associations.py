@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_networkmanager.types.get_connect_peer_associations_response.GetConnectPeerAssociationsResponse:
     out: capo_networkmanager.types.get_connect_peer_associations_response.GetConnectPeerAssociationsResponse = capo_networkmanager.types.get_connect_peer_associations_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_networkmanager.types.get_connect_peer_associations_response.GetConnectPeerAssociationsResponse:
     out: capo_networkmanager.types.get_connect_peer_associations_response.GetConnectPeerAssociationsResponse = capo_networkmanager.types.get_connect_peer_associations_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

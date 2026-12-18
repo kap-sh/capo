@@ -70,6 +70,14 @@ def serialize_json(value: UpdateStorageProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateStorageProfileRequest:
     out: UpdateStorageProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("storageProfileId") is not None:
+        out["storage_profile_id"] = data["storageProfileId"]
+    else:
+        out["storage_profile_id"] = ""
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
     if data.get("osFamily") is not None:

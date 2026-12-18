@@ -49,6 +49,10 @@ def deserialize_json(data: dict) -> UpdateChannelClassRequest:
         out["channel_class"] = capo_medialive.types.channel_class.deserialize_json(
             data["channelClass"]
         )
+    if data.get("ChannelId") is not None:
+        out["channel_id"] = data["ChannelId"]
+    else:
+        out["channel_id"] = ""
     if data.get("destinations") is not None:
         import capo_medialive.types.__list_of_output_destination
 

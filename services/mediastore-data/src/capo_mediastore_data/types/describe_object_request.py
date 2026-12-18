@@ -21,4 +21,8 @@ def serialize_json(value: DescribeObjectRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeObjectRequest:
     out: DescribeObjectRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Path") is not None:
+        out["path"] = data["Path"]
+    else:
+        out["path"] = ""
     return out

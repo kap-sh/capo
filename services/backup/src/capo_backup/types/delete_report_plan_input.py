@@ -21,4 +21,8 @@ def serialize_json(value: DeleteReportPlanInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteReportPlanInput:
     out: DeleteReportPlanInput = {}  # type: ignore[typeddict-item]
+    if data.get("ReportPlanName") is not None:
+        out["report_plan_name"] = data["ReportPlanName"]
+    else:
+        out["report_plan_name"] = ""
     return out

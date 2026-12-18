@@ -23,4 +23,12 @@ def serialize_json(value: GetCoreDefinitionVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCoreDefinitionVersionRequest:
     out: GetCoreDefinitionVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CoreDefinitionId") is not None:
+        out["core_definition_id"] = data["CoreDefinitionId"]
+    else:
+        out["core_definition_id"] = ""
+    if data.get("CoreDefinitionVersionId") is not None:
+        out["core_definition_version_id"] = data["CoreDefinitionVersionId"]
+    else:
+        out["core_definition_version_id"] = ""
     return out

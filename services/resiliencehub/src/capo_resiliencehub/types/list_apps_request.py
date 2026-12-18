@@ -46,4 +46,32 @@ def serialize_json(value: ListAppsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAppsRequest:
     out: ListAppsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    if data.get("appArn") is not None:
+        out["app_arn"] = data["appArn"]
+    if data.get("fromLastAssessmentTime") is not None:
+        import capo_resiliencehub.types.time_stamp
+
+        out["from_last_assessment_time"] = (
+            capo_resiliencehub.types.time_stamp.deserialize_json(
+                data["fromLastAssessmentTime"]
+            )
+        )
+    if data.get("toLastAssessmentTime") is not None:
+        import capo_resiliencehub.types.time_stamp
+
+        out["to_last_assessment_time"] = (
+            capo_resiliencehub.types.time_stamp.deserialize_json(
+                data["toLastAssessmentTime"]
+            )
+        )
+    if data.get("reverseOrder") is not None:
+        out["reverse_order"] = data["reverseOrder"]
+    if data.get("awsApplicationArn") is not None:
+        out["aws_application_arn"] = data["awsApplicationArn"]
     return out

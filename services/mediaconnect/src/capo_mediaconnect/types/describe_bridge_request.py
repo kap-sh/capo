@@ -21,4 +21,8 @@ def serialize_json(value: DescribeBridgeRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeBridgeRequest:
     out: DescribeBridgeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("BridgeArn") is not None:
+        out["bridge_arn"] = data["BridgeArn"]
+    else:
+        out["bridge_arn"] = ""
     return out

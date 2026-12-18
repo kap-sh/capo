@@ -29,6 +29,10 @@ def serialize_json(value: PutLifecycleConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutLifecycleConfigurationRequest:
     out: PutLifecycleConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FileSystemId") is not None:
+        out["file_system_id"] = data["FileSystemId"]
+    else:
+        out["file_system_id"] = ""
     if data.get("LifecyclePolicies") is not None:
         import capo_efs.types.lifecycle_policies
 

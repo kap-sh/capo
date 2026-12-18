@@ -27,4 +27,14 @@ def serialize_json(value: ListSchemasRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSchemasRequest:
     out: ListSchemasRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Limit") is not None:
+        out["limit"] = data["Limit"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("RegistryName") is not None:
+        out["registry_name"] = data["RegistryName"]
+    else:
+        out["registry_name"] = ""
+    if data.get("SchemaNamePrefix") is not None:
+        out["schema_name_prefix"] = data["SchemaNamePrefix"]
     return out

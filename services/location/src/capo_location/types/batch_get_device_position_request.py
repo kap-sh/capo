@@ -27,6 +27,10 @@ def serialize_json(value: BatchGetDevicePositionRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchGetDevicePositionRequest:
     out: BatchGetDevicePositionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TrackerName") is not None:
+        out["tracker_name"] = data["TrackerName"]
+    else:
+        out["tracker_name"] = ""
     if data.get("DeviceIds") is not None:
         import capo_location.types.id_list
 

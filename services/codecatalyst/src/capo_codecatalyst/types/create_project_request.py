@@ -32,6 +32,10 @@ def serialize_json(value: CreateProjectRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateProjectRequest:
     out: CreateProjectRequest = {}  # type: ignore[typeddict-item]
+    if data.get("spaceName") is not None:
+        out["space_name"] = data["spaceName"]
+    else:
+        out["space_name"] = ""
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
     else:

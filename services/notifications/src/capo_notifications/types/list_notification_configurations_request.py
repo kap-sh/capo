@@ -39,4 +39,16 @@ def serialize_json(value: ListNotificationConfigurationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListNotificationConfigurationsRequest:
     out: ListNotificationConfigurationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("eventRuleSource") is not None:
+        out["event_rule_source"] = data["eventRuleSource"]
+    if data.get("channelArn") is not None:
+        out["channel_arn"] = data["channelArn"]
+    if data.get("status") is not None:
+        out["status"] = data["status"]
+    if data.get("subtype") is not None:
+        out["subtype"] = data["subtype"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

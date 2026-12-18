@@ -29,4 +29,16 @@ def serialize_json(value: RemovePermissionRequest) -> dict:
 
 def deserialize_json(data: dict) -> RemovePermissionRequest:
     out: RemovePermissionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profilingGroupName") is not None:
+        out["profiling_group_name"] = data["profilingGroupName"]
+    else:
+        out["profiling_group_name"] = ""
+    if data.get("actionGroup") is not None:
+        out["action_group"] = data["actionGroup"]
+    else:
+        out["action_group"] = ""
+    if data.get("revisionId") is not None:
+        out["revision_id"] = data["revisionId"]
+    else:
+        out["revision_id"] = ""
     return out

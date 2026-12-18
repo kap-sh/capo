@@ -67,7 +67,7 @@ def handle_response(
     capo_elasticsearch_service.types.describe_packages_response.DescribePackagesResponse
 ):
     out: capo_elasticsearch_service.types.describe_packages_response.DescribePackagesResponse = capo_elasticsearch_service.types.describe_packages_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -78,7 +78,7 @@ async def async_handle_response(
     capo_elasticsearch_service.types.describe_packages_response.DescribePackagesResponse
 ):
     out: capo_elasticsearch_service.types.describe_packages_response.DescribePackagesResponse = capo_elasticsearch_service.types.describe_packages_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

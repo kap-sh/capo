@@ -29,4 +29,10 @@ def serialize_json(value: ListTrustedAccessProgramsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTrustedAccessProgramsRequest:
     out: ListTrustedAccessProgramsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("projectIdentifier") is not None:
+        out["project_identifier"] = data["projectIdentifier"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

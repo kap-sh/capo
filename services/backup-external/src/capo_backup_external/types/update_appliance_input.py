@@ -60,6 +60,10 @@ def serialize_json(value: UpdateApplianceInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateApplianceInput:
     out: UpdateApplianceInput = {}  # type: ignore[typeddict-item]
+    if data.get("ApplianceArn") is not None:
+        out["appliance_arn"] = data["ApplianceArn"]
+    else:
+        out["appliance_arn"] = ""
     if data.get("ApplianceName") is not None:
         out["appliance_name"] = data["ApplianceName"]
     if data.get("ApplianceIamRoleArn") is not None:

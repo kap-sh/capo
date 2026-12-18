@@ -32,6 +32,10 @@ def serialize_json(value: UpdateNotebookMetadataInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateNotebookMetadataInput:
     out: UpdateNotebookMetadataInput = {}  # type: ignore[typeddict-item]
+    if data.get("NotebookId") is not None:
+        out["notebook_id"] = data["NotebookId"]
+    else:
+        out["notebook_id"] = ""
     if data.get("ClientRequestToken") is not None:
         out["client_request_token"] = data["ClientRequestToken"]
     if data.get("Name") is not None:

@@ -28,6 +28,14 @@ def serialize_json(value: GetIngestedDocumentAclRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetIngestedDocumentAclRequest:
     out: GetIngestedDocumentAclRequest = {}  # type: ignore[typeddict-item]
+    if data.get("knowledgeBaseId") is not None:
+        out["knowledge_base_id"] = data["knowledgeBaseId"]
+    else:
+        out["knowledge_base_id"] = ""
+    if data.get("dataSourceId") is not None:
+        out["data_source_id"] = data["dataSourceId"]
+    else:
+        out["data_source_id"] = ""
     if data.get("documentId") is not None:
         out["document_id"] = data["documentId"]
     else:

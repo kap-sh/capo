@@ -28,4 +28,14 @@ def serialize_json(value: GetUsagePlanKeysRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetUsagePlanKeysRequest:
     out: GetUsagePlanKeysRequest = {}  # type: ignore[typeddict-item]
+    if data.get("usagePlanId") is not None:
+        out["usage_plan_id"] = data["usagePlanId"]
+    else:
+        out["usage_plan_id"] = ""
+    if data.get("position") is not None:
+        out["position"] = data["position"]
+    if data.get("limit") is not None:
+        out["limit"] = data["limit"]
+    if data.get("nameQuery") is not None:
+        out["name_query"] = data["nameQuery"]
     return out

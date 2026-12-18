@@ -31,4 +31,16 @@ def serialize_json(value: GetLoaderJobStatusInput) -> dict:
 
 def deserialize_json(data: dict) -> GetLoaderJobStatusInput:
     out: GetLoaderJobStatusInput = {}  # type: ignore[typeddict-item]
+    if data.get("loadId") is not None:
+        out["load_id"] = data["loadId"]
+    else:
+        out["load_id"] = ""
+    if data.get("details") is not None:
+        out["details"] = data["details"]
+    if data.get("errors") is not None:
+        out["errors"] = data["errors"]
+    if data.get("page") is not None:
+        out["page"] = data["page"]
+    if data.get("errorsPerPage") is not None:
+        out["errors_per_page"] = data["errorsPerPage"]
     return out

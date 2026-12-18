@@ -94,6 +94,14 @@ def serialize_json(value: UpdateBudgetRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateBudgetRequest:
     out: UpdateBudgetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("budgetId") is not None:
+        out["budget_id"] = data["budgetId"]
+    else:
+        out["budget_id"] = ""
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
     if data.get("description") is not None:

@@ -33,6 +33,14 @@ def serialize_json(value: BatchResetDevicesForUserRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchResetDevicesForUserRequest:
     out: BatchResetDevicesForUserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkId") is not None:
+        out["network_id"] = data["networkId"]
+    else:
+        out["network_id"] = ""
+    if data.get("userId") is not None:
+        out["user_id"] = data["userId"]
+    else:
+        out["user_id"] = ""
     if data.get("appIds") is not None:
         import capo_wickr.types.app_ids
 

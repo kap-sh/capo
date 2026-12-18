@@ -42,6 +42,10 @@ def serialize_json(value: PutDataExportConfigurationInput) -> dict:
 
 def deserialize_json(data: dict) -> PutDataExportConfigurationInput:
     out: PutDataExportConfigurationInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("enableExport") is not None:
         out["enable_export"] = data["enableExport"]
     else:

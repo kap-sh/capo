@@ -62,4 +62,44 @@ def serialize_json(value: ListSubscriptionsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListSubscriptionsInput:
     out: ListSubscriptionsInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("subscriptionRequestIdentifier") is not None:
+        out["subscription_request_identifier"] = data["subscriptionRequestIdentifier"]
+    if data.get("status") is not None:
+        import capo_datazone.types.subscription_status
+
+        out["status"] = capo_datazone.types.subscription_status.deserialize_json(
+            data["status"]
+        )
+    if data.get("subscribedListingId") is not None:
+        out["subscribed_listing_id"] = data["subscribedListingId"]
+    if data.get("owningProjectId") is not None:
+        out["owning_project_id"] = data["owningProjectId"]
+    if data.get("owningIamPrincipalArn") is not None:
+        out["owning_iam_principal_arn"] = data["owningIamPrincipalArn"]
+    if data.get("owningUserId") is not None:
+        out["owning_user_id"] = data["owningUserId"]
+    if data.get("owningGroupId") is not None:
+        out["owning_group_id"] = data["owningGroupId"]
+    if data.get("approverProjectId") is not None:
+        out["approver_project_id"] = data["approverProjectId"]
+    if data.get("requesterId") is not None:
+        out["requester_id"] = data["requesterId"]
+    if data.get("sortBy") is not None:
+        import capo_datazone.types.sort_key
+
+        out["sort_by"] = capo_datazone.types.sort_key.deserialize_json(data["sortBy"])
+    if data.get("sortOrder") is not None:
+        import capo_datazone.types.sort_order
+
+        out["sort_order"] = capo_datazone.types.sort_order.deserialize_json(
+            data["sortOrder"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

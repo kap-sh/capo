@@ -37,6 +37,10 @@ def deserialize_json(data: dict) -> CreateDeploymentRequest:
         out["environment_id"] = data["environmentId"]
     else:
         out["environment_id"] = ""
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("applicationVersion") is not None:
         out["application_version"] = data["applicationVersion"]
     else:

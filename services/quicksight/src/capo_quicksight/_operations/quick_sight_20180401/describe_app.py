@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_quicksight.types.describe_app_response.DescribeAppResponse:
     out: capo_quicksight.types.describe_app_response.DescribeAppResponse = (
         capo_quicksight.types.describe_app_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_quicksight.types.describe_app_response.DescribeAppResponse:
     out: capo_quicksight.types.describe_app_response.DescribeAppResponse = (
         capo_quicksight.types.describe_app_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -41,6 +41,16 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> PutBucketAnalyticsConfigurationRequest:
     out: PutBucketAnalyticsConfigurationRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
+    child_id = el.find("Id")
+    if child_id is not None:
+        out["id"] = str(child_id.text or "")
+    else:
+        out["id"] = ""
     child_analytics_configuration = el.find("AnalyticsConfiguration")
     if child_analytics_configuration is not None:
         import capo_s3.types.analytics_configuration

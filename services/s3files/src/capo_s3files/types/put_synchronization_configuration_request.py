@@ -45,6 +45,10 @@ def serialize_json(value: PutSynchronizationConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutSynchronizationConfigurationRequest:
     out: PutSynchronizationConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("fileSystemId") is not None:
+        out["file_system_id"] = data["fileSystemId"]
+    else:
+        out["file_system_id"] = ""
     if data.get("latestVersionNumber") is not None:
         out["latest_version_number"] = data["latestVersionNumber"]
     if data.get("importDataRules") is not None:

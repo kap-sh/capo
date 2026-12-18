@@ -21,4 +21,8 @@ def serialize_json(value: GetImagePipelineRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetImagePipelineRequest:
     out: GetImagePipelineRequest = {}  # type: ignore[typeddict-item]
+    if data.get("imagePipelineArn") is not None:
+        out["image_pipeline_arn"] = data["imagePipelineArn"]
+    else:
+        out["image_pipeline_arn"] = ""
     return out

@@ -64,7 +64,7 @@ def handle_response(
 ) -> capo_connectcases.types.get_domain_response.GetDomainResponse:
     out: capo_connectcases.types.get_domain_response.GetDomainResponse = (
         capo_connectcases.types.get_domain_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -75,7 +75,7 @@ async def async_handle_response(
 ) -> capo_connectcases.types.get_domain_response.GetDomainResponse:
     out: capo_connectcases.types.get_domain_response.GetDomainResponse = (
         capo_connectcases.types.get_domain_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

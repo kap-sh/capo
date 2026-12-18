@@ -62,6 +62,10 @@ def serialize_json(value: CreateGatewayRateLimitRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateGatewayRateLimitRequest:
     out: CreateGatewayRateLimitRequest = {}  # type: ignore[typeddict-item]
+    if data.get("gatewayIdentifier") is not None:
+        out["gateway_identifier"] = data["gatewayIdentifier"]
+    else:
+        out["gateway_identifier"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("rateLimitId") is not None:

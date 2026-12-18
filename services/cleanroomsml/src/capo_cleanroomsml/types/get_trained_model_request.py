@@ -26,4 +26,14 @@ def serialize_json(value: GetTrainedModelRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetTrainedModelRequest:
     out: GetTrainedModelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("trainedModelArn") is not None:
+        out["trained_model_arn"] = data["trainedModelArn"]
+    else:
+        out["trained_model_arn"] = ""
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
+    if data.get("versionIdentifier") is not None:
+        out["version_identifier"] = data["versionIdentifier"]
     return out

@@ -42,6 +42,10 @@ def serialize_json(value: PutIdentityProviderConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutIdentityProviderConfigRequest:
     out: PutIdentityProviderConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppName") is not None:
+        out["app_name"] = data["AppName"]
+    else:
+        out["app_name"] = ""
     if data.get("IdentityProviderName") is not None:
         out["identity_provider_name"] = data["IdentityProviderName"]
     else:

@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_osis.types.list_pipeline_blueprints_response.ListPipelineBlueprintsResponse:
     out: capo_osis.types.list_pipeline_blueprints_response.ListPipelineBlueprintsResponse = capo_osis.types.list_pipeline_blueprints_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_osis.types.list_pipeline_blueprints_response.ListPipelineBlueprintsResponse:
     out: capo_osis.types.list_pipeline_blueprints_response.ListPipelineBlueprintsResponse = capo_osis.types.list_pipeline_blueprints_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

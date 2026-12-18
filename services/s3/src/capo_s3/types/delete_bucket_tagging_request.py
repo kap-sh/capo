@@ -25,4 +25,9 @@ def serialize_xml(value: DeleteBucketTaggingRequest, parent: Element, tag: str) 
 
 def deserialize_xml(el: Element) -> DeleteBucketTaggingRequest:
     out: DeleteBucketTaggingRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     return out

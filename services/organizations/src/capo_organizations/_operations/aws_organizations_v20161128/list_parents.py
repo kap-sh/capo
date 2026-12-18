@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_organizations.types.list_parents_response.ListParentsResponse:
     out: capo_organizations.types.list_parents_response.ListParentsResponse = (
         capo_organizations.types.list_parents_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_organizations.types.list_parents_response.ListParentsResponse:
     out: capo_organizations.types.list_parents_response.ListParentsResponse = (
         capo_organizations.types.list_parents_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

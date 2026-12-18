@@ -31,4 +31,14 @@ def serialize_json(value: ListOrganizationAdminAccountsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListOrganizationAdminAccountsRequest:
     out: ListOrganizationAdminAccountsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("Feature") is not None:
+        import capo_securityhub.types.security_hub_feature
+
+        out["feature"] = capo_securityhub.types.security_hub_feature.deserialize_json(
+            data["Feature"]
+        )
     return out

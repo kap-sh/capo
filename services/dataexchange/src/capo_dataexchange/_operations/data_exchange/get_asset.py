@@ -60,7 +60,7 @@ def handle_response(
 ) -> capo_dataexchange.types.get_asset_response.GetAssetResponse:
     out: capo_dataexchange.types.get_asset_response.GetAssetResponse = (
         capo_dataexchange.types.get_asset_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -71,7 +71,7 @@ async def async_handle_response(
 ) -> capo_dataexchange.types.get_asset_response.GetAssetResponse:
     out: capo_dataexchange.types.get_asset_response.GetAssetResponse = (
         capo_dataexchange.types.get_asset_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

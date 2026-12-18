@@ -53,7 +53,9 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.start_test_response.StartTestResponse:
     out: capo_mgn.types.start_test_response.StartTestResponse = (
-        capo_mgn.types.start_test_response.deserialize_json(json.loads(response.read()))
+        capo_mgn.types.start_test_response.deserialize_json(
+            json.loads(response.read() or b"{}")
+        )
     )
     return out
 
@@ -63,7 +65,7 @@ async def async_handle_response(
 ) -> capo_mgn.types.start_test_response.StartTestResponse:
     out: capo_mgn.types.start_test_response.StartTestResponse = (
         capo_mgn.types.start_test_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -76,6 +76,10 @@ def serialize_json(value: UpdatePolicyInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdatePolicyInput:
     out: UpdatePolicyInput = {}  # type: ignore[typeddict-item]
+    if data.get("policyIdentifier") is not None:
+        out["policy_identifier"] = data["policyIdentifier"]
+    else:
+        out["policy_identifier"] = ""
     if data.get("updateToken") is not None:
         out["update_token"] = data["updateToken"]
     else:

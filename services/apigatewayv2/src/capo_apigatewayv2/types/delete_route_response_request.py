@@ -25,4 +25,16 @@ def serialize_json(value: DeleteRouteResponseRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteRouteResponseRequest:
     out: DeleteRouteResponseRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApiId") is not None:
+        out["api_id"] = data["ApiId"]
+    else:
+        out["api_id"] = ""
+    if data.get("RouteId") is not None:
+        out["route_id"] = data["RouteId"]
+    else:
+        out["route_id"] = ""
+    if data.get("RouteResponseId") is not None:
+        out["route_response_id"] = data["RouteResponseId"]
+    else:
+        out["route_response_id"] = ""
     return out

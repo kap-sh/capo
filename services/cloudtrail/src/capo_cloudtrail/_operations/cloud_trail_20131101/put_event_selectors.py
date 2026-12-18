@@ -97,7 +97,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail.types.put_event_selectors_response.PutEventSelectorsResponse:
     out: capo_cloudtrail.types.put_event_selectors_response.PutEventSelectorsResponse = capo_cloudtrail.types.put_event_selectors_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -106,7 +106,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail.types.put_event_selectors_response.PutEventSelectorsResponse:
     out: capo_cloudtrail.types.put_event_selectors_response.PutEventSelectorsResponse = capo_cloudtrail.types.put_event_selectors_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

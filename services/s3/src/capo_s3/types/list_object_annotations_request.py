@@ -46,4 +46,26 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ListObjectAnnotationsRequest:
     out: ListObjectAnnotationsRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
+    child_key = el.find("Key")
+    if child_key is not None:
+        out["key"] = str(child_key.text or "")
+    else:
+        out["key"] = ""
+    child_version_id = el.find("VersionId")
+    if child_version_id is not None:
+        out["version_id"] = str(child_version_id.text or "")
+    child_max_annotation_results = el.find("MaxAnnotationResults")
+    if child_max_annotation_results is not None:
+        out["max_annotation_results"] = int(child_max_annotation_results.text or "")
+    child_annotation_prefix = el.find("AnnotationPrefix")
+    if child_annotation_prefix is not None:
+        out["annotation_prefix"] = str(child_annotation_prefix.text or "")
+    child_continuation_token = el.find("ContinuationToken")
+    if child_continuation_token is not None:
+        out["continuation_token"] = str(child_continuation_token.text or "")
     return out

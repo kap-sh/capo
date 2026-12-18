@@ -43,6 +43,22 @@ def serialize_json(value: UpdateActRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateActRequest:
     out: UpdateActRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workflowDefinitionName") is not None:
+        out["workflow_definition_name"] = data["workflowDefinitionName"]
+    else:
+        out["workflow_definition_name"] = ""
+    if data.get("workflowRunId") is not None:
+        out["workflow_run_id"] = data["workflowRunId"]
+    else:
+        out["workflow_run_id"] = ""
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
+    else:
+        out["session_id"] = ""
+    if data.get("actId") is not None:
+        out["act_id"] = data["actId"]
+    else:
+        out["act_id"] = ""
     if data.get("status") is not None:
         import capo_nova_act.types.act_status
 

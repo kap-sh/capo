@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_comprehend.types.batch_detect_entities_response.BatchDetectEntitiesResponse:
     out: capo_comprehend.types.batch_detect_entities_response.BatchDetectEntitiesResponse = capo_comprehend.types.batch_detect_entities_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_comprehend.types.batch_detect_entities_response.BatchDetectEntitiesResponse:
     out: capo_comprehend.types.batch_detect_entities_response.BatchDetectEntitiesResponse = capo_comprehend.types.batch_detect_entities_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

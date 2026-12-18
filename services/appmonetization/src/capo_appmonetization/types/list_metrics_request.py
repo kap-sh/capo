@@ -33,4 +33,30 @@ def serialize_json(value: ListMetricsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListMetricsRequest:
     out: ListMetricsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
+    if data.get("stage") is not None:
+        import capo_appmonetization.types.plan_stage
+
+        out["stage"] = capo_appmonetization.types.plan_stage.deserialize_json(
+            data["stage"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("scope") is not None:
+        import capo_appmonetization.types.request_scope
+
+        out["scope"] = capo_appmonetization.types.request_scope.deserialize_json(
+            data["scope"]
+        )
+    else:
+        import typing
+
+        out["scope"] = typing.cast(
+            "capo_appmonetization.types.request_scope.RequestScope", ""
+        )
     return out

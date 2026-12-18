@@ -55,6 +55,10 @@ def serialize_json(value: StartSearchRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartSearchRequest:
     out: StartSearchRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
     if data.get("queryStatement") is not None:
         out["query_statement"] = data["queryStatement"]
     else:

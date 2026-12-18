@@ -78,7 +78,7 @@ def handle_response(
 ) -> capo_s3vectors.types.create_vector_bucket_output.CreateVectorBucketOutput:
     out: capo_s3vectors.types.create_vector_bucket_output.CreateVectorBucketOutput = (
         capo_s3vectors.types.create_vector_bucket_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -89,7 +89,7 @@ async def async_handle_response(
 ) -> capo_s3vectors.types.create_vector_bucket_output.CreateVectorBucketOutput:
     out: capo_s3vectors.types.create_vector_bucket_output.CreateVectorBucketOutput = (
         capo_s3vectors.types.create_vector_bucket_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

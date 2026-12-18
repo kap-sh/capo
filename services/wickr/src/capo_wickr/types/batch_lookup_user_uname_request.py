@@ -30,6 +30,10 @@ def serialize_json(value: BatchLookupUserUnameRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchLookupUserUnameRequest:
     out: BatchLookupUserUnameRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkId") is not None:
+        out["network_id"] = data["networkId"]
+    else:
+        out["network_id"] = ""
     if data.get("unames") is not None:
         import capo_wickr.types.unames
 

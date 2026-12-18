@@ -21,4 +21,8 @@ def serialize_json(value: DeleteClusterRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteClusterRequest:
     out: DeleteClusterRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ClusterArn") is not None:
+        out["cluster_arn"] = data["ClusterArn"]
+    else:
+        out["cluster_arn"] = ""
     return out

@@ -90,7 +90,7 @@ def handle_response(
 ) -> capo_imagebuilder.types.import_component_response.ImportComponentResponse:
     out: capo_imagebuilder.types.import_component_response.ImportComponentResponse = (
         capo_imagebuilder.types.import_component_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -101,7 +101,7 @@ async def async_handle_response(
 ) -> capo_imagebuilder.types.import_component_response.ImportComponentResponse:
     out: capo_imagebuilder.types.import_component_response.ImportComponentResponse = (
         capo_imagebuilder.types.import_component_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

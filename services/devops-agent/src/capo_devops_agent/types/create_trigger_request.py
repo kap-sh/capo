@@ -48,6 +48,10 @@ def serialize_json(value: CreateTriggerRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateTriggerRequest:
     out: CreateTriggerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
     if data.get("type") is not None:
         out["type"] = data["type"]
     else:

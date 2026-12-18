@@ -40,6 +40,10 @@ def deserialize_json(data: dict) -> AssociateCustomerGatewayRequest:
         out["customer_gateway_arn"] = data["CustomerGatewayArn"]
     else:
         out["customer_gateway_arn"] = ""
+    if data.get("GlobalNetworkId") is not None:
+        out["global_network_id"] = data["GlobalNetworkId"]
+    else:
+        out["global_network_id"] = ""
     if data.get("DeviceId") is not None:
         out["device_id"] = data["DeviceId"]
     else:

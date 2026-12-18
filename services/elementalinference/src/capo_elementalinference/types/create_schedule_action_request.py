@@ -45,6 +45,10 @@ def serialize_json(value: CreateScheduleActionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateScheduleActionRequest:
     out: CreateScheduleActionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("actionName") is not None:
         out["action_name"] = data["actionName"]
     else:

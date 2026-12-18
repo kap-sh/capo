@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mwaa_serverless.types.get_task_instance_response.GetTaskInstanceResponse:
     out: capo_mwaa_serverless.types.get_task_instance_response.GetTaskInstanceResponse = capo_mwaa_serverless.types.get_task_instance_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mwaa_serverless.types.get_task_instance_response.GetTaskInstanceResponse:
     out: capo_mwaa_serverless.types.get_task_instance_response.GetTaskInstanceResponse = capo_mwaa_serverless.types.get_task_instance_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

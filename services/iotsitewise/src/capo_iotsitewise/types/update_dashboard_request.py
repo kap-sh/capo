@@ -41,6 +41,10 @@ def serialize_json(value: UpdateDashboardRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDashboardRequest:
     out: UpdateDashboardRequest = {}  # type: ignore[typeddict-item]
+    if data.get("dashboardId") is not None:
+        out["dashboard_id"] = data["dashboardId"]
+    else:
+        out["dashboard_id"] = ""
     if data.get("dashboardName") is not None:
         out["dashboard_name"] = data["dashboardName"]
     else:

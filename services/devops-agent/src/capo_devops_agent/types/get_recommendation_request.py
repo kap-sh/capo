@@ -28,4 +28,14 @@ def serialize_json(value: GetRecommendationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRecommendationRequest:
     out: GetRecommendationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
+    if data.get("recommendationId") is not None:
+        out["recommendation_id"] = data["recommendationId"]
+    else:
+        out["recommendation_id"] = ""
+    if data.get("recommendationVersion") is not None:
+        out["recommendation_version"] = data["recommendationVersion"]
     return out

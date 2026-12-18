@@ -105,7 +105,7 @@ def handle_response(
 ) -> capo_sfn.types.update_state_machine_output.UpdateStateMachineOutput:
     out: capo_sfn.types.update_state_machine_output.UpdateStateMachineOutput = (
         capo_sfn.types.update_state_machine_output.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -116,7 +116,7 @@ async def async_handle_response(
 ) -> capo_sfn.types.update_state_machine_output.UpdateStateMachineOutput:
     out: capo_sfn.types.update_state_machine_output.UpdateStateMachineOutput = (
         capo_sfn.types.update_state_machine_output.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

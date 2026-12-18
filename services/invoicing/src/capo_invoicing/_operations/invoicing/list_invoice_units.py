@@ -59,7 +59,7 @@ def handle_response(
 ) -> capo_invoicing.types.list_invoice_units_response.ListInvoiceUnitsResponse:
     out: capo_invoicing.types.list_invoice_units_response.ListInvoiceUnitsResponse = (
         capo_invoicing.types.list_invoice_units_response.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -70,7 +70,7 @@ async def async_handle_response(
 ) -> capo_invoicing.types.list_invoice_units_response.ListInvoiceUnitsResponse:
     out: capo_invoicing.types.list_invoice_units_response.ListInvoiceUnitsResponse = (
         capo_invoicing.types.list_invoice_units_response.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

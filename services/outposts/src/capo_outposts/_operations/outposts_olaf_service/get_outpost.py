@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_outposts.types.get_outpost_output.GetOutpostOutput:
     out: capo_outposts.types.get_outpost_output.GetOutpostOutput = (
         capo_outposts.types.get_outpost_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_outposts.types.get_outpost_output.GetOutpostOutput:
     out: capo_outposts.types.get_outpost_output.GetOutpostOutput = (
         capo_outposts.types.get_outpost_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

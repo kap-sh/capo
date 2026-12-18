@@ -62,7 +62,7 @@ def handle_response(
     capo_directory_service.types.describe_event_topics_result.DescribeEventTopicsResult
 ):
     out: capo_directory_service.types.describe_event_topics_result.DescribeEventTopicsResult = capo_directory_service.types.describe_event_topics_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -73,7 +73,7 @@ async def async_handle_response(
     capo_directory_service.types.describe_event_topics_result.DescribeEventTopicsResult
 ):
     out: capo_directory_service.types.describe_event_topics_result.DescribeEventTopicsResult = capo_directory_service.types.describe_event_topics_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

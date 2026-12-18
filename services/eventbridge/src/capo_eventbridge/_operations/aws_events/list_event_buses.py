@@ -43,7 +43,7 @@ def handle_response(
 ) -> capo_eventbridge.types.list_event_buses_response.ListEventBusesResponse:
     out: capo_eventbridge.types.list_event_buses_response.ListEventBusesResponse = (
         capo_eventbridge.types.list_event_buses_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -54,7 +54,7 @@ async def async_handle_response(
 ) -> capo_eventbridge.types.list_event_buses_response.ListEventBusesResponse:
     out: capo_eventbridge.types.list_event_buses_response.ListEventBusesResponse = (
         capo_eventbridge.types.list_event_buses_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

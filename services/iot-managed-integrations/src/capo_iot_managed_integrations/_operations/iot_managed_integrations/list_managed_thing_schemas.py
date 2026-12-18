@@ -75,7 +75,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iot_managed_integrations.types.list_managed_thing_schemas_response.ListManagedThingSchemasResponse:
     out: capo_iot_managed_integrations.types.list_managed_thing_schemas_response.ListManagedThingSchemasResponse = capo_iot_managed_integrations.types.list_managed_thing_schemas_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -84,7 +84,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot_managed_integrations.types.list_managed_thing_schemas_response.ListManagedThingSchemasResponse:
     out: capo_iot_managed_integrations.types.list_managed_thing_schemas_response.ListManagedThingSchemasResponse = capo_iot_managed_integrations.types.list_managed_thing_schemas_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

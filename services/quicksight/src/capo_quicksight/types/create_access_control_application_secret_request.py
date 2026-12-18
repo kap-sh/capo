@@ -47,6 +47,14 @@ def serialize_json(value: CreateAccessControlApplicationSecretRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateAccessControlApplicationSecretRequest:
     out: CreateAccessControlApplicationSecretRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("ClientSecretConfiguration") is not None:

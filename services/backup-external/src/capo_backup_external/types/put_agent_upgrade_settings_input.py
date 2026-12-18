@@ -33,6 +33,10 @@ def serialize_json(value: PutAgentUpgradeSettingsInput) -> dict:
 
 def deserialize_json(data: dict) -> PutAgentUpgradeSettingsInput:
     out: PutAgentUpgradeSettingsInput = {}  # type: ignore[typeddict-item]
+    if data.get("ApplianceArn") is not None:
+        out["appliance_arn"] = data["ApplianceArn"]
+    else:
+        out["appliance_arn"] = ""
     if data.get("EnableAutoUpgrade") is not None:
         out["enable_auto_upgrade"] = data["EnableAutoUpgrade"]
     else:

@@ -50,6 +50,10 @@ def serialize_json(value: GetAppSubscriptionSummaryRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAppSubscriptionSummaryRequest:
     out: GetAppSubscriptionSummaryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
     if data.get("groupBy") is not None:
         import capo_appmonetization.types.subscription_summary_dimension
 
@@ -65,5 +69,17 @@ def deserialize_json(data: dict) -> GetAppSubscriptionSummaryRequest:
             capo_appmonetization.types.subscription_summary_filter_by.deserialize_json(
                 data["filterBy"]
             )
+        )
+    if data.get("scope") is not None:
+        import capo_appmonetization.types.request_scope
+
+        out["scope"] = capo_appmonetization.types.request_scope.deserialize_json(
+            data["scope"]
+        )
+    else:
+        import typing
+
+        out["scope"] = typing.cast(
+            "capo_appmonetization.types.request_scope.RequestScope", ""
         )
     return out

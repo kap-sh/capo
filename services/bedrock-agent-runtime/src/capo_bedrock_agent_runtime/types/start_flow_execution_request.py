@@ -54,6 +54,14 @@ def serialize_json(value: StartFlowExecutionRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartFlowExecutionRequest:
     out: StartFlowExecutionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("flowIdentifier") is not None:
+        out["flow_identifier"] = data["flowIdentifier"]
+    else:
+        out["flow_identifier"] = ""
+    if data.get("flowAliasIdentifier") is not None:
+        out["flow_alias_identifier"] = data["flowAliasIdentifier"]
+    else:
+        out["flow_alias_identifier"] = ""
     if data.get("flowExecutionName") is not None:
         out["flow_execution_name"] = data["flowExecutionName"]
     if data.get("inputs") is not None:

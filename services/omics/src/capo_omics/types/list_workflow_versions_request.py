@@ -34,4 +34,16 @@ def serialize_json(value: ListWorkflowVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListWorkflowVersionsRequest:
     out: ListWorkflowVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workflowId") is not None:
+        out["workflow_id"] = data["workflowId"]
+    else:
+        out["workflow_id"] = ""
+    if data.get("type") is not None:
+        out["type"] = data["type"]
+    if data.get("workflowOwnerId") is not None:
+        out["workflow_owner_id"] = data["workflowOwnerId"]
+    if data.get("startingToken") is not None:
+        out["starting_token"] = data["startingToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

@@ -30,6 +30,18 @@ def serialize_json(value: GetPlaceRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetPlaceRequest:
     out: GetPlaceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("IndexName") is not None:
+        out["index_name"] = data["IndexName"]
+    else:
+        out["index_name"] = ""
+    if data.get("PlaceId") is not None:
+        out["place_id"] = data["PlaceId"]
+    else:
+        out["place_id"] = ""
+    if data.get("Language") is not None:
+        out["language"] = data["Language"]
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     return out
 
 

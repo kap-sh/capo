@@ -66,7 +66,7 @@ def handle_response(
 ) -> capo_ssm.types.create_ops_item_response.CreateOpsItemResponse:
     out: capo_ssm.types.create_ops_item_response.CreateOpsItemResponse = (
         capo_ssm.types.create_ops_item_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -77,7 +77,7 @@ async def async_handle_response(
 ) -> capo_ssm.types.create_ops_item_response.CreateOpsItemResponse:
     out: capo_ssm.types.create_ops_item_response.CreateOpsItemResponse = (
         capo_ssm.types.create_ops_item_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -49,6 +49,14 @@ def serialize_json(value: CreateAssetFilterInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateAssetFilterInput:
     out: CreateAssetFilterInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("assetIdentifier") is not None:
+        out["asset_identifier"] = data["assetIdentifier"]
+    else:
+        out["asset_identifier"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     else:

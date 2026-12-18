@@ -72,7 +72,7 @@ def handle_response(
 ) -> capo_omics.types.create_sequence_store_response.CreateSequenceStoreResponse:
     out: capo_omics.types.create_sequence_store_response.CreateSequenceStoreResponse = (
         capo_omics.types.create_sequence_store_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -83,7 +83,7 @@ async def async_handle_response(
 ) -> capo_omics.types.create_sequence_store_response.CreateSequenceStoreResponse:
     out: capo_omics.types.create_sequence_store_response.CreateSequenceStoreResponse = (
         capo_omics.types.create_sequence_store_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

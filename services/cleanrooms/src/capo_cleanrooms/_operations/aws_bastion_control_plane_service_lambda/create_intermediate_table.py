@@ -76,7 +76,7 @@ def handle_response(
     capo_cleanrooms.types.create_intermediate_table_output.CreateIntermediateTableOutput
 ):
     out: capo_cleanrooms.types.create_intermediate_table_output.CreateIntermediateTableOutput = capo_cleanrooms.types.create_intermediate_table_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -87,7 +87,7 @@ async def async_handle_response(
     capo_cleanrooms.types.create_intermediate_table_output.CreateIntermediateTableOutput
 ):
     out: capo_cleanrooms.types.create_intermediate_table_output.CreateIntermediateTableOutput = capo_cleanrooms.types.create_intermediate_table_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

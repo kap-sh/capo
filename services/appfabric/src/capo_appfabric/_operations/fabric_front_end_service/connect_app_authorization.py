@@ -63,7 +63,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appfabric.types.connect_app_authorization_response.ConnectAppAuthorizationResponse:
     out: capo_appfabric.types.connect_app_authorization_response.ConnectAppAuthorizationResponse = capo_appfabric.types.connect_app_authorization_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appfabric.types.connect_app_authorization_response.ConnectAppAuthorizationResponse:
     out: capo_appfabric.types.connect_app_authorization_response.ConnectAppAuthorizationResponse = capo_appfabric.types.connect_app_authorization_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

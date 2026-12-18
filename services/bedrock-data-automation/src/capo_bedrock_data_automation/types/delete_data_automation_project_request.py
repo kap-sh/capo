@@ -21,4 +21,8 @@ def serialize_json(value: DeleteDataAutomationProjectRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteDataAutomationProjectRequest:
     out: DeleteDataAutomationProjectRequest = {}  # type: ignore[typeddict-item]
+    if data.get("projectArn") is not None:
+        out["project_arn"] = data["projectArn"]
+    else:
+        out["project_arn"] = ""
     return out

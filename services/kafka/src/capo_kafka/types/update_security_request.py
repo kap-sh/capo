@@ -55,6 +55,10 @@ def deserialize_json(data: dict) -> UpdateSecurityRequest:
                 data["clientAuthentication"]
             )
         )
+    if data.get("ClusterArn") is not None:
+        out["cluster_arn"] = data["ClusterArn"]
+    else:
+        out["cluster_arn"] = ""
     if data.get("currentVersion") is not None:
         out["current_version"] = data["currentVersion"]
     if data.get("encryptionInfo") is not None:

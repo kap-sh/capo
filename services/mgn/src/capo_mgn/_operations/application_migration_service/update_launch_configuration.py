@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_mgn.types.launch_configuration.LaunchConfiguration:
     out: capo_mgn.types.launch_configuration.LaunchConfiguration = (
         capo_mgn.types.launch_configuration.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_mgn.types.launch_configuration.LaunchConfiguration:
     out: capo_mgn.types.launch_configuration.LaunchConfiguration = (
         capo_mgn.types.launch_configuration.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

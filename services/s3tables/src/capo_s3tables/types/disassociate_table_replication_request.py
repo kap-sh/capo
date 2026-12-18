@@ -21,4 +21,8 @@ def serialize_json(value: DisassociateTableReplicationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateTableReplicationRequest:
     out: DisassociateTableReplicationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableArn") is not None:
+        out["table_arn"] = data["tableArn"]
+    else:
+        out["table_arn"] = ""
     return out

@@ -27,4 +27,14 @@ def serialize_json(value: DisassociateApprovedOriginRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateApprovedOriginRequest:
     out: DisassociateApprovedOriginRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("Origin") is not None:
+        out["origin"] = data["Origin"]
+    else:
+        out["origin"] = ""
+    if data.get("ClientToken") is not None:
+        out["client_token"] = data["ClientToken"]
     return out

@@ -24,4 +24,8 @@ def serialize_json(value: ListCodeSigningConfigsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListCodeSigningConfigsRequest:
     out: ListCodeSigningConfigsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("MaxItems") is not None:
+        out["max_items"] = data["MaxItems"]
     return out

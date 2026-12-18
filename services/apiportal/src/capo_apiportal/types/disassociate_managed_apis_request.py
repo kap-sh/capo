@@ -28,6 +28,10 @@ def serialize_json(value: DisassociateManagedApisRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateManagedApisRequest:
     out: DisassociateManagedApisRequest = {}  # type: ignore[typeddict-item]
+    if data.get("productId") is not None:
+        out["product_id"] = data["productId"]
+    else:
+        out["product_id"] = ""
     if data.get("managedApiIds") is not None:
         import capo_apiportal.types.managed_api_id_list
 

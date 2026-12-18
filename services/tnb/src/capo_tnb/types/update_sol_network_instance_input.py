@@ -60,6 +60,10 @@ def serialize_json(value: UpdateSolNetworkInstanceInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSolNetworkInstanceInput:
     out: UpdateSolNetworkInstanceInput = {}  # type: ignore[typeddict-item]
+    if data.get("nsInstanceId") is not None:
+        out["ns_instance_id"] = data["nsInstanceId"]
+    else:
+        out["ns_instance_id"] = ""
     if data.get("updateType") is not None:
         import capo_tnb.types.update_sol_network_type
 

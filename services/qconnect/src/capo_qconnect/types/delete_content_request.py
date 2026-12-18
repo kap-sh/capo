@@ -23,4 +23,12 @@ def serialize_json(value: DeleteContentRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteContentRequest:
     out: DeleteContentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("knowledgeBaseId") is not None:
+        out["knowledge_base_id"] = data["knowledgeBaseId"]
+    else:
+        out["knowledge_base_id"] = ""
+    if data.get("contentId") is not None:
+        out["content_id"] = data["contentId"]
+    else:
+        out["content_id"] = ""
     return out

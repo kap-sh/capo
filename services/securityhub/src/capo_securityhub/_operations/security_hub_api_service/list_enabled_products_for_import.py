@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_securityhub.types.list_enabled_products_for_import_response.ListEnabledProductsForImportResponse:
     out: capo_securityhub.types.list_enabled_products_for_import_response.ListEnabledProductsForImportResponse = capo_securityhub.types.list_enabled_products_for_import_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_securityhub.types.list_enabled_products_for_import_response.ListEnabledProductsForImportResponse:
     out: capo_securityhub.types.list_enabled_products_for_import_response.ListEnabledProductsForImportResponse = capo_securityhub.types.list_enabled_products_for_import_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

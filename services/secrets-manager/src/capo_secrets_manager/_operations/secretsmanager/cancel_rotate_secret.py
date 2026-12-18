@@ -57,7 +57,7 @@ def handle_response(
     capo_secrets_manager.types.cancel_rotate_secret_response.CancelRotateSecretResponse
 ):
     out: capo_secrets_manager.types.cancel_rotate_secret_response.CancelRotateSecretResponse = capo_secrets_manager.types.cancel_rotate_secret_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -68,7 +68,7 @@ async def async_handle_response(
     capo_secrets_manager.types.cancel_rotate_secret_response.CancelRotateSecretResponse
 ):
     out: capo_secrets_manager.types.cancel_rotate_secret_response.CancelRotateSecretResponse = capo_secrets_manager.types.cancel_rotate_secret_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -25,6 +25,10 @@ def serialize_json(value: PutFeedPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutFeedPolicyRequest:
     out: PutFeedPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("policy") is not None:
         out["policy"] = data["policy"]
     else:

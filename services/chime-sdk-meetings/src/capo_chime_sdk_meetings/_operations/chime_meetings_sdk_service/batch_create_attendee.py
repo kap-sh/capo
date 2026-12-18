@@ -87,7 +87,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_chime_sdk_meetings.types.batch_create_attendee_response.BatchCreateAttendeeResponse:
     out: capo_chime_sdk_meetings.types.batch_create_attendee_response.BatchCreateAttendeeResponse = capo_chime_sdk_meetings.types.batch_create_attendee_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -96,7 +96,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_chime_sdk_meetings.types.batch_create_attendee_response.BatchCreateAttendeeResponse:
     out: capo_chime_sdk_meetings.types.batch_create_attendee_response.BatchCreateAttendeeResponse = capo_chime_sdk_meetings.types.batch_create_attendee_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

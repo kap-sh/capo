@@ -27,4 +27,12 @@ def serialize_json(value: ListAgentContextsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAgentContextsRequest:
     out: ListAgentContextsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profileArn") is not None:
+        out["profile_arn"] = data["profileArn"]
+    else:
+        out["profile_arn"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

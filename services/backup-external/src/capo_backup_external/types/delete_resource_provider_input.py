@@ -21,4 +21,8 @@ def serialize_json(value: DeleteResourceProviderInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteResourceProviderInput:
     out: DeleteResourceProviderInput = {}  # type: ignore[typeddict-item]
+    if data.get("Arn") is not None:
+        out["arn"] = data["Arn"]
+    else:
+        out["arn"] = ""
     return out

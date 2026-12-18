@@ -33,4 +33,18 @@ def serialize_json(value: ListDatasetDataSegmentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDatasetDataSegmentsRequest:
     out: ListDatasetDataSegmentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("datasetId") is not None:
+        out["dataset_id"] = data["datasetId"]
+    else:
+        out["dataset_id"] = ""
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
+    if data.get("datasetVersion") is not None:
+        out["dataset_version"] = data["datasetVersion"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

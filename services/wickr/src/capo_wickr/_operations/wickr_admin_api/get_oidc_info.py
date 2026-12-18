@@ -74,7 +74,7 @@ def handle_response(
 ) -> capo_wickr.types.get_oidc_info_response.GetOidcInfoResponse:
     out: capo_wickr.types.get_oidc_info_response.GetOidcInfoResponse = (
         capo_wickr.types.get_oidc_info_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -85,7 +85,7 @@ async def async_handle_response(
 ) -> capo_wickr.types.get_oidc_info_response.GetOidcInfoResponse:
     out: capo_wickr.types.get_oidc_info_response.GetOidcInfoResponse = (
         capo_wickr.types.get_oidc_info_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

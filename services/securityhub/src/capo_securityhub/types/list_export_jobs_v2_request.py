@@ -32,4 +32,20 @@ def serialize_json(value: ListExportJobsV2Request) -> dict:
 
 def deserialize_json(data: dict) -> ListExportJobsV2Request:
     out: ListExportJobsV2Request = {}  # type: ignore[typeddict-item]
+    if data.get("Status") is not None:
+        import capo_securityhub.types.export_status
+
+        out["status"] = capo_securityhub.types.export_status.deserialize_json(
+            data["Status"]
+        )
+    if data.get("DataType") is not None:
+        import capo_securityhub.types.export_data_type
+
+        out["data_type"] = capo_securityhub.types.export_data_type.deserialize_json(
+            data["DataType"]
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

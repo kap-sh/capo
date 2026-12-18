@@ -42,4 +42,12 @@ def deserialize_json(data: dict) -> SendApiAssetRequest:
     out: SendApiAssetRequest = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:
         out["body"] = data["Body"]
+    if data.get("QueryStringParameters") is not None:
+        import capo_dataexchange.types.map_of__string
+
+        out["query_string_parameters"] = (
+            capo_dataexchange.types.map_of__string.deserialize_json(
+                data["QueryStringParameters"]
+            )
+        )
     return out

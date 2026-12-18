@@ -55,7 +55,7 @@ def handle_response(
 ) -> capo_outposts.types.list_sites_output.ListSitesOutput:
     out: capo_outposts.types.list_sites_output.ListSitesOutput = (
         capo_outposts.types.list_sites_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -66,7 +66,7 @@ async def async_handle_response(
 ) -> capo_outposts.types.list_sites_output.ListSitesOutput:
     out: capo_outposts.types.list_sites_output.ListSitesOutput = (
         capo_outposts.types.list_sites_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

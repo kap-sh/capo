@@ -23,4 +23,8 @@ def serialize_json(value: DeleteRuntimeRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteRuntimeRequest:
     out: DeleteRuntimeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("RuntimeName") is not None:
+        out["runtime_name"] = data["RuntimeName"]
+    else:
+        out["runtime_name"] = ""
     return out

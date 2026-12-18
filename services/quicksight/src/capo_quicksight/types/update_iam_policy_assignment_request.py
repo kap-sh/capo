@@ -56,6 +56,18 @@ def serialize_json(value: UpdateIAMPolicyAssignmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateIAMPolicyAssignmentRequest:
     out: UpdateIAMPolicyAssignmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("AssignmentName") is not None:
+        out["assignment_name"] = data["AssignmentName"]
+    else:
+        out["assignment_name"] = ""
+    if data.get("Namespace") is not None:
+        out["namespace"] = data["Namespace"]
+    else:
+        out["namespace"] = ""
     if data.get("AssignmentStatus") is not None:
         import capo_quicksight.types.assignment_status
 

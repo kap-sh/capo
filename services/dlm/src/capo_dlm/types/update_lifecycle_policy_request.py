@@ -108,6 +108,10 @@ def serialize_json(value: UpdateLifecyclePolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateLifecyclePolicyRequest:
     out: UpdateLifecyclePolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("PolicyId") is not None:
+        out["policy_id"] = data["PolicyId"]
+    else:
+        out["policy_id"] = ""
     if data.get("ExecutionRoleArn") is not None:
         out["execution_role_arn"] = data["ExecutionRoleArn"]
     if data.get("State") is not None:

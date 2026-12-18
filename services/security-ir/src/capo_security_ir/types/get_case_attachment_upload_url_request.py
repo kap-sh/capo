@@ -33,6 +33,10 @@ def serialize_json(value: GetCaseAttachmentUploadUrlRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCaseAttachmentUploadUrlRequest:
     out: GetCaseAttachmentUploadUrlRequest = {}  # type: ignore[typeddict-item]
+    if data.get("caseId") is not None:
+        out["case_id"] = data["caseId"]
+    else:
+        out["case_id"] = ""
     if data.get("fileName") is not None:
         out["file_name"] = data["fileName"]
     else:

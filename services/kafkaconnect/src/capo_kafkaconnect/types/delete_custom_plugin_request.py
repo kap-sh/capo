@@ -21,4 +21,8 @@ def serialize_json(value: DeleteCustomPluginRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteCustomPluginRequest:
     out: DeleteCustomPluginRequest = {}  # type: ignore[typeddict-item]
+    if data.get("customPluginArn") is not None:
+        out["custom_plugin_arn"] = data["customPluginArn"]
+    else:
+        out["custom_plugin_arn"] = ""
     return out

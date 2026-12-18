@@ -23,4 +23,12 @@ def serialize_json(value: RemoveFlowOutputRequest) -> dict:
 
 def deserialize_json(data: dict) -> RemoveFlowOutputRequest:
     out: RemoveFlowOutputRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FlowArn") is not None:
+        out["flow_arn"] = data["FlowArn"]
+    else:
+        out["flow_arn"] = ""
+    if data.get("OutputArn") is not None:
+        out["output_arn"] = data["OutputArn"]
+    else:
+        out["output_arn"] = ""
     return out

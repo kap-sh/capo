@@ -54,7 +54,7 @@ def handle_response(
 ) -> capo_machine_learning.types.update_ml_model_output.UpdateMLModelOutput:
     out: capo_machine_learning.types.update_ml_model_output.UpdateMLModelOutput = (
         capo_machine_learning.types.update_ml_model_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -65,7 +65,7 @@ async def async_handle_response(
 ) -> capo_machine_learning.types.update_ml_model_output.UpdateMLModelOutput:
     out: capo_machine_learning.types.update_ml_model_output.UpdateMLModelOutput = (
         capo_machine_learning.types.update_ml_model_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

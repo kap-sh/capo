@@ -40,7 +40,7 @@ def handle_response(
 ) -> capo_securityagent.types.update_threat_model_output.UpdateThreatModelOutput:
     out: capo_securityagent.types.update_threat_model_output.UpdateThreatModelOutput = (
         capo_securityagent.types.update_threat_model_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -51,7 +51,7 @@ async def async_handle_response(
 ) -> capo_securityagent.types.update_threat_model_output.UpdateThreatModelOutput:
     out: capo_securityagent.types.update_threat_model_output.UpdateThreatModelOutput = (
         capo_securityagent.types.update_threat_model_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

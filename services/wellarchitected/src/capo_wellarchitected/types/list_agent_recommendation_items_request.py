@@ -34,4 +34,20 @@ def serialize_json(value: ListAgentRecommendationItemsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAgentRecommendationItemsRequest:
     out: ListAgentRecommendationItemsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("recommendationArn") is not None:
+        out["recommendation_arn"] = data["recommendationArn"]
+    else:
+        out["recommendation_arn"] = ""
+    if data.get("type") is not None:
+        import capo_wellarchitected.types.recommendation_item_type
+
+        out["type"] = (
+            capo_wellarchitected.types.recommendation_item_type.deserialize_json(
+                data["type"]
+            )
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

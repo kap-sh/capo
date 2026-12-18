@@ -43,4 +43,42 @@ def serialize_json(value: ListMetricValuesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListMetricValuesRequest:
     out: ListMetricValuesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("thingName") is not None:
+        out["thing_name"] = data["thingName"]
+    else:
+        out["thing_name"] = ""
+    if data.get("metricName") is not None:
+        out["metric_name"] = data["metricName"]
+    else:
+        out["metric_name"] = ""
+    if data.get("dimensionName") is not None:
+        out["dimension_name"] = data["dimensionName"]
+    if data.get("dimensionValueOperator") is not None:
+        import capo_iot.types.dimension_value_operator
+
+        out["dimension_value_operator"] = (
+            capo_iot.types.dimension_value_operator.deserialize_json(
+                data["dimensionValueOperator"]
+            )
+        )
+    if data.get("startTime") is not None:
+        import capo_iot.types.timestamp
+
+        out["start_time"] = capo_iot.types.timestamp.deserialize_json(data["startTime"])
+    else:
+        import datetime
+
+        out["start_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("endTime") is not None:
+        import capo_iot.types.timestamp
+
+        out["end_time"] = capo_iot.types.timestamp.deserialize_json(data["endTime"])
+    else:
+        import datetime
+
+        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

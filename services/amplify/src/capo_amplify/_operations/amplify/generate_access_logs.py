@@ -59,7 +59,7 @@ def handle_response(
 ) -> capo_amplify.types.generate_access_logs_result.GenerateAccessLogsResult:
     out: capo_amplify.types.generate_access_logs_result.GenerateAccessLogsResult = (
         capo_amplify.types.generate_access_logs_result.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -70,7 +70,7 @@ async def async_handle_response(
 ) -> capo_amplify.types.generate_access_logs_result.GenerateAccessLogsResult:
     out: capo_amplify.types.generate_access_logs_result.GenerateAccessLogsResult = (
         capo_amplify.types.generate_access_logs_result.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

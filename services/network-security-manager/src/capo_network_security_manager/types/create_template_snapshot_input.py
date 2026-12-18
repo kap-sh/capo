@@ -39,6 +39,10 @@ def serialize_json(value: CreateTemplateSnapshotInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateTemplateSnapshotInput:
     out: CreateTemplateSnapshotInput = {}  # type: ignore[typeddict-item]
+    if data.get("templateIdentifier") is not None:
+        out["template_identifier"] = data["templateIdentifier"]
+    else:
+        out["template_identifier"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("tags") is not None:

@@ -52,6 +52,10 @@ def serialize_json(value: UpdateNetworkConnectorRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateNetworkConnectorRequest:
     out: UpdateNetworkConnectorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("NetworkConnectorName") is not None:
+        out["network_connector_name"] = data["NetworkConnectorName"]
+    else:
+        out["network_connector_name"] = ""
     if data.get("SubnetIds") is not None:
         import capo_amplifygen3.types.subnet_id_list
 

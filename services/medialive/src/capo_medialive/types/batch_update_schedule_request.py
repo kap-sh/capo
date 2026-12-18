@@ -47,6 +47,10 @@ def serialize_json(value: BatchUpdateScheduleRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchUpdateScheduleRequest:
     out: BatchUpdateScheduleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelId") is not None:
+        out["channel_id"] = data["ChannelId"]
+    else:
+        out["channel_id"] = ""
     if data.get("creates") is not None:
         import capo_medialive.types.batch_schedule_action_create_request
 

@@ -41,6 +41,10 @@ def serialize_json(value: AddGroupMemberRequest) -> dict:
 
 def deserialize_json(data: dict) -> AddGroupMemberRequest:
     out: AddGroupMemberRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DirectoryId") is not None:
+        out["directory_id"] = data["DirectoryId"]
+    else:
+        out["directory_id"] = ""
     if data.get("GroupName") is not None:
         out["group_name"] = data["GroupName"]
     else:

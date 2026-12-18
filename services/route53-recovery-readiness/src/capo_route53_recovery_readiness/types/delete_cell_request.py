@@ -21,4 +21,8 @@ def serialize_json(value: DeleteCellRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteCellRequest:
     out: DeleteCellRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CellName") is not None:
+        out["cell_name"] = data["CellName"]
+    else:
+        out["cell_name"] = ""
     return out

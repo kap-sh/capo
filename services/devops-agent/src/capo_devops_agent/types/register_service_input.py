@@ -68,6 +68,21 @@ def serialize_json(value: RegisterServiceInput) -> dict:
 
 def deserialize_json(data: dict) -> RegisterServiceInput:
     out: RegisterServiceInput = {}  # type: ignore[typeddict-item]
+    if data.get("service") is not None:
+        import capo_devops_agent.types.post_register_service_supported_service
+
+        out["service"] = (
+            capo_devops_agent.types.post_register_service_supported_service.deserialize_json(
+                data["service"]
+            )
+        )
+    else:
+        import typing
+
+        out["service"] = typing.cast(
+            "capo_devops_agent.types.post_register_service_supported_service.PostRegisterServiceSupportedService",
+            "",
+        )
     if data.get("serviceDetails") is not None:
         import capo_devops_agent.types.service_details
 

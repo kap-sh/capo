@@ -74,7 +74,7 @@ def handle_response(
 ) -> capo_macie2.types.describe_buckets_response.DescribeBucketsResponse:
     out: capo_macie2.types.describe_buckets_response.DescribeBucketsResponse = (
         capo_macie2.types.describe_buckets_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -85,7 +85,7 @@ async def async_handle_response(
 ) -> capo_macie2.types.describe_buckets_response.DescribeBucketsResponse:
     out: capo_macie2.types.describe_buckets_response.DescribeBucketsResponse = (
         capo_macie2.types.describe_buckets_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

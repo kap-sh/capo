@@ -73,6 +73,10 @@ def serialize_json(value: UpdateGlobalResolverInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateGlobalResolverInput:
     out: UpdateGlobalResolverInput = {}  # type: ignore[typeddict-item]
+    if data.get("globalResolverId") is not None:
+        out["global_resolver_id"] = data["globalResolverId"]
+    else:
+        out["global_resolver_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("observabilityRegion") is not None:

@@ -77,7 +77,7 @@ def handle_response(
 ) -> capo_lightsail.types.attach_static_ip_result.AttachStaticIpResult:
     out: capo_lightsail.types.attach_static_ip_result.AttachStaticIpResult = (
         capo_lightsail.types.attach_static_ip_result.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -88,7 +88,7 @@ async def async_handle_response(
 ) -> capo_lightsail.types.attach_static_ip_result.AttachStaticIpResult:
     out: capo_lightsail.types.attach_static_ip_result.AttachStaticIpResult = (
         capo_lightsail.types.attach_static_ip_result.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -21,4 +21,8 @@ def serialize_json(value: DeleteRecommenderConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteRecommenderConfigurationRequest:
     out: DeleteRecommenderConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("RecommenderId") is not None:
+        out["recommender_id"] = data["RecommenderId"]
+    else:
+        out["recommender_id"] = ""
     return out

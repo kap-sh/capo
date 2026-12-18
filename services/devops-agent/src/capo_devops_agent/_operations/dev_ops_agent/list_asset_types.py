@@ -83,7 +83,7 @@ def handle_response(
 ) -> capo_devops_agent.types.list_asset_types_response.ListAssetTypesResponse:
     out: capo_devops_agent.types.list_asset_types_response.ListAssetTypesResponse = (
         capo_devops_agent.types.list_asset_types_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -94,7 +94,7 @@ async def async_handle_response(
 ) -> capo_devops_agent.types.list_asset_types_response.ListAssetTypesResponse:
     out: capo_devops_agent.types.list_asset_types_response.ListAssetTypesResponse = (
         capo_devops_agent.types.list_asset_types_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

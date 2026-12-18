@@ -51,6 +51,10 @@ def serialize_json(value: AssociateMemberToFarmRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateMemberToFarmRequest:
     out: AssociateMemberToFarmRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
     if data.get("principalType") is not None:
         import capo_deadline.types.deadline_principal_type
 
@@ -81,6 +85,10 @@ def deserialize_json(data: dict) -> AssociateMemberToFarmRequest:
         out["membership_level"] = typing.cast(
             "capo_deadline.types.membership_level.MembershipLevel", ""
         )
+    if data.get("principalId") is not None:
+        out["principal_id"] = data["principalId"]
+    else:
+        out["principal_id"] = ""
     if data.get("identityCenterRegion") is not None:
         out["identity_center_region"] = data["identityCenterRegion"]
     return out

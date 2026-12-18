@@ -43,4 +43,24 @@ def serialize_json(value: ListTableMigrationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTableMigrationsRequest:
     out: ListTableMigrationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableBucketARN") is not None:
+        out["table_bucket_arn"] = data["tableBucketARN"]
+    if data.get("namespace") is not None:
+        out["namespace"] = data["namespace"]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    if data.get("tableARN") is not None:
+        out["table_arn"] = data["tableARN"]
+    if data.get("state") is not None:
+        import capo_s3tables.types.migration_state
+
+        out["state"] = capo_s3tables.types.migration_state.deserialize_json(
+            data["state"]
+        )
+    if data.get("hasValidPlan") is not None:
+        out["has_valid_plan"] = data["hasValidPlan"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

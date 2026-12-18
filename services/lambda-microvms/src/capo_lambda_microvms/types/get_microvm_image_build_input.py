@@ -28,4 +28,16 @@ def serialize_json(value: GetMicrovmImageBuildInput) -> dict:
 
 def deserialize_json(data: dict) -> GetMicrovmImageBuildInput:
     out: GetMicrovmImageBuildInput = {}  # type: ignore[typeddict-item]
+    if data.get("imageIdentifier") is not None:
+        out["image_identifier"] = data["imageIdentifier"]
+    else:
+        out["image_identifier"] = ""
+    if data.get("imageVersion") is not None:
+        out["image_version"] = data["imageVersion"]
+    else:
+        out["image_version"] = ""
+    if data.get("buildId") is not None:
+        out["build_id"] = data["buildId"]
+    else:
+        out["build_id"] = ""
     return out

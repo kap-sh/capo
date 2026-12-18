@@ -30,4 +30,24 @@ def serialize_json(value: GetSdkRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSdkRequest:
     out: GetSdkRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
+    if data.get("stageName") is not None:
+        out["stage_name"] = data["stageName"]
+    else:
+        out["stage_name"] = ""
+    if data.get("sdkType") is not None:
+        out["sdk_type"] = data["sdkType"]
+    else:
+        out["sdk_type"] = ""
+    if data.get("parameters") is not None:
+        import capo_api_gateway.types.map_of_string_to_string
+
+        out["parameters"] = (
+            capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+                data["parameters"]
+            )
+        )
     return out

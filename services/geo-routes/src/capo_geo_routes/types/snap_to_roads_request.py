@@ -75,6 +75,8 @@ def serialize_json(value: SnapToRoadsRequest) -> dict:
 
 def deserialize_json(data: dict) -> SnapToRoadsRequest:
     out: SnapToRoadsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     if data.get("SnappedGeometryFormat") is not None:
         import capo_geo_routes.types.geometry_format
 

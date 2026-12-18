@@ -31,6 +31,10 @@ def serialize_json(value: PutInstanceCommunicationLimitsRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutInstanceCommunicationLimitsRequest:
     out: PutInstanceCommunicationLimitsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("connectInstanceId") is not None:
+        out["connect_instance_id"] = data["connectInstanceId"]
+    else:
+        out["connect_instance_id"] = ""
     if data.get("communicationLimitsConfig") is not None:
         import capo_connectcampaignsv2.types.instance_communication_limits_config
 

@@ -24,4 +24,12 @@ def serialize_json(value: DeleteLimitRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteLimitRequest:
     out: DeleteLimitRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("limitId") is not None:
+        out["limit_id"] = data["limitId"]
+    else:
+        out["limit_id"] = ""
     return out

@@ -21,4 +21,8 @@ def serialize_json(value: GetMediaPipelineRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetMediaPipelineRequest:
     out: GetMediaPipelineRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MediaPipelineId") is not None:
+        out["media_pipeline_id"] = data["MediaPipelineId"]
+    else:
+        out["media_pipeline_id"] = ""
     return out

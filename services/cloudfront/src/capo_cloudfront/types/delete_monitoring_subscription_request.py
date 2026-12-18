@@ -24,4 +24,9 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> DeleteMonitoringSubscriptionRequest:
     out: DeleteMonitoringSubscriptionRequest = {}  # type: ignore[typeddict-item]
+    child_distribution_id = el.find("DistributionId")
+    if child_distribution_id is not None:
+        out["distribution_id"] = str(child_distribution_id.text or "")
+    else:
+        out["distribution_id"] = ""
     return out

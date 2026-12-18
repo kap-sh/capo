@@ -21,4 +21,8 @@ def serialize_json(value: GetVariantImportRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetVariantImportRequest:
     out: GetVariantImportRequest = {}  # type: ignore[typeddict-item]
+    if data.get("jobId") is not None:
+        out["job_id"] = data["jobId"]
+    else:
+        out["job_id"] = ""
     return out

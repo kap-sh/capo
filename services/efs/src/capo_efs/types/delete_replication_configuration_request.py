@@ -24,4 +24,14 @@ def serialize_json(value: DeleteReplicationConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteReplicationConfigurationRequest:
     out: DeleteReplicationConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SourceFileSystemId") is not None:
+        out["source_file_system_id"] = data["SourceFileSystemId"]
+    else:
+        out["source_file_system_id"] = ""
+    if data.get("DeletionMode") is not None:
+        import capo_efs.types.deletion_mode
+
+        out["deletion_mode"] = capo_efs.types.deletion_mode.deserialize_json(
+            data["DeletionMode"]
+        )
     return out

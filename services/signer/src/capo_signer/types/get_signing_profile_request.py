@@ -24,4 +24,10 @@ def serialize_json(value: GetSigningProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSigningProfileRequest:
     out: GetSigningProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profileName") is not None:
+        out["profile_name"] = data["profileName"]
+    else:
+        out["profile_name"] = ""
+    if data.get("profileOwner") is not None:
+        out["profile_owner"] = data["profileOwner"]
     return out

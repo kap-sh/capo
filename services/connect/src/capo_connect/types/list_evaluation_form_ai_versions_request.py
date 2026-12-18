@@ -32,4 +32,26 @@ def serialize_json(value: ListEvaluationFormAIVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListEvaluationFormAIVersionsRequest:
     out: ListEvaluationFormAIVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("ContactInteractionType") is not None:
+        import capo_connect.types.contact_interaction_type
+
+        out["contact_interaction_type"] = (
+            capo_connect.types.contact_interaction_type.deserialize_json(
+                data["ContactInteractionType"]
+            )
+        )
+    else:
+        import typing
+
+        out["contact_interaction_type"] = typing.cast(
+            "capo_connect.types.contact_interaction_type.ContactInteractionType", ""
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

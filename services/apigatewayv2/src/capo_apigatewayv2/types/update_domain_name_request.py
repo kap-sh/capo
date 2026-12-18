@@ -56,6 +56,10 @@ def serialize_json(value: UpdateDomainNameRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDomainNameRequest:
     out: UpdateDomainNameRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("domainNameConfigurations") is not None:
         import capo_apigatewayv2.types.domain_name_configurations
 

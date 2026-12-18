@@ -42,6 +42,10 @@ def serialize_json(value: UpdateRunGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRunGroupRequest:
     out: UpdateRunGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("maxCpus") is not None:

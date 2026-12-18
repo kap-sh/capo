@@ -47,4 +47,46 @@ def serialize_json(value: ListRestoreJobsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListRestoreJobsInput:
     out: ListRestoreJobsInput = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("ByAccountId") is not None:
+        out["by_account_id"] = data["ByAccountId"]
+    if data.get("ByResourceType") is not None:
+        out["by_resource_type"] = data["ByResourceType"]
+    if data.get("ByCreatedBefore") is not None:
+        import capo_backup.types.timestamp
+
+        out["by_created_before"] = capo_backup.types.timestamp.deserialize_json(
+            data["ByCreatedBefore"]
+        )
+    if data.get("ByCreatedAfter") is not None:
+        import capo_backup.types.timestamp
+
+        out["by_created_after"] = capo_backup.types.timestamp.deserialize_json(
+            data["ByCreatedAfter"]
+        )
+    if data.get("ByStatus") is not None:
+        import capo_backup.types.restore_job_status
+
+        out["by_status"] = capo_backup.types.restore_job_status.deserialize_json(
+            data["ByStatus"]
+        )
+    if data.get("ByCompleteBefore") is not None:
+        import capo_backup.types.timestamp
+
+        out["by_complete_before"] = capo_backup.types.timestamp.deserialize_json(
+            data["ByCompleteBefore"]
+        )
+    if data.get("ByCompleteAfter") is not None:
+        import capo_backup.types.timestamp
+
+        out["by_complete_after"] = capo_backup.types.timestamp.deserialize_json(
+            data["ByCompleteAfter"]
+        )
+    if data.get("ByRestoreTestingPlanArn") is not None:
+        out["by_restore_testing_plan_arn"] = data["ByRestoreTestingPlanArn"]
+    if data.get("ByParentJobId") is not None:
+        out["by_parent_job_id"] = data["ByParentJobId"]
     return out

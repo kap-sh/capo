@@ -26,6 +26,8 @@ def serialize_json(value: UpdateResourceProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateResourceProfileRequest:
     out: UpdateResourceProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("resourceArn") is not None:
+        out["resource_arn"] = data["resourceArn"]
     if data.get("sensitivityScoreOverride") is not None:
         out["sensitivity_score_override"] = data["sensitivityScoreOverride"]
     return out

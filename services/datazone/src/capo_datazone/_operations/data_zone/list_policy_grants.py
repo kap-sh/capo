@@ -65,7 +65,7 @@ def handle_response(
 ) -> capo_datazone.types.list_policy_grants_output.ListPolicyGrantsOutput:
     out: capo_datazone.types.list_policy_grants_output.ListPolicyGrantsOutput = (
         capo_datazone.types.list_policy_grants_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -76,7 +76,7 @@ async def async_handle_response(
 ) -> capo_datazone.types.list_policy_grants_output.ListPolicyGrantsOutput:
     out: capo_datazone.types.list_policy_grants_output.ListPolicyGrantsOutput = (
         capo_datazone.types.list_policy_grants_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

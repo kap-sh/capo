@@ -55,6 +55,10 @@ def serialize_json(value: UpdateReportPlanInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateReportPlanInput:
     out: UpdateReportPlanInput = {}  # type: ignore[typeddict-item]
+    if data.get("ReportPlanName") is not None:
+        out["report_plan_name"] = data["ReportPlanName"]
+    else:
+        out["report_plan_name"] = ""
     if data.get("ReportPlanDescription") is not None:
         out["report_plan_description"] = data["ReportPlanDescription"]
     if data.get("ReportDeliveryChannel") is not None:

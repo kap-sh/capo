@@ -83,6 +83,10 @@ def deserialize_json(data: dict) -> CreateKxVolumeRequest:
     out: CreateKxVolumeRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
     if data.get("volumeType") is not None:
         import capo_finspace.types.kx_volume_type
 

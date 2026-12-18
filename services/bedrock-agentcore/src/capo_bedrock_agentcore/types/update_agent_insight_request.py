@@ -36,6 +36,14 @@ def serialize_json(value: UpdateAgentInsightRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAgentInsightRequest:
     out: UpdateAgentInsightRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationName") is not None:
+        out["application_name"] = data["applicationName"]
+    else:
+        out["application_name"] = ""
+    if data.get("agentInsightId") is not None:
+        out["agent_insight_id"] = data["agentInsightId"]
+    else:
+        out["agent_insight_id"] = ""
     if data.get("archiveStatus") is not None:
         import capo_bedrock_agentcore.types.agent_insight_archive_status
 

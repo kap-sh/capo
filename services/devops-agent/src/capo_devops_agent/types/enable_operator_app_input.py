@@ -57,6 +57,10 @@ def serialize_json(value: EnableOperatorAppInput) -> dict:
 
 def deserialize_json(data: dict) -> EnableOperatorAppInput:
     out: EnableOperatorAppInput = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
     if data.get("authFlow") is not None:
         import capo_devops_agent.types.auth_flow
 

@@ -21,4 +21,8 @@ def serialize_json(value: DeleteCollectorInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteCollectorInput:
     out: DeleteCollectorInput = {}  # type: ignore[typeddict-item]
+    if data.get("collectorId") is not None:
+        out["collector_id"] = data["collectorId"]
+    else:
+        out["collector_id"] = ""
     return out

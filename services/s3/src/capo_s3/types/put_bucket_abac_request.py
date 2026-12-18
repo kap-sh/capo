@@ -40,6 +40,11 @@ def serialize_xml(value: PutBucketAbacRequest, parent: Element, tag: str) -> Non
 
 def deserialize_xml(el: Element) -> PutBucketAbacRequest:
     out: PutBucketAbacRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     child_abac_status = el.find("AbacStatus")
     if child_abac_status is not None:
         import capo_s3.types.abac_status

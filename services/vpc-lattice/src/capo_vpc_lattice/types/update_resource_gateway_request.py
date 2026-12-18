@@ -43,6 +43,10 @@ def serialize_json(value: UpdateResourceGatewayRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateResourceGatewayRequest:
     out: UpdateResourceGatewayRequest = {}  # type: ignore[typeddict-item]
+    if data.get("resourceGatewayIdentifier") is not None:
+        out["resource_gateway_identifier"] = data["resourceGatewayIdentifier"]
+    else:
+        out["resource_gateway_identifier"] = ""
     if data.get("securityGroupIds") is not None:
         import capo_vpc_lattice.types.security_group_list
 

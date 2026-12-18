@@ -38,6 +38,10 @@ def serialize_json(value: UpdateInputRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateInputRequest:
     out: UpdateInputRequest = {}  # type: ignore[typeddict-item]
+    if data.get("inputName") is not None:
+        out["input_name"] = data["inputName"]
+    else:
+        out["input_name"] = ""
     if data.get("inputDescription") is not None:
         out["input_description"] = data["inputDescription"]
     if data.get("inputDefinition") is not None:

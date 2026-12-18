@@ -62,7 +62,9 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_amplify.types.stop_job_result.StopJobResult:
     out: capo_amplify.types.stop_job_result.StopJobResult = (
-        capo_amplify.types.stop_job_result.deserialize_json(json.loads(response.read()))
+        capo_amplify.types.stop_job_result.deserialize_json(
+            json.loads(response.read() or b"{}")
+        )
     )
     return out
 
@@ -72,7 +74,7 @@ async def async_handle_response(
 ) -> capo_amplify.types.stop_job_result.StopJobResult:
     out: capo_amplify.types.stop_job_result.StopJobResult = (
         capo_amplify.types.stop_job_result.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

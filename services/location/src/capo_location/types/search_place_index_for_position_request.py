@@ -42,6 +42,10 @@ def serialize_json(value: SearchPlaceIndexForPositionRequest) -> dict:
 
 def deserialize_json(data: dict) -> SearchPlaceIndexForPositionRequest:
     out: SearchPlaceIndexForPositionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("IndexName") is not None:
+        out["index_name"] = data["IndexName"]
+    else:
+        out["index_name"] = ""
     if data.get("Position") is not None:
         import capo_location.types.position
 
@@ -54,6 +58,8 @@ def deserialize_json(data: dict) -> SearchPlaceIndexForPositionRequest:
         out["max_results"] = data["MaxResults"]
     if data.get("Language") is not None:
         out["language"] = data["Language"]
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     return out
 
 

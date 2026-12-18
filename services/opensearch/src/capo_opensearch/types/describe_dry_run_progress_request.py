@@ -27,4 +27,12 @@ def serialize_json(value: DescribeDryRunProgressRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeDryRunProgressRequest:
     out: DescribeDryRunProgressRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("DryRunId") is not None:
+        out["dry_run_id"] = data["DryRunId"]
+    if data.get("LoadDryRunConfig") is not None:
+        out["load_dry_run_config"] = data["LoadDryRunConfig"]
     return out

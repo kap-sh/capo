@@ -23,4 +23,10 @@ def serialize_json(value: DescribeBackupVaultInput) -> dict:
 
 def deserialize_json(data: dict) -> DescribeBackupVaultInput:
     out: DescribeBackupVaultInput = {}  # type: ignore[typeddict-item]
+    if data.get("BackupVaultName") is not None:
+        out["backup_vault_name"] = data["BackupVaultName"]
+    else:
+        out["backup_vault_name"] = ""
+    if data.get("BackupVaultAccountId") is not None:
+        out["backup_vault_account_id"] = data["BackupVaultAccountId"]
     return out

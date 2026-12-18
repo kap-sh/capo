@@ -41,6 +41,10 @@ def serialize_json(value: CreateBillingGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateBillingGroupRequest:
     out: CreateBillingGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("billingGroupName") is not None:
+        out["billing_group_name"] = data["billingGroupName"]
+    else:
+        out["billing_group_name"] = ""
     if data.get("billingGroupProperties") is not None:
         import capo_iot.types.billing_group_properties
 

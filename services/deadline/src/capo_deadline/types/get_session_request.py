@@ -30,4 +30,20 @@ def serialize_json(value: GetSessionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSessionRequest:
     out: GetSessionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("queueId") is not None:
+        out["queue_id"] = data["queueId"]
+    else:
+        out["queue_id"] = ""
+    if data.get("jobId") is not None:
+        out["job_id"] = data["jobId"]
+    else:
+        out["job_id"] = ""
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
+    else:
+        out["session_id"] = ""
     return out

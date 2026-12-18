@@ -28,4 +28,18 @@ def serialize_json(value: DescribeGatewayRouteInput) -> dict:
 
 def deserialize_json(data: dict) -> DescribeGatewayRouteInput:
     out: DescribeGatewayRouteInput = {}  # type: ignore[typeddict-item]
+    if data.get("gatewayRouteName") is not None:
+        out["gateway_route_name"] = data["gatewayRouteName"]
+    else:
+        out["gateway_route_name"] = ""
+    if data.get("meshName") is not None:
+        out["mesh_name"] = data["meshName"]
+    else:
+        out["mesh_name"] = ""
+    if data.get("virtualGatewayName") is not None:
+        out["virtual_gateway_name"] = data["virtualGatewayName"]
+    else:
+        out["virtual_gateway_name"] = ""
+    if data.get("meshOwner") is not None:
+        out["mesh_owner"] = data["meshOwner"]
     return out

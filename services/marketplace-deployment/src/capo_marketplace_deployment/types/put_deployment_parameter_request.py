@@ -67,6 +67,14 @@ def serialize_json(value: PutDeploymentParameterRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutDeploymentParameterRequest:
     out: PutDeploymentParameterRequest = {}  # type: ignore[typeddict-item]
+    if data.get("catalog") is not None:
+        out["catalog"] = data["catalog"]
+    else:
+        out["catalog"] = ""
+    if data.get("productId") is not None:
+        out["product_id"] = data["productId"]
+    else:
+        out["product_id"] = ""
     if data.get("agreementId") is not None:
         out["agreement_id"] = data["agreementId"]
     else:

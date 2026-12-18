@@ -86,6 +86,10 @@ def serialize_json(value: UpdateAlarmModelRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAlarmModelRequest:
     out: UpdateAlarmModelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("alarmModelName") is not None:
+        out["alarm_model_name"] = data["alarmModelName"]
+    else:
+        out["alarm_model_name"] = ""
     if data.get("alarmModelDescription") is not None:
         out["alarm_model_description"] = data["alarmModelDescription"]
     if data.get("roleArn") is not None:

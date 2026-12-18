@@ -24,4 +24,14 @@ def serialize_xml(value: AssociateAliasRequest, parent: Element, tag: str) -> No
 
 def deserialize_xml(el: Element) -> AssociateAliasRequest:
     out: AssociateAliasRequest = {}  # type: ignore[typeddict-item]
+    child_target_distribution_id = el.find("TargetDistributionId")
+    if child_target_distribution_id is not None:
+        out["target_distribution_id"] = str(child_target_distribution_id.text or "")
+    else:
+        out["target_distribution_id"] = ""
+    child_alias = el.find("Alias")
+    if child_alias is not None:
+        out["alias"] = str(child_alias.text or "")
+    else:
+        out["alias"] = ""
     return out

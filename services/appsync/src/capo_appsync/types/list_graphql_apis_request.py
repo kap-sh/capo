@@ -30,4 +30,18 @@ def serialize_json(value: ListGraphqlApisRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListGraphqlApisRequest:
     out: ListGraphqlApisRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("apiType") is not None:
+        import capo_appsync.types.graph_ql_api_type
+
+        out["api_type"] = capo_appsync.types.graph_ql_api_type.deserialize_json(
+            data["apiType"]
+        )
+    if data.get("owner") is not None:
+        import capo_appsync.types.ownership
+
+        out["owner"] = capo_appsync.types.ownership.deserialize_json(data["owner"])
     return out

@@ -62,6 +62,30 @@ def serialize_json(value: ListAuditFindingsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListAuditFindingsInput:
     out: ListAuditFindingsInput = {}  # type: ignore[typeddict-item]
+    if data.get("StartTime") is not None:
+        import capo_application_signals.types._prelude.timestamp
+
+        out["start_time"] = (
+            capo_application_signals.types._prelude.timestamp.deserialize_json(
+                data["StartTime"]
+            )
+        )
+    else:
+        import datetime
+
+        out["start_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("EndTime") is not None:
+        import capo_application_signals.types._prelude.timestamp
+
+        out["end_time"] = (
+            capo_application_signals.types._prelude.timestamp.deserialize_json(
+                data["EndTime"]
+            )
+        )
+    else:
+        import datetime
+
+        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
     if data.get("Auditors") is not None:
         import capo_application_signals.types.auditors
 

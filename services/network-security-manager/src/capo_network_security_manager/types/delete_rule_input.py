@@ -23,4 +23,8 @@ def serialize_json(value: DeleteRuleInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteRuleInput:
     out: DeleteRuleInput = {}  # type: ignore[typeddict-item]
+    if data.get("ruleIdentifier") is not None:
+        out["rule_identifier"] = data["ruleIdentifier"]
+    else:
+        out["rule_identifier"] = ""
     return out

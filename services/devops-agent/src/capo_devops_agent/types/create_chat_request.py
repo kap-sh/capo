@@ -29,4 +29,16 @@ def serialize_json(value: CreateChatRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateChatRequest:
     out: CreateChatRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
+    if data.get("userId") is not None:
+        out["user_id"] = data["userId"]
+    if data.get("userType") is not None:
+        import capo_devops_agent.types.user_type
+
+        out["user_type"] = capo_devops_agent.types.user_type.deserialize_json(
+            data["userType"]
+        )
     return out

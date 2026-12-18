@@ -21,4 +21,8 @@ def serialize_json(value: GetGraphqlApiRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetGraphqlApiRequest:
     out: GetGraphqlApiRequest = {}  # type: ignore[typeddict-item]
+    if data.get("apiId") is not None:
+        out["api_id"] = data["apiId"]
+    else:
+        out["api_id"] = ""
     return out

@@ -36,4 +36,24 @@ def serialize_json(value: GetProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetProfileRequest:
     out: GetProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profilingGroupName") is not None:
+        out["profiling_group_name"] = data["profilingGroupName"]
+    else:
+        out["profiling_group_name"] = ""
+    if data.get("startTime") is not None:
+        import capo_codeguruprofiler.types.timestamp
+
+        out["start_time"] = capo_codeguruprofiler.types.timestamp.deserialize_json(
+            data["startTime"]
+        )
+    if data.get("period") is not None:
+        out["period"] = data["period"]
+    if data.get("endTime") is not None:
+        import capo_codeguruprofiler.types.timestamp
+
+        out["end_time"] = capo_codeguruprofiler.types.timestamp.deserialize_json(
+            data["endTime"]
+        )
+    if data.get("maxDepth") is not None:
+        out["max_depth"] = data["maxDepth"]
     return out

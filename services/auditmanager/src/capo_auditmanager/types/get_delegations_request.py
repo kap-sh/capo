@@ -24,4 +24,8 @@ def serialize_json(value: GetDelegationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDelegationsRequest:
     out: GetDelegationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

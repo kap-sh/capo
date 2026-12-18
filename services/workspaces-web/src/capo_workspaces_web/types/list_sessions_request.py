@@ -41,6 +41,30 @@ def serialize_json(value: ListSessionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSessionsRequest:
     out: ListSessionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("portalId") is not None:
+        out["portal_id"] = data["portalId"]
+    else:
+        out["portal_id"] = ""
+    if data.get("username") is not None:
+        out["username"] = data["username"]
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
+    if data.get("sortBy") is not None:
+        import capo_workspaces_web.types.session_sort_by
+
+        out["sort_by"] = capo_workspaces_web.types.session_sort_by.deserialize_json(
+            data["sortBy"]
+        )
+    if data.get("status") is not None:
+        import capo_workspaces_web.types.session_status
+
+        out["status"] = capo_workspaces_web.types.session_status.deserialize_json(
+            data["status"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out
 
 

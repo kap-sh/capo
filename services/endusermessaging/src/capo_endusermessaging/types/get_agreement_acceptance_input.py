@@ -23,4 +23,10 @@ def serialize_json(value: GetAgreementAcceptanceInput) -> dict:
 
 def deserialize_json(data: dict) -> GetAgreementAcceptanceInput:
     out: GetAgreementAcceptanceInput = {}  # type: ignore[typeddict-item]
+    if data.get("acceptanceId") is not None:
+        out["acceptance_id"] = data["acceptanceId"]
+    else:
+        out["acceptance_id"] = ""
+    if data.get("includeAgreement") is not None:
+        out["include_agreement"] = data["includeAgreement"]
     return out

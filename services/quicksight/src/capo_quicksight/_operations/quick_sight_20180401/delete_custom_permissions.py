@@ -81,7 +81,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.delete_custom_permissions_response.DeleteCustomPermissionsResponse:
     out: capo_quicksight.types.delete_custom_permissions_response.DeleteCustomPermissionsResponse = capo_quicksight.types.delete_custom_permissions_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -90,7 +90,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.delete_custom_permissions_response.DeleteCustomPermissionsResponse:
     out: capo_quicksight.types.delete_custom_permissions_response.DeleteCustomPermissionsResponse = capo_quicksight.types.delete_custom_permissions_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -103,6 +103,10 @@ def serialize_json(value: CreateMessageTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateMessageTemplateRequest:
     out: CreateMessageTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("knowledgeBaseId") is not None:
+        out["knowledge_base_id"] = data["knowledgeBaseId"]
+    else:
+        out["knowledge_base_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("content") is not None:

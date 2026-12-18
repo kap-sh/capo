@@ -29,4 +29,16 @@ def serialize_json(value: DescribeTemplateAliasRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeTemplateAliasRequest:
     out: DescribeTemplateAliasRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("TemplateId") is not None:
+        out["template_id"] = data["TemplateId"]
+    else:
+        out["template_id"] = ""
+    if data.get("AliasName") is not None:
+        out["alias_name"] = data["AliasName"]
+    else:
+        out["alias_name"] = ""
     return out

@@ -45,6 +45,10 @@ def serialize_json(value: InvokeInferenceRouterInput) -> dict:
 
 def deserialize_json(data: dict) -> InvokeInferenceRouterInput:
     out: InvokeInferenceRouterInput = {}  # type: ignore[typeddict-item]
+    if data.get("InferenceRouterName") is not None:
+        out["inference_router_name"] = data["InferenceRouterName"]
+    else:
+        out["inference_router_name"] = ""
     if data.get("Body") is not None:
         import capo_sagemaker_inference_router_runtime.types.inference_router_body_blob
 

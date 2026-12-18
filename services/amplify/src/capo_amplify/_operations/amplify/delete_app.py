@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_amplify.types.delete_app_result.DeleteAppResult:
     out: capo_amplify.types.delete_app_result.DeleteAppResult = (
         capo_amplify.types.delete_app_result.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_amplify.types.delete_app_result.DeleteAppResult:
     out: capo_amplify.types.delete_app_result.DeleteAppResult = (
         capo_amplify.types.delete_app_result.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

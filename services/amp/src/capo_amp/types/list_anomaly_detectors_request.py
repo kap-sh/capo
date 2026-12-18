@@ -29,4 +29,14 @@ def serialize_json(value: ListAnomalyDetectorsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAnomalyDetectorsRequest:
     out: ListAnomalyDetectorsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
+    if data.get("alias") is not None:
+        out["alias"] = data["alias"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

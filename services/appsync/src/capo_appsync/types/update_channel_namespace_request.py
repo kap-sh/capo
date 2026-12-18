@@ -55,6 +55,14 @@ def serialize_json(value: UpdateChannelNamespaceRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateChannelNamespaceRequest:
     out: UpdateChannelNamespaceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("apiId") is not None:
+        out["api_id"] = data["apiId"]
+    else:
+        out["api_id"] = ""
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
     if data.get("subscribeAuthModes") is not None:
         import capo_appsync.types.auth_modes
 

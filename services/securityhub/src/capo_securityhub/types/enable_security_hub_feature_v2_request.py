@@ -21,4 +21,16 @@ def serialize_json(value: EnableSecurityHubFeatureV2Request) -> dict:
 
 def deserialize_json(data: dict) -> EnableSecurityHubFeatureV2Request:
     out: EnableSecurityHubFeatureV2Request = {}  # type: ignore[typeddict-item]
+    if data.get("FeatureName") is not None:
+        import capo_securityhub.types.feature_name
+
+        out["feature_name"] = capo_securityhub.types.feature_name.deserialize_json(
+            data["FeatureName"]
+        )
+    else:
+        import typing
+
+        out["feature_name"] = typing.cast(
+            "capo_securityhub.types.feature_name.FeatureName", ""
+        )
     return out

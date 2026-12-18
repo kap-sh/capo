@@ -161,6 +161,10 @@ def serialize_json(value: ConverseRequest) -> dict:
 
 def deserialize_json(data: dict) -> ConverseRequest:
     out: ConverseRequest = {}  # type: ignore[typeddict-item]
+    if data.get("modelId") is not None:
+        out["model_id"] = data["modelId"]
+    else:
+        out["model_id"] = ""
     if data.get("messages") is not None:
         import capo_bedrock_runtime.types.messages
 

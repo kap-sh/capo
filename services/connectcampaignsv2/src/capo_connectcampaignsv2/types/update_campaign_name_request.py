@@ -23,6 +23,10 @@ def serialize_json(value: UpdateCampaignNameRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCampaignNameRequest:
     out: UpdateCampaignNameRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     else:

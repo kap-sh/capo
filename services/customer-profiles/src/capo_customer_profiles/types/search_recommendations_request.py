@@ -101,6 +101,10 @@ def serialize_json(value: SearchRecommendationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> SearchRecommendationsRequest:
     out: SearchRecommendationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("KeyName") is not None:
         out["key_name"] = data["KeyName"]
     else:

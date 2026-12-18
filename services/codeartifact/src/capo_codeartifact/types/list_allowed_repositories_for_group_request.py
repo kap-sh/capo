@@ -38,4 +38,33 @@ def serialize_json(value: ListAllowedRepositoriesForGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAllowedRepositoriesForGroupRequest:
     out: ListAllowedRepositoriesForGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domain") is not None:
+        out["domain"] = data["domain"]
+    else:
+        out["domain"] = ""
+    if data.get("domainOwner") is not None:
+        out["domain_owner"] = data["domainOwner"]
+    if data.get("packageGroup") is not None:
+        out["package_group"] = data["packageGroup"]
+    else:
+        out["package_group"] = ""
+    if data.get("originRestrictionType") is not None:
+        import capo_codeartifact.types.package_group_origin_restriction_type
+
+        out["origin_restriction_type"] = (
+            capo_codeartifact.types.package_group_origin_restriction_type.deserialize_json(
+                data["originRestrictionType"]
+            )
+        )
+    else:
+        import typing
+
+        out["origin_restriction_type"] = typing.cast(
+            "capo_codeartifact.types.package_group_origin_restriction_type.PackageGroupOriginRestrictionType",
+            "",
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

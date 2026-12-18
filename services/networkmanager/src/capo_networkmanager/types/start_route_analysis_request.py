@@ -51,6 +51,10 @@ def serialize_json(value: StartRouteAnalysisRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartRouteAnalysisRequest:
     out: StartRouteAnalysisRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GlobalNetworkId") is not None:
+        out["global_network_id"] = data["GlobalNetworkId"]
+    else:
+        out["global_network_id"] = ""
     if data.get("Source") is not None:
         import capo_networkmanager.types.route_analysis_endpoint_options_specification
 

@@ -21,4 +21,8 @@ def serialize_json(value: DeleteImageRecipeRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteImageRecipeRequest:
     out: DeleteImageRecipeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("imageRecipeArn") is not None:
+        out["image_recipe_arn"] = data["imageRecipeArn"]
+    else:
+        out["image_recipe_arn"] = ""
     return out

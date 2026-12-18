@@ -31,4 +31,16 @@ def serialize_json(value: GetConsolidatedReportInput) -> dict:
 
 def deserialize_json(data: dict) -> GetConsolidatedReportInput:
     out: GetConsolidatedReportInput = {}  # type: ignore[typeddict-item]
+    if data.get("Format") is not None:
+        import capo_wellarchitected.types.report_format
+
+        out["format"] = capo_wellarchitected.types.report_format.deserialize_json(
+            data["Format"]
+        )
+    if data.get("IncludeSharedResources") is not None:
+        out["include_shared_resources"] = data["IncludeSharedResources"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

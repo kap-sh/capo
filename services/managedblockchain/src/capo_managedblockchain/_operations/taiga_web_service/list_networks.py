@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_managedblockchain.types.list_networks_output.ListNetworksOutput:
     out: capo_managedblockchain.types.list_networks_output.ListNetworksOutput = (
         capo_managedblockchain.types.list_networks_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> capo_managedblockchain.types.list_networks_output.ListNetworksOutput:
     out: capo_managedblockchain.types.list_networks_output.ListNetworksOutput = (
         capo_managedblockchain.types.list_networks_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

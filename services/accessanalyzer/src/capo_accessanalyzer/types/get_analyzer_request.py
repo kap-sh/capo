@@ -21,4 +21,8 @@ def serialize_json(value: GetAnalyzerRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAnalyzerRequest:
     out: GetAnalyzerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("analyzerName") is not None:
+        out["analyzer_name"] = data["analyzerName"]
+    else:
+        out["analyzer_name"] = ""
     return out

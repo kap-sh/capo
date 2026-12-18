@@ -38,6 +38,10 @@ def serialize_json(value: CreateLensVersionInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateLensVersionInput:
     out: CreateLensVersionInput = {}  # type: ignore[typeddict-item]
+    if data.get("LensAlias") is not None:
+        out["lens_alias"] = data["LensAlias"]
+    else:
+        out["lens_alias"] = ""
     if data.get("LensVersion") is not None:
         out["lens_version"] = data["LensVersion"]
     if data.get("IsMajorVersion") is not None:

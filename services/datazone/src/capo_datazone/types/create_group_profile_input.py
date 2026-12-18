@@ -36,6 +36,10 @@ def serialize_json(value: CreateGroupProfileInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateGroupProfileInput:
     out: CreateGroupProfileInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("groupIdentifier") is not None:
         out["group_identifier"] = data["groupIdentifier"]
     if data.get("rolePrincipalArn") is not None:

@@ -23,4 +23,8 @@ def serialize_json(value: GetTemplateInput) -> dict:
 
 def deserialize_json(data: dict) -> GetTemplateInput:
     out: GetTemplateInput = {}  # type: ignore[typeddict-item]
+    if data.get("templateIdentifier") is not None:
+        out["template_identifier"] = data["templateIdentifier"]
+    else:
+        out["template_identifier"] = ""
     return out

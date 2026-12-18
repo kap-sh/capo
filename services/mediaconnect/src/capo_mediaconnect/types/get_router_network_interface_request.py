@@ -23,4 +23,8 @@ def serialize_json(value: GetRouterNetworkInterfaceRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRouterNetworkInterfaceRequest:
     out: GetRouterNetworkInterfaceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Arn") is not None:
+        out["arn"] = data["Arn"]
+    else:
+        out["arn"] = ""
     return out

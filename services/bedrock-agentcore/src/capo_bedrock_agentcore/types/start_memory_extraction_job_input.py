@@ -35,6 +35,10 @@ def serialize_json(value: StartMemoryExtractionJobInput) -> dict:
 
 def deserialize_json(data: dict) -> StartMemoryExtractionJobInput:
     out: StartMemoryExtractionJobInput = {}  # type: ignore[typeddict-item]
+    if data.get("memoryId") is not None:
+        out["memory_id"] = data["memoryId"]
+    else:
+        out["memory_id"] = ""
     if data.get("extractionJob") is not None:
         import capo_bedrock_agentcore.types.extraction_job
 

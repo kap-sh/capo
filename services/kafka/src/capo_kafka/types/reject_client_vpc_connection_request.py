@@ -25,6 +25,10 @@ def serialize_json(value: RejectClientVpcConnectionRequest) -> dict:
 
 def deserialize_json(data: dict) -> RejectClientVpcConnectionRequest:
     out: RejectClientVpcConnectionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ClusterArn") is not None:
+        out["cluster_arn"] = data["ClusterArn"]
+    else:
+        out["cluster_arn"] = ""
     if data.get("vpcConnectionArn") is not None:
         out["vpc_connection_arn"] = data["vpcConnectionArn"]
     return out

@@ -36,6 +36,10 @@ def serialize_json(value: PostAgentProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> PostAgentProfileRequest:
     out: PostAgentProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profilingGroupName") is not None:
+        out["profiling_group_name"] = data["profilingGroupName"]
+    else:
+        out["profiling_group_name"] = ""
     if data.get("agentProfile") is not None:
         import capo_codeguruprofiler.types.agent_profile
 
@@ -46,4 +50,6 @@ def deserialize_json(data: dict) -> PostAgentProfileRequest:
         )
     else:
         out["agent_profile"] = b""
+    if data.get("profileToken") is not None:
+        out["profile_token"] = data["profileToken"]
     return out

@@ -24,4 +24,12 @@ def serialize_json(value: RegisterAdminInput) -> dict:
 
 def deserialize_json(data: dict) -> RegisterAdminInput:
     out: RegisterAdminInput = {}  # type: ignore[typeddict-item]
+    if data.get("spaceId") is not None:
+        out["space_id"] = data["spaceId"]
+    else:
+        out["space_id"] = ""
+    if data.get("adminId") is not None:
+        out["admin_id"] = data["adminId"]
+    else:
+        out["admin_id"] = ""
     return out

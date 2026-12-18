@@ -42,6 +42,14 @@ def serialize_json(value: CopyImageSetRequest) -> dict:
 
 def deserialize_json(data: dict) -> CopyImageSetRequest:
     out: CopyImageSetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("datastoreId") is not None:
+        out["datastore_id"] = data["datastoreId"]
+    else:
+        out["datastore_id"] = ""
+    if data.get("sourceImageSetId") is not None:
+        out["source_image_set_id"] = data["sourceImageSetId"]
+    else:
+        out["source_image_set_id"] = ""
     if data.get("copyImageSetInformation") is not None:
         import capo_medical_imaging.types.copy_image_set_information
 
@@ -54,6 +62,10 @@ def deserialize_json(data: dict) -> CopyImageSetRequest:
         raise DeserializationError(
             "CopyImageSetRequest.copy_image_set_information required"
         )
+    if data.get("force") is not None:
+        out["force"] = data["force"]
+    if data.get("promoteToPrimary") is not None:
+        out["promote_to_primary"] = data["promoteToPrimary"]
     return out
 
 

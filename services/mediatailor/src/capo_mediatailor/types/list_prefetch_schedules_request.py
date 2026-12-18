@@ -53,6 +53,10 @@ def deserialize_json(data: dict) -> ListPrefetchSchedulesRequest:
         out["max_results"] = data["MaxResults"]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
+    if data.get("PlaybackConfigurationName") is not None:
+        out["playback_configuration_name"] = data["PlaybackConfigurationName"]
+    else:
+        out["playback_configuration_name"] = ""
     if data.get("ScheduleType") is not None:
         import capo_mediatailor.types.list_prefetch_schedule_type
 

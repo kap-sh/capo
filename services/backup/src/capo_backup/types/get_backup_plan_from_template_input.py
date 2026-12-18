@@ -21,4 +21,8 @@ def serialize_json(value: GetBackupPlanFromTemplateInput) -> dict:
 
 def deserialize_json(data: dict) -> GetBackupPlanFromTemplateInput:
     out: GetBackupPlanFromTemplateInput = {}  # type: ignore[typeddict-item]
+    if data.get("BackupPlanTemplateId") is not None:
+        out["backup_plan_template_id"] = data["BackupPlanTemplateId"]
+    else:
+        out["backup_plan_template_id"] = ""
     return out

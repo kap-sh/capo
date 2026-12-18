@@ -29,4 +29,18 @@ def serialize_json(value: GetCoreNetworkPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCoreNetworkPolicyRequest:
     out: GetCoreNetworkPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CoreNetworkId") is not None:
+        out["core_network_id"] = data["CoreNetworkId"]
+    else:
+        out["core_network_id"] = ""
+    if data.get("PolicyVersionId") is not None:
+        out["policy_version_id"] = data["PolicyVersionId"]
+    if data.get("Alias") is not None:
+        import capo_networkmanager.types.core_network_policy_alias
+
+        out["alias"] = (
+            capo_networkmanager.types.core_network_policy_alias.deserialize_json(
+                data["Alias"]
+            )
+        )
     return out

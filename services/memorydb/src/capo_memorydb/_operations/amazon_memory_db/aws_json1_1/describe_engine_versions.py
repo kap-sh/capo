@@ -53,7 +53,7 @@ def handle_response(
     capo_memorydb.types.describe_engine_versions_response.DescribeEngineVersionsResponse
 ):
     out: capo_memorydb.types.describe_engine_versions_response.DescribeEngineVersionsResponse = capo_memorydb.types.describe_engine_versions_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -64,7 +64,7 @@ async def async_handle_response(
     capo_memorydb.types.describe_engine_versions_response.DescribeEngineVersionsResponse
 ):
     out: capo_memorydb.types.describe_engine_versions_response.DescribeEngineVersionsResponse = capo_memorydb.types.describe_engine_versions_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

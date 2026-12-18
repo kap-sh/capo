@@ -34,6 +34,10 @@ def serialize_json(value: UpdateUsagePlanRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateUsagePlanRequest:
     out: UpdateUsagePlanRequest = {}  # type: ignore[typeddict-item]
+    if data.get("usagePlanId") is not None:
+        out["usage_plan_id"] = data["usagePlanId"]
+    else:
+        out["usage_plan_id"] = ""
     if data.get("patchOperations") is not None:
         import capo_api_gateway.types.list_of_patch_operation
 

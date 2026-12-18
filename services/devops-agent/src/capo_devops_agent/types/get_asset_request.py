@@ -28,4 +28,14 @@ def serialize_json(value: GetAssetRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAssetRequest:
     out: GetAssetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
+    if data.get("assetId") is not None:
+        out["asset_id"] = data["assetId"]
+    else:
+        out["asset_id"] = ""
+    if data.get("assetVersion") is not None:
+        out["asset_version"] = data["assetVersion"]
     return out

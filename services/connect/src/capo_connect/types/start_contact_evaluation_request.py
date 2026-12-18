@@ -67,6 +67,10 @@ def serialize_json(value: StartContactEvaluationRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartContactEvaluationRequest:
     out: StartContactEvaluationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("ContactId") is not None:
         out["contact_id"] = data["ContactId"]
     else:

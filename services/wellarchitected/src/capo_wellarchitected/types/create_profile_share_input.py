@@ -31,6 +31,10 @@ def serialize_json(value: CreateProfileShareInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateProfileShareInput:
     out: CreateProfileShareInput = {}  # type: ignore[typeddict-item]
+    if data.get("ProfileArn") is not None:
+        out["profile_arn"] = data["ProfileArn"]
+    else:
+        out["profile_arn"] = ""
     if data.get("SharedWith") is not None:
         out["shared_with"] = data["SharedWith"]
     if data.get("ClientRequestToken") is not None:

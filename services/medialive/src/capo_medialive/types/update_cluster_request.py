@@ -38,6 +38,10 @@ def serialize_json(value: UpdateClusterRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateClusterRequest:
     out: UpdateClusterRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ClusterId") is not None:
+        out["cluster_id"] = data["ClusterId"]
+    else:
+        out["cluster_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("networkSettings") is not None:

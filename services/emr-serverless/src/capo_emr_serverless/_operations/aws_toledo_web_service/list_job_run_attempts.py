@@ -54,7 +54,7 @@ def handle_response(
     capo_emr_serverless.types.list_job_run_attempts_response.ListJobRunAttemptsResponse
 ):
     out: capo_emr_serverless.types.list_job_run_attempts_response.ListJobRunAttemptsResponse = capo_emr_serverless.types.list_job_run_attempts_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -65,7 +65,7 @@ async def async_handle_response(
     capo_emr_serverless.types.list_job_run_attempts_response.ListJobRunAttemptsResponse
 ):
     out: capo_emr_serverless.types.list_job_run_attempts_response.ListJobRunAttemptsResponse = capo_emr_serverless.types.list_job_run_attempts_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -21,4 +21,8 @@ def serialize_json(value: GetAppBundleRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAppBundleRequest:
     out: GetAppBundleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appBundleIdentifier") is not None:
+        out["app_bundle_identifier"] = data["appBundleIdentifier"]
+    else:
+        out["app_bundle_identifier"] = ""
     return out

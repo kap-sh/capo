@@ -69,7 +69,7 @@ def handle_response(
 ) -> capo_mpa.types.get_approval_team_response.GetApprovalTeamResponse:
     out: capo_mpa.types.get_approval_team_response.GetApprovalTeamResponse = (
         capo_mpa.types.get_approval_team_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -80,7 +80,7 @@ async def async_handle_response(
 ) -> capo_mpa.types.get_approval_team_response.GetApprovalTeamResponse:
     out: capo_mpa.types.get_approval_team_response.GetApprovalTeamResponse = (
         capo_mpa.types.get_approval_team_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

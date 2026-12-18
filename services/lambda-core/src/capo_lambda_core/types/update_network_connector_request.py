@@ -50,6 +50,10 @@ def serialize_json(value: UpdateNetworkConnectorRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateNetworkConnectorRequest:
     out: UpdateNetworkConnectorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("Configuration") is not None:
         import capo_lambda_core.types.network_connector_configuration
 

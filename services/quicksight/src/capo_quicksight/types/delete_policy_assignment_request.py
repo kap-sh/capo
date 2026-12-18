@@ -30,4 +30,18 @@ def serialize_json(value: DeletePolicyAssignmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeletePolicyAssignmentRequest:
     out: DeletePolicyAssignmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
+    if data.get("PolicyArn") is not None:
+        out["policy_arn"] = data["PolicyArn"]
+    else:
+        out["policy_arn"] = ""
+    if data.get("PrincipalArn") is not None:
+        out["principal_arn"] = data["PrincipalArn"]
+    else:
+        out["principal_arn"] = ""
+    if data.get("Revision") is not None:
+        out["revision"] = data["Revision"]
     return out

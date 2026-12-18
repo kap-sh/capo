@@ -28,6 +28,14 @@ def serialize_json(value: UpdateQueueHoursOfOperationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateQueueHoursOfOperationRequest:
     out: UpdateQueueHoursOfOperationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("QueueId") is not None:
+        out["queue_id"] = data["QueueId"]
+    else:
+        out["queue_id"] = ""
     if data.get("HoursOfOperationId") is not None:
         out["hours_of_operation_id"] = data["HoursOfOperationId"]
     else:

@@ -40,6 +40,30 @@ def serialize_json(value: ListServiceOperationsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListServiceOperationsInput:
     out: ListServiceOperationsInput = {}  # type: ignore[typeddict-item]
+    if data.get("StartTime") is not None:
+        import capo_application_signals.types._prelude.timestamp
+
+        out["start_time"] = (
+            capo_application_signals.types._prelude.timestamp.deserialize_json(
+                data["StartTime"]
+            )
+        )
+    else:
+        import datetime
+
+        out["start_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("EndTime") is not None:
+        import capo_application_signals.types._prelude.timestamp
+
+        out["end_time"] = (
+            capo_application_signals.types._prelude.timestamp.deserialize_json(
+                data["EndTime"]
+            )
+        )
+    else:
+        import datetime
+
+        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
     if data.get("KeyAttributes") is not None:
         import capo_application_signals.types.attributes
 
@@ -50,4 +74,8 @@ def deserialize_json(data: dict) -> ListServiceOperationsInput:
         )
     else:
         out["key_attributes"] = {}
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

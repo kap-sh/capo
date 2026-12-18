@@ -27,4 +27,25 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> GetReusableDelegationSetLimitRequest:
     out: GetReusableDelegationSetLimitRequest = {}  # type: ignore[typeddict-item]
+    child_type = el.find("Type")
+    if child_type is not None:
+        import capo_route_53.types.reusable_delegation_set_limit_type
+
+        out["type"] = (
+            capo_route_53.types.reusable_delegation_set_limit_type.deserialize_xml(
+                child_type
+            )
+        )
+    else:
+        import typing
+
+        out["type"] = typing.cast(
+            "capo_route_53.types.reusable_delegation_set_limit_type.ReusableDelegationSetLimitType",
+            "",
+        )
+    child_delegation_set_id = el.find("DelegationSetId")
+    if child_delegation_set_id is not None:
+        out["delegation_set_id"] = str(child_delegation_set_id.text or "")
+    else:
+        out["delegation_set_id"] = ""
     return out

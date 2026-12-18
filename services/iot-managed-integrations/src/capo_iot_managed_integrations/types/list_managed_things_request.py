@@ -67,6 +67,40 @@ def serialize_json(value: ListManagedThingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListManagedThingsRequest:
     out: ListManagedThingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("OwnerFilter") is not None:
+        out["owner_filter"] = data["OwnerFilter"]
+    if data.get("CredentialLockerFilter") is not None:
+        out["credential_locker_filter"] = data["CredentialLockerFilter"]
+    if data.get("RoleFilter") is not None:
+        import capo_iot_managed_integrations.types.role
+
+        out["role_filter"] = capo_iot_managed_integrations.types.role.deserialize_json(
+            data["RoleFilter"]
+        )
+    if data.get("ParentControllerIdentifierFilter") is not None:
+        out["parent_controller_identifier_filter"] = data[
+            "ParentControllerIdentifierFilter"
+        ]
+    if data.get("ConnectorPolicyIdFilter") is not None:
+        out["connector_policy_id_filter"] = data["ConnectorPolicyIdFilter"]
+    if data.get("ConnectorDestinationIdFilter") is not None:
+        out["connector_destination_id_filter"] = data["ConnectorDestinationIdFilter"]
+    if data.get("ConnectorDeviceIdFilter") is not None:
+        out["connector_device_id_filter"] = data["ConnectorDeviceIdFilter"]
+    if data.get("SerialNumberFilter") is not None:
+        out["serial_number_filter"] = data["SerialNumberFilter"]
+    if data.get("ProvisioningStatusFilter") is not None:
+        import capo_iot_managed_integrations.types.provisioning_status
+
+        out["provisioning_status_filter"] = (
+            capo_iot_managed_integrations.types.provisioning_status.deserialize_json(
+                data["ProvisioningStatusFilter"]
+            )
+        )
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out
 
 

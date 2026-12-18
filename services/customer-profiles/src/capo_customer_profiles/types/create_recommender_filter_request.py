@@ -48,6 +48,14 @@ def serialize_json(value: CreateRecommenderFilterRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateRecommenderFilterRequest:
     out: CreateRecommenderFilterRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("RecommenderFilterName") is not None:
+        out["recommender_filter_name"] = data["RecommenderFilterName"]
+    else:
+        out["recommender_filter_name"] = ""
     if data.get("RecommenderFilterExpression") is not None:
         out["recommender_filter_expression"] = data["RecommenderFilterExpression"]
     else:

@@ -30,4 +30,18 @@ def serialize_json(value: ListAvailableModuleVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAvailableModuleVersionsRequest:
     out: ListAvailableModuleVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("moduleId") is not None:
+        out["module_id"] = data["moduleId"]
+    else:
+        out["module_id"] = ""
+    if data.get("status") is not None:
+        import capo_rtbfabric.types.module_version_status
+
+        out["status"] = capo_rtbfabric.types.module_version_status.deserialize_json(
+            data["status"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

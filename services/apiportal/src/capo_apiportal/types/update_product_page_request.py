@@ -33,6 +33,14 @@ def serialize_json(value: UpdateProductPageRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateProductPageRequest:
     out: UpdateProductPageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("productId") is not None:
+        out["product_id"] = data["productId"]
+    else:
+        out["product_id"] = ""
+    if data.get("productPageId") is not None:
+        out["product_page_id"] = data["productPageId"]
+    else:
+        out["product_page_id"] = ""
     if data.get("displayContent") is not None:
         import capo_apiportal.types.display_content
 

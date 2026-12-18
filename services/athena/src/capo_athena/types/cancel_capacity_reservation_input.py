@@ -21,4 +21,8 @@ def serialize_json(value: CancelCapacityReservationInput) -> dict:
 
 def deserialize_json(data: dict) -> CancelCapacityReservationInput:
     out: CancelCapacityReservationInput = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     return out

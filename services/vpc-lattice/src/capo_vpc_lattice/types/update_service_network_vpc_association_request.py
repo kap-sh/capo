@@ -48,6 +48,12 @@ def serialize_json(value: UpdateServiceNetworkVpcAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateServiceNetworkVpcAssociationRequest:
     out: UpdateServiceNetworkVpcAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("serviceNetworkVpcAssociationIdentifier") is not None:
+        out["service_network_vpc_association_identifier"] = data[
+            "serviceNetworkVpcAssociationIdentifier"
+        ]
+    else:
+        out["service_network_vpc_association_identifier"] = ""
     if data.get("securityGroupIds") is not None:
         import capo_vpc_lattice.types.security_group_list
 

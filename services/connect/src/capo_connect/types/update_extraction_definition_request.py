@@ -64,6 +64,14 @@ def deserialize_json(data: dict) -> UpdateExtractionDefinitionRequest:
     out: UpdateExtractionDefinitionRequest = {}  # type: ignore[typeddict-item]
     if data.get("ClientToken") is not None:
         out["client_token"] = data["ClientToken"]
+    if data.get("ExtractionDefinitionId") is not None:
+        out["extraction_definition_id"] = data["ExtractionDefinitionId"]
+    else:
+        out["extraction_definition_id"] = ""
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

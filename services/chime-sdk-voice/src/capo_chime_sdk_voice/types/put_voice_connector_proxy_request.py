@@ -47,6 +47,10 @@ def serialize_json(value: PutVoiceConnectorProxyRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutVoiceConnectorProxyRequest:
     out: PutVoiceConnectorProxyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("VoiceConnectorId") is not None:
+        out["voice_connector_id"] = data["VoiceConnectorId"]
+    else:
+        out["voice_connector_id"] = ""
     if data.get("DefaultSessionExpiryMinutes") is not None:
         out["default_session_expiry_minutes"] = data["DefaultSessionExpiryMinutes"]
     else:

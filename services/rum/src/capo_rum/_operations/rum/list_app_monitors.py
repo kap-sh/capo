@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_rum.types.list_app_monitors_response.ListAppMonitorsResponse:
     out: capo_rum.types.list_app_monitors_response.ListAppMonitorsResponse = (
         capo_rum.types.list_app_monitors_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_rum.types.list_app_monitors_response.ListAppMonitorsResponse:
     out: capo_rum.types.list_app_monitors_response.ListAppMonitorsResponse = (
         capo_rum.types.list_app_monitors_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

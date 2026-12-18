@@ -24,4 +24,12 @@ def serialize_json(value: GetBudgetRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetBudgetRequest:
     out: GetBudgetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("budgetId") is not None:
+        out["budget_id"] = data["budgetId"]
+    else:
+        out["budget_id"] = ""
     return out

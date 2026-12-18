@@ -75,7 +75,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_socialmessaging.types.get_whats_app_message_template_output.GetWhatsAppMessageTemplateOutput:
     out: capo_socialmessaging.types.get_whats_app_message_template_output.GetWhatsAppMessageTemplateOutput = capo_socialmessaging.types.get_whats_app_message_template_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -84,7 +84,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_socialmessaging.types.get_whats_app_message_template_output.GetWhatsAppMessageTemplateOutput:
     out: capo_socialmessaging.types.get_whats_app_message_template_output.GetWhatsAppMessageTemplateOutput = capo_socialmessaging.types.get_whats_app_message_template_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

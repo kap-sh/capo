@@ -35,4 +35,24 @@ def serialize_json(value: ListGuestUsersRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListGuestUsersRequest:
     out: ListGuestUsersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkId") is not None:
+        out["network_id"] = data["networkId"]
+    else:
+        out["network_id"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("sortDirection") is not None:
+        import capo_wickr.types.sort_direction
+
+        out["sort_direction"] = capo_wickr.types.sort_direction.deserialize_json(
+            data["sortDirection"]
+        )
+    if data.get("sortFields") is not None:
+        out["sort_fields"] = data["sortFields"]
+    if data.get("username") is not None:
+        out["username"] = data["username"]
+    if data.get("billingPeriod") is not None:
+        out["billing_period"] = data["billingPeriod"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

@@ -29,4 +29,14 @@ def serialize_json(value: CancelJobRunRequest) -> dict:
 
 def deserialize_json(data: dict) -> CancelJobRunRequest:
     out: CancelJobRunRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("jobRunId") is not None:
+        out["job_run_id"] = data["jobRunId"]
+    else:
+        out["job_run_id"] = ""
+    if data.get("shutdownGracePeriodInSeconds") is not None:
+        out["shutdown_grace_period_in_seconds"] = data["shutdownGracePeriodInSeconds"]
     return out

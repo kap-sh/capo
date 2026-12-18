@@ -44,6 +44,10 @@ def serialize_json(value: UpdateWorkspaceAuthenticationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateWorkspaceAuthenticationRequest:
     out: UpdateWorkspaceAuthenticationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
     if data.get("authenticationProviders") is not None:
         import capo_grafana.types.authentication_providers
 

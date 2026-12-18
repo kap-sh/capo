@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_cloudhsm.types.list_luna_clients_response.ListLunaClientsResponse:
     out: capo_cloudhsm.types.list_luna_clients_response.ListLunaClientsResponse = (
         capo_cloudhsm.types.list_luna_clients_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_cloudhsm.types.list_luna_clients_response.ListLunaClientsResponse:
     out: capo_cloudhsm.types.list_luna_clients_response.ListLunaClientsResponse = (
         capo_cloudhsm.types.list_luna_clients_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -66,7 +66,7 @@ def handle_response(
 ) -> capo_omics.types.update_variant_store_response.UpdateVariantStoreResponse:
     out: capo_omics.types.update_variant_store_response.UpdateVariantStoreResponse = (
         capo_omics.types.update_variant_store_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -77,7 +77,7 @@ async def async_handle_response(
 ) -> capo_omics.types.update_variant_store_response.UpdateVariantStoreResponse:
     out: capo_omics.types.update_variant_store_response.UpdateVariantStoreResponse = (
         capo_omics.types.update_variant_store_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -42,6 +42,11 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> TestConnectionFunctionRequest:
     out: TestConnectionFunctionRequest = {}  # type: ignore[typeddict-item]
+    child_id = el.find("Id")
+    if child_id is not None:
+        out["id"] = str(child_id.text or "")
+    else:
+        out["id"] = ""
     child_stage = el.find("Stage")
     if child_stage is not None:
         import capo_cloudfront.types.function_stage

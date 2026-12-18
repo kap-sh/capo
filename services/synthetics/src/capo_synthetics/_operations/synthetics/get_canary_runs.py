@@ -54,7 +54,7 @@ def handle_response(
 ) -> capo_synthetics.types.get_canary_runs_response.GetCanaryRunsResponse:
     out: capo_synthetics.types.get_canary_runs_response.GetCanaryRunsResponse = (
         capo_synthetics.types.get_canary_runs_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -65,7 +65,7 @@ async def async_handle_response(
 ) -> capo_synthetics.types.get_canary_runs_response.GetCanaryRunsResponse:
     out: capo_synthetics.types.get_canary_runs_response.GetCanaryRunsResponse = (
         capo_synthetics.types.get_canary_runs_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

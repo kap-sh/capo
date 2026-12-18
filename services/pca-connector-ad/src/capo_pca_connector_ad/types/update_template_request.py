@@ -38,6 +38,10 @@ def serialize_json(value: UpdateTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateTemplateRequest:
     out: UpdateTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TemplateArn") is not None:
+        out["template_arn"] = data["TemplateArn"]
+    else:
+        out["template_arn"] = ""
     if data.get("Definition") is not None:
         import capo_pca_connector_ad.types.template_definition
 

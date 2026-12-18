@@ -30,4 +30,16 @@ def serialize_json(value: ListAssociatedAccessPoliciesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAssociatedAccessPoliciesRequest:
     out: ListAssociatedAccessPoliciesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clusterName") is not None:
+        out["cluster_name"] = data["clusterName"]
+    else:
+        out["cluster_name"] = ""
+    if data.get("principalArn") is not None:
+        out["principal_arn"] = data["principalArn"]
+    else:
+        out["principal_arn"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

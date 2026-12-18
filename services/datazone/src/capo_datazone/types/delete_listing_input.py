@@ -24,4 +24,12 @@ def serialize_json(value: DeleteListingInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteListingInput:
     out: DeleteListingInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
     return out

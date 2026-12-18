@@ -29,4 +29,16 @@ def serialize_json(value: ListOrderableInstanceTypesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListOrderableInstanceTypesInput:
     out: ListOrderableInstanceTypesInput = {}  # type: ignore[typeddict-item]
+    if data.get("OutpostGenerationFilter") is not None:
+        import capo_outposts.types.outpost_generation
+
+        out["outpost_generation_filter"] = (
+            capo_outposts.types.outpost_generation.deserialize_json(
+                data["OutpostGenerationFilter"]
+            )
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

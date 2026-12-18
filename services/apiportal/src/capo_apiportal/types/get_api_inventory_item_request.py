@@ -31,4 +31,30 @@ def serialize_json(value: GetApiInventoryItemRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetApiInventoryItemRequest:
     out: GetApiInventoryItemRequest = {}  # type: ignore[typeddict-item]
+    if data.get("method") is not None:
+        import capo_apiportal.types.http_method
+
+        out["method"] = capo_apiportal.types.http_method.deserialize_json(
+            data["method"]
+        )
+    else:
+        import typing
+
+        out["method"] = typing.cast("capo_apiportal.types.http_method.HttpMethod", "")
+    if data.get("host") is not None:
+        out["host"] = data["host"]
+    else:
+        out["host"] = ""
+    if data.get("port") is not None:
+        out["port"] = data["port"]
+    else:
+        out["port"] = 0
+    if data.get("path") is not None:
+        out["path"] = data["path"]
+    else:
+        out["path"] = ""
+    if data.get("resourceArn") is not None:
+        out["resource_arn"] = data["resourceArn"]
+    else:
+        out["resource_arn"] = ""
     return out

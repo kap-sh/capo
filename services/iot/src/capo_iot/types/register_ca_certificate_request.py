@@ -69,6 +69,10 @@ def deserialize_json(data: dict) -> RegisterCACertificateRequest:
         out["ca_certificate"] = ""
     if data.get("verificationCertificate") is not None:
         out["verification_certificate"] = data["verificationCertificate"]
+    if data.get("setAsActive") is not None:
+        out["set_as_active"] = data["setAsActive"]
+    if data.get("allowAutoRegistration") is not None:
+        out["allow_auto_registration"] = data["allowAutoRegistration"]
     if data.get("registrationConfig") is not None:
         import capo_iot.types.registration_config
 

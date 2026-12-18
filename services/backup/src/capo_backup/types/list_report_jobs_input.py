@@ -36,4 +36,24 @@ def serialize_json(value: ListReportJobsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListReportJobsInput:
     out: ListReportJobsInput = {}  # type: ignore[typeddict-item]
+    if data.get("ByReportPlanName") is not None:
+        out["by_report_plan_name"] = data["ByReportPlanName"]
+    if data.get("ByCreationBefore") is not None:
+        import capo_backup.types.timestamp
+
+        out["by_creation_before"] = capo_backup.types.timestamp.deserialize_json(
+            data["ByCreationBefore"]
+        )
+    if data.get("ByCreationAfter") is not None:
+        import capo_backup.types.timestamp
+
+        out["by_creation_after"] = capo_backup.types.timestamp.deserialize_json(
+            data["ByCreationAfter"]
+        )
+    if data.get("ByStatus") is not None:
+        out["by_status"] = data["ByStatus"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

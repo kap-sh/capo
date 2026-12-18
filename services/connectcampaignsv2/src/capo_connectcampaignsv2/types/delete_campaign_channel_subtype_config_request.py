@@ -22,4 +22,12 @@ def serialize_json(value: DeleteCampaignChannelSubtypeConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteCampaignChannelSubtypeConfigRequest:
     out: DeleteCampaignChannelSubtypeConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
+    if data.get("channelSubtype") is not None:
+        out["channel_subtype"] = data["channelSubtype"]
+    else:
+        out["channel_subtype"] = ""
     return out

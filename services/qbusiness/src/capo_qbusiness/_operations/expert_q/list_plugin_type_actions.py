@@ -60,7 +60,7 @@ def handle_response(
     capo_qbusiness.types.list_plugin_type_actions_response.ListPluginTypeActionsResponse
 ):
     out: capo_qbusiness.types.list_plugin_type_actions_response.ListPluginTypeActionsResponse = capo_qbusiness.types.list_plugin_type_actions_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -71,7 +71,7 @@ async def async_handle_response(
     capo_qbusiness.types.list_plugin_type_actions_response.ListPluginTypeActionsResponse
 ):
     out: capo_qbusiness.types.list_plugin_type_actions_response.ListPluginTypeActionsResponse = capo_qbusiness.types.list_plugin_type_actions_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

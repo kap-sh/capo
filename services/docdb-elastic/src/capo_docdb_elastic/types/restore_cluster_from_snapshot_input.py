@@ -67,6 +67,10 @@ def deserialize_json(data: dict) -> RestoreClusterFromSnapshotInput:
         out["cluster_name"] = data["clusterName"]
     else:
         out["cluster_name"] = ""
+    if data.get("snapshotArn") is not None:
+        out["snapshot_arn"] = data["snapshotArn"]
+    else:
+        out["snapshot_arn"] = ""
     if data.get("vpcSecurityGroupIds") is not None:
         import capo_docdb_elastic.types.string_list
 

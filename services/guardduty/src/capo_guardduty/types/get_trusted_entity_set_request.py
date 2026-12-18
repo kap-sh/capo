@@ -24,4 +24,12 @@ def serialize_json(value: GetTrustedEntitySetRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetTrustedEntitySetRequest:
     out: GetTrustedEntitySetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DetectorId") is not None:
+        out["detector_id"] = data["DetectorId"]
+    else:
+        out["detector_id"] = ""
+    if data.get("TrustedEntitySetId") is not None:
+        out["trusted_entity_set_id"] = data["TrustedEntitySetId"]
+    else:
+        out["trusted_entity_set_id"] = ""
     return out

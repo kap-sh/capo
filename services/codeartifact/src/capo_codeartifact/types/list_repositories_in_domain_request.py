@@ -39,4 +39,18 @@ def serialize_json(value: ListRepositoriesInDomainRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRepositoriesInDomainRequest:
     out: ListRepositoriesInDomainRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domain") is not None:
+        out["domain"] = data["domain"]
+    else:
+        out["domain"] = ""
+    if data.get("domainOwner") is not None:
+        out["domain_owner"] = data["domainOwner"]
+    if data.get("administratorAccount") is not None:
+        out["administrator_account"] = data["administratorAccount"]
+    if data.get("repositoryPrefix") is not None:
+        out["repository_prefix"] = data["repositoryPrefix"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

@@ -41,6 +41,10 @@ def serialize_json(value: UpdateResourceSetRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateResourceSetRequest:
     out: UpdateResourceSetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceSetName") is not None:
+        out["resource_set_name"] = data["ResourceSetName"]
+    else:
+        out["resource_set_name"] = ""
     if data.get("resourceSetType") is not None:
         out["resource_set_type"] = data["resourceSetType"]
     if data.get("resources") is not None:

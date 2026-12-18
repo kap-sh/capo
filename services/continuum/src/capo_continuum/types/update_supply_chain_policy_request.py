@@ -31,6 +31,10 @@ def serialize_json(value: UpdateSupplyChainPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSupplyChainPolicyRequest:
     out: UpdateSupplyChainPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("policy") is not None:
         import capo_continuum.types.supply_chain_policy
 

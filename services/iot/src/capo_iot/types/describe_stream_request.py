@@ -21,4 +21,8 @@ def serialize_json(value: DescribeStreamRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeStreamRequest:
     out: DescribeStreamRequest = {}  # type: ignore[typeddict-item]
+    if data.get("streamId") is not None:
+        out["stream_id"] = data["streamId"]
+    else:
+        out["stream_id"] = ""
     return out

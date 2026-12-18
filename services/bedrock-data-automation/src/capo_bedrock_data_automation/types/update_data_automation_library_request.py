@@ -33,6 +33,10 @@ def serialize_json(value: UpdateDataAutomationLibraryRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDataAutomationLibraryRequest:
     out: UpdateDataAutomationLibraryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("libraryArn") is not None:
+        out["library_arn"] = data["libraryArn"]
+    else:
+        out["library_arn"] = ""
     if data.get("libraryDescription") is not None:
         out["library_description"] = data["libraryDescription"]
     if data.get("clientToken") is not None:

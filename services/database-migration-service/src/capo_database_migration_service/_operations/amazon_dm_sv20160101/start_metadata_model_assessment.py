@@ -78,7 +78,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_database_migration_service.types.start_metadata_model_assessment_response.StartMetadataModelAssessmentResponse:
     out: capo_database_migration_service.types.start_metadata_model_assessment_response.StartMetadataModelAssessmentResponse = capo_database_migration_service.types.start_metadata_model_assessment_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -87,7 +87,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_database_migration_service.types.start_metadata_model_assessment_response.StartMetadataModelAssessmentResponse:
     out: capo_database_migration_service.types.start_metadata_model_assessment_response.StartMetadataModelAssessmentResponse = capo_database_migration_service.types.start_metadata_model_assessment_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

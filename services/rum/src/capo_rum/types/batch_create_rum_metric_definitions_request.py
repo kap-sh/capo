@@ -40,6 +40,10 @@ def serialize_json(value: BatchCreateRumMetricDefinitionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchCreateRumMetricDefinitionsRequest:
     out: BatchCreateRumMetricDefinitionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppMonitorName") is not None:
+        out["app_monitor_name"] = data["AppMonitorName"]
+    else:
+        out["app_monitor_name"] = ""
     if data.get("Destination") is not None:
         out["destination"] = data["Destination"]
     else:

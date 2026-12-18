@@ -86,6 +86,10 @@ def deserialize_json(data: dict) -> CreateScheduledAuditRequest:
         )
     else:
         out["target_check_names"] = []
+    if data.get("scheduledAuditName") is not None:
+        out["scheduled_audit_name"] = data["scheduledAuditName"]
+    else:
+        out["scheduled_audit_name"] = ""
     if data.get("tags") is not None:
         import capo_iot.types.tag_list
 

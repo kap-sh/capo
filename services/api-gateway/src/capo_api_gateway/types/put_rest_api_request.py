@@ -38,6 +38,24 @@ def serialize_json(value: PutRestApiRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutRestApiRequest:
     out: PutRestApiRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
+    if data.get("mode") is not None:
+        import capo_api_gateway.types.put_mode
+
+        out["mode"] = capo_api_gateway.types.put_mode.deserialize_json(data["mode"])
+    if data.get("failOnWarnings") is not None:
+        out["fail_on_warnings"] = data["failOnWarnings"]
+    if data.get("parameters") is not None:
+        import capo_api_gateway.types.map_of_string_to_string
+
+        out["parameters"] = (
+            capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+                data["parameters"]
+            )
+        )
     if data.get("body") is not None:
         import capo_api_gateway.types.blob
 

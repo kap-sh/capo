@@ -27,4 +27,9 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> GetAccessPointPolicyRequest:
     out: GetAccessPointPolicyRequest = {}  # type: ignore[typeddict-item]
+    child_name = el.find("Name")
+    if child_name is not None:
+        out["name"] = str(child_name.text or "")
+    else:
+        out["name"] = ""
     return out

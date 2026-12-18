@@ -36,4 +36,12 @@ def deserialize_json(data: dict) -> GetInvocationStepRequest:
         out["invocation_identifier"] = data["invocationIdentifier"]
     else:
         out["invocation_identifier"] = ""
+    if data.get("invocationStepId") is not None:
+        out["invocation_step_id"] = data["invocationStepId"]
+    else:
+        out["invocation_step_id"] = ""
+    if data.get("sessionIdentifier") is not None:
+        out["session_identifier"] = data["sessionIdentifier"]
+    else:
+        out["session_identifier"] = ""
     return out

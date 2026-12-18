@@ -23,4 +23,8 @@ def serialize_json(value: GetBatchEvaluationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetBatchEvaluationRequest:
     out: GetBatchEvaluationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("batchEvaluationId") is not None:
+        out["batch_evaluation_id"] = data["batchEvaluationId"]
+    else:
+        out["batch_evaluation_id"] = ""
     return out

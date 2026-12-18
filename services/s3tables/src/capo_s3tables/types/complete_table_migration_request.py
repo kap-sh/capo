@@ -21,4 +21,8 @@ def serialize_json(value: CompleteTableMigrationRequest) -> dict:
 
 def deserialize_json(data: dict) -> CompleteTableMigrationRequest:
     out: CompleteTableMigrationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableARN") is not None:
+        out["table_arn"] = data["tableARN"]
+    else:
+        out["table_arn"] = ""
     return out

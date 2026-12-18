@@ -30,4 +30,18 @@ def serialize_json(value: DeleteAttachmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteAttachmentRequest:
     out: DeleteAttachmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("conversationId") is not None:
+        out["conversation_id"] = data["conversationId"]
+    else:
+        out["conversation_id"] = ""
+    if data.get("attachmentId") is not None:
+        out["attachment_id"] = data["attachmentId"]
+    else:
+        out["attachment_id"] = ""
+    if data.get("userId") is not None:
+        out["user_id"] = data["userId"]
     return out

@@ -92,6 +92,10 @@ def deserialize_json(data: dict) -> StartUpdateSignalMapRequest:
         )
     if data.get("forceRediscovery") is not None:
         out["force_rediscovery"] = data["forceRediscovery"]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     return out

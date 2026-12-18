@@ -21,4 +21,8 @@ def serialize_json(value: DeleteAppInstanceUserRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteAppInstanceUserRequest:
     out: DeleteAppInstanceUserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppInstanceUserArn") is not None:
+        out["app_instance_user_arn"] = data["AppInstanceUserArn"]
+    else:
+        out["app_instance_user_arn"] = ""
     return out

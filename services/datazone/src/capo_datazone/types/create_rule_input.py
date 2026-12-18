@@ -61,6 +61,10 @@ def serialize_json(value: CreateRuleInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateRuleInput:
     out: CreateRuleInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     else:

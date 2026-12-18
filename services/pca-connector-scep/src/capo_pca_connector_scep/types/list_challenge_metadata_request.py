@@ -27,4 +27,12 @@ def serialize_json(value: ListChallengeMetadataRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListChallengeMetadataRequest:
     out: ListChallengeMetadataRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("ConnectorArn") is not None:
+        out["connector_arn"] = data["ConnectorArn"]
+    else:
+        out["connector_arn"] = ""
     return out

@@ -35,4 +35,16 @@ def serialize_json(value: GetDurableExecutionHistoryRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDurableExecutionHistoryRequest:
     out: GetDurableExecutionHistoryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DurableExecutionArn") is not None:
+        out["durable_execution_arn"] = data["DurableExecutionArn"]
+    else:
+        out["durable_execution_arn"] = ""
+    if data.get("IncludeExecutionData") is not None:
+        out["include_execution_data"] = data["IncludeExecutionData"]
+    if data.get("MaxItems") is not None:
+        out["max_items"] = data["MaxItems"]
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("ReverseOrder") is not None:
+        out["reverse_order"] = data["ReverseOrder"]
     return out

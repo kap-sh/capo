@@ -34,6 +34,11 @@ def serialize_xml(value: PutBucketPolicyRequest, parent: Element, tag: str) -> N
 
 def deserialize_xml(el: Element) -> PutBucketPolicyRequest:
     out: PutBucketPolicyRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     child_policy = el.find("Policy")
     if child_policy is not None:
         out["policy"] = str(child_policy.text or "")

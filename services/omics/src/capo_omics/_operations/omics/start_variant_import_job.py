@@ -69,7 +69,7 @@ def handle_response(
 ) -> capo_omics.types.start_variant_import_response.StartVariantImportResponse:
     out: capo_omics.types.start_variant_import_response.StartVariantImportResponse = (
         capo_omics.types.start_variant_import_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -80,7 +80,7 @@ async def async_handle_response(
 ) -> capo_omics.types.start_variant_import_response.StartVariantImportResponse:
     out: capo_omics.types.start_variant_import_response.StartVariantImportResponse = (
         capo_omics.types.start_variant_import_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

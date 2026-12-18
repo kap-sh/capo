@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_mailmanager.types.get_archive_response.GetArchiveResponse:
     out: capo_mailmanager.types.get_archive_response.GetArchiveResponse = (
         capo_mailmanager.types.get_archive_response.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_mailmanager.types.get_archive_response.GetArchiveResponse:
     out: capo_mailmanager.types.get_archive_response.GetArchiveResponse = (
         capo_mailmanager.types.get_archive_response.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

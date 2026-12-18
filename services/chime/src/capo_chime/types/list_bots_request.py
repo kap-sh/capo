@@ -27,4 +27,12 @@ def serialize_json(value: ListBotsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListBotsRequest:
     out: ListBotsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

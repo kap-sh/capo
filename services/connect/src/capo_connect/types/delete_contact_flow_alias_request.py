@@ -27,4 +27,16 @@ def serialize_json(value: DeleteContactFlowAliasRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteContactFlowAliasRequest:
     out: DeleteContactFlowAliasRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("ContactFlowId") is not None:
+        out["contact_flow_id"] = data["ContactFlowId"]
+    else:
+        out["contact_flow_id"] = ""
+    if data.get("AliasId") is not None:
+        out["alias_id"] = data["AliasId"]
+    else:
+        out["alias_id"] = ""
     return out

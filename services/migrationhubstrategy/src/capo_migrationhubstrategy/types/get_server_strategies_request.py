@@ -21,4 +21,8 @@ def serialize_json(value: GetServerStrategiesRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetServerStrategiesRequest:
     out: GetServerStrategiesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("serverId") is not None:
+        out["server_id"] = data["serverId"]
+    else:
+        out["server_id"] = ""
     return out

@@ -28,4 +28,16 @@ def serialize_json(value: ListSupplyChainPoliciesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSupplyChainPoliciesRequest:
     out: ListSupplyChainPoliciesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("policyType") is not None:
+        import capo_continuum.types.supply_chain_policy_type
+
+        out["policy_type"] = (
+            capo_continuum.types.supply_chain_policy_type.deserialize_json(
+                data["policyType"]
+            )
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

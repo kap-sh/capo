@@ -25,6 +25,10 @@ def serialize_json(value: AttachPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> AttachPolicyRequest:
     out: AttachPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("policyName") is not None:
+        out["policy_name"] = data["policyName"]
+    else:
+        out["policy_name"] = ""
     if data.get("target") is not None:
         out["target"] = data["target"]
     else:

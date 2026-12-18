@@ -77,7 +77,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_kafka.types.list_assessment_findings_response.ListAssessmentFindingsResponse:
     out: capo_kafka.types.list_assessment_findings_response.ListAssessmentFindingsResponse = capo_kafka.types.list_assessment_findings_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -86,7 +86,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kafka.types.list_assessment_findings_response.ListAssessmentFindingsResponse:
     out: capo_kafka.types.list_assessment_findings_response.ListAssessmentFindingsResponse = capo_kafka.types.list_assessment_findings_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

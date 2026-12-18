@@ -59,7 +59,7 @@ def handle_response(
     capo_glue.types.batch_delete_table_version_response.BatchDeleteTableVersionResponse
 ):
     out: capo_glue.types.batch_delete_table_version_response.BatchDeleteTableVersionResponse = capo_glue.types.batch_delete_table_version_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -70,7 +70,7 @@ async def async_handle_response(
     capo_glue.types.batch_delete_table_version_response.BatchDeleteTableVersionResponse
 ):
     out: capo_glue.types.batch_delete_table_version_response.BatchDeleteTableVersionResponse = capo_glue.types.batch_delete_table_version_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

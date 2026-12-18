@@ -72,7 +72,7 @@ def handle_response(
 ) -> capo_wellarchitected.types.create_lens_share_output.CreateLensShareOutput:
     out: capo_wellarchitected.types.create_lens_share_output.CreateLensShareOutput = (
         capo_wellarchitected.types.create_lens_share_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -83,7 +83,7 @@ async def async_handle_response(
 ) -> capo_wellarchitected.types.create_lens_share_output.CreateLensShareOutput:
     out: capo_wellarchitected.types.create_lens_share_output.CreateLensShareOutput = (
         capo_wellarchitected.types.create_lens_share_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

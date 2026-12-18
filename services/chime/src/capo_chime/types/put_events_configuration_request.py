@@ -36,6 +36,14 @@ def serialize_json(value: PutEventsConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutEventsConfigurationRequest:
     out: PutEventsConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
+    if data.get("BotId") is not None:
+        out["bot_id"] = data["BotId"]
+    else:
+        out["bot_id"] = ""
     if data.get("OutboundEventsHTTPSEndpoint") is not None:
         out["outbound_events_https_endpoint"] = data["OutboundEventsHTTPSEndpoint"]
     if data.get("LambdaFunctionArn") is not None:

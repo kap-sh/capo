@@ -31,4 +31,31 @@ def serialize_json(value: GetSchemaVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSchemaVersionRequest:
     out: GetSchemaVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Type") is not None:
+        import capo_iot_managed_integrations.types.schema_version_type
+
+        out["type"] = (
+            capo_iot_managed_integrations.types.schema_version_type.deserialize_json(
+                data["Type"]
+            )
+        )
+    else:
+        import typing
+
+        out["type"] = typing.cast(
+            "capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType",
+            "",
+        )
+    if data.get("SchemaVersionedId") is not None:
+        out["schema_versioned_id"] = data["SchemaVersionedId"]
+    else:
+        out["schema_versioned_id"] = ""
+    if data.get("Format") is not None:
+        import capo_iot_managed_integrations.types.schema_version_format
+
+        out["format"] = (
+            capo_iot_managed_integrations.types.schema_version_format.deserialize_json(
+                data["Format"]
+            )
+        )
     return out

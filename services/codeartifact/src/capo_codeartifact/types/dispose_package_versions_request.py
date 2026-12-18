@@ -70,6 +70,34 @@ def serialize_json(value: DisposePackageVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisposePackageVersionsRequest:
     out: DisposePackageVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domain") is not None:
+        out["domain"] = data["domain"]
+    else:
+        out["domain"] = ""
+    if data.get("domainOwner") is not None:
+        out["domain_owner"] = data["domainOwner"]
+    if data.get("repository") is not None:
+        out["repository"] = data["repository"]
+    else:
+        out["repository"] = ""
+    if data.get("format") is not None:
+        import capo_codeartifact.types.package_format
+
+        out["format"] = capo_codeartifact.types.package_format.deserialize_json(
+            data["format"]
+        )
+    else:
+        import typing
+
+        out["format"] = typing.cast(
+            "capo_codeartifact.types.package_format.PackageFormat", ""
+        )
+    if data.get("namespace") is not None:
+        out["namespace"] = data["namespace"]
+    if data.get("package") is not None:
+        out["package"] = data["package"]
+    else:
+        out["package"] = ""
     if data.get("versions") is not None:
         import capo_codeartifact.types.package_version_list
 

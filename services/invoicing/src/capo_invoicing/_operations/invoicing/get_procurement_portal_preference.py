@@ -71,7 +71,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_invoicing.types.get_procurement_portal_preference_response.GetProcurementPortalPreferenceResponse:
     out: capo_invoicing.types.get_procurement_portal_preference_response.GetProcurementPortalPreferenceResponse = capo_invoicing.types.get_procurement_portal_preference_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -80,7 +80,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_invoicing.types.get_procurement_portal_preference_response.GetProcurementPortalPreferenceResponse:
     out: capo_invoicing.types.get_procurement_portal_preference_response.GetProcurementPortalPreferenceResponse = capo_invoicing.types.get_procurement_portal_preference_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

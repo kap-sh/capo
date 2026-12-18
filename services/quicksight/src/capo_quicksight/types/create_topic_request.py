@@ -62,6 +62,10 @@ def serialize_json(value: CreateTopicRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateTopicRequest:
     out: CreateTopicRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
     if data.get("TopicId") is not None:
         out["topic_id"] = data["TopicId"]
     else:

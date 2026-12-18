@@ -71,7 +71,7 @@ def handle_response(
     capo_billingconductor.types.disassociate_accounts_output.DisassociateAccountsOutput
 ):
     out: capo_billingconductor.types.disassociate_accounts_output.DisassociateAccountsOutput = capo_billingconductor.types.disassociate_accounts_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -82,7 +82,7 @@ async def async_handle_response(
     capo_billingconductor.types.disassociate_accounts_output.DisassociateAccountsOutput
 ):
     out: capo_billingconductor.types.disassociate_accounts_output.DisassociateAccountsOutput = capo_billingconductor.types.disassociate_accounts_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -30,4 +30,16 @@ def serialize_json(value: GetDurableExecutionStateRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDurableExecutionStateRequest:
     out: GetDurableExecutionStateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DurableExecutionArn") is not None:
+        out["durable_execution_arn"] = data["DurableExecutionArn"]
+    else:
+        out["durable_execution_arn"] = ""
+    if data.get("CheckpointToken") is not None:
+        out["checkpoint_token"] = data["CheckpointToken"]
+    else:
+        out["checkpoint_token"] = ""
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("MaxItems") is not None:
+        out["max_items"] = data["MaxItems"]
     return out

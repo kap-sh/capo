@@ -79,7 +79,7 @@ def handle_response(
 ) -> capo_kafka.types.describe_replicator_response.DescribeReplicatorResponse:
     out: capo_kafka.types.describe_replicator_response.DescribeReplicatorResponse = (
         capo_kafka.types.describe_replicator_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -90,7 +90,7 @@ async def async_handle_response(
 ) -> capo_kafka.types.describe_replicator_response.DescribeReplicatorResponse:
     out: capo_kafka.types.describe_replicator_response.DescribeReplicatorResponse = (
         capo_kafka.types.describe_replicator_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

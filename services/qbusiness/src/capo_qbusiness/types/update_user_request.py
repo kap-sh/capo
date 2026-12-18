@@ -41,6 +41,14 @@ def serialize_json(value: UpdateUserRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateUserRequest:
     out: UpdateUserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("userId") is not None:
+        out["user_id"] = data["userId"]
+    else:
+        out["user_id"] = ""
     if data.get("userAliasesToUpdate") is not None:
         import capo_qbusiness.types.user_aliases
 

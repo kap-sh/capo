@@ -44,6 +44,14 @@ def deserialize_json(data: dict) -> UpdateAgentContextRequest:
     out: UpdateAgentContextRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("profileArn") is not None:
+        out["profile_arn"] = data["profileArn"]
+    else:
+        out["profile_arn"] = ""
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("title") is not None:
         out["title"] = data["title"]
     if data.get("content") is not None:

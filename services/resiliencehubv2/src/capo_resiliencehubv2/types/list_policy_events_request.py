@@ -35,4 +35,36 @@ def serialize_json(value: ListPolicyEventsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListPolicyEventsRequest:
     out: ListPolicyEventsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("policyArn") is not None:
+        out["policy_arn"] = data["policyArn"]
+    else:
+        out["policy_arn"] = ""
+    if data.get("eventTypes") is not None:
+        import capo_resiliencehubv2.types.policy_event_type_list
+
+        out["event_types"] = (
+            capo_resiliencehubv2.types.policy_event_type_list.deserialize_json(
+                data["eventTypes"]
+            )
+        )
+    if data.get("startTime") is not None:
+        import capo_resiliencehubv2.types._prelude.timestamp
+
+        out["start_time"] = (
+            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+                data["startTime"]
+            )
+        )
+    if data.get("endTime") is not None:
+        import capo_resiliencehubv2.types._prelude.timestamp
+
+        out["end_time"] = (
+            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+                data["endTime"]
+            )
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

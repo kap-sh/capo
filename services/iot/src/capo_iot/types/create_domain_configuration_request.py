@@ -128,6 +128,10 @@ def serialize_json(value: CreateDomainConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateDomainConfigurationRequest:
     out: CreateDomainConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainConfigurationName") is not None:
+        out["domain_configuration_name"] = data["domainConfigurationName"]
+    else:
+        out["domain_configuration_name"] = ""
     if data.get("domainName") is not None:
         out["domain_name"] = data["domainName"]
     if data.get("serverCertificateArns") is not None:

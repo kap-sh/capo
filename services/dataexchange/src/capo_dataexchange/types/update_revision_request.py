@@ -36,8 +36,16 @@ def deserialize_json(data: dict) -> UpdateRevisionRequest:
     out: UpdateRevisionRequest = {}  # type: ignore[typeddict-item]
     if data.get("Comment") is not None:
         out["comment"] = data["Comment"]
+    if data.get("DataSetId") is not None:
+        out["data_set_id"] = data["DataSetId"]
+    else:
+        out["data_set_id"] = ""
     if data.get("Finalized") is not None:
         out["finalized"] = data["Finalized"]
     else:
         out["finalized"] = False
+    if data.get("RevisionId") is not None:
+        out["revision_id"] = data["RevisionId"]
+    else:
+        out["revision_id"] = ""
     return out

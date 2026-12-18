@@ -21,4 +21,14 @@ def serialize_json(value: GetBlacklistReportsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetBlacklistReportsRequest:
     out: GetBlacklistReportsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("BlacklistItemNames") is not None:
+        import capo_sesv2.types.blacklist_item_names
+
+        out["blacklist_item_names"] = (
+            capo_sesv2.types.blacklist_item_names.deserialize_json(
+                data["BlacklistItemNames"]
+            )
+        )
+    else:
+        out["blacklist_item_names"] = []
     return out

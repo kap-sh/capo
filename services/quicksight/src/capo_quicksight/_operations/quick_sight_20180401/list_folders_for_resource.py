@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.list_folders_for_resource_response.ListFoldersForResourceResponse:
     out: capo_quicksight.types.list_folders_for_resource_response.ListFoldersForResourceResponse = capo_quicksight.types.list_folders_for_resource_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     out["status"] = response.status
     return out
@@ -82,7 +82,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.list_folders_for_resource_response.ListFoldersForResourceResponse:
     out: capo_quicksight.types.list_folders_for_resource_response.ListFoldersForResourceResponse = capo_quicksight.types.list_folders_for_resource_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     out["status"] = response.status
     return out

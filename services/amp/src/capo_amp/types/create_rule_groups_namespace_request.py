@@ -45,6 +45,10 @@ def serialize_json(value: CreateRuleGroupsNamespaceRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateRuleGroupsNamespaceRequest:
     out: CreateRuleGroupsNamespaceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     else:

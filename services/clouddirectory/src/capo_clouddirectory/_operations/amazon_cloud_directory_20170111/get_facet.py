@@ -77,7 +77,7 @@ def handle_response(
 ) -> capo_clouddirectory.types.get_facet_response.GetFacetResponse:
     out: capo_clouddirectory.types.get_facet_response.GetFacetResponse = (
         capo_clouddirectory.types.get_facet_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -88,7 +88,7 @@ async def async_handle_response(
 ) -> capo_clouddirectory.types.get_facet_response.GetFacetResponse:
     out: capo_clouddirectory.types.get_facet_response.GetFacetResponse = (
         capo_clouddirectory.types.get_facet_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

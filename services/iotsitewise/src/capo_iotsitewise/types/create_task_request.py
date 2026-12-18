@@ -50,6 +50,10 @@ def serialize_json(value: CreateTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateTaskRequest:
     out: CreateTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
     if data.get("taskName") is not None:
         out["task_name"] = data["taskName"]
     else:

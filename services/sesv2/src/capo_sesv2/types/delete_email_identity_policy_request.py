@@ -24,4 +24,12 @@ def serialize_json(value: DeleteEmailIdentityPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteEmailIdentityPolicyRequest:
     out: DeleteEmailIdentityPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("EmailIdentity") is not None:
+        out["email_identity"] = data["EmailIdentity"]
+    else:
+        out["email_identity"] = ""
+    if data.get("PolicyName") is not None:
+        out["policy_name"] = data["PolicyName"]
+    else:
+        out["policy_name"] = ""
     return out

@@ -35,6 +35,10 @@ def serialize_json(value: BatchPutPolicyAssignmentByPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchPutPolicyAssignmentByPolicyRequest:
     out: BatchPutPolicyAssignmentByPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
     if data.get("PolicyArn") is not None:
         out["policy_arn"] = data["PolicyArn"]
     else:

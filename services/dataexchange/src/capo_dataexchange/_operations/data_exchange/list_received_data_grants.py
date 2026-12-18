@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_dataexchange.types.list_received_data_grants_response.ListReceivedDataGrantsResponse:
     out: capo_dataexchange.types.list_received_data_grants_response.ListReceivedDataGrantsResponse = capo_dataexchange.types.list_received_data_grants_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_dataexchange.types.list_received_data_grants_response.ListReceivedDataGrantsResponse:
     out: capo_dataexchange.types.list_received_data_grants_response.ListReceivedDataGrantsResponse = capo_dataexchange.types.list_received_data_grants_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

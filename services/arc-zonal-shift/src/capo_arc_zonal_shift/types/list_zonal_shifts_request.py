@@ -33,4 +33,16 @@ def serialize_json(value: ListZonalShiftsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListZonalShiftsRequest:
     out: ListZonalShiftsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("status") is not None:
+        import capo_arc_zonal_shift.types.zonal_shift_status
+
+        out["status"] = capo_arc_zonal_shift.types.zonal_shift_status.deserialize_json(
+            data["status"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("resourceIdentifier") is not None:
+        out["resource_identifier"] = data["resourceIdentifier"]
     return out

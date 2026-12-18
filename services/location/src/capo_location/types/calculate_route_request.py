@@ -121,6 +121,10 @@ def serialize_json(value: CalculateRouteRequest) -> dict:
 
 def deserialize_json(data: dict) -> CalculateRouteRequest:
     out: CalculateRouteRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CalculatorName") is not None:
+        out["calculator_name"] = data["CalculatorName"]
+    else:
+        out["calculator_name"] = ""
     if data.get("DeparturePosition") is not None:
         import capo_location.types.position
 
@@ -183,6 +187,8 @@ def deserialize_json(data: dict) -> CalculateRouteRequest:
         )
     if data.get("OptimizeFor") is not None:
         out["optimize_for"] = data["OptimizeFor"]
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     return out
 
 

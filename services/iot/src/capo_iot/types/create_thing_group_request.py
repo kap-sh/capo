@@ -45,6 +45,10 @@ def serialize_json(value: CreateThingGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateThingGroupRequest:
     out: CreateThingGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("thingGroupName") is not None:
+        out["thing_group_name"] = data["thingGroupName"]
+    else:
+        out["thing_group_name"] = ""
     if data.get("parentGroupName") is not None:
         out["parent_group_name"] = data["parentGroupName"]
     if data.get("thingGroupProperties") is not None:

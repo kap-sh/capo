@@ -79,7 +79,7 @@ def handle_response(
 ) -> capo_timestream_query.types.query_response.QueryResponse:
     out: capo_timestream_query.types.query_response.QueryResponse = (
         capo_timestream_query.types.query_response.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -90,7 +90,7 @@ async def async_handle_response(
 ) -> capo_timestream_query.types.query_response.QueryResponse:
     out: capo_timestream_query.types.query_response.QueryResponse = (
         capo_timestream_query.types.query_response.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

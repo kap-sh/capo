@@ -47,7 +47,7 @@ def handle_response(
 ) -> capo_cloudwatch.types.get_metric_data_output.GetMetricDataOutput:
     out: capo_cloudwatch.types.get_metric_data_output.GetMetricDataOutput = (
         capo_cloudwatch.types.get_metric_data_output.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -58,7 +58,7 @@ async def async_handle_response(
 ) -> capo_cloudwatch.types.get_metric_data_output.GetMetricDataOutput:
     out: capo_cloudwatch.types.get_metric_data_output.GetMetricDataOutput = (
         capo_cloudwatch.types.get_metric_data_output.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

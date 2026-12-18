@@ -29,4 +29,36 @@ def serialize_json(value: GetSpritesRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSpritesRequest:
     out: GetSpritesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FileName") is not None:
+        out["file_name"] = data["FileName"]
+    else:
+        out["file_name"] = ""
+    if data.get("Style") is not None:
+        import capo_geo_maps.types.map_style
+
+        out["style"] = capo_geo_maps.types.map_style.deserialize_json(data["Style"])
+    else:
+        import typing
+
+        out["style"] = typing.cast("capo_geo_maps.types.map_style.MapStyle", "")
+    if data.get("ColorScheme") is not None:
+        import capo_geo_maps.types.color_scheme
+
+        out["color_scheme"] = capo_geo_maps.types.color_scheme.deserialize_json(
+            data["ColorScheme"]
+        )
+    else:
+        import typing
+
+        out["color_scheme"] = typing.cast(
+            "capo_geo_maps.types.color_scheme.ColorScheme", ""
+        )
+    if data.get("Variant") is not None:
+        import capo_geo_maps.types.variant
+
+        out["variant"] = capo_geo_maps.types.variant.deserialize_json(data["Variant"])
+    else:
+        import typing
+
+        out["variant"] = typing.cast("capo_geo_maps.types.variant.Variant", "")
     return out

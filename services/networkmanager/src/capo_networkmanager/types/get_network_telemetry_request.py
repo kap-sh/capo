@@ -52,4 +52,24 @@ def serialize_json(value: GetNetworkTelemetryRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetNetworkTelemetryRequest:
     out: GetNetworkTelemetryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GlobalNetworkId") is not None:
+        out["global_network_id"] = data["GlobalNetworkId"]
+    else:
+        out["global_network_id"] = ""
+    if data.get("CoreNetworkId") is not None:
+        out["core_network_id"] = data["CoreNetworkId"]
+    if data.get("RegisteredGatewayArn") is not None:
+        out["registered_gateway_arn"] = data["RegisteredGatewayArn"]
+    if data.get("AwsRegion") is not None:
+        out["aws_region"] = data["AwsRegion"]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    if data.get("ResourceType") is not None:
+        out["resource_type"] = data["ResourceType"]
+    if data.get("ResourceArn") is not None:
+        out["resource_arn"] = data["ResourceArn"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

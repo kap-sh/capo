@@ -207,6 +207,10 @@ def deserialize_json(data: dict) -> UpdateMicrovmImageRequest:
         )
     if data.get("kmsKeyIdentifier") is not None:
         out["kms_key_identifier"] = data["kmsKeyIdentifier"]
+    if data.get("imageIdentifier") is not None:
+        out["image_identifier"] = data["imageIdentifier"]
+    else:
+        out["image_identifier"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     return out

@@ -21,4 +21,8 @@ def serialize_json(value: DeleteConfigurationBundleRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteConfigurationBundleRequest:
     out: DeleteConfigurationBundleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("bundleId") is not None:
+        out["bundle_id"] = data["bundleId"]
+    else:
+        out["bundle_id"] = ""
     return out

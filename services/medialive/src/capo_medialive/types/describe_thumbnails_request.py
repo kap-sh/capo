@@ -25,4 +25,12 @@ def serialize_json(value: DescribeThumbnailsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeThumbnailsRequest:
     out: DescribeThumbnailsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelId") is not None:
+        out["channel_id"] = data["ChannelId"]
+    else:
+        out["channel_id"] = ""
+    if data.get("PipelineId") is not None:
+        out["pipeline_id"] = data["PipelineId"]
+    if data.get("ThumbnailType") is not None:
+        out["thumbnail_type"] = data["ThumbnailType"]
     return out

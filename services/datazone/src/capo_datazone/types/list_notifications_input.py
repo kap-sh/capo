@@ -44,4 +44,52 @@ def serialize_json(value: ListNotificationsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListNotificationsInput:
     out: ListNotificationsInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("type") is not None:
+        import capo_datazone.types.notification_type
+
+        out["type"] = capo_datazone.types.notification_type.deserialize_json(
+            data["type"]
+        )
+    else:
+        import typing
+
+        out["type"] = typing.cast(
+            "capo_datazone.types.notification_type.NotificationType", ""
+        )
+    if data.get("afterTimestamp") is not None:
+        import capo_datazone.types._prelude.timestamp
+
+        out["after_timestamp"] = (
+            capo_datazone.types._prelude.timestamp.deserialize_json(
+                data["afterTimestamp"]
+            )
+        )
+    if data.get("beforeTimestamp") is not None:
+        import capo_datazone.types._prelude.timestamp
+
+        out["before_timestamp"] = (
+            capo_datazone.types._prelude.timestamp.deserialize_json(
+                data["beforeTimestamp"]
+            )
+        )
+    if data.get("subjects") is not None:
+        import capo_datazone.types.notification_subjects
+
+        out["subjects"] = capo_datazone.types.notification_subjects.deserialize_json(
+            data["subjects"]
+        )
+    if data.get("taskStatus") is not None:
+        import capo_datazone.types.task_status
+
+        out["task_status"] = capo_datazone.types.task_status.deserialize_json(
+            data["taskStatus"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

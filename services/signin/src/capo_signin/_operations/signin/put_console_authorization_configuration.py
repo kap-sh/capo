@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_signin.types.put_console_authorization_configuration_output.PutConsoleAuthorizationConfigurationOutput:
     out: capo_signin.types.put_console_authorization_configuration_output.PutConsoleAuthorizationConfigurationOutput = capo_signin.types.put_console_authorization_configuration_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_signin.types.put_console_authorization_configuration_output.PutConsoleAuthorizationConfigurationOutput:
     out: capo_signin.types.put_console_authorization_configuration_output.PutConsoleAuthorizationConfigurationOutput = capo_signin.types.put_console_authorization_configuration_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

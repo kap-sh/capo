@@ -48,7 +48,7 @@ def handle_response(
 ) -> capo_groundstation.types.list_antennas_response.ListAntennasResponse:
     out: capo_groundstation.types.list_antennas_response.ListAntennasResponse = (
         capo_groundstation.types.list_antennas_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -59,7 +59,7 @@ async def async_handle_response(
 ) -> capo_groundstation.types.list_antennas_response.ListAntennasResponse:
     out: capo_groundstation.types.list_antennas_response.ListAntennasResponse = (
         capo_groundstation.types.list_antennas_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

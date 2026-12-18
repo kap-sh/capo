@@ -36,4 +36,6 @@ def deserialize_json(data: dict) -> Resources:
         out["items"] = capo_api_gateway.types.list_of_resource.deserialize_json(
             data["item"]
         )
+    if data.get("position") is not None:
+        out["position"] = data["position"]
     return out

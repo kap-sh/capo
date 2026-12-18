@@ -37,4 +37,25 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ListResourceRecordSetsRequest:
     out: ListResourceRecordSetsRequest = {}  # type: ignore[typeddict-item]
+    child_hosted_zone_id = el.find("HostedZoneId")
+    if child_hosted_zone_id is not None:
+        out["hosted_zone_id"] = str(child_hosted_zone_id.text or "")
+    else:
+        out["hosted_zone_id"] = ""
+    child_start_record_name = el.find("StartRecordName")
+    if child_start_record_name is not None:
+        out["start_record_name"] = str(child_start_record_name.text or "")
+    child_start_record_type = el.find("StartRecordType")
+    if child_start_record_type is not None:
+        import capo_route_53.types.rr_type
+
+        out["start_record_type"] = capo_route_53.types.rr_type.deserialize_xml(
+            child_start_record_type
+        )
+    child_start_record_identifier = el.find("StartRecordIdentifier")
+    if child_start_record_identifier is not None:
+        out["start_record_identifier"] = str(child_start_record_identifier.text or "")
+    child_max_items = el.find("MaxItems")
+    if child_max_items is not None:
+        out["max_items"] = int(child_max_items.text or "")
     return out

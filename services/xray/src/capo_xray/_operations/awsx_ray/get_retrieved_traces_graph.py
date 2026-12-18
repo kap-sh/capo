@@ -52,7 +52,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_xray.types.get_retrieved_traces_graph_result.GetRetrievedTracesGraphResult:
     out: capo_xray.types.get_retrieved_traces_graph_result.GetRetrievedTracesGraphResult = capo_xray.types.get_retrieved_traces_graph_result.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -61,7 +61,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_xray.types.get_retrieved_traces_graph_result.GetRetrievedTracesGraphResult:
     out: capo_xray.types.get_retrieved_traces_graph_result.GetRetrievedTracesGraphResult = capo_xray.types.get_retrieved_traces_graph_result.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

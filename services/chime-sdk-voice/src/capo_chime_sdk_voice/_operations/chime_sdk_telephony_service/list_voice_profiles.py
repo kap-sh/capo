@@ -71,7 +71,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_chime_sdk_voice.types.list_voice_profiles_response.ListVoiceProfilesResponse:
     out: capo_chime_sdk_voice.types.list_voice_profiles_response.ListVoiceProfilesResponse = capo_chime_sdk_voice.types.list_voice_profiles_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -80,7 +80,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_chime_sdk_voice.types.list_voice_profiles_response.ListVoiceProfilesResponse:
     out: capo_chime_sdk_voice.types.list_voice_profiles_response.ListVoiceProfilesResponse = capo_chime_sdk_voice.types.list_voice_profiles_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

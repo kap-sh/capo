@@ -60,7 +60,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workspaces_thin_client.types.list_software_sets_response.ListSoftwareSetsResponse:
     out: capo_workspaces_thin_client.types.list_software_sets_response.ListSoftwareSetsResponse = capo_workspaces_thin_client.types.list_software_sets_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -69,7 +69,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workspaces_thin_client.types.list_software_sets_response.ListSoftwareSetsResponse:
     out: capo_workspaces_thin_client.types.list_software_sets_response.ListSoftwareSetsResponse = capo_workspaces_thin_client.types.list_software_sets_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

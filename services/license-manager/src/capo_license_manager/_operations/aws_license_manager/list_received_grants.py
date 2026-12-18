@@ -75,7 +75,7 @@ def handle_response(
     capo_license_manager.types.list_received_grants_response.ListReceivedGrantsResponse
 ):
     out: capo_license_manager.types.list_received_grants_response.ListReceivedGrantsResponse = capo_license_manager.types.list_received_grants_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -86,7 +86,7 @@ async def async_handle_response(
     capo_license_manager.types.list_received_grants_response.ListReceivedGrantsResponse
 ):
     out: capo_license_manager.types.list_received_grants_response.ListReceivedGrantsResponse = capo_license_manager.types.list_received_grants_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

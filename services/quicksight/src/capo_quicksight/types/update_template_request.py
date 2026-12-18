@@ -77,6 +77,14 @@ def serialize_json(value: UpdateTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateTemplateRequest:
     out: UpdateTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("TemplateId") is not None:
+        out["template_id"] = data["TemplateId"]
+    else:
+        out["template_id"] = ""
     if data.get("SourceEntity") is not None:
         import capo_quicksight.types.template_source_entity
 

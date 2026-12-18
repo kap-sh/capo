@@ -54,6 +54,24 @@ def serialize_json(value: PutGatewayResponseRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutGatewayResponseRequest:
     out: PutGatewayResponseRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
+    if data.get("responseType") is not None:
+        import capo_api_gateway.types.gateway_response_type
+
+        out["response_type"] = (
+            capo_api_gateway.types.gateway_response_type.deserialize_json(
+                data["responseType"]
+            )
+        )
+    else:
+        import typing
+
+        out["response_type"] = typing.cast(
+            "capo_api_gateway.types.gateway_response_type.GatewayResponseType", ""
+        )
     if data.get("statusCode") is not None:
         out["status_code"] = data["statusCode"]
     if data.get("responseParameters") is not None:

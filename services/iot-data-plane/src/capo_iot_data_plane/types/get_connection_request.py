@@ -26,4 +26,10 @@ def serialize_json(value: GetConnectionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetConnectionRequest:
     out: GetConnectionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clientId") is not None:
+        out["client_id"] = data["clientId"]
+    else:
+        out["client_id"] = ""
+    if data.get("includeSocketInformation") is not None:
+        out["include_socket_information"] = data["includeSocketInformation"]
     return out

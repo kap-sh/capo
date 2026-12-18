@@ -24,4 +24,12 @@ def serialize_json(value: AssociateAttributeGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateAttributeGroupRequest:
     out: AssociateAttributeGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("application") is not None:
+        out["application"] = data["application"]
+    else:
+        out["application"] = ""
+    if data.get("attributeGroup") is not None:
+        out["attribute_group"] = data["attributeGroup"]
+    else:
+        out["attribute_group"] = ""
     return out

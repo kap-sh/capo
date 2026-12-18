@@ -21,4 +21,8 @@ def serialize_json(value: DescribeIpRestrictionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeIpRestrictionRequest:
     out: DescribeIpRestrictionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
     return out

@@ -53,6 +53,10 @@ def serialize_json(value: UpdateNetworkSettingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateNetworkSettingsRequest:
     out: UpdateNetworkSettingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkSettingsArn") is not None:
+        out["network_settings_arn"] = data["networkSettingsArn"]
+    else:
+        out["network_settings_arn"] = ""
     if data.get("vpcId") is not None:
         out["vpc_id"] = data["vpcId"]
     if data.get("subnetIds") is not None:

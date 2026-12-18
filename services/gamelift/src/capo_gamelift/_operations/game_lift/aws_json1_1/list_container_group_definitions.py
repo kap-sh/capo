@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_gamelift.types.list_container_group_definitions_output.ListContainerGroupDefinitionsOutput:
     out: capo_gamelift.types.list_container_group_definitions_output.ListContainerGroupDefinitionsOutput = capo_gamelift.types.list_container_group_definitions_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_gamelift.types.list_container_group_definitions_output.ListContainerGroupDefinitionsOutput:
     out: capo_gamelift.types.list_container_group_definitions_output.ListContainerGroupDefinitionsOutput = capo_gamelift.types.list_container_group_definitions_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

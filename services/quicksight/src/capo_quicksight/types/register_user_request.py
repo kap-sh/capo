@@ -114,6 +114,14 @@ def deserialize_json(data: dict) -> RegisterUserRequest:
         out["iam_arn"] = data["IamArn"]
     if data.get("SessionName") is not None:
         out["session_name"] = data["SessionName"]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("Namespace") is not None:
+        out["namespace"] = data["Namespace"]
+    else:
+        out["namespace"] = ""
     if data.get("UserName") is not None:
         out["user_name"] = data["UserName"]
     if data.get("CustomPermissionsName") is not None:

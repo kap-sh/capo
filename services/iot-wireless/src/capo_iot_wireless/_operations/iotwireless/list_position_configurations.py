@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iot_wireless.types.list_position_configurations_response.ListPositionConfigurationsResponse:
     out: capo_iot_wireless.types.list_position_configurations_response.ListPositionConfigurationsResponse = capo_iot_wireless.types.list_position_configurations_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot_wireless.types.list_position_configurations_response.ListPositionConfigurationsResponse:
     out: capo_iot_wireless.types.list_position_configurations_response.ListPositionConfigurationsResponse = capo_iot_wireless.types.list_position_configurations_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

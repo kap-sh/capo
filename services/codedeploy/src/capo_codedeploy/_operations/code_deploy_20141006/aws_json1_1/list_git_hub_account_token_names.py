@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.list_git_hub_account_token_names_output.ListGitHubAccountTokenNamesOutput:
     out: capo_codedeploy.types.list_git_hub_account_token_names_output.ListGitHubAccountTokenNamesOutput = capo_codedeploy.types.list_git_hub_account_token_names_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.list_git_hub_account_token_names_output.ListGitHubAccountTokenNamesOutput:
     out: capo_codedeploy.types.list_git_hub_account_token_names_output.ListGitHubAccountTokenNamesOutput = capo_codedeploy.types.list_git_hub_account_token_names_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

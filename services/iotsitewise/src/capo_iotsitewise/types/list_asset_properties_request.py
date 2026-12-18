@@ -32,4 +32,20 @@ def serialize_json(value: ListAssetPropertiesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAssetPropertiesRequest:
     out: ListAssetPropertiesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assetId") is not None:
+        out["asset_id"] = data["assetId"]
+    else:
+        out["asset_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("filter") is not None:
+        import capo_iotsitewise.types.list_asset_properties_filter
+
+        out["filter"] = (
+            capo_iotsitewise.types.list_asset_properties_filter.deserialize_json(
+                data["filter"]
+            )
+        )
     return out

@@ -52,7 +52,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult:
     out: capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult = capo_snowball.types.describe_return_shipping_label_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -61,7 +61,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult:
     out: capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult = capo_snowball.types.describe_return_shipping_label_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

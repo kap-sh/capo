@@ -29,6 +29,10 @@ def serialize_json(value: UpdateEventLogConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateEventLogConfigurationRequest:
     out: UpdateEventLogConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     if data.get("EventLogLevel") is not None:
         import capo_iot_managed_integrations.types.log_level
 

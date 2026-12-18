@@ -21,4 +21,8 @@ def serialize_json(value: DeleteConfiguredModelAlgorithmRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteConfiguredModelAlgorithmRequest:
     out: DeleteConfiguredModelAlgorithmRequest = {}  # type: ignore[typeddict-item]
+    if data.get("configuredModelAlgorithmArn") is not None:
+        out["configured_model_algorithm_arn"] = data["configuredModelAlgorithmArn"]
+    else:
+        out["configured_model_algorithm_arn"] = ""
     return out

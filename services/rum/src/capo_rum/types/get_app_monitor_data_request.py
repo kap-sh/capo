@@ -45,6 +45,10 @@ def serialize_json(value: GetAppMonitorDataRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAppMonitorDataRequest:
     out: GetAppMonitorDataRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     if data.get("TimeRange") is not None:
         import capo_rum.types.time_range
 

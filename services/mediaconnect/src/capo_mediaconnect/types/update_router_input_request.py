@@ -99,6 +99,10 @@ def serialize_json(value: UpdateRouterInputRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRouterInputRequest:
     out: UpdateRouterInputRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Arn") is not None:
+        out["arn"] = data["Arn"]
+    else:
+        out["arn"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("configuration") is not None:

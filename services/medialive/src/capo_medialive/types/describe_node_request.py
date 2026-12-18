@@ -23,4 +23,12 @@ def serialize_json(value: DescribeNodeRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeNodeRequest:
     out: DescribeNodeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ClusterId") is not None:
+        out["cluster_id"] = data["ClusterId"]
+    else:
+        out["cluster_id"] = ""
+    if data.get("NodeId") is not None:
+        out["node_id"] = data["NodeId"]
+    else:
+        out["node_id"] = ""
     return out

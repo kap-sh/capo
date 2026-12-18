@@ -24,4 +24,8 @@ def serialize_json(value: DescribeQAppPermissionsInput) -> dict:
 
 def deserialize_json(data: dict) -> DescribeQAppPermissionsInput:
     out: DescribeQAppPermissionsInput = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
     return out

@@ -60,7 +60,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_wafv2.types.delete_firewall_manager_rule_groups_response.DeleteFirewallManagerRuleGroupsResponse:
     out: capo_wafv2.types.delete_firewall_manager_rule_groups_response.DeleteFirewallManagerRuleGroupsResponse = capo_wafv2.types.delete_firewall_manager_rule_groups_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -69,7 +69,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_wafv2.types.delete_firewall_manager_rule_groups_response.DeleteFirewallManagerRuleGroupsResponse:
     out: capo_wafv2.types.delete_firewall_manager_rule_groups_response.DeleteFirewallManagerRuleGroupsResponse = capo_wafv2.types.delete_firewall_manager_rule_groups_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -55,7 +55,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_application_signals.types.put_grouping_configuration_output.PutGroupingConfigurationOutput:
     out: capo_application_signals.types.put_grouping_configuration_output.PutGroupingConfigurationOutput = capo_application_signals.types.put_grouping_configuration_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -64,7 +64,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_application_signals.types.put_grouping_configuration_output.PutGroupingConfigurationOutput:
     out: capo_application_signals.types.put_grouping_configuration_output.PutGroupingConfigurationOutput = capo_application_signals.types.put_grouping_configuration_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

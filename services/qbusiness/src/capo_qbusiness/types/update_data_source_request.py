@@ -90,6 +90,18 @@ def serialize_json(value: UpdateDataSourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDataSourceRequest:
     out: UpdateDataSourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("indexId") is not None:
+        out["index_id"] = data["indexId"]
+    else:
+        out["index_id"] = ""
+    if data.get("dataSourceId") is not None:
+        out["data_source_id"] = data["dataSourceId"]
+    else:
+        out["data_source_id"] = ""
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
     if data.get("configuration") is not None:

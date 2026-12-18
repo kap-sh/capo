@@ -25,4 +25,14 @@ def serialize_xml(value: DeleteTrafficPolicyRequest, parent: Element, tag: str) 
 
 def deserialize_xml(el: Element) -> DeleteTrafficPolicyRequest:
     out: DeleteTrafficPolicyRequest = {}  # type: ignore[typeddict-item]
+    child_id = el.find("Id")
+    if child_id is not None:
+        out["id"] = str(child_id.text or "")
+    else:
+        out["id"] = ""
+    child_version = el.find("Version")
+    if child_version is not None:
+        out["version"] = int(child_version.text or "")
+    else:
+        out["version"] = 0
     return out

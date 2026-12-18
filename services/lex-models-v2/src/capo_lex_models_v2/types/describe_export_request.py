@@ -21,4 +21,8 @@ def serialize_json(value: DescribeExportRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeExportRequest:
     out: DescribeExportRequest = {}  # type: ignore[typeddict-item]
+    if data.get("exportId") is not None:
+        out["export_id"] = data["exportId"]
+    else:
+        out["export_id"] = ""
     return out

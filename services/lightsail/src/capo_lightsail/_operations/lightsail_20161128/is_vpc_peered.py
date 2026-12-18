@@ -76,7 +76,7 @@ def handle_response(
 ) -> capo_lightsail.types.is_vpc_peered_result.IsVpcPeeredResult:
     out: capo_lightsail.types.is_vpc_peered_result.IsVpcPeeredResult = (
         capo_lightsail.types.is_vpc_peered_result.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -87,7 +87,7 @@ async def async_handle_response(
 ) -> capo_lightsail.types.is_vpc_peered_result.IsVpcPeeredResult:
     out: capo_lightsail.types.is_vpc_peered_result.IsVpcPeeredResult = (
         capo_lightsail.types.is_vpc_peered_result.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

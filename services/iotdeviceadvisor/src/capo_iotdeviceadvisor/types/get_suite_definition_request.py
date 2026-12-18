@@ -26,4 +26,10 @@ def serialize_json(value: GetSuiteDefinitionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSuiteDefinitionRequest:
     out: GetSuiteDefinitionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("suiteDefinitionId") is not None:
+        out["suite_definition_id"] = data["suiteDefinitionId"]
+    else:
+        out["suite_definition_id"] = ""
+    if data.get("suiteDefinitionVersion") is not None:
+        out["suite_definition_version"] = data["suiteDefinitionVersion"]
     return out

@@ -41,4 +41,8 @@ def deserialize_json(data: dict) -> UpdateApnsVoipSandboxChannelRequest:
                 data["APNSVoipSandboxChannelRequest"]
             )
         )
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
     return out

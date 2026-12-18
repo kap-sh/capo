@@ -53,7 +53,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_pi.types.get_dimension_key_details_response.GetDimensionKeyDetailsResponse:
     out: capo_pi.types.get_dimension_key_details_response.GetDimensionKeyDetailsResponse = capo_pi.types.get_dimension_key_details_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_pi.types.get_dimension_key_details_response.GetDimensionKeyDetailsResponse:
     out: capo_pi.types.get_dimension_key_details_response.GetDimensionKeyDetailsResponse = capo_pi.types.get_dimension_key_details_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

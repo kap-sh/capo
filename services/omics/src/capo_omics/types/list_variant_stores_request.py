@@ -40,10 +40,14 @@ def serialize_json(value: ListVariantStoresRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListVariantStoresRequest:
     out: ListVariantStoresRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     if data.get("ids") is not None:
         import capo_omics.types.id_list
 
         out["ids"] = capo_omics.types.id_list.deserialize_json(data["ids"])
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     if data.get("filter") is not None:
         import capo_omics.types.list_variant_stores_filter
 

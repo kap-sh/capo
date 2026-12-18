@@ -23,4 +23,8 @@ def serialize_json(value: GetRecommenderConfigurationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRecommenderConfigurationsRequest:
     out: GetRecommenderConfigurationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("PageSize") is not None:
+        out["page_size"] = data["PageSize"]
+    if data.get("Token") is not None:
+        out["token"] = data["Token"]
     return out

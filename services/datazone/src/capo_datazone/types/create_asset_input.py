@@ -90,6 +90,10 @@ def deserialize_json(data: dict) -> CreateAssetInput:
         out["name"] = data["name"]
     else:
         out["name"] = ""
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("externalIdentifier") is not None:
         out["external_identifier"] = data["externalIdentifier"]
     if data.get("typeIdentifier") is not None:

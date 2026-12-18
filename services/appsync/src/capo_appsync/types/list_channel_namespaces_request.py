@@ -27,4 +27,12 @@ def serialize_json(value: ListChannelNamespacesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListChannelNamespacesRequest:
     out: ListChannelNamespacesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("apiId") is not None:
+        out["api_id"] = data["apiId"]
+    else:
+        out["api_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

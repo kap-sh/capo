@@ -64,6 +64,10 @@ def serialize_json(value: CreateThreatIntelSetRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateThreatIntelSetRequest:
     out: CreateThreatIntelSetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DetectorId") is not None:
+        out["detector_id"] = data["DetectorId"]
+    else:
+        out["detector_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("format") is not None:

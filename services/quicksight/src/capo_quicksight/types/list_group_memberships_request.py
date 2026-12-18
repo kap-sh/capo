@@ -33,4 +33,20 @@ def serialize_json(value: ListGroupMembershipsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListGroupMembershipsRequest:
     out: ListGroupMembershipsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GroupName") is not None:
+        out["group_name"] = data["GroupName"]
+    else:
+        out["group_name"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("Namespace") is not None:
+        out["namespace"] = data["Namespace"]
+    else:
+        out["namespace"] = ""
     return out

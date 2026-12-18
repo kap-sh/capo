@@ -36,6 +36,14 @@ def serialize_json(value: UpdateRoutingProfileNameRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRoutingProfileNameRequest:
     out: UpdateRoutingProfileNameRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("RoutingProfileId") is not None:
+        out["routing_profile_id"] = data["RoutingProfileId"]
+    else:
+        out["routing_profile_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Description") is not None:

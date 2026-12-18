@@ -112,6 +112,10 @@ def serialize_json(value: UpdateSiteRackPhysicalPropertiesInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSiteRackPhysicalPropertiesInput:
     out: UpdateSiteRackPhysicalPropertiesInput = {}  # type: ignore[typeddict-item]
+    if data.get("SiteId") is not None:
+        out["site_id"] = data["SiteId"]
+    else:
+        out["site_id"] = ""
     if data.get("PowerDrawKva") is not None:
         import capo_outposts.types.power_draw_kva
 

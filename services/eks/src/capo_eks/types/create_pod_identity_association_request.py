@@ -67,6 +67,10 @@ def serialize_json(value: CreatePodIdentityAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreatePodIdentityAssociationRequest:
     out: CreatePodIdentityAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clusterName") is not None:
+        out["cluster_name"] = data["clusterName"]
+    else:
+        out["cluster_name"] = ""
     if data.get("namespace") is not None:
         out["namespace"] = data["namespace"]
     else:

@@ -58,6 +58,18 @@ def serialize_json(value: UpdateDevEnvironmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDevEnvironmentRequest:
     out: UpdateDevEnvironmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("spaceName") is not None:
+        out["space_name"] = data["spaceName"]
+    else:
+        out["space_name"] = ""
+    if data.get("projectName") is not None:
+        out["project_name"] = data["projectName"]
+    else:
+        out["project_name"] = ""
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("alias") is not None:
         out["alias"] = data["alias"]
     if data.get("ides") is not None:

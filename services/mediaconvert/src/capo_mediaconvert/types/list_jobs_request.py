@@ -34,4 +34,20 @@ def serialize_json(value: ListJobsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListJobsRequest:
     out: ListJobsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("Order") is not None:
+        import capo_mediaconvert.types.order
+
+        out["order"] = capo_mediaconvert.types.order.deserialize_json(data["Order"])
+    if data.get("Queue") is not None:
+        out["queue"] = data["Queue"]
+    if data.get("Status") is not None:
+        import capo_mediaconvert.types.job_status
+
+        out["status"] = capo_mediaconvert.types.job_status.deserialize_json(
+            data["Status"]
+        )
     return out

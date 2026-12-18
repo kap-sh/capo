@@ -35,6 +35,10 @@ def serialize_json(value: CreateGuardrailVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateGuardrailVersionRequest:
     out: CreateGuardrailVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("guardrailIdentifier") is not None:
+        out["guardrail_identifier"] = data["guardrailIdentifier"]
+    else:
+        out["guardrail_identifier"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("clientRequestToken") is not None:

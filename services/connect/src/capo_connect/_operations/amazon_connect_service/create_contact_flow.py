@@ -80,7 +80,7 @@ def handle_response(
 ) -> capo_connect.types.create_contact_flow_response.CreateContactFlowResponse:
     out: capo_connect.types.create_contact_flow_response.CreateContactFlowResponse = (
         capo_connect.types.create_contact_flow_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -91,7 +91,7 @@ async def async_handle_response(
 ) -> capo_connect.types.create_contact_flow_response.CreateContactFlowResponse:
     out: capo_connect.types.create_contact_flow_response.CreateContactFlowResponse = (
         capo_connect.types.create_contact_flow_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

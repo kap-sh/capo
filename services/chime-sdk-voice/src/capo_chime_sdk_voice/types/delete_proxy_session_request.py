@@ -24,4 +24,12 @@ def serialize_json(value: DeleteProxySessionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteProxySessionRequest:
     out: DeleteProxySessionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("VoiceConnectorId") is not None:
+        out["voice_connector_id"] = data["VoiceConnectorId"]
+    else:
+        out["voice_connector_id"] = ""
+    if data.get("ProxySessionId") is not None:
+        out["proxy_session_id"] = data["ProxySessionId"]
+    else:
+        out["proxy_session_id"] = ""
     return out

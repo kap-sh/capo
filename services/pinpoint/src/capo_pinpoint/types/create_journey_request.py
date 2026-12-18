@@ -33,6 +33,10 @@ def serialize_json(value: CreateJourneyRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateJourneyRequest:
     out: CreateJourneyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("WriteJourneyRequest") is not None:
         import capo_pinpoint.types.write_journey_request
 

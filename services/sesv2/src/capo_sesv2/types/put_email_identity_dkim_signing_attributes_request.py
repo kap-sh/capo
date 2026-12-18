@@ -46,6 +46,10 @@ def serialize_json(value: PutEmailIdentityDkimSigningAttributesRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutEmailIdentityDkimSigningAttributesRequest:
     out: PutEmailIdentityDkimSigningAttributesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("EmailIdentity") is not None:
+        out["email_identity"] = data["EmailIdentity"]
+    else:
+        out["email_identity"] = ""
     if data.get("SigningAttributesOrigin") is not None:
         import capo_sesv2.types.dkim_signing_attributes_origin
 

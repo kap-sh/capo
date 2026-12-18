@@ -84,7 +84,7 @@ def handle_response(
 ) -> capo_devops_agent.types.get_account_usage_output.GetAccountUsageOutput:
     out: capo_devops_agent.types.get_account_usage_output.GetAccountUsageOutput = (
         capo_devops_agent.types.get_account_usage_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -95,7 +95,7 @@ async def async_handle_response(
 ) -> capo_devops_agent.types.get_account_usage_output.GetAccountUsageOutput:
     out: capo_devops_agent.types.get_account_usage_output.GetAccountUsageOutput = (
         capo_devops_agent.types.get_account_usage_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -183,6 +183,10 @@ def serialize_json(value: UpdateClusterConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateClusterConfigRequest:
     out: UpdateClusterConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
     if data.get("resourcesVpcConfig") is not None:
         import capo_eks.types.vpc_config_request
 

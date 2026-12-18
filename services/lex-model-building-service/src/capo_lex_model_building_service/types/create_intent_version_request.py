@@ -26,6 +26,10 @@ def serialize_json(value: CreateIntentVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateIntentVersionRequest:
     out: CreateIntentVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
     if data.get("checksum") is not None:
         out["checksum"] = data["checksum"]
     return out

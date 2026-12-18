@@ -31,4 +31,14 @@ def serialize_json(value: ListNetworkConnectorsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListNetworkConnectorsRequest:
     out: ListNetworkConnectorsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("State") is not None:
+        import capo_lambda_core.types.network_connector_state
+
+        out["state"] = capo_lambda_core.types.network_connector_state.deserialize_json(
+            data["State"]
+        )
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("MaxItems") is not None:
+        out["max_items"] = data["MaxItems"]
     return out

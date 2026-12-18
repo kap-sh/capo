@@ -80,6 +80,10 @@ def serialize_json(value: CreateMLInputChannelRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateMLInputChannelRequest:
     out: CreateMLInputChannelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
     if data.get("configuredModelAlgorithmAssociations") is not None:
         import capo_cleanroomsml.types.configured_model_algorithm_association_arn_list
 

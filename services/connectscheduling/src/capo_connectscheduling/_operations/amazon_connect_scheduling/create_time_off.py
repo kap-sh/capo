@@ -77,7 +77,7 @@ def handle_response(
 ) -> capo_connectscheduling.types.create_time_off_response.CreateTimeOffResponse:
     out: capo_connectscheduling.types.create_time_off_response.CreateTimeOffResponse = (
         capo_connectscheduling.types.create_time_off_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -88,7 +88,7 @@ async def async_handle_response(
 ) -> capo_connectscheduling.types.create_time_off_response.CreateTimeOffResponse:
     out: capo_connectscheduling.types.create_time_off_response.CreateTimeOffResponse = (
         capo_connectscheduling.types.create_time_off_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

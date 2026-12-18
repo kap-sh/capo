@@ -21,4 +21,8 @@ def serialize_json(value: DeleteFindingAggregatorRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteFindingAggregatorRequest:
     out: DeleteFindingAggregatorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FindingAggregatorArn") is not None:
+        out["finding_aggregator_arn"] = data["FindingAggregatorArn"]
+    else:
+        out["finding_aggregator_arn"] = ""
     return out

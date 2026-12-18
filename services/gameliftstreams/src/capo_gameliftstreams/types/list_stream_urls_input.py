@@ -32,4 +32,16 @@ def serialize_json(value: ListStreamUrlsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListStreamUrlsInput:
     out: ListStreamUrlsInput = {}  # type: ignore[typeddict-item]
+    if data.get("Status") is not None:
+        import capo_gameliftstreams.types.stream_url_status
+
+        out["status"] = capo_gameliftstreams.types.stream_url_status.deserialize_json(
+            data["Status"]
+        )
+    if data.get("StreamGroupIdentifier") is not None:
+        out["stream_group_identifier"] = data["StreamGroupIdentifier"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

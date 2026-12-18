@@ -29,6 +29,10 @@ def serialize_json(value: BatchGetSchemaInput) -> dict:
 
 def deserialize_json(data: dict) -> BatchGetSchemaInput:
     out: BatchGetSchemaInput = {}  # type: ignore[typeddict-item]
+    if data.get("collaborationIdentifier") is not None:
+        out["collaboration_identifier"] = data["collaborationIdentifier"]
+    else:
+        out["collaboration_identifier"] = ""
     if data.get("names") is not None:
         import capo_cleanrooms.types.table_alias_list
 

@@ -57,7 +57,9 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mq.types.promote_response.PromoteResponse:
     out: capo_mq.types.promote_response.PromoteResponse = (
-        capo_mq.types.promote_response.deserialize_json(json.loads(response.read()))
+        capo_mq.types.promote_response.deserialize_json(
+            json.loads(response.read() or b"{}")
+        )
     )
     return out
 
@@ -67,7 +69,7 @@ async def async_handle_response(
 ) -> capo_mq.types.promote_response.PromoteResponse:
     out: capo_mq.types.promote_response.PromoteResponse = (
         capo_mq.types.promote_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

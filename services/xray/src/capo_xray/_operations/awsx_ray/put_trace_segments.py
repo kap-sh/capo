@@ -48,7 +48,7 @@ def handle_response(
 ) -> capo_xray.types.put_trace_segments_result.PutTraceSegmentsResult:
     out: capo_xray.types.put_trace_segments_result.PutTraceSegmentsResult = (
         capo_xray.types.put_trace_segments_result.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -59,7 +59,7 @@ async def async_handle_response(
 ) -> capo_xray.types.put_trace_segments_result.PutTraceSegmentsResult:
     out: capo_xray.types.put_trace_segments_result.PutTraceSegmentsResult = (
         capo_xray.types.put_trace_segments_result.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

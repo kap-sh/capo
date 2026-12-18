@@ -27,4 +27,16 @@ def serialize_json(value: GetDataSourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDataSourceRequest:
     out: GetDataSourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("indexId") is not None:
+        out["index_id"] = data["indexId"]
+    else:
+        out["index_id"] = ""
+    if data.get("dataSourceId") is not None:
+        out["data_source_id"] = data["dataSourceId"]
+    else:
+        out["data_source_id"] = ""
     return out

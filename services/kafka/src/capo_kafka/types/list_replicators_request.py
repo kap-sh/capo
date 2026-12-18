@@ -26,4 +26,10 @@ def serialize_json(value: ListReplicatorsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListReplicatorsRequest:
     out: ListReplicatorsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("ReplicatorNameFilter") is not None:
+        out["replicator_name_filter"] = data["ReplicatorNameFilter"]
     return out

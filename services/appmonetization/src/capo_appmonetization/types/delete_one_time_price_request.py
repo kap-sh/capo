@@ -27,4 +27,14 @@ def serialize_json(value: DeleteOneTimePriceRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteOneTimePriceRequest:
     out: DeleteOneTimePriceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
+    if data.get("oneTimePriceId") is not None:
+        out["one_time_price_id"] = data["oneTimePriceId"]
+    else:
+        out["one_time_price_id"] = ""
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

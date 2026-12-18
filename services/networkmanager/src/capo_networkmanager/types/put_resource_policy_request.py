@@ -29,4 +29,8 @@ def deserialize_json(data: dict) -> PutResourcePolicyRequest:
         out["policy_document"] = data["PolicyDocument"]
     else:
         out["policy_document"] = ""
+    if data.get("ResourceArn") is not None:
+        out["resource_arn"] = data["ResourceArn"]
+    else:
+        out["resource_arn"] = ""
     return out

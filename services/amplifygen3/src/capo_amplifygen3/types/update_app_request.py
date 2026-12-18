@@ -56,6 +56,10 @@ def serialize_json(value: UpdateAppRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAppRequest:
     out: UpdateAppRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppName") is not None:
+        out["app_name"] = data["AppName"]
+    else:
+        out["app_name"] = ""
     if data.get("SourceConfig") is not None:
         import capo_amplifygen3.types.app_update_source_config_request
 

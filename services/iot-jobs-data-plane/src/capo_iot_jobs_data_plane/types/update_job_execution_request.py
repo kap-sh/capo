@@ -78,6 +78,14 @@ def serialize_json(value: UpdateJobExecutionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateJobExecutionRequest:
     out: UpdateJobExecutionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("jobId") is not None:
+        out["job_id"] = data["jobId"]
+    else:
+        out["job_id"] = ""
+    if data.get("thingName") is not None:
+        out["thing_name"] = data["thingName"]
+    else:
+        out["thing_name"] = ""
     if data.get("status") is not None:
         import capo_iot_jobs_data_plane.types.job_execution_status
 

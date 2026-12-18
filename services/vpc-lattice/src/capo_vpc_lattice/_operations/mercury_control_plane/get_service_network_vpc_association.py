@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_vpc_lattice.types.get_service_network_vpc_association_response.GetServiceNetworkVpcAssociationResponse:
     out: capo_vpc_lattice.types.get_service_network_vpc_association_response.GetServiceNetworkVpcAssociationResponse = capo_vpc_lattice.types.get_service_network_vpc_association_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_vpc_lattice.types.get_service_network_vpc_association_response.GetServiceNetworkVpcAssociationResponse:
     out: capo_vpc_lattice.types.get_service_network_vpc_association_response.GetServiceNetworkVpcAssociationResponse = capo_vpc_lattice.types.get_service_network_vpc_association_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

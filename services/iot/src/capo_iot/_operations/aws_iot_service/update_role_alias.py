@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_iot.types.update_role_alias_response.UpdateRoleAliasResponse:
     out: capo_iot.types.update_role_alias_response.UpdateRoleAliasResponse = (
         capo_iot.types.update_role_alias_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_iot.types.update_role_alias_response.UpdateRoleAliasResponse:
     out: capo_iot.types.update_role_alias_response.UpdateRoleAliasResponse = (
         capo_iot.types.update_role_alias_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

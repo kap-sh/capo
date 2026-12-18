@@ -40,6 +40,10 @@ def serialize_json(value: CreatePromptVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreatePromptVersionRequest:
     out: CreatePromptVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("promptIdentifier") is not None:
+        out["prompt_identifier"] = data["promptIdentifier"]
+    else:
+        out["prompt_identifier"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("clientToken") is not None:

@@ -26,4 +26,10 @@ def serialize_json(value: ListOriginEndpointsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListOriginEndpointsRequest:
     out: ListOriginEndpointsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelId") is not None:
+        out["channel_id"] = data["ChannelId"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

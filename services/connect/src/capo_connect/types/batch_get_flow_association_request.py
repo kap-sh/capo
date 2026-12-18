@@ -46,6 +46,10 @@ def serialize_json(value: BatchGetFlowAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchGetFlowAssociationRequest:
     out: BatchGetFlowAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("ResourceIds") is not None:
         import capo_connect.types.resource_arn_list_max_limit100
 

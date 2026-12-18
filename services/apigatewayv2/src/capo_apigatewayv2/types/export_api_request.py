@@ -32,4 +32,20 @@ def serialize_json(value: ExportApiRequest) -> dict:
 
 def deserialize_json(data: dict) -> ExportApiRequest:
     out: ExportApiRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApiId") is not None:
+        out["api_id"] = data["ApiId"]
+    else:
+        out["api_id"] = ""
+    if data.get("ExportVersion") is not None:
+        out["export_version"] = data["ExportVersion"]
+    if data.get("IncludeExtensions") is not None:
+        out["include_extensions"] = data["IncludeExtensions"]
+    if data.get("OutputType") is not None:
+        out["output_type"] = data["OutputType"]
+    if data.get("Specification") is not None:
+        out["specification"] = data["Specification"]
+    else:
+        out["specification"] = ""
+    if data.get("StageName") is not None:
+        out["stage_name"] = data["StageName"]
     return out

@@ -23,4 +23,12 @@ def serialize_json(value: GetProposalInput) -> dict:
 
 def deserialize_json(data: dict) -> GetProposalInput:
     out: GetProposalInput = {}  # type: ignore[typeddict-item]
+    if data.get("NetworkId") is not None:
+        out["network_id"] = data["NetworkId"]
+    else:
+        out["network_id"] = ""
+    if data.get("ProposalId") is not None:
+        out["proposal_id"] = data["ProposalId"]
+    else:
+        out["proposal_id"] = ""
     return out

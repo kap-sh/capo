@@ -21,4 +21,8 @@ def serialize_json(value: GetIdNamespaceInput) -> dict:
 
 def deserialize_json(data: dict) -> GetIdNamespaceInput:
     out: GetIdNamespaceInput = {}  # type: ignore[typeddict-item]
+    if data.get("idNamespaceName") is not None:
+        out["id_namespace_name"] = data["idNamespaceName"]
+    else:
+        out["id_namespace_name"] = ""
     return out

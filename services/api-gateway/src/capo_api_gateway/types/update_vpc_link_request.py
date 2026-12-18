@@ -34,6 +34,10 @@ def serialize_json(value: UpdateVpcLinkRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateVpcLinkRequest:
     out: UpdateVpcLinkRequest = {}  # type: ignore[typeddict-item]
+    if data.get("vpcLinkId") is not None:
+        out["vpc_link_id"] = data["vpcLinkId"]
+    else:
+        out["vpc_link_id"] = ""
     if data.get("patchOperations") is not None:
         import capo_api_gateway.types.list_of_patch_operation
 

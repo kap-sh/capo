@@ -72,7 +72,7 @@ def handle_response(
 ) -> capo_repostspace.types.create_channel_output.CreateChannelOutput:
     out: capo_repostspace.types.create_channel_output.CreateChannelOutput = (
         capo_repostspace.types.create_channel_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -83,7 +83,7 @@ async def async_handle_response(
 ) -> capo_repostspace.types.create_channel_output.CreateChannelOutput:
     out: capo_repostspace.types.create_channel_output.CreateChannelOutput = (
         capo_repostspace.types.create_channel_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

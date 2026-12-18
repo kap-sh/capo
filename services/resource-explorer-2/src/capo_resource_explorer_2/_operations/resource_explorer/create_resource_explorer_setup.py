@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_resource_explorer_2.types.create_resource_explorer_setup_output.CreateResourceExplorerSetupOutput:
     out: capo_resource_explorer_2.types.create_resource_explorer_setup_output.CreateResourceExplorerSetupOutput = capo_resource_explorer_2.types.create_resource_explorer_setup_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_resource_explorer_2.types.create_resource_explorer_setup_output.CreateResourceExplorerSetupOutput:
     out: capo_resource_explorer_2.types.create_resource_explorer_setup_output.CreateResourceExplorerSetupOutput = capo_resource_explorer_2.types.create_resource_explorer_setup_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

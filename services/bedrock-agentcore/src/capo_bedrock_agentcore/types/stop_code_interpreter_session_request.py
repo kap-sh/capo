@@ -32,6 +32,14 @@ def serialize_json(value: StopCodeInterpreterSessionRequest) -> dict:
 
 def deserialize_json(data: dict) -> StopCodeInterpreterSessionRequest:
     out: StopCodeInterpreterSessionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("codeInterpreterIdentifier") is not None:
+        out["code_interpreter_identifier"] = data["codeInterpreterIdentifier"]
+    else:
+        out["code_interpreter_identifier"] = ""
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
+    else:
+        out["session_id"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     return out

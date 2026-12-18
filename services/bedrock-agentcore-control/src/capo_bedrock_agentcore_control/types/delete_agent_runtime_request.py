@@ -33,4 +33,12 @@ def serialize_json(value: DeleteAgentRuntimeRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteAgentRuntimeRequest:
     out: DeleteAgentRuntimeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentRuntimeId") is not None:
+        out["agent_runtime_id"] = data["agentRuntimeId"]
+    else:
+        out["agent_runtime_id"] = ""
+    if data.get("agentRuntimeVersion") is not None:
+        out["agent_runtime_version"] = data["agentRuntimeVersion"]
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

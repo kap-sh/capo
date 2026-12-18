@@ -50,12 +50,20 @@ def serialize_json(value: ListProfileHistoryRecordsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListProfileHistoryRecordsRequest:
     out: ListProfileHistoryRecordsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("ProfileId") is not None:
         out["profile_id"] = data["ProfileId"]
     else:
         out["profile_id"] = ""
     if data.get("ObjectTypeName") is not None:
         out["object_type_name"] = data["ObjectTypeName"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     if data.get("ActionType") is not None:
         import capo_customer_profiles.types.action_type
 

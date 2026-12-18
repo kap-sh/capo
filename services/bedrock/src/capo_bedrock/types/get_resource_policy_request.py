@@ -23,4 +23,8 @@ def serialize_json(value: GetResourcePolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetResourcePolicyRequest:
     out: GetResourcePolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("resourceArn") is not None:
+        out["resource_arn"] = data["resourceArn"]
+    else:
+        out["resource_arn"] = ""
     return out

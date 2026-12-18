@@ -72,7 +72,7 @@ def handle_response(
 ) -> capo_bedrock_agentcore.types.invoke_browser_response.InvokeBrowserResponse:
     out: capo_bedrock_agentcore.types.invoke_browser_response.InvokeBrowserResponse = (
         capo_bedrock_agentcore.types.invoke_browser_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     if "x-amzn-browser-session-id" in response.headers:
@@ -87,7 +87,7 @@ async def async_handle_response(
 ) -> capo_bedrock_agentcore.types.invoke_browser_response.InvokeBrowserResponse:
     out: capo_bedrock_agentcore.types.invoke_browser_response.InvokeBrowserResponse = (
         capo_bedrock_agentcore.types.invoke_browser_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     if "x-amzn-browser-session-id" in response.headers:

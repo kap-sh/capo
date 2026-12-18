@@ -59,7 +59,7 @@ def handle_response(
     capo_backup.types.describe_protected_resource_output.DescribeProtectedResourceOutput
 ):
     out: capo_backup.types.describe_protected_resource_output.DescribeProtectedResourceOutput = capo_backup.types.describe_protected_resource_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -70,7 +70,7 @@ async def async_handle_response(
     capo_backup.types.describe_protected_resource_output.DescribeProtectedResourceOutput
 ):
     out: capo_backup.types.describe_protected_resource_output.DescribeProtectedResourceOutput = capo_backup.types.describe_protected_resource_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

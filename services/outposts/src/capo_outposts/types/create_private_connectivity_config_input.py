@@ -29,6 +29,10 @@ def serialize_json(value: CreatePrivateConnectivityConfigInput) -> dict:
 
 def deserialize_json(data: dict) -> CreatePrivateConnectivityConfigInput:
     out: CreatePrivateConnectivityConfigInput = {}  # type: ignore[typeddict-item]
+    if data.get("OutpostId") is not None:
+        out["outpost_id"] = data["OutpostId"]
+    else:
+        out["outpost_id"] = ""
     if data.get("VpcInformationList") is not None:
         import capo_outposts.types.vpc_information_list
 

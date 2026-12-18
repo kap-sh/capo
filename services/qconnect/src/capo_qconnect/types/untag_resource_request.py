@@ -24,4 +24,16 @@ def serialize_json(value: UntagResourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> UntagResourceRequest:
     out: UntagResourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("resourceArn") is not None:
+        out["resource_arn"] = data["resourceArn"]
+    else:
+        out["resource_arn"] = ""
+    if data.get("tagKeys") is not None:
+        import capo_qconnect.types.tag_key_list
+
+        out["tag_keys"] = capo_qconnect.types.tag_key_list.deserialize_json(
+            data["tagKeys"]
+        )
+    else:
+        out["tag_keys"] = []
     return out

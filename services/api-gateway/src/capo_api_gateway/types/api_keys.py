@@ -51,4 +51,6 @@ def deserialize_json(data: dict) -> ApiKeys:
         out["items"] = capo_api_gateway.types.list_of_api_key.deserialize_json(
             data["item"]
         )
+    if data.get("position") is not None:
+        out["position"] = data["position"]
     return out

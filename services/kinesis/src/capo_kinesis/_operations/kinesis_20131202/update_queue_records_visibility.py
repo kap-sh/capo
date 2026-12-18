@@ -63,7 +63,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_kinesis.types.update_queue_records_visibility_output.UpdateQueueRecordsVisibilityOutput:
     out: capo_kinesis.types.update_queue_records_visibility_output.UpdateQueueRecordsVisibilityOutput = capo_kinesis.types.update_queue_records_visibility_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kinesis.types.update_queue_records_visibility_output.UpdateQueueRecordsVisibilityOutput:
     out: capo_kinesis.types.update_queue_records_visibility_output.UpdateQueueRecordsVisibilityOutput = capo_kinesis.types.update_queue_records_visibility_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -37,4 +37,30 @@ def serialize_json(value: ListAssetsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAssetsRequest:
     out: ListAssetsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
+    if data.get("assetType") is not None:
+        out["asset_type"] = data["assetType"]
+    if data.get("updatedAfter") is not None:
+        import capo_devops_agent.types._prelude.timestamp
+
+        out["updated_after"] = (
+            capo_devops_agent.types._prelude.timestamp.deserialize_json(
+                data["updatedAfter"]
+            )
+        )
+    if data.get("updatedBefore") is not None:
+        import capo_devops_agent.types._prelude.timestamp
+
+        out["updated_before"] = (
+            capo_devops_agent.types._prelude.timestamp.deserialize_json(
+                data["updatedBefore"]
+            )
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

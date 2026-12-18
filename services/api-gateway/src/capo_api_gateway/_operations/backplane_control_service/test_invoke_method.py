@@ -59,7 +59,7 @@ def handle_response(
 ) -> capo_api_gateway.types.test_invoke_method_response.TestInvokeMethodResponse:
     out: capo_api_gateway.types.test_invoke_method_response.TestInvokeMethodResponse = (
         capo_api_gateway.types.test_invoke_method_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -70,7 +70,7 @@ async def async_handle_response(
 ) -> capo_api_gateway.types.test_invoke_method_response.TestInvokeMethodResponse:
     out: capo_api_gateway.types.test_invoke_method_response.TestInvokeMethodResponse = (
         capo_api_gateway.types.test_invoke_method_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

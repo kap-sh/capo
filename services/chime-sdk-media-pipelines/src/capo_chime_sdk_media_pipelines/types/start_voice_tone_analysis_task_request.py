@@ -51,6 +51,10 @@ def serialize_json(value: StartVoiceToneAnalysisTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartVoiceToneAnalysisTaskRequest:
     out: StartVoiceToneAnalysisTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("LanguageCode") is not None:
         import capo_chime_sdk_media_pipelines.types.voice_analytics_language_code
 

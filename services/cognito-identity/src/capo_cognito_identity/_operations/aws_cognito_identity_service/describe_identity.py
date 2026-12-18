@@ -66,7 +66,7 @@ def handle_response(
 ) -> capo_cognito_identity.types.identity_description.IdentityDescription:
     out: capo_cognito_identity.types.identity_description.IdentityDescription = (
         capo_cognito_identity.types.identity_description.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -77,7 +77,7 @@ async def async_handle_response(
 ) -> capo_cognito_identity.types.identity_description.IdentityDescription:
     out: capo_cognito_identity.types.identity_description.IdentityDescription = (
         capo_cognito_identity.types.identity_description.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

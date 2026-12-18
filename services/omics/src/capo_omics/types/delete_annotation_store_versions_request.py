@@ -28,6 +28,10 @@ def serialize_json(value: DeleteAnnotationStoreVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteAnnotationStoreVersionsRequest:
     out: DeleteAnnotationStoreVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
     if data.get("versions") is not None:
         import capo_omics.types.version_list
 
@@ -36,4 +40,6 @@ def deserialize_json(data: dict) -> DeleteAnnotationStoreVersionsRequest:
         )
     else:
         out["versions"] = []
+    if data.get("force") is not None:
+        out["force"] = data["force"]
     return out

@@ -23,4 +23,10 @@ def serialize_json(value: DeleteManagedThingRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteManagedThingRequest:
     out: DeleteManagedThingRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("Force") is not None:
+        out["force"] = data["Force"]
     return out

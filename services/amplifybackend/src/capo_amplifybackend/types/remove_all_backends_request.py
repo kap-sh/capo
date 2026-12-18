@@ -26,6 +26,10 @@ def serialize_json(value: RemoveAllBackendsRequest) -> dict:
 
 def deserialize_json(data: dict) -> RemoveAllBackendsRequest:
     out: RemoveAllBackendsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppId") is not None:
+        out["app_id"] = data["AppId"]
+    else:
+        out["app_id"] = ""
     if data.get("cleanAmplifyApp") is not None:
         out["clean_amplify_app"] = data["cleanAmplifyApp"]
     return out

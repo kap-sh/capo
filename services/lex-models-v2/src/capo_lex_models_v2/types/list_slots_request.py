@@ -57,6 +57,22 @@ def serialize_json(value: ListSlotsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSlotsRequest:
     out: ListSlotsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
+    if data.get("botVersion") is not None:
+        out["bot_version"] = data["botVersion"]
+    else:
+        out["bot_version"] = ""
+    if data.get("localeId") is not None:
+        out["locale_id"] = data["localeId"]
+    else:
+        out["locale_id"] = ""
+    if data.get("intentId") is not None:
+        out["intent_id"] = data["intentId"]
+    else:
+        out["intent_id"] = ""
     if data.get("sortBy") is not None:
         import capo_lex_models_v2.types.slot_sort_by
 

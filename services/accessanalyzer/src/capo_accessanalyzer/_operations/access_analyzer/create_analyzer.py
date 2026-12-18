@@ -69,7 +69,7 @@ def handle_response(
 ) -> capo_accessanalyzer.types.create_analyzer_response.CreateAnalyzerResponse:
     out: capo_accessanalyzer.types.create_analyzer_response.CreateAnalyzerResponse = (
         capo_accessanalyzer.types.create_analyzer_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -80,7 +80,7 @@ async def async_handle_response(
 ) -> capo_accessanalyzer.types.create_analyzer_response.CreateAnalyzerResponse:
     out: capo_accessanalyzer.types.create_analyzer_response.CreateAnalyzerResponse = (
         capo_accessanalyzer.types.create_analyzer_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

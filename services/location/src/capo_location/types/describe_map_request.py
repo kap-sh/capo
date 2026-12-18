@@ -21,4 +21,8 @@ def serialize_json(value: DescribeMapRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeMapRequest:
     out: DescribeMapRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MapName") is not None:
+        out["map_name"] = data["MapName"]
+    else:
+        out["map_name"] = ""
     return out

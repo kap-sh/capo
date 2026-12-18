@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_glue.types.update_integration_resource_property_response.UpdateIntegrationResourcePropertyResponse:
     out: capo_glue.types.update_integration_resource_property_response.UpdateIntegrationResourcePropertyResponse = capo_glue.types.update_integration_resource_property_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -81,7 +81,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_glue.types.update_integration_resource_property_response.UpdateIntegrationResourcePropertyResponse:
     out: capo_glue.types.update_integration_resource_property_response.UpdateIntegrationResourcePropertyResponse = capo_glue.types.update_integration_resource_property_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

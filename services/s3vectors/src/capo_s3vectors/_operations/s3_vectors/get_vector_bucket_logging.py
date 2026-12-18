@@ -71,7 +71,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3vectors.types.get_vector_bucket_logging_output.GetVectorBucketLoggingOutput:
     out: capo_s3vectors.types.get_vector_bucket_logging_output.GetVectorBucketLoggingOutput = capo_s3vectors.types.get_vector_bucket_logging_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -80,7 +80,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3vectors.types.get_vector_bucket_logging_output.GetVectorBucketLoggingOutput:
     out: capo_s3vectors.types.get_vector_bucket_logging_output.GetVectorBucketLoggingOutput = capo_s3vectors.types.get_vector_bucket_logging_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

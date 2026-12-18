@@ -37,4 +37,22 @@ def serialize_json(value: ListPrincipalsForPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListPrincipalsForPolicyRequest:
     out: ListPrincipalsForPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
+    if data.get("PolicyArn") is not None:
+        out["policy_arn"] = data["PolicyArn"]
+    else:
+        out["policy_arn"] = ""
+    if data.get("PrincipalType") is not None:
+        import capo_quicksight.types.principal_type
+
+        out["principal_type"] = capo_quicksight.types.principal_type.deserialize_json(
+            data["PrincipalType"]
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

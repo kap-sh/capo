@@ -25,4 +25,16 @@ def serialize_json(value: DeleteAppInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteAppInput:
     out: DeleteAppInput = {}  # type: ignore[typeddict-item]
+    if data.get("Simulation") is not None:
+        out["simulation"] = data["Simulation"]
+    else:
+        out["simulation"] = ""
+    if data.get("Domain") is not None:
+        out["domain"] = data["Domain"]
+    else:
+        out["domain"] = ""
+    if data.get("App") is not None:
+        out["app"] = data["App"]
+    else:
+        out["app"] = ""
     return out

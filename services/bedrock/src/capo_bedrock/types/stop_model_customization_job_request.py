@@ -21,4 +21,8 @@ def serialize_json(value: StopModelCustomizationJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> StopModelCustomizationJobRequest:
     out: StopModelCustomizationJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("jobIdentifier") is not None:
+        out["job_identifier"] = data["jobIdentifier"]
+    else:
+        out["job_identifier"] = ""
     return out

@@ -68,7 +68,7 @@ def handle_response(
     capo_resiliencehub.types.delete_app_assessment_response.DeleteAppAssessmentResponse
 ):
     out: capo_resiliencehub.types.delete_app_assessment_response.DeleteAppAssessmentResponse = capo_resiliencehub.types.delete_app_assessment_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -79,7 +79,7 @@ async def async_handle_response(
     capo_resiliencehub.types.delete_app_assessment_response.DeleteAppAssessmentResponse
 ):
     out: capo_resiliencehub.types.delete_app_assessment_response.DeleteAppAssessmentResponse = capo_resiliencehub.types.delete_app_assessment_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

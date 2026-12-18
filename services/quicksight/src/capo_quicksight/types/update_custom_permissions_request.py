@@ -44,6 +44,14 @@ def serialize_json(value: UpdateCustomPermissionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCustomPermissionsRequest:
     out: UpdateCustomPermissionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("CustomPermissionsName") is not None:
+        out["custom_permissions_name"] = data["CustomPermissionsName"]
+    else:
+        out["custom_permissions_name"] = ""
     if data.get("Capabilities") is not None:
         import capo_quicksight.types.capabilities
 

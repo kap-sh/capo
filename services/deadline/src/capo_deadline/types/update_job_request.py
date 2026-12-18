@@ -92,6 +92,18 @@ def serialize_json(value: UpdateJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateJobRequest:
     out: UpdateJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("queueId") is not None:
+        out["queue_id"] = data["queueId"]
+    else:
+        out["queue_id"] = ""
+    if data.get("jobId") is not None:
+        out["job_id"] = data["jobId"]
+    else:
+        out["job_id"] = ""
     if data.get("targetTaskRunStatus") is not None:
         import capo_deadline.types.job_target_task_run_status
 

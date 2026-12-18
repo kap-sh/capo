@@ -74,7 +74,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_gamelift.types.update_fleet_attributes_output.UpdateFleetAttributesOutput:
     out: capo_gamelift.types.update_fleet_attributes_output.UpdateFleetAttributesOutput = capo_gamelift.types.update_fleet_attributes_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -83,7 +83,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_gamelift.types.update_fleet_attributes_output.UpdateFleetAttributesOutput:
     out: capo_gamelift.types.update_fleet_attributes_output.UpdateFleetAttributesOutput = capo_gamelift.types.update_fleet_attributes_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

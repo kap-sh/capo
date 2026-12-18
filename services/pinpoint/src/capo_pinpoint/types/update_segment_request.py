@@ -35,6 +35,14 @@ def serialize_json(value: UpdateSegmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSegmentRequest:
     out: UpdateSegmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("SegmentId") is not None:
+        out["segment_id"] = data["SegmentId"]
+    else:
+        out["segment_id"] = ""
     if data.get("WriteSegmentRequest") is not None:
         import capo_pinpoint.types.write_segment_request
 

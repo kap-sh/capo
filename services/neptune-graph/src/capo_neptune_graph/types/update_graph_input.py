@@ -49,6 +49,10 @@ def serialize_json(value: UpdateGraphInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateGraphInput:
     out: UpdateGraphInput = {}  # type: ignore[typeddict-item]
+    if data.get("graphIdentifier") is not None:
+        out["graph_identifier"] = data["graphIdentifier"]
+    else:
+        out["graph_identifier"] = ""
     if data.get("publicConnectivity") is not None:
         out["public_connectivity"] = data["publicConnectivity"]
     if data.get("provisionedMemory") is not None:

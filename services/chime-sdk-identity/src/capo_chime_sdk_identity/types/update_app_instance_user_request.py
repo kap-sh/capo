@@ -29,6 +29,10 @@ def serialize_json(value: UpdateAppInstanceUserRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAppInstanceUserRequest:
     out: UpdateAppInstanceUserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppInstanceUserArn") is not None:
+        out["app_instance_user_arn"] = data["AppInstanceUserArn"]
+    else:
+        out["app_instance_user_arn"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

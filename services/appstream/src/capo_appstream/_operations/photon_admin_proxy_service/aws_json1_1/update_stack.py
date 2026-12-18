@@ -93,7 +93,7 @@ def handle_response(
 ) -> capo_appstream.types.update_stack_result.UpdateStackResult:
     out: capo_appstream.types.update_stack_result.UpdateStackResult = (
         capo_appstream.types.update_stack_result.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -104,7 +104,7 @@ async def async_handle_response(
 ) -> capo_appstream.types.update_stack_result.UpdateStackResult:
     out: capo_appstream.types.update_stack_result.UpdateStackResult = (
         capo_appstream.types.update_stack_result.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

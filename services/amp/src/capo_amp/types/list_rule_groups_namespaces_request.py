@@ -31,4 +31,14 @@ def serialize_json(value: ListRuleGroupsNamespacesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRuleGroupsNamespacesRequest:
     out: ListRuleGroupsNamespacesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

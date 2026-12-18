@@ -92,7 +92,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_neptunedata.types.start_ml_model_training_job_output.StartMLModelTrainingJobOutput:
     out: capo_neptunedata.types.start_ml_model_training_job_output.StartMLModelTrainingJobOutput = capo_neptunedata.types.start_ml_model_training_job_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -101,7 +101,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_neptunedata.types.start_ml_model_training_job_output.StartMLModelTrainingJobOutput:
     out: capo_neptunedata.types.start_ml_model_training_job_output.StartMLModelTrainingJobOutput = capo_neptunedata.types.start_ml_model_training_job_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

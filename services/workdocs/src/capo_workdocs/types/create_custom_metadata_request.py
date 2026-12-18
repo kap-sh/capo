@@ -39,6 +39,12 @@ def serialize_json(value: CreateCustomMetadataRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateCustomMetadataRequest:
     out: CreateCustomMetadataRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceId") is not None:
+        out["resource_id"] = data["ResourceId"]
+    else:
+        out["resource_id"] = ""
+    if data.get("VersionId") is not None:
+        out["version_id"] = data["VersionId"]
     if data.get("CustomMetadata") is not None:
         import capo_workdocs.types.custom_metadata_map
 

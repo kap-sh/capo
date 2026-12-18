@@ -60,6 +60,10 @@ def serialize_json(value: UpdateCloneRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCloneRequest:
     out: UpdateCloneRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("TrafficSplitOptions") is not None:
         import capo_elasticsearch_service.types.traffic_split_request_options
 

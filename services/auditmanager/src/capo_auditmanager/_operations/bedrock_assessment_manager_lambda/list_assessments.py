@@ -53,7 +53,7 @@ def handle_response(
 ) -> capo_auditmanager.types.list_assessments_response.ListAssessmentsResponse:
     out: capo_auditmanager.types.list_assessments_response.ListAssessmentsResponse = (
         capo_auditmanager.types.list_assessments_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -64,7 +64,7 @@ async def async_handle_response(
 ) -> capo_auditmanager.types.list_assessments_response.ListAssessmentsResponse:
     out: capo_auditmanager.types.list_assessments_response.ListAssessmentsResponse = (
         capo_auditmanager.types.list_assessments_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

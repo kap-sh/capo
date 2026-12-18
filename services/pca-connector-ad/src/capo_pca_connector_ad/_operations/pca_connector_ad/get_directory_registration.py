@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_pca_connector_ad.types.get_directory_registration_response.GetDirectoryRegistrationResponse:
     out: capo_pca_connector_ad.types.get_directory_registration_response.GetDirectoryRegistrationResponse = capo_pca_connector_ad.types.get_directory_registration_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_pca_connector_ad.types.get_directory_registration_response.GetDirectoryRegistrationResponse:
     out: capo_pca_connector_ad.types.get_directory_registration_response.GetDirectoryRegistrationResponse = capo_pca_connector_ad.types.get_directory_registration_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -142,6 +142,10 @@ def serialize_json(value: UpdateGraphqlApiRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateGraphqlApiRequest:
     out: UpdateGraphqlApiRequest = {}  # type: ignore[typeddict-item]
+    if data.get("apiId") is not None:
+        out["api_id"] = data["apiId"]
+    else:
+        out["api_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     else:

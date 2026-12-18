@@ -59,6 +59,14 @@ def serialize_json(value: AddPolicyStatementInput) -> dict:
 
 def deserialize_json(data: dict) -> AddPolicyStatementInput:
     out: AddPolicyStatementInput = {}  # type: ignore[typeddict-item]
+    if data.get("arn") is not None:
+        out["arn"] = data["arn"]
+    else:
+        out["arn"] = ""
+    if data.get("statementId") is not None:
+        out["statement_id"] = data["statementId"]
+    else:
+        out["statement_id"] = ""
     if data.get("effect") is not None:
         import capo_entityresolution.types.statement_effect
 

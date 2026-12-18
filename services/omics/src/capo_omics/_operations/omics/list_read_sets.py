@@ -70,7 +70,7 @@ def handle_response(
 ) -> capo_omics.types.list_read_sets_response.ListReadSetsResponse:
     out: capo_omics.types.list_read_sets_response.ListReadSetsResponse = (
         capo_omics.types.list_read_sets_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -81,7 +81,7 @@ async def async_handle_response(
 ) -> capo_omics.types.list_read_sets_response.ListReadSetsResponse:
     out: capo_omics.types.list_read_sets_response.ListReadSetsResponse = (
         capo_omics.types.list_read_sets_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

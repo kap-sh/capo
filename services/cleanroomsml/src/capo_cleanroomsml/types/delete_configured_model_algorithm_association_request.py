@@ -24,4 +24,14 @@ def serialize_json(value: DeleteConfiguredModelAlgorithmAssociationRequest) -> d
 
 def deserialize_json(data: dict) -> DeleteConfiguredModelAlgorithmAssociationRequest:
     out: DeleteConfiguredModelAlgorithmAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("configuredModelAlgorithmAssociationArn") is not None:
+        out["configured_model_algorithm_association_arn"] = data[
+            "configuredModelAlgorithmAssociationArn"
+        ]
+    else:
+        out["configured_model_algorithm_association_arn"] = ""
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
     return out

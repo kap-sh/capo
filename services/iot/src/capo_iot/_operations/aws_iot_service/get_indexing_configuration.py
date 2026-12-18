@@ -64,7 +64,7 @@ def handle_response(
     capo_iot.types.get_indexing_configuration_response.GetIndexingConfigurationResponse
 ):
     out: capo_iot.types.get_indexing_configuration_response.GetIndexingConfigurationResponse = capo_iot.types.get_indexing_configuration_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     capo_iot.types.get_indexing_configuration_response.GetIndexingConfigurationResponse
 ):
     out: capo_iot.types.get_indexing_configuration_response.GetIndexingConfigurationResponse = capo_iot.types.get_indexing_configuration_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

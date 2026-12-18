@@ -21,4 +21,6 @@ def serialize_json(value: ListEnforcedGuardrailsConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListEnforcedGuardrailsConfigurationRequest:
     out: ListEnforcedGuardrailsConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

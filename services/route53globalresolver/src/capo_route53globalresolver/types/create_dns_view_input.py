@@ -87,6 +87,10 @@ def serialize_json(value: CreateDNSViewInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateDNSViewInput:
     out: CreateDNSViewInput = {}  # type: ignore[typeddict-item]
+    if data.get("globalResolverId") is not None:
+        out["global_resolver_id"] = data["globalResolverId"]
+    else:
+        out["global_resolver_id"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("name") is not None:

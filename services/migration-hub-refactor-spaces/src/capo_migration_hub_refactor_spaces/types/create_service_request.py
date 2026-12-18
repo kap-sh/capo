@@ -96,6 +96,14 @@ def deserialize_json(data: dict) -> CreateServiceRequest:
         out["name"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
+    if data.get("EnvironmentIdentifier") is not None:
+        out["environment_identifier"] = data["EnvironmentIdentifier"]
+    else:
+        out["environment_identifier"] = ""
+    if data.get("ApplicationIdentifier") is not None:
+        out["application_identifier"] = data["ApplicationIdentifier"]
+    else:
+        out["application_identifier"] = ""
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]
     if data.get("EndpointType") is not None:

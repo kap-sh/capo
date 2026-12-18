@@ -39,6 +39,14 @@ def serialize_json(value: UpdateVirtualServiceInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateVirtualServiceInput:
     out: UpdateVirtualServiceInput = {}  # type: ignore[typeddict-item]
+    if data.get("virtualServiceName") is not None:
+        out["virtual_service_name"] = data["virtualServiceName"]
+    else:
+        out["virtual_service_name"] = ""
+    if data.get("meshName") is not None:
+        out["mesh_name"] = data["meshName"]
+    else:
+        out["mesh_name"] = ""
     if data.get("spec") is not None:
         import capo_app_mesh.types.virtual_service_spec
 
@@ -49,4 +57,6 @@ def deserialize_json(data: dict) -> UpdateVirtualServiceInput:
         raise DeserializationError("UpdateVirtualServiceInput.spec required")
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("meshOwner") is not None:
+        out["mesh_owner"] = data["meshOwner"]
     return out

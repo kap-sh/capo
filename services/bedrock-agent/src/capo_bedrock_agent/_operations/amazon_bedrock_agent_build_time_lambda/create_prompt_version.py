@@ -76,7 +76,7 @@ def handle_response(
     capo_bedrock_agent.types.create_prompt_version_response.CreatePromptVersionResponse
 ):
     out: capo_bedrock_agent.types.create_prompt_version_response.CreatePromptVersionResponse = capo_bedrock_agent.types.create_prompt_version_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -87,7 +87,7 @@ async def async_handle_response(
     capo_bedrock_agent.types.create_prompt_version_response.CreatePromptVersionResponse
 ):
     out: capo_bedrock_agent.types.create_prompt_version_response.CreatePromptVersionResponse = capo_bedrock_agent.types.create_prompt_version_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

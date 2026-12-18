@@ -81,6 +81,14 @@ def serialize_json(value: UpdateAnalysisRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAnalysisRequest:
     out: UpdateAnalysisRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("AnalysisId") is not None:
+        out["analysis_id"] = data["AnalysisId"]
+    else:
+        out["analysis_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

@@ -73,7 +73,7 @@ def handle_response(
 ) -> capo_glue.types.batch_delete_table_response.BatchDeleteTableResponse:
     out: capo_glue.types.batch_delete_table_response.BatchDeleteTableResponse = (
         capo_glue.types.batch_delete_table_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_glue.types.batch_delete_table_response.BatchDeleteTableResponse:
     out: capo_glue.types.batch_delete_table_response.BatchDeleteTableResponse = (
         capo_glue.types.batch_delete_table_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

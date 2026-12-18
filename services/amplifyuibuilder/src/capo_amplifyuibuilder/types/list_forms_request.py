@@ -29,4 +29,16 @@ def serialize_json(value: ListFormsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListFormsRequest:
     out: ListFormsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
+    if data.get("environmentName") is not None:
+        out["environment_name"] = data["environmentName"]
+    else:
+        out["environment_name"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

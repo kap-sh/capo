@@ -82,6 +82,10 @@ def serialize_json(value: UpdatePracticeRunConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdatePracticeRunConfigurationRequest:
     out: UpdatePracticeRunConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("resourceIdentifier") is not None:
+        out["resource_identifier"] = data["resourceIdentifier"]
+    else:
+        out["resource_identifier"] = ""
     if data.get("blockedWindows") is not None:
         import capo_arc_zonal_shift.types.blocked_windows
 

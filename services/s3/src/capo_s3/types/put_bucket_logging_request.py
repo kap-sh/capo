@@ -42,6 +42,11 @@ def serialize_xml(value: PutBucketLoggingRequest, parent: Element, tag: str) -> 
 
 def deserialize_xml(el: Element) -> PutBucketLoggingRequest:
     out: PutBucketLoggingRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     child_bucket_logging_status = el.find("BucketLoggingStatus")
     if child_bucket_logging_status is not None:
         import capo_s3.types.bucket_logging_status

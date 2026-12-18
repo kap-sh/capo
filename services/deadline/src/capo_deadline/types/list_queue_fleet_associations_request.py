@@ -33,4 +33,16 @@ def serialize_json(value: ListQueueFleetAssociationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListQueueFleetAssociationsRequest:
     out: ListQueueFleetAssociationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("queueId") is not None:
+        out["queue_id"] = data["queueId"]
+    if data.get("fleetId") is not None:
+        out["fleet_id"] = data["fleetId"]
     return out

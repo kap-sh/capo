@@ -33,4 +33,34 @@ def serialize_json(value: GetTimeSeriesDataPointInput) -> dict:
 
 def deserialize_json(data: dict) -> GetTimeSeriesDataPointInput:
     out: GetTimeSeriesDataPointInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("entityIdentifier") is not None:
+        out["entity_identifier"] = data["entityIdentifier"]
+    else:
+        out["entity_identifier"] = ""
+    if data.get("entityType") is not None:
+        import capo_datazone.types.time_series_entity_type
+
+        out["entity_type"] = (
+            capo_datazone.types.time_series_entity_type.deserialize_json(
+                data["entityType"]
+            )
+        )
+    else:
+        import typing
+
+        out["entity_type"] = typing.cast(
+            "capo_datazone.types.time_series_entity_type.TimeSeriesEntityType", ""
+        )
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("formName") is not None:
+        out["form_name"] = data["formName"]
+    else:
+        out["form_name"] = ""
     return out

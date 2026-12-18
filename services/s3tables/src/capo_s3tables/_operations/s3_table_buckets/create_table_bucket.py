@@ -69,7 +69,7 @@ def handle_response(
 ) -> capo_s3tables.types.create_table_bucket_response.CreateTableBucketResponse:
     out: capo_s3tables.types.create_table_bucket_response.CreateTableBucketResponse = (
         capo_s3tables.types.create_table_bucket_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -80,7 +80,7 @@ async def async_handle_response(
 ) -> capo_s3tables.types.create_table_bucket_response.CreateTableBucketResponse:
     out: capo_s3tables.types.create_table_bucket_response.CreateTableBucketResponse = (
         capo_s3tables.types.create_table_bucket_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -41,4 +41,24 @@ def serialize_json(value: ListRecordsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRecordsRequest:
     out: ListRecordsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("IdentityPoolId") is not None:
+        out["identity_pool_id"] = data["IdentityPoolId"]
+    else:
+        out["identity_pool_id"] = ""
+    if data.get("IdentityId") is not None:
+        out["identity_id"] = data["IdentityId"]
+    else:
+        out["identity_id"] = ""
+    if data.get("DatasetName") is not None:
+        out["dataset_name"] = data["DatasetName"]
+    else:
+        out["dataset_name"] = ""
+    if data.get("LastSyncCount") is not None:
+        out["last_sync_count"] = data["LastSyncCount"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("SyncSessionToken") is not None:
+        out["sync_session_token"] = data["SyncSessionToken"]
     return out

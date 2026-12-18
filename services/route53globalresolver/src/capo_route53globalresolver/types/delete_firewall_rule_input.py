@@ -21,4 +21,8 @@ def serialize_json(value: DeleteFirewallRuleInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteFirewallRuleInput:
     out: DeleteFirewallRuleInput = {}  # type: ignore[typeddict-item]
+    if data.get("firewallRuleId") is not None:
+        out["firewall_rule_id"] = data["firewallRuleId"]
+    else:
+        out["firewall_rule_id"] = ""
     return out

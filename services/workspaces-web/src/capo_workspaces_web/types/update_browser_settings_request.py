@@ -46,6 +46,10 @@ def serialize_json(value: UpdateBrowserSettingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateBrowserSettingsRequest:
     out: UpdateBrowserSettingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("browserSettingsArn") is not None:
+        out["browser_settings_arn"] = data["browserSettingsArn"]
+    else:
+        out["browser_settings_arn"] = ""
     if data.get("browserPolicy") is not None:
         out["browser_policy"] = data["browserPolicy"]
     if data.get("clientToken") is not None:

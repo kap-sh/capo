@@ -30,6 +30,10 @@ def serialize_json(value: UpdateBridgeStateRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateBridgeStateRequest:
     out: UpdateBridgeStateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("BridgeArn") is not None:
+        out["bridge_arn"] = data["BridgeArn"]
+    else:
+        out["bridge_arn"] = ""
     if data.get("desiredState") is not None:
         import capo_mediaconnect.types.desired_state
 

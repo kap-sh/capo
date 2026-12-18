@@ -21,4 +21,8 @@ def serialize_json(value: SendDurableExecutionCallbackHeartbeatRequest) -> dict:
 
 def deserialize_json(data: dict) -> SendDurableExecutionCallbackHeartbeatRequest:
     out: SendDurableExecutionCallbackHeartbeatRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CallbackId") is not None:
+        out["callback_id"] = data["CallbackId"]
+    else:
+        out["callback_id"] = ""
     return out

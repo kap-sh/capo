@@ -84,6 +84,10 @@ def serialize_json(value: PutSlotTypeRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutSlotTypeRequest:
     out: PutSlotTypeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("enumerationValues") is not None:

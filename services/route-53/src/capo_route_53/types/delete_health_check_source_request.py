@@ -26,4 +26,9 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> DeleteHealthCheckSourceRequest:
     out: DeleteHealthCheckSourceRequest = {}  # type: ignore[typeddict-item]
+    child_health_check_source_id = el.find("HealthCheckSourceId")
+    if child_health_check_source_id is not None:
+        out["health_check_source_id"] = str(child_health_check_source_id.text or "")
+    else:
+        out["health_check_source_id"] = ""
     return out

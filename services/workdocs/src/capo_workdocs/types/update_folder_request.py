@@ -46,6 +46,10 @@ def serialize_json(value: UpdateFolderRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateFolderRequest:
     out: UpdateFolderRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FolderId") is not None:
+        out["folder_id"] = data["FolderId"]
+    else:
+        out["folder_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("ParentFolderId") is not None:

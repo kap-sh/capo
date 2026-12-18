@@ -52,6 +52,10 @@ def deserialize_json(data: dict) -> CreateChangesetRequest:
     out: CreateChangesetRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("datasetId") is not None:
+        out["dataset_id"] = data["datasetId"]
+    else:
+        out["dataset_id"] = ""
     if data.get("changeType") is not None:
         import capo_finspace_data.types.change_type
 

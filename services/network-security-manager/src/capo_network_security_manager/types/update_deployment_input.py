@@ -84,6 +84,10 @@ def serialize_json(value: UpdateDeploymentInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDeploymentInput:
     out: UpdateDeploymentInput = {}  # type: ignore[typeddict-item]
+    if data.get("deploymentIdentifier") is not None:
+        out["deployment_identifier"] = data["deploymentIdentifier"]
+    else:
+        out["deployment_identifier"] = ""
     if data.get("updateToken") is not None:
         out["update_token"] = data["updateToken"]
     else:

@@ -35,4 +35,16 @@ def serialize_json(value: ListRunsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRunsRequest:
     out: ListRunsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    if data.get("runGroupId") is not None:
+        out["run_group_id"] = data["runGroupId"]
+    if data.get("batchId") is not None:
+        out["batch_id"] = data["batchId"]
+    if data.get("startingToken") is not None:
+        out["starting_token"] = data["startingToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("status") is not None:
+        out["status"] = data["status"]
     return out

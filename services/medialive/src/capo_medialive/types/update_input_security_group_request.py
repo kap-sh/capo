@@ -41,6 +41,10 @@ def serialize_json(value: UpdateInputSecurityGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateInputSecurityGroupRequest:
     out: UpdateInputSecurityGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InputSecurityGroupId") is not None:
+        out["input_security_group_id"] = data["InputSecurityGroupId"]
+    else:
+        out["input_security_group_id"] = ""
     if data.get("tags") is not None:
         import capo_medialive.types.tags
 

@@ -56,6 +56,10 @@ def serialize_json(value: StartDatasetGenerationRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartDatasetGenerationRequest:
     out: StartDatasetGenerationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("datasetId") is not None:
+        out["dataset_id"] = data["datasetId"]
+    else:
+        out["dataset_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     else:

@@ -23,4 +23,14 @@ def serialize_json(value: RejectDomainNameAccessAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> RejectDomainNameAccessAssociationRequest:
     out: RejectDomainNameAccessAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainNameAccessAssociationArn") is not None:
+        out["domain_name_access_association_arn"] = data[
+            "domainNameAccessAssociationArn"
+        ]
+    else:
+        out["domain_name_access_association_arn"] = ""
+    if data.get("domainNameArn") is not None:
+        out["domain_name_arn"] = data["domainNameArn"]
+    else:
+        out["domain_name_arn"] = ""
     return out

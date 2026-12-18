@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker_geospatial.types.list_raster_data_collections_output.ListRasterDataCollectionsOutput:
     out: capo_sagemaker_geospatial.types.list_raster_data_collections_output.ListRasterDataCollectionsOutput = capo_sagemaker_geospatial.types.list_raster_data_collections_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker_geospatial.types.list_raster_data_collections_output.ListRasterDataCollectionsOutput:
     out: capo_sagemaker_geospatial.types.list_raster_data_collections_output.ListRasterDataCollectionsOutput = capo_sagemaker_geospatial.types.list_raster_data_collections_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

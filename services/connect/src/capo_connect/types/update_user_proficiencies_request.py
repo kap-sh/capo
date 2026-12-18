@@ -32,6 +32,14 @@ def serialize_json(value: UpdateUserProficienciesRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateUserProficienciesRequest:
     out: UpdateUserProficienciesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("UserId") is not None:
+        out["user_id"] = data["UserId"]
+    else:
+        out["user_id"] = ""
     if data.get("UserProficiencies") is not None:
         import capo_connect.types.user_proficiency_list
 

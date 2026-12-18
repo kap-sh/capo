@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_billing.types.get_credit_allocation_history_response.GetCreditAllocationHistoryResponse:
     out: capo_billing.types.get_credit_allocation_history_response.GetCreditAllocationHistoryResponse = capo_billing.types.get_credit_allocation_history_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_billing.types.get_credit_allocation_history_response.GetCreditAllocationHistoryResponse:
     out: capo_billing.types.get_credit_allocation_history_response.GetCreditAllocationHistoryResponse = capo_billing.types.get_credit_allocation_history_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -67,8 +67,16 @@ def serialize_json(value: UpdateGlossaryTermInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateGlossaryTermInput:
     out: UpdateGlossaryTermInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("glossaryIdentifier") is not None:
         out["glossary_identifier"] = data["glossaryIdentifier"]
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("shortDescription") is not None:

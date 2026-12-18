@@ -24,4 +24,10 @@ def serialize_json(value: GetDomainPermissionsPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDomainPermissionsPolicyRequest:
     out: GetDomainPermissionsPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domain") is not None:
+        out["domain"] = data["domain"]
+    else:
+        out["domain"] = ""
+    if data.get("domainOwner") is not None:
+        out["domain_owner"] = data["domainOwner"]
     return out

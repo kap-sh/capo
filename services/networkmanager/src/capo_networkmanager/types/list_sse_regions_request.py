@@ -27,4 +27,12 @@ def serialize_json(value: ListSSERegionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSSERegionsRequest:
     out: ListSSERegionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SseVendor") is not None:
+        out["sse_vendor"] = data["SseVendor"]
+    else:
+        out["sse_vendor"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

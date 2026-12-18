@@ -24,4 +24,20 @@ def serialize_json(value: DescribeAttachedFilesConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeAttachedFilesConfigurationRequest:
     out: DescribeAttachedFilesConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("AttachmentScope") is not None:
+        import capo_connect.types.attachment_scope
+
+        out["attachment_scope"] = capo_connect.types.attachment_scope.deserialize_json(
+            data["AttachmentScope"]
+        )
+    else:
+        import typing
+
+        out["attachment_scope"] = typing.cast(
+            "capo_connect.types.attachment_scope.AttachmentScope", ""
+        )
     return out

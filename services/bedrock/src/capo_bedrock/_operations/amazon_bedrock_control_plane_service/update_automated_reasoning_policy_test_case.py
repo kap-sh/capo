@@ -73,7 +73,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_bedrock.types.update_automated_reasoning_policy_test_case_response.UpdateAutomatedReasoningPolicyTestCaseResponse:
     out: capo_bedrock.types.update_automated_reasoning_policy_test_case_response.UpdateAutomatedReasoningPolicyTestCaseResponse = capo_bedrock.types.update_automated_reasoning_policy_test_case_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -82,7 +82,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_bedrock.types.update_automated_reasoning_policy_test_case_response.UpdateAutomatedReasoningPolicyTestCaseResponse:
     out: capo_bedrock.types.update_automated_reasoning_policy_test_case_response.UpdateAutomatedReasoningPolicyTestCaseResponse = capo_bedrock.types.update_automated_reasoning_policy_test_case_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

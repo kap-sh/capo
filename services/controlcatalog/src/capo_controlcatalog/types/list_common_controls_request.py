@@ -41,6 +41,10 @@ def serialize_json(value: ListCommonControlsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListCommonControlsRequest:
     out: ListCommonControlsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     if data.get("CommonControlFilter") is not None:
         import capo_controlcatalog.types.common_control_filter
 

@@ -21,4 +21,8 @@ def serialize_json(value: GetContextStoreRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetContextStoreRequest:
     out: GetContextStoreRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ContextStoreId") is not None:
+        out["context_store_id"] = data["ContextStoreId"]
+    else:
+        out["context_store_id"] = ""
     return out

@@ -23,4 +23,12 @@ def serialize_json(value: GetUserJourneyRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetUserJourneyRequest:
     out: GetUserJourneyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("systemArn") is not None:
+        out["system_arn"] = data["systemArn"]
+    else:
+        out["system_arn"] = ""
+    if data.get("userJourneyId") is not None:
+        out["user_journey_id"] = data["userJourneyId"]
+    else:
+        out["user_journey_id"] = ""
     return out

@@ -77,7 +77,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.update_self_upgrade_configuration_response.UpdateSelfUpgradeConfigurationResponse:
     out: capo_quicksight.types.update_self_upgrade_configuration_response.UpdateSelfUpgradeConfigurationResponse = capo_quicksight.types.update_self_upgrade_configuration_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     out["status"] = response.status
     return out
@@ -87,7 +87,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.update_self_upgrade_configuration_response.UpdateSelfUpgradeConfigurationResponse:
     out: capo_quicksight.types.update_self_upgrade_configuration_response.UpdateSelfUpgradeConfigurationResponse = capo_quicksight.types.update_self_upgrade_configuration_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     out["status"] = response.status
     return out

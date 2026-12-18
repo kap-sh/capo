@@ -29,6 +29,10 @@ def serialize_json(value: UpdateKeyRegistrationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateKeyRegistrationRequest:
     out: UpdateKeyRegistrationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
     if data.get("KeyRegistration") is not None:
         import capo_quicksight.types.key_registration
 

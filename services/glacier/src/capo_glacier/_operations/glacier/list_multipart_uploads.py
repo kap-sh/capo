@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_glacier.types.list_multipart_uploads_output.ListMultipartUploadsOutput:
     out: capo_glacier.types.list_multipart_uploads_output.ListMultipartUploadsOutput = (
         capo_glacier.types.list_multipart_uploads_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_glacier.types.list_multipart_uploads_output.ListMultipartUploadsOutput:
     out: capo_glacier.types.list_multipart_uploads_output.ListMultipartUploadsOutput = (
         capo_glacier.types.list_multipart_uploads_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

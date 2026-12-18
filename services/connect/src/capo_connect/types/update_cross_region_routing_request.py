@@ -25,6 +25,10 @@ def serialize_json(value: UpdateCrossRegionRoutingRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCrossRegionRoutingRequest:
     out: UpdateCrossRegionRoutingRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("IsolatedAll") is not None:
         out["isolated_all"] = data["IsolatedAll"]
     else:

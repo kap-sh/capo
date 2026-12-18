@@ -30,4 +30,20 @@ def serialize_xml(value: ListHostedZonesRequest, parent: Element, tag: str) -> N
 
 def deserialize_xml(el: Element) -> ListHostedZonesRequest:
     out: ListHostedZonesRequest = {}  # type: ignore[typeddict-item]
+    child_marker = el.find("Marker")
+    if child_marker is not None:
+        out["marker"] = str(child_marker.text or "")
+    child_max_items = el.find("MaxItems")
+    if child_max_items is not None:
+        out["max_items"] = int(child_max_items.text or "")
+    child_delegation_set_id = el.find("DelegationSetId")
+    if child_delegation_set_id is not None:
+        out["delegation_set_id"] = str(child_delegation_set_id.text or "")
+    child_hosted_zone_type = el.find("HostedZoneType")
+    if child_hosted_zone_type is not None:
+        import capo_route_53.types.hosted_zone_type
+
+        out["hosted_zone_type"] = capo_route_53.types.hosted_zone_type.deserialize_xml(
+            child_hosted_zone_type
+        )
     return out

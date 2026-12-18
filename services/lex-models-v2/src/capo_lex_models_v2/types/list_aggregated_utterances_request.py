@@ -83,6 +83,10 @@ def serialize_json(value: ListAggregatedUtterancesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAggregatedUtterancesRequest:
     out: ListAggregatedUtterancesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
     if data.get("botAliasId") is not None:
         out["bot_alias_id"] = data["botAliasId"]
     if data.get("botVersion") is not None:

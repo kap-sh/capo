@@ -104,7 +104,7 @@ def handle_response(
     capo_neptunedata.types.manage_sparql_statistics_output.ManageSparqlStatisticsOutput
 ):
     out: capo_neptunedata.types.manage_sparql_statistics_output.ManageSparqlStatisticsOutput = capo_neptunedata.types.manage_sparql_statistics_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -115,7 +115,7 @@ async def async_handle_response(
     capo_neptunedata.types.manage_sparql_statistics_output.ManageSparqlStatisticsOutput
 ):
     out: capo_neptunedata.types.manage_sparql_statistics_output.ManageSparqlStatisticsOutput = capo_neptunedata.types.manage_sparql_statistics_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -20,4 +20,8 @@ def serialize_json(value: GetUpgradeStatusRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetUpgradeStatusRequest:
     out: GetUpgradeStatusRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     return out

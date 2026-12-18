@@ -88,7 +88,7 @@ def handle_response(
 ) -> capo_quicksight.types.create_template_response.CreateTemplateResponse:
     out: capo_quicksight.types.create_template_response.CreateTemplateResponse = (
         capo_quicksight.types.create_template_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     out["status"] = response.status
@@ -100,7 +100,7 @@ async def async_handle_response(
 ) -> capo_quicksight.types.create_template_response.CreateTemplateResponse:
     out: capo_quicksight.types.create_template_response.CreateTemplateResponse = (
         capo_quicksight.types.create_template_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     out["status"] = response.status

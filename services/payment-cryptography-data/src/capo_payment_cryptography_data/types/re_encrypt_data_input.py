@@ -72,6 +72,10 @@ def serialize_json(value: ReEncryptDataInput) -> dict:
 
 def deserialize_json(data: dict) -> ReEncryptDataInput:
     out: ReEncryptDataInput = {}  # type: ignore[typeddict-item]
+    if data.get("IncomingKeyIdentifier") is not None:
+        out["incoming_key_identifier"] = data["IncomingKeyIdentifier"]
+    else:
+        out["incoming_key_identifier"] = ""
     if data.get("OutgoingKeyIdentifier") is not None:
         out["outgoing_key_identifier"] = data["OutgoingKeyIdentifier"]
     else:

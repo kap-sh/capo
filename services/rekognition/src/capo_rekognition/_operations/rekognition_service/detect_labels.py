@@ -82,7 +82,7 @@ def handle_response(
 ) -> capo_rekognition.types.detect_labels_response.DetectLabelsResponse:
     out: capo_rekognition.types.detect_labels_response.DetectLabelsResponse = (
         capo_rekognition.types.detect_labels_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -93,7 +93,7 @@ async def async_handle_response(
 ) -> capo_rekognition.types.detect_labels_response.DetectLabelsResponse:
     out: capo_rekognition.types.detect_labels_response.DetectLabelsResponse = (
         capo_rekognition.types.detect_labels_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

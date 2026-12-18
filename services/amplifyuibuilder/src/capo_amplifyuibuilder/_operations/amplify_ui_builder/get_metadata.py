@@ -51,7 +51,7 @@ def handle_response(
 ) -> capo_amplifyuibuilder.types.get_metadata_response.GetMetadataResponse:
     out: capo_amplifyuibuilder.types.get_metadata_response.GetMetadataResponse = (
         capo_amplifyuibuilder.types.get_metadata_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -62,7 +62,7 @@ async def async_handle_response(
 ) -> capo_amplifyuibuilder.types.get_metadata_response.GetMetadataResponse:
     out: capo_amplifyuibuilder.types.get_metadata_response.GetMetadataResponse = (
         capo_amplifyuibuilder.types.get_metadata_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

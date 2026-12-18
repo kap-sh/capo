@@ -26,4 +26,10 @@ def serialize_json(value: GetUsagePlansRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetUsagePlansRequest:
     out: GetUsagePlansRequest = {}  # type: ignore[typeddict-item]
+    if data.get("position") is not None:
+        out["position"] = data["position"]
+    if data.get("keyId") is not None:
+        out["key_id"] = data["keyId"]
+    if data.get("limit") is not None:
+        out["limit"] = data["limit"]
     return out

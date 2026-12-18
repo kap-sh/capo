@@ -24,4 +24,10 @@ def serialize_json(value: AcceptCertificateTransferRequest) -> dict:
 
 def deserialize_json(data: dict) -> AcceptCertificateTransferRequest:
     out: AcceptCertificateTransferRequest = {}  # type: ignore[typeddict-item]
+    if data.get("certificateId") is not None:
+        out["certificate_id"] = data["certificateId"]
+    else:
+        out["certificate_id"] = ""
+    if data.get("setAsActive") is not None:
+        out["set_as_active"] = data["setAsActive"]
     return out

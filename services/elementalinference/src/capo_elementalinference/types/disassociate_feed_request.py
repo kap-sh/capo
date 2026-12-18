@@ -31,6 +31,10 @@ def serialize_json(value: DisassociateFeedRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateFeedRequest:
     out: DisassociateFeedRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("associatedResourceName") is not None:
         out["associated_resource_name"] = data["associatedResourceName"]
     else:

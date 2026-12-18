@@ -35,4 +35,36 @@ def serialize_json(value: ListAuditTasksRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAuditTasksRequest:
     out: ListAuditTasksRequest = {}  # type: ignore[typeddict-item]
+    if data.get("startTime") is not None:
+        import capo_iot.types.timestamp
+
+        out["start_time"] = capo_iot.types.timestamp.deserialize_json(data["startTime"])
+    else:
+        import datetime
+
+        out["start_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("endTime") is not None:
+        import capo_iot.types.timestamp
+
+        out["end_time"] = capo_iot.types.timestamp.deserialize_json(data["endTime"])
+    else:
+        import datetime
+
+        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("taskType") is not None:
+        import capo_iot.types.audit_task_type
+
+        out["task_type"] = capo_iot.types.audit_task_type.deserialize_json(
+            data["taskType"]
+        )
+    if data.get("taskStatus") is not None:
+        import capo_iot.types.audit_task_status
+
+        out["task_status"] = capo_iot.types.audit_task_status.deserialize_json(
+            data["taskStatus"]
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

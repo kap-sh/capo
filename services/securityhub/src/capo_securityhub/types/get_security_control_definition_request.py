@@ -23,4 +23,6 @@ def serialize_json(value: GetSecurityControlDefinitionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSecurityControlDefinitionRequest:
     out: GetSecurityControlDefinitionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SecurityControlId") is not None:
+        out["security_control_id"] = data["SecurityControlId"]
     return out

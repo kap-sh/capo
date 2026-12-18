@@ -66,7 +66,7 @@ def handle_response(
 ) -> capo_deadline.types.batch_get_job_entity_response.BatchGetJobEntityResponse:
     out: capo_deadline.types.batch_get_job_entity_response.BatchGetJobEntityResponse = (
         capo_deadline.types.batch_get_job_entity_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -77,7 +77,7 @@ async def async_handle_response(
 ) -> capo_deadline.types.batch_get_job_entity_response.BatchGetJobEntityResponse:
     out: capo_deadline.types.batch_get_job_entity_response.BatchGetJobEntityResponse = (
         capo_deadline.types.batch_get_job_entity_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

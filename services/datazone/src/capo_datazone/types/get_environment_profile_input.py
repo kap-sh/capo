@@ -24,4 +24,12 @@ def serialize_json(value: GetEnvironmentProfileInput) -> dict:
 
 def deserialize_json(data: dict) -> GetEnvironmentProfileInput:
     out: GetEnvironmentProfileInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
     return out

@@ -75,6 +75,10 @@ def serialize_json(value: UpdatePaymentManagerRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdatePaymentManagerRequest:
     out: UpdatePaymentManagerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("paymentManagerId") is not None:
+        out["payment_manager_id"] = data["paymentManagerId"]
+    else:
+        out["payment_manager_id"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("authorizerType") is not None:

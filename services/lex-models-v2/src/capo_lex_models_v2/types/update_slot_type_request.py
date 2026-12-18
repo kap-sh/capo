@@ -96,6 +96,10 @@ def serialize_json(value: UpdateSlotTypeRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSlotTypeRequest:
     out: UpdateSlotTypeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("slotTypeId") is not None:
+        out["slot_type_id"] = data["slotTypeId"]
+    else:
+        out["slot_type_id"] = ""
     if data.get("slotTypeName") is not None:
         out["slot_type_name"] = data["slotTypeName"]
     else:
@@ -120,6 +124,18 @@ def deserialize_json(data: dict) -> UpdateSlotTypeRequest:
         )
     if data.get("parentSlotTypeSignature") is not None:
         out["parent_slot_type_signature"] = data["parentSlotTypeSignature"]
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
+    if data.get("botVersion") is not None:
+        out["bot_version"] = data["botVersion"]
+    else:
+        out["bot_version"] = ""
+    if data.get("localeId") is not None:
+        out["locale_id"] = data["localeId"]
+    else:
+        out["locale_id"] = ""
     if data.get("externalSourceSetting") is not None:
         import capo_lex_models_v2.types.external_source_setting
 

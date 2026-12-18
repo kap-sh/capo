@@ -41,6 +41,10 @@ def serialize_json(value: CreateAutomatedReasoningPolicyVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateAutomatedReasoningPolicyVersionRequest:
     out: CreateAutomatedReasoningPolicyVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("policyArn") is not None:
+        out["policy_arn"] = data["policyArn"]
+    else:
+        out["policy_arn"] = ""
     if data.get("clientRequestToken") is not None:
         out["client_request_token"] = data["clientRequestToken"]
     if data.get("lastUpdatedDefinitionHash") is not None:

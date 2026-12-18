@@ -28,8 +28,14 @@ def serialize_json(value: CreateProvisioningTemplateVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateProvisioningTemplateVersionRequest:
     out: CreateProvisioningTemplateVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("templateName") is not None:
+        out["template_name"] = data["templateName"]
+    else:
+        out["template_name"] = ""
     if data.get("templateBody") is not None:
         out["template_body"] = data["templateBody"]
     else:
         out["template_body"] = ""
+    if data.get("setAsDefault") is not None:
+        out["set_as_default"] = data["setAsDefault"]
     return out

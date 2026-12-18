@@ -43,4 +43,8 @@ def deserialize_json(data: dict) -> UpdatePermissionsRequest:
         )
     else:
         out["update_instruction_batch"] = []
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
     return out

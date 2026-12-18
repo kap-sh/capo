@@ -21,4 +21,8 @@ def serialize_json(value: StopInputDeviceRequest) -> dict:
 
 def deserialize_json(data: dict) -> StopInputDeviceRequest:
     out: StopInputDeviceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InputDeviceId") is not None:
+        out["input_device_id"] = data["InputDeviceId"]
+    else:
+        out["input_device_id"] = ""
     return out

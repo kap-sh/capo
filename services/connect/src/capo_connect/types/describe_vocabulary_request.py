@@ -24,4 +24,12 @@ def serialize_json(value: DescribeVocabularyRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeVocabularyRequest:
     out: DescribeVocabularyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("VocabularyId") is not None:
+        out["vocabulary_id"] = data["VocabularyId"]
+    else:
+        out["vocabulary_id"] = ""
     return out

@@ -89,6 +89,10 @@ def serialize_json(value: CalculateRouteMatrixRequest) -> dict:
 
 def deserialize_json(data: dict) -> CalculateRouteMatrixRequest:
     out: CalculateRouteMatrixRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CalculatorName") is not None:
+        out["calculator_name"] = data["CalculatorName"]
+    else:
+        out["calculator_name"] = ""
     if data.get("DeparturePositions") is not None:
         import capo_location.types.position_list
 
@@ -135,6 +139,8 @@ def deserialize_json(data: dict) -> CalculateRouteMatrixRequest:
                 data["TruckModeOptions"]
             )
         )
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     return out
 
 

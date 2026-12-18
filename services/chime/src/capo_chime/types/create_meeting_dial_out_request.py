@@ -32,6 +32,10 @@ def serialize_json(value: CreateMeetingDialOutRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateMeetingDialOutRequest:
     out: CreateMeetingDialOutRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MeetingId") is not None:
+        out["meeting_id"] = data["MeetingId"]
+    else:
+        out["meeting_id"] = ""
     if data.get("FromPhoneNumber") is not None:
         out["from_phone_number"] = data["FromPhoneNumber"]
     else:

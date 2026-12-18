@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appsync.types.associate_merged_graphql_api_response.AssociateMergedGraphqlApiResponse:
     out: capo_appsync.types.associate_merged_graphql_api_response.AssociateMergedGraphqlApiResponse = capo_appsync.types.associate_merged_graphql_api_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appsync.types.associate_merged_graphql_api_response.AssociateMergedGraphqlApiResponse:
     out: capo_appsync.types.associate_merged_graphql_api_response.AssociateMergedGraphqlApiResponse = capo_appsync.types.associate_merged_graphql_api_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

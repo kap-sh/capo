@@ -76,7 +76,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_qapps.types.export_q_app_session_data_output.ExportQAppSessionDataOutput:
     out: capo_qapps.types.export_q_app_session_data_output.ExportQAppSessionDataOutput = capo_qapps.types.export_q_app_session_data_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -85,7 +85,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_qapps.types.export_q_app_session_data_output.ExportQAppSessionDataOutput:
     out: capo_qapps.types.export_q_app_session_data_output.ExportQAppSessionDataOutput = capo_qapps.types.export_q_app_session_data_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

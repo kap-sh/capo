@@ -21,4 +21,8 @@ def serialize_json(value: DeleteDatastoreRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteDatastoreRequest:
     out: DeleteDatastoreRequest = {}  # type: ignore[typeddict-item]
+    if data.get("datastoreId") is not None:
+        out["datastore_id"] = data["datastoreId"]
+    else:
+        out["datastore_id"] = ""
     return out

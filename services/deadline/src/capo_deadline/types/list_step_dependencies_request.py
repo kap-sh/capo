@@ -36,4 +36,24 @@ def serialize_json(value: ListStepDependenciesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListStepDependenciesRequest:
     out: ListStepDependenciesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("queueId") is not None:
+        out["queue_id"] = data["queueId"]
+    else:
+        out["queue_id"] = ""
+    if data.get("jobId") is not None:
+        out["job_id"] = data["jobId"]
+    else:
+        out["job_id"] = ""
+    if data.get("stepId") is not None:
+        out["step_id"] = data["stepId"]
+    else:
+        out["step_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

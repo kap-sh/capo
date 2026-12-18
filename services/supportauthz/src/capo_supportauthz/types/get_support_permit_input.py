@@ -23,4 +23,8 @@ def serialize_json(value: GetSupportPermitInput) -> dict:
 
 def deserialize_json(data: dict) -> GetSupportPermitInput:
     out: GetSupportPermitInput = {}  # type: ignore[typeddict-item]
+    if data.get("supportPermitIdentifier") is not None:
+        out["support_permit_identifier"] = data["supportPermitIdentifier"]
+    else:
+        out["support_permit_identifier"] = ""
     return out

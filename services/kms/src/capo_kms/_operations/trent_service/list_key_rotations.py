@@ -68,7 +68,7 @@ def handle_response(
 ) -> capo_kms.types.list_key_rotations_response.ListKeyRotationsResponse:
     out: capo_kms.types.list_key_rotations_response.ListKeyRotationsResponse = (
         capo_kms.types.list_key_rotations_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -79,7 +79,7 @@ async def async_handle_response(
 ) -> capo_kms.types.list_key_rotations_response.ListKeyRotationsResponse:
     out: capo_kms.types.list_key_rotations_response.ListKeyRotationsResponse = (
         capo_kms.types.list_key_rotations_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

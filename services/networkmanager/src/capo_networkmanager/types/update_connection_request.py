@@ -40,6 +40,14 @@ def serialize_json(value: UpdateConnectionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateConnectionRequest:
     out: UpdateConnectionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GlobalNetworkId") is not None:
+        out["global_network_id"] = data["GlobalNetworkId"]
+    else:
+        out["global_network_id"] = ""
+    if data.get("ConnectionId") is not None:
+        out["connection_id"] = data["ConnectionId"]
+    else:
+        out["connection_id"] = ""
     if data.get("LinkId") is not None:
         out["link_id"] = data["LinkId"]
     if data.get("ConnectedLinkId") is not None:

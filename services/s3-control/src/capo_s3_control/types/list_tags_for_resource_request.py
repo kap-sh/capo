@@ -25,4 +25,9 @@ def serialize_xml(value: ListTagsForResourceRequest, parent: Element, tag: str) 
 
 def deserialize_xml(el: Element) -> ListTagsForResourceRequest:
     out: ListTagsForResourceRequest = {}  # type: ignore[typeddict-item]
+    child_resource_arn = el.find("ResourceArn")
+    if child_resource_arn is not None:
+        out["resource_arn"] = str(child_resource_arn.text or "")
+    else:
+        out["resource_arn"] = ""
     return out

@@ -64,6 +64,10 @@ def deserialize_json(data: dict) -> CreateProductRestEndpointPageRequest:
                 data["displayContent"]
             )
         )
+    if data.get("PortalProductId") is not None:
+        out["portal_product_id"] = data["PortalProductId"]
+    else:
+        out["portal_product_id"] = ""
     if data.get("restEndpointIdentifier") is not None:
         import capo_apigatewayv2.types.rest_endpoint_identifier
 

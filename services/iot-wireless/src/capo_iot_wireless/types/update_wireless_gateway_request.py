@@ -64,6 +64,10 @@ def serialize_json(value: UpdateWirelessGatewayRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateWirelessGatewayRequest:
     out: UpdateWirelessGatewayRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Description") is not None:

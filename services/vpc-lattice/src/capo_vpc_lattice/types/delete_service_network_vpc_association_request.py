@@ -21,4 +21,10 @@ def serialize_json(value: DeleteServiceNetworkVpcAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteServiceNetworkVpcAssociationRequest:
     out: DeleteServiceNetworkVpcAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("serviceNetworkVpcAssociationIdentifier") is not None:
+        out["service_network_vpc_association_identifier"] = data[
+            "serviceNetworkVpcAssociationIdentifier"
+        ]
+    else:
+        out["service_network_vpc_association_identifier"] = ""
     return out

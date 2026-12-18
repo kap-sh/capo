@@ -27,4 +27,16 @@ def serialize_json(value: GetSnapshotBlockRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSnapshotBlockRequest:
     out: GetSnapshotBlockRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SnapshotId") is not None:
+        out["snapshot_id"] = data["SnapshotId"]
+    else:
+        out["snapshot_id"] = ""
+    if data.get("BlockIndex") is not None:
+        out["block_index"] = data["BlockIndex"]
+    else:
+        out["block_index"] = 0
+    if data.get("BlockToken") is not None:
+        out["block_token"] = data["BlockToken"]
+    else:
+        out["block_token"] = ""
     return out

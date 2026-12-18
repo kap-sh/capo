@@ -37,7 +37,7 @@ def handle_response(
 ) -> capo_sagemaker.types.add_tags_output.AddTagsOutput:
     out: capo_sagemaker.types.add_tags_output.AddTagsOutput = (
         capo_sagemaker.types.add_tags_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -48,7 +48,7 @@ async def async_handle_response(
 ) -> capo_sagemaker.types.add_tags_output.AddTagsOutput:
     out: capo_sagemaker.types.add_tags_output.AddTagsOutput = (
         capo_sagemaker.types.add_tags_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

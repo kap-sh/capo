@@ -22,4 +22,15 @@ def serialize_xml(value: GetAccountLimitRequest, parent: Element, tag: str) -> N
 
 def deserialize_xml(el: Element) -> GetAccountLimitRequest:
     out: GetAccountLimitRequest = {}  # type: ignore[typeddict-item]
+    child_type = el.find("Type")
+    if child_type is not None:
+        import capo_route_53.types.account_limit_type
+
+        out["type"] = capo_route_53.types.account_limit_type.deserialize_xml(child_type)
+    else:
+        import typing
+
+        out["type"] = typing.cast(
+            "capo_route_53.types.account_limit_type.AccountLimitType", ""
+        )
     return out

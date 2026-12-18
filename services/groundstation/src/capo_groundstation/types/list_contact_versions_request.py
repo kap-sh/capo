@@ -29,4 +29,12 @@ def serialize_json(value: ListContactVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListContactVersionsRequest:
     out: ListContactVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("contactId") is not None:
+        out["contact_id"] = data["contactId"]
+    else:
+        out["contact_id"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

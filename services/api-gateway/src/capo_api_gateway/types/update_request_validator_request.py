@@ -36,6 +36,14 @@ def serialize_json(value: UpdateRequestValidatorRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRequestValidatorRequest:
     out: UpdateRequestValidatorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
+    if data.get("requestValidatorId") is not None:
+        out["request_validator_id"] = data["requestValidatorId"]
+    else:
+        out["request_validator_id"] = ""
     if data.get("patchOperations") is not None:
         import capo_api_gateway.types.list_of_patch_operation
 

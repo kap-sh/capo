@@ -21,4 +21,8 @@ def serialize_json(value: GetRenewalPricingInput) -> dict:
 
 def deserialize_json(data: dict) -> GetRenewalPricingInput:
     out: GetRenewalPricingInput = {}  # type: ignore[typeddict-item]
+    if data.get("OutpostIdentifier") is not None:
+        out["outpost_identifier"] = data["OutpostIdentifier"]
+    else:
+        out["outpost_identifier"] = ""
     return out

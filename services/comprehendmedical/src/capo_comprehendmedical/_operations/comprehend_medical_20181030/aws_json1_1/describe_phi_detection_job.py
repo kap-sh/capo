@@ -59,7 +59,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_comprehendmedical.types.describe_phi_detection_job_response.DescribePHIDetectionJobResponse:
     out: capo_comprehendmedical.types.describe_phi_detection_job_response.DescribePHIDetectionJobResponse = capo_comprehendmedical.types.describe_phi_detection_job_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -68,7 +68,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_comprehendmedical.types.describe_phi_detection_job_response.DescribePHIDetectionJobResponse:
     out: capo_comprehendmedical.types.describe_phi_detection_job_response.DescribePHIDetectionJobResponse = capo_comprehendmedical.types.describe_phi_detection_job_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

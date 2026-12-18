@@ -35,4 +35,13 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ListAccessGrantsLocationsRequest:
     out: ListAccessGrantsLocationsRequest = {}  # type: ignore[typeddict-item]
+    child_next_token = el.find("NextToken")
+    if child_next_token is not None:
+        out["next_token"] = str(child_next_token.text or "")
+    child_max_results = el.find("MaxResults")
+    if child_max_results is not None:
+        out["max_results"] = int(child_max_results.text or "")
+    child_location_scope = el.find("LocationScope")
+    if child_location_scope is not None:
+        out["location_scope"] = str(child_location_scope.text or "")
     return out

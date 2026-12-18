@@ -38,4 +38,30 @@ def serialize_json(value: ListGitBranchesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListGitBranchesRequest:
     out: ListGitBranchesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Provider") is not None:
+        import capo_amplifygen3.types.git_provider
+
+        out["provider"] = capo_amplifygen3.types.git_provider.deserialize_json(
+            data["Provider"]
+        )
+    else:
+        import typing
+
+        out["provider"] = typing.cast(
+            "capo_amplifygen3.types.git_provider.GitProvider", ""
+        )
+    if data.get("Owner") is not None:
+        out["owner"] = data["Owner"]
+    else:
+        out["owner"] = ""
+    if data.get("RepositoryName") is not None:
+        out["repository_name"] = data["RepositoryName"]
+    if data.get("RepositoryPath") is not None:
+        out["repository_path"] = data["RepositoryPath"]
+    else:
+        out["repository_path"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

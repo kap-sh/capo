@@ -25,6 +25,10 @@ def serialize_json(value: PutTableBucketPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutTableBucketPolicyRequest:
     out: PutTableBucketPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableBucketARN") is not None:
+        out["table_bucket_arn"] = data["tableBucketARN"]
+    else:
+        out["table_bucket_arn"] = ""
     if data.get("resourcePolicy") is not None:
         out["resource_policy"] = data["resourcePolicy"]
     else:

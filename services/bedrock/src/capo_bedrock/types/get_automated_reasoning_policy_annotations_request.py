@@ -26,4 +26,12 @@ def serialize_json(value: GetAutomatedReasoningPolicyAnnotationsRequest) -> dict
 
 def deserialize_json(data: dict) -> GetAutomatedReasoningPolicyAnnotationsRequest:
     out: GetAutomatedReasoningPolicyAnnotationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("policyArn") is not None:
+        out["policy_arn"] = data["policyArn"]
+    else:
+        out["policy_arn"] = ""
+    if data.get("buildWorkflowId") is not None:
+        out["build_workflow_id"] = data["buildWorkflowId"]
+    else:
+        out["build_workflow_id"] = ""
     return out

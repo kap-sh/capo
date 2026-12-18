@@ -32,6 +32,10 @@ def serialize_json(value: AssociateBackupVaultMpaApprovalTeamInput) -> dict:
 
 def deserialize_json(data: dict) -> AssociateBackupVaultMpaApprovalTeamInput:
     out: AssociateBackupVaultMpaApprovalTeamInput = {}  # type: ignore[typeddict-item]
+    if data.get("BackupVaultName") is not None:
+        out["backup_vault_name"] = data["BackupVaultName"]
+    else:
+        out["backup_vault_name"] = ""
     if data.get("MpaApprovalTeamArn") is not None:
         out["mpa_approval_team_arn"] = data["MpaApprovalTeamArn"]
     else:

@@ -36,4 +36,8 @@ def deserialize_json(data: dict) -> RebootBrokerRequest:
         out["broker_ids"] = capo_kafka.types.__list_of__string.deserialize_json(
             data["brokerIds"]
         )
+    if data.get("ClusterArn") is not None:
+        out["cluster_arn"] = data["ClusterArn"]
+    else:
+        out["cluster_arn"] = ""
     return out

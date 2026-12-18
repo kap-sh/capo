@@ -77,7 +77,7 @@ def handle_response(
 ) -> capo_bedrock_agentcore.types.list_sessions_output.ListSessionsOutput:
     out: capo_bedrock_agentcore.types.list_sessions_output.ListSessionsOutput = (
         capo_bedrock_agentcore.types.list_sessions_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -88,7 +88,7 @@ async def async_handle_response(
 ) -> capo_bedrock_agentcore.types.list_sessions_output.ListSessionsOutput:
     out: capo_bedrock_agentcore.types.list_sessions_output.ListSessionsOutput = (
         capo_bedrock_agentcore.types.list_sessions_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -23,4 +23,12 @@ def serialize_json(value: GenerateFindingRecommendationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GenerateFindingRecommendationRequest:
     out: GenerateFindingRecommendationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("analyzerArn") is not None:
+        out["analyzer_arn"] = data["analyzerArn"]
+    else:
+        out["analyzer_arn"] = ""
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     return out

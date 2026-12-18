@@ -21,4 +21,8 @@ def serialize_json(value: DeleteBrokerRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteBrokerRequest:
     out: DeleteBrokerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("BrokerId") is not None:
+        out["broker_id"] = data["BrokerId"]
+    else:
+        out["broker_id"] = ""
     return out

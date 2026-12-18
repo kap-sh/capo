@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_wellarchitected.types.list_review_template_answers_output.ListReviewTemplateAnswersOutput:
     out: capo_wellarchitected.types.list_review_template_answers_output.ListReviewTemplateAnswersOutput = capo_wellarchitected.types.list_review_template_answers_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_wellarchitected.types.list_review_template_answers_output.ListReviewTemplateAnswersOutput:
     out: capo_wellarchitected.types.list_review_template_answers_output.ListReviewTemplateAnswersOutput = capo_wellarchitected.types.list_review_template_answers_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

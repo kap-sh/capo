@@ -33,6 +33,10 @@ def serialize_json(value: ExchangeCodeForTokenRequest) -> dict:
 
 def deserialize_json(data: dict) -> ExchangeCodeForTokenRequest:
     out: ExchangeCodeForTokenRequest = {}  # type: ignore[typeddict-item]
+    if data.get("provider") is not None:
+        out["provider"] = data["provider"]
+    else:
+        out["provider"] = ""
     if data.get("request") is not None:
         import capo_amplifyuibuilder.types.exchange_code_for_token_request_body
 

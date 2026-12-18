@@ -42,6 +42,10 @@ def serialize_json(value: ListEntitiesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListEntitiesRequest:
     out: ListEntitiesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
     if data.get("filters") is not None:
         import capo_iottwinmaker.types.list_entities_filters
 

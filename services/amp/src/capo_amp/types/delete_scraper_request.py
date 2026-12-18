@@ -24,4 +24,10 @@ def serialize_json(value: DeleteScraperRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteScraperRequest:
     out: DeleteScraperRequest = {}  # type: ignore[typeddict-item]
+    if data.get("scraperId") is not None:
+        out["scraper_id"] = data["scraperId"]
+    else:
+        out["scraper_id"] = ""
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

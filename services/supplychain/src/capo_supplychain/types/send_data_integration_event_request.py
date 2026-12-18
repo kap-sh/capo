@@ -65,6 +65,10 @@ def serialize_json(value: SendDataIntegrationEventRequest) -> dict:
 
 def deserialize_json(data: dict) -> SendDataIntegrationEventRequest:
     out: SendDataIntegrationEventRequest = {}  # type: ignore[typeddict-item]
+    if data.get("instanceId") is not None:
+        out["instance_id"] = data["instanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("eventType") is not None:
         import capo_supplychain.types.data_integration_event_type
 

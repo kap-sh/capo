@@ -77,7 +77,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_endusermessaging.types.send_notify_code_verification_output.SendNotifyCodeVerificationOutput:
     out: capo_endusermessaging.types.send_notify_code_verification_output.SendNotifyCodeVerificationOutput = capo_endusermessaging.types.send_notify_code_verification_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -86,7 +86,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_endusermessaging.types.send_notify_code_verification_output.SendNotifyCodeVerificationOutput:
     out: capo_endusermessaging.types.send_notify_code_verification_output.SendNotifyCodeVerificationOutput = capo_endusermessaging.types.send_notify_code_verification_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -28,6 +28,14 @@ def serialize_json(value: RevokeSubscriptionInput) -> dict:
 
 def deserialize_json(data: dict) -> RevokeSubscriptionInput:
     out: RevokeSubscriptionInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("retainPermissions") is not None:
         out["retain_permissions"] = data["retainPermissions"]
     return out

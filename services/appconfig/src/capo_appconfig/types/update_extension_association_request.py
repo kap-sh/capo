@@ -32,6 +32,10 @@ def serialize_json(value: UpdateExtensionAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateExtensionAssociationRequest:
     out: UpdateExtensionAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ExtensionAssociationId") is not None:
+        out["extension_association_id"] = data["ExtensionAssociationId"]
+    else:
+        out["extension_association_id"] = ""
     if data.get("Parameters") is not None:
         import capo_appconfig.types.parameter_value_map
 

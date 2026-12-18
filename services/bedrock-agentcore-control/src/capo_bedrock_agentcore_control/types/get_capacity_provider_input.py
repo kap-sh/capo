@@ -23,4 +23,8 @@ def serialize_json(value: GetCapacityProviderInput) -> dict:
 
 def deserialize_json(data: dict) -> GetCapacityProviderInput:
     out: GetCapacityProviderInput = {}  # type: ignore[typeddict-item]
+    if data.get("capacityProviderId") is not None:
+        out["capacity_provider_id"] = data["capacityProviderId"]
+    else:
+        out["capacity_provider_id"] = ""
     return out

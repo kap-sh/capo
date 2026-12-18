@@ -26,4 +26,12 @@ def serialize_json(value: ListDecisionEvidenceRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDecisionEvidenceRequest:
     out: ListDecisionEvidenceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("decisionId") is not None:
+        out["decision_id"] = data["decisionId"]
+    else:
+        out["decision_id"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

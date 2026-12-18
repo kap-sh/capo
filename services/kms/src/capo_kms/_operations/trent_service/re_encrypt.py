@@ -96,7 +96,7 @@ def handle_response(
 ) -> capo_kms.types.re_encrypt_response.ReEncryptResponse:
     out: capo_kms.types.re_encrypt_response.ReEncryptResponse = (
         capo_kms.types.re_encrypt_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -107,7 +107,7 @@ async def async_handle_response(
 ) -> capo_kms.types.re_encrypt_response.ReEncryptResponse:
     out: capo_kms.types.re_encrypt_response.ReEncryptResponse = (
         capo_kms.types.re_encrypt_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

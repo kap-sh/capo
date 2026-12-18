@@ -52,7 +52,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cost_explorer.types.get_anomaly_subscriptions_response.GetAnomalySubscriptionsResponse:
     out: capo_cost_explorer.types.get_anomaly_subscriptions_response.GetAnomalySubscriptionsResponse = capo_cost_explorer.types.get_anomaly_subscriptions_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -61,7 +61,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cost_explorer.types.get_anomaly_subscriptions_response.GetAnomalySubscriptionsResponse:
     out: capo_cost_explorer.types.get_anomaly_subscriptions_response.GetAnomalySubscriptionsResponse = capo_cost_explorer.types.get_anomaly_subscriptions_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

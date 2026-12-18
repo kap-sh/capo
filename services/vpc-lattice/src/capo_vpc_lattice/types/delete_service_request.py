@@ -21,4 +21,8 @@ def serialize_json(value: DeleteServiceRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteServiceRequest:
     out: DeleteServiceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("serviceIdentifier") is not None:
+        out["service_identifier"] = data["serviceIdentifier"]
+    else:
+        out["service_identifier"] = ""
     return out

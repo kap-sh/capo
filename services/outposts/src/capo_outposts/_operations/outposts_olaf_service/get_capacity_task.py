@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_outposts.types.get_capacity_task_output.GetCapacityTaskOutput:
     out: capo_outposts.types.get_capacity_task_output.GetCapacityTaskOutput = (
         capo_outposts.types.get_capacity_task_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_outposts.types.get_capacity_task_output.GetCapacityTaskOutput:
     out: capo_outposts.types.get_capacity_task_output.GetCapacityTaskOutput = (
         capo_outposts.types.get_capacity_task_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

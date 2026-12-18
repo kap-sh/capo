@@ -52,6 +52,27 @@ def serialize_xml(value: ListPartsRequest, parent: Element, tag: str) -> None:
 
 def deserialize_xml(el: Element) -> ListPartsRequest:
     out: ListPartsRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
+    child_key = el.find("Key")
+    if child_key is not None:
+        out["key"] = str(child_key.text or "")
+    else:
+        out["key"] = ""
+    child_max_parts = el.find("MaxParts")
+    if child_max_parts is not None:
+        out["max_parts"] = int(child_max_parts.text or "")
+    child_part_number_marker = el.find("PartNumberMarker")
+    if child_part_number_marker is not None:
+        out["part_number_marker"] = str(child_part_number_marker.text or "")
+    child_upload_id = el.find("UploadId")
+    if child_upload_id is not None:
+        out["upload_id"] = str(child_upload_id.text or "")
+    else:
+        out["upload_id"] = ""
     return out
 
 

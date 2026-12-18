@@ -27,4 +27,14 @@ def serialize_json(value: DeleteTemplateShareInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteTemplateShareInput:
     out: DeleteTemplateShareInput = {}  # type: ignore[typeddict-item]
+    if data.get("ShareId") is not None:
+        out["share_id"] = data["ShareId"]
+    else:
+        out["share_id"] = ""
+    if data.get("TemplateArn") is not None:
+        out["template_arn"] = data["TemplateArn"]
+    else:
+        out["template_arn"] = ""
+    if data.get("ClientRequestToken") is not None:
+        out["client_request_token"] = data["ClientRequestToken"]
     return out

@@ -98,7 +98,7 @@ def handle_response(
 ) -> capo_kafka.types.delete_topic_response.DeleteTopicResponse:
     out: capo_kafka.types.delete_topic_response.DeleteTopicResponse = (
         capo_kafka.types.delete_topic_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -109,7 +109,7 @@ async def async_handle_response(
 ) -> capo_kafka.types.delete_topic_response.DeleteTopicResponse:
     out: capo_kafka.types.delete_topic_response.DeleteTopicResponse = (
         capo_kafka.types.delete_topic_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -21,4 +21,10 @@ def serialize_json(value: DeleteResourceConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteResourceConfigurationRequest:
     out: DeleteResourceConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("resourceConfigurationIdentifier") is not None:
+        out["resource_configuration_identifier"] = data[
+            "resourceConfigurationIdentifier"
+        ]
+    else:
+        out["resource_configuration_identifier"] = ""
     return out

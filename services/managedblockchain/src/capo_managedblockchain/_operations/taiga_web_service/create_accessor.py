@@ -77,7 +77,7 @@ def handle_response(
 ) -> capo_managedblockchain.types.create_accessor_output.CreateAccessorOutput:
     out: capo_managedblockchain.types.create_accessor_output.CreateAccessorOutput = (
         capo_managedblockchain.types.create_accessor_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -88,7 +88,7 @@ async def async_handle_response(
 ) -> capo_managedblockchain.types.create_accessor_output.CreateAccessorOutput:
     out: capo_managedblockchain.types.create_accessor_output.CreateAccessorOutput = (
         capo_managedblockchain.types.create_accessor_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

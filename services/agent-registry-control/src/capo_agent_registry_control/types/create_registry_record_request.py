@@ -118,6 +118,10 @@ def serialize_json(value: CreateRegistryRecordRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateRegistryRecordRequest:
     out: CreateRegistryRecordRequest = {}  # type: ignore[typeddict-item]
+    if data.get("registryId") is not None:
+        out["registry_id"] = data["registryId"]
+    else:
+        out["registry_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     else:

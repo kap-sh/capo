@@ -52,7 +52,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_transcribe.types.list_call_analytics_jobs_response.ListCallAnalyticsJobsResponse:
     out: capo_transcribe.types.list_call_analytics_jobs_response.ListCallAnalyticsJobsResponse = capo_transcribe.types.list_call_analytics_jobs_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -61,7 +61,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_transcribe.types.list_call_analytics_jobs_response.ListCallAnalyticsJobsResponse:
     out: capo_transcribe.types.list_call_analytics_jobs_response.ListCallAnalyticsJobsResponse = capo_transcribe.types.list_call_analytics_jobs_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

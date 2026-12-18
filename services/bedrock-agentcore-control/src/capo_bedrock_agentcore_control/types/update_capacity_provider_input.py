@@ -43,6 +43,10 @@ def serialize_json(value: UpdateCapacityProviderInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCapacityProviderInput:
     out: UpdateCapacityProviderInput = {}  # type: ignore[typeddict-item]
+    if data.get("capacityProviderId") is not None:
+        out["capacity_provider_id"] = data["capacityProviderId"]
+    else:
+        out["capacity_provider_id"] = ""
     if data.get("description") is not None:
         import capo_bedrock_agentcore_control.types.updated_description
 

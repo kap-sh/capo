@@ -24,4 +24,12 @@ def serialize_json(value: DeleteDlpSettingRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteDlpSettingRequest:
     out: DeleteDlpSettingRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("DlpSettingId") is not None:
+        out["dlp_setting_id"] = data["DlpSettingId"]
+    else:
+        out["dlp_setting_id"] = ""
     return out

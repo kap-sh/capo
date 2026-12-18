@@ -21,4 +21,8 @@ def serialize_json(value: DeleteNotifyCodeConfigurationInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteNotifyCodeConfigurationInput:
     out: DeleteNotifyCodeConfigurationInput = {}  # type: ignore[typeddict-item]
+    if data.get("notifyCodeConfigurationId") is not None:
+        out["notify_code_configuration_id"] = data["notifyCodeConfigurationId"]
+    else:
+        out["notify_code_configuration_id"] = ""
     return out

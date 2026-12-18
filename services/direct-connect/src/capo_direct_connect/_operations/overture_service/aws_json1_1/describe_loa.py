@@ -46,7 +46,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(response: zapros.Response) -> capo_direct_connect.types.loa.Loa:
     out: capo_direct_connect.types.loa.Loa = (
         capo_direct_connect.types.loa.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -57,7 +57,7 @@ async def async_handle_response(
 ) -> capo_direct_connect.types.loa.Loa:
     out: capo_direct_connect.types.loa.Loa = (
         capo_direct_connect.types.loa.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

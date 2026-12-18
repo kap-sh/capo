@@ -27,4 +27,12 @@ def serialize_json(value: ListStreamsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListStreamsInput:
     out: ListStreamsInput = {}  # type: ignore[typeddict-item]
+    if data.get("clusterIdentifier") is not None:
+        out["cluster_identifier"] = data["clusterIdentifier"]
+    else:
+        out["cluster_identifier"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

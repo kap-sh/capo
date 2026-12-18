@@ -31,6 +31,10 @@ def serialize_json(value: PutRawMessageContentRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutRawMessageContentRequest:
     out: PutRawMessageContentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("messageId") is not None:
+        out["message_id"] = data["messageId"]
+    else:
+        out["message_id"] = ""
     if data.get("content") is not None:
         import capo_workmailmessageflow.types.raw_message_content
 

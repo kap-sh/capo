@@ -27,4 +27,16 @@ def serialize_json(value: GetQueryResultsWorkloadInsightsTopContributorsInput) -
 
 def deserialize_json(data: dict) -> GetQueryResultsWorkloadInsightsTopContributorsInput:
     out: GetQueryResultsWorkloadInsightsTopContributorsInput = {}  # type: ignore[typeddict-item]
+    if data.get("scopeId") is not None:
+        out["scope_id"] = data["scopeId"]
+    else:
+        out["scope_id"] = ""
+    if data.get("queryId") is not None:
+        out["query_id"] = data["queryId"]
+    else:
+        out["query_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

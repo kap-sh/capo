@@ -42,6 +42,10 @@ def serialize_json(value: ListBotVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListBotVersionsRequest:
     out: ListBotVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
     if data.get("sortBy") is not None:
         import capo_lex_models_v2.types.bot_version_sort_by
 

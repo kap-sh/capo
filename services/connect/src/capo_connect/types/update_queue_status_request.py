@@ -30,6 +30,14 @@ def serialize_json(value: UpdateQueueStatusRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateQueueStatusRequest:
     out: UpdateQueueStatusRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("QueueId") is not None:
+        out["queue_id"] = data["QueueId"]
+    else:
+        out["queue_id"] = ""
     if data.get("Status") is not None:
         import capo_connect.types.queue_status
 

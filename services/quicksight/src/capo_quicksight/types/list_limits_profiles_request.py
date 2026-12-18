@@ -31,4 +31,18 @@ def serialize_json(value: ListLimitsProfilesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListLimitsProfilesRequest:
     out: ListLimitsProfilesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("accountId") is not None:
+        out["account_id"] = data["accountId"]
+    else:
+        out["account_id"] = ""
+    if data.get("resourceType") is not None:
+        import capo_quicksight.types.resource_type
+
+        out["resource_type"] = capo_quicksight.types.resource_type.deserialize_json(
+            data["resourceType"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

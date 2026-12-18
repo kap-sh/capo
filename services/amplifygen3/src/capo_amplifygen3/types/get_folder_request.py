@@ -38,4 +38,34 @@ def serialize_json(value: GetFolderRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetFolderRequest:
     out: GetFolderRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Provider") is not None:
+        import capo_amplifygen3.types.git_provider
+
+        out["provider"] = capo_amplifygen3.types.git_provider.deserialize_json(
+            data["Provider"]
+        )
+    else:
+        import typing
+
+        out["provider"] = typing.cast(
+            "capo_amplifygen3.types.git_provider.GitProvider", ""
+        )
+    if data.get("Owner") is not None:
+        out["owner"] = data["Owner"]
+    else:
+        out["owner"] = ""
+    if data.get("RepositoryName") is not None:
+        out["repository_name"] = data["RepositoryName"]
+    if data.get("RepositoryPath") is not None:
+        out["repository_path"] = data["RepositoryPath"]
+    else:
+        out["repository_path"] = ""
+    if data.get("FolderPath") is not None:
+        out["folder_path"] = data["FolderPath"]
+    else:
+        out["folder_path"] = ""
+    if data.get("Branch") is not None:
+        out["branch"] = data["Branch"]
+    else:
+        out["branch"] = ""
     return out

@@ -69,7 +69,7 @@ def handle_response(
 ) -> capo_entityresolution.types.get_matching_job_output.GetMatchingJobOutput:
     out: capo_entityresolution.types.get_matching_job_output.GetMatchingJobOutput = (
         capo_entityresolution.types.get_matching_job_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -80,7 +80,7 @@ async def async_handle_response(
 ) -> capo_entityresolution.types.get_matching_job_output.GetMatchingJobOutput:
     out: capo_entityresolution.types.get_matching_job_output.GetMatchingJobOutput = (
         capo_entityresolution.types.get_matching_job_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

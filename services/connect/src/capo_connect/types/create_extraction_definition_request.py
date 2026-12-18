@@ -66,6 +66,10 @@ def deserialize_json(data: dict) -> CreateExtractionDefinitionRequest:
     out: CreateExtractionDefinitionRequest = {}  # type: ignore[typeddict-item]
     if data.get("ClientToken") is not None:
         out["client_token"] = data["ClientToken"]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

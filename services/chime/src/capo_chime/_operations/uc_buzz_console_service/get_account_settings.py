@@ -73,7 +73,7 @@ def handle_response(
 ) -> capo_chime.types.get_account_settings_response.GetAccountSettingsResponse:
     out: capo_chime.types.get_account_settings_response.GetAccountSettingsResponse = (
         capo_chime.types.get_account_settings_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_chime.types.get_account_settings_response.GetAccountSettingsResponse:
     out: capo_chime.types.get_account_settings_response.GetAccountSettingsResponse = (
         capo_chime.types.get_account_settings_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

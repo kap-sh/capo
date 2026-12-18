@@ -59,7 +59,7 @@ def handle_response(
 ) -> capo_glue.types.get_ml_task_run_response.GetMLTaskRunResponse:
     out: capo_glue.types.get_ml_task_run_response.GetMLTaskRunResponse = (
         capo_glue.types.get_ml_task_run_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -70,7 +70,7 @@ async def async_handle_response(
 ) -> capo_glue.types.get_ml_task_run_response.GetMLTaskRunResponse:
     out: capo_glue.types.get_ml_task_run_response.GetMLTaskRunResponse = (
         capo_glue.types.get_ml_task_run_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

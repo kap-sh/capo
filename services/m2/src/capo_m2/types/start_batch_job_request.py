@@ -47,6 +47,10 @@ def serialize_json(value: StartBatchJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartBatchJobRequest:
     out: StartBatchJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("batchJobIdentifier") is not None:
         import capo_m2.types.batch_job_identifier
 

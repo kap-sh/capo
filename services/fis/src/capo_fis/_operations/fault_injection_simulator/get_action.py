@@ -47,7 +47,9 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_fis.types.get_action_response.GetActionResponse:
     out: capo_fis.types.get_action_response.GetActionResponse = (
-        capo_fis.types.get_action_response.deserialize_json(json.loads(response.read()))
+        capo_fis.types.get_action_response.deserialize_json(
+            json.loads(response.read() or b"{}")
+        )
     )
     return out
 
@@ -57,7 +59,7 @@ async def async_handle_response(
 ) -> capo_fis.types.get_action_response.GetActionResponse:
     out: capo_fis.types.get_action_response.GetActionResponse = (
         capo_fis.types.get_action_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

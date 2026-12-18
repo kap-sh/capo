@@ -32,6 +32,14 @@ def serialize_json(value: BatchToggleUserSuspendStatusRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchToggleUserSuspendStatusRequest:
     out: BatchToggleUserSuspendStatusRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkId") is not None:
+        out["network_id"] = data["networkId"]
+    else:
+        out["network_id"] = ""
+    if data.get("suspend") is not None:
+        out["suspend"] = data["suspend"]
+    else:
+        out["suspend"] = False
     if data.get("userIds") is not None:
         import capo_wickr.types.user_ids
 

@@ -52,6 +52,14 @@ def serialize_json(value: UpdateKxClusterDatabasesRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateKxClusterDatabasesRequest:
     out: UpdateKxClusterDatabasesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
+    if data.get("clusterName") is not None:
+        out["cluster_name"] = data["clusterName"]
+    else:
+        out["cluster_name"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("databases") is not None:

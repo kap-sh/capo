@@ -70,7 +70,7 @@ def handle_response(
 ) -> capo_continuum.types.update_collector_output.UpdateCollectorOutput:
     out: capo_continuum.types.update_collector_output.UpdateCollectorOutput = (
         capo_continuum.types.update_collector_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -81,7 +81,7 @@ async def async_handle_response(
 ) -> capo_continuum.types.update_collector_output.UpdateCollectorOutput:
     out: capo_continuum.types.update_collector_output.UpdateCollectorOutput = (
         capo_continuum.types.update_collector_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

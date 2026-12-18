@@ -33,6 +33,11 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> PutStorageLensConfigurationTaggingRequest:
     out: PutStorageLensConfigurationTaggingRequest = {}  # type: ignore[typeddict-item]
+    child_config_id = el.find("ConfigId")
+    if child_config_id is not None:
+        out["config_id"] = str(child_config_id.text or "")
+    else:
+        out["config_id"] = ""
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_s3_control.types.storage_lens_tags

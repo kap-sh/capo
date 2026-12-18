@@ -47,7 +47,7 @@ def handle_response(
 ) -> capo_direct_connect.types.interconnects.Interconnects:
     out: capo_direct_connect.types.interconnects.Interconnects = (
         capo_direct_connect.types.interconnects.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -58,7 +58,7 @@ async def async_handle_response(
 ) -> capo_direct_connect.types.interconnects.Interconnects:
     out: capo_direct_connect.types.interconnects.Interconnects = (
         capo_direct_connect.types.interconnects.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

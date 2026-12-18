@@ -23,4 +23,12 @@ def serialize_json(value: GetBrowserSessionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetBrowserSessionRequest:
     out: GetBrowserSessionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("browserIdentifier") is not None:
+        out["browser_identifier"] = data["browserIdentifier"]
+    else:
+        out["browser_identifier"] = ""
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
+    else:
+        out["session_id"] = ""
     return out

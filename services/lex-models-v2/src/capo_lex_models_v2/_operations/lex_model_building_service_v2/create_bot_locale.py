@@ -76,7 +76,7 @@ def handle_response(
 ) -> capo_lex_models_v2.types.create_bot_locale_response.CreateBotLocaleResponse:
     out: capo_lex_models_v2.types.create_bot_locale_response.CreateBotLocaleResponse = (
         capo_lex_models_v2.types.create_bot_locale_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -87,7 +87,7 @@ async def async_handle_response(
 ) -> capo_lex_models_v2.types.create_bot_locale_response.CreateBotLocaleResponse:
     out: capo_lex_models_v2.types.create_bot_locale_response.CreateBotLocaleResponse = (
         capo_lex_models_v2.types.create_bot_locale_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

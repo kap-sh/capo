@@ -60,6 +60,10 @@ def deserialize_json(data: dict) -> CreateFargateProfileRequest:
         out["fargate_profile_name"] = data["fargateProfileName"]
     else:
         out["fargate_profile_name"] = ""
+    if data.get("clusterName") is not None:
+        out["cluster_name"] = data["clusterName"]
+    else:
+        out["cluster_name"] = ""
     if data.get("podExecutionRoleArn") is not None:
         out["pod_execution_role_arn"] = data["podExecutionRoleArn"]
     else:

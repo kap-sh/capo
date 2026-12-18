@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_secrets_manager.types.associate_cross_account_replica_response.AssociateCrossAccountReplicaResponse:
     out: capo_secrets_manager.types.associate_cross_account_replica_response.AssociateCrossAccountReplicaResponse = capo_secrets_manager.types.associate_cross_account_replica_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_secrets_manager.types.associate_cross_account_replica_response.AssociateCrossAccountReplicaResponse:
     out: capo_secrets_manager.types.associate_cross_account_replica_response.AssociateCrossAccountReplicaResponse = capo_secrets_manager.types.associate_cross_account_replica_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

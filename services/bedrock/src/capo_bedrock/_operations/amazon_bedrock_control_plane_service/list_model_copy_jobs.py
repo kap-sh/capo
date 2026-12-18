@@ -66,7 +66,7 @@ def handle_response(
 ) -> capo_bedrock.types.list_model_copy_jobs_response.ListModelCopyJobsResponse:
     out: capo_bedrock.types.list_model_copy_jobs_response.ListModelCopyJobsResponse = (
         capo_bedrock.types.list_model_copy_jobs_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -77,7 +77,7 @@ async def async_handle_response(
 ) -> capo_bedrock.types.list_model_copy_jobs_response.ListModelCopyJobsResponse:
     out: capo_bedrock.types.list_model_copy_jobs_response.ListModelCopyJobsResponse = (
         capo_bedrock.types.list_model_copy_jobs_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

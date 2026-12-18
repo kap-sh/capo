@@ -41,6 +41,16 @@ def serialize_json(value: CancelJobExecutionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CancelJobExecutionRequest:
     out: CancelJobExecutionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("jobId") is not None:
+        out["job_id"] = data["jobId"]
+    else:
+        out["job_id"] = ""
+    if data.get("thingName") is not None:
+        out["thing_name"] = data["thingName"]
+    else:
+        out["thing_name"] = ""
+    if data.get("force") is not None:
+        out["force"] = data["force"]
     if data.get("expectedVersion") is not None:
         out["expected_version"] = data["expectedVersion"]
     if data.get("statusDetails") is not None:

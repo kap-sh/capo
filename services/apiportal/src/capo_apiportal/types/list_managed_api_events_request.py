@@ -35,4 +35,26 @@ def serialize_json(value: ListManagedApiEventsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListManagedApiEventsRequest:
     out: ListManagedApiEventsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("managedApiId") is not None:
+        out["managed_api_id"] = data["managedApiId"]
+    else:
+        out["managed_api_id"] = ""
+    if data.get("startedAfter") is not None:
+        import capo_apiportal.types._prelude.timestamp
+
+        out["started_after"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+            data["startedAfter"]
+        )
+    if data.get("startedBefore") is not None:
+        import capo_apiportal.types._prelude.timestamp
+
+        out["started_before"] = (
+            capo_apiportal.types._prelude.timestamp.deserialize_json(
+                data["startedBefore"]
+            )
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

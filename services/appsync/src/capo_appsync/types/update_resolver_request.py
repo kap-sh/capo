@@ -108,6 +108,18 @@ def serialize_json(value: UpdateResolverRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateResolverRequest:
     out: UpdateResolverRequest = {}  # type: ignore[typeddict-item]
+    if data.get("apiId") is not None:
+        out["api_id"] = data["apiId"]
+    else:
+        out["api_id"] = ""
+    if data.get("typeName") is not None:
+        out["type_name"] = data["typeName"]
+    else:
+        out["type_name"] = ""
+    if data.get("fieldName") is not None:
+        out["field_name"] = data["fieldName"]
+    else:
+        out["field_name"] = ""
     if data.get("dataSourceName") is not None:
         out["data_source_name"] = data["dataSourceName"]
     if data.get("requestMappingTemplate") is not None:

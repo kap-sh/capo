@@ -70,7 +70,7 @@ def handle_response(
 ) -> capo_s3files.types.create_access_point_response.CreateAccessPointResponse:
     out: capo_s3files.types.create_access_point_response.CreateAccessPointResponse = (
         capo_s3files.types.create_access_point_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -81,7 +81,7 @@ async def async_handle_response(
 ) -> capo_s3files.types.create_access_point_response.CreateAccessPointResponse:
     out: capo_s3files.types.create_access_point_response.CreateAccessPointResponse = (
         capo_s3files.types.create_access_point_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

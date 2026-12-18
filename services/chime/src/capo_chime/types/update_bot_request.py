@@ -28,6 +28,14 @@ def serialize_json(value: UpdateBotRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateBotRequest:
     out: UpdateBotRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
+    if data.get("BotId") is not None:
+        out["bot_id"] = data["BotId"]
+    else:
+        out["bot_id"] = ""
     if data.get("Disabled") is not None:
         out["disabled"] = data["Disabled"]
     return out

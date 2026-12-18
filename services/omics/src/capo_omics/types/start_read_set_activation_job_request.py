@@ -36,6 +36,10 @@ def serialize_json(value: StartReadSetActivationJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartReadSetActivationJobRequest:
     out: StartReadSetActivationJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("sequenceStoreId") is not None:
+        out["sequence_store_id"] = data["sequenceStoreId"]
+    else:
+        out["sequence_store_id"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("sources") is not None:

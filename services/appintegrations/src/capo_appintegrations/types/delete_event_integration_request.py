@@ -21,4 +21,8 @@ def serialize_json(value: DeleteEventIntegrationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteEventIntegrationRequest:
     out: DeleteEventIntegrationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     return out

@@ -26,4 +26,23 @@ def serialize_json(value: ListEventConfigurationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListEventConfigurationsRequest:
     out: ListEventConfigurationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceType") is not None:
+        import capo_iot_wireless.types.event_notification_resource_type
+
+        out["resource_type"] = (
+            capo_iot_wireless.types.event_notification_resource_type.deserialize_json(
+                data["ResourceType"]
+            )
+        )
+    else:
+        import typing
+
+        out["resource_type"] = typing.cast(
+            "capo_iot_wireless.types.event_notification_resource_type.EventNotificationResourceType",
+            "",
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

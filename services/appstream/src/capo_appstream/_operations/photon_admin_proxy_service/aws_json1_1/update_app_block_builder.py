@@ -90,7 +90,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.update_app_block_builder_result.UpdateAppBlockBuilderResult:
     out: capo_appstream.types.update_app_block_builder_result.UpdateAppBlockBuilderResult = capo_appstream.types.update_app_block_builder_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -99,7 +99,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.update_app_block_builder_result.UpdateAppBlockBuilderResult:
     out: capo_appstream.types.update_app_block_builder_result.UpdateAppBlockBuilderResult = capo_appstream.types.update_app_block_builder_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

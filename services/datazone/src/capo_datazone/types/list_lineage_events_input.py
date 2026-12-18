@@ -41,4 +41,42 @@ def serialize_json(value: ListLineageEventsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListLineageEventsInput:
     out: ListLineageEventsInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("timestampAfter") is not None:
+        import capo_datazone.types._prelude.timestamp
+
+        out["timestamp_after"] = (
+            capo_datazone.types._prelude.timestamp.deserialize_json(
+                data["timestampAfter"]
+            )
+        )
+    if data.get("timestampBefore") is not None:
+        import capo_datazone.types._prelude.timestamp
+
+        out["timestamp_before"] = (
+            capo_datazone.types._prelude.timestamp.deserialize_json(
+                data["timestampBefore"]
+            )
+        )
+    if data.get("processingStatus") is not None:
+        import capo_datazone.types.lineage_event_processing_status
+
+        out["processing_status"] = (
+            capo_datazone.types.lineage_event_processing_status.deserialize_json(
+                data["processingStatus"]
+            )
+        )
+    if data.get("sortOrder") is not None:
+        import capo_datazone.types.sort_order
+
+        out["sort_order"] = capo_datazone.types.sort_order.deserialize_json(
+            data["sortOrder"]
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

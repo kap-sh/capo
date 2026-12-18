@@ -30,6 +30,14 @@ def serialize_json(value: ReimportApiRequest) -> dict:
 
 def deserialize_json(data: dict) -> ReimportApiRequest:
     out: ReimportApiRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApiId") is not None:
+        out["api_id"] = data["ApiId"]
+    else:
+        out["api_id"] = ""
+    if data.get("Basepath") is not None:
+        out["basepath"] = data["Basepath"]
     if data.get("body") is not None:
         out["body"] = data["body"]
+    if data.get("FailOnWarnings") is not None:
+        out["fail_on_warnings"] = data["FailOnWarnings"]
     return out

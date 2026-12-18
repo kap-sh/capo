@@ -27,4 +27,20 @@ def serialize_json(value: GetHarvestJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetHarvestJobRequest:
     out: GetHarvestJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelGroupName") is not None:
+        out["channel_group_name"] = data["ChannelGroupName"]
+    else:
+        out["channel_group_name"] = ""
+    if data.get("ChannelName") is not None:
+        out["channel_name"] = data["ChannelName"]
+    else:
+        out["channel_name"] = ""
+    if data.get("OriginEndpointName") is not None:
+        out["origin_endpoint_name"] = data["OriginEndpointName"]
+    else:
+        out["origin_endpoint_name"] = ""
+    if data.get("HarvestJobName") is not None:
+        out["harvest_job_name"] = data["HarvestJobName"]
+    else:
+        out["harvest_job_name"] = ""
     return out

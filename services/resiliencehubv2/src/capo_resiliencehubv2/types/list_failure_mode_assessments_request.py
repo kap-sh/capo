@@ -43,4 +43,50 @@ def serialize_json(value: ListFailureModeAssessmentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListFailureModeAssessmentsRequest:
     out: ListFailureModeAssessmentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("serviceArn") is not None:
+        out["service_arn"] = data["serviceArn"]
+    else:
+        out["service_arn"] = ""
+    if data.get("assessmentStatuses") is not None:
+        import capo_resiliencehubv2.types.assessment_status_list
+
+        out["assessment_statuses"] = (
+            capo_resiliencehubv2.types.assessment_status_list.deserialize_json(
+                data["assessmentStatuses"]
+            )
+        )
+    if data.get("startedAfter") is not None:
+        import capo_resiliencehubv2.types._prelude.timestamp
+
+        out["started_after"] = (
+            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+                data["startedAfter"]
+            )
+        )
+    if data.get("endedBefore") is not None:
+        import capo_resiliencehubv2.types._prelude.timestamp
+
+        out["ended_before"] = (
+            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+                data["endedBefore"]
+            )
+        )
+    if data.get("sortBy") is not None:
+        import capo_resiliencehubv2.types.assessment_sort_field
+
+        out["sort_by"] = (
+            capo_resiliencehubv2.types.assessment_sort_field.deserialize_json(
+                data["sortBy"]
+            )
+        )
+    if data.get("sortOrder") is not None:
+        import capo_resiliencehubv2.types.sort_order
+
+        out["sort_order"] = capo_resiliencehubv2.types.sort_order.deserialize_json(
+            data["sortOrder"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

@@ -36,6 +36,10 @@ def serialize_json(value: PutSipMediaApplicationLoggingConfigurationRequest) -> 
 
 def deserialize_json(data: dict) -> PutSipMediaApplicationLoggingConfigurationRequest:
     out: PutSipMediaApplicationLoggingConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SipMediaApplicationId") is not None:
+        out["sip_media_application_id"] = data["SipMediaApplicationId"]
+    else:
+        out["sip_media_application_id"] = ""
     if data.get("SipMediaApplicationLoggingConfiguration") is not None:
         import capo_chime_sdk_voice.types.sip_media_application_logging_configuration
 

@@ -37,4 +37,22 @@ def serialize_json(value: ListNetworksInput) -> dict:
 
 def deserialize_json(data: dict) -> ListNetworksInput:
     out: ListNetworksInput = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    if data.get("Framework") is not None:
+        import capo_managedblockchain.types.framework
+
+        out["framework"] = capo_managedblockchain.types.framework.deserialize_json(
+            data["Framework"]
+        )
+    if data.get("Status") is not None:
+        import capo_managedblockchain.types.network_status
+
+        out["status"] = capo_managedblockchain.types.network_status.deserialize_json(
+            data["Status"]
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

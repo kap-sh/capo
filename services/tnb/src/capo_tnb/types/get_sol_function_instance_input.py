@@ -21,4 +21,8 @@ def serialize_json(value: GetSolFunctionInstanceInput) -> dict:
 
 def deserialize_json(data: dict) -> GetSolFunctionInstanceInput:
     out: GetSolFunctionInstanceInput = {}  # type: ignore[typeddict-item]
+    if data.get("vnfInstanceId") is not None:
+        out["vnf_instance_id"] = data["vnfInstanceId"]
+    else:
+        out["vnf_instance_id"] = ""
     return out

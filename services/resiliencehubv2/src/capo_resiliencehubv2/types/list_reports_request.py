@@ -30,4 +30,18 @@ def serialize_json(value: ListReportsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListReportsRequest:
     out: ListReportsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("serviceArn") is not None:
+        out["service_arn"] = data["serviceArn"]
+    if data.get("reportType") is not None:
+        import capo_resiliencehubv2.types.report_type
+
+        out["report_type"] = capo_resiliencehubv2.types.report_type.deserialize_json(
+            data["reportType"]
+        )
+    if data.get("testRunId") is not None:
+        out["test_run_id"] = data["testRunId"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

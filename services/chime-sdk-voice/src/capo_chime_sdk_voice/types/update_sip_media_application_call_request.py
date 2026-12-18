@@ -35,6 +35,14 @@ def serialize_json(value: UpdateSipMediaApplicationCallRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSipMediaApplicationCallRequest:
     out: UpdateSipMediaApplicationCallRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SipMediaApplicationId") is not None:
+        out["sip_media_application_id"] = data["SipMediaApplicationId"]
+    else:
+        out["sip_media_application_id"] = ""
+    if data.get("TransactionId") is not None:
+        out["transaction_id"] = data["TransactionId"]
+    else:
+        out["transaction_id"] = ""
     if data.get("Arguments") is not None:
         import capo_chime_sdk_voice.types.sma_update_call_arguments_map
 

@@ -97,7 +97,7 @@ def handle_response(
 ) -> capo_neptunedata.types.list_loader_jobs_output.ListLoaderJobsOutput:
     out: capo_neptunedata.types.list_loader_jobs_output.ListLoaderJobsOutput = (
         capo_neptunedata.types.list_loader_jobs_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -108,7 +108,7 @@ async def async_handle_response(
 ) -> capo_neptunedata.types.list_loader_jobs_output.ListLoaderJobsOutput:
     out: capo_neptunedata.types.list_loader_jobs_output.ListLoaderJobsOutput = (
         capo_neptunedata.types.list_loader_jobs_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

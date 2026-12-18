@@ -21,4 +21,8 @@ def serialize_json(value: GetImagePolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetImagePolicyRequest:
     out: GetImagePolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("imageArn") is not None:
+        out["image_arn"] = data["imageArn"]
+    else:
+        out["image_arn"] = ""
     return out

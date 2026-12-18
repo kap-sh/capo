@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_databrew.types.describe_job_run_response.DescribeJobRunResponse:
     out: capo_databrew.types.describe_job_run_response.DescribeJobRunResponse = (
         capo_databrew.types.describe_job_run_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_databrew.types.describe_job_run_response.DescribeJobRunResponse:
     out: capo_databrew.types.describe_job_run_response.DescribeJobRunResponse = (
         capo_databrew.types.describe_job_run_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

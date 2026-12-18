@@ -233,6 +233,8 @@ def deserialize_json(data: dict) -> OptimizeWaypointsRequest:
                 data["Exclude"]
             )
         )
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     if data.get("OptimizeSequencingFor") is not None:
         import capo_geo_routes.types.waypoint_optimization_sequencing_objective
 

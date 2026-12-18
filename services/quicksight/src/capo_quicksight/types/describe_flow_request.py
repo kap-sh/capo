@@ -27,4 +27,26 @@ def serialize_json(value: DescribeFlowRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeFlowRequest:
     out: DescribeFlowRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("FlowId") is not None:
+        out["flow_id"] = data["FlowId"]
+    else:
+        out["flow_id"] = ""
+    if data.get("PublishState") is not None:
+        import capo_quicksight.types.flow_publish_state
+
+        out["publish_state"] = (
+            capo_quicksight.types.flow_publish_state.deserialize_json(
+                data["PublishState"]
+            )
+        )
+    else:
+        import typing
+
+        out["publish_state"] = typing.cast(
+            "capo_quicksight.types.flow_publish_state.FlowPublishState", ""
+        )
     return out

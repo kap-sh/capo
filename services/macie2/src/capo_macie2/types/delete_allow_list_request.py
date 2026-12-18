@@ -23,4 +23,10 @@ def serialize_json(value: DeleteAllowListRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteAllowListRequest:
     out: DeleteAllowListRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
+    if data.get("ignoreJobChecks") is not None:
+        out["ignore_job_checks"] = data["ignoreJobChecks"]
     return out

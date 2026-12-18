@@ -31,6 +31,10 @@ def serialize_json(value: AssociateApplicationsInput) -> dict:
 
 def deserialize_json(data: dict) -> AssociateApplicationsInput:
     out: AssociateApplicationsInput = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("ApplicationIdentifiers") is not None:
         import capo_gameliftstreams.types.identifiers
 

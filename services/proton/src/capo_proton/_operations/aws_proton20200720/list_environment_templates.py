@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_proton.types.list_environment_templates_output.ListEnvironmentTemplatesOutput:
     out: capo_proton.types.list_environment_templates_output.ListEnvironmentTemplatesOutput = capo_proton.types.list_environment_templates_output.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_proton.types.list_environment_templates_output.ListEnvironmentTemplatesOutput:
     out: capo_proton.types.list_environment_templates_output.ListEnvironmentTemplatesOutput = capo_proton.types.list_environment_templates_output.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

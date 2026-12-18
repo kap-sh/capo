@@ -38,6 +38,14 @@ def serialize_json(value: GetImageFrameRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetImageFrameRequest:
     out: GetImageFrameRequest = {}  # type: ignore[typeddict-item]
+    if data.get("datastoreId") is not None:
+        out["datastore_id"] = data["datastoreId"]
+    else:
+        out["datastore_id"] = ""
+    if data.get("imageSetId") is not None:
+        out["image_set_id"] = data["imageSetId"]
+    else:
+        out["image_set_id"] = ""
     if data.get("imageFrameInformation") is not None:
         import capo_medical_imaging.types.image_frame_information
 

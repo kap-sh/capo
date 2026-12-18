@@ -39,8 +39,16 @@ def serialize_json(value: CreateContactFlowAliasRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateContactFlowAliasRequest:
     out: CreateContactFlowAliasRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
+    if data.get("ContactFlowId") is not None:
+        out["contact_flow_id"] = data["ContactFlowId"]
+    else:
+        out["contact_flow_id"] = ""
     if data.get("ContactFlowVersion") is not None:
         out["contact_flow_version"] = data["ContactFlowVersion"]
     else:

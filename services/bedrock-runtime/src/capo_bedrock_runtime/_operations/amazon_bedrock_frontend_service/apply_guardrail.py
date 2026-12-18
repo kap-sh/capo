@@ -80,7 +80,7 @@ def handle_response(
 ) -> capo_bedrock_runtime.types.apply_guardrail_response.ApplyGuardrailResponse:
     out: capo_bedrock_runtime.types.apply_guardrail_response.ApplyGuardrailResponse = (
         capo_bedrock_runtime.types.apply_guardrail_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -91,7 +91,7 @@ async def async_handle_response(
 ) -> capo_bedrock_runtime.types.apply_guardrail_response.ApplyGuardrailResponse:
     out: capo_bedrock_runtime.types.apply_guardrail_response.ApplyGuardrailResponse = (
         capo_bedrock_runtime.types.apply_guardrail_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

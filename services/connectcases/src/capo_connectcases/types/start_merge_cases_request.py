@@ -67,6 +67,14 @@ def serialize_json(value: StartMergeCasesRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartMergeCasesRequest:
     out: StartMergeCasesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainId") is not None:
+        out["domain_id"] = data["domainId"]
+    else:
+        out["domain_id"] = ""
+    if data.get("caseId") is not None:
+        out["case_id"] = data["caseId"]
+    else:
+        out["case_id"] = ""
     if data.get("secondaryCaseIds") is not None:
         import capo_connectcases.types.case_id_list
 

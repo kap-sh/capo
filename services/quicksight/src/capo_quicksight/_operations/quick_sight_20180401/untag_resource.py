@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_quicksight.types.untag_resource_response.UntagResourceResponse:
     out: capo_quicksight.types.untag_resource_response.UntagResourceResponse = (
         capo_quicksight.types.untag_resource_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     out["status"] = response.status
@@ -75,7 +75,7 @@ async def async_handle_response(
 ) -> capo_quicksight.types.untag_resource_response.UntagResourceResponse:
     out: capo_quicksight.types.untag_resource_response.UntagResourceResponse = (
         capo_quicksight.types.untag_resource_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     out["status"] = response.status

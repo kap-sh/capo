@@ -55,6 +55,14 @@ def serialize_json(value: CreateDomainLayoutRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateDomainLayoutRequest:
     out: CreateDomainLayoutRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("LayoutDefinitionName") is not None:
+        out["layout_definition_name"] = data["LayoutDefinitionName"]
+    else:
+        out["layout_definition_name"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     else:

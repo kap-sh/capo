@@ -28,6 +28,10 @@ def serialize_json(value: CreateTagsRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateTagsRequest:
     out: CreateTagsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceArn") is not None:
+        out["resource_arn"] = data["ResourceArn"]
+    else:
+        out["resource_arn"] = ""
     if data.get("tags") is not None:
         import capo_mq.types.__map_of__string
 

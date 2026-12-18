@@ -29,4 +29,15 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ListDistributionsByWebACLIdRequest:
     out: ListDistributionsByWebACLIdRequest = {}  # type: ignore[typeddict-item]
+    child_marker = el.find("Marker")
+    if child_marker is not None:
+        out["marker"] = str(child_marker.text or "")
+    child_max_items = el.find("MaxItems")
+    if child_max_items is not None:
+        out["max_items"] = int(child_max_items.text or "")
+    child_web_acl_id = el.find("WebACLId")
+    if child_web_acl_id is not None:
+        out["web_acl_id"] = str(child_web_acl_id.text or "")
+    else:
+        out["web_acl_id"] = ""
     return out

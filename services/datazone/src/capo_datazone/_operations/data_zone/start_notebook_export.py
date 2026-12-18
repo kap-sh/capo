@@ -80,7 +80,7 @@ def handle_response(
 ) -> capo_datazone.types.start_notebook_export_output.StartNotebookExportOutput:
     out: capo_datazone.types.start_notebook_export_output.StartNotebookExportOutput = (
         capo_datazone.types.start_notebook_export_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -91,7 +91,7 @@ async def async_handle_response(
 ) -> capo_datazone.types.start_notebook_export_output.StartNotebookExportOutput:
     out: capo_datazone.types.start_notebook_export_output.StartNotebookExportOutput = (
         capo_datazone.types.start_notebook_export_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

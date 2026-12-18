@@ -93,6 +93,10 @@ def serialize_json(value: UpdateMonitorInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateMonitorInput:
     out: UpdateMonitorInput = {}  # type: ignore[typeddict-item]
+    if data.get("MonitorName") is not None:
+        out["monitor_name"] = data["MonitorName"]
+    else:
+        out["monitor_name"] = ""
     if data.get("ResourcesToAdd") is not None:
         import capo_internetmonitor.types.set_of_ar_ns
 

@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_appstream.types.create_streaming_url_result.CreateStreamingURLResult:
     out: capo_appstream.types.create_streaming_url_result.CreateStreamingURLResult = (
         capo_appstream.types.create_streaming_url_result.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_appstream.types.create_streaming_url_result.CreateStreamingURLResult:
     out: capo_appstream.types.create_streaming_url_result.CreateStreamingURLResult = (
         capo_appstream.types.create_streaming_url_result.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

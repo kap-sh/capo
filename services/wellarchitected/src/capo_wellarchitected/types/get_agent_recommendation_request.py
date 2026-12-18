@@ -28,4 +28,16 @@ def serialize_json(value: GetAgentRecommendationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAgentRecommendationRequest:
     out: GetAgentRecommendationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("recommendationArn") is not None:
+        out["recommendation_arn"] = data["recommendationArn"]
+    else:
+        out["recommendation_arn"] = ""
+    if data.get("remediationType") is not None:
+        import capo_wellarchitected.types.remediation_type
+
+        out["remediation_type"] = (
+            capo_wellarchitected.types.remediation_type.deserialize_json(
+                data["remediationType"]
+            )
+        )
     return out

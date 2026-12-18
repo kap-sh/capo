@@ -53,4 +53,52 @@ def serialize_json(value: ListCopyJobsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListCopyJobsInput:
     out: ListCopyJobsInput = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("ByResourceArn") is not None:
+        out["by_resource_arn"] = data["ByResourceArn"]
+    if data.get("ByState") is not None:
+        import capo_backup.types.copy_job_state
+
+        out["by_state"] = capo_backup.types.copy_job_state.deserialize_json(
+            data["ByState"]
+        )
+    if data.get("ByCreatedBefore") is not None:
+        import capo_backup.types.timestamp
+
+        out["by_created_before"] = capo_backup.types.timestamp.deserialize_json(
+            data["ByCreatedBefore"]
+        )
+    if data.get("ByCreatedAfter") is not None:
+        import capo_backup.types.timestamp
+
+        out["by_created_after"] = capo_backup.types.timestamp.deserialize_json(
+            data["ByCreatedAfter"]
+        )
+    if data.get("ByResourceType") is not None:
+        out["by_resource_type"] = data["ByResourceType"]
+    if data.get("ByDestinationVaultArn") is not None:
+        out["by_destination_vault_arn"] = data["ByDestinationVaultArn"]
+    if data.get("ByAccountId") is not None:
+        out["by_account_id"] = data["ByAccountId"]
+    if data.get("ByCompleteBefore") is not None:
+        import capo_backup.types.timestamp
+
+        out["by_complete_before"] = capo_backup.types.timestamp.deserialize_json(
+            data["ByCompleteBefore"]
+        )
+    if data.get("ByCompleteAfter") is not None:
+        import capo_backup.types.timestamp
+
+        out["by_complete_after"] = capo_backup.types.timestamp.deserialize_json(
+            data["ByCompleteAfter"]
+        )
+    if data.get("ByParentJobId") is not None:
+        out["by_parent_job_id"] = data["ByParentJobId"]
+    if data.get("ByMessageCategory") is not None:
+        out["by_message_category"] = data["ByMessageCategory"]
+    if data.get("BySourceRecoveryPointArn") is not None:
+        out["by_source_recovery_point_arn"] = data["BySourceRecoveryPointArn"]
     return out

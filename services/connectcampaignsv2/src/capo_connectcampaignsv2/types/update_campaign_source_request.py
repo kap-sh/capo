@@ -25,6 +25,10 @@ def serialize_json(value: UpdateCampaignSourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCampaignSourceRequest:
     out: UpdateCampaignSourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("source") is not None:
         import capo_connectcampaignsv2.types.source
 

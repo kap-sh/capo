@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_qconnect.types.create_ai_agent_version_response.CreateAIAgentVersionResponse:
     out: capo_qconnect.types.create_ai_agent_version_response.CreateAIAgentVersionResponse = capo_qconnect.types.create_ai_agent_version_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -81,7 +81,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_qconnect.types.create_ai_agent_version_response.CreateAIAgentVersionResponse:
     out: capo_qconnect.types.create_ai_agent_version_response.CreateAIAgentVersionResponse = capo_qconnect.types.create_ai_agent_version_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

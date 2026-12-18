@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_lambda_core.types.list_runtime_versions_response.ListRuntimeVersionsResponse:
     out: capo_lambda_core.types.list_runtime_versions_response.ListRuntimeVersionsResponse = capo_lambda_core.types.list_runtime_versions_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_lambda_core.types.list_runtime_versions_response.ListRuntimeVersionsResponse:
     out: capo_lambda_core.types.list_runtime_versions_response.ListRuntimeVersionsResponse = capo_lambda_core.types.list_runtime_versions_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

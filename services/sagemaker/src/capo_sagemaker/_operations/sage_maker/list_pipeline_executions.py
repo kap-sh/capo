@@ -44,7 +44,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker.types.list_pipeline_executions_response.ListPipelineExecutionsResponse:
     out: capo_sagemaker.types.list_pipeline_executions_response.ListPipelineExecutionsResponse = capo_sagemaker.types.list_pipeline_executions_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -53,7 +53,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker.types.list_pipeline_executions_response.ListPipelineExecutionsResponse:
     out: capo_sagemaker.types.list_pipeline_executions_response.ListPipelineExecutionsResponse = capo_sagemaker.types.list_pipeline_executions_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

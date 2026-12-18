@@ -36,6 +36,10 @@ def serialize_json(value: CreateSubscriptionDefinitionVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateSubscriptionDefinitionVersionRequest:
     out: CreateSubscriptionDefinitionVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SubscriptionDefinitionId") is not None:
+        out["subscription_definition_id"] = data["SubscriptionDefinitionId"]
+    else:
+        out["subscription_definition_id"] = ""
     if data.get("Subscriptions") is not None:
         import capo_greengrass.types.__list_of_subscription
 

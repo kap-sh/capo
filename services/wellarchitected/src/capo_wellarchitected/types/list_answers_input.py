@@ -38,4 +38,28 @@ def serialize_json(value: ListAnswersInput) -> dict:
 
 def deserialize_json(data: dict) -> ListAnswersInput:
     out: ListAnswersInput = {}  # type: ignore[typeddict-item]
+    if data.get("WorkloadId") is not None:
+        out["workload_id"] = data["WorkloadId"]
+    else:
+        out["workload_id"] = ""
+    if data.get("LensAlias") is not None:
+        out["lens_alias"] = data["LensAlias"]
+    else:
+        out["lens_alias"] = ""
+    if data.get("PillarId") is not None:
+        out["pillar_id"] = data["PillarId"]
+    if data.get("MilestoneNumber") is not None:
+        out["milestone_number"] = data["MilestoneNumber"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("QuestionPriority") is not None:
+        import capo_wellarchitected.types.question_priority
+
+        out["question_priority"] = (
+            capo_wellarchitected.types.question_priority.deserialize_json(
+                data["QuestionPriority"]
+            )
+        )
     return out

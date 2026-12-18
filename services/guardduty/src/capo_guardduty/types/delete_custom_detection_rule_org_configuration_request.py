@@ -24,4 +24,14 @@ def serialize_json(value: DeleteCustomDetectionRuleOrgConfigurationRequest) -> d
 
 def deserialize_json(data: dict) -> DeleteCustomDetectionRuleOrgConfigurationRequest:
     out: DeleteCustomDetectionRuleOrgConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("RuleId") is not None:
+        out["rule_id"] = data["RuleId"]
+    else:
+        out["rule_id"] = ""
+    if data.get("Mode") is not None:
+        import capo_guardduty.types.association_mode
+
+        out["mode"] = capo_guardduty.types.association_mode.deserialize_json(
+            data["Mode"]
+        )
     return out

@@ -32,4 +32,14 @@ def serialize_json(value: ListExtensionVersionsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListExtensionVersionsInput:
     out: ListExtensionVersionsInput = {}  # type: ignore[typeddict-item]
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("versionSelector") is not None:
+        out["version_selector"] = data["versionSelector"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

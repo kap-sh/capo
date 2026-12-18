@@ -43,7 +43,7 @@ def handle_response(
 ) -> capo_codebuild.types.list_sandboxes_output.ListSandboxesOutput:
     out: capo_codebuild.types.list_sandboxes_output.ListSandboxesOutput = (
         capo_codebuild.types.list_sandboxes_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -54,7 +54,7 @@ async def async_handle_response(
 ) -> capo_codebuild.types.list_sandboxes_output.ListSandboxesOutput:
     out: capo_codebuild.types.list_sandboxes_output.ListSandboxesOutput = (
         capo_codebuild.types.list_sandboxes_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

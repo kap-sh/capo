@@ -42,4 +42,38 @@ def serialize_json(value: ListCodeReviewsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListCodeReviewsRequest:
     out: ListCodeReviewsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ProviderTypes") is not None:
+        import capo_codeguru_reviewer.types.provider_types
+
+        out["provider_types"] = (
+            capo_codeguru_reviewer.types.provider_types.deserialize_json(
+                data["ProviderTypes"]
+            )
+        )
+    if data.get("States") is not None:
+        import capo_codeguru_reviewer.types.job_states
+
+        out["states"] = capo_codeguru_reviewer.types.job_states.deserialize_json(
+            data["States"]
+        )
+    if data.get("RepositoryNames") is not None:
+        import capo_codeguru_reviewer.types.repository_names
+
+        out["repository_names"] = (
+            capo_codeguru_reviewer.types.repository_names.deserialize_json(
+                data["RepositoryNames"]
+            )
+        )
+    if data.get("Type") is not None:
+        import capo_codeguru_reviewer.types.type
+
+        out["type"] = capo_codeguru_reviewer.types.type.deserialize_json(data["Type"])
+    else:
+        import typing
+
+        out["type"] = typing.cast("capo_codeguru_reviewer.types.type.Type", "")
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

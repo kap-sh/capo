@@ -21,4 +21,8 @@ def serialize_json(value: GetAttributeGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAttributeGroupRequest:
     out: GetAttributeGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("attributeGroup") is not None:
+        out["attribute_group"] = data["attributeGroup"]
+    else:
+        out["attribute_group"] = ""
     return out

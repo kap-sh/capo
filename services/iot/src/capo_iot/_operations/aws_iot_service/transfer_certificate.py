@@ -77,7 +77,7 @@ def handle_response(
 ) -> capo_iot.types.transfer_certificate_response.TransferCertificateResponse:
     out: capo_iot.types.transfer_certificate_response.TransferCertificateResponse = (
         capo_iot.types.transfer_certificate_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -88,7 +88,7 @@ async def async_handle_response(
 ) -> capo_iot.types.transfer_certificate_response.TransferCertificateResponse:
     out: capo_iot.types.transfer_certificate_response.TransferCertificateResponse = (
         capo_iot.types.transfer_certificate_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -48,6 +48,10 @@ def deserialize_json(data: dict) -> CreateKxScalingGroupRequest:
         out["client_token"] = data["clientToken"]
     else:
         out["client_token"] = ""
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
     if data.get("scalingGroupName") is not None:
         out["scaling_group_name"] = data["scalingGroupName"]
     else:

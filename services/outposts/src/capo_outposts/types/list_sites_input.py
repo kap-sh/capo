@@ -35,4 +35,32 @@ def serialize_json(value: ListSitesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListSitesInput:
     out: ListSitesInput = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("OperatingAddressCountryCodeFilter") is not None:
+        import capo_outposts.types.country_code_list
+
+        out["operating_address_country_code_filter"] = (
+            capo_outposts.types.country_code_list.deserialize_json(
+                data["OperatingAddressCountryCodeFilter"]
+            )
+        )
+    if data.get("OperatingAddressStateOrRegionFilter") is not None:
+        import capo_outposts.types.state_or_region_list
+
+        out["operating_address_state_or_region_filter"] = (
+            capo_outposts.types.state_or_region_list.deserialize_json(
+                data["OperatingAddressStateOrRegionFilter"]
+            )
+        )
+    if data.get("OperatingAddressCityFilter") is not None:
+        import capo_outposts.types.city_list
+
+        out["operating_address_city_filter"] = (
+            capo_outposts.types.city_list.deserialize_json(
+                data["OperatingAddressCityFilter"]
+            )
+        )
     return out

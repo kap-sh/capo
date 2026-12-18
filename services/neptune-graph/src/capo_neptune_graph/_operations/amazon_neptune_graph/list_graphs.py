@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_neptune_graph.types.list_graphs_output.ListGraphsOutput:
     out: capo_neptune_graph.types.list_graphs_output.ListGraphsOutput = (
         capo_neptune_graph.types.list_graphs_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_neptune_graph.types.list_graphs_output.ListGraphsOutput:
     out: capo_neptune_graph.types.list_graphs_output.ListGraphsOutput = (
         capo_neptune_graph.types.list_graphs_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

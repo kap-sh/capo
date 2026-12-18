@@ -24,4 +24,12 @@ def serialize_json(value: GetAIGuardrailRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAIGuardrailRequest:
     out: GetAIGuardrailRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
+    if data.get("aiGuardrailId") is not None:
+        out["ai_guardrail_id"] = data["aiGuardrailId"]
+    else:
+        out["ai_guardrail_id"] = ""
     return out

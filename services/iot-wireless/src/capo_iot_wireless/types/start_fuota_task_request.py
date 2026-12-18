@@ -32,6 +32,10 @@ def serialize_json(value: StartFuotaTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartFuotaTaskRequest:
     out: StartFuotaTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     if data.get("LoRaWAN") is not None:
         import capo_iot_wireless.types.lo_ra_wan_start_fuota_task
 

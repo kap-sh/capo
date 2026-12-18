@@ -57,6 +57,10 @@ def serialize_json(value: UpdateIdNamespaceInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateIdNamespaceInput:
     out: UpdateIdNamespaceInput = {}  # type: ignore[typeddict-item]
+    if data.get("idNamespaceName") is not None:
+        out["id_namespace_name"] = data["idNamespaceName"]
+    else:
+        out["id_namespace_name"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("inputSourceConfig") is not None:

@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appsync.types.get_schema_creation_status_response.GetSchemaCreationStatusResponse:
     out: capo_appsync.types.get_schema_creation_status_response.GetSchemaCreationStatusResponse = capo_appsync.types.get_schema_creation_status_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appsync.types.get_schema_creation_status_response.GetSchemaCreationStatusResponse:
     out: capo_appsync.types.get_schema_creation_status_response.GetSchemaCreationStatusResponse = capo_appsync.types.get_schema_creation_status_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

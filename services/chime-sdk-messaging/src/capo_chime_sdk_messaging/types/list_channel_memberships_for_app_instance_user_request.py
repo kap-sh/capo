@@ -31,6 +31,12 @@ def serialize_json(value: ListChannelMembershipsForAppInstanceUserRequest) -> di
 
 def deserialize_json(data: dict) -> ListChannelMembershipsForAppInstanceUserRequest:
     out: ListChannelMembershipsForAppInstanceUserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppInstanceUserArn") is not None:
+        out["app_instance_user_arn"] = data["AppInstanceUserArn"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out
 
 

@@ -44,6 +44,24 @@ def serialize_json(value: BatchGetIntentForProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchGetIntentForProfileRequest:
     out: BatchGetIntentForProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("IntentDomain") is not None:
+        import capo_customer_profiles.types.intent_domain
+
+        out["intent_domain"] = (
+            capo_customer_profiles.types.intent_domain.deserialize_json(
+                data["IntentDomain"]
+            )
+        )
+    else:
+        import typing
+
+        out["intent_domain"] = typing.cast(
+            "capo_customer_profiles.types.intent_domain.IntentDomain", ""
+        )
     if data.get("Intents") is not None:
         import capo_customer_profiles.types.intent_type_list
 

@@ -30,4 +30,12 @@ def serialize_json(value: ListCACertificatesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListCACertificatesRequest:
     out: ListCACertificatesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("pageSize") is not None:
+        out["page_size"] = data["pageSize"]
+    if data.get("marker") is not None:
+        out["marker"] = data["marker"]
+    if data.get("ascendingOrder") is not None:
+        out["ascending_order"] = data["ascendingOrder"]
+    if data.get("templateName") is not None:
+        out["template_name"] = data["templateName"]
     return out

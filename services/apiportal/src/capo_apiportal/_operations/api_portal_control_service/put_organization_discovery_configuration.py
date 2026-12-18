@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_apiportal.types.put_organization_discovery_configuration_response.PutOrganizationDiscoveryConfigurationResponse:
     out: capo_apiportal.types.put_organization_discovery_configuration_response.PutOrganizationDiscoveryConfigurationResponse = capo_apiportal.types.put_organization_discovery_configuration_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_apiportal.types.put_organization_discovery_configuration_response.PutOrganizationDiscoveryConfigurationResponse:
     out: capo_apiportal.types.put_organization_discovery_configuration_response.PutOrganizationDiscoveryConfigurationResponse = capo_apiportal.types.put_organization_discovery_configuration_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

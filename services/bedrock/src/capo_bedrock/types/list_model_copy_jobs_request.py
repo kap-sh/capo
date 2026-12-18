@@ -51,4 +51,46 @@ def serialize_json(value: ListModelCopyJobsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListModelCopyJobsRequest:
     out: ListModelCopyJobsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("creationTimeAfter") is not None:
+        import capo_bedrock.types.timestamp
+
+        out["creation_time_after"] = capo_bedrock.types.timestamp.deserialize_json(
+            data["creationTimeAfter"]
+        )
+    if data.get("creationTimeBefore") is not None:
+        import capo_bedrock.types.timestamp
+
+        out["creation_time_before"] = capo_bedrock.types.timestamp.deserialize_json(
+            data["creationTimeBefore"]
+        )
+    if data.get("statusEquals") is not None:
+        import capo_bedrock.types.model_copy_job_status
+
+        out["status_equals"] = (
+            capo_bedrock.types.model_copy_job_status.deserialize_json(
+                data["statusEquals"]
+            )
+        )
+    if data.get("sourceAccountEquals") is not None:
+        out["source_account_equals"] = data["sourceAccountEquals"]
+    if data.get("sourceModelArnEquals") is not None:
+        out["source_model_arn_equals"] = data["sourceModelArnEquals"]
+    if data.get("targetModelNameContains") is not None:
+        out["target_model_name_contains"] = data["targetModelNameContains"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("sortBy") is not None:
+        import capo_bedrock.types.sort_jobs_by
+
+        out["sort_by"] = capo_bedrock.types.sort_jobs_by.deserialize_json(
+            data["sortBy"]
+        )
+    if data.get("sortOrder") is not None:
+        import capo_bedrock.types.sort_order
+
+        out["sort_order"] = capo_bedrock.types.sort_order.deserialize_json(
+            data["sortOrder"]
+        )
     return out

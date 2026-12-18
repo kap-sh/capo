@@ -33,4 +33,14 @@ def serialize_json(value: ListExtensionAssociationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListExtensionAssociationsRequest:
     out: ListExtensionAssociationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceIdentifier") is not None:
+        out["resource_identifier"] = data["ResourceIdentifier"]
+    if data.get("ExtensionIdentifier") is not None:
+        out["extension_identifier"] = data["ExtensionIdentifier"]
+    if data.get("ExtensionVersionNumber") is not None:
+        out["extension_version_number"] = data["ExtensionVersionNumber"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

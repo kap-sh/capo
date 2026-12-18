@@ -35,4 +35,22 @@ def serialize_json(value: ListCommandsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListCommandsRequest:
     out: ListCommandsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("namespace") is not None:
+        import capo_iot.types.command_namespace
+
+        out["namespace"] = capo_iot.types.command_namespace.deserialize_json(
+            data["namespace"]
+        )
+    if data.get("commandParameterName") is not None:
+        out["command_parameter_name"] = data["commandParameterName"]
+    if data.get("sortOrder") is not None:
+        import capo_iot.types.sort_order
+
+        out["sort_order"] = capo_iot.types.sort_order.deserialize_json(
+            data["sortOrder"]
+        )
     return out

@@ -24,4 +24,12 @@ def serialize_json(value: GetAnalyzedResourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAnalyzedResourceRequest:
     out: GetAnalyzedResourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("analyzerArn") is not None:
+        out["analyzer_arn"] = data["analyzerArn"]
+    else:
+        out["analyzer_arn"] = ""
+    if data.get("resourceArn") is not None:
+        out["resource_arn"] = data["resourceArn"]
+    else:
+        out["resource_arn"] = ""
     return out

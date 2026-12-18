@@ -32,4 +32,16 @@ def serialize_json(value: ListTablesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTablesRequest:
     out: ListTablesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableBucketARN") is not None:
+        out["table_bucket_arn"] = data["tableBucketARN"]
+    else:
+        out["table_bucket_arn"] = ""
+    if data.get("namespace") is not None:
+        out["namespace"] = data["namespace"]
+    if data.get("prefix") is not None:
+        out["prefix"] = data["prefix"]
+    if data.get("continuationToken") is not None:
+        out["continuation_token"] = data["continuationToken"]
+    if data.get("maxTables") is not None:
+        out["max_tables"] = data["maxTables"]
     return out

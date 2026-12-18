@@ -42,7 +42,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.describe_image_builders_result.DescribeImageBuildersResult:
     out: capo_appstream.types.describe_image_builders_result.DescribeImageBuildersResult = capo_appstream.types.describe_image_builders_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -51,7 +51,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.describe_image_builders_result.DescribeImageBuildersResult:
     out: capo_appstream.types.describe_image_builders_result.DescribeImageBuildersResult = capo_appstream.types.describe_image_builders_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

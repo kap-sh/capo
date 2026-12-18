@@ -84,6 +84,10 @@ def serialize_json(value: StartPatientInsightsJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartPatientInsightsJobRequest:
     out: StartPatientInsightsJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainId") is not None:
+        out["domain_id"] = data["domainId"]
+    else:
+        out["domain_id"] = ""
     if data.get("patientContext") is not None:
         import capo_connecthealth.types.patient_insights_patient_context
 

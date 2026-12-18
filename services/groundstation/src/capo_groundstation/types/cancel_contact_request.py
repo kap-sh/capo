@@ -21,4 +21,8 @@ def serialize_json(value: CancelContactRequest) -> dict:
 
 def deserialize_json(data: dict) -> CancelContactRequest:
     out: CancelContactRequest = {}  # type: ignore[typeddict-item]
+    if data.get("contactId") is not None:
+        out["contact_id"] = data["contactId"]
+    else:
+        out["contact_id"] = ""
     return out

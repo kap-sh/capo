@@ -21,4 +21,8 @@ def serialize_json(value: GetPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetPolicyRequest:
     out: GetPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
     return out

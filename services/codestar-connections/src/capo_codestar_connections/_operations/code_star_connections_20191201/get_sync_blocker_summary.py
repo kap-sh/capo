@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codestar_connections.types.get_sync_blocker_summary_output.GetSyncBlockerSummaryOutput:
     out: capo_codestar_connections.types.get_sync_blocker_summary_output.GetSyncBlockerSummaryOutput = capo_codestar_connections.types.get_sync_blocker_summary_output.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codestar_connections.types.get_sync_blocker_summary_output.GetSyncBlockerSummaryOutput:
     out: capo_codestar_connections.types.get_sync_blocker_summary_output.GetSyncBlockerSummaryOutput = capo_codestar_connections.types.get_sync_blocker_summary_output.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

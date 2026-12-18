@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_resiliencehubv2.types.get_test_response.GetTestResponse:
     out: capo_resiliencehubv2.types.get_test_response.GetTestResponse = (
         capo_resiliencehubv2.types.get_test_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_resiliencehubv2.types.get_test_response.GetTestResponse:
     out: capo_resiliencehubv2.types.get_test_response.GetTestResponse = (
         capo_resiliencehubv2.types.get_test_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

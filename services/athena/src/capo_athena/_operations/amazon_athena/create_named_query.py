@@ -46,7 +46,7 @@ def handle_response(
 ) -> capo_athena.types.create_named_query_output.CreateNamedQueryOutput:
     out: capo_athena.types.create_named_query_output.CreateNamedQueryOutput = (
         capo_athena.types.create_named_query_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -57,7 +57,7 @@ async def async_handle_response(
 ) -> capo_athena.types.create_named_query_output.CreateNamedQueryOutput:
     out: capo_athena.types.create_named_query_output.CreateNamedQueryOutput = (
         capo_athena.types.create_named_query_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

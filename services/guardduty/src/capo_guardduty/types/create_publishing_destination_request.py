@@ -57,6 +57,10 @@ def serialize_json(value: CreatePublishingDestinationRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreatePublishingDestinationRequest:
     out: CreatePublishingDestinationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DetectorId") is not None:
+        out["detector_id"] = data["DetectorId"]
+    else:
+        out["detector_id"] = ""
     if data.get("destinationType") is not None:
         import capo_guardduty.types.destination_type
 

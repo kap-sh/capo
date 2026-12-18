@@ -26,4 +26,14 @@ def serialize_json(value: DeleteWorkloadShareInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteWorkloadShareInput:
     out: DeleteWorkloadShareInput = {}  # type: ignore[typeddict-item]
+    if data.get("ShareId") is not None:
+        out["share_id"] = data["ShareId"]
+    else:
+        out["share_id"] = ""
+    if data.get("WorkloadId") is not None:
+        out["workload_id"] = data["WorkloadId"]
+    else:
+        out["workload_id"] = ""
+    if data.get("ClientRequestToken") is not None:
+        out["client_request_token"] = data["ClientRequestToken"]
     return out

@@ -43,6 +43,10 @@ def serialize_json(value: UpdateSipRuleRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSipRuleRequest:
     out: UpdateSipRuleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SipRuleId") is not None:
+        out["sip_rule_id"] = data["SipRuleId"]
+    else:
+        out["sip_rule_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

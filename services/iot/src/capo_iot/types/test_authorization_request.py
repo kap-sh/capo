@@ -68,6 +68,8 @@ def deserialize_json(data: dict) -> TestAuthorizationRequest:
         )
     else:
         out["auth_infos"] = []
+    if data.get("clientId") is not None:
+        out["client_id"] = data["clientId"]
     if data.get("policyNamesToAdd") is not None:
         import capo_iot.types.policy_names
 

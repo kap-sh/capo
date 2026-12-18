@@ -185,6 +185,10 @@ def serialize_json(value: UpdateCanaryRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCanaryRequest:
     out: UpdateCanaryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     if data.get("Code") is not None:
         import capo_synthetics.types.canary_code_input
 

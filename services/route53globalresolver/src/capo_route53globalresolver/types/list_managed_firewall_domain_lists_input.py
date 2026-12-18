@@ -20,4 +20,12 @@ def serialize_json(value: ListManagedFirewallDomainListsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListManagedFirewallDomainListsInput:
     out: ListManagedFirewallDomainListsInput = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("managedFirewallDomainListType") is not None:
+        out["managed_firewall_domain_list_type"] = data["managedFirewallDomainListType"]
+    else:
+        out["managed_firewall_domain_list_type"] = ""
     return out

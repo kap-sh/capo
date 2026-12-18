@@ -24,4 +24,12 @@ def serialize_json(value: GetDICOMImportJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDICOMImportJobRequest:
     out: GetDICOMImportJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("datastoreId") is not None:
+        out["datastore_id"] = data["datastoreId"]
+    else:
+        out["datastore_id"] = ""
+    if data.get("jobId") is not None:
+        out["job_id"] = data["jobId"]
+    else:
+        out["job_id"] = ""
     return out

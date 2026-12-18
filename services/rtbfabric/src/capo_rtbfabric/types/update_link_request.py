@@ -44,6 +44,14 @@ def serialize_json(value: UpdateLinkRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateLinkRequest:
     out: UpdateLinkRequest = {}  # type: ignore[typeddict-item]
+    if data.get("gatewayId") is not None:
+        out["gateway_id"] = data["gatewayId"]
+    else:
+        out["gateway_id"] = ""
+    if data.get("linkId") is not None:
+        out["link_id"] = data["linkId"]
+    else:
+        out["link_id"] = ""
     if data.get("logSettings") is not None:
         import capo_rtbfabric.types.link_log_settings
 

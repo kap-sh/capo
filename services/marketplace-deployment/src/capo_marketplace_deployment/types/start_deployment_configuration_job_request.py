@@ -55,6 +55,29 @@ def serialize_json(value: StartDeploymentConfigurationJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartDeploymentConfigurationJobRequest:
     out: StartDeploymentConfigurationJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("catalog") is not None:
+        out["catalog"] = data["catalog"]
+    else:
+        out["catalog"] = ""
+    if data.get("productId") is not None:
+        out["product_id"] = data["productId"]
+    else:
+        out["product_id"] = ""
+    if data.get("deliveryOptionType") is not None:
+        import capo_marketplace_deployment.types.delivery_option_type
+
+        out["delivery_option_type"] = (
+            capo_marketplace_deployment.types.delivery_option_type.deserialize_json(
+                data["deliveryOptionType"]
+            )
+        )
+    else:
+        import typing
+
+        out["delivery_option_type"] = typing.cast(
+            "capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType",
+            "",
+        )
     if data.get("configuration") is not None:
         import capo_marketplace_deployment.types.deployment_configuration_detail
 

@@ -77,6 +77,10 @@ def serialize_json(value: CreateNotificationRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateNotificationRequest:
     out: CreateNotificationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("ExpiresAt") is not None:
         import capo_connect.types.timestamp
 

@@ -39,6 +39,10 @@ def serialize_json(value: CreateScopeSnapshotInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateScopeSnapshotInput:
     out: CreateScopeSnapshotInput = {}  # type: ignore[typeddict-item]
+    if data.get("scopeIdentifier") is not None:
+        out["scope_identifier"] = data["scopeIdentifier"]
+    else:
+        out["scope_identifier"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("tags") is not None:

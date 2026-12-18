@@ -42,4 +42,6 @@ def deserialize_json(data: dict) -> DocumentationVersions:
                 data["item"]
             )
         )
+    if data.get("position") is not None:
+        out["position"] = data["position"]
     return out

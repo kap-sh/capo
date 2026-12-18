@@ -47,7 +47,7 @@ def handle_response(
 ) -> capo_personalize.types.list_solutions_response.ListSolutionsResponse:
     out: capo_personalize.types.list_solutions_response.ListSolutionsResponse = (
         capo_personalize.types.list_solutions_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -58,7 +58,7 @@ async def async_handle_response(
 ) -> capo_personalize.types.list_solutions_response.ListSolutionsResponse:
     out: capo_personalize.types.list_solutions_response.ListSolutionsResponse = (
         capo_personalize.types.list_solutions_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

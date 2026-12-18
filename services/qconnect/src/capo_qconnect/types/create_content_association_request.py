@@ -55,6 +55,14 @@ def deserialize_json(data: dict) -> CreateContentAssociationRequest:
     out: CreateContentAssociationRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("knowledgeBaseId") is not None:
+        out["knowledge_base_id"] = data["knowledgeBaseId"]
+    else:
+        out["knowledge_base_id"] = ""
+    if data.get("contentId") is not None:
+        out["content_id"] = data["contentId"]
+    else:
+        out["content_id"] = ""
     if data.get("associationType") is not None:
         out["association_type"] = data["associationType"]
     else:

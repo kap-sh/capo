@@ -42,4 +42,8 @@ def deserialize_json(data: dict) -> UpdateRecoveryGroupRequest:
                 data["cells"]
             )
         )
+    if data.get("RecoveryGroupName") is not None:
+        out["recovery_group_name"] = data["RecoveryGroupName"]
+    else:
+        out["recovery_group_name"] = ""
     return out

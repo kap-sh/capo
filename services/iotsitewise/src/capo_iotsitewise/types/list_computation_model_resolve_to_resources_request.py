@@ -27,4 +27,12 @@ def serialize_json(value: ListComputationModelResolveToResourcesRequest) -> dict
 
 def deserialize_json(data: dict) -> ListComputationModelResolveToResourcesRequest:
     out: ListComputationModelResolveToResourcesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("computationModelId") is not None:
+        out["computation_model_id"] = data["computationModelId"]
+    else:
+        out["computation_model_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

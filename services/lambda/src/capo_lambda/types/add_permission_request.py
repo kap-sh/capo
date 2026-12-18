@@ -85,6 +85,10 @@ def serialize_json(value: AddPermissionRequest) -> dict:
 
 def deserialize_json(data: dict) -> AddPermissionRequest:
     out: AddPermissionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FunctionName") is not None:
+        out["function_name"] = data["FunctionName"]
+    else:
+        out["function_name"] = ""
     if data.get("StatementId") is not None:
         out["statement_id"] = data["StatementId"]
     else:
@@ -113,6 +117,8 @@ def deserialize_json(data: dict) -> AddPermissionRequest:
         out["source_account"] = data["SourceAccount"]
     if data.get("EventSourceToken") is not None:
         out["event_source_token"] = data["EventSourceToken"]
+    if data.get("Qualifier") is not None:
+        out["qualifier"] = data["Qualifier"]
     if data.get("RevisionId") is not None:
         out["revision_id"] = data["RevisionId"]
     if data.get("PrincipalOrgID") is not None:

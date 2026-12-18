@@ -40,6 +40,10 @@ def deserialize_json(data: dict) -> BatchPutContactRequest:
     out: BatchPutContactRequest = {}  # type: ignore[typeddict-item]
     if data.get("ClientToken") is not None:
         out["client_token"] = data["ClientToken"]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("ContactDataRequestList") is not None:
         import capo_connect.types.contact_data_request_list
 

@@ -24,4 +24,12 @@ def serialize_json(value: DisassociateTrackerConsumerRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateTrackerConsumerRequest:
     out: DisassociateTrackerConsumerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TrackerName") is not None:
+        out["tracker_name"] = data["TrackerName"]
+    else:
+        out["tracker_name"] = ""
+    if data.get("ConsumerArn") is not None:
+        out["consumer_arn"] = data["ConsumerArn"]
+    else:
+        out["consumer_arn"] = ""
     return out

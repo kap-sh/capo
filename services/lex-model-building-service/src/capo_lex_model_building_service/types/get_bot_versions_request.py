@@ -31,4 +31,12 @@ def serialize_json(value: GetBotVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetBotVersionsRequest:
     out: GetBotVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

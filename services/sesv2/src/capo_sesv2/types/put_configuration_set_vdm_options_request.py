@@ -32,6 +32,10 @@ def serialize_json(value: PutConfigurationSetVdmOptionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutConfigurationSetVdmOptionsRequest:
     out: PutConfigurationSetVdmOptionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ConfigurationSetName") is not None:
+        out["configuration_set_name"] = data["ConfigurationSetName"]
+    else:
+        out["configuration_set_name"] = ""
     if data.get("VdmOptions") is not None:
         import capo_sesv2.types.vdm_options
 

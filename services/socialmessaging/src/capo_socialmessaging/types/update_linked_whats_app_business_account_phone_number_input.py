@@ -35,6 +35,10 @@ def serialize_json(value: UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput) -
 
 def deserialize_json(data: dict) -> UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput:
     out: UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("callSettings") is not None:
         import capo_socialmessaging.types.whats_app_call_settings
 

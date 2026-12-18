@@ -52,6 +52,10 @@ def serialize_json(value: CreateConfiguredAudienceModelAssociationInput) -> dict
 
 def deserialize_json(data: dict) -> CreateConfiguredAudienceModelAssociationInput:
     out: CreateConfiguredAudienceModelAssociationInput = {}  # type: ignore[typeddict-item]
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
     if data.get("configuredAudienceModelArn") is not None:
         out["configured_audience_model_arn"] = data["configuredAudienceModelArn"]
     else:

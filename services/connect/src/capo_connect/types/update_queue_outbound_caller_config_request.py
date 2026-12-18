@@ -38,6 +38,14 @@ def serialize_json(value: UpdateQueueOutboundCallerConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateQueueOutboundCallerConfigRequest:
     out: UpdateQueueOutboundCallerConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("QueueId") is not None:
+        out["queue_id"] = data["QueueId"]
+    else:
+        out["queue_id"] = ""
     if data.get("OutboundCallerConfig") is not None:
         import capo_connect.types.outbound_caller_config
 

@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_apprunner.types.delete_vpc_ingress_connection_response.DeleteVpcIngressConnectionResponse:
     out: capo_apprunner.types.delete_vpc_ingress_connection_response.DeleteVpcIngressConnectionResponse = capo_apprunner.types.delete_vpc_ingress_connection_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_apprunner.types.delete_vpc_ingress_connection_response.DeleteVpcIngressConnectionResponse:
     out: capo_apprunner.types.delete_vpc_ingress_connection_response.DeleteVpcIngressConnectionResponse = capo_apprunner.types.delete_vpc_ingress_connection_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -34,6 +34,10 @@ def serialize_json(value: ListCasesForContactRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListCasesForContactRequest:
     out: ListCasesForContactRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainId") is not None:
+        out["domain_id"] = data["domainId"]
+    else:
+        out["domain_id"] = ""
     if data.get("contactArn") is not None:
         out["contact_arn"] = data["contactArn"]
     else:

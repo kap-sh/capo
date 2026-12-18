@@ -37,7 +37,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_securityagent.types.batch_get_threat_model_job_tasks_output.BatchGetThreatModelJobTasksOutput:
     out: capo_securityagent.types.batch_get_threat_model_job_tasks_output.BatchGetThreatModelJobTasksOutput = capo_securityagent.types.batch_get_threat_model_job_tasks_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -46,7 +46,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_securityagent.types.batch_get_threat_model_job_tasks_output.BatchGetThreatModelJobTasksOutput:
     out: capo_securityagent.types.batch_get_threat_model_job_tasks_output.BatchGetThreatModelJobTasksOutput = capo_securityagent.types.batch_get_threat_model_job_tasks_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

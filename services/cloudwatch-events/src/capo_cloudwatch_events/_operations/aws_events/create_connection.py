@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch_events.types.create_connection_response.CreateConnectionResponse:
     out: capo_cloudwatch_events.types.create_connection_response.CreateConnectionResponse = capo_cloudwatch_events.types.create_connection_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch_events.types.create_connection_response.CreateConnectionResponse:
     out: capo_cloudwatch_events.types.create_connection_response.CreateConnectionResponse = capo_cloudwatch_events.types.create_connection_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

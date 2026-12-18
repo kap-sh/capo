@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_pinpoint_sms_voice_v2.types.describe_pools_result.DescribePoolsResult:
     out: capo_pinpoint_sms_voice_v2.types.describe_pools_result.DescribePoolsResult = (
         capo_pinpoint_sms_voice_v2.types.describe_pools_result.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_pinpoint_sms_voice_v2.types.describe_pools_result.DescribePoolsResult:
     out: capo_pinpoint_sms_voice_v2.types.describe_pools_result.DescribePoolsResult = (
         capo_pinpoint_sms_voice_v2.types.describe_pools_result.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

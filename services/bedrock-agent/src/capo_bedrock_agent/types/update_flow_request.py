@@ -72,6 +72,10 @@ def deserialize_json(data: dict) -> UpdateFlowRequest:
         out["definition"] = capo_bedrock_agent.types.flow_definition.deserialize_json(
             data["definition"]
         )
+    if data.get("flowIdentifier") is not None:
+        out["flow_identifier"] = data["flowIdentifier"]
+    else:
+        out["flow_identifier"] = ""
     return out
 
 

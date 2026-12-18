@@ -21,4 +21,8 @@ def serialize_json(value: DescribeAppInstanceRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeAppInstanceRequest:
     out: DescribeAppInstanceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppInstanceArn") is not None:
+        out["app_instance_arn"] = data["AppInstanceArn"]
+    else:
+        out["app_instance_arn"] = ""
     return out

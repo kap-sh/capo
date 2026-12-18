@@ -40,6 +40,14 @@ def serialize_json(value: CreatePersistentContactAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreatePersistentContactAssociationRequest:
     out: CreatePersistentContactAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("InitialContactId") is not None:
+        out["initial_contact_id"] = data["InitialContactId"]
+    else:
+        out["initial_contact_id"] = ""
     if data.get("RehydrationType") is not None:
         import capo_connect.types.rehydration_type
 

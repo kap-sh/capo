@@ -66,7 +66,7 @@ def handle_response(
 ) -> capo_opensearchmemory.types.search_memories_output.SearchMemoriesOutput:
     out: capo_opensearchmemory.types.search_memories_output.SearchMemoriesOutput = (
         capo_opensearchmemory.types.search_memories_output.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -77,7 +77,7 @@ async def async_handle_response(
 ) -> capo_opensearchmemory.types.search_memories_output.SearchMemoriesOutput:
     out: capo_opensearchmemory.types.search_memories_output.SearchMemoriesOutput = (
         capo_opensearchmemory.types.search_memories_output.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

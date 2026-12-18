@@ -47,7 +47,7 @@ def handle_response(
 ) -> capo_ssm_sap.types.list_sub_check_results_output.ListSubCheckResultsOutput:
     out: capo_ssm_sap.types.list_sub_check_results_output.ListSubCheckResultsOutput = (
         capo_ssm_sap.types.list_sub_check_results_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -58,7 +58,7 @@ async def async_handle_response(
 ) -> capo_ssm_sap.types.list_sub_check_results_output.ListSubCheckResultsOutput:
     out: capo_ssm_sap.types.list_sub_check_results_output.ListSubCheckResultsOutput = (
         capo_ssm_sap.types.list_sub_check_results_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

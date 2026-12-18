@@ -31,6 +31,10 @@ def serialize_json(value: CreateInvestigationRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateInvestigationRequest:
     out: CreateInvestigationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DetectorId") is not None:
+        out["detector_id"] = data["DetectorId"]
+    else:
+        out["detector_id"] = ""
     if data.get("triggerPrompt") is not None:
         out["trigger_prompt"] = data["triggerPrompt"]
     if data.get("clientToken") is not None:

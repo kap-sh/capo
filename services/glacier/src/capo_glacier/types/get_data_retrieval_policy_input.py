@@ -21,4 +21,8 @@ def serialize_json(value: GetDataRetrievalPolicyInput) -> dict:
 
 def deserialize_json(data: dict) -> GetDataRetrievalPolicyInput:
     out: GetDataRetrievalPolicyInput = {}  # type: ignore[typeddict-item]
+    if data.get("accountId") is not None:
+        out["account_id"] = data["accountId"]
+    else:
+        out["account_id"] = ""
     return out

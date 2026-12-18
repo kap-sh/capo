@@ -42,4 +42,24 @@ def serialize_json(value: ListMembershipsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListMembershipsRequest:
     out: ListMembershipsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("principalId") is not None:
+        out["principal_id"] = data["principalId"]
+    else:
+        out["principal_id"] = ""
+    if data.get("identityStoreId") is not None:
+        out["identity_store_id"] = data["identityStoreId"]
+    if data.get("identityCenterRegion") is not None:
+        out["identity_center_region"] = data["identityCenterRegion"]
+    if data.get("resourceTypes") is not None:
+        import capo_deadline.types.membership_resource_types
+
+        out["resource_types"] = (
+            capo_deadline.types.membership_resource_types.deserialize_json(
+                data["resourceTypes"]
+            )
+        )
     return out

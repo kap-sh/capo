@@ -84,6 +84,10 @@ def serialize_json(value: CreateChannelRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateChannelRequest:
     out: CreateChannelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelName") is not None:
+        out["channel_name"] = data["ChannelName"]
+    else:
+        out["channel_name"] = ""
     if data.get("FillerSlate") is not None:
         import capo_mediatailor.types.slate_source
 

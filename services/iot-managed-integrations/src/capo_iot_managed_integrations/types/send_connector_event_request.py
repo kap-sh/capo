@@ -100,6 +100,10 @@ def serialize_json(value: SendConnectorEventRequest) -> dict:
 
 def deserialize_json(data: dict) -> SendConnectorEventRequest:
     out: SendConnectorEventRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ConnectorId") is not None:
+        out["connector_id"] = data["ConnectorId"]
+    else:
+        out["connector_id"] = ""
     if data.get("UserId") is not None:
         out["user_id"] = data["UserId"]
     if data.get("Operation") is not None:

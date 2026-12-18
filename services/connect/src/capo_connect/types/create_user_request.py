@@ -182,6 +182,10 @@ def deserialize_json(data: dict) -> CreateUserRequest:
         out["routing_profile_id"] = ""
     if data.get("HierarchyGroupId") is not None:
         out["hierarchy_group_id"] = data["HierarchyGroupId"]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("AutoAcceptConfigs") is not None:
         import capo_connect.types.auto_accept_configs
 

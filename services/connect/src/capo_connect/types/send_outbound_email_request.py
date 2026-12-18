@@ -83,6 +83,10 @@ def serialize_json(value: SendOutboundEmailRequest) -> dict:
 
 def deserialize_json(data: dict) -> SendOutboundEmailRequest:
     out: SendOutboundEmailRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("FromEmailAddress") is not None:
         import capo_connect.types.email_address_info
 

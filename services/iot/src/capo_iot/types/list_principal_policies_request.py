@@ -30,4 +30,10 @@ def serialize_json(value: ListPrincipalPoliciesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListPrincipalPoliciesRequest:
     out: ListPrincipalPoliciesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("marker") is not None:
+        out["marker"] = data["marker"]
+    if data.get("pageSize") is not None:
+        out["page_size"] = data["pageSize"]
+    if data.get("ascendingOrder") is not None:
+        out["ascending_order"] = data["ascendingOrder"]
     return out

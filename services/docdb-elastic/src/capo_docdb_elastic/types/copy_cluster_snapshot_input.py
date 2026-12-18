@@ -38,6 +38,10 @@ def serialize_json(value: CopyClusterSnapshotInput) -> dict:
 
 def deserialize_json(data: dict) -> CopyClusterSnapshotInput:
     out: CopyClusterSnapshotInput = {}  # type: ignore[typeddict-item]
+    if data.get("snapshotArn") is not None:
+        out["snapshot_arn"] = data["snapshotArn"]
+    else:
+        out["snapshot_arn"] = ""
     if data.get("targetSnapshotName") is not None:
         out["target_snapshot_name"] = data["targetSnapshotName"]
     else:

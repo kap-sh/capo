@@ -29,4 +29,16 @@ def serialize_json(value: ListDeviceProfilesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDeviceProfilesRequest:
     out: ListDeviceProfilesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("DeviceProfileType") is not None:
+        import capo_iot_wireless.types.device_profile_type
+
+        out["device_profile_type"] = (
+            capo_iot_wireless.types.device_profile_type.deserialize_json(
+                data["DeviceProfileType"]
+            )
+        )
     return out

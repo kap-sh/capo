@@ -26,4 +26,12 @@ def serialize_json(value: DeleteIntermediateTableInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteIntermediateTableInput:
     out: DeleteIntermediateTableInput = {}  # type: ignore[typeddict-item]
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
+    if data.get("intermediateTableIdentifier") is not None:
+        out["intermediate_table_identifier"] = data["intermediateTableIdentifier"]
+    else:
+        out["intermediate_table_identifier"] = ""
     return out

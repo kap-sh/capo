@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_deadline.types.get_queue_fleet_association_response.GetQueueFleetAssociationResponse:
     out: capo_deadline.types.get_queue_fleet_association_response.GetQueueFleetAssociationResponse = capo_deadline.types.get_queue_fleet_association_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_deadline.types.get_queue_fleet_association_response.GetQueueFleetAssociationResponse:
     out: capo_deadline.types.get_queue_fleet_association_response.GetQueueFleetAssociationResponse = capo_deadline.types.get_queue_fleet_association_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

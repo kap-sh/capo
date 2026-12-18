@@ -40,6 +40,20 @@ def serialize_json(value: ListPipesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListPipesRequest:
     out: ListPipesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("NamePrefix") is not None:
+        out["name_prefix"] = data["NamePrefix"]
+    if data.get("DesiredState") is not None:
+        out["desired_state"] = data["DesiredState"]
+    if data.get("CurrentState") is not None:
+        out["current_state"] = data["CurrentState"]
+    if data.get("SourcePrefix") is not None:
+        out["source_prefix"] = data["SourcePrefix"]
+    if data.get("TargetPrefix") is not None:
+        out["target_prefix"] = data["TargetPrefix"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("Limit") is not None:
+        out["limit"] = data["Limit"]
     return out
 
 

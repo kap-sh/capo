@@ -51,6 +51,10 @@ def serialize_json(value: UpdateDynamicThingGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDynamicThingGroupRequest:
     out: UpdateDynamicThingGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("thingGroupName") is not None:
+        out["thing_group_name"] = data["thingGroupName"]
+    else:
+        out["thing_group_name"] = ""
     if data.get("thingGroupProperties") is not None:
         import capo_iot.types.thing_group_properties
 

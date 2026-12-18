@@ -33,6 +33,10 @@ def serialize_json(value: BatchGetSchemaAnalysisRuleInput) -> dict:
 
 def deserialize_json(data: dict) -> BatchGetSchemaAnalysisRuleInput:
     out: BatchGetSchemaAnalysisRuleInput = {}  # type: ignore[typeddict-item]
+    if data.get("collaborationIdentifier") is not None:
+        out["collaboration_identifier"] = data["collaborationIdentifier"]
+    else:
+        out["collaboration_identifier"] = ""
     if data.get("schemaAnalysisRuleRequests") is not None:
         import capo_cleanrooms.types.schema_analysis_rule_request_list
 

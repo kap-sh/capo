@@ -107,6 +107,10 @@ def serialize_json(value: UpdateNetworkAnalyzerConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateNetworkAnalyzerConfigurationRequest:
     out: UpdateNetworkAnalyzerConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ConfigurationName") is not None:
+        out["configuration_name"] = data["ConfigurationName"]
+    else:
+        out["configuration_name"] = ""
     if data.get("TraceContent") is not None:
         import capo_iot_wireless.types.trace_content
 

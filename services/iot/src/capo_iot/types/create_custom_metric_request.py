@@ -47,6 +47,10 @@ def serialize_json(value: CreateCustomMetricRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateCustomMetricRequest:
     out: CreateCustomMetricRequest = {}  # type: ignore[typeddict-item]
+    if data.get("metricName") is not None:
+        out["metric_name"] = data["metricName"]
+    else:
+        out["metric_name"] = ""
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
     if data.get("metricType") is not None:

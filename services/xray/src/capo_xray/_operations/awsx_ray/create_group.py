@@ -49,7 +49,7 @@ def handle_response(
 ) -> capo_xray.types.create_group_result.CreateGroupResult:
     out: capo_xray.types.create_group_result.CreateGroupResult = (
         capo_xray.types.create_group_result.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -60,7 +60,7 @@ async def async_handle_response(
 ) -> capo_xray.types.create_group_result.CreateGroupResult:
     out: capo_xray.types.create_group_result.CreateGroupResult = (
         capo_xray.types.create_group_result.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

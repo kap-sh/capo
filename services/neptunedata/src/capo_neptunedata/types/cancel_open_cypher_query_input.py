@@ -18,4 +18,10 @@ def serialize_json(value: CancelOpenCypherQueryInput) -> dict:
 
 def deserialize_json(data: dict) -> CancelOpenCypherQueryInput:
     out: CancelOpenCypherQueryInput = {}  # type: ignore[typeddict-item]
+    if data.get("queryId") is not None:
+        out["query_id"] = data["queryId"]
+    else:
+        out["query_id"] = ""
+    if data.get("silent") is not None:
+        out["silent"] = data["silent"]
     return out

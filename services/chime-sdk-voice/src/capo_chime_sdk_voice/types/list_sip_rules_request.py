@@ -31,4 +31,10 @@ def serialize_json(value: ListSipRulesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSipRulesRequest:
     out: ListSipRulesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SipMediaApplicationId") is not None:
+        out["sip_media_application_id"] = data["SipMediaApplicationId"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

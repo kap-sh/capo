@@ -24,4 +24,8 @@ def serialize_json(value: GetSolNetworkPackageContentInput) -> dict:
 
 def deserialize_json(data: dict) -> GetSolNetworkPackageContentInput:
     out: GetSolNetworkPackageContentInput = {}  # type: ignore[typeddict-item]
+    if data.get("nsdInfoId") is not None:
+        out["nsd_info_id"] = data["nsdInfoId"]
+    else:
+        out["nsd_info_id"] = ""
     return out

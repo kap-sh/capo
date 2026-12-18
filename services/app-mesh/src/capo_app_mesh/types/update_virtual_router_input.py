@@ -38,6 +38,14 @@ def serialize_json(value: UpdateVirtualRouterInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateVirtualRouterInput:
     out: UpdateVirtualRouterInput = {}  # type: ignore[typeddict-item]
+    if data.get("virtualRouterName") is not None:
+        out["virtual_router_name"] = data["virtualRouterName"]
+    else:
+        out["virtual_router_name"] = ""
+    if data.get("meshName") is not None:
+        out["mesh_name"] = data["meshName"]
+    else:
+        out["mesh_name"] = ""
     if data.get("spec") is not None:
         import capo_app_mesh.types.virtual_router_spec
 
@@ -48,4 +56,6 @@ def deserialize_json(data: dict) -> UpdateVirtualRouterInput:
         raise DeserializationError("UpdateVirtualRouterInput.spec required")
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("meshOwner") is not None:
+        out["mesh_owner"] = data["meshOwner"]
     return out

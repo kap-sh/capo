@@ -54,7 +54,7 @@ def handle_response(
     capo_codepipeline.types.list_pipeline_executions_output.ListPipelineExecutionsOutput
 ):
     out: capo_codepipeline.types.list_pipeline_executions_output.ListPipelineExecutionsOutput = capo_codepipeline.types.list_pipeline_executions_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -65,7 +65,7 @@ async def async_handle_response(
     capo_codepipeline.types.list_pipeline_executions_output.ListPipelineExecutionsOutput
 ):
     out: capo_codepipeline.types.list_pipeline_executions_output.ListPipelineExecutionsOutput = capo_codepipeline.types.list_pipeline_executions_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -21,4 +21,8 @@ def serialize_json(value: DescribePlaceIndexRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribePlaceIndexRequest:
     out: DescribePlaceIndexRequest = {}  # type: ignore[typeddict-item]
+    if data.get("IndexName") is not None:
+        out["index_name"] = data["IndexName"]
+    else:
+        out["index_name"] = ""
     return out

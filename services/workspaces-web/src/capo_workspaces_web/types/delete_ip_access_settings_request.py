@@ -21,4 +21,8 @@ def serialize_json(value: DeleteIpAccessSettingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteIpAccessSettingsRequest:
     out: DeleteIpAccessSettingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ipAccessSettingsArn") is not None:
+        out["ip_access_settings_arn"] = data["ipAccessSettingsArn"]
+    else:
+        out["ip_access_settings_arn"] = ""
     return out

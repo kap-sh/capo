@@ -40,4 +40,40 @@ def serialize_json(value: ListGroundStationReservationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListGroundStationReservationsRequest:
     out: ListGroundStationReservationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("groundStationId") is not None:
+        out["ground_station_id"] = data["groundStationId"]
+    else:
+        out["ground_station_id"] = ""
+    if data.get("startTime") is not None:
+        import datetime
+
+        out["start_time"] = datetime.datetime.fromtimestamp(
+            float(data["startTime"]), tz=datetime.timezone.utc
+        )
+    else:
+        import datetime
+
+        out["start_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("endTime") is not None:
+        import datetime
+
+        out["end_time"] = datetime.datetime.fromtimestamp(
+            float(data["endTime"]), tz=datetime.timezone.utc
+        )
+    else:
+        import datetime
+
+        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("reservationTypes") is not None:
+        import capo_groundstation.types.reservation_type_filter_list
+
+        out["reservation_types"] = (
+            capo_groundstation.types.reservation_type_filter_list.deserialize_json(
+                data["reservationTypes"]
+            )
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

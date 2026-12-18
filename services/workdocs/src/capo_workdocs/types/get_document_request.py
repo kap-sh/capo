@@ -29,6 +29,12 @@ def serialize_json(value: GetDocumentRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDocumentRequest:
     out: GetDocumentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DocumentId") is not None:
+        out["document_id"] = data["DocumentId"]
+    else:
+        out["document_id"] = ""
+    if data.get("IncludeCustomMetadata") is not None:
+        out["include_custom_metadata"] = data["IncludeCustomMetadata"]
     return out
 
 

@@ -24,4 +24,10 @@ def serialize_json(value: DeleteTableBucketReplicationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteTableBucketReplicationRequest:
     out: DeleteTableBucketReplicationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableBucketARN") is not None:
+        out["table_bucket_arn"] = data["tableBucketARN"]
+    else:
+        out["table_bucket_arn"] = ""
+    if data.get("versionToken") is not None:
+        out["version_token"] = data["versionToken"]
     return out

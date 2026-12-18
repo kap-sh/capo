@@ -21,4 +21,8 @@ def serialize_json(value: EnableDNSViewInput) -> dict:
 
 def deserialize_json(data: dict) -> EnableDNSViewInput:
     out: EnableDNSViewInput = {}  # type: ignore[typeddict-item]
+    if data.get("dnsViewId") is not None:
+        out["dns_view_id"] = data["dnsViewId"]
+    else:
+        out["dns_view_id"] = ""
     return out

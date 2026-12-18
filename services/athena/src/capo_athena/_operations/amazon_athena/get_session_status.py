@@ -53,7 +53,7 @@ def handle_response(
 ) -> capo_athena.types.get_session_status_response.GetSessionStatusResponse:
     out: capo_athena.types.get_session_status_response.GetSessionStatusResponse = (
         capo_athena.types.get_session_status_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -64,7 +64,7 @@ async def async_handle_response(
 ) -> capo_athena.types.get_session_status_response.GetSessionStatusResponse:
     out: capo_athena.types.get_session_status_response.GetSessionStatusResponse = (
         capo_athena.types.get_session_status_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

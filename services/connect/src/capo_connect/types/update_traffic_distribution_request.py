@@ -48,6 +48,10 @@ def serialize_json(value: UpdateTrafficDistributionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateTrafficDistributionRequest:
     out: UpdateTrafficDistributionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     if data.get("TelephonyConfig") is not None:
         import capo_connect.types.telephony_config
 

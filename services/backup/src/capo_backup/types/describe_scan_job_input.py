@@ -16,4 +16,8 @@ def serialize_json(value: DescribeScanJobInput) -> dict:
 
 def deserialize_json(data: dict) -> DescribeScanJobInput:
     out: DescribeScanJobInput = {}  # type: ignore[typeddict-item]
+    if data.get("ScanJobId") is not None:
+        out["scan_job_id"] = data["ScanJobId"]
+    else:
+        out["scan_job_id"] = ""
     return out

@@ -23,4 +23,12 @@ def serialize_json(value: DescribeFargateProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeFargateProfileRequest:
     out: DescribeFargateProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clusterName") is not None:
+        out["cluster_name"] = data["clusterName"]
+    else:
+        out["cluster_name"] = ""
+    if data.get("fargateProfileName") is not None:
+        out["fargate_profile_name"] = data["fargateProfileName"]
+    else:
+        out["fargate_profile_name"] = ""
     return out

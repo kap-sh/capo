@@ -74,6 +74,10 @@ def serialize_json(value: CreateFleetMetricRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateFleetMetricRequest:
     out: CreateFleetMetricRequest = {}  # type: ignore[typeddict-item]
+    if data.get("metricName") is not None:
+        out["metric_name"] = data["metricName"]
+    else:
+        out["metric_name"] = ""
     if data.get("queryString") is not None:
         out["query_string"] = data["queryString"]
     else:

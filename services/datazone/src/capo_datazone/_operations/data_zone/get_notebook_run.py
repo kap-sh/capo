@@ -81,7 +81,7 @@ def handle_response(
 ) -> capo_datazone.types.get_notebook_run_output.GetNotebookRunOutput:
     out: capo_datazone.types.get_notebook_run_output.GetNotebookRunOutput = (
         capo_datazone.types.get_notebook_run_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -92,7 +92,7 @@ async def async_handle_response(
 ) -> capo_datazone.types.get_notebook_run_output.GetNotebookRunOutput:
     out: capo_datazone.types.get_notebook_run_output.GetNotebookRunOutput = (
         capo_datazone.types.get_notebook_run_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

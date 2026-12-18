@@ -49,4 +49,56 @@ def serialize_json(value: ListRulesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListRulesInput:
     out: ListRulesInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("targetType") is not None:
+        import capo_datazone.types.rule_target_type
+
+        out["target_type"] = capo_datazone.types.rule_target_type.deserialize_json(
+            data["targetType"]
+        )
+    else:
+        import typing
+
+        out["target_type"] = typing.cast(
+            "capo_datazone.types.rule_target_type.RuleTargetType", ""
+        )
+    if data.get("targetIdentifier") is not None:
+        out["target_identifier"] = data["targetIdentifier"]
+    else:
+        out["target_identifier"] = ""
+    if data.get("ruleType") is not None:
+        import capo_datazone.types.rule_type
+
+        out["rule_type"] = capo_datazone.types.rule_type.deserialize_json(
+            data["ruleType"]
+        )
+    if data.get("action") is not None:
+        import capo_datazone.types.rule_action
+
+        out["action"] = capo_datazone.types.rule_action.deserialize_json(data["action"])
+    if data.get("projectIds") is not None:
+        import capo_datazone.types.project_ids
+
+        out["project_ids"] = capo_datazone.types.project_ids.deserialize_json(
+            data["projectIds"]
+        )
+    if data.get("assetTypes") is not None:
+        import capo_datazone.types.asset_type_identifiers
+
+        out["asset_types"] = (
+            capo_datazone.types.asset_type_identifiers.deserialize_json(
+                data["assetTypes"]
+            )
+        )
+    if data.get("dataProduct") is not None:
+        out["data_product"] = data["dataProduct"]
+    if data.get("includeCascaded") is not None:
+        out["include_cascaded"] = data["includeCascaded"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

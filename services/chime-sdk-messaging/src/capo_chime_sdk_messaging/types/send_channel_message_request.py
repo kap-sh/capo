@@ -103,6 +103,10 @@ def serialize_json(value: SendChannelMessageRequest) -> dict:
 
 def deserialize_json(data: dict) -> SendChannelMessageRequest:
     out: SendChannelMessageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelArn") is not None:
+        out["channel_arn"] = data["ChannelArn"]
+    else:
+        out["channel_arn"] = ""
     if data.get("Content") is not None:
         out["content"] = data["Content"]
     else:

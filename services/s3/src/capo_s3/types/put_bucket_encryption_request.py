@@ -43,6 +43,11 @@ def serialize_xml(value: PutBucketEncryptionRequest, parent: Element, tag: str) 
 
 def deserialize_xml(el: Element) -> PutBucketEncryptionRequest:
     out: PutBucketEncryptionRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     child_server_side_encryption_configuration = el.find(
         "ServerSideEncryptionConfiguration"
     )

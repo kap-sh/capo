@@ -24,4 +24,12 @@ def serialize_json(value: GetDataIntegrationFlowRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDataIntegrationFlowRequest:
     out: GetDataIntegrationFlowRequest = {}  # type: ignore[typeddict-item]
+    if data.get("instanceId") is not None:
+        out["instance_id"] = data["instanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
     return out

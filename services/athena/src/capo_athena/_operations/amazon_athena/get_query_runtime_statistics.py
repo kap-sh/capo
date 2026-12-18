@@ -47,7 +47,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_athena.types.get_query_runtime_statistics_output.GetQueryRuntimeStatisticsOutput:
     out: capo_athena.types.get_query_runtime_statistics_output.GetQueryRuntimeStatisticsOutput = capo_athena.types.get_query_runtime_statistics_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -56,7 +56,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_athena.types.get_query_runtime_statistics_output.GetQueryRuntimeStatisticsOutput:
     out: capo_athena.types.get_query_runtime_statistics_output.GetQueryRuntimeStatisticsOutput = capo_athena.types.get_query_runtime_statistics_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

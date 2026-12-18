@@ -69,7 +69,7 @@ def handle_response(
 ) -> capo_appmonetization.types.delete_app_response.DeleteAppResponse:
     out: capo_appmonetization.types.delete_app_response.DeleteAppResponse = (
         capo_appmonetization.types.delete_app_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -80,7 +80,7 @@ async def async_handle_response(
 ) -> capo_appmonetization.types.delete_app_response.DeleteAppResponse:
     out: capo_appmonetization.types.delete_app_response.DeleteAppResponse = (
         capo_appmonetization.types.delete_app_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

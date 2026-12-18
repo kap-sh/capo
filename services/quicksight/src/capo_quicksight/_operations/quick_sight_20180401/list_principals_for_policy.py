@@ -63,7 +63,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.list_principals_for_policy_response.ListPrincipalsForPolicyResponse:
     out: capo_quicksight.types.list_principals_for_policy_response.ListPrincipalsForPolicyResponse = capo_quicksight.types.list_principals_for_policy_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.list_principals_for_policy_response.ListPrincipalsForPolicyResponse:
     out: capo_quicksight.types.list_principals_for_policy_response.ListPrincipalsForPolicyResponse = capo_quicksight.types.list_principals_for_policy_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

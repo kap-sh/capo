@@ -31,4 +31,6 @@ def deserialize_json(data: dict) -> CreateCertificateFromCsrRequest:
         out["certificate_signing_request"] = data["certificateSigningRequest"]
     else:
         out["certificate_signing_request"] = ""
+    if data.get("setAsActive") is not None:
+        out["set_as_active"] = data["setAsActive"]
     return out

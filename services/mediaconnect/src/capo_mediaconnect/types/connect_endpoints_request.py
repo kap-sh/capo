@@ -27,6 +27,10 @@ def serialize_json(value: ConnectEndpointsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ConnectEndpointsRequest:
     out: ConnectEndpointsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DestinationEndpointArn") is not None:
+        out["destination_endpoint_arn"] = data["DestinationEndpointArn"]
+    else:
+        out["destination_endpoint_arn"] = ""
     if data.get("sourceEndpointArn") is not None:
         out["source_endpoint_arn"] = data["sourceEndpointArn"]
     else:

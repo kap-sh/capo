@@ -21,4 +21,8 @@ def serialize_json(value: DeleteWebhookRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteWebhookRequest:
     out: DeleteWebhookRequest = {}  # type: ignore[typeddict-item]
+    if data.get("webhookId") is not None:
+        out["webhook_id"] = data["webhookId"]
+    else:
+        out["webhook_id"] = ""
     return out

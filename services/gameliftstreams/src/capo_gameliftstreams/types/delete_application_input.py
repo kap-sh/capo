@@ -21,4 +21,8 @@ def serialize_json(value: DeleteApplicationInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteApplicationInput:
     out: DeleteApplicationInput = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     return out

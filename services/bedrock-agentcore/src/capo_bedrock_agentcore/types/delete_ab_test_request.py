@@ -21,4 +21,8 @@ def serialize_json(value: DeleteABTestRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteABTestRequest:
     out: DeleteABTestRequest = {}  # type: ignore[typeddict-item]
+    if data.get("abTestId") is not None:
+        out["ab_test_id"] = data["abTestId"]
+    else:
+        out["ab_test_id"] = ""
     return out

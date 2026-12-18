@@ -73,7 +73,7 @@ def handle_response(
 ) -> capo_connect.types.update_task_template_response.UpdateTaskTemplateResponse:
     out: capo_connect.types.update_task_template_response.UpdateTaskTemplateResponse = (
         capo_connect.types.update_task_template_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_connect.types.update_task_template_response.UpdateTaskTemplateResponse:
     out: capo_connect.types.update_task_template_response.UpdateTaskTemplateResponse = (
         capo_connect.types.update_task_template_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

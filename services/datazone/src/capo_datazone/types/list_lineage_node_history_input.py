@@ -42,4 +42,44 @@ def serialize_json(value: ListLineageNodeHistoryInput) -> dict:
 
 def deserialize_json(data: dict) -> ListLineageNodeHistoryInput:
     out: ListLineageNodeHistoryInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("direction") is not None:
+        import capo_datazone.types.edge_direction
+
+        out["direction"] = capo_datazone.types.edge_direction.deserialize_json(
+            data["direction"]
+        )
+    if data.get("eventTimestampGTE") is not None:
+        import capo_datazone.types._prelude.timestamp
+
+        out["event_timestamp_gte"] = (
+            capo_datazone.types._prelude.timestamp.deserialize_json(
+                data["eventTimestampGTE"]
+            )
+        )
+    if data.get("eventTimestampLTE") is not None:
+        import capo_datazone.types._prelude.timestamp
+
+        out["event_timestamp_lte"] = (
+            capo_datazone.types._prelude.timestamp.deserialize_json(
+                data["eventTimestampLTE"]
+            )
+        )
+    if data.get("sortOrder") is not None:
+        import capo_datazone.types.sort_order
+
+        out["sort_order"] = capo_datazone.types.sort_order.deserialize_json(
+            data["sortOrder"]
+        )
     return out

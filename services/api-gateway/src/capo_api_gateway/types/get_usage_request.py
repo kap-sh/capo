@@ -32,4 +32,22 @@ def serialize_json(value: GetUsageRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetUsageRequest:
     out: GetUsageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("usagePlanId") is not None:
+        out["usage_plan_id"] = data["usagePlanId"]
+    else:
+        out["usage_plan_id"] = ""
+    if data.get("keyId") is not None:
+        out["key_id"] = data["keyId"]
+    if data.get("startDate") is not None:
+        out["start_date"] = data["startDate"]
+    else:
+        out["start_date"] = ""
+    if data.get("endDate") is not None:
+        out["end_date"] = data["endDate"]
+    else:
+        out["end_date"] = ""
+    if data.get("position") is not None:
+        out["position"] = data["position"]
+    if data.get("limit") is not None:
+        out["limit"] = data["limit"]
     return out

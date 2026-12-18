@@ -59,7 +59,7 @@ def handle_response(
 ) -> capo_quicksight.types.search_flows_output.SearchFlowsOutput:
     out: capo_quicksight.types.search_flows_output.SearchFlowsOutput = (
         capo_quicksight.types.search_flows_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     out["status"] = response.status
@@ -71,7 +71,7 @@ async def async_handle_response(
 ) -> capo_quicksight.types.search_flows_output.SearchFlowsOutput:
     out: capo_quicksight.types.search_flows_output.SearchFlowsOutput = (
         capo_quicksight.types.search_flows_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     out["status"] = response.status

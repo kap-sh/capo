@@ -38,4 +38,20 @@ def serialize_json(value: ListAgentInsightsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAgentInsightsRequest:
     out: ListAgentInsightsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationName") is not None:
+        out["application_name"] = data["applicationName"]
+    if data.get("batchEvaluationId") is not None:
+        out["batch_evaluation_id"] = data["batchEvaluationId"]
+    if data.get("archiveStatus") is not None:
+        import capo_bedrock_agentcore.types.agent_insight_archive_status
+
+        out["archive_status"] = (
+            capo_bedrock_agentcore.types.agent_insight_archive_status.deserialize_json(
+                data["archiveStatus"]
+            )
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

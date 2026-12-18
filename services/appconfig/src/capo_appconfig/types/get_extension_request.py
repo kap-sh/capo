@@ -24,4 +24,10 @@ def serialize_json(value: GetExtensionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetExtensionRequest:
     out: GetExtensionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ExtensionIdentifier") is not None:
+        out["extension_identifier"] = data["ExtensionIdentifier"]
+    else:
+        out["extension_identifier"] = ""
+    if data.get("VersionNumber") is not None:
+        out["version_number"] = data["VersionNumber"]
     return out

@@ -31,6 +31,10 @@ def serialize_json(value: BatchPutGeofenceRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchPutGeofenceRequest:
     out: BatchPutGeofenceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CollectionName") is not None:
+        out["collection_name"] = data["CollectionName"]
+    else:
+        out["collection_name"] = ""
     if data.get("Entries") is not None:
         import capo_location.types.batch_put_geofence_request_entry_list
 

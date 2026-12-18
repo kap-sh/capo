@@ -37,6 +37,10 @@ def serialize_json(value: UpdateEventRuleRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateEventRuleRequest:
     out: UpdateEventRuleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("arn") is not None:
+        out["arn"] = data["arn"]
+    else:
+        out["arn"] = ""
     if data.get("eventPattern") is not None:
         out["event_pattern"] = data["eventPattern"]
     if data.get("regions") is not None:

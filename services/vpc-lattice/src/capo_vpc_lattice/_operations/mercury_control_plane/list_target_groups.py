@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_vpc_lattice.types.list_target_groups_response.ListTargetGroupsResponse:
     out: capo_vpc_lattice.types.list_target_groups_response.ListTargetGroupsResponse = (
         capo_vpc_lattice.types.list_target_groups_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_vpc_lattice.types.list_target_groups_response.ListTargetGroupsResponse:
     out: capo_vpc_lattice.types.list_target_groups_response.ListTargetGroupsResponse = (
         capo_vpc_lattice.types.list_target_groups_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

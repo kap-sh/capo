@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.list_evaluation_form_versions_response.ListEvaluationFormVersionsResponse:
     out: capo_connect.types.list_evaluation_form_versions_response.ListEvaluationFormVersionsResponse = capo_connect.types.list_evaluation_form_versions_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.list_evaluation_form_versions_response.ListEvaluationFormVersionsResponse:
     out: capo_connect.types.list_evaluation_form_versions_response.ListEvaluationFormVersionsResponse = capo_connect.types.list_evaluation_form_versions_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

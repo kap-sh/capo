@@ -83,6 +83,10 @@ def serialize_json(value: PutThirdPartyCostRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutThirdPartyCostRequest:
     out: PutThirdPartyCostRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
     if data.get("costId") is not None:
         out["cost_id"] = data["costId"]
     if data.get("label") is not None:

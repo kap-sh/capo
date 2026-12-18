@@ -26,4 +26,10 @@ def serialize_json(value: GetProgrammaticAccessCredentialsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetProgrammaticAccessCredentialsRequest:
     out: GetProgrammaticAccessCredentialsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("durationInMinutes") is not None:
+        out["duration_in_minutes"] = data["durationInMinutes"]
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
     return out

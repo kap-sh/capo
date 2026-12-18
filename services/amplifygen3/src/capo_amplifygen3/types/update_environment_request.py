@@ -122,6 +122,14 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateEnvironmentRequest:
     out: UpdateEnvironmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppName") is not None:
+        out["app_name"] = data["AppName"]
+    else:
+        out["app_name"] = ""
+    if data.get("EnvironmentName") is not None:
+        out["environment_name"] = data["EnvironmentName"]
+    else:
+        out["environment_name"] = ""
     if data.get("EnvironmentRoleArn") is not None:
         out["environment_role_arn"] = data["EnvironmentRoleArn"]
     if data.get("EnvironmentRolePermissionMode") is not None:

@@ -21,4 +21,8 @@ def serialize_json(value: GetMetadataTransferJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetMetadataTransferJobRequest:
     out: GetMetadataTransferJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("metadataTransferJobId") is not None:
+        out["metadata_transfer_job_id"] = data["metadataTransferJobId"]
+    else:
+        out["metadata_transfer_job_id"] = ""
     return out

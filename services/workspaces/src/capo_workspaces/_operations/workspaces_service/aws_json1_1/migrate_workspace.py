@@ -66,7 +66,7 @@ def handle_response(
 ) -> capo_workspaces.types.migrate_workspace_result.MigrateWorkspaceResult:
     out: capo_workspaces.types.migrate_workspace_result.MigrateWorkspaceResult = (
         capo_workspaces.types.migrate_workspace_result.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -77,7 +77,7 @@ async def async_handle_response(
 ) -> capo_workspaces.types.migrate_workspace_result.MigrateWorkspaceResult:
     out: capo_workspaces.types.migrate_workspace_result.MigrateWorkspaceResult = (
         capo_workspaces.types.migrate_workspace_result.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

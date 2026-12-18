@@ -71,6 +71,10 @@ def serialize_json(value: UpdateClusterInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateClusterInput:
     out: UpdateClusterInput = {}  # type: ignore[typeddict-item]
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("deletionProtectionEnabled") is not None:
         out["deletion_protection_enabled"] = data["deletionProtectionEnabled"]
     if data.get("kmsEncryptionKey") is not None:

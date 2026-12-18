@@ -83,7 +83,7 @@ def handle_response(
     capo_wafv2.types.put_logging_configuration_response.PutLoggingConfigurationResponse
 ):
     out: capo_wafv2.types.put_logging_configuration_response.PutLoggingConfigurationResponse = capo_wafv2.types.put_logging_configuration_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -94,7 +94,7 @@ async def async_handle_response(
     capo_wafv2.types.put_logging_configuration_response.PutLoggingConfigurationResponse
 ):
     out: capo_wafv2.types.put_logging_configuration_response.PutLoggingConfigurationResponse = capo_wafv2.types.put_logging_configuration_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

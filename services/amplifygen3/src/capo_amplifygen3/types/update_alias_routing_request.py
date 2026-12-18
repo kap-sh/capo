@@ -48,6 +48,18 @@ def serialize_json(value: UpdateAliasRoutingRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAliasRoutingRequest:
     out: UpdateAliasRoutingRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppName") is not None:
+        out["app_name"] = data["AppName"]
+    else:
+        out["app_name"] = ""
+    if data.get("EnvironmentName") is not None:
+        out["environment_name"] = data["EnvironmentName"]
+    else:
+        out["environment_name"] = ""
+    if data.get("AliasName") is not None:
+        out["alias_name"] = data["AliasName"]
+    else:
+        out["alias_name"] = ""
     if data.get("RoutingConfig") is not None:
         import capo_amplifygen3.types.routing_config
 

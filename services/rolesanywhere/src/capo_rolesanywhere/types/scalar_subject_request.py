@@ -21,4 +21,8 @@ def serialize_json(value: ScalarSubjectRequest) -> dict:
 
 def deserialize_json(data: dict) -> ScalarSubjectRequest:
     out: ScalarSubjectRequest = {}  # type: ignore[typeddict-item]
+    if data.get("subjectId") is not None:
+        out["subject_id"] = data["subjectId"]
+    else:
+        out["subject_id"] = ""
     return out

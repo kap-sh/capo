@@ -71,7 +71,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_partnercentral_channel.types.update_relationship_response.UpdateRelationshipResponse:
     out: capo_partnercentral_channel.types.update_relationship_response.UpdateRelationshipResponse = capo_partnercentral_channel.types.update_relationship_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -80,7 +80,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_partnercentral_channel.types.update_relationship_response.UpdateRelationshipResponse:
     out: capo_partnercentral_channel.types.update_relationship_response.UpdateRelationshipResponse = capo_partnercentral_channel.types.update_relationship_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

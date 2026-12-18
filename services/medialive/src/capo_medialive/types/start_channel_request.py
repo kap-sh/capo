@@ -21,4 +21,8 @@ def serialize_json(value: StartChannelRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartChannelRequest:
     out: StartChannelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelId") is not None:
+        out["channel_id"] = data["ChannelId"]
+    else:
+        out["channel_id"] = ""
     return out

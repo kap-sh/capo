@@ -21,4 +21,8 @@ def serialize_json(value: DescribeThingGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeThingGroupRequest:
     out: DescribeThingGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("thingGroupName") is not None:
+        out["thing_group_name"] = data["thingGroupName"]
+    else:
+        out["thing_group_name"] = ""
     return out

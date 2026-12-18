@@ -30,4 +30,16 @@ def serialize_json(value: GetChannelScheduleRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetChannelScheduleRequest:
     out: GetChannelScheduleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelName") is not None:
+        out["channel_name"] = data["ChannelName"]
+    else:
+        out["channel_name"] = ""
+    if data.get("DurationMinutes") is not None:
+        out["duration_minutes"] = data["DurationMinutes"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("Audience") is not None:
+        out["audience"] = data["Audience"]
     return out

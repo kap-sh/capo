@@ -24,4 +24,10 @@ def serialize_json(value: DeleteComputationModelRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteComputationModelRequest:
     out: DeleteComputationModelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("computationModelId") is not None:
+        out["computation_model_id"] = data["computationModelId"]
+    else:
+        out["computation_model_id"] = ""
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

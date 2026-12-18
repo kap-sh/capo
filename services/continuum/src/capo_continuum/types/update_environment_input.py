@@ -39,6 +39,10 @@ def serialize_json(value: UpdateEnvironmentInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateEnvironmentInput:
     out: UpdateEnvironmentInput = {}  # type: ignore[typeddict-item]
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("configuration") is not None:

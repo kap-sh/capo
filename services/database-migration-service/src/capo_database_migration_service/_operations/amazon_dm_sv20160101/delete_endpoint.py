@@ -49,7 +49,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_database_migration_service.types.delete_endpoint_response.DeleteEndpointResponse:
     out: capo_database_migration_service.types.delete_endpoint_response.DeleteEndpointResponse = capo_database_migration_service.types.delete_endpoint_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -58,7 +58,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_database_migration_service.types.delete_endpoint_response.DeleteEndpointResponse:
     out: capo_database_migration_service.types.delete_endpoint_response.DeleteEndpointResponse = capo_database_migration_service.types.delete_endpoint_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

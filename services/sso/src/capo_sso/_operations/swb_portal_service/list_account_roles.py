@@ -56,7 +56,7 @@ def handle_response(
 ) -> capo_sso.types.list_account_roles_response.ListAccountRolesResponse:
     out: capo_sso.types.list_account_roles_response.ListAccountRolesResponse = (
         capo_sso.types.list_account_roles_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -67,7 +67,7 @@ async def async_handle_response(
 ) -> capo_sso.types.list_account_roles_response.ListAccountRolesResponse:
     out: capo_sso.types.list_account_roles_response.ListAccountRolesResponse = (
         capo_sso.types.list_account_roles_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

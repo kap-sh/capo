@@ -36,6 +36,10 @@ def serialize_json(value: CreateBotVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateBotVersionRequest:
     out: CreateBotVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("botVersionLocaleSpecification") is not None:

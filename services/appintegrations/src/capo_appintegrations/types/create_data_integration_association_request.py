@@ -78,6 +78,10 @@ def serialize_json(value: CreateDataIntegrationAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateDataIntegrationAssociationRequest:
     out: CreateDataIntegrationAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DataIntegrationIdentifier") is not None:
+        out["data_integration_identifier"] = data["DataIntegrationIdentifier"]
+    else:
+        out["data_integration_identifier"] = ""
     if data.get("ClientId") is not None:
         out["client_id"] = data["ClientId"]
     if data.get("ObjectConfiguration") is not None:

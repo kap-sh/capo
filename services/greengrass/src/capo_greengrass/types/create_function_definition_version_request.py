@@ -53,6 +53,10 @@ def deserialize_json(data: dict) -> CreateFunctionDefinitionVersionRequest:
                 data["DefaultConfig"]
             )
         )
+    if data.get("FunctionDefinitionId") is not None:
+        out["function_definition_id"] = data["FunctionDefinitionId"]
+    else:
+        out["function_definition_id"] = ""
     if data.get("Functions") is not None:
         import capo_greengrass.types.__list_of_function
 

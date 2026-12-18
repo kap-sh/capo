@@ -38,4 +38,24 @@ def serialize_json(value: ListInstancesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListInstancesRequest:
     out: ListInstancesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("instanceNameFilter") is not None:
+        import capo_supplychain.types.instance_name_list
+
+        out["instance_name_filter"] = (
+            capo_supplychain.types.instance_name_list.deserialize_json(
+                data["instanceNameFilter"]
+            )
+        )
+    if data.get("instanceStateFilter") is not None:
+        import capo_supplychain.types.instance_state_list
+
+        out["instance_state_filter"] = (
+            capo_supplychain.types.instance_state_list.deserialize_json(
+                data["instanceStateFilter"]
+            )
+        )
     return out

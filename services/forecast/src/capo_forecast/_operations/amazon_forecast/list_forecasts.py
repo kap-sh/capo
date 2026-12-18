@@ -48,7 +48,7 @@ def handle_response(
 ) -> capo_forecast.types.list_forecasts_response.ListForecastsResponse:
     out: capo_forecast.types.list_forecasts_response.ListForecastsResponse = (
         capo_forecast.types.list_forecasts_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -59,7 +59,7 @@ async def async_handle_response(
 ) -> capo_forecast.types.list_forecasts_response.ListForecastsResponse:
     out: capo_forecast.types.list_forecasts_response.ListForecastsResponse = (
         capo_forecast.types.list_forecasts_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -52,7 +52,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.get_compliance_details_by_config_rule_response.GetComplianceDetailsByConfigRuleResponse:
     out: capo_config_service.types.get_compliance_details_by_config_rule_response.GetComplianceDetailsByConfigRuleResponse = capo_config_service.types.get_compliance_details_by_config_rule_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -61,7 +61,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.get_compliance_details_by_config_rule_response.GetComplianceDetailsByConfigRuleResponse:
     out: capo_config_service.types.get_compliance_details_by_config_rule_response.GetComplianceDetailsByConfigRuleResponse = capo_config_service.types.get_compliance_details_by_config_rule_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

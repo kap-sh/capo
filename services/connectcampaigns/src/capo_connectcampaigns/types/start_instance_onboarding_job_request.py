@@ -31,6 +31,10 @@ def serialize_json(value: StartInstanceOnboardingJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartInstanceOnboardingJobRequest:
     out: StartInstanceOnboardingJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("connectInstanceId") is not None:
+        out["connect_instance_id"] = data["connectInstanceId"]
+    else:
+        out["connect_instance_id"] = ""
     if data.get("encryptionConfig") is not None:
         import capo_connectcampaigns.types.encryption_config
 

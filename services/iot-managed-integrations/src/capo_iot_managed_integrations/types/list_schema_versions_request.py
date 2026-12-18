@@ -47,4 +47,37 @@ def serialize_json(value: ListSchemaVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSchemaVersionsRequest:
     out: ListSchemaVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Type") is not None:
+        import capo_iot_managed_integrations.types.schema_version_type
+
+        out["type"] = (
+            capo_iot_managed_integrations.types.schema_version_type.deserialize_json(
+                data["Type"]
+            )
+        )
+    else:
+        import typing
+
+        out["type"] = typing.cast(
+            "capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType",
+            "",
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("SchemaId") is not None:
+        out["schema_id"] = data["SchemaId"]
+    if data.get("Namespace") is not None:
+        out["namespace"] = data["Namespace"]
+    if data.get("Visibility") is not None:
+        import capo_iot_managed_integrations.types.schema_version_visibility
+
+        out["visibility"] = (
+            capo_iot_managed_integrations.types.schema_version_visibility.deserialize_json(
+                data["Visibility"]
+            )
+        )
+    if data.get("SemanticVersion") is not None:
+        out["semantic_version"] = data["SemanticVersion"]
     return out

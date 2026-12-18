@@ -82,7 +82,7 @@ def handle_response(
 ) -> capo_codecommit.types.get_comment_output.GetCommentOutput:
     out: capo_codecommit.types.get_comment_output.GetCommentOutput = (
         capo_codecommit.types.get_comment_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -93,7 +93,7 @@ async def async_handle_response(
 ) -> capo_codecommit.types.get_comment_output.GetCommentOutput:
     out: capo_codecommit.types.get_comment_output.GetCommentOutput = (
         capo_codecommit.types.get_comment_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -107,8 +107,16 @@ def serialize_json(value: UpdateAuthorizerRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAuthorizerRequest:
     out: UpdateAuthorizerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApiId") is not None:
+        out["api_id"] = data["ApiId"]
+    else:
+        out["api_id"] = ""
     if data.get("authorizerCredentialsArn") is not None:
         out["authorizer_credentials_arn"] = data["authorizerCredentialsArn"]
+    if data.get("AuthorizerId") is not None:
+        out["authorizer_id"] = data["AuthorizerId"]
+    else:
+        out["authorizer_id"] = ""
     if data.get("authorizerPayloadFormatVersion") is not None:
         out["authorizer_payload_format_version"] = data[
             "authorizerPayloadFormatVersion"

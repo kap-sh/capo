@@ -32,6 +32,14 @@ def serialize_json(value: UpdateSelfUpgradeConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSelfUpgradeConfigurationRequest:
     out: UpdateSelfUpgradeConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("Namespace") is not None:
+        out["namespace"] = data["Namespace"]
+    else:
+        out["namespace"] = ""
     if data.get("SelfUpgradeStatus") is not None:
         import capo_quicksight.types.self_upgrade_status
 

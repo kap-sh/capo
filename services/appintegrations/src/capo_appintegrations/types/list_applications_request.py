@@ -29,4 +29,16 @@ def serialize_json(value: ListApplicationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListApplicationsRequest:
     out: ListApplicationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("ApplicationType") is not None:
+        import capo_appintegrations.types.application_type
+
+        out["application_type"] = (
+            capo_appintegrations.types.application_type.deserialize_json(
+                data["ApplicationType"]
+            )
+        )
     return out

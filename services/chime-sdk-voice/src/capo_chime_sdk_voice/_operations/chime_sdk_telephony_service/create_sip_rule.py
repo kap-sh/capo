@@ -84,7 +84,7 @@ def handle_response(
 ) -> capo_chime_sdk_voice.types.create_sip_rule_response.CreateSipRuleResponse:
     out: capo_chime_sdk_voice.types.create_sip_rule_response.CreateSipRuleResponse = (
         capo_chime_sdk_voice.types.create_sip_rule_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -95,7 +95,7 @@ async def async_handle_response(
 ) -> capo_chime_sdk_voice.types.create_sip_rule_response.CreateSipRuleResponse:
     out: capo_chime_sdk_voice.types.create_sip_rule_response.CreateSipRuleResponse = (
         capo_chime_sdk_voice.types.create_sip_rule_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

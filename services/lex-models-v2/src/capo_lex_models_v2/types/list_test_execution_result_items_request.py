@@ -43,6 +43,10 @@ def serialize_json(value: ListTestExecutionResultItemsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTestExecutionResultItemsRequest:
     out: ListTestExecutionResultItemsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("testExecutionId") is not None:
+        out["test_execution_id"] = data["testExecutionId"]
+    else:
+        out["test_execution_id"] = ""
     if data.get("resultFilterBy") is not None:
         import capo_lex_models_v2.types.test_execution_result_filter_by
 

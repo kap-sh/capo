@@ -42,7 +42,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_shield.types.describe_attack_statistics_response.DescribeAttackStatisticsResponse:
     out: capo_shield.types.describe_attack_statistics_response.DescribeAttackStatisticsResponse = capo_shield.types.describe_attack_statistics_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -51,7 +51,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_shield.types.describe_attack_statistics_response.DescribeAttackStatisticsResponse:
     out: capo_shield.types.describe_attack_statistics_response.DescribeAttackStatisticsResponse = capo_shield.types.describe_attack_statistics_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

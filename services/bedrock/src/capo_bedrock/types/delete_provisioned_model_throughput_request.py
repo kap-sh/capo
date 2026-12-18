@@ -21,4 +21,8 @@ def serialize_json(value: DeleteProvisionedModelThroughputRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteProvisionedModelThroughputRequest:
     out: DeleteProvisionedModelThroughputRequest = {}  # type: ignore[typeddict-item]
+    if data.get("provisionedModelId") is not None:
+        out["provisioned_model_id"] = data["provisionedModelId"]
+    else:
+        out["provisioned_model_id"] = ""
     return out

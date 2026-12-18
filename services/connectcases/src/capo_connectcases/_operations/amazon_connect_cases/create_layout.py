@@ -73,7 +73,7 @@ def handle_response(
 ) -> capo_connectcases.types.create_layout_response.CreateLayoutResponse:
     out: capo_connectcases.types.create_layout_response.CreateLayoutResponse = (
         capo_connectcases.types.create_layout_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_connectcases.types.create_layout_response.CreateLayoutResponse:
     out: capo_connectcases.types.create_layout_response.CreateLayoutResponse = (
         capo_connectcases.types.create_layout_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

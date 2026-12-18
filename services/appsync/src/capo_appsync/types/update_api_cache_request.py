@@ -52,6 +52,10 @@ def serialize_json(value: UpdateApiCacheRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateApiCacheRequest:
     out: UpdateApiCacheRequest = {}  # type: ignore[typeddict-item]
+    if data.get("apiId") is not None:
+        out["api_id"] = data["apiId"]
+    else:
+        out["api_id"] = ""
     if data.get("ttl") is not None:
         out["ttl"] = data["ttl"]
     else:

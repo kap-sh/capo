@@ -23,4 +23,8 @@ def serialize_json(value: DeleteImageRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteImageRequest:
     out: DeleteImageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("imageBuildVersionArn") is not None:
+        out["image_build_version_arn"] = data["imageBuildVersionArn"]
+    else:
+        out["image_build_version_arn"] = ""
     return out

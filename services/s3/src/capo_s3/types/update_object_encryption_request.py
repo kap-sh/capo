@@ -51,6 +51,19 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> UpdateObjectEncryptionRequest:
     out: UpdateObjectEncryptionRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
+    child_key = el.find("Key")
+    if child_key is not None:
+        out["key"] = str(child_key.text or "")
+    else:
+        out["key"] = ""
+    child_version_id = el.find("VersionId")
+    if child_version_id is not None:
+        out["version_id"] = str(child_version_id.text or "")
     child_object_encryption = el.find("ObjectEncryption")
     if child_object_encryption is not None:
         import capo_s3.types.object_encryption

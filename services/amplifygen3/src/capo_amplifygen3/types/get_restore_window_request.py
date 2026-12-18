@@ -21,4 +21,8 @@ def serialize_json(value: GetRestoreWindowRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRestoreWindowRequest:
     out: GetRestoreWindowRequest = {}  # type: ignore[typeddict-item]
+    if data.get("BranchArn") is not None:
+        out["branch_arn"] = data["BranchArn"]
+    else:
+        out["branch_arn"] = ""
     return out

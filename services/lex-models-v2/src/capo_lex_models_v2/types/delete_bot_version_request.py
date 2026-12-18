@@ -29,4 +29,14 @@ def serialize_json(value: DeleteBotVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteBotVersionRequest:
     out: DeleteBotVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
+    if data.get("botVersion") is not None:
+        out["bot_version"] = data["botVersion"]
+    else:
+        out["bot_version"] = ""
+    if data.get("skipResourceInUseCheck") is not None:
+        out["skip_resource_in_use_check"] = data["skipResourceInUseCheck"]
     return out

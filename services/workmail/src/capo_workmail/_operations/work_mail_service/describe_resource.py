@@ -65,7 +65,7 @@ def handle_response(
 ) -> capo_workmail.types.describe_resource_response.DescribeResourceResponse:
     out: capo_workmail.types.describe_resource_response.DescribeResourceResponse = (
         capo_workmail.types.describe_resource_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -76,7 +76,7 @@ async def async_handle_response(
 ) -> capo_workmail.types.describe_resource_response.DescribeResourceResponse:
     out: capo_workmail.types.describe_resource_response.DescribeResourceResponse = (
         capo_workmail.types.describe_resource_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

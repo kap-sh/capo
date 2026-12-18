@@ -57,6 +57,14 @@ def serialize_json(value: UpdateAgentStatusRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAgentStatusRequest:
     out: UpdateAgentStatusRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("AgentStatusId") is not None:
+        out["agent_status_id"] = data["AgentStatusId"]
+    else:
+        out["agent_status_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Description") is not None:

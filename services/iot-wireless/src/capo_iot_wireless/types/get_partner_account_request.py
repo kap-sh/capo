@@ -24,4 +24,20 @@ def serialize_json(value: GetPartnerAccountRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetPartnerAccountRequest:
     out: GetPartnerAccountRequest = {}  # type: ignore[typeddict-item]
+    if data.get("PartnerAccountId") is not None:
+        out["partner_account_id"] = data["PartnerAccountId"]
+    else:
+        out["partner_account_id"] = ""
+    if data.get("PartnerType") is not None:
+        import capo_iot_wireless.types.partner_type
+
+        out["partner_type"] = capo_iot_wireless.types.partner_type.deserialize_json(
+            data["PartnerType"]
+        )
+    else:
+        import typing
+
+        out["partner_type"] = typing.cast(
+            "capo_iot_wireless.types.partner_type.PartnerType", ""
+        )
     return out

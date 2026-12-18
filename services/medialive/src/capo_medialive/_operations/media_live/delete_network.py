@@ -81,7 +81,7 @@ def handle_response(
 ) -> capo_medialive.types.delete_network_response.DeleteNetworkResponse:
     out: capo_medialive.types.delete_network_response.DeleteNetworkResponse = (
         capo_medialive.types.delete_network_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -92,7 +92,7 @@ async def async_handle_response(
 ) -> capo_medialive.types.delete_network_response.DeleteNetworkResponse:
     out: capo_medialive.types.delete_network_response.DeleteNetworkResponse = (
         capo_medialive.types.delete_network_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

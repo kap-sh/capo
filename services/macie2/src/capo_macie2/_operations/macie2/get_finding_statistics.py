@@ -74,7 +74,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_macie2.types.get_finding_statistics_response.GetFindingStatisticsResponse:
     out: capo_macie2.types.get_finding_statistics_response.GetFindingStatisticsResponse = capo_macie2.types.get_finding_statistics_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -83,7 +83,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_macie2.types.get_finding_statistics_response.GetFindingStatisticsResponse:
     out: capo_macie2.types.get_finding_statistics_response.GetFindingStatisticsResponse = capo_macie2.types.get_finding_statistics_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

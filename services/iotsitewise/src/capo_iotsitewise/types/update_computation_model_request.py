@@ -59,6 +59,10 @@ def serialize_json(value: UpdateComputationModelRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateComputationModelRequest:
     out: UpdateComputationModelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("computationModelId") is not None:
+        out["computation_model_id"] = data["computationModelId"]
+    else:
+        out["computation_model_id"] = ""
     if data.get("computationModelName") is not None:
         out["computation_model_name"] = data["computationModelName"]
     else:

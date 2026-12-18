@@ -47,6 +47,16 @@ def serialize_json(value: UpdatePrivacyBudgetTemplateInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdatePrivacyBudgetTemplateInput:
     out: UpdatePrivacyBudgetTemplateInput = {}  # type: ignore[typeddict-item]
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
+    if data.get("privacyBudgetTemplateIdentifier") is not None:
+        out["privacy_budget_template_identifier"] = data[
+            "privacyBudgetTemplateIdentifier"
+        ]
+    else:
+        out["privacy_budget_template_identifier"] = ""
     if data.get("privacyBudgetType") is not None:
         import capo_cleanrooms.types.privacy_budget_type
 

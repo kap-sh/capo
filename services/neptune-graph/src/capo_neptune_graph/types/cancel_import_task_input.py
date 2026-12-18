@@ -21,4 +21,8 @@ def serialize_json(value: CancelImportTaskInput) -> dict:
 
 def deserialize_json(data: dict) -> CancelImportTaskInput:
     out: CancelImportTaskInput = {}  # type: ignore[typeddict-item]
+    if data.get("taskIdentifier") is not None:
+        out["task_identifier"] = data["taskIdentifier"]
+    else:
+        out["task_identifier"] = ""
     return out

@@ -21,4 +21,8 @@ def serialize_json(value: GetIntegrationConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetIntegrationConfigurationRequest:
     out: GetIntegrationConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("IntegrationName") is not None:
+        out["integration_name"] = data["IntegrationName"]
+    else:
+        out["integration_name"] = ""
     return out

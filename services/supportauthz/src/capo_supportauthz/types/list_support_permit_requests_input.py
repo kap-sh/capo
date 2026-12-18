@@ -29,4 +29,10 @@ def serialize_json(value: ListSupportPermitRequestsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListSupportPermitRequestsInput:
     out: ListSupportPermitRequestsInput = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("supportCaseDisplayId") is not None:
+        out["support_case_display_id"] = data["supportCaseDisplayId"]
     return out

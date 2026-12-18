@@ -67,7 +67,7 @@ def handle_response(
     capo_elastic_transcoder.types.list_jobs_by_status_response.ListJobsByStatusResponse
 ):
     out: capo_elastic_transcoder.types.list_jobs_by_status_response.ListJobsByStatusResponse = capo_elastic_transcoder.types.list_jobs_by_status_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -78,7 +78,7 @@ async def async_handle_response(
     capo_elastic_transcoder.types.list_jobs_by_status_response.ListJobsByStatusResponse
 ):
     out: capo_elastic_transcoder.types.list_jobs_by_status_response.ListJobsByStatusResponse = capo_elastic_transcoder.types.list_jobs_by_status_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

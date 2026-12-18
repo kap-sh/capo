@@ -27,4 +27,22 @@ def serialize_json(value: ListAssessmentFrameworkShareRequestsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAssessmentFrameworkShareRequestsRequest:
     out: ListAssessmentFrameworkShareRequestsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("requestType") is not None:
+        import capo_auditmanager.types.share_request_type
+
+        out["request_type"] = (
+            capo_auditmanager.types.share_request_type.deserialize_json(
+                data["requestType"]
+            )
+        )
+    else:
+        import typing
+
+        out["request_type"] = typing.cast(
+            "capo_auditmanager.types.share_request_type.ShareRequestType", ""
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

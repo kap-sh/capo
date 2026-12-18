@@ -21,4 +21,8 @@ def serialize_json(value: GetAppMonitorRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAppMonitorRequest:
     out: GetAppMonitorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     return out

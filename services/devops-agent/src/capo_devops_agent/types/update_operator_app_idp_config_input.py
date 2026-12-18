@@ -28,6 +28,10 @@ def serialize_json(value: UpdateOperatorAppIdpConfigInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateOperatorAppIdpConfigInput:
     out: UpdateOperatorAppIdpConfigInput = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
     if data.get("idpClientSecret") is not None:
         out["idp_client_secret"] = data["idpClientSecret"]
     return out

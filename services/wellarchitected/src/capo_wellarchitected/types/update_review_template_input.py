@@ -62,6 +62,10 @@ def serialize_json(value: UpdateReviewTemplateInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateReviewTemplateInput:
     out: UpdateReviewTemplateInput = {}  # type: ignore[typeddict-item]
+    if data.get("TemplateArn") is not None:
+        out["template_arn"] = data["TemplateArn"]
+    else:
+        out["template_arn"] = ""
     if data.get("TemplateName") is not None:
         out["template_name"] = data["TemplateName"]
     if data.get("Description") is not None:

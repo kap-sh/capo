@@ -30,4 +30,8 @@ def deserialize_json(data: dict) -> ResetDeploymentsRequest:
     out: ResetDeploymentsRequest = {}  # type: ignore[typeddict-item]
     if data.get("Force") is not None:
         out["force"] = data["Force"]
+    if data.get("GroupId") is not None:
+        out["group_id"] = data["GroupId"]
+    else:
+        out["group_id"] = ""
     return out

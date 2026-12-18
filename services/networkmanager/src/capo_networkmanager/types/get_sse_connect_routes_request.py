@@ -61,6 +61,10 @@ def serialize_json(value: GetSseConnectRoutesRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSseConnectRoutesRequest:
     out: GetSseConnectRoutesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SseConnectId") is not None:
+        out["sse_connect_id"] = data["SseConnectId"]
+    else:
+        out["sse_connect_id"] = ""
     if data.get("RegionName") is not None:
         out["region_name"] = data["RegionName"]
     else:

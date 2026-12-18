@@ -24,4 +24,12 @@ def serialize_json(value: DeleteInactiveApprovalTeamVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteInactiveApprovalTeamVersionRequest:
     out: DeleteInactiveApprovalTeamVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Arn") is not None:
+        out["arn"] = data["Arn"]
+    else:
+        out["arn"] = ""
+    if data.get("VersionId") is not None:
+        out["version_id"] = data["VersionId"]
+    else:
+        out["version_id"] = ""
     return out

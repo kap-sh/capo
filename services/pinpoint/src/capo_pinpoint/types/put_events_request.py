@@ -29,6 +29,10 @@ def serialize_json(value: PutEventsRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutEventsRequest:
     out: PutEventsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("EventsRequest") is not None:
         import capo_pinpoint.types.events_request
 

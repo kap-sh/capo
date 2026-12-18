@@ -69,7 +69,7 @@ def handle_response(
 ) -> capo_kinesis_video_archived_media.types.get_images_output.GetImagesOutput:
     out: capo_kinesis_video_archived_media.types.get_images_output.GetImagesOutput = (
         capo_kinesis_video_archived_media.types.get_images_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -80,7 +80,7 @@ async def async_handle_response(
 ) -> capo_kinesis_video_archived_media.types.get_images_output.GetImagesOutput:
     out: capo_kinesis_video_archived_media.types.get_images_output.GetImagesOutput = (
         capo_kinesis_video_archived_media.types.get_images_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

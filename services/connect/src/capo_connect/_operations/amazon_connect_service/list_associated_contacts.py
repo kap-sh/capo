@@ -64,7 +64,7 @@ def handle_response(
     capo_connect.types.list_associated_contacts_response.ListAssociatedContactsResponse
 ):
     out: capo_connect.types.list_associated_contacts_response.ListAssociatedContactsResponse = capo_connect.types.list_associated_contacts_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     capo_connect.types.list_associated_contacts_response.ListAssociatedContactsResponse
 ):
     out: capo_connect.types.list_associated_contacts_response.ListAssociatedContactsResponse = capo_connect.types.list_associated_contacts_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

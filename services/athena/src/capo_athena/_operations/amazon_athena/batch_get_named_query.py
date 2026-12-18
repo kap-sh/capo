@@ -49,7 +49,7 @@ def handle_response(
 ) -> capo_athena.types.batch_get_named_query_output.BatchGetNamedQueryOutput:
     out: capo_athena.types.batch_get_named_query_output.BatchGetNamedQueryOutput = (
         capo_athena.types.batch_get_named_query_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -60,7 +60,7 @@ async def async_handle_response(
 ) -> capo_athena.types.batch_get_named_query_output.BatchGetNamedQueryOutput:
     out: capo_athena.types.batch_get_named_query_output.BatchGetNamedQueryOutput = (
         capo_athena.types.batch_get_named_query_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

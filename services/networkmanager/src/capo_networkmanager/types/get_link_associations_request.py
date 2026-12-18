@@ -33,4 +33,16 @@ def serialize_json(value: GetLinkAssociationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetLinkAssociationsRequest:
     out: GetLinkAssociationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GlobalNetworkId") is not None:
+        out["global_network_id"] = data["GlobalNetworkId"]
+    else:
+        out["global_network_id"] = ""
+    if data.get("DeviceId") is not None:
+        out["device_id"] = data["DeviceId"]
+    if data.get("LinkId") is not None:
+        out["link_id"] = data["LinkId"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

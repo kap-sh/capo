@@ -23,4 +23,12 @@ def serialize_json(value: GetFailureModeFindingRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetFailureModeFindingRequest:
     out: GetFailureModeFindingRequest = {}  # type: ignore[typeddict-item]
+    if data.get("findingId") is not None:
+        out["finding_id"] = data["findingId"]
+    else:
+        out["finding_id"] = ""
+    if data.get("serviceArn") is not None:
+        out["service_arn"] = data["serviceArn"]
+    else:
+        out["service_arn"] = ""
     return out

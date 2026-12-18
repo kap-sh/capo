@@ -45,6 +45,14 @@ def serialize_json(value: UpdateCaseRuleRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCaseRuleRequest:
     out: UpdateCaseRuleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainId") is not None:
+        out["domain_id"] = data["domainId"]
+    else:
+        out["domain_id"] = ""
+    if data.get("caseRuleId") is not None:
+        out["case_rule_id"] = data["caseRuleId"]
+    else:
+        out["case_rule_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("description") is not None:

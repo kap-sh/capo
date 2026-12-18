@@ -26,4 +26,12 @@ def serialize_json(value: DeleteRecommenderFilterRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteRecommenderFilterRequest:
     out: DeleteRecommenderFilterRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("RecommenderFilterName") is not None:
+        out["recommender_filter_name"] = data["RecommenderFilterName"]
+    else:
+        out["recommender_filter_name"] = ""
     return out

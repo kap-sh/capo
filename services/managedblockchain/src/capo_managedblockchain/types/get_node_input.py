@@ -27,4 +27,14 @@ def serialize_json(value: GetNodeInput) -> dict:
 
 def deserialize_json(data: dict) -> GetNodeInput:
     out: GetNodeInput = {}  # type: ignore[typeddict-item]
+    if data.get("NetworkId") is not None:
+        out["network_id"] = data["NetworkId"]
+    else:
+        out["network_id"] = ""
+    if data.get("MemberId") is not None:
+        out["member_id"] = data["MemberId"]
+    if data.get("NodeId") is not None:
+        out["node_id"] = data["NodeId"]
+    else:
+        out["node_id"] = ""
     return out

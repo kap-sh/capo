@@ -59,6 +59,10 @@ def deserialize_json(data: dict) -> CreateAccessTokenInput:
     out: CreateAccessTokenInput = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("dnsViewId") is not None:
+        out["dns_view_id"] = data["dnsViewId"]
+    else:
+        out["dns_view_id"] = ""
     if data.get("expiresAt") is not None:
         import capo_route53globalresolver.types.iso8601_time_string
 

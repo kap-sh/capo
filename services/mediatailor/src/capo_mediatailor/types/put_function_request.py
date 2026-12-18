@@ -133,6 +133,10 @@ def serialize_json(value: PutFunctionRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutFunctionRequest:
     out: PutFunctionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FunctionId") is not None:
+        out["function_id"] = data["FunctionId"]
+    else:
+        out["function_id"] = ""
     if data.get("FunctionType") is not None:
         import capo_mediatailor.types.function_type
 

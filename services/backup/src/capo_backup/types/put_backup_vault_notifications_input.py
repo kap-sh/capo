@@ -46,6 +46,10 @@ def serialize_json(value: PutBackupVaultNotificationsInput) -> dict:
 
 def deserialize_json(data: dict) -> PutBackupVaultNotificationsInput:
     out: PutBackupVaultNotificationsInput = {}  # type: ignore[typeddict-item]
+    if data.get("BackupVaultName") is not None:
+        out["backup_vault_name"] = data["BackupVaultName"]
+    else:
+        out["backup_vault_name"] = ""
     if data.get("SNSTopicArn") is not None:
         out["sns_topic_arn"] = data["SNSTopicArn"]
     else:

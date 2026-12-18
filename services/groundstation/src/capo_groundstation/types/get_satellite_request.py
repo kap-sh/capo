@@ -21,4 +21,8 @@ def serialize_json(value: GetSatelliteRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSatelliteRequest:
     out: GetSatelliteRequest = {}  # type: ignore[typeddict-item]
+    if data.get("satelliteId") is not None:
+        out["satellite_id"] = data["satelliteId"]
+    else:
+        out["satellite_id"] = ""
     return out

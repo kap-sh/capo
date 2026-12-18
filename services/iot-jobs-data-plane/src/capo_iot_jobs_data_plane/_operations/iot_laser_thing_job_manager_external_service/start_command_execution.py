@@ -69,7 +69,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iot_jobs_data_plane.types.start_command_execution_response.StartCommandExecutionResponse:
     out: capo_iot_jobs_data_plane.types.start_command_execution_response.StartCommandExecutionResponse = capo_iot_jobs_data_plane.types.start_command_execution_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -78,7 +78,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot_jobs_data_plane.types.start_command_execution_response.StartCommandExecutionResponse:
     out: capo_iot_jobs_data_plane.types.start_command_execution_response.StartCommandExecutionResponse = capo_iot_jobs_data_plane.types.start_command_execution_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

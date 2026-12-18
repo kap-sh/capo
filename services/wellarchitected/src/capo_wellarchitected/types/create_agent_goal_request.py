@@ -43,6 +43,10 @@ def deserialize_json(data: dict) -> CreateAgentGoalRequest:
     out: CreateAgentGoalRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("profileArn") is not None:
+        out["profile_arn"] = data["profileArn"]
+    else:
+        out["profile_arn"] = ""
     if data.get("pillars") is not None:
         import capo_wellarchitected.types.pillars
 

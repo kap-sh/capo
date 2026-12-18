@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.discover_instances_response.DiscoverInstancesResponse:
     out: capo_servicediscovery.types.discover_instances_response.DiscoverInstancesResponse = capo_servicediscovery.types.discover_instances_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.discover_instances_response.DiscoverInstancesResponse:
     out: capo_servicediscovery.types.discover_instances_response.DiscoverInstancesResponse = capo_servicediscovery.types.discover_instances_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

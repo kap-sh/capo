@@ -54,7 +54,7 @@ def handle_response(
     capo_cleanroomsml.types.list_ml_input_channels_response.ListMLInputChannelsResponse
 ):
     out: capo_cleanroomsml.types.list_ml_input_channels_response.ListMLInputChannelsResponse = capo_cleanroomsml.types.list_ml_input_channels_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -65,7 +65,7 @@ async def async_handle_response(
     capo_cleanroomsml.types.list_ml_input_channels_response.ListMLInputChannelsResponse
 ):
     out: capo_cleanroomsml.types.list_ml_input_channels_response.ListMLInputChannelsResponse = capo_cleanroomsml.types.list_ml_input_channels_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

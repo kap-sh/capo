@@ -23,4 +23,8 @@ def serialize_json(value: DescribeDeviceInput) -> dict:
 
 def deserialize_json(data: dict) -> DescribeDeviceInput:
     out: DescribeDeviceInput = {}  # type: ignore[typeddict-item]
+    if data.get("managedDeviceId") is not None:
+        out["managed_device_id"] = data["managedDeviceId"]
+    else:
+        out["managed_device_id"] = ""
     return out

@@ -47,4 +47,8 @@ def deserialize_json(data: dict) -> UpdateUserHierarchyStructureRequest:
         raise DeserializationError(
             "UpdateUserHierarchyStructureRequest.hierarchy_structure required"
         )
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     return out

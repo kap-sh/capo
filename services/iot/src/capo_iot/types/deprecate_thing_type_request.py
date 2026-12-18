@@ -26,6 +26,10 @@ def serialize_json(value: DeprecateThingTypeRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeprecateThingTypeRequest:
     out: DeprecateThingTypeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("thingTypeName") is not None:
+        out["thing_type_name"] = data["thingTypeName"]
+    else:
+        out["thing_type_name"] = ""
     if data.get("undoDeprecate") is not None:
         out["undo_deprecate"] = data["undoDeprecate"]
     return out

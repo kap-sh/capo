@@ -76,7 +76,7 @@ def handle_response(
 ) -> capo_mediaconnect.types.update_bridge_response.UpdateBridgeResponse:
     out: capo_mediaconnect.types.update_bridge_response.UpdateBridgeResponse = (
         capo_mediaconnect.types.update_bridge_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -87,7 +87,7 @@ async def async_handle_response(
 ) -> capo_mediaconnect.types.update_bridge_response.UpdateBridgeResponse:
     out: capo_mediaconnect.types.update_bridge_response.UpdateBridgeResponse = (
         capo_mediaconnect.types.update_bridge_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

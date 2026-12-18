@@ -29,6 +29,10 @@ def serialize_json(value: BatchDeleteGeofenceRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchDeleteGeofenceRequest:
     out: BatchDeleteGeofenceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CollectionName") is not None:
+        out["collection_name"] = data["CollectionName"]
+    else:
+        out["collection_name"] = ""
     if data.get("GeofenceIds") is not None:
         import capo_location.types.id_list
 

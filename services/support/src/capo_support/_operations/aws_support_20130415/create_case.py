@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_support.types.create_case_response.CreateCaseResponse:
     out: capo_support.types.create_case_response.CreateCaseResponse = (
         capo_support.types.create_case_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_support.types.create_case_response.CreateCaseResponse:
     out: capo_support.types.create_case_response.CreateCaseResponse = (
         capo_support.types.create_case_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

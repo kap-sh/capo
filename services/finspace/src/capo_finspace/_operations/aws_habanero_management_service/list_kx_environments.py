@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_finspace.types.list_kx_environments_response.ListKxEnvironmentsResponse:
     out: capo_finspace.types.list_kx_environments_response.ListKxEnvironmentsResponse = capo_finspace.types.list_kx_environments_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_finspace.types.list_kx_environments_response.ListKxEnvironmentsResponse:
     out: capo_finspace.types.list_kx_environments_response.ListKxEnvironmentsResponse = capo_finspace.types.list_kx_environments_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -65,7 +65,7 @@ def handle_response(
 ) -> capo_directory_service_data.types.list_groups_result.ListGroupsResult:
     out: capo_directory_service_data.types.list_groups_result.ListGroupsResult = (
         capo_directory_service_data.types.list_groups_result.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -76,7 +76,7 @@ async def async_handle_response(
 ) -> capo_directory_service_data.types.list_groups_result.ListGroupsResult:
     out: capo_directory_service_data.types.list_groups_result.ListGroupsResult = (
         capo_directory_service_data.types.list_groups_result.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

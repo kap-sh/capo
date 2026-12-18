@@ -21,4 +21,8 @@ def serialize_json(value: GetDeliverabilityTestReportRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDeliverabilityTestReportRequest:
     out: GetDeliverabilityTestReportRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ReportId") is not None:
+        out["report_id"] = data["ReportId"]
+    else:
+        out["report_id"] = ""
     return out

@@ -34,6 +34,10 @@ def serialize_json(value: UpdateSuiteDefinitionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSuiteDefinitionRequest:
     out: UpdateSuiteDefinitionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("suiteDefinitionId") is not None:
+        out["suite_definition_id"] = data["suiteDefinitionId"]
+    else:
+        out["suite_definition_id"] = ""
     if data.get("suiteDefinitionConfiguration") is not None:
         import capo_iotdeviceadvisor.types.suite_definition_configuration
 

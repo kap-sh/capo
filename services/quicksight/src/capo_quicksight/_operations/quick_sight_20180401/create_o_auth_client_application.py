@@ -81,7 +81,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.create_o_auth_client_application_response.CreateOAuthClientApplicationResponse:
     out: capo_quicksight.types.create_o_auth_client_application_response.CreateOAuthClientApplicationResponse = capo_quicksight.types.create_o_auth_client_application_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     out["status"] = response.status
     return out
@@ -91,7 +91,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.create_o_auth_client_application_response.CreateOAuthClientApplicationResponse:
     out: capo_quicksight.types.create_o_auth_client_application_response.CreateOAuthClientApplicationResponse = capo_quicksight.types.create_o_auth_client_application_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     out["status"] = response.status
     return out

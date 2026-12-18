@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_agent_discovery.types.search_public_records_response.SearchPublicRecordsResponse:
     out: capo_agent_discovery.types.search_public_records_response.SearchPublicRecordsResponse = capo_agent_discovery.types.search_public_records_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_agent_discovery.types.search_public_records_response.SearchPublicRecordsResponse:
     out: capo_agent_discovery.types.search_public_records_response.SearchPublicRecordsResponse = capo_agent_discovery.types.search_public_records_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

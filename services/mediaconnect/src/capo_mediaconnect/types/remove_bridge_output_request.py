@@ -23,4 +23,12 @@ def serialize_json(value: RemoveBridgeOutputRequest) -> dict:
 
 def deserialize_json(data: dict) -> RemoveBridgeOutputRequest:
     out: RemoveBridgeOutputRequest = {}  # type: ignore[typeddict-item]
+    if data.get("BridgeArn") is not None:
+        out["bridge_arn"] = data["BridgeArn"]
+    else:
+        out["bridge_arn"] = ""
+    if data.get("OutputName") is not None:
+        out["output_name"] = data["OutputName"]
+    else:
+        out["output_name"] = ""
     return out

@@ -21,4 +21,8 @@ def serialize_json(value: PublishDraftRequest) -> dict:
 
 def deserialize_json(data: dict) -> PublishDraftRequest:
     out: PublishDraftRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
     return out

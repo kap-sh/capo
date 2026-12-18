@@ -33,6 +33,10 @@ def serialize_json(value: UpdateProfileResourceAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateProfileResourceAssociationRequest:
     out: UpdateProfileResourceAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ProfileResourceAssociationId") is not None:
+        out["profile_resource_association_id"] = data["ProfileResourceAssociationId"]
+    else:
+        out["profile_resource_association_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("ResourceProperties") is not None:

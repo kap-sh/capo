@@ -54,7 +54,7 @@ def handle_response(
 ) -> capo_xray.types.list_retrieved_traces_result.ListRetrievedTracesResult:
     out: capo_xray.types.list_retrieved_traces_result.ListRetrievedTracesResult = (
         capo_xray.types.list_retrieved_traces_result.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -65,7 +65,7 @@ async def async_handle_response(
 ) -> capo_xray.types.list_retrieved_traces_result.ListRetrievedTracesResult:
     out: capo_xray.types.list_retrieved_traces_result.ListRetrievedTracesResult = (
         capo_xray.types.list_retrieved_traces_result.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

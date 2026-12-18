@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_notifications.types.get_notifications_access_for_organization_response.GetNotificationsAccessForOrganizationResponse:
     out: capo_notifications.types.get_notifications_access_for_organization_response.GetNotificationsAccessForOrganizationResponse = capo_notifications.types.get_notifications_access_for_organization_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_notifications.types.get_notifications_access_for_organization_response.GetNotificationsAccessForOrganizationResponse:
     out: capo_notifications.types.get_notifications_access_for_organization_response.GetNotificationsAccessForOrganizationResponse = capo_notifications.types.get_notifications_access_for_organization_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -34,6 +34,18 @@ def serialize_json(value: CancelPipelineExecutionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CancelPipelineExecutionRequest:
     out: CancelPipelineExecutionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
+    if data.get("pipelineName") is not None:
+        out["pipeline_name"] = data["pipelineName"]
+    else:
+        out["pipeline_name"] = ""
+    if data.get("pipelineExecutionId") is not None:
+        out["pipeline_execution_id"] = data["pipelineExecutionId"]
+    else:
+        out["pipeline_execution_id"] = ""
     if data.get("reason") is not None:
         out["reason"] = data["reason"]
     return out

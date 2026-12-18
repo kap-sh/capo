@@ -49,7 +49,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_service_catalog_appregistry.types.list_attribute_groups_response.ListAttributeGroupsResponse:
     out: capo_service_catalog_appregistry.types.list_attribute_groups_response.ListAttributeGroupsResponse = capo_service_catalog_appregistry.types.list_attribute_groups_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -58,7 +58,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_service_catalog_appregistry.types.list_attribute_groups_response.ListAttributeGroupsResponse:
     out: capo_service_catalog_appregistry.types.list_attribute_groups_response.ListAttributeGroupsResponse = capo_service_catalog_appregistry.types.list_attribute_groups_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

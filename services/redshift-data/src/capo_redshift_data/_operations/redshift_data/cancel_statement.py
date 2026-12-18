@@ -61,7 +61,7 @@ def handle_response(
 ) -> capo_redshift_data.types.cancel_statement_response.CancelStatementResponse:
     out: capo_redshift_data.types.cancel_statement_response.CancelStatementResponse = (
         capo_redshift_data.types.cancel_statement_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -72,7 +72,7 @@ async def async_handle_response(
 ) -> capo_redshift_data.types.cancel_statement_response.CancelStatementResponse:
     out: capo_redshift_data.types.cancel_statement_response.CancelStatementResponse = (
         capo_redshift_data.types.cancel_statement_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

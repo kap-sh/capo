@@ -24,4 +24,8 @@ def serialize_json(value: ListEmailIdentitiesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListEmailIdentitiesRequest:
     out: ListEmailIdentitiesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("PageSize") is not None:
+        out["page_size"] = data["PageSize"]
     return out

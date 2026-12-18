@@ -60,6 +60,10 @@ def deserialize_json(data: dict) -> PurchaseOfferingRequest:
         out["count"] = data["count"]
     if data.get("name") is not None:
         out["name"] = data["name"]
+    if data.get("OfferingId") is not None:
+        out["offering_id"] = data["OfferingId"]
+    else:
+        out["offering_id"] = ""
     if data.get("renewalSettings") is not None:
         import capo_medialive.types.renewal_settings
 

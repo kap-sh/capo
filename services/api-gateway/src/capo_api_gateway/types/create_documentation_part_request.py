@@ -36,6 +36,10 @@ def serialize_json(value: CreateDocumentationPartRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateDocumentationPartRequest:
     out: CreateDocumentationPartRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
     if data.get("location") is not None:
         import capo_api_gateway.types.documentation_part_location
 

@@ -39,6 +39,14 @@ def serialize_json(value: CreateAIPromptVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateAIPromptVersionRequest:
     out: CreateAIPromptVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
+    if data.get("aiPromptId") is not None:
+        out["ai_prompt_id"] = data["aiPromptId"]
+    else:
+        out["ai_prompt_id"] = ""
     if data.get("modifiedTime") is not None:
         import capo_qconnect.types._prelude.timestamp
 

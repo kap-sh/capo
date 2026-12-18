@@ -74,7 +74,7 @@ def handle_response(
 ) -> capo_mediaconnect.types.create_gateway_response.CreateGatewayResponse:
     out: capo_mediaconnect.types.create_gateway_response.CreateGatewayResponse = (
         capo_mediaconnect.types.create_gateway_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -85,7 +85,7 @@ async def async_handle_response(
 ) -> capo_mediaconnect.types.create_gateway_response.CreateGatewayResponse:
     out: capo_mediaconnect.types.create_gateway_response.CreateGatewayResponse = (
         capo_mediaconnect.types.create_gateway_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

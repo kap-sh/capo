@@ -21,4 +21,8 @@ def serialize_json(value: GetPresetRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetPresetRequest:
     out: GetPresetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     return out

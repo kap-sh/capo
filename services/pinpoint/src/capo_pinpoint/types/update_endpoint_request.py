@@ -33,6 +33,14 @@ def serialize_json(value: UpdateEndpointRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateEndpointRequest:
     out: UpdateEndpointRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("EndpointId") is not None:
+        out["endpoint_id"] = data["EndpointId"]
+    else:
+        out["endpoint_id"] = ""
     if data.get("EndpointRequest") is not None:
         import capo_pinpoint.types.endpoint_request
 

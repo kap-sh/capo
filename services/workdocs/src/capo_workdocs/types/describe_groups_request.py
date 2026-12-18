@@ -35,6 +35,16 @@ def serialize_json(value: DescribeGroupsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeGroupsRequest:
     out: DescribeGroupsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SearchQuery") is not None:
+        out["search_query"] = data["SearchQuery"]
+    else:
+        out["search_query"] = ""
+    if data.get("OrganizationId") is not None:
+        out["organization_id"] = data["OrganizationId"]
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("Limit") is not None:
+        out["limit"] = data["Limit"]
     return out
 
 

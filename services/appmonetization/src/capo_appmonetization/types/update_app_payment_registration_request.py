@@ -99,6 +99,10 @@ def serialize_json(value: UpdateAppPaymentRegistrationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAppPaymentRegistrationRequest:
     out: UpdateAppPaymentRegistrationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
     if data.get("paymentRegistrationId") is not None:
         out["payment_registration_id"] = data["paymentRegistrationId"]
     if data.get("legalName") is not None:
@@ -134,6 +138,18 @@ def deserialize_json(data: dict) -> UpdateAppPaymentRegistrationRequest:
             capo_appmonetization.types.tax_registration_list.deserialize_json(
                 data["taxRegistrations"]
             )
+        )
+    if data.get("scope") is not None:
+        import capo_appmonetization.types.request_scope
+
+        out["scope"] = capo_appmonetization.types.request_scope.deserialize_json(
+            data["scope"]
+        )
+    else:
+        import typing
+
+        out["scope"] = typing.cast(
+            "capo_appmonetization.types.request_scope.RequestScope", ""
         )
     return out
 

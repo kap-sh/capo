@@ -175,6 +175,8 @@ def deserialize_json(data: dict) -> GeocodeRequest:
                 data["IntendedUse"]
             )
         )
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     if data.get("PostalCodeMode") is not None:
         import capo_geo_places.types.postal_code_mode
 

@@ -73,6 +73,14 @@ def serialize_json(value: UpdateDeviceRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDeviceRequest:
     out: UpdateDeviceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GlobalNetworkId") is not None:
+        out["global_network_id"] = data["GlobalNetworkId"]
+    else:
+        out["global_network_id"] = ""
+    if data.get("DeviceId") is not None:
+        out["device_id"] = data["DeviceId"]
+    else:
+        out["device_id"] = ""
     if data.get("AWSLocation") is not None:
         import capo_networkmanager.types.aws_location
 

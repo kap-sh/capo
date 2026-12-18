@@ -26,4 +26,14 @@ def serialize_json(value: GetConnectionInput) -> dict:
 
 def deserialize_json(data: dict) -> GetConnectionInput:
     out: GetConnectionInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("withSecret") is not None:
+        out["with_secret"] = data["withSecret"]
     return out

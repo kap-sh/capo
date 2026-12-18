@@ -23,4 +23,8 @@ def serialize_json(value: DeleteVoiceProfileDomainRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteVoiceProfileDomainRequest:
     out: DeleteVoiceProfileDomainRequest = {}  # type: ignore[typeddict-item]
+    if data.get("VoiceProfileDomainId") is not None:
+        out["voice_profile_domain_id"] = data["VoiceProfileDomainId"]
+    else:
+        out["voice_profile_domain_id"] = ""
     return out

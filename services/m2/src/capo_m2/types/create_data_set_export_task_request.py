@@ -39,6 +39,10 @@ def serialize_json(value: CreateDataSetExportTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateDataSetExportTaskRequest:
     out: CreateDataSetExportTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("exportConfig") is not None:
         import capo_m2.types.data_set_export_config
 

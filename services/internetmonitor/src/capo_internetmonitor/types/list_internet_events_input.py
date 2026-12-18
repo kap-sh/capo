@@ -35,4 +35,24 @@ def serialize_json(value: ListInternetEventsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListInternetEventsInput:
     out: ListInternetEventsInput = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("StartTime") is not None:
+        import datetime
+
+        out["start_time"] = datetime.datetime.fromisoformat(
+            data["StartTime"].replace("Z", "+00:00")
+        )
+    if data.get("EndTime") is not None:
+        import datetime
+
+        out["end_time"] = datetime.datetime.fromisoformat(
+            data["EndTime"].replace("Z", "+00:00")
+        )
+    if data.get("EventStatus") is not None:
+        out["event_status"] = data["EventStatus"]
+    if data.get("EventType") is not None:
+        out["event_type"] = data["EventType"]
     return out

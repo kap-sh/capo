@@ -24,4 +24,8 @@ def serialize_json(value: ListPresetsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListPresetsRequest:
     out: ListPresetsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Ascending") is not None:
+        out["ascending"] = data["Ascending"]
+    if data.get("PageToken") is not None:
+        out["page_token"] = data["PageToken"]
     return out

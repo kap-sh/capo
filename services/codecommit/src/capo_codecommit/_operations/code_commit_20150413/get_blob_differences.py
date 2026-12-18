@@ -112,7 +112,7 @@ def handle_response(
 ) -> capo_codecommit.types.get_blob_differences_output.GetBlobDifferencesOutput:
     out: capo_codecommit.types.get_blob_differences_output.GetBlobDifferencesOutput = (
         capo_codecommit.types.get_blob_differences_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -123,7 +123,7 @@ async def async_handle_response(
 ) -> capo_codecommit.types.get_blob_differences_output.GetBlobDifferencesOutput:
     out: capo_codecommit.types.get_blob_differences_output.GetBlobDifferencesOutput = (
         capo_codecommit.types.get_blob_differences_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

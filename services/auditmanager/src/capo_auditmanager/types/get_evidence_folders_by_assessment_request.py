@@ -27,4 +27,12 @@ def serialize_json(value: GetEvidenceFoldersByAssessmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetEvidenceFoldersByAssessmentRequest:
     out: GetEvidenceFoldersByAssessmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assessmentId") is not None:
+        out["assessment_id"] = data["assessmentId"]
+    else:
+        out["assessment_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

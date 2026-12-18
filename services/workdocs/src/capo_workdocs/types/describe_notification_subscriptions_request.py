@@ -27,4 +27,12 @@ def serialize_json(value: DescribeNotificationSubscriptionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeNotificationSubscriptionsRequest:
     out: DescribeNotificationSubscriptionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("OrganizationId") is not None:
+        out["organization_id"] = data["OrganizationId"]
+    else:
+        out["organization_id"] = ""
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("Limit") is not None:
+        out["limit"] = data["Limit"]
     return out

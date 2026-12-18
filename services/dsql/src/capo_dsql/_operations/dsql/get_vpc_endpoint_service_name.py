@@ -63,7 +63,7 @@ def handle_response(
     capo_dsql.types.get_vpc_endpoint_service_name_output.GetVpcEndpointServiceNameOutput
 ):
     out: capo_dsql.types.get_vpc_endpoint_service_name_output.GetVpcEndpointServiceNameOutput = capo_dsql.types.get_vpc_endpoint_service_name_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     capo_dsql.types.get_vpc_endpoint_service_name_output.GetVpcEndpointServiceNameOutput
 ):
     out: capo_dsql.types.get_vpc_endpoint_service_name_output.GetVpcEndpointServiceNameOutput = capo_dsql.types.get_vpc_endpoint_service_name_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

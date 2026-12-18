@@ -30,6 +30,10 @@ def serialize_json(value: AssociateApprovedOriginRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateApprovedOriginRequest:
     out: AssociateApprovedOriginRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("Origin") is not None:
         out["origin"] = data["Origin"]
     else:

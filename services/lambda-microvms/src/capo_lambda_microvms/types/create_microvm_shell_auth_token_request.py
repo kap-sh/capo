@@ -27,6 +27,10 @@ def serialize_json(value: CreateMicrovmShellAuthTokenRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateMicrovmShellAuthTokenRequest:
     out: CreateMicrovmShellAuthTokenRequest = {}  # type: ignore[typeddict-item]
+    if data.get("microvmIdentifier") is not None:
+        out["microvm_identifier"] = data["microvmIdentifier"]
+    else:
+        out["microvm_identifier"] = ""
     if data.get("expirationInMinutes") is not None:
         out["expiration_in_minutes"] = data["expirationInMinutes"]
     else:

@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_resiliencehubv2.types.list_resolved_test_run_target_resources_response.ListResolvedTestRunTargetResourcesResponse:
     out: capo_resiliencehubv2.types.list_resolved_test_run_target_resources_response.ListResolvedTestRunTargetResourcesResponse = capo_resiliencehubv2.types.list_resolved_test_run_target_resources_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_resiliencehubv2.types.list_resolved_test_run_target_resources_response.ListResolvedTestRunTargetResourcesResponse:
     out: capo_resiliencehubv2.types.list_resolved_test_run_target_resources_response.ListResolvedTestRunTargetResourcesResponse = capo_resiliencehubv2.types.list_resolved_test_run_target_resources_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

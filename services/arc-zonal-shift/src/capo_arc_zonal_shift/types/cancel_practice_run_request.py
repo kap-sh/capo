@@ -21,4 +21,8 @@ def serialize_json(value: CancelPracticeRunRequest) -> dict:
 
 def deserialize_json(data: dict) -> CancelPracticeRunRequest:
     out: CancelPracticeRunRequest = {}  # type: ignore[typeddict-item]
+    if data.get("zonalShiftId") is not None:
+        out["zonal_shift_id"] = data["zonalShiftId"]
+    else:
+        out["zonal_shift_id"] = ""
     return out

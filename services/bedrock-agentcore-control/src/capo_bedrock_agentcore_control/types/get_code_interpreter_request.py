@@ -23,4 +23,8 @@ def serialize_json(value: GetCodeInterpreterRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCodeInterpreterRequest:
     out: GetCodeInterpreterRequest = {}  # type: ignore[typeddict-item]
+    if data.get("codeInterpreterId") is not None:
+        out["code_interpreter_id"] = data["codeInterpreterId"]
+    else:
+        out["code_interpreter_id"] = ""
     return out

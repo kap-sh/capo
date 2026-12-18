@@ -55,6 +55,14 @@ def serialize_json(value: UpdateContactEvaluationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateContactEvaluationRequest:
     out: UpdateContactEvaluationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("EvaluationId") is not None:
+        out["evaluation_id"] = data["EvaluationId"]
+    else:
+        out["evaluation_id"] = ""
     if data.get("Answers") is not None:
         import capo_connect.types.evaluation_answers_input_map
 

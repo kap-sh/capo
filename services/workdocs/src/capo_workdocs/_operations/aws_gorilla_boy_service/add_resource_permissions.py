@@ -66,7 +66,7 @@ def handle_response(
     capo_workdocs.types.add_resource_permissions_response.AddResourcePermissionsResponse
 ):
     out: capo_workdocs.types.add_resource_permissions_response.AddResourcePermissionsResponse = capo_workdocs.types.add_resource_permissions_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -77,7 +77,7 @@ async def async_handle_response(
     capo_workdocs.types.add_resource_permissions_response.AddResourcePermissionsResponse
 ):
     out: capo_workdocs.types.add_resource_permissions_response.AddResourcePermissionsResponse = capo_workdocs.types.add_resource_permissions_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

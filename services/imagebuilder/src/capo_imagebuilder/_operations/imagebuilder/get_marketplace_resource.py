@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_imagebuilder.types.get_marketplace_resource_response.GetMarketplaceResourceResponse:
     out: capo_imagebuilder.types.get_marketplace_resource_response.GetMarketplaceResourceResponse = capo_imagebuilder.types.get_marketplace_resource_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_imagebuilder.types.get_marketplace_resource_response.GetMarketplaceResourceResponse:
     out: capo_imagebuilder.types.get_marketplace_resource_response.GetMarketplaceResourceResponse = capo_imagebuilder.types.get_marketplace_resource_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

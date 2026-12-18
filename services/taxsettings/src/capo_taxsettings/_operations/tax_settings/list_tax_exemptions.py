@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_taxsettings.types.list_tax_exemptions_response.ListTaxExemptionsResponse:
     out: capo_taxsettings.types.list_tax_exemptions_response.ListTaxExemptionsResponse = capo_taxsettings.types.list_tax_exemptions_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_taxsettings.types.list_tax_exemptions_response.ListTaxExemptionsResponse:
     out: capo_taxsettings.types.list_tax_exemptions_response.ListTaxExemptionsResponse = capo_taxsettings.types.list_tax_exemptions_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

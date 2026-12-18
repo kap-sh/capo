@@ -46,6 +46,10 @@ def serialize_json(value: ListDefaultVocabulariesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDefaultVocabulariesRequest:
     out: ListDefaultVocabulariesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("LanguageCode") is not None:
         import capo_connect.types.vocabulary_language_code
 

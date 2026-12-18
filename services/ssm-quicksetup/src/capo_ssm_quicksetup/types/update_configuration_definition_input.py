@@ -54,6 +54,14 @@ def serialize_json(value: UpdateConfigurationDefinitionInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateConfigurationDefinitionInput:
     out: UpdateConfigurationDefinitionInput = {}  # type: ignore[typeddict-item]
+    if data.get("ManagerArn") is not None:
+        out["manager_arn"] = data["ManagerArn"]
+    else:
+        out["manager_arn"] = ""
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     if data.get("TypeVersion") is not None:
         out["type_version"] = data["TypeVersion"]
     if data.get("Parameters") is not None:

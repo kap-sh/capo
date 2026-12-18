@@ -73,7 +73,7 @@ def handle_response(
 ) -> capo_iot_events.types.update_alarm_model_response.UpdateAlarmModelResponse:
     out: capo_iot_events.types.update_alarm_model_response.UpdateAlarmModelResponse = (
         capo_iot_events.types.update_alarm_model_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_iot_events.types.update_alarm_model_response.UpdateAlarmModelResponse:
     out: capo_iot_events.types.update_alarm_model_response.UpdateAlarmModelResponse = (
         capo_iot_events.types.update_alarm_model_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

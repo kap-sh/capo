@@ -36,7 +36,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.list_associated_stacks_result.ListAssociatedStacksResult:
     out: capo_appstream.types.list_associated_stacks_result.ListAssociatedStacksResult = capo_appstream.types.list_associated_stacks_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -45,7 +45,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.list_associated_stacks_result.ListAssociatedStacksResult:
     out: capo_appstream.types.list_associated_stacks_result.ListAssociatedStacksResult = capo_appstream.types.list_associated_stacks_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

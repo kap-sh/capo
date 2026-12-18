@@ -42,6 +42,10 @@ def serialize_json(value: CreateWorkloadShareInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateWorkloadShareInput:
     out: CreateWorkloadShareInput = {}  # type: ignore[typeddict-item]
+    if data.get("WorkloadId") is not None:
+        out["workload_id"] = data["WorkloadId"]
+    else:
+        out["workload_id"] = ""
     if data.get("SharedWith") is not None:
         out["shared_with"] = data["SharedWith"]
     if data.get("PermissionType") is not None:

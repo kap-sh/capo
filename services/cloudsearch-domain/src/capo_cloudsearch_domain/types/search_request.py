@@ -56,4 +56,40 @@ def serialize_json(value: SearchRequest) -> dict:
 
 def deserialize_json(data: dict) -> SearchRequest:
     out: SearchRequest = {}  # type: ignore[typeddict-item]
+    if data.get("cursor") is not None:
+        out["cursor"] = data["cursor"]
+    if data.get("expr") is not None:
+        out["expr"] = data["expr"]
+    if data.get("facet") is not None:
+        out["facet"] = data["facet"]
+    if data.get("filterQuery") is not None:
+        out["filter_query"] = data["filterQuery"]
+    if data.get("highlight") is not None:
+        out["highlight"] = data["highlight"]
+    if data.get("partial") is not None:
+        out["partial"] = data["partial"]
+    if data.get("query") is not None:
+        out["query"] = data["query"]
+    else:
+        out["query"] = ""
+    if data.get("queryOptions") is not None:
+        out["query_options"] = data["queryOptions"]
+    if data.get("queryParser") is not None:
+        import capo_cloudsearch_domain.types.query_parser
+
+        out["query_parser"] = (
+            capo_cloudsearch_domain.types.query_parser.deserialize_json(
+                data["queryParser"]
+            )
+        )
+    if data.get("return") is not None:
+        out["return"] = data["return"]
+    if data.get("size") is not None:
+        out["size"] = data["size"]
+    if data.get("sort") is not None:
+        out["sort"] = data["sort"]
+    if data.get("start") is not None:
+        out["start"] = data["start"]
+    if data.get("stats") is not None:
+        out["stats"] = data["stats"]
     return out

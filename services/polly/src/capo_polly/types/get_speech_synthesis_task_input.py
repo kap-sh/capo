@@ -21,4 +21,8 @@ def serialize_json(value: GetSpeechSynthesisTaskInput) -> dict:
 
 def deserialize_json(data: dict) -> GetSpeechSynthesisTaskInput:
     out: GetSpeechSynthesisTaskInput = {}  # type: ignore[typeddict-item]
+    if data.get("TaskId") is not None:
+        out["task_id"] = data["TaskId"]
+    else:
+        out["task_id"] = ""
     return out

@@ -58,7 +58,7 @@ def handle_response(
     capo_workmail.types.list_mailbox_permissions_response.ListMailboxPermissionsResponse
 ):
     out: capo_workmail.types.list_mailbox_permissions_response.ListMailboxPermissionsResponse = capo_workmail.types.list_mailbox_permissions_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -69,7 +69,7 @@ async def async_handle_response(
     capo_workmail.types.list_mailbox_permissions_response.ListMailboxPermissionsResponse
 ):
     out: capo_workmail.types.list_mailbox_permissions_response.ListMailboxPermissionsResponse = capo_workmail.types.list_mailbox_permissions_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

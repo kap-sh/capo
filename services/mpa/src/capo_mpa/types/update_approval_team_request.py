@@ -73,6 +73,10 @@ def deserialize_json(data: dict) -> UpdateApprovalTeamRequest:
         )
     if data.get("Description") is not None:
         out["description"] = data["Description"]
+    if data.get("Arn") is not None:
+        out["arn"] = data["Arn"]
+    else:
+        out["arn"] = ""
     if data.get("UpdateActions") is not None:
         import capo_mpa.types.update_actions
 

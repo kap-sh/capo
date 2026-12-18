@@ -91,7 +91,7 @@ def handle_response(
     capo_appmonetization.types.create_one_time_price_response.CreateOneTimePriceResponse
 ):
     out: capo_appmonetization.types.create_one_time_price_response.CreateOneTimePriceResponse = capo_appmonetization.types.create_one_time_price_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -102,7 +102,7 @@ async def async_handle_response(
     capo_appmonetization.types.create_one_time_price_response.CreateOneTimePriceResponse
 ):
     out: capo_appmonetization.types.create_one_time_price_response.CreateOneTimePriceResponse = capo_appmonetization.types.create_one_time_price_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -28,4 +28,10 @@ def serialize_json(value: GetAssetPropertyValueRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAssetPropertyValueRequest:
     out: GetAssetPropertyValueRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assetId") is not None:
+        out["asset_id"] = data["assetId"]
+    if data.get("propertyId") is not None:
+        out["property_id"] = data["propertyId"]
+    if data.get("propertyAlias") is not None:
+        out["property_alias"] = data["propertyAlias"]
     return out

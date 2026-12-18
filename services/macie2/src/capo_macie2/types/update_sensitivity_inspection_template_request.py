@@ -61,6 +61,10 @@ def deserialize_json(data: dict) -> UpdateSensitivityInspectionTemplateRequest:
                 data["excludes"]
             )
         )
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("includes") is not None:
         import capo_macie2.types.sensitivity_inspection_template_includes
 

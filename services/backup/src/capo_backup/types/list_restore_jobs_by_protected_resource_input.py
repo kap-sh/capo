@@ -39,4 +39,34 @@ def serialize_json(value: ListRestoreJobsByProtectedResourceInput) -> dict:
 
 def deserialize_json(data: dict) -> ListRestoreJobsByProtectedResourceInput:
     out: ListRestoreJobsByProtectedResourceInput = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceArn") is not None:
+        out["resource_arn"] = data["ResourceArn"]
+    else:
+        out["resource_arn"] = ""
+    if data.get("ByStatus") is not None:
+        import capo_backup.types.restore_job_status
+
+        out["by_status"] = capo_backup.types.restore_job_status.deserialize_json(
+            data["ByStatus"]
+        )
+    if data.get("ByRecoveryPointCreationDateAfter") is not None:
+        import capo_backup.types.timestamp
+
+        out["by_recovery_point_creation_date_after"] = (
+            capo_backup.types.timestamp.deserialize_json(
+                data["ByRecoveryPointCreationDateAfter"]
+            )
+        )
+    if data.get("ByRecoveryPointCreationDateBefore") is not None:
+        import capo_backup.types.timestamp
+
+        out["by_recovery_point_creation_date_before"] = (
+            capo_backup.types.timestamp.deserialize_json(
+                data["ByRecoveryPointCreationDateBefore"]
+            )
+        )
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

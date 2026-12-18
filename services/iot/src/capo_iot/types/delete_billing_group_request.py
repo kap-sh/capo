@@ -24,4 +24,10 @@ def serialize_json(value: DeleteBillingGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteBillingGroupRequest:
     out: DeleteBillingGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("billingGroupName") is not None:
+        out["billing_group_name"] = data["billingGroupName"]
+    else:
+        out["billing_group_name"] = ""
+    if data.get("expectedVersion") is not None:
+        out["expected_version"] = data["expectedVersion"]
     return out

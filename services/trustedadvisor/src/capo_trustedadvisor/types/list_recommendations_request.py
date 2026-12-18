@@ -63,4 +63,66 @@ def serialize_json(value: ListRecommendationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRecommendationsRequest:
     out: ListRecommendationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("type") is not None:
+        import capo_trustedadvisor.types.recommendation_type
+
+        out["type"] = capo_trustedadvisor.types.recommendation_type.deserialize_json(
+            data["type"]
+        )
+    if data.get("status") is not None:
+        import capo_trustedadvisor.types.recommendation_status
+
+        out["status"] = (
+            capo_trustedadvisor.types.recommendation_status.deserialize_json(
+                data["status"]
+            )
+        )
+    if data.get("pillar") is not None:
+        import capo_trustedadvisor.types.recommendation_pillar
+
+        out["pillar"] = (
+            capo_trustedadvisor.types.recommendation_pillar.deserialize_json(
+                data["pillar"]
+            )
+        )
+    if data.get("awsService") is not None:
+        out["aws_service"] = data["awsService"]
+    if data.get("source") is not None:
+        import capo_trustedadvisor.types.recommendation_source
+
+        out["source"] = (
+            capo_trustedadvisor.types.recommendation_source.deserialize_json(
+                data["source"]
+            )
+        )
+    if data.get("checkIdentifier") is not None:
+        out["check_identifier"] = data["checkIdentifier"]
+    if data.get("afterLastUpdatedAt") is not None:
+        import capo_trustedadvisor.types._prelude.timestamp
+
+        out["after_last_updated_at"] = (
+            capo_trustedadvisor.types._prelude.timestamp.deserialize_json(
+                data["afterLastUpdatedAt"]
+            )
+        )
+    if data.get("beforeLastUpdatedAt") is not None:
+        import capo_trustedadvisor.types._prelude.timestamp
+
+        out["before_last_updated_at"] = (
+            capo_trustedadvisor.types._prelude.timestamp.deserialize_json(
+                data["beforeLastUpdatedAt"]
+            )
+        )
+    if data.get("language") is not None:
+        import capo_trustedadvisor.types.recommendation_language
+
+        out["language"] = (
+            capo_trustedadvisor.types.recommendation_language.deserialize_json(
+                data["language"]
+            )
+        )
     return out

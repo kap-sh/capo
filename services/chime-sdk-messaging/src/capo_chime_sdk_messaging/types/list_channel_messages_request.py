@@ -42,6 +42,34 @@ def serialize_json(value: ListChannelMessagesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListChannelMessagesRequest:
     out: ListChannelMessagesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelArn") is not None:
+        out["channel_arn"] = data["ChannelArn"]
+    else:
+        out["channel_arn"] = ""
+    if data.get("SortOrder") is not None:
+        import capo_chime_sdk_messaging.types.sort_order
+
+        out["sort_order"] = capo_chime_sdk_messaging.types.sort_order.deserialize_json(
+            data["SortOrder"]
+        )
+    if data.get("NotBefore") is not None:
+        import capo_chime_sdk_messaging.types.timestamp
+
+        out["not_before"] = capo_chime_sdk_messaging.types.timestamp.deserialize_json(
+            data["NotBefore"]
+        )
+    if data.get("NotAfter") is not None:
+        import capo_chime_sdk_messaging.types.timestamp
+
+        out["not_after"] = capo_chime_sdk_messaging.types.timestamp.deserialize_json(
+            data["NotAfter"]
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("SubChannelId") is not None:
+        out["sub_channel_id"] = data["SubChannelId"]
     return out
 
 

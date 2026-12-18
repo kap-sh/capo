@@ -83,7 +83,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_devops_agent.types.update_operator_app_idp_config_output.UpdateOperatorAppIdpConfigOutput:
     out: capo_devops_agent.types.update_operator_app_idp_config_output.UpdateOperatorAppIdpConfigOutput = capo_devops_agent.types.update_operator_app_idp_config_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -92,7 +92,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_devops_agent.types.update_operator_app_idp_config_output.UpdateOperatorAppIdpConfigOutput:
     out: capo_devops_agent.types.update_operator_app_idp_config_output.UpdateOperatorAppIdpConfigOutput = capo_devops_agent.types.update_operator_app_idp_config_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

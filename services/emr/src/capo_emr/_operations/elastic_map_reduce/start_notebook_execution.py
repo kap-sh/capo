@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_emr.types.start_notebook_execution_output.StartNotebookExecutionOutput:
     out: capo_emr.types.start_notebook_execution_output.StartNotebookExecutionOutput = (
         capo_emr.types.start_notebook_execution_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_emr.types.start_notebook_execution_output.StartNotebookExecutionOutput:
     out: capo_emr.types.start_notebook_execution_output.StartNotebookExecutionOutput = (
         capo_emr.types.start_notebook_execution_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

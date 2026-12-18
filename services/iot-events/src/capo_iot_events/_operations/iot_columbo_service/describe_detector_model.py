@@ -64,7 +64,7 @@ def handle_response(
     capo_iot_events.types.describe_detector_model_response.DescribeDetectorModelResponse
 ):
     out: capo_iot_events.types.describe_detector_model_response.DescribeDetectorModelResponse = capo_iot_events.types.describe_detector_model_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     capo_iot_events.types.describe_detector_model_response.DescribeDetectorModelResponse
 ):
     out: capo_iot_events.types.describe_detector_model_response.DescribeDetectorModelResponse = capo_iot_events.types.describe_detector_model_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

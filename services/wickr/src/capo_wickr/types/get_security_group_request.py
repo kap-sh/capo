@@ -24,4 +24,12 @@ def serialize_json(value: GetSecurityGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSecurityGroupRequest:
     out: GetSecurityGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkId") is not None:
+        out["network_id"] = data["networkId"]
+    else:
+        out["network_id"] = ""
+    if data.get("groupId") is not None:
+        out["group_id"] = data["groupId"]
+    else:
+        out["group_id"] = ""
     return out

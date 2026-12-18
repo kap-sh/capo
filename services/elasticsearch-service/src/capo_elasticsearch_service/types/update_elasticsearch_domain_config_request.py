@@ -246,6 +246,10 @@ def serialize_json(value: UpdateElasticsearchDomainConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateElasticsearchDomainConfigRequest:
     out: UpdateElasticsearchDomainConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("ElasticsearchClusterConfig") is not None:
         import capo_elasticsearch_service.types.elasticsearch_cluster_config
 

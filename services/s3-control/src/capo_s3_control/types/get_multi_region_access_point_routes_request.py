@@ -27,4 +27,9 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> GetMultiRegionAccessPointRoutesRequest:
     out: GetMultiRegionAccessPointRoutesRequest = {}  # type: ignore[typeddict-item]
+    child_mrap = el.find("Mrap")
+    if child_mrap is not None:
+        out["mrap"] = str(child_mrap.text or "")
+    else:
+        out["mrap"] = ""
     return out

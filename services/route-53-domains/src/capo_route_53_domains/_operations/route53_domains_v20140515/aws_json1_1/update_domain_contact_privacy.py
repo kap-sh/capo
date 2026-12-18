@@ -63,7 +63,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.update_domain_contact_privacy_response.UpdateDomainContactPrivacyResponse:
     out: capo_route_53_domains.types.update_domain_contact_privacy_response.UpdateDomainContactPrivacyResponse = capo_route_53_domains.types.update_domain_contact_privacy_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.update_domain_contact_privacy_response.UpdateDomainContactPrivacyResponse:
     out: capo_route_53_domains.types.update_domain_contact_privacy_response.UpdateDomainContactPrivacyResponse = capo_route_53_domains.types.update_domain_contact_privacy_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -35,6 +35,10 @@ def serialize_json(value: UpdateAccountSettingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAccountSettingsRequest:
     out: UpdateAccountSettingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
     if data.get("DefaultNamespace") is not None:
         out["default_namespace"] = data["DefaultNamespace"]
     else:

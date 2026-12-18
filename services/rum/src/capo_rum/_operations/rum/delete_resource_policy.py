@@ -77,7 +77,7 @@ def handle_response(
 ) -> capo_rum.types.delete_resource_policy_response.DeleteResourcePolicyResponse:
     out: capo_rum.types.delete_resource_policy_response.DeleteResourcePolicyResponse = (
         capo_rum.types.delete_resource_policy_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -88,7 +88,7 @@ async def async_handle_response(
 ) -> capo_rum.types.delete_resource_policy_response.DeleteResourcePolicyResponse:
     out: capo_rum.types.delete_resource_policy_response.DeleteResourcePolicyResponse = (
         capo_rum.types.delete_resource_policy_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

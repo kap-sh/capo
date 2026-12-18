@@ -21,4 +21,8 @@ def serialize_json(value: DeleteAccessorInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteAccessorInput:
     out: DeleteAccessorInput = {}  # type: ignore[typeddict-item]
+    if data.get("AccessorId") is not None:
+        out["accessor_id"] = data["AccessorId"]
+    else:
+        out["accessor_id"] = ""
     return out

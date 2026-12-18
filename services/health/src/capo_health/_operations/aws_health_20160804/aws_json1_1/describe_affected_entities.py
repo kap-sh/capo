@@ -47,7 +47,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_health.types.describe_affected_entities_response.DescribeAffectedEntitiesResponse:
     out: capo_health.types.describe_affected_entities_response.DescribeAffectedEntitiesResponse = capo_health.types.describe_affected_entities_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -56,7 +56,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_health.types.describe_affected_entities_response.DescribeAffectedEntitiesResponse:
     out: capo_health.types.describe_affected_entities_response.DescribeAffectedEntitiesResponse = capo_health.types.describe_affected_entities_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

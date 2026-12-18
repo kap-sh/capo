@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_glue.types.batch_update_partition_response.BatchUpdatePartitionResponse:
     out: capo_glue.types.batch_update_partition_response.BatchUpdatePartitionResponse = capo_glue.types.batch_update_partition_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -76,7 +76,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_glue.types.batch_update_partition_response.BatchUpdatePartitionResponse:
     out: capo_glue.types.batch_update_partition_response.BatchUpdatePartitionResponse = capo_glue.types.batch_update_partition_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -21,4 +21,8 @@ def serialize_json(value: GetAvailableModuleRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAvailableModuleRequest:
     out: GetAvailableModuleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("moduleId") is not None:
+        out["module_id"] = data["moduleId"]
+    else:
+        out["module_id"] = ""
     return out

@@ -24,6 +24,10 @@ def serialize_json(value: UpdateConfigurationManagerInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateConfigurationManagerInput:
     out: UpdateConfigurationManagerInput = {}  # type: ignore[typeddict-item]
+    if data.get("ManagerArn") is not None:
+        out["manager_arn"] = data["ManagerArn"]
+    else:
+        out["manager_arn"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Description") is not None:

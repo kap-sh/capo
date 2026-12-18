@@ -29,6 +29,14 @@ def serialize_json(value: ListAppInstanceUserEndpointsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAppInstanceUserEndpointsRequest:
     out: ListAppInstanceUserEndpointsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppInstanceUserArn") is not None:
+        out["app_instance_user_arn"] = data["AppInstanceUserArn"]
+    else:
+        out["app_instance_user_arn"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out
 
 

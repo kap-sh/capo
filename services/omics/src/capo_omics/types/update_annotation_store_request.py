@@ -25,6 +25,10 @@ def serialize_json(value: UpdateAnnotationStoreRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAnnotationStoreRequest:
     out: UpdateAnnotationStoreRequest = {}  # type: ignore[typeddict-item]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     return out

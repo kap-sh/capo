@@ -30,6 +30,14 @@ def serialize_json(value: DeleteProjectMembershipInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteProjectMembershipInput:
     out: DeleteProjectMembershipInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("projectIdentifier") is not None:
+        out["project_identifier"] = data["projectIdentifier"]
+    else:
+        out["project_identifier"] = ""
     if data.get("member") is not None:
         import capo_datazone.types.member
 

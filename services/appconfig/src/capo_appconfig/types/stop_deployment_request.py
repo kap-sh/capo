@@ -29,4 +29,16 @@ def serialize_json(value: StopDeploymentRequest) -> dict:
 
 def deserialize_json(data: dict) -> StopDeploymentRequest:
     out: StopDeploymentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("EnvironmentId") is not None:
+        out["environment_id"] = data["EnvironmentId"]
+    else:
+        out["environment_id"] = ""
+    if data.get("DeploymentNumber") is not None:
+        out["deployment_number"] = data["DeploymentNumber"]
+    else:
+        out["deployment_number"] = 0
     return out

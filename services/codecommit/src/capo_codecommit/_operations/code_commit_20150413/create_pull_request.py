@@ -163,7 +163,7 @@ def handle_response(
 ) -> capo_codecommit.types.create_pull_request_output.CreatePullRequestOutput:
     out: capo_codecommit.types.create_pull_request_output.CreatePullRequestOutput = (
         capo_codecommit.types.create_pull_request_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -174,7 +174,7 @@ async def async_handle_response(
 ) -> capo_codecommit.types.create_pull_request_output.CreatePullRequestOutput:
     out: capo_codecommit.types.create_pull_request_output.CreatePullRequestOutput = (
         capo_codecommit.types.create_pull_request_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

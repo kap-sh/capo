@@ -24,4 +24,12 @@ def serialize_json(value: DeleteWebFunctionEndpointRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteWebFunctionEndpointRequest:
     out: DeleteWebFunctionEndpointRequest = {}  # type: ignore[typeddict-item]
+    if data.get("functionName") is not None:
+        out["function_name"] = data["functionName"]
+    else:
+        out["function_name"] = ""
+    if data.get("endpointName") is not None:
+        out["endpoint_name"] = data["endpointName"]
+    else:
+        out["endpoint_name"] = ""
     return out

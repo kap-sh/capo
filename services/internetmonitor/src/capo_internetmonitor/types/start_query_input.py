@@ -59,6 +59,10 @@ def serialize_json(value: StartQueryInput) -> dict:
 
 def deserialize_json(data: dict) -> StartQueryInput:
     out: StartQueryInput = {}  # type: ignore[typeddict-item]
+    if data.get("MonitorName") is not None:
+        out["monitor_name"] = data["MonitorName"]
+    else:
+        out["monitor_name"] = ""
     if data.get("StartTime") is not None:
         import datetime
 

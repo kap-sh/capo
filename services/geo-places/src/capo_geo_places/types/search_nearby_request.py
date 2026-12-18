@@ -128,6 +128,8 @@ def deserialize_json(data: dict) -> SearchNearbyRequest:
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     return out
 
 

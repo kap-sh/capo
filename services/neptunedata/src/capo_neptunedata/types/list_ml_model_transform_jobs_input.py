@@ -23,4 +23,8 @@ def serialize_json(value: ListMLModelTransformJobsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListMLModelTransformJobsInput:
     out: ListMLModelTransformJobsInput = {}  # type: ignore[typeddict-item]
+    if data.get("maxItems") is not None:
+        out["max_items"] = data["maxItems"]
+    if data.get("neptuneIamRoleArn") is not None:
+        out["neptune_iam_role_arn"] = data["neptuneIamRoleArn"]
     return out

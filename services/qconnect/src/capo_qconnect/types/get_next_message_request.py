@@ -26,4 +26,16 @@ def serialize_json(value: GetNextMessageRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetNextMessageRequest:
     out: GetNextMessageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
+    else:
+        out["session_id"] = ""
+    if data.get("nextMessageToken") is not None:
+        out["next_message_token"] = data["nextMessageToken"]
+    else:
+        out["next_message_token"] = ""
     return out

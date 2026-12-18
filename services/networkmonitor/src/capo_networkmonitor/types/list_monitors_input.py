@@ -28,4 +28,10 @@ def serialize_json(value: ListMonitorsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListMonitorsInput:
     out: ListMonitorsInput = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("state") is not None:
+        out["state"] = data["state"]
     return out

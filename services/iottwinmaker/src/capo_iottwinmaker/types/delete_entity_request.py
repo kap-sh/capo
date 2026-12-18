@@ -27,4 +27,14 @@ def serialize_json(value: DeleteEntityRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteEntityRequest:
     out: DeleteEntityRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
+    if data.get("entityId") is not None:
+        out["entity_id"] = data["entityId"]
+    else:
+        out["entity_id"] = ""
+    if data.get("isRecursive") is not None:
+        out["is_recursive"] = data["isRecursive"]
     return out

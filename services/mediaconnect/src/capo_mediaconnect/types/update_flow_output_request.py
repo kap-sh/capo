@@ -209,6 +209,10 @@ def deserialize_json(data: dict) -> UpdateFlowOutputRequest:
         out["encryption"] = capo_mediaconnect.types.update_encryption.deserialize_json(
             data["encryption"]
         )
+    if data.get("FlowArn") is not None:
+        out["flow_arn"] = data["FlowArn"]
+    else:
+        out["flow_arn"] = ""
     if data.get("maxLatency") is not None:
         out["max_latency"] = data["maxLatency"]
     if data.get("mediaStreamOutputConfigurations") is not None:
@@ -221,6 +225,10 @@ def deserialize_json(data: dict) -> UpdateFlowOutputRequest:
         )
     if data.get("minLatency") is not None:
         out["min_latency"] = data["minLatency"]
+    if data.get("OutputArn") is not None:
+        out["output_arn"] = data["OutputArn"]
+    else:
+        out["output_arn"] = ""
     if data.get("port") is not None:
         out["port"] = data["port"]
     if data.get("protocol") is not None:

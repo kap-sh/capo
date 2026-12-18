@@ -33,6 +33,10 @@ def serialize_json(value: UpdateRoleAliasRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRoleAliasRequest:
     out: UpdateRoleAliasRequest = {}  # type: ignore[typeddict-item]
+    if data.get("roleAlias") is not None:
+        out["role_alias"] = data["roleAlias"]
+    else:
+        out["role_alias"] = ""
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
     if data.get("credentialDurationSeconds") is not None:

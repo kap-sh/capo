@@ -42,6 +42,10 @@ def serialize_json(value: ListDiscoverableRegistryRecordsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDiscoverableRegistryRecordsRequest:
     out: ListDiscoverableRegistryRecordsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("registryId") is not None:
+        out["registry_id"] = data["registryId"]
+    else:
+        out["registry_id"] = ""
     if data.get("maxResults") is not None:
         out["max_results"] = data["maxResults"]
     if data.get("nextToken") is not None:

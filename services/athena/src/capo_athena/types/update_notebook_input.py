@@ -43,6 +43,10 @@ def serialize_json(value: UpdateNotebookInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateNotebookInput:
     out: UpdateNotebookInput = {}  # type: ignore[typeddict-item]
+    if data.get("NotebookId") is not None:
+        out["notebook_id"] = data["NotebookId"]
+    else:
+        out["notebook_id"] = ""
     if data.get("Payload") is not None:
         out["payload"] = data["Payload"]
     else:

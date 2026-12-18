@@ -23,4 +23,8 @@ def serialize_json(value: DeleteBrandProfileInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteBrandProfileInput:
     out: DeleteBrandProfileInput = {}  # type: ignore[typeddict-item]
+    if data.get("brandProfileId") is not None:
+        out["brand_profile_id"] = data["brandProfileId"]
+    else:
+        out["brand_profile_id"] = ""
     return out

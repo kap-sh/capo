@@ -21,4 +21,8 @@ def serialize_json(value: GetApplicationComponentStrategiesRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetApplicationComponentStrategiesRequest:
     out: GetApplicationComponentStrategiesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationComponentId") is not None:
+        out["application_component_id"] = data["applicationComponentId"]
+    else:
+        out["application_component_id"] = ""
     return out

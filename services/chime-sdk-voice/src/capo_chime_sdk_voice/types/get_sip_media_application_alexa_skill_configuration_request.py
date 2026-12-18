@@ -25,4 +25,8 @@ def deserialize_json(
     data: dict,
 ) -> GetSipMediaApplicationAlexaSkillConfigurationRequest:
     out: GetSipMediaApplicationAlexaSkillConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SipMediaApplicationId") is not None:
+        out["sip_media_application_id"] = data["SipMediaApplicationId"]
+    else:
+        out["sip_media_application_id"] = ""
     return out

@@ -21,4 +21,8 @@ def serialize_json(value: DeleteSpendingLimitRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteSpendingLimitRequest:
     out: DeleteSpendingLimitRequest = {}  # type: ignore[typeddict-item]
+    if data.get("spendingLimitArn") is not None:
+        out["spending_limit_arn"] = data["spendingLimitArn"]
+    else:
+        out["spending_limit_arn"] = ""
     return out

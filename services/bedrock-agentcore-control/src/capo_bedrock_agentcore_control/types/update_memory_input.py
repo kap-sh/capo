@@ -100,6 +100,10 @@ def deserialize_json(data: dict) -> UpdateMemoryInput:
     out: UpdateMemoryInput = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("memoryId") is not None:
+        out["memory_id"] = data["memoryId"]
+    else:
+        out["memory_id"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("eventExpiryDuration") is not None:

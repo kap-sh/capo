@@ -24,4 +24,12 @@ def serialize_json(value: GetFilterRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetFilterRequest:
     out: GetFilterRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DetectorId") is not None:
+        out["detector_id"] = data["DetectorId"]
+    else:
+        out["detector_id"] = ""
+    if data.get("FilterName") is not None:
+        out["filter_name"] = data["FilterName"]
+    else:
+        out["filter_name"] = ""
     return out

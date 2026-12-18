@@ -36,6 +36,16 @@ def serialize_json(value: UpdateConfiguredTableAssociationInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateConfiguredTableAssociationInput:
     out: UpdateConfiguredTableAssociationInput = {}  # type: ignore[typeddict-item]
+    if data.get("configuredTableAssociationIdentifier") is not None:
+        out["configured_table_association_identifier"] = data[
+            "configuredTableAssociationIdentifier"
+        ]
+    else:
+        out["configured_table_association_identifier"] = ""
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("roleArn") is not None:

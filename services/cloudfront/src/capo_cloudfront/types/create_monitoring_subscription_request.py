@@ -35,6 +35,11 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> CreateMonitoringSubscriptionRequest:
     out: CreateMonitoringSubscriptionRequest = {}  # type: ignore[typeddict-item]
+    child_distribution_id = el.find("DistributionId")
+    if child_distribution_id is not None:
+        out["distribution_id"] = str(child_distribution_id.text or "")
+    else:
+        out["distribution_id"] = ""
     child_monitoring_subscription = el.find("MonitoringSubscription")
     if child_monitoring_subscription is not None:
         import capo_cloudfront.types.monitoring_subscription

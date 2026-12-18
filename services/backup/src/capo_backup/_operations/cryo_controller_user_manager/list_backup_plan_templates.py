@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_backup.types.list_backup_plan_templates_output.ListBackupPlanTemplatesOutput:
     out: capo_backup.types.list_backup_plan_templates_output.ListBackupPlanTemplatesOutput = capo_backup.types.list_backup_plan_templates_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_backup.types.list_backup_plan_templates_output.ListBackupPlanTemplatesOutput:
     out: capo_backup.types.list_backup_plan_templates_output.ListBackupPlanTemplatesOutput = capo_backup.types.list_backup_plan_templates_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -67,6 +67,10 @@ def deserialize_json(data: dict) -> SendDataSetNotificationRequest:
         out["client_token"] = data["ClientToken"]
     if data.get("Comment") is not None:
         out["comment"] = data["Comment"]
+    if data.get("DataSetId") is not None:
+        out["data_set_id"] = data["DataSetId"]
+    else:
+        out["data_set_id"] = ""
     if data.get("Details") is not None:
         import capo_dataexchange.types.notification_details
 

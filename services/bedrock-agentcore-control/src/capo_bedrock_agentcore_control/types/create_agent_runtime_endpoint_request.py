@@ -57,6 +57,10 @@ def serialize_json(value: CreateAgentRuntimeEndpointRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateAgentRuntimeEndpointRequest:
     out: CreateAgentRuntimeEndpointRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentRuntimeId") is not None:
+        out["agent_runtime_id"] = data["agentRuntimeId"]
+    else:
+        out["agent_runtime_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     else:

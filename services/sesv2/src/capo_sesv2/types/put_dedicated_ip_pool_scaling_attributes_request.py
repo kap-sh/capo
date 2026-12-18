@@ -29,6 +29,10 @@ def serialize_json(value: PutDedicatedIpPoolScalingAttributesRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutDedicatedIpPoolScalingAttributesRequest:
     out: PutDedicatedIpPoolScalingAttributesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("PoolName") is not None:
+        out["pool_name"] = data["PoolName"]
+    else:
+        out["pool_name"] = ""
     if data.get("ScalingMode") is not None:
         import capo_sesv2.types.scaling_mode
 

@@ -28,6 +28,14 @@ def serialize_json(value: DismissUserContactRequest) -> dict:
 
 def deserialize_json(data: dict) -> DismissUserContactRequest:
     out: DismissUserContactRequest = {}  # type: ignore[typeddict-item]
+    if data.get("UserId") is not None:
+        out["user_id"] = data["UserId"]
+    else:
+        out["user_id"] = ""
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("ContactId") is not None:
         out["contact_id"] = data["ContactId"]
     else:

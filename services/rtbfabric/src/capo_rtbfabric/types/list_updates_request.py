@@ -37,4 +37,26 @@ def serialize_json(value: ListUpdatesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListUpdatesRequest:
     out: ListUpdatesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("gatewayId") is not None:
+        out["gateway_id"] = data["gatewayId"]
+    else:
+        out["gateway_id"] = ""
+    if data.get("linkId") is not None:
+        out["link_id"] = data["linkId"]
+    if data.get("ruleId") is not None:
+        out["rule_id"] = data["ruleId"]
+    if data.get("type") is not None:
+        import capo_rtbfabric.types.update_type
+
+        out["type"] = capo_rtbfabric.types.update_type.deserialize_json(data["type"])
+    if data.get("status") is not None:
+        import capo_rtbfabric.types.update_status
+
+        out["status"] = capo_rtbfabric.types.update_status.deserialize_json(
+            data["status"]
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

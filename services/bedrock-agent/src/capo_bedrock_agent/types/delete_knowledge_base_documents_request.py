@@ -40,6 +40,14 @@ def serialize_json(value: DeleteKnowledgeBaseDocumentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteKnowledgeBaseDocumentsRequest:
     out: DeleteKnowledgeBaseDocumentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("knowledgeBaseId") is not None:
+        out["knowledge_base_id"] = data["knowledgeBaseId"]
+    else:
+        out["knowledge_base_id"] = ""
+    if data.get("dataSourceId") is not None:
+        out["data_source_id"] = data["dataSourceId"]
+    else:
+        out["data_source_id"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("documentIdentifiers") is not None:

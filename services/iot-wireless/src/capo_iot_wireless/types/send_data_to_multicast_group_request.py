@@ -36,6 +36,10 @@ def serialize_json(value: SendDataToMulticastGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> SendDataToMulticastGroupRequest:
     out: SendDataToMulticastGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     if data.get("PayloadData") is not None:
         out["payload_data"] = data["PayloadData"]
     else:

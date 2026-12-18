@@ -29,4 +29,15 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ListDistributionsByVpcOriginIdRequest:
     out: ListDistributionsByVpcOriginIdRequest = {}  # type: ignore[typeddict-item]
+    child_marker = el.find("Marker")
+    if child_marker is not None:
+        out["marker"] = str(child_marker.text or "")
+    child_max_items = el.find("MaxItems")
+    if child_max_items is not None:
+        out["max_items"] = int(child_max_items.text or "")
+    child_vpc_origin_id = el.find("VpcOriginId")
+    if child_vpc_origin_id is not None:
+        out["vpc_origin_id"] = str(child_vpc_origin_id.text or "")
+    else:
+        out["vpc_origin_id"] = ""
     return out

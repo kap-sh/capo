@@ -21,4 +21,8 @@ def serialize_json(value: DeleteObjectRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteObjectRequest:
     out: DeleteObjectRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Path") is not None:
+        out["path"] = data["Path"]
+    else:
+        out["path"] = ""
     return out

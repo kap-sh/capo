@@ -64,7 +64,7 @@ def handle_response(
 ) -> capo_eventbridge.types.put_targets_response.PutTargetsResponse:
     out: capo_eventbridge.types.put_targets_response.PutTargetsResponse = (
         capo_eventbridge.types.put_targets_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -75,7 +75,7 @@ async def async_handle_response(
 ) -> capo_eventbridge.types.put_targets_response.PutTargetsResponse:
     out: capo_eventbridge.types.put_targets_response.PutTargetsResponse = (
         capo_eventbridge.types.put_targets_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

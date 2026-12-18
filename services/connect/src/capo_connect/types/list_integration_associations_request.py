@@ -33,4 +33,20 @@ def serialize_json(value: ListIntegrationAssociationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListIntegrationAssociationsRequest:
     out: ListIntegrationAssociationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("IntegrationType") is not None:
+        import capo_connect.types.integration_type
+
+        out["integration_type"] = capo_connect.types.integration_type.deserialize_json(
+            data["IntegrationType"]
+        )
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("IntegrationArn") is not None:
+        out["integration_arn"] = data["IntegrationArn"]
     return out

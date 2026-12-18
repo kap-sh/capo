@@ -29,4 +29,27 @@ def serialize_json(value: DisassociateFlowRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateFlowRequest:
     out: DisassociateFlowRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("ResourceId") is not None:
+        out["resource_id"] = data["ResourceId"]
+    else:
+        out["resource_id"] = ""
+    if data.get("ResourceType") is not None:
+        import capo_connect.types.flow_association_resource_type
+
+        out["resource_type"] = (
+            capo_connect.types.flow_association_resource_type.deserialize_json(
+                data["ResourceType"]
+            )
+        )
+    else:
+        import typing
+
+        out["resource_type"] = typing.cast(
+            "capo_connect.types.flow_association_resource_type.FlowAssociationResourceType",
+            "",
+        )
     return out

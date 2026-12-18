@@ -21,4 +21,8 @@ def serialize_json(value: DeleteOtaTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteOtaTaskRequest:
     out: DeleteOtaTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     return out

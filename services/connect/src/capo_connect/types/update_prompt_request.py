@@ -39,6 +39,14 @@ def serialize_json(value: UpdatePromptRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdatePromptRequest:
     out: UpdatePromptRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("PromptId") is not None:
+        out["prompt_id"] = data["PromptId"]
+    else:
+        out["prompt_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Description") is not None:

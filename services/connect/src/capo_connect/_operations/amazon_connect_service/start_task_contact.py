@@ -71,7 +71,7 @@ def handle_response(
 ) -> capo_connect.types.start_task_contact_response.StartTaskContactResponse:
     out: capo_connect.types.start_task_contact_response.StartTaskContactResponse = (
         capo_connect.types.start_task_contact_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -82,7 +82,7 @@ async def async_handle_response(
 ) -> capo_connect.types.start_task_contact_response.StartTaskContactResponse:
     out: capo_connect.types.start_task_contact_response.StartTaskContactResponse = (
         capo_connect.types.start_task_contact_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

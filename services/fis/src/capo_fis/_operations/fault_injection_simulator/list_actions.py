@@ -42,7 +42,7 @@ def handle_response(
 ) -> capo_fis.types.list_actions_response.ListActionsResponse:
     out: capo_fis.types.list_actions_response.ListActionsResponse = (
         capo_fis.types.list_actions_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -53,7 +53,7 @@ async def async_handle_response(
 ) -> capo_fis.types.list_actions_response.ListActionsResponse:
     out: capo_fis.types.list_actions_response.ListActionsResponse = (
         capo_fis.types.list_actions_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

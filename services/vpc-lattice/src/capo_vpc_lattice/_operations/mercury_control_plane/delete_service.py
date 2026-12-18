@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_vpc_lattice.types.delete_service_response.DeleteServiceResponse:
     out: capo_vpc_lattice.types.delete_service_response.DeleteServiceResponse = (
         capo_vpc_lattice.types.delete_service_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_vpc_lattice.types.delete_service_response.DeleteServiceResponse:
     out: capo_vpc_lattice.types.delete_service_response.DeleteServiceResponse = (
         capo_vpc_lattice.types.delete_service_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

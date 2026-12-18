@@ -85,7 +85,7 @@ def handle_response(
 ) -> capo_quicksight.types.create_analysis_response.CreateAnalysisResponse:
     out: capo_quicksight.types.create_analysis_response.CreateAnalysisResponse = (
         capo_quicksight.types.create_analysis_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     out["status"] = response.status
@@ -97,7 +97,7 @@ async def async_handle_response(
 ) -> capo_quicksight.types.create_analysis_response.CreateAnalysisResponse:
     out: capo_quicksight.types.create_analysis_response.CreateAnalysisResponse = (
         capo_quicksight.types.create_analysis_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     out["status"] = response.status

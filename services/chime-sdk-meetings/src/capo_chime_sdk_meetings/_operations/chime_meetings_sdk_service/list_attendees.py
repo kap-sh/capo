@@ -76,7 +76,7 @@ def handle_response(
 ) -> capo_chime_sdk_meetings.types.list_attendees_response.ListAttendeesResponse:
     out: capo_chime_sdk_meetings.types.list_attendees_response.ListAttendeesResponse = (
         capo_chime_sdk_meetings.types.list_attendees_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -87,7 +87,7 @@ async def async_handle_response(
 ) -> capo_chime_sdk_meetings.types.list_attendees_response.ListAttendeesResponse:
     out: capo_chime_sdk_meetings.types.list_attendees_response.ListAttendeesResponse = (
         capo_chime_sdk_meetings.types.list_attendees_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

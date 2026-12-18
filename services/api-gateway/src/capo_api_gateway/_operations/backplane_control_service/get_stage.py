@@ -71,7 +71,9 @@ def handle_error(response: zapros.Response) -> Never:
 
 def handle_response(response: zapros.Response) -> capo_api_gateway.types.stage.Stage:
     out: capo_api_gateway.types.stage.Stage = (
-        capo_api_gateway.types.stage.deserialize_json(json.loads(response.read()))
+        capo_api_gateway.types.stage.deserialize_json(
+            json.loads(response.read() or b"{}")
+        )
     )
     return out
 
@@ -81,7 +83,7 @@ async def async_handle_response(
 ) -> capo_api_gateway.types.stage.Stage:
     out: capo_api_gateway.types.stage.Stage = (
         capo_api_gateway.types.stage.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

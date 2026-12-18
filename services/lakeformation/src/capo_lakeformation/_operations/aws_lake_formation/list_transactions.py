@@ -52,7 +52,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_lakeformation.types.list_transactions_response.ListTransactionsResponse:
     out: capo_lakeformation.types.list_transactions_response.ListTransactionsResponse = capo_lakeformation.types.list_transactions_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -61,7 +61,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_lakeformation.types.list_transactions_response.ListTransactionsResponse:
     out: capo_lakeformation.types.list_transactions_response.ListTransactionsResponse = capo_lakeformation.types.list_transactions_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

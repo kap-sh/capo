@@ -32,6 +32,14 @@ def serialize_json(value: BatchDescribeDataTableValueRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchDescribeDataTableValueRequest:
     out: BatchDescribeDataTableValueRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("DataTableId") is not None:
+        out["data_table_id"] = data["DataTableId"]
+    else:
+        out["data_table_id"] = ""
     if data.get("Values") is not None:
         import capo_connect.types.data_table_value_identifier_list
 

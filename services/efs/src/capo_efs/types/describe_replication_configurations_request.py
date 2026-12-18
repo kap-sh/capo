@@ -27,4 +27,10 @@ def serialize_json(value: DescribeReplicationConfigurationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeReplicationConfigurationsRequest:
     out: DescribeReplicationConfigurationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FileSystemId") is not None:
+        out["file_system_id"] = data["FileSystemId"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

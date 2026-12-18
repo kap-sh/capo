@@ -59,7 +59,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.update_http_namespace_response.UpdateHttpNamespaceResponse:
     out: capo_servicediscovery.types.update_http_namespace_response.UpdateHttpNamespaceResponse = capo_servicediscovery.types.update_http_namespace_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -68,7 +68,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.update_http_namespace_response.UpdateHttpNamespaceResponse:
     out: capo_servicediscovery.types.update_http_namespace_response.UpdateHttpNamespaceResponse = capo_servicediscovery.types.update_http_namespace_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

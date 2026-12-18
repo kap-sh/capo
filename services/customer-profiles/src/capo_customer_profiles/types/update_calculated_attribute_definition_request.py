@@ -45,6 +45,14 @@ def serialize_json(value: UpdateCalculatedAttributeDefinitionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCalculatedAttributeDefinitionRequest:
     out: UpdateCalculatedAttributeDefinitionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("CalculatedAttributeName") is not None:
+        out["calculated_attribute_name"] = data["CalculatedAttributeName"]
+    else:
+        out["calculated_attribute_name"] = ""
     if data.get("DisplayName") is not None:
         out["display_name"] = data["DisplayName"]
     if data.get("Description") is not None:

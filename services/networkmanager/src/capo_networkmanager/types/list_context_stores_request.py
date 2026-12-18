@@ -29,4 +29,10 @@ def serialize_json(value: ListContextStoresRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListContextStoresRequest:
     out: ListContextStoresRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GlobalNetworkId") is not None:
+        out["global_network_id"] = data["GlobalNetworkId"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

@@ -37,6 +37,11 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> UpdateHostedZoneTierRequest:
     out: UpdateHostedZoneTierRequest = {}  # type: ignore[typeddict-item]
+    child_hosted_zone_id = el.find("HostedZoneId")
+    if child_hosted_zone_id is not None:
+        out["hosted_zone_id"] = str(child_hosted_zone_id.text or "")
+    else:
+        out["hosted_zone_id"] = ""
     child_hosted_zone_tier = el.find("HostedZoneTier")
     if child_hosted_zone_tier is not None:
         import capo_route_53.types.hosted_zone_tier

@@ -36,4 +36,8 @@ def deserialize_json(data: dict) -> PostToConnectionRequest:
         out["data"] = capo_apigatewaymanagementapi.types.data.deserialize_json(
             data["Data"]
         )
+    if data.get("ConnectionId") is not None:
+        out["connection_id"] = data["ConnectionId"]
+    else:
+        out["connection_id"] = ""
     return out

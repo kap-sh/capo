@@ -27,4 +27,12 @@ def serialize_json(value: ListProjectAssetsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListProjectAssetsRequest:
     out: ListProjectAssetsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("projectId") is not None:
+        out["project_id"] = data["projectId"]
+    else:
+        out["project_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

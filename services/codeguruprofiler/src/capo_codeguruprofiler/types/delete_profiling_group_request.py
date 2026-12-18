@@ -23,4 +23,8 @@ def serialize_json(value: DeleteProfilingGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteProfilingGroupRequest:
     out: DeleteProfilingGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profilingGroupName") is not None:
+        out["profiling_group_name"] = data["profilingGroupName"]
+    else:
+        out["profiling_group_name"] = ""
     return out

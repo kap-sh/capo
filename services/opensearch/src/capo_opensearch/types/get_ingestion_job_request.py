@@ -24,4 +24,12 @@ def serialize_json(value: GetIngestionJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetIngestionJobRequest:
     out: GetIngestionJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("IngestionJobId") is not None:
+        out["ingestion_job_id"] = data["IngestionJobId"]
+    else:
+        out["ingestion_job_id"] = ""
     return out

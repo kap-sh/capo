@@ -46,4 +46,46 @@ def serialize_json(value: ListPipelineExecutionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListPipelineExecutionsRequest:
     out: ListPipelineExecutionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
+    if data.get("pipelineName") is not None:
+        out["pipeline_name"] = data["pipelineName"]
+    else:
+        out["pipeline_name"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("state") is not None:
+        import capo_iotsitewise.types.pipeline_execution_state
+
+        out["state"] = capo_iotsitewise.types.pipeline_execution_state.deserialize_json(
+            data["state"]
+        )
+    if data.get("startTimeAfter") is not None:
+        import capo_iotsitewise.types.timestamp
+
+        out["start_time_after"] = capo_iotsitewise.types.timestamp.deserialize_json(
+            data["startTimeAfter"]
+        )
+    if data.get("startTimeBefore") is not None:
+        import capo_iotsitewise.types.timestamp
+
+        out["start_time_before"] = capo_iotsitewise.types.timestamp.deserialize_json(
+            data["startTimeBefore"]
+        )
+    if data.get("endTimeAfter") is not None:
+        import capo_iotsitewise.types.timestamp
+
+        out["end_time_after"] = capo_iotsitewise.types.timestamp.deserialize_json(
+            data["endTimeAfter"]
+        )
+    if data.get("endTimeBefore") is not None:
+        import capo_iotsitewise.types.timestamp
+
+        out["end_time_before"] = capo_iotsitewise.types.timestamp.deserialize_json(
+            data["endTimeBefore"]
+        )
     return out

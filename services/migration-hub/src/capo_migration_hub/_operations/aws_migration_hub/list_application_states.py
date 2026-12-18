@@ -69,7 +69,7 @@ def handle_response(
     capo_migration_hub.types.list_application_states_result.ListApplicationStatesResult
 ):
     out: capo_migration_hub.types.list_application_states_result.ListApplicationStatesResult = capo_migration_hub.types.list_application_states_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -80,7 +80,7 @@ async def async_handle_response(
     capo_migration_hub.types.list_application_states_result.ListApplicationStatesResult
 ):
     out: capo_migration_hub.types.list_application_states_result.ListApplicationStatesResult = capo_migration_hub.types.list_application_states_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

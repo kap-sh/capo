@@ -38,4 +38,16 @@ def serialize_json(value: ListServicesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListServicesRequest:
     out: ListServicesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("EnvironmentIdentifier") is not None:
+        out["environment_identifier"] = data["EnvironmentIdentifier"]
+    else:
+        out["environment_identifier"] = ""
+    if data.get("ApplicationIdentifier") is not None:
+        out["application_identifier"] = data["ApplicationIdentifier"]
+    else:
+        out["application_identifier"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

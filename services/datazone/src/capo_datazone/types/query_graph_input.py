@@ -46,12 +46,20 @@ def serialize_json(value: QueryGraphInput) -> dict:
 
 def deserialize_json(data: dict) -> QueryGraphInput:
     out: QueryGraphInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("match") is not None:
         import capo_datazone.types.match_clauses
 
         out["match"] = capo_datazone.types.match_clauses.deserialize_json(data["match"])
     else:
         out["match"] = []
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     if data.get("additionalAttributes") is not None:
         import capo_datazone.types.additional_attributes
 

@@ -34,6 +34,10 @@ def serialize_json(value: CreateDataSetImportTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateDataSetImportTaskRequest:
     out: CreateDataSetImportTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("importConfig") is not None:
         import capo_m2.types.data_set_import_config
 

@@ -69,7 +69,7 @@ def handle_response(
     capo_global_accelerator.types.create_accelerator_response.CreateAcceleratorResponse
 ):
     out: capo_global_accelerator.types.create_accelerator_response.CreateAcceleratorResponse = capo_global_accelerator.types.create_accelerator_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -80,7 +80,7 @@ async def async_handle_response(
     capo_global_accelerator.types.create_accelerator_response.CreateAcceleratorResponse
 ):
     out: capo_global_accelerator.types.create_accelerator_response.CreateAcceleratorResponse = capo_global_accelerator.types.create_accelerator_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

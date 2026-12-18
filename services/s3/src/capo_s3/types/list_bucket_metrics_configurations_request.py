@@ -30,4 +30,12 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ListBucketMetricsConfigurationsRequest:
     out: ListBucketMetricsConfigurationsRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
+    child_continuation_token = el.find("ContinuationToken")
+    if child_continuation_token is not None:
+        out["continuation_token"] = str(child_continuation_token.text or "")
     return out

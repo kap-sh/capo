@@ -105,6 +105,10 @@ def deserialize_json(data: dict) -> StartJobRunRequest:
     out: StartJobRunRequest = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
+    if data.get("virtualClusterId") is not None:
+        out["virtual_cluster_id"] = data["virtualClusterId"]
+    else:
+        out["virtual_cluster_id"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     else:

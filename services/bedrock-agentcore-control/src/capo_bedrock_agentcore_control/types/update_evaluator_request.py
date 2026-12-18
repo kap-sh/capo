@@ -70,6 +70,10 @@ def deserialize_json(data: dict) -> UpdateEvaluatorRequest:
     out: UpdateEvaluatorRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("evaluatorId") is not None:
+        out["evaluator_id"] = data["evaluatorId"]
+    else:
+        out["evaluator_id"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("evaluatorConfig") is not None:

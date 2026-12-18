@@ -33,6 +33,14 @@ def serialize_json(value: UpdateKxUserRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateKxUserRequest:
     out: UpdateKxUserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
+    if data.get("userName") is not None:
+        out["user_name"] = data["userName"]
+    else:
+        out["user_name"] = ""
     if data.get("iamRole") is not None:
         out["iam_role"] = data["iamRole"]
     else:

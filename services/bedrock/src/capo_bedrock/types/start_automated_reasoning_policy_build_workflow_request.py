@@ -43,6 +43,25 @@ def serialize_json(value: StartAutomatedReasoningPolicyBuildWorkflowRequest) -> 
 
 def deserialize_json(data: dict) -> StartAutomatedReasoningPolicyBuildWorkflowRequest:
     out: StartAutomatedReasoningPolicyBuildWorkflowRequest = {}  # type: ignore[typeddict-item]
+    if data.get("policyArn") is not None:
+        out["policy_arn"] = data["policyArn"]
+    else:
+        out["policy_arn"] = ""
+    if data.get("buildWorkflowType") is not None:
+        import capo_bedrock.types.automated_reasoning_policy_build_workflow_type
+
+        out["build_workflow_type"] = (
+            capo_bedrock.types.automated_reasoning_policy_build_workflow_type.deserialize_json(
+                data["buildWorkflowType"]
+            )
+        )
+    else:
+        import typing
+
+        out["build_workflow_type"] = typing.cast(
+            "capo_bedrock.types.automated_reasoning_policy_build_workflow_type.AutomatedReasoningPolicyBuildWorkflowType",
+            "",
+        )
     if data.get("sourceContent") is not None:
         import capo_bedrock.types.automated_reasoning_policy_build_workflow_source
 

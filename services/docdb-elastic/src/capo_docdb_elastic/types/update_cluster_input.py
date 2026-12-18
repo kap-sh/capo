@@ -79,6 +79,10 @@ def serialize_json(value: UpdateClusterInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateClusterInput:
     out: UpdateClusterInput = {}  # type: ignore[typeddict-item]
+    if data.get("clusterArn") is not None:
+        out["cluster_arn"] = data["clusterArn"]
+    else:
+        out["cluster_arn"] = ""
     if data.get("authType") is not None:
         out["auth_type"] = data["authType"]
     if data.get("shardCapacity") is not None:

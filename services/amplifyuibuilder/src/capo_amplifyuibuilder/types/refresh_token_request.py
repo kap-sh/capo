@@ -35,6 +35,10 @@ def serialize_json(value: RefreshTokenRequest) -> dict:
 
 def deserialize_json(data: dict) -> RefreshTokenRequest:
     out: RefreshTokenRequest = {}  # type: ignore[typeddict-item]
+    if data.get("provider") is not None:
+        out["provider"] = data["provider"]
+    else:
+        out["provider"] = ""
     if data.get("refreshTokenBody") is not None:
         import capo_amplifyuibuilder.types.refresh_token_request_body
 

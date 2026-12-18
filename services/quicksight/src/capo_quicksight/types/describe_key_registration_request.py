@@ -24,4 +24,10 @@ def serialize_json(value: DescribeKeyRegistrationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeKeyRegistrationRequest:
     out: DescribeKeyRegistrationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("DefaultKeyOnly") is not None:
+        out["default_key_only"] = data["DefaultKeyOnly"]
     return out

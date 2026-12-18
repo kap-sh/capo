@@ -58,6 +58,14 @@ def serialize_json(value: UpdateAppPermissionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAppPermissionsRequest:
     out: UpdateAppPermissionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("AppId") is not None:
+        out["app_id"] = data["AppId"]
+    else:
+        out["app_id"] = ""
     if data.get("GrantPermissions") is not None:
         import capo_quicksight.types.resource_permission_list
 

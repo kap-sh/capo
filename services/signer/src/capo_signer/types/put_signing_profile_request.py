@@ -76,6 +76,10 @@ def serialize_json(value: PutSigningProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutSigningProfileRequest:
     out: PutSigningProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profileName") is not None:
+        out["profile_name"] = data["profileName"]
+    else:
+        out["profile_name"] = ""
     if data.get("signingMaterial") is not None:
         import capo_signer.types.signing_material
 

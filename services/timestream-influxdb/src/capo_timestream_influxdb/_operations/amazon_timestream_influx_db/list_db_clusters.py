@@ -65,7 +65,7 @@ def handle_response(
 ) -> capo_timestream_influxdb.types.list_db_clusters_output.ListDbClustersOutput:
     out: capo_timestream_influxdb.types.list_db_clusters_output.ListDbClustersOutput = (
         capo_timestream_influxdb.types.list_db_clusters_output.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -76,7 +76,7 @@ async def async_handle_response(
 ) -> capo_timestream_influxdb.types.list_db_clusters_output.ListDbClustersOutput:
     out: capo_timestream_influxdb.types.list_db_clusters_output.ListDbClustersOutput = (
         capo_timestream_influxdb.types.list_db_clusters_output.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

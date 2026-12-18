@@ -97,6 +97,10 @@ def deserialize_json(data: dict) -> UpdateConfigurationBundleRequest:
     out: UpdateConfigurationBundleRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("bundleId") is not None:
+        out["bundle_id"] = data["bundleId"]
+    else:
+        out["bundle_id"] = ""
     if data.get("bundleName") is not None:
         out["bundle_name"] = data["bundleName"]
     if data.get("description") is not None:

@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_endusermessaging.types.update_notify_code_configuration_output.UpdateNotifyCodeConfigurationOutput:
     out: capo_endusermessaging.types.update_notify_code_configuration_output.UpdateNotifyCodeConfigurationOutput = capo_endusermessaging.types.update_notify_code_configuration_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -81,7 +81,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_endusermessaging.types.update_notify_code_configuration_output.UpdateNotifyCodeConfigurationOutput:
     out: capo_endusermessaging.types.update_notify_code_configuration_output.UpdateNotifyCodeConfigurationOutput = capo_endusermessaging.types.update_notify_code_configuration_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

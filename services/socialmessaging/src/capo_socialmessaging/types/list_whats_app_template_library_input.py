@@ -44,6 +44,10 @@ def deserialize_json(data: dict) -> ListWhatsAppTemplateLibraryInput:
         out["next_token"] = data["nextToken"]
     if data.get("maxResults") is not None:
         out["max_results"] = data["maxResults"]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("filters") is not None:
         import capo_socialmessaging.types.filter
 

@@ -105,6 +105,10 @@ def serialize_json(value: UpdateDomainConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDomainConfigurationRequest:
     out: UpdateDomainConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainConfigurationName") is not None:
+        out["domain_configuration_name"] = data["domainConfigurationName"]
+    else:
+        out["domain_configuration_name"] = ""
     if data.get("authorizerConfig") is not None:
         import capo_iot.types.authorizer_config
 

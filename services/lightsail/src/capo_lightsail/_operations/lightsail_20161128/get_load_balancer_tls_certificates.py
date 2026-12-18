@@ -76,7 +76,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_lightsail.types.get_load_balancer_tls_certificates_result.GetLoadBalancerTlsCertificatesResult:
     out: capo_lightsail.types.get_load_balancer_tls_certificates_result.GetLoadBalancerTlsCertificatesResult = capo_lightsail.types.get_load_balancer_tls_certificates_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -85,7 +85,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_lightsail.types.get_load_balancer_tls_certificates_result.GetLoadBalancerTlsCertificatesResult:
     out: capo_lightsail.types.get_load_balancer_tls_certificates_result.GetLoadBalancerTlsCertificatesResult = capo_lightsail.types.get_load_balancer_tls_certificates_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -16,4 +16,8 @@ def serialize_json(value: GetShareRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetShareRequest:
     out: GetShareRequest = {}  # type: ignore[typeddict-item]
+    if data.get("shareId") is not None:
+        out["share_id"] = data["shareId"]
+    else:
+        out["share_id"] = ""
     return out

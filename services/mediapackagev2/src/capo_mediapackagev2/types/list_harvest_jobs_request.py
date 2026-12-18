@@ -37,4 +37,22 @@ def serialize_json(value: ListHarvestJobsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListHarvestJobsRequest:
     out: ListHarvestJobsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelGroupName") is not None:
+        out["channel_group_name"] = data["ChannelGroupName"]
+    else:
+        out["channel_group_name"] = ""
+    if data.get("ChannelName") is not None:
+        out["channel_name"] = data["ChannelName"]
+    if data.get("OriginEndpointName") is not None:
+        out["origin_endpoint_name"] = data["OriginEndpointName"]
+    if data.get("Status") is not None:
+        import capo_mediapackagev2.types.harvest_job_status
+
+        out["status"] = capo_mediapackagev2.types.harvest_job_status.deserialize_json(
+            data["Status"]
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

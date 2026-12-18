@@ -38,4 +38,30 @@ def serialize_json(value: ListIndexedRecoveryPointsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListIndexedRecoveryPointsInput:
     out: ListIndexedRecoveryPointsInput = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("SourceResourceArn") is not None:
+        out["source_resource_arn"] = data["SourceResourceArn"]
+    if data.get("CreatedBefore") is not None:
+        import capo_backup.types.timestamp
+
+        out["created_before"] = capo_backup.types.timestamp.deserialize_json(
+            data["CreatedBefore"]
+        )
+    if data.get("CreatedAfter") is not None:
+        import capo_backup.types.timestamp
+
+        out["created_after"] = capo_backup.types.timestamp.deserialize_json(
+            data["CreatedAfter"]
+        )
+    if data.get("ResourceType") is not None:
+        out["resource_type"] = data["ResourceType"]
+    if data.get("IndexStatus") is not None:
+        import capo_backup.types.index_status
+
+        out["index_status"] = capo_backup.types.index_status.deserialize_json(
+            data["IndexStatus"]
+        )
     return out

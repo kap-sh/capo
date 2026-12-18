@@ -23,4 +23,8 @@ def serialize_json(value: GetEnvironmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetEnvironmentRequest:
     out: GetEnvironmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("EnvironmentIdentifier") is not None:
+        out["environment_identifier"] = data["EnvironmentIdentifier"]
+    else:
+        out["environment_identifier"] = ""
     return out

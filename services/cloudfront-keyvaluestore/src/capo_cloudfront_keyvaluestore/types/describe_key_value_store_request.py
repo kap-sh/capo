@@ -21,4 +21,8 @@ def serialize_json(value: DescribeKeyValueStoreRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeKeyValueStoreRequest:
     out: DescribeKeyValueStoreRequest = {}  # type: ignore[typeddict-item]
+    if data.get("KvsARN") is not None:
+        out["kvs_arn"] = data["KvsARN"]
+    else:
+        out["kvs_arn"] = ""
     return out

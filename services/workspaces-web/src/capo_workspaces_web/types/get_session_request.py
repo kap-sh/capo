@@ -24,4 +24,12 @@ def serialize_json(value: GetSessionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSessionRequest:
     out: GetSessionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("portalId") is not None:
+        out["portal_id"] = data["portalId"]
+    else:
+        out["portal_id"] = ""
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
+    else:
+        out["session_id"] = ""
     return out

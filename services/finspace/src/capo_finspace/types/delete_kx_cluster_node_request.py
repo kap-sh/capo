@@ -27,4 +27,16 @@ def serialize_json(value: DeleteKxClusterNodeRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteKxClusterNodeRequest:
     out: DeleteKxClusterNodeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
+    if data.get("clusterName") is not None:
+        out["cluster_name"] = data["clusterName"]
+    else:
+        out["cluster_name"] = ""
+    if data.get("nodeId") is not None:
+        out["node_id"] = data["nodeId"]
+    else:
+        out["node_id"] = ""
     return out

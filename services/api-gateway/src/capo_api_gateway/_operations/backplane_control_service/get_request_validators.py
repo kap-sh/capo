@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_api_gateway.types.request_validators.RequestValidators:
     out: capo_api_gateway.types.request_validators.RequestValidators = (
         capo_api_gateway.types.request_validators.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_api_gateway.types.request_validators.RequestValidators:
     out: capo_api_gateway.types.request_validators.RequestValidators = (
         capo_api_gateway.types.request_validators.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

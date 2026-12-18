@@ -27,4 +27,14 @@ def serialize_json(value: DescribeTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeTaskRequest:
     out: DescribeTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
+    if data.get("taskName") is not None:
+        out["task_name"] = data["taskName"]
+    else:
+        out["task_name"] = ""
+    if data.get("taskVersion") is not None:
+        out["task_version"] = data["taskVersion"]
     return out

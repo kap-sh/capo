@@ -64,7 +64,7 @@ def handle_response(
 ) -> capo_devops_guru.types.describe_anomaly_response.DescribeAnomalyResponse:
     out: capo_devops_guru.types.describe_anomaly_response.DescribeAnomalyResponse = (
         capo_devops_guru.types.describe_anomaly_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -75,7 +75,7 @@ async def async_handle_response(
 ) -> capo_devops_guru.types.describe_anomaly_response.DescribeAnomalyResponse:
     out: capo_devops_guru.types.describe_anomaly_response.DescribeAnomalyResponse = (
         capo_devops_guru.types.describe_anomaly_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -27,4 +27,14 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> DeactivateKeySigningKeyRequest:
     out: DeactivateKeySigningKeyRequest = {}  # type: ignore[typeddict-item]
+    child_hosted_zone_id = el.find("HostedZoneId")
+    if child_hosted_zone_id is not None:
+        out["hosted_zone_id"] = str(child_hosted_zone_id.text or "")
+    else:
+        out["hosted_zone_id"] = ""
+    child_name = el.find("Name")
+    if child_name is not None:
+        out["name"] = str(child_name.text or "")
+    else:
+        out["name"] = ""
     return out

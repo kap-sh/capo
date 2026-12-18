@@ -26,4 +26,22 @@ def serialize_json(value: SyncResourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> SyncResourceRequest:
     out: SyncResourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("resourceType") is not None:
+        import capo_service_catalog_appregistry.types.resource_type
+
+        out["resource_type"] = (
+            capo_service_catalog_appregistry.types.resource_type.deserialize_json(
+                data["resourceType"]
+            )
+        )
+    else:
+        import typing
+
+        out["resource_type"] = typing.cast(
+            "capo_service_catalog_appregistry.types.resource_type.ResourceType", ""
+        )
+    if data.get("resource") is not None:
+        out["resource"] = data["resource"]
+    else:
+        out["resource"] = ""
     return out

@@ -32,4 +32,18 @@ def serialize_json(value: GetQueryResultsInput) -> dict:
 
 def deserialize_json(data: dict) -> GetQueryResultsInput:
     out: GetQueryResultsInput = {}  # type: ignore[typeddict-item]
+    if data.get("QueryExecutionId") is not None:
+        out["query_execution_id"] = data["QueryExecutionId"]
+    else:
+        out["query_execution_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("QueryResultType") is not None:
+        import capo_athena.types.query_result_type
+
+        out["query_result_type"] = capo_athena.types.query_result_type.deserialize_json(
+            data["QueryResultType"]
+        )
     return out

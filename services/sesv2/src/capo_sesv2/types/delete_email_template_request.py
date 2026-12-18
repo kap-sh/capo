@@ -21,4 +21,8 @@ def serialize_json(value: DeleteEmailTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteEmailTemplateRequest:
     out: DeleteEmailTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TemplateName") is not None:
+        out["template_name"] = data["TemplateName"]
+    else:
+        out["template_name"] = ""
     return out

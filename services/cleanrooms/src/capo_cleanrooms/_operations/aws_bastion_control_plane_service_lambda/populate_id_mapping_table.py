@@ -74,7 +74,7 @@ def handle_response(
     capo_cleanrooms.types.populate_id_mapping_table_output.PopulateIdMappingTableOutput
 ):
     out: capo_cleanrooms.types.populate_id_mapping_table_output.PopulateIdMappingTableOutput = capo_cleanrooms.types.populate_id_mapping_table_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -85,7 +85,7 @@ async def async_handle_response(
     capo_cleanrooms.types.populate_id_mapping_table_output.PopulateIdMappingTableOutput
 ):
     out: capo_cleanrooms.types.populate_id_mapping_table_output.PopulateIdMappingTableOutput = capo_cleanrooms.types.populate_id_mapping_table_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

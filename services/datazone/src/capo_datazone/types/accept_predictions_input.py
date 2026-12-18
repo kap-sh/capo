@@ -50,6 +50,16 @@ def serialize_json(value: AcceptPredictionsInput) -> dict:
 
 def deserialize_json(data: dict) -> AcceptPredictionsInput:
     out: AcceptPredictionsInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("revision") is not None:
+        out["revision"] = data["revision"]
     if data.get("acceptRule") is not None:
         import capo_datazone.types.accept_rule
 

@@ -74,7 +74,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mediapackage_vod.types.describe_packaging_configuration_response.DescribePackagingConfigurationResponse:
     out: capo_mediapackage_vod.types.describe_packaging_configuration_response.DescribePackagingConfigurationResponse = capo_mediapackage_vod.types.describe_packaging_configuration_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -83,7 +83,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mediapackage_vod.types.describe_packaging_configuration_response.DescribePackagingConfigurationResponse:
     out: capo_mediapackage_vod.types.describe_packaging_configuration_response.DescribePackagingConfigurationResponse = capo_mediapackage_vod.types.describe_packaging_configuration_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

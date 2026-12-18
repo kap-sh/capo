@@ -25,4 +25,12 @@ def serialize_json(value: DescribeChannelMembershipForAppInstanceUserRequest) ->
 
 def deserialize_json(data: dict) -> DescribeChannelMembershipForAppInstanceUserRequest:
     out: DescribeChannelMembershipForAppInstanceUserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelArn") is not None:
+        out["channel_arn"] = data["ChannelArn"]
+    else:
+        out["channel_arn"] = ""
+    if data.get("AppInstanceUserArn") is not None:
+        out["app_instance_user_arn"] = data["AppInstanceUserArn"]
+    else:
+        out["app_instance_user_arn"] = ""
     return out

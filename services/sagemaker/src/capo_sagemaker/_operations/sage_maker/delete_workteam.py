@@ -41,7 +41,7 @@ def handle_response(
 ) -> capo_sagemaker.types.delete_workteam_response.DeleteWorkteamResponse:
     out: capo_sagemaker.types.delete_workteam_response.DeleteWorkteamResponse = (
         capo_sagemaker.types.delete_workteam_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -52,7 +52,7 @@ async def async_handle_response(
 ) -> capo_sagemaker.types.delete_workteam_response.DeleteWorkteamResponse:
     out: capo_sagemaker.types.delete_workteam_response.DeleteWorkteamResponse = (
         capo_sagemaker.types.delete_workteam_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

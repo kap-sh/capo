@@ -30,6 +30,10 @@ def serialize_json(value: AssociateAnalyticsDataSetRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateAnalyticsDataSetRequest:
     out: AssociateAnalyticsDataSetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("DataSetId") is not None:
         out["data_set_id"] = data["DataSetId"]
     else:

@@ -64,7 +64,7 @@ def handle_response(
 ) -> capo_auditmanager.types.create_control_response.CreateControlResponse:
     out: capo_auditmanager.types.create_control_response.CreateControlResponse = (
         capo_auditmanager.types.create_control_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -75,7 +75,7 @@ async def async_handle_response(
 ) -> capo_auditmanager.types.create_control_response.CreateControlResponse:
     out: capo_auditmanager.types.create_control_response.CreateControlResponse = (
         capo_auditmanager.types.create_control_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

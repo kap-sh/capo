@@ -21,4 +21,8 @@ def serialize_json(value: GetSigningPlatformRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSigningPlatformRequest:
     out: GetSigningPlatformRequest = {}  # type: ignore[typeddict-item]
+    if data.get("platformId") is not None:
+        out["platform_id"] = data["platformId"]
+    else:
+        out["platform_id"] = ""
     return out

@@ -79,7 +79,7 @@ def handle_response(
     capo_chime_sdk_voice.types.create_proxy_session_response.CreateProxySessionResponse
 ):
     out: capo_chime_sdk_voice.types.create_proxy_session_response.CreateProxySessionResponse = capo_chime_sdk_voice.types.create_proxy_session_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -90,7 +90,7 @@ async def async_handle_response(
     capo_chime_sdk_voice.types.create_proxy_session_response.CreateProxySessionResponse
 ):
     out: capo_chime_sdk_voice.types.create_proxy_session_response.CreateProxySessionResponse = capo_chime_sdk_voice.types.create_proxy_session_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

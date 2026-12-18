@@ -41,6 +41,10 @@ def serialize_json(value: PutEmailIdentityMailFromAttributesRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutEmailIdentityMailFromAttributesRequest:
     out: PutEmailIdentityMailFromAttributesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("EmailIdentity") is not None:
+        out["email_identity"] = data["EmailIdentity"]
+    else:
+        out["email_identity"] = ""
     if data.get("MailFromDomain") is not None:
         out["mail_from_domain"] = data["MailFromDomain"]
     if data.get("BehaviorOnMxFailure") is not None:

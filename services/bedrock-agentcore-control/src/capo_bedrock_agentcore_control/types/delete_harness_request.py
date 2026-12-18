@@ -28,4 +28,12 @@ def serialize_json(value: DeleteHarnessRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteHarnessRequest:
     out: DeleteHarnessRequest = {}  # type: ignore[typeddict-item]
+    if data.get("harnessId") is not None:
+        out["harness_id"] = data["harnessId"]
+    else:
+        out["harness_id"] = ""
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
+    if data.get("deleteManagedMemory") is not None:
+        out["delete_managed_memory"] = data["deleteManagedMemory"]
     return out

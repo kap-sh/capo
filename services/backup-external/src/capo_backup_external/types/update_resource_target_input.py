@@ -52,6 +52,10 @@ def serialize_json(value: UpdateResourceTargetInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateResourceTargetInput:
     out: UpdateResourceTargetInput = {}  # type: ignore[typeddict-item]
+    if data.get("Arn") is not None:
+        out["arn"] = data["Arn"]
+    else:
+        out["arn"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("TargetConfiguration") is not None:

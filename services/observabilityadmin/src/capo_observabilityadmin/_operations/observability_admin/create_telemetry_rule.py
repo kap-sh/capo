@@ -72,7 +72,7 @@ def handle_response(
     capo_observabilityadmin.types.create_telemetry_rule_output.CreateTelemetryRuleOutput
 ):
     out: capo_observabilityadmin.types.create_telemetry_rule_output.CreateTelemetryRuleOutput = capo_observabilityadmin.types.create_telemetry_rule_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -83,7 +83,7 @@ async def async_handle_response(
     capo_observabilityadmin.types.create_telemetry_rule_output.CreateTelemetryRuleOutput
 ):
     out: capo_observabilityadmin.types.create_telemetry_rule_output.CreateTelemetryRuleOutput = capo_observabilityadmin.types.create_telemetry_rule_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

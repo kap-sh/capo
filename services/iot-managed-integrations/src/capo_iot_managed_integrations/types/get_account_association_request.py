@@ -21,4 +21,8 @@ def serialize_json(value: GetAccountAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAccountAssociationRequest:
     out: GetAccountAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountAssociationId") is not None:
+        out["account_association_id"] = data["AccountAssociationId"]
+    else:
+        out["account_association_id"] = ""
     return out

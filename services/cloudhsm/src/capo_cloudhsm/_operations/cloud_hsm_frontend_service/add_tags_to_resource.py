@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_cloudhsm.types.add_tags_to_resource_response.AddTagsToResourceResponse:
     out: capo_cloudhsm.types.add_tags_to_resource_response.AddTagsToResourceResponse = (
         capo_cloudhsm.types.add_tags_to_resource_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_cloudhsm.types.add_tags_to_resource_response.AddTagsToResourceResponse:
     out: capo_cloudhsm.types.add_tags_to_resource_response.AddTagsToResourceResponse = (
         capo_cloudhsm.types.add_tags_to_resource_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

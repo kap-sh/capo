@@ -61,6 +61,14 @@ def serialize_json(value: UpdateExperimentDefinitionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateExperimentDefinitionRequest:
     out: UpdateExperimentDefinitionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationIdentifier") is not None:
+        out["application_identifier"] = data["ApplicationIdentifier"]
+    else:
+        out["application_identifier"] = ""
+    if data.get("ExperimentDefinitionIdentifier") is not None:
+        out["experiment_definition_identifier"] = data["ExperimentDefinitionIdentifier"]
+    else:
+        out["experiment_definition_identifier"] = ""
     if data.get("Treatments") is not None:
         import capo_appconfig.types.treatment_input_list
 

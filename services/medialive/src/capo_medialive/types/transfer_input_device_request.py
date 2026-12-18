@@ -33,6 +33,10 @@ def serialize_json(value: TransferInputDeviceRequest) -> dict:
 
 def deserialize_json(data: dict) -> TransferInputDeviceRequest:
     out: TransferInputDeviceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InputDeviceId") is not None:
+        out["input_device_id"] = data["InputDeviceId"]
+    else:
+        out["input_device_id"] = ""
     if data.get("targetCustomerId") is not None:
         out["target_customer_id"] = data["targetCustomerId"]
     if data.get("targetRegion") is not None:

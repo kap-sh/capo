@@ -26,4 +26,12 @@ def serialize_json(value: ListVodSourcesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListVodSourcesRequest:
     out: ListVodSourcesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("SourceLocationName") is not None:
+        out["source_location_name"] = data["SourceLocationName"]
+    else:
+        out["source_location_name"] = ""
     return out

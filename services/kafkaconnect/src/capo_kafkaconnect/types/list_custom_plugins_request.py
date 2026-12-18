@@ -26,4 +26,10 @@ def serialize_json(value: ListCustomPluginsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListCustomPluginsRequest:
     out: ListCustomPluginsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("namePrefix") is not None:
+        out["name_prefix"] = data["namePrefix"]
     return out

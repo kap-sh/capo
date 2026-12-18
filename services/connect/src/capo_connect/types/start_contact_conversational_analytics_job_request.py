@@ -51,6 +51,14 @@ def serialize_json(value: StartContactConversationalAnalyticsJobRequest) -> dict
 
 def deserialize_json(data: dict) -> StartContactConversationalAnalyticsJobRequest:
     out: StartContactConversationalAnalyticsJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("ContactId") is not None:
+        out["contact_id"] = data["ContactId"]
+    else:
+        out["contact_id"] = ""
     if data.get("AnalyticsModes") is not None:
         import capo_connect.types.analytics_modes
 

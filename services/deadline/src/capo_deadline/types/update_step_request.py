@@ -45,6 +45,22 @@ def serialize_json(value: UpdateStepRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateStepRequest:
     out: UpdateStepRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("queueId") is not None:
+        out["queue_id"] = data["queueId"]
+    else:
+        out["queue_id"] = ""
+    if data.get("jobId") is not None:
+        out["job_id"] = data["jobId"]
+    else:
+        out["job_id"] = ""
+    if data.get("stepId") is not None:
+        out["step_id"] = data["stepId"]
+    else:
+        out["step_id"] = ""
     if data.get("targetTaskRunStatus") is not None:
         import capo_deadline.types.step_target_task_run_status
 

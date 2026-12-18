@@ -97,6 +97,50 @@ def serialize_xml(value: HeadObjectRequest, parent: Element, tag: str) -> None:
 
 def deserialize_xml(el: Element) -> HeadObjectRequest:
     out: HeadObjectRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
+    child_key = el.find("Key")
+    if child_key is not None:
+        out["key"] = str(child_key.text or "")
+    else:
+        out["key"] = ""
+    child_response_cache_control = el.find("ResponseCacheControl")
+    if child_response_cache_control is not None:
+        out["response_cache_control"] = str(child_response_cache_control.text or "")
+    child_response_content_disposition = el.find("ResponseContentDisposition")
+    if child_response_content_disposition is not None:
+        out["response_content_disposition"] = str(
+            child_response_content_disposition.text or ""
+        )
+    child_response_content_encoding = el.find("ResponseContentEncoding")
+    if child_response_content_encoding is not None:
+        out["response_content_encoding"] = str(
+            child_response_content_encoding.text or ""
+        )
+    child_response_content_language = el.find("ResponseContentLanguage")
+    if child_response_content_language is not None:
+        out["response_content_language"] = str(
+            child_response_content_language.text or ""
+        )
+    child_response_content_type = el.find("ResponseContentType")
+    if child_response_content_type is not None:
+        out["response_content_type"] = str(child_response_content_type.text or "")
+    child_response_expires = el.find("ResponseExpires")
+    if child_response_expires is not None:
+        import capo_s3.types.response_expires
+
+        out["response_expires"] = capo_s3.types.response_expires.deserialize_xml(
+            child_response_expires
+        )
+    child_version_id = el.find("VersionId")
+    if child_version_id is not None:
+        out["version_id"] = str(child_version_id.text or "")
+    child_part_number = el.find("PartNumber")
+    if child_part_number is not None:
+        out["part_number"] = int(child_part_number.text or "")
     return out
 
 

@@ -61,6 +61,11 @@ def serialize_xml(value: CreateBucketRequest, parent: Element, tag: str) -> None
 
 def deserialize_xml(el: Element) -> CreateBucketRequest:
     out: CreateBucketRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     child_create_bucket_configuration = el.find("CreateBucketConfiguration")
     if child_create_bucket_configuration is not None:
         import capo_s3.types.create_bucket_configuration

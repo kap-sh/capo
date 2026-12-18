@@ -43,6 +43,24 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ChangeTagsForResourceRequest:
     out: ChangeTagsForResourceRequest = {}  # type: ignore[typeddict-item]
+    child_resource_type = el.find("ResourceType")
+    if child_resource_type is not None:
+        import capo_route_53.types.tag_resource_type
+
+        out["resource_type"] = capo_route_53.types.tag_resource_type.deserialize_xml(
+            child_resource_type
+        )
+    else:
+        import typing
+
+        out["resource_type"] = typing.cast(
+            "capo_route_53.types.tag_resource_type.TagResourceType", ""
+        )
+    child_resource_id = el.find("ResourceId")
+    if child_resource_id is not None:
+        out["resource_id"] = str(child_resource_id.text or "")
+    else:
+        out["resource_id"] = ""
     child_add_tags = el.find("AddTags")
     if child_add_tags is not None:
         import capo_route_53.types.tag_list

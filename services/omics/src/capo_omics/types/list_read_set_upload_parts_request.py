@@ -46,10 +46,22 @@ def serialize_json(value: ListReadSetUploadPartsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListReadSetUploadPartsRequest:
     out: ListReadSetUploadPartsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("sequenceStoreId") is not None:
+        out["sequence_store_id"] = data["sequenceStoreId"]
+    else:
+        out["sequence_store_id"] = ""
+    if data.get("uploadId") is not None:
+        out["upload_id"] = data["uploadId"]
+    else:
+        out["upload_id"] = ""
     if data.get("partSource") is not None:
         out["part_source"] = data["partSource"]
     else:
         out["part_source"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     if data.get("filter") is not None:
         import capo_omics.types.read_set_upload_part_list_filter
 

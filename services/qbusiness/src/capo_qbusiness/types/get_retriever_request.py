@@ -24,4 +24,12 @@ def serialize_json(value: GetRetrieverRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRetrieverRequest:
     out: GetRetrieverRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("retrieverId") is not None:
+        out["retriever_id"] = data["retrieverId"]
+    else:
+        out["retriever_id"] = ""
     return out

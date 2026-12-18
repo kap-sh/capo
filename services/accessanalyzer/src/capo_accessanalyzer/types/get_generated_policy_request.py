@@ -25,4 +25,12 @@ def serialize_json(value: GetGeneratedPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetGeneratedPolicyRequest:
     out: GetGeneratedPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("jobId") is not None:
+        out["job_id"] = data["jobId"]
+    else:
+        out["job_id"] = ""
+    if data.get("includeResourcePlaceholders") is not None:
+        out["include_resource_placeholders"] = data["includeResourcePlaceholders"]
+    if data.get("includeServiceLevelTemplate") is not None:
+        out["include_service_level_template"] = data["includeServiceLevelTemplate"]
     return out

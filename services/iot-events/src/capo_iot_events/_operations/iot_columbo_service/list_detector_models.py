@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iot_events.types.list_detector_models_response.ListDetectorModelsResponse:
     out: capo_iot_events.types.list_detector_models_response.ListDetectorModelsResponse = capo_iot_events.types.list_detector_models_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot_events.types.list_detector_models_response.ListDetectorModelsResponse:
     out: capo_iot_events.types.list_detector_models_response.ListDetectorModelsResponse = capo_iot_events.types.list_detector_models_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

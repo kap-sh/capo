@@ -30,4 +30,8 @@ def deserialize_json(data: dict) -> PutPortalProductSharingPolicyRequest:
     out: PutPortalProductSharingPolicyRequest = {}  # type: ignore[typeddict-item]
     if data.get("policyDocument") is not None:
         out["policy_document"] = data["policyDocument"]
+    if data.get("PortalProductId") is not None:
+        out["portal_product_id"] = data["PortalProductId"]
+    else:
+        out["portal_product_id"] = ""
     return out

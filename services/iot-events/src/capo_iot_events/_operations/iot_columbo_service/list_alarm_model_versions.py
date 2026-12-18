@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iot_events.types.list_alarm_model_versions_response.ListAlarmModelVersionsResponse:
     out: capo_iot_events.types.list_alarm_model_versions_response.ListAlarmModelVersionsResponse = capo_iot_events.types.list_alarm_model_versions_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot_events.types.list_alarm_model_versions_response.ListAlarmModelVersionsResponse:
     out: capo_iot_events.types.list_alarm_model_versions_response.ListAlarmModelVersionsResponse = capo_iot_events.types.list_alarm_model_versions_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

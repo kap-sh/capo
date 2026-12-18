@@ -25,4 +25,16 @@ def serialize_json(value: DeleteArchiveInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteArchiveInput:
     out: DeleteArchiveInput = {}  # type: ignore[typeddict-item]
+    if data.get("accountId") is not None:
+        out["account_id"] = data["accountId"]
+    else:
+        out["account_id"] = ""
+    if data.get("vaultName") is not None:
+        out["vault_name"] = data["vaultName"]
+    else:
+        out["vault_name"] = ""
+    if data.get("archiveId") is not None:
+        out["archive_id"] = data["archiveId"]
+    else:
+        out["archive_id"] = ""
     return out

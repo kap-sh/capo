@@ -36,7 +36,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_securityagent.types.list_code_review_jobs_for_code_review_output.ListCodeReviewJobsForCodeReviewOutput:
     out: capo_securityagent.types.list_code_review_jobs_for_code_review_output.ListCodeReviewJobsForCodeReviewOutput = capo_securityagent.types.list_code_review_jobs_for_code_review_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -45,7 +45,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_securityagent.types.list_code_review_jobs_for_code_review_output.ListCodeReviewJobsForCodeReviewOutput:
     out: capo_securityagent.types.list_code_review_jobs_for_code_review_output.ListCodeReviewJobsForCodeReviewOutput = capo_securityagent.types.list_code_review_jobs_for_code_review_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

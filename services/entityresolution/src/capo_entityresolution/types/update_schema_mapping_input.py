@@ -38,6 +38,10 @@ def serialize_json(value: UpdateSchemaMappingInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSchemaMappingInput:
     out: UpdateSchemaMappingInput = {}  # type: ignore[typeddict-item]
+    if data.get("schemaName") is not None:
+        out["schema_name"] = data["schemaName"]
+    else:
+        out["schema_name"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("mappedInputFields") is not None:

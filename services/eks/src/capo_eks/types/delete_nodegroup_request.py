@@ -23,4 +23,12 @@ def serialize_json(value: DeleteNodegroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteNodegroupRequest:
     out: DeleteNodegroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clusterName") is not None:
+        out["cluster_name"] = data["clusterName"]
+    else:
+        out["cluster_name"] = ""
+    if data.get("nodegroupName") is not None:
+        out["nodegroup_name"] = data["nodegroupName"]
+    else:
+        out["nodegroup_name"] = ""
     return out

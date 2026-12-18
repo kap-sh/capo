@@ -28,4 +28,20 @@ def serialize_json(value: GetEvidenceRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetEvidenceRequest:
     out: GetEvidenceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assessmentId") is not None:
+        out["assessment_id"] = data["assessmentId"]
+    else:
+        out["assessment_id"] = ""
+    if data.get("controlSetId") is not None:
+        out["control_set_id"] = data["controlSetId"]
+    else:
+        out["control_set_id"] = ""
+    if data.get("evidenceFolderId") is not None:
+        out["evidence_folder_id"] = data["evidenceFolderId"]
+    else:
+        out["evidence_folder_id"] = ""
+    if data.get("evidenceId") is not None:
+        out["evidence_id"] = data["evidenceId"]
+    else:
+        out["evidence_id"] = ""
     return out

@@ -31,4 +31,16 @@ def serialize_json(value: ListTableBucketsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTableBucketsRequest:
     out: ListTableBucketsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("prefix") is not None:
+        out["prefix"] = data["prefix"]
+    if data.get("continuationToken") is not None:
+        out["continuation_token"] = data["continuationToken"]
+    if data.get("maxBuckets") is not None:
+        out["max_buckets"] = data["maxBuckets"]
+    if data.get("type") is not None:
+        import capo_s3tables.types.table_bucket_type
+
+        out["type"] = capo_s3tables.types.table_bucket_type.deserialize_json(
+            data["type"]
+        )
     return out

@@ -29,4 +29,12 @@ def serialize_json(value: DescribeReservedElasticsearchInstancesRequest) -> dict
 
 def deserialize_json(data: dict) -> DescribeReservedElasticsearchInstancesRequest:
     out: DescribeReservedElasticsearchInstancesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ReservedElasticsearchInstanceId") is not None:
+        out["reserved_elasticsearch_instance_id"] = data[
+            "ReservedElasticsearchInstanceId"
+        ]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

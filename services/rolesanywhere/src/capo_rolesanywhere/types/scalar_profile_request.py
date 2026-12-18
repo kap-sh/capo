@@ -21,4 +21,8 @@ def serialize_json(value: ScalarProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> ScalarProfileRequest:
     out: ScalarProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profileId") is not None:
+        out["profile_id"] = data["profileId"]
+    else:
+        out["profile_id"] = ""
     return out

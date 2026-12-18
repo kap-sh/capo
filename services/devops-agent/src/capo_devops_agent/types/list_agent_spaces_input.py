@@ -26,4 +26,14 @@ def serialize_json(value: ListAgentSpacesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListAgentSpacesInput:
     out: ListAgentSpacesInput = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("includedData") is not None:
+        import capo_devops_agent.types.included_data
+
+        out["included_data"] = capo_devops_agent.types.included_data.deserialize_json(
+            data["includedData"]
+        )
     return out

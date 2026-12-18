@@ -38,4 +38,22 @@ def serialize_json(value: ListTimeSeriesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTimeSeriesRequest:
     out: ListTimeSeriesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("assetId") is not None:
+        out["asset_id"] = data["assetId"]
+    if data.get("aliasPrefix") is not None:
+        out["alias_prefix"] = data["aliasPrefix"]
+    if data.get("timeSeriesType") is not None:
+        import capo_iotsitewise.types.list_time_series_type
+
+        out["time_series_type"] = (
+            capo_iotsitewise.types.list_time_series_type.deserialize_json(
+                data["timeSeriesType"]
+            )
+        )
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
     return out

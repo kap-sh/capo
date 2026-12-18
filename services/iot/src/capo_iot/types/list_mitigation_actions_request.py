@@ -29,4 +29,14 @@ def serialize_json(value: ListMitigationActionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListMitigationActionsRequest:
     out: ListMitigationActionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("actionType") is not None:
+        import capo_iot.types.mitigation_action_type
+
+        out["action_type"] = capo_iot.types.mitigation_action_type.deserialize_json(
+            data["actionType"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

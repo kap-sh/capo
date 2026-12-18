@@ -40,4 +40,29 @@ def deserialize_json(
     data: dict,
 ) -> GetAutomatedReasoningPolicyBuildWorkflowResultAssetsRequest:
     out: GetAutomatedReasoningPolicyBuildWorkflowResultAssetsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("policyArn") is not None:
+        out["policy_arn"] = data["policyArn"]
+    else:
+        out["policy_arn"] = ""
+    if data.get("buildWorkflowId") is not None:
+        out["build_workflow_id"] = data["buildWorkflowId"]
+    else:
+        out["build_workflow_id"] = ""
+    if data.get("assetType") is not None:
+        import capo_bedrock.types.automated_reasoning_policy_build_result_asset_type
+
+        out["asset_type"] = (
+            capo_bedrock.types.automated_reasoning_policy_build_result_asset_type.deserialize_json(
+                data["assetType"]
+            )
+        )
+    else:
+        import typing
+
+        out["asset_type"] = typing.cast(
+            "capo_bedrock.types.automated_reasoning_policy_build_result_asset_type.AutomatedReasoningPolicyBuildResultAssetType",
+            "",
+        )
+    if data.get("assetId") is not None:
+        out["asset_id"] = data["assetId"]
     return out

@@ -32,4 +32,16 @@ def serialize_json(value: ListPluginActionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListPluginActionsRequest:
     out: ListPluginActionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("pluginId") is not None:
+        out["plugin_id"] = data["pluginId"]
+    else:
+        out["plugin_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

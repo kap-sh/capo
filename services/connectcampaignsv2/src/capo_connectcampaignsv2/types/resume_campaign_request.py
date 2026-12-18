@@ -20,4 +20,8 @@ def serialize_json(value: ResumeCampaignRequest) -> dict:
 
 def deserialize_json(data: dict) -> ResumeCampaignRequest:
     out: ResumeCampaignRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     return out

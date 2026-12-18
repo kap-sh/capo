@@ -30,4 +30,16 @@ def serialize_json(value: ListThemesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListThemesRequest:
     out: ListThemesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("Type") is not None:
+        import capo_quicksight.types.theme_type
+
+        out["type"] = capo_quicksight.types.theme_type.deserialize_json(data["Type"])
     return out

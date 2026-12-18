@@ -38,6 +38,18 @@ def serialize_json(value: UpdateMethodRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateMethodRequest:
     out: UpdateMethodRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
+    if data.get("resourceId") is not None:
+        out["resource_id"] = data["resourceId"]
+    else:
+        out["resource_id"] = ""
+    if data.get("httpMethod") is not None:
+        out["http_method"] = data["httpMethod"]
+    else:
+        out["http_method"] = ""
     if data.get("patchOperations") is not None:
         import capo_api_gateway.types.list_of_patch_operation
 

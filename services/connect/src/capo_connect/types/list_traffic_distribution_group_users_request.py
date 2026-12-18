@@ -27,4 +27,12 @@ def serialize_json(value: ListTrafficDistributionGroupUsersRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTrafficDistributionGroupUsersRequest:
     out: ListTrafficDistributionGroupUsersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TrafficDistributionGroupId") is not None:
+        out["traffic_distribution_group_id"] = data["TrafficDistributionGroupId"]
+    else:
+        out["traffic_distribution_group_id"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

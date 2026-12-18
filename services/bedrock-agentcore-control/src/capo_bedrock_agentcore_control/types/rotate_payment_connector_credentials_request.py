@@ -45,6 +45,14 @@ def serialize_json(value: RotatePaymentConnectorCredentialsRequest) -> dict:
 
 def deserialize_json(data: dict) -> RotatePaymentConnectorCredentialsRequest:
     out: RotatePaymentConnectorCredentialsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("paymentManagerId") is not None:
+        out["payment_manager_id"] = data["paymentManagerId"]
+    else:
+        out["payment_manager_id"] = ""
+    if data.get("paymentConnectorId") is not None:
+        out["payment_connector_id"] = data["paymentConnectorId"]
+    else:
+        out["payment_connector_id"] = ""
     if data.get("credentialsToRotate") is not None:
         import capo_bedrock_agentcore_control.types.credential_rotation_config
 

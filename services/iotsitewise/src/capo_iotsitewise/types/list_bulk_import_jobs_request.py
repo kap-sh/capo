@@ -32,4 +32,18 @@ def serialize_json(value: ListBulkImportJobsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListBulkImportJobsRequest:
     out: ListBulkImportJobsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("filter") is not None:
+        import capo_iotsitewise.types.list_bulk_import_jobs_filter
+
+        out["filter"] = (
+            capo_iotsitewise.types.list_bulk_import_jobs_filter.deserialize_json(
+                data["filter"]
+            )
+        )
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
     return out

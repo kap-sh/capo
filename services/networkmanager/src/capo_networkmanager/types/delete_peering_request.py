@@ -21,4 +21,8 @@ def serialize_json(value: DeletePeeringRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeletePeeringRequest:
     out: DeletePeeringRequest = {}  # type: ignore[typeddict-item]
+    if data.get("PeeringId") is not None:
+        out["peering_id"] = data["PeeringId"]
+    else:
+        out["peering_id"] = ""
     return out

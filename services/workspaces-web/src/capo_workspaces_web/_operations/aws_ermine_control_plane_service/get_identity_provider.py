@@ -64,7 +64,7 @@ def handle_response(
     capo_workspaces_web.types.get_identity_provider_response.GetIdentityProviderResponse
 ):
     out: capo_workspaces_web.types.get_identity_provider_response.GetIdentityProviderResponse = capo_workspaces_web.types.get_identity_provider_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     capo_workspaces_web.types.get_identity_provider_response.GetIdentityProviderResponse
 ):
     out: capo_workspaces_web.types.get_identity_provider_response.GetIdentityProviderResponse = capo_workspaces_web.types.get_identity_provider_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

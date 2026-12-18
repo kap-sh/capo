@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_braket.types.search_quantum_tasks_response.SearchQuantumTasksResponse:
     out: capo_braket.types.search_quantum_tasks_response.SearchQuantumTasksResponse = (
         capo_braket.types.search_quantum_tasks_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_braket.types.search_quantum_tasks_response.SearchQuantumTasksResponse:
     out: capo_braket.types.search_quantum_tasks_response.SearchQuantumTasksResponse = (
         capo_braket.types.search_quantum_tasks_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

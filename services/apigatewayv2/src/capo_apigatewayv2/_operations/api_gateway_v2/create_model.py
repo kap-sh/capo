@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_apigatewayv2.types.create_model_response.CreateModelResponse:
     out: capo_apigatewayv2.types.create_model_response.CreateModelResponse = (
         capo_apigatewayv2.types.create_model_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_apigatewayv2.types.create_model_response.CreateModelResponse:
     out: capo_apigatewayv2.types.create_model_response.CreateModelResponse = (
         capo_apigatewayv2.types.create_model_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -35,4 +35,30 @@ def serialize_json(value: ListDatasetsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDatasetsRequest:
     out: ListDatasetsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("sourceType") is not None:
+        import capo_iotsitewise.types.dataset_source_type
+
+        out["source_type"] = (
+            capo_iotsitewise.types.dataset_source_type.deserialize_json(
+                data["sourceType"]
+            )
+        )
+    else:
+        import typing
+
+        out["source_type"] = typing.cast(
+            "capo_iotsitewise.types.dataset_source_type.DatasetSourceType", ""
+        )
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    if data.get("datasetType") is not None:
+        import capo_iotsitewise.types.dataset_type_enum
+
+        out["dataset_type"] = capo_iotsitewise.types.dataset_type_enum.deserialize_json(
+            data["datasetType"]
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

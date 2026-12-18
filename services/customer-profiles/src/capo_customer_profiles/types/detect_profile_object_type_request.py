@@ -37,6 +37,10 @@ def deserialize_json(data: dict) -> DetectProfileObjectTypeRequest:
         )
     else:
         out["objects"] = []
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     return out
 
 

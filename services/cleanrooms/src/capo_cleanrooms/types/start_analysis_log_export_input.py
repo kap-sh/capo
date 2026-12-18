@@ -49,6 +49,10 @@ def serialize_json(value: StartAnalysisLogExportInput) -> dict:
 
 def deserialize_json(data: dict) -> StartAnalysisLogExportInput:
     out: StartAnalysisLogExportInput = {}  # type: ignore[typeddict-item]
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
     if data.get("analysisId") is not None:
         out["analysis_id"] = data["analysisId"]
     else:

@@ -27,4 +27,12 @@ def serialize_json(value: ListDataIntegrationAssociationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDataIntegrationAssociationsRequest:
     out: ListDataIntegrationAssociationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DataIntegrationIdentifier") is not None:
+        out["data_integration_identifier"] = data["DataIntegrationIdentifier"]
+    else:
+        out["data_integration_identifier"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

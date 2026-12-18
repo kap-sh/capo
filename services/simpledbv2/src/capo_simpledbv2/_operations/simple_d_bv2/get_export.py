@@ -50,7 +50,7 @@ def handle_response(
 ) -> capo_simpledbv2.types.get_export_response.GetExportResponse:
     out: capo_simpledbv2.types.get_export_response.GetExportResponse = (
         capo_simpledbv2.types.get_export_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -61,7 +61,7 @@ async def async_handle_response(
 ) -> capo_simpledbv2.types.get_export_response.GetExportResponse:
     out: capo_simpledbv2.types.get_export_response.GetExportResponse = (
         capo_simpledbv2.types.get_export_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -24,4 +24,12 @@ def serialize_json(value: DescribeEntityRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeEntityRequest:
     out: DescribeEntityRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Catalog") is not None:
+        out["catalog"] = data["Catalog"]
+    else:
+        out["catalog"] = ""
+    if data.get("EntityId") is not None:
+        out["entity_id"] = data["EntityId"]
+    else:
+        out["entity_id"] = ""
     return out

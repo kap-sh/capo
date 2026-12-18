@@ -41,6 +41,11 @@ def serialize_xml(value: CreateSessionRequest, parent: Element, tag: str) -> Non
 
 def deserialize_xml(el: Element) -> CreateSessionRequest:
     out: CreateSessionRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     return out
 
 

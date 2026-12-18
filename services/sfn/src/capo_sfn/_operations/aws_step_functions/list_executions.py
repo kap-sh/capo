@@ -69,7 +69,7 @@ def handle_response(
 ) -> capo_sfn.types.list_executions_output.ListExecutionsOutput:
     out: capo_sfn.types.list_executions_output.ListExecutionsOutput = (
         capo_sfn.types.list_executions_output.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -80,7 +80,7 @@ async def async_handle_response(
 ) -> capo_sfn.types.list_executions_output.ListExecutionsOutput:
     out: capo_sfn.types.list_executions_output.ListExecutionsOutput = (
         capo_sfn.types.list_executions_output.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

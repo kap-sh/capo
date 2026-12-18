@@ -24,6 +24,10 @@ def serialize_json(value: ResetGraphInput) -> dict:
 
 def deserialize_json(data: dict) -> ResetGraphInput:
     out: ResetGraphInput = {}  # type: ignore[typeddict-item]
+    if data.get("graphIdentifier") is not None:
+        out["graph_identifier"] = data["graphIdentifier"]
+    else:
+        out["graph_identifier"] = ""
     if data.get("skipSnapshot") is not None:
         out["skip_snapshot"] = data["skipSnapshot"]
     else:

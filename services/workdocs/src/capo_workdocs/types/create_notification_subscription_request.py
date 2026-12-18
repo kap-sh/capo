@@ -41,6 +41,10 @@ def serialize_json(value: CreateNotificationSubscriptionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateNotificationSubscriptionRequest:
     out: CreateNotificationSubscriptionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("OrganizationId") is not None:
+        out["organization_id"] = data["OrganizationId"]
+    else:
+        out["organization_id"] = ""
     if data.get("Endpoint") is not None:
         out["endpoint"] = data["Endpoint"]
     else:

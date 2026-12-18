@@ -21,4 +21,8 @@ def serialize_json(value: DeleteMissionProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteMissionProfileRequest:
     out: DeleteMissionProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("missionProfileId") is not None:
+        out["mission_profile_id"] = data["missionProfileId"]
+    else:
+        out["mission_profile_id"] = ""
     return out

@@ -21,4 +21,8 @@ def serialize_json(value: DeleteQuoteInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteQuoteInput:
     out: DeleteQuoteInput = {}  # type: ignore[typeddict-item]
+    if data.get("QuoteIdentifier") is not None:
+        out["quote_identifier"] = data["QuoteIdentifier"]
+    else:
+        out["quote_identifier"] = ""
     return out

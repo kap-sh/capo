@@ -32,4 +32,18 @@ def serialize_json(value: ListProfilesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListProfilesInput:
     out: ListProfilesInput = {}  # type: ignore[typeddict-item]
+    if data.get("ProfileNamePrefix") is not None:
+        out["profile_name_prefix"] = data["ProfileNamePrefix"]
+    if data.get("ProfileOwnerType") is not None:
+        import capo_wellarchitected.types.profile_owner_type
+
+        out["profile_owner_type"] = (
+            capo_wellarchitected.types.profile_owner_type.deserialize_json(
+                data["ProfileOwnerType"]
+            )
+        )
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

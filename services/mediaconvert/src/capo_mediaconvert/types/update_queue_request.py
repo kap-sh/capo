@@ -65,6 +65,10 @@ def deserialize_json(data: dict) -> UpdateQueueRequest:
         out["description"] = data["description"]
     if data.get("maximumConcurrentFeeds") is not None:
         out["maximum_concurrent_feeds"] = data["maximumConcurrentFeeds"]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     if data.get("reservationPlanSettings") is not None:
         import capo_mediaconvert.types.reservation_plan_settings
 

@@ -46,7 +46,7 @@ def handle_response(
     capo_kinesis_analytics_v2.types.list_applications_response.ListApplicationsResponse
 ):
     out: capo_kinesis_analytics_v2.types.list_applications_response.ListApplicationsResponse = capo_kinesis_analytics_v2.types.list_applications_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -57,7 +57,7 @@ async def async_handle_response(
     capo_kinesis_analytics_v2.types.list_applications_response.ListApplicationsResponse
 ):
     out: capo_kinesis_analytics_v2.types.list_applications_response.ListApplicationsResponse = capo_kinesis_analytics_v2.types.list_applications_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

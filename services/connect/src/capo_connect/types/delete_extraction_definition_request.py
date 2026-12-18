@@ -26,4 +26,12 @@ def serialize_json(value: DeleteExtractionDefinitionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteExtractionDefinitionRequest:
     out: DeleteExtractionDefinitionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("ExtractionDefinitionId") is not None:
+        out["extraction_definition_id"] = data["ExtractionDefinitionId"]
+    else:
+        out["extraction_definition_id"] = ""
     return out

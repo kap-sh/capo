@@ -20,4 +20,14 @@ def serialize_json(value: ExportThemesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ExportThemesRequest:
     out: ExportThemesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
+    if data.get("environmentName") is not None:
+        out["environment_name"] = data["environmentName"]
+    else:
+        out["environment_name"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

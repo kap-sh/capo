@@ -42,4 +42,8 @@ def deserialize_json(data: dict) -> BatchAssociateClientDeviceWithCoreDeviceRequ
                 data["entries"]
             )
         )
+    if data.get("coreDeviceThingName") is not None:
+        out["core_device_thing_name"] = data["coreDeviceThingName"]
+    else:
+        out["core_device_thing_name"] = ""
     return out

@@ -28,4 +28,20 @@ def serialize_json(value: GetIntegrationResponseRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetIntegrationResponseRequest:
     out: GetIntegrationResponseRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
+    if data.get("resourceId") is not None:
+        out["resource_id"] = data["resourceId"]
+    else:
+        out["resource_id"] = ""
+    if data.get("httpMethod") is not None:
+        out["http_method"] = data["httpMethod"]
+    else:
+        out["http_method"] = ""
+    if data.get("statusCode") is not None:
+        out["status_code"] = data["statusCode"]
+    else:
+        out["status_code"] = ""
     return out

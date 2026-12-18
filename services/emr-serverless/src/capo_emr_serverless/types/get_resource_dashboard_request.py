@@ -29,4 +29,18 @@ def serialize_json(value: GetResourceDashboardRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetResourceDashboardRequest:
     out: GetResourceDashboardRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("resourceId") is not None:
+        out["resource_id"] = data["resourceId"]
+    else:
+        out["resource_id"] = ""
+    if data.get("resourceType") is not None:
+        out["resource_type"] = data["resourceType"]
+    else:
+        out["resource_type"] = ""
+    if data.get("accessSystemProfileLogs") is not None:
+        out["access_system_profile_logs"] = data["accessSystemProfileLogs"]
     return out

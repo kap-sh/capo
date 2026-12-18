@@ -36,6 +36,10 @@ def serialize_json(value: PutVerificationStateOnViolationRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutVerificationStateOnViolationRequest:
     out: PutVerificationStateOnViolationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("violationId") is not None:
+        out["violation_id"] = data["violationId"]
+    else:
+        out["violation_id"] = ""
     if data.get("verificationState") is not None:
         import capo_iot.types.verification_state
 

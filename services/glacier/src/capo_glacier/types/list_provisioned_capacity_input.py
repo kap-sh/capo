@@ -21,4 +21,8 @@ def serialize_json(value: ListProvisionedCapacityInput) -> dict:
 
 def deserialize_json(data: dict) -> ListProvisionedCapacityInput:
     out: ListProvisionedCapacityInput = {}  # type: ignore[typeddict-item]
+    if data.get("accountId") is not None:
+        out["account_id"] = data["accountId"]
+    else:
+        out["account_id"] = ""
     return out

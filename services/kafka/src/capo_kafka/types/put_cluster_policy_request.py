@@ -29,6 +29,10 @@ def serialize_json(value: PutClusterPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutClusterPolicyRequest:
     out: PutClusterPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ClusterArn") is not None:
+        out["cluster_arn"] = data["ClusterArn"]
+    else:
+        out["cluster_arn"] = ""
     if data.get("currentVersion") is not None:
         out["current_version"] = data["currentVersion"]
     if data.get("policy") is not None:

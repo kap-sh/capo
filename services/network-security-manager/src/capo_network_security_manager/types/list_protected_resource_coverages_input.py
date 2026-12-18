@@ -34,4 +34,20 @@ def serialize_json(value: ListProtectedResourceCoveragesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListProtectedResourceCoveragesInput:
     out: ListProtectedResourceCoveragesInput = {}  # type: ignore[typeddict-item]
+    if data.get("resourceArn") is not None:
+        out["resource_arn"] = data["resourceArn"]
+    else:
+        out["resource_arn"] = ""
+    if data.get("entityType") is not None:
+        import capo_network_security_manager.types.service_resource_type
+
+        out["entity_type"] = (
+            capo_network_security_manager.types.service_resource_type.deserialize_json(
+                data["entityType"]
+            )
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

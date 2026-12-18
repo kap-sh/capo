@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_resiliencehubv2.types.list_systems_response.ListSystemsResponse:
     out: capo_resiliencehubv2.types.list_systems_response.ListSystemsResponse = (
         capo_resiliencehubv2.types.list_systems_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_resiliencehubv2.types.list_systems_response.ListSystemsResponse:
     out: capo_resiliencehubv2.types.list_systems_response.ListSystemsResponse = (
         capo_resiliencehubv2.types.list_systems_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

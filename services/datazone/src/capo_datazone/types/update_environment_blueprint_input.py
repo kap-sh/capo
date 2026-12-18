@@ -67,6 +67,14 @@ def serialize_json(value: UpdateEnvironmentBlueprintInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateEnvironmentBlueprintInput:
     out: UpdateEnvironmentBlueprintInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("provisioningProperties") is not None:

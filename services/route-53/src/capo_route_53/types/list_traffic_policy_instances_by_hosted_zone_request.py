@@ -36,4 +36,30 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ListTrafficPolicyInstancesByHostedZoneRequest:
     out: ListTrafficPolicyInstancesByHostedZoneRequest = {}  # type: ignore[typeddict-item]
+    child_hosted_zone_id = el.find("HostedZoneId")
+    if child_hosted_zone_id is not None:
+        out["hosted_zone_id"] = str(child_hosted_zone_id.text or "")
+    else:
+        out["hosted_zone_id"] = ""
+    child_traffic_policy_instance_name_marker = el.find(
+        "TrafficPolicyInstanceNameMarker"
+    )
+    if child_traffic_policy_instance_name_marker is not None:
+        out["traffic_policy_instance_name_marker"] = str(
+            child_traffic_policy_instance_name_marker.text or ""
+        )
+    child_traffic_policy_instance_type_marker = el.find(
+        "TrafficPolicyInstanceTypeMarker"
+    )
+    if child_traffic_policy_instance_type_marker is not None:
+        import capo_route_53.types.rr_type
+
+        out["traffic_policy_instance_type_marker"] = (
+            capo_route_53.types.rr_type.deserialize_xml(
+                child_traffic_policy_instance_type_marker
+            )
+        )
+    child_max_items = el.find("MaxItems")
+    if child_max_items is not None:
+        out["max_items"] = int(child_max_items.text or "")
     return out

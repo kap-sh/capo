@@ -40,4 +40,10 @@ def deserialize_json(data: dict) -> PutAuditEventsRequest:
         )
     else:
         out["audit_events"] = []
+    if data.get("channelArn") is not None:
+        out["channel_arn"] = data["channelArn"]
+    else:
+        out["channel_arn"] = ""
+    if data.get("externalId") is not None:
+        out["external_id"] = data["externalId"]
     return out

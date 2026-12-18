@@ -39,6 +39,10 @@ def serialize_json(value: CheckpointDurableExecutionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CheckpointDurableExecutionRequest:
     out: CheckpointDurableExecutionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DurableExecutionArn") is not None:
+        out["durable_execution_arn"] = data["DurableExecutionArn"]
+    else:
+        out["durable_execution_arn"] = ""
     if data.get("CheckpointToken") is not None:
         out["checkpoint_token"] = data["CheckpointToken"]
     else:

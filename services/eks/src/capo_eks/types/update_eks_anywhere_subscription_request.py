@@ -29,6 +29,10 @@ def serialize_json(value: UpdateEksAnywhereSubscriptionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateEksAnywhereSubscriptionRequest:
     out: UpdateEksAnywhereSubscriptionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("autoRenew") is not None:
         out["auto_renew"] = data["autoRenew"]
     else:

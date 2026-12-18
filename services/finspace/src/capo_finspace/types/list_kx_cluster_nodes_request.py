@@ -30,4 +30,16 @@ def serialize_json(value: ListKxClusterNodesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListKxClusterNodesRequest:
     out: ListKxClusterNodesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
+    if data.get("clusterName") is not None:
+        out["cluster_name"] = data["clusterName"]
+    else:
+        out["cluster_name"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

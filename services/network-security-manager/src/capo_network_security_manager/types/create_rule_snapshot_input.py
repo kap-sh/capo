@@ -39,6 +39,10 @@ def serialize_json(value: CreateRuleSnapshotInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateRuleSnapshotInput:
     out: CreateRuleSnapshotInput = {}  # type: ignore[typeddict-item]
+    if data.get("ruleIdentifier") is not None:
+        out["rule_identifier"] = data["ruleIdentifier"]
+    else:
+        out["rule_identifier"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("tags") is not None:

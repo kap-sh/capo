@@ -25,6 +25,10 @@ def serialize_json(value: TestRenderEmailTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> TestRenderEmailTemplateRequest:
     out: TestRenderEmailTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TemplateName") is not None:
+        out["template_name"] = data["TemplateName"]
+    else:
+        out["template_name"] = ""
     if data.get("TemplateData") is not None:
         out["template_data"] = data["TemplateData"]
     else:

@@ -34,4 +34,16 @@ def serialize_json(value: ListTrainedModelInferenceJobsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTrainedModelInferenceJobsRequest:
     out: ListTrainedModelInferenceJobsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
+    if data.get("trainedModelArn") is not None:
+        out["trained_model_arn"] = data["trainedModelArn"]
+    if data.get("trainedModelVersionIdentifier") is not None:
+        out["trained_model_version_identifier"] = data["trainedModelVersionIdentifier"]
     return out

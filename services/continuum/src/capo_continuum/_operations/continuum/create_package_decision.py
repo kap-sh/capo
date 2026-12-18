@@ -61,7 +61,7 @@ def handle_response(
     capo_continuum.types.create_package_decision_response.CreatePackageDecisionResponse
 ):
     out: capo_continuum.types.create_package_decision_response.CreatePackageDecisionResponse = capo_continuum.types.create_package_decision_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -72,7 +72,7 @@ async def async_handle_response(
     capo_continuum.types.create_package_decision_response.CreatePackageDecisionResponse
 ):
     out: capo_continuum.types.create_package_decision_response.CreatePackageDecisionResponse = capo_continuum.types.create_package_decision_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

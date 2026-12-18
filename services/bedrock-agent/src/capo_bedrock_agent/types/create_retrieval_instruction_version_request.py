@@ -35,6 +35,10 @@ def serialize_json(value: CreateRetrievalInstructionVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateRetrievalInstructionVersionRequest:
     out: CreateRetrievalInstructionVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("retrievalInstructionId") is not None:
+        out["retrieval_instruction_id"] = data["retrievalInstructionId"]
+    else:
+        out["retrieval_instruction_id"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("clientToken") is not None:

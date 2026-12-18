@@ -24,4 +24,16 @@ def serialize_json(value: UntagResourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> UntagResourceRequest:
     out: UntagResourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("resource") is not None:
+        out["resource"] = data["resource"]
+    else:
+        out["resource"] = ""
+    if data.get("tagKeys") is not None:
+        import capo_lambda_web.types.tag_key_list
+
+        out["tag_keys"] = capo_lambda_web.types.tag_key_list.deserialize_json(
+            data["tagKeys"]
+        )
+    else:
+        out["tag_keys"] = []
     return out

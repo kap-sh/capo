@@ -27,6 +27,14 @@ def serialize_json(value: GetBackendAuthRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetBackendAuthRequest:
     out: GetBackendAuthRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppId") is not None:
+        out["app_id"] = data["AppId"]
+    else:
+        out["app_id"] = ""
+    if data.get("BackendEnvironmentName") is not None:
+        out["backend_environment_name"] = data["BackendEnvironmentName"]
+    else:
+        out["backend_environment_name"] = ""
     if data.get("resourceName") is not None:
         out["resource_name"] = data["resourceName"]
     return out

@@ -74,6 +74,10 @@ def serialize_json(value: StartSessionsStatisticsAggregationRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartSessionsStatisticsAggregationRequest:
     out: StartSessionsStatisticsAggregationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
     if data.get("resourceIds") is not None:
         import capo_deadline.types.sessions_statistics_resources
 

@@ -156,6 +156,14 @@ def serialize_json(value: CreateDashboardRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateDashboardRequest:
     out: CreateDashboardRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("DashboardId") is not None:
+        out["dashboard_id"] = data["DashboardId"]
+    else:
+        out["dashboard_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

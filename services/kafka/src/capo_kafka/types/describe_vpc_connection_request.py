@@ -21,4 +21,8 @@ def serialize_json(value: DescribeVpcConnectionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeVpcConnectionRequest:
     out: DescribeVpcConnectionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Arn") is not None:
+        out["arn"] = data["Arn"]
+    else:
+        out["arn"] = ""
     return out

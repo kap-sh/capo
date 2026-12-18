@@ -43,6 +43,10 @@ def serialize_json(value: ListEntitySecurityProfilesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListEntitySecurityProfilesRequest:
     out: ListEntitySecurityProfilesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("EntityType") is not None:
         import capo_connect.types.entity_type
 

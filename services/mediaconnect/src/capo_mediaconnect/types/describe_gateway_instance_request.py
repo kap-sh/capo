@@ -23,4 +23,8 @@ def serialize_json(value: DescribeGatewayInstanceRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeGatewayInstanceRequest:
     out: DescribeGatewayInstanceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GatewayInstanceArn") is not None:
+        out["gateway_instance_arn"] = data["GatewayInstanceArn"]
+    else:
+        out["gateway_instance_arn"] = ""
     return out

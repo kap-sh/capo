@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_directory_service.types.create_microsoft_ad_result.CreateMicrosoftADResult:
     out: capo_directory_service.types.create_microsoft_ad_result.CreateMicrosoftADResult = capo_directory_service.types.create_microsoft_ad_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -76,7 +76,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_directory_service.types.create_microsoft_ad_result.CreateMicrosoftADResult:
     out: capo_directory_service.types.create_microsoft_ad_result.CreateMicrosoftADResult = capo_directory_service.types.create_microsoft_ad_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

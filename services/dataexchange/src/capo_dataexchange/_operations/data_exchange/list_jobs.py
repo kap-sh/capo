@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_dataexchange.types.list_jobs_response.ListJobsResponse:
     out: capo_dataexchange.types.list_jobs_response.ListJobsResponse = (
         capo_dataexchange.types.list_jobs_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_dataexchange.types.list_jobs_response.ListJobsResponse:
     out: capo_dataexchange.types.list_jobs_response.ListJobsResponse = (
         capo_dataexchange.types.list_jobs_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

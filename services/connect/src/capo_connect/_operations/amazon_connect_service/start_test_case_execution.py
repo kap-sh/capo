@@ -74,7 +74,7 @@ def handle_response(
     capo_connect.types.start_test_case_execution_response.StartTestCaseExecutionResponse
 ):
     out: capo_connect.types.start_test_case_execution_response.StartTestCaseExecutionResponse = capo_connect.types.start_test_case_execution_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -85,7 +85,7 @@ async def async_handle_response(
     capo_connect.types.start_test_case_execution_response.StartTestCaseExecutionResponse
 ):
     out: capo_connect.types.start_test_case_execution_response.StartTestCaseExecutionResponse = capo_connect.types.start_test_case_execution_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

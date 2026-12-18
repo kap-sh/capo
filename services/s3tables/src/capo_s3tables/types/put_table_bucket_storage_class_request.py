@@ -35,6 +35,10 @@ def serialize_json(value: PutTableBucketStorageClassRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutTableBucketStorageClassRequest:
     out: PutTableBucketStorageClassRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableBucketARN") is not None:
+        out["table_bucket_arn"] = data["tableBucketARN"]
+    else:
+        out["table_bucket_arn"] = ""
     if data.get("storageClassConfiguration") is not None:
         import capo_s3tables.types.storage_class_configuration
 

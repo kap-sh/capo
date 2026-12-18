@@ -21,4 +21,8 @@ def serialize_json(value: DescribeChannelFlowRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeChannelFlowRequest:
     out: DescribeChannelFlowRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelFlowArn") is not None:
+        out["channel_flow_arn"] = data["ChannelFlowArn"]
+    else:
+        out["channel_flow_arn"] = ""
     return out

@@ -39,6 +39,10 @@ def deserialize_json(data: dict) -> CreateRevisionRequest:
     out: CreateRevisionRequest = {}  # type: ignore[typeddict-item]
     if data.get("Comment") is not None:
         out["comment"] = data["Comment"]
+    if data.get("DataSetId") is not None:
+        out["data_set_id"] = data["DataSetId"]
+    else:
+        out["data_set_id"] = ""
     if data.get("Tags") is not None:
         import capo_dataexchange.types.map_of__string
 

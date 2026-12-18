@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_cleanrooms.types.get_protected_query_output.GetProtectedQueryOutput:
     out: capo_cleanrooms.types.get_protected_query_output.GetProtectedQueryOutput = (
         capo_cleanrooms.types.get_protected_query_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_cleanrooms.types.get_protected_query_output.GetProtectedQueryOutput:
     out: capo_cleanrooms.types.get_protected_query_output.GetProtectedQueryOutput = (
         capo_cleanrooms.types.get_protected_query_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

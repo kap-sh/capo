@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_partnercentral_benefits.types.get_benefit_output.GetBenefitOutput:
     out: capo_partnercentral_benefits.types.get_benefit_output.GetBenefitOutput = (
         capo_partnercentral_benefits.types.get_benefit_output.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_partnercentral_benefits.types.get_benefit_output.GetBenefitOutput:
     out: capo_partnercentral_benefits.types.get_benefit_output.GetBenefitOutput = (
         capo_partnercentral_benefits.types.get_benefit_output.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

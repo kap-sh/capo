@@ -32,4 +32,10 @@ def serialize_json(value: ListControlPanelsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListControlPanelsRequest:
     out: ListControlPanelsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ClusterArn") is not None:
+        out["cluster_arn"] = data["ClusterArn"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

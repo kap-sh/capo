@@ -34,6 +34,12 @@ def serialize_json(value: InstantiateSolNetworkInstanceInput) -> dict:
 
 def deserialize_json(data: dict) -> InstantiateSolNetworkInstanceInput:
     out: InstantiateSolNetworkInstanceInput = {}  # type: ignore[typeddict-item]
+    if data.get("nsInstanceId") is not None:
+        out["ns_instance_id"] = data["nsInstanceId"]
+    else:
+        out["ns_instance_id"] = ""
+    if data.get("dryRun") is not None:
+        out["dry_run"] = data["dryRun"]
     if data.get("additionalParamsForNs") is not None:
         out["additional_params_for_ns"] = data["additionalParamsForNs"]
     if data.get("tags") is not None:

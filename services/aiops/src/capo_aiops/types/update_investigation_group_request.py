@@ -84,6 +84,10 @@ def serialize_json(value: UpdateInvestigationGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateInvestigationGroupRequest:
     out: UpdateInvestigationGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
     if data.get("encryptionConfiguration") is not None:

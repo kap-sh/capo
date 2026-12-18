@@ -31,4 +31,14 @@ def serialize_json(value: ListDeviceResourcesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListDeviceResourcesInput:
     out: ListDeviceResourcesInput = {}  # type: ignore[typeddict-item]
+    if data.get("managedDeviceId") is not None:
+        out["managed_device_id"] = data["managedDeviceId"]
+    else:
+        out["managed_device_id"] = ""
+    if data.get("type") is not None:
+        out["type"] = data["type"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

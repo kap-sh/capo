@@ -26,4 +26,12 @@ def serialize_json(value: DeleteVpcConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteVpcConfigurationRequest:
     out: DeleteVpcConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("knowledgeBaseId") is not None:
+        out["knowledge_base_id"] = data["knowledgeBaseId"]
+    else:
+        out["knowledge_base_id"] = ""
+    if data.get("vpcConfigurationId") is not None:
+        out["vpc_configuration_id"] = data["vpcConfigurationId"]
+    else:
+        out["vpc_configuration_id"] = ""
     return out

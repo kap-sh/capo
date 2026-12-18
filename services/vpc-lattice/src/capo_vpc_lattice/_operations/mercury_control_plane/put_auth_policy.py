@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_vpc_lattice.types.put_auth_policy_response.PutAuthPolicyResponse:
     out: capo_vpc_lattice.types.put_auth_policy_response.PutAuthPolicyResponse = (
         capo_vpc_lattice.types.put_auth_policy_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> capo_vpc_lattice.types.put_auth_policy_response.PutAuthPolicyResponse:
     out: capo_vpc_lattice.types.put_auth_policy_response.PutAuthPolicyResponse = (
         capo_vpc_lattice.types.put_auth_policy_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

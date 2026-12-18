@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_networkmanager.types.get_core_network_change_set_response.GetCoreNetworkChangeSetResponse:
     out: capo_networkmanager.types.get_core_network_change_set_response.GetCoreNetworkChangeSetResponse = capo_networkmanager.types.get_core_network_change_set_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_networkmanager.types.get_core_network_change_set_response.GetCoreNetworkChangeSetResponse:
     out: capo_networkmanager.types.get_core_network_change_set_response.GetCoreNetworkChangeSetResponse = capo_networkmanager.types.get_core_network_change_set_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

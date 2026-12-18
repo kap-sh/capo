@@ -61,7 +61,9 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_lambda.types.concurrency.Concurrency:
     out: capo_lambda.types.concurrency.Concurrency = (
-        capo_lambda.types.concurrency.deserialize_json(json.loads(response.read()))
+        capo_lambda.types.concurrency.deserialize_json(
+            json.loads(response.read() or b"{}")
+        )
     )
     return out
 
@@ -71,7 +73,7 @@ async def async_handle_response(
 ) -> capo_lambda.types.concurrency.Concurrency:
     out: capo_lambda.types.concurrency.Concurrency = (
         capo_lambda.types.concurrency.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

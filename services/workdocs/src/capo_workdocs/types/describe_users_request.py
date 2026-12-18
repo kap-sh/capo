@@ -50,6 +50,32 @@ def serialize_json(value: DescribeUsersRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeUsersRequest:
     out: DescribeUsersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("OrganizationId") is not None:
+        out["organization_id"] = data["OrganizationId"]
+    if data.get("UserIds") is not None:
+        out["user_ids"] = data["UserIds"]
+    if data.get("Query") is not None:
+        out["query"] = data["Query"]
+    if data.get("Include") is not None:
+        import capo_workdocs.types.user_filter_type
+
+        out["include"] = capo_workdocs.types.user_filter_type.deserialize_json(
+            data["Include"]
+        )
+    if data.get("Order") is not None:
+        import capo_workdocs.types.order_type
+
+        out["order"] = capo_workdocs.types.order_type.deserialize_json(data["Order"])
+    if data.get("Sort") is not None:
+        import capo_workdocs.types.user_sort_type
+
+        out["sort"] = capo_workdocs.types.user_sort_type.deserialize_json(data["Sort"])
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("Limit") is not None:
+        out["limit"] = data["Limit"]
+    if data.get("Fields") is not None:
+        out["fields"] = data["Fields"]
     return out
 
 

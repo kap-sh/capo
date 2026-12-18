@@ -32,4 +32,20 @@ def serialize_json(value: ListQuickConnectsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListQuickConnectsRequest:
     out: ListQuickConnectsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("QuickConnectTypes") is not None:
+        import capo_connect.types.quick_connect_types
+
+        out["quick_connect_types"] = (
+            capo_connect.types.quick_connect_types.deserialize_json(
+                data["QuickConnectTypes"]
+            )
+        )
     return out

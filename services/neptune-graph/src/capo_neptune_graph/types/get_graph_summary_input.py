@@ -24,4 +24,10 @@ def serialize_json(value: GetGraphSummaryInput) -> dict:
 
 def deserialize_json(data: dict) -> GetGraphSummaryInput:
     out: GetGraphSummaryInput = {}  # type: ignore[typeddict-item]
+    if data.get("mode") is not None:
+        import capo_neptune_graph.types.graph_summary_mode
+
+        out["mode"] = capo_neptune_graph.types.graph_summary_mode.deserialize_json(
+            data["mode"]
+        )
     return out

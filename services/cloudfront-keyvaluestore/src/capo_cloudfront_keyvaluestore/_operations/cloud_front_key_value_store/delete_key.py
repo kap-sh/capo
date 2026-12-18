@@ -71,7 +71,7 @@ def handle_response(
 ) -> capo_cloudfront_keyvaluestore.types.delete_key_response.DeleteKeyResponse:
     out: capo_cloudfront_keyvaluestore.types.delete_key_response.DeleteKeyResponse = (
         capo_cloudfront_keyvaluestore.types.delete_key_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     if "ETag" in response.headers:
@@ -86,7 +86,7 @@ async def async_handle_response(
 ) -> capo_cloudfront_keyvaluestore.types.delete_key_response.DeleteKeyResponse:
     out: capo_cloudfront_keyvaluestore.types.delete_key_response.DeleteKeyResponse = (
         capo_cloudfront_keyvaluestore.types.delete_key_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     if "ETag" in response.headers:

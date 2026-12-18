@@ -63,7 +63,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_pinpoint_sms_voice_v2.types.set_account_default_protect_configuration_result.SetAccountDefaultProtectConfigurationResult:
     out: capo_pinpoint_sms_voice_v2.types.set_account_default_protect_configuration_result.SetAccountDefaultProtectConfigurationResult = capo_pinpoint_sms_voice_v2.types.set_account_default_protect_configuration_result.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_pinpoint_sms_voice_v2.types.set_account_default_protect_configuration_result.SetAccountDefaultProtectConfigurationResult:
     out: capo_pinpoint_sms_voice_v2.types.set_account_default_protect_configuration_result.SetAccountDefaultProtectConfigurationResult = capo_pinpoint_sms_voice_v2.types.set_account_default_protect_configuration_result.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

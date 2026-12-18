@@ -59,7 +59,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_resource_explorer_2.types.list_supported_resource_types_output.ListSupportedResourceTypesOutput:
     out: capo_resource_explorer_2.types.list_supported_resource_types_output.ListSupportedResourceTypesOutput = capo_resource_explorer_2.types.list_supported_resource_types_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -68,7 +68,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_resource_explorer_2.types.list_supported_resource_types_output.ListSupportedResourceTypesOutput:
     out: capo_resource_explorer_2.types.list_supported_resource_types_output.ListSupportedResourceTypesOutput = capo_resource_explorer_2.types.list_supported_resource_types_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

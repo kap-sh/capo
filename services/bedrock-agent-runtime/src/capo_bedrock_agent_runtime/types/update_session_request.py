@@ -44,4 +44,8 @@ def deserialize_json(data: dict) -> UpdateSessionRequest:
                 data["sessionMetadata"]
             )
         )
+    if data.get("sessionIdentifier") is not None:
+        out["session_identifier"] = data["sessionIdentifier"]
+    else:
+        out["session_identifier"] = ""
     return out

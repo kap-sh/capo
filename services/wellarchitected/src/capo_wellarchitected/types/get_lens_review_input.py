@@ -26,4 +26,14 @@ def serialize_json(value: GetLensReviewInput) -> dict:
 
 def deserialize_json(data: dict) -> GetLensReviewInput:
     out: GetLensReviewInput = {}  # type: ignore[typeddict-item]
+    if data.get("WorkloadId") is not None:
+        out["workload_id"] = data["WorkloadId"]
+    else:
+        out["workload_id"] = ""
+    if data.get("LensAlias") is not None:
+        out["lens_alias"] = data["LensAlias"]
+    else:
+        out["lens_alias"] = ""
+    if data.get("MilestoneNumber") is not None:
+        out["milestone_number"] = data["MilestoneNumber"]
     return out

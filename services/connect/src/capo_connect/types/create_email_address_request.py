@@ -51,6 +51,10 @@ def deserialize_json(data: dict) -> CreateEmailAddressRequest:
     out: CreateEmailAddressRequest = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("EmailAddress") is not None:
         out["email_address"] = data["EmailAddress"]
     else:

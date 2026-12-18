@@ -42,6 +42,14 @@ def serialize_json(value: CreateRecommenderSchemaRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateRecommenderSchemaRequest:
     out: CreateRecommenderSchemaRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("RecommenderSchemaName") is not None:
+        out["recommender_schema_name"] = data["RecommenderSchemaName"]
+    else:
+        out["recommender_schema_name"] = ""
     if data.get("Fields") is not None:
         import capo_customer_profiles.types.recommender_schema_fields
 

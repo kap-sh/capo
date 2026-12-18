@@ -35,4 +35,30 @@ def serialize_json(value: ListCatalogItemsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListCatalogItemsInput:
     out: ListCatalogItemsInput = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("ItemClassFilter") is not None:
+        import capo_outposts.types.catalog_item_class_list
+
+        out["item_class_filter"] = (
+            capo_outposts.types.catalog_item_class_list.deserialize_json(
+                data["ItemClassFilter"]
+            )
+        )
+    if data.get("SupportedStorageFilter") is not None:
+        import capo_outposts.types.supported_storage_list
+
+        out["supported_storage_filter"] = (
+            capo_outposts.types.supported_storage_list.deserialize_json(
+                data["SupportedStorageFilter"]
+            )
+        )
+    if data.get("EC2FamilyFilter") is not None:
+        import capo_outposts.types.ec2_family_list
+
+        out["ec2_family_filter"] = capo_outposts.types.ec2_family_list.deserialize_json(
+            data["EC2FamilyFilter"]
+        )
     return out

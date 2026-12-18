@@ -30,4 +30,14 @@ def deserialize_json(
     data: dict,
 ) -> GetCollaborationConfiguredAudienceModelAssociationInput:
     out: GetCollaborationConfiguredAudienceModelAssociationInput = {}  # type: ignore[typeddict-item]
+    if data.get("collaborationIdentifier") is not None:
+        out["collaboration_identifier"] = data["collaborationIdentifier"]
+    else:
+        out["collaboration_identifier"] = ""
+    if data.get("configuredAudienceModelAssociationIdentifier") is not None:
+        out["configured_audience_model_association_identifier"] = data[
+            "configuredAudienceModelAssociationIdentifier"
+        ]
+    else:
+        out["configured_audience_model_association_identifier"] = ""
     return out

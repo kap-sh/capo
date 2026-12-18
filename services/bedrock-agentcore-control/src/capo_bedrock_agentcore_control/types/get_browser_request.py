@@ -21,4 +21,8 @@ def serialize_json(value: GetBrowserRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetBrowserRequest:
     out: GetBrowserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("browserId") is not None:
+        out["browser_id"] = data["browserId"]
+    else:
+        out["browser_id"] = ""
     return out

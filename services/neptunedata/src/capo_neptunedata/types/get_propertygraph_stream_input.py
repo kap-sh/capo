@@ -30,4 +30,16 @@ def serialize_json(value: GetPropertygraphStreamInput) -> dict:
 
 def deserialize_json(data: dict) -> GetPropertygraphStreamInput:
     out: GetPropertygraphStreamInput = {}  # type: ignore[typeddict-item]
+    if data.get("limit") is not None:
+        out["limit"] = data["limit"]
+    if data.get("iteratorType") is not None:
+        import capo_neptunedata.types.iterator_type
+
+        out["iterator_type"] = capo_neptunedata.types.iterator_type.deserialize_json(
+            data["iteratorType"]
+        )
+    if data.get("commitNum") is not None:
+        out["commit_num"] = data["commitNum"]
+    if data.get("opNum") is not None:
+        out["op_num"] = data["opNum"]
     return out

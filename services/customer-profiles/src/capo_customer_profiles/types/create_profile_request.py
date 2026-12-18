@@ -201,6 +201,10 @@ def serialize_json(value: CreateProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateProfileRequest:
     out: CreateProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("AccountNumber") is not None:
         out["account_number"] = data["AccountNumber"]
     if data.get("AdditionalInformation") is not None:

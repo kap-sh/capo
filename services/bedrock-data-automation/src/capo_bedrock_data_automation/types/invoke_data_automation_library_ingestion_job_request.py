@@ -94,6 +94,10 @@ def serialize_json(value: InvokeDataAutomationLibraryIngestionJobRequest) -> dic
 
 def deserialize_json(data: dict) -> InvokeDataAutomationLibraryIngestionJobRequest:
     out: InvokeDataAutomationLibraryIngestionJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("libraryArn") is not None:
+        out["library_arn"] = data["libraryArn"]
+    else:
+        out["library_arn"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("inputConfiguration") is not None:

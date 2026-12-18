@@ -90,6 +90,10 @@ def serialize_json(value: CreateSecurityProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateSecurityProfileRequest:
     out: CreateSecurityProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("securityProfileName") is not None:
+        out["security_profile_name"] = data["securityProfileName"]
+    else:
+        out["security_profile_name"] = ""
     if data.get("securityProfileDescription") is not None:
         out["security_profile_description"] = data["securityProfileDescription"]
     if data.get("behaviors") is not None:

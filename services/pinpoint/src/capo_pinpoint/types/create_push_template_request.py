@@ -41,4 +41,8 @@ def deserialize_json(data: dict) -> CreatePushTemplateRequest:
                 data["PushNotificationTemplateRequest"]
             )
         )
+    if data.get("TemplateName") is not None:
+        out["template_name"] = data["TemplateName"]
+    else:
+        out["template_name"] = ""
     return out

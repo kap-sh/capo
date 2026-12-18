@@ -32,4 +32,14 @@ def serialize_json(value: GetSessionEmbedUrlRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSessionEmbedUrlRequest:
     out: GetSessionEmbedUrlRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("EntryPoint") is not None:
+        out["entry_point"] = data["EntryPoint"]
+    if data.get("SessionLifetimeInMinutes") is not None:
+        out["session_lifetime_in_minutes"] = data["SessionLifetimeInMinutes"]
+    if data.get("UserArn") is not None:
+        out["user_arn"] = data["UserArn"]
     return out

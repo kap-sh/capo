@@ -29,4 +29,12 @@ def serialize_json(value: DeleteAccessControlApplicationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteAccessControlApplicationRequest:
     out: DeleteAccessControlApplicationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    if data.get("IdcApplicationArn") is not None:
+        out["idc_application_arn"] = data["IdcApplicationArn"]
     return out

@@ -52,4 +52,42 @@ def serialize_json(value: ListEnrichmentJobsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListEnrichmentJobsRequest:
     out: ListEnrichmentJobsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
+    if data.get("datasetId") is not None:
+        out["dataset_id"] = data["datasetId"]
+    if data.get("propertyAlias") is not None:
+        out["property_alias"] = data["propertyAlias"]
+    if data.get("timeSeriesId") is not None:
+        out["time_series_id"] = data["timeSeriesId"]
+    if data.get("status") is not None:
+        import capo_iotsitewise.types.enrichment_job_status
+
+        out["status"] = capo_iotsitewise.types.enrichment_job_status.deserialize_json(
+            data["status"]
+        )
+    if data.get("jobType") is not None:
+        import capo_iotsitewise.types.job_type
+
+        out["job_type"] = capo_iotsitewise.types.job_type.deserialize_json(
+            data["jobType"]
+        )
+    if data.get("startDate") is not None:
+        import capo_iotsitewise.types._prelude.timestamp
+
+        out["start_date"] = capo_iotsitewise.types._prelude.timestamp.deserialize_json(
+            data["startDate"]
+        )
+    if data.get("endDate") is not None:
+        import capo_iotsitewise.types._prelude.timestamp
+
+        out["end_date"] = capo_iotsitewise.types._prelude.timestamp.deserialize_json(
+            data["endDate"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

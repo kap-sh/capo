@@ -21,4 +21,8 @@ def serialize_json(value: DeleteInfrastructureConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteInfrastructureConfigurationRequest:
     out: DeleteInfrastructureConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("infrastructureConfigurationArn") is not None:
+        out["infrastructure_configuration_arn"] = data["infrastructureConfigurationArn"]
+    else:
+        out["infrastructure_configuration_arn"] = ""
     return out

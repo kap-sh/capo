@@ -25,6 +25,10 @@ def serialize_json(value: AssociateApiRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateApiRequest:
     out: AssociateApiRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainName") is not None:
+        out["domain_name"] = data["domainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("apiId") is not None:
         out["api_id"] = data["apiId"]
     else:

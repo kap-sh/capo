@@ -27,4 +27,18 @@ def serialize_json(value: DescribeTestCaseRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeTestCaseRequest:
     out: DescribeTestCaseRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("TestCaseId") is not None:
+        out["test_case_id"] = data["TestCaseId"]
+    else:
+        out["test_case_id"] = ""
+    if data.get("Status") is not None:
+        import capo_connect.types.test_case_status
+
+        out["status"] = capo_connect.types.test_case_status.deserialize_json(
+            data["Status"]
+        )
     return out

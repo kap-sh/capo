@@ -26,4 +26,12 @@ def serialize_json(value: ListEventActionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListEventActionsRequest:
     out: ListEventActionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("EventSourceId") is not None:
+        out["event_source_id"] = data["EventSourceId"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    else:
+        out["max_results"] = 0
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

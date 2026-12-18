@@ -165,7 +165,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cognito_identity_provider.types.respond_to_auth_challenge_response.RespondToAuthChallengeResponse:
     out: capo_cognito_identity_provider.types.respond_to_auth_challenge_response.RespondToAuthChallengeResponse = capo_cognito_identity_provider.types.respond_to_auth_challenge_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -174,7 +174,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cognito_identity_provider.types.respond_to_auth_challenge_response.RespondToAuthChallengeResponse:
     out: capo_cognito_identity_provider.types.respond_to_auth_challenge_response.RespondToAuthChallengeResponse = capo_cognito_identity_provider.types.respond_to_auth_challenge_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

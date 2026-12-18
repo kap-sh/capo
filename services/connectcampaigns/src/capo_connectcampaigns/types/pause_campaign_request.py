@@ -20,4 +20,8 @@ def serialize_json(value: PauseCampaignRequest) -> dict:
 
 def deserialize_json(data: dict) -> PauseCampaignRequest:
     out: PauseCampaignRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     return out

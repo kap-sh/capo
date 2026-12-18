@@ -156,6 +156,10 @@ def deserialize_json(data: dict) -> CreateSecurityProfileRequest:
         out["permissions"] = capo_connect.types.permissions_list.deserialize_json(
             data["Permissions"]
         )
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 

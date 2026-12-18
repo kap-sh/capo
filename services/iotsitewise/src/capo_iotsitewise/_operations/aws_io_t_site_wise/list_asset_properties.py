@@ -59,7 +59,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iotsitewise.types.list_asset_properties_response.ListAssetPropertiesResponse:
     out: capo_iotsitewise.types.list_asset_properties_response.ListAssetPropertiesResponse = capo_iotsitewise.types.list_asset_properties_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -68,7 +68,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iotsitewise.types.list_asset_properties_response.ListAssetPropertiesResponse:
     out: capo_iotsitewise.types.list_asset_properties_response.ListAssetPropertiesResponse = capo_iotsitewise.types.list_asset_properties_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

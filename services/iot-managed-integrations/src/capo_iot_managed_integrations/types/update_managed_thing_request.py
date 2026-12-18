@@ -130,6 +130,10 @@ def serialize_json(value: UpdateManagedThingRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateManagedThingRequest:
     out: UpdateManagedThingRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("Owner") is not None:
         out["owner"] = data["Owner"]
     if data.get("CredentialLockerId") is not None:

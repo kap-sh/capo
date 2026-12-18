@@ -32,4 +32,12 @@ def serialize_json(value: ListTopicRulesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTopicRulesRequest:
     out: ListTopicRulesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("topic") is not None:
+        out["topic"] = data["topic"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("ruleDisabled") is not None:
+        out["rule_disabled"] = data["ruleDisabled"]
     return out

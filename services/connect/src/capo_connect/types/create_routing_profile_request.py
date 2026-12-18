@@ -89,6 +89,10 @@ def serialize_json(value: CreateRoutingProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateRoutingProfileRequest:
     out: CreateRoutingProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

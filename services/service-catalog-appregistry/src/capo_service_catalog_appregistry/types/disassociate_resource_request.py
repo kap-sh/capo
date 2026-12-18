@@ -29,4 +29,26 @@ def serialize_json(value: DisassociateResourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateResourceRequest:
     out: DisassociateResourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("application") is not None:
+        out["application"] = data["application"]
+    else:
+        out["application"] = ""
+    if data.get("resourceType") is not None:
+        import capo_service_catalog_appregistry.types.resource_type
+
+        out["resource_type"] = (
+            capo_service_catalog_appregistry.types.resource_type.deserialize_json(
+                data["resourceType"]
+            )
+        )
+    else:
+        import typing
+
+        out["resource_type"] = typing.cast(
+            "capo_service_catalog_appregistry.types.resource_type.ResourceType", ""
+        )
+    if data.get("resource") is not None:
+        out["resource"] = data["resource"]
+    else:
+        out["resource"] = ""
     return out

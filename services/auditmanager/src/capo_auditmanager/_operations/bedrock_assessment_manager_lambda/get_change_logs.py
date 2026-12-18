@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_auditmanager.types.get_change_logs_response.GetChangeLogsResponse:
     out: capo_auditmanager.types.get_change_logs_response.GetChangeLogsResponse = (
         capo_auditmanager.types.get_change_logs_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_auditmanager.types.get_change_logs_response.GetChangeLogsResponse:
     out: capo_auditmanager.types.get_change_logs_response.GetChangeLogsResponse = (
         capo_auditmanager.types.get_change_logs_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

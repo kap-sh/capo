@@ -25,6 +25,10 @@ def serialize_json(value: StopApplicationRequest) -> dict:
 
 def deserialize_json(data: dict) -> StopApplicationRequest:
     out: StopApplicationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("forceStop") is not None:
         out["force_stop"] = data["forceStop"]
     else:

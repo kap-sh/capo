@@ -26,4 +26,14 @@ def serialize_json(value: ListScrapersRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListScrapersRequest:
     out: ListScrapersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("filters") is not None:
+        import capo_amp.types.scraper_filters
+
+        out["filters"] = capo_amp.types.scraper_filters.deserialize_json(
+            data["filters"]
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

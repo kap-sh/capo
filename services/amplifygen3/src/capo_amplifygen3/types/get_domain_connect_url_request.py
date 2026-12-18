@@ -29,4 +29,14 @@ def serialize_json(value: GetDomainConnectUrlRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDomainConnectUrlRequest:
     out: GetDomainConnectUrlRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppName") is not None:
+        out["app_name"] = data["AppName"]
+    else:
+        out["app_name"] = ""
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("CallbackUrl") is not None:
+        out["callback_url"] = data["CallbackUrl"]
     return out

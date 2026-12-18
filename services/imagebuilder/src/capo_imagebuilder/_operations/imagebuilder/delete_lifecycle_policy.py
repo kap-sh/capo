@@ -70,7 +70,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_imagebuilder.types.delete_lifecycle_policy_response.DeleteLifecyclePolicyResponse:
     out: capo_imagebuilder.types.delete_lifecycle_policy_response.DeleteLifecyclePolicyResponse = capo_imagebuilder.types.delete_lifecycle_policy_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -79,7 +79,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_imagebuilder.types.delete_lifecycle_policy_response.DeleteLifecyclePolicyResponse:
     out: capo_imagebuilder.types.delete_lifecycle_policy_response.DeleteLifecyclePolicyResponse = capo_imagebuilder.types.delete_lifecycle_policy_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

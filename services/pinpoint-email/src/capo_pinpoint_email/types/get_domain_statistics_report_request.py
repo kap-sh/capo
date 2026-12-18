@@ -26,4 +26,28 @@ def serialize_json(value: GetDomainStatisticsReportRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDomainStatisticsReportRequest:
     out: GetDomainStatisticsReportRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Domain") is not None:
+        out["domain"] = data["Domain"]
+    else:
+        out["domain"] = ""
+    if data.get("StartDate") is not None:
+        import capo_pinpoint_email.types.timestamp
+
+        out["start_date"] = capo_pinpoint_email.types.timestamp.deserialize_json(
+            data["StartDate"]
+        )
+    else:
+        import datetime
+
+        out["start_date"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("EndDate") is not None:
+        import capo_pinpoint_email.types.timestamp
+
+        out["end_date"] = capo_pinpoint_email.types.timestamp.deserialize_json(
+            data["EndDate"]
+        )
+    else:
+        import datetime
+
+        out["end_date"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
     return out

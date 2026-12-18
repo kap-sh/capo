@@ -38,6 +38,11 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> PutBucketLifecycleConfigurationRequest:
     out: PutBucketLifecycleConfigurationRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     child_lifecycle_configuration = el.find("LifecycleConfiguration")
     if child_lifecycle_configuration is not None:
         import capo_s3_control.types.lifecycle_configuration

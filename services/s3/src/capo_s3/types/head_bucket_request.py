@@ -25,4 +25,9 @@ def serialize_xml(value: HeadBucketRequest, parent: Element, tag: str) -> None:
 
 def deserialize_xml(el: Element) -> HeadBucketRequest:
     out: HeadBucketRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     return out

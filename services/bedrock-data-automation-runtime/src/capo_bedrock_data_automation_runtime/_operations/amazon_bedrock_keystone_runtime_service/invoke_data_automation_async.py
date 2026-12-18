@@ -74,7 +74,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_bedrock_data_automation_runtime.types.invoke_data_automation_async_response.InvokeDataAutomationAsyncResponse:
     out: capo_bedrock_data_automation_runtime.types.invoke_data_automation_async_response.InvokeDataAutomationAsyncResponse = capo_bedrock_data_automation_runtime.types.invoke_data_automation_async_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -83,7 +83,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_bedrock_data_automation_runtime.types.invoke_data_automation_async_response.InvokeDataAutomationAsyncResponse:
     out: capo_bedrock_data_automation_runtime.types.invoke_data_automation_async_response.InvokeDataAutomationAsyncResponse = capo_bedrock_data_automation_runtime.types.invoke_data_automation_async_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

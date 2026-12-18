@@ -63,7 +63,7 @@ def handle_response(
     capo_iotfleetwise.types.list_vehicles_in_fleet_response.ListVehiclesInFleetResponse
 ):
     out: capo_iotfleetwise.types.list_vehicles_in_fleet_response.ListVehiclesInFleetResponse = capo_iotfleetwise.types.list_vehicles_in_fleet_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     capo_iotfleetwise.types.list_vehicles_in_fleet_response.ListVehiclesInFleetResponse
 ):
     out: capo_iotfleetwise.types.list_vehicles_in_fleet_response.ListVehiclesInFleetResponse = capo_iotfleetwise.types.list_vehicles_in_fleet_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

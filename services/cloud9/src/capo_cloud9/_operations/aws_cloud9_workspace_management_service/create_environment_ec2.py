@@ -73,7 +73,7 @@ def handle_response(
 ) -> capo_cloud9.types.create_environment_ec2_result.CreateEnvironmentEC2Result:
     out: capo_cloud9.types.create_environment_ec2_result.CreateEnvironmentEC2Result = (
         capo_cloud9.types.create_environment_ec2_result.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_cloud9.types.create_environment_ec2_result.CreateEnvironmentEC2Result:
     out: capo_cloud9.types.create_environment_ec2_result.CreateEnvironmentEC2Result = (
         capo_cloud9.types.create_environment_ec2_result.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -40,6 +40,18 @@ def serialize_json(value: RenameTableRequest) -> dict:
 
 def deserialize_json(data: dict) -> RenameTableRequest:
     out: RenameTableRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableBucketARN") is not None:
+        out["table_bucket_arn"] = data["tableBucketARN"]
+    else:
+        out["table_bucket_arn"] = ""
+    if data.get("namespace") is not None:
+        out["namespace"] = data["namespace"]
+    else:
+        out["namespace"] = ""
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
     if data.get("newNamespaceName") is not None:
         out["new_namespace_name"] = data["newNamespaceName"]
     if data.get("newName") is not None:

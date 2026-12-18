@@ -44,6 +44,10 @@ def serialize_json(value: UpdateCampaignOutboundCallConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCampaignOutboundCallConfigRequest:
     out: UpdateCampaignOutboundCallConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("connectContactFlowId") is not None:
         out["connect_contact_flow_id"] = data["connectContactFlowId"]
     if data.get("connectSourcePhoneNumber") is not None:

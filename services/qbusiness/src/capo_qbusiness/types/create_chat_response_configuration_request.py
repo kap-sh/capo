@@ -49,6 +49,10 @@ def serialize_json(value: CreateChatResponseConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateChatResponseConfigurationRequest:
     out: CreateChatResponseConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
     else:

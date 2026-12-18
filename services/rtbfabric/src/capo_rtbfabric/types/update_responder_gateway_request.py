@@ -132,6 +132,10 @@ def deserialize_json(data: dict) -> UpdateResponderGatewayRequest:
         out["client_token"] = data["clientToken"]
     else:
         out["client_token"] = ""
+    if data.get("gatewayId") is not None:
+        out["gateway_id"] = data["gatewayId"]
+    else:
+        out["gateway_id"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("clientRoutingPolicy") is not None:

@@ -32,4 +32,26 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ListHostedZonesByVPCRequest:
     out: ListHostedZonesByVPCRequest = {}  # type: ignore[typeddict-item]
+    child_vpc_id = el.find("VPCId")
+    if child_vpc_id is not None:
+        out["vpc_id"] = str(child_vpc_id.text or "")
+    else:
+        out["vpc_id"] = ""
+    child_vpc_region = el.find("VPCRegion")
+    if child_vpc_region is not None:
+        import capo_route_53.types.vpc_region
+
+        out["vpc_region"] = capo_route_53.types.vpc_region.deserialize_xml(
+            child_vpc_region
+        )
+    else:
+        import typing
+
+        out["vpc_region"] = typing.cast("capo_route_53.types.vpc_region.VPCRegion", "")
+    child_max_items = el.find("MaxItems")
+    if child_max_items is not None:
+        out["max_items"] = int(child_max_items.text or "")
+    child_next_token = el.find("NextToken")
+    if child_next_token is not None:
+        out["next_token"] = str(child_next_token.text or "")
     return out

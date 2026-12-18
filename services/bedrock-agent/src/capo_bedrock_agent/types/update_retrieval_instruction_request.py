@@ -42,6 +42,10 @@ def serialize_json(value: UpdateRetrievalInstructionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRetrievalInstructionRequest:
     out: UpdateRetrievalInstructionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("retrievalInstructionId") is not None:
+        out["retrieval_instruction_id"] = data["retrievalInstructionId"]
+    else:
+        out["retrieval_instruction_id"] = ""
     if data.get("instruction") is not None:
         import capo_bedrock_agent.types.retrieval_instruction_content
 

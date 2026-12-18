@@ -31,6 +31,10 @@ def serialize_json(value: UpdateCampaignCommunicationTimeRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCampaignCommunicationTimeRequest:
     out: UpdateCampaignCommunicationTimeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("communicationTimeConfig") is not None:
         import capo_connectcampaignsv2.types.communication_time_config
 

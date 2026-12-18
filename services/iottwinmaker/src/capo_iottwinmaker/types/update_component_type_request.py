@@ -98,8 +98,16 @@ def serialize_json(value: UpdateComponentTypeRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateComponentTypeRequest:
     out: UpdateComponentTypeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
     if data.get("isSingleton") is not None:
         out["is_singleton"] = data["isSingleton"]
+    if data.get("componentTypeId") is not None:
+        out["component_type_id"] = data["componentTypeId"]
+    else:
+        out["component_type_id"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("propertyDefinitions") is not None:

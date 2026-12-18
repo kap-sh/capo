@@ -28,4 +28,10 @@ def serialize_json(value: DeleteCapacityProviderInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteCapacityProviderInput:
     out: DeleteCapacityProviderInput = {}  # type: ignore[typeddict-item]
+    if data.get("capacityProviderId") is not None:
+        out["capacity_provider_id"] = data["capacityProviderId"]
+    else:
+        out["capacity_provider_id"] = ""
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

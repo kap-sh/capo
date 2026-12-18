@@ -33,6 +33,10 @@ def serialize_json(value: ListActorsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListActorsInput:
     out: ListActorsInput = {}  # type: ignore[typeddict-item]
+    if data.get("memoryId") is not None:
+        out["memory_id"] = data["memoryId"]
+    else:
+        out["memory_id"] = ""
     if data.get("maxResults") is not None:
         out["max_results"] = data["maxResults"]
     if data.get("nextToken") is not None:

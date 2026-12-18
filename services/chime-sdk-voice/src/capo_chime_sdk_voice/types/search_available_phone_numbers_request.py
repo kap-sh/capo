@@ -47,4 +47,26 @@ def serialize_json(value: SearchAvailablePhoneNumbersRequest) -> dict:
 
 def deserialize_json(data: dict) -> SearchAvailablePhoneNumbersRequest:
     out: SearchAvailablePhoneNumbersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AreaCode") is not None:
+        out["area_code"] = data["AreaCode"]
+    if data.get("City") is not None:
+        out["city"] = data["City"]
+    if data.get("Country") is not None:
+        out["country"] = data["Country"]
+    if data.get("State") is not None:
+        out["state"] = data["State"]
+    if data.get("TollFreePrefix") is not None:
+        out["toll_free_prefix"] = data["TollFreePrefix"]
+    if data.get("PhoneNumberType") is not None:
+        import capo_chime_sdk_voice.types.phone_number_type
+
+        out["phone_number_type"] = (
+            capo_chime_sdk_voice.types.phone_number_type.deserialize_json(
+                data["PhoneNumberType"]
+            )
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

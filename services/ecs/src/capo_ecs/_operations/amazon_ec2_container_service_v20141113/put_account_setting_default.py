@@ -59,7 +59,7 @@ def handle_response(
     capo_ecs.types.put_account_setting_default_response.PutAccountSettingDefaultResponse
 ):
     out: capo_ecs.types.put_account_setting_default_response.PutAccountSettingDefaultResponse = capo_ecs.types.put_account_setting_default_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -70,7 +70,7 @@ async def async_handle_response(
     capo_ecs.types.put_account_setting_default_response.PutAccountSettingDefaultResponse
 ):
     out: capo_ecs.types.put_account_setting_default_response.PutAccountSettingDefaultResponse = capo_ecs.types.put_account_setting_default_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

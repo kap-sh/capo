@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_data_pipeline.types.report_task_progress_output.ReportTaskProgressOutput:
     out: capo_data_pipeline.types.report_task_progress_output.ReportTaskProgressOutput = capo_data_pipeline.types.report_task_progress_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_data_pipeline.types.report_task_progress_output.ReportTaskProgressOutput:
     out: capo_data_pipeline.types.report_task_progress_output.ReportTaskProgressOutput = capo_data_pipeline.types.report_task_progress_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

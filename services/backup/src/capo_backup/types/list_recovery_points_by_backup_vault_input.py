@@ -45,4 +45,34 @@ def serialize_json(value: ListRecoveryPointsByBackupVaultInput) -> dict:
 
 def deserialize_json(data: dict) -> ListRecoveryPointsByBackupVaultInput:
     out: ListRecoveryPointsByBackupVaultInput = {}  # type: ignore[typeddict-item]
+    if data.get("BackupVaultName") is not None:
+        out["backup_vault_name"] = data["BackupVaultName"]
+    else:
+        out["backup_vault_name"] = ""
+    if data.get("BackupVaultAccountId") is not None:
+        out["backup_vault_account_id"] = data["BackupVaultAccountId"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("ByResourceArn") is not None:
+        out["by_resource_arn"] = data["ByResourceArn"]
+    if data.get("ByResourceType") is not None:
+        out["by_resource_type"] = data["ByResourceType"]
+    if data.get("ByBackupPlanId") is not None:
+        out["by_backup_plan_id"] = data["ByBackupPlanId"]
+    if data.get("ByCreatedBefore") is not None:
+        import capo_backup.types.timestamp
+
+        out["by_created_before"] = capo_backup.types.timestamp.deserialize_json(
+            data["ByCreatedBefore"]
+        )
+    if data.get("ByCreatedAfter") is not None:
+        import capo_backup.types.timestamp
+
+        out["by_created_after"] = capo_backup.types.timestamp.deserialize_json(
+            data["ByCreatedAfter"]
+        )
+    if data.get("ByParentRecoveryPointArn") is not None:
+        out["by_parent_recovery_point_arn"] = data["ByParentRecoveryPointArn"]
     return out

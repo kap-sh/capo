@@ -21,4 +21,8 @@ def serialize_json(value: GetBrowserSettingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetBrowserSettingsRequest:
     out: GetBrowserSettingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("browserSettingsArn") is not None:
+        out["browser_settings_arn"] = data["browserSettingsArn"]
+    else:
+        out["browser_settings_arn"] = ""
     return out

@@ -21,4 +21,8 @@ def serialize_json(value: GetRecoveryGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRecoveryGroupRequest:
     out: GetRecoveryGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("RecoveryGroupName") is not None:
+        out["recovery_group_name"] = data["RecoveryGroupName"]
+    else:
+        out["recovery_group_name"] = ""
     return out

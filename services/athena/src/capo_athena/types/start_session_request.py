@@ -87,6 +87,10 @@ def deserialize_json(data: dict) -> StartSessionRequest:
     out: StartSessionRequest = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
+    if data.get("WorkGroup") is not None:
+        out["work_group"] = data["WorkGroup"]
+    else:
+        out["work_group"] = ""
     if data.get("EngineConfiguration") is not None:
         import capo_athena.types.engine_configuration
 

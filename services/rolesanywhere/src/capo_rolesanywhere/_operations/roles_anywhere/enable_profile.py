@@ -53,7 +53,7 @@ def handle_response(
 ) -> capo_rolesanywhere.types.profile_detail_response.ProfileDetailResponse:
     out: capo_rolesanywhere.types.profile_detail_response.ProfileDetailResponse = (
         capo_rolesanywhere.types.profile_detail_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -64,7 +64,7 @@ async def async_handle_response(
 ) -> capo_rolesanywhere.types.profile_detail_response.ProfileDetailResponse:
     out: capo_rolesanywhere.types.profile_detail_response.ProfileDetailResponse = (
         capo_rolesanywhere.types.profile_detail_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

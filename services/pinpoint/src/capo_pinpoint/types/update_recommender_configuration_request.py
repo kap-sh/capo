@@ -33,6 +33,10 @@ def serialize_json(value: UpdateRecommenderConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRecommenderConfigurationRequest:
     out: UpdateRecommenderConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("RecommenderId") is not None:
+        out["recommender_id"] = data["RecommenderId"]
+    else:
+        out["recommender_id"] = ""
     if data.get("UpdateRecommenderConfiguration") is not None:
         import capo_pinpoint.types.update_recommender_configuration_shape
 

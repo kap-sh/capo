@@ -36,6 +36,10 @@ def serialize_json(value: UpdateMarketplaceModelEndpointRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateMarketplaceModelEndpointRequest:
     out: UpdateMarketplaceModelEndpointRequest = {}  # type: ignore[typeddict-item]
+    if data.get("endpointArn") is not None:
+        out["endpoint_arn"] = data["endpointArn"]
+    else:
+        out["endpoint_arn"] = ""
     if data.get("endpointConfig") is not None:
         import capo_bedrock.types.endpoint_config
 

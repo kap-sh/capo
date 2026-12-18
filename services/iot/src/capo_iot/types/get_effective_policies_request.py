@@ -37,4 +37,6 @@ def deserialize_json(data: dict) -> GetEffectivePoliciesRequest:
         out["principal"] = data["principal"]
     if data.get("cognitoIdentityPoolId") is not None:
         out["cognito_identity_pool_id"] = data["cognitoIdentityPoolId"]
+    if data.get("thingName") is not None:
+        out["thing_name"] = data["thingName"]
     return out

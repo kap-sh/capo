@@ -46,6 +46,10 @@ def serialize_json(value: RevokeVpcEndpointAccessRequest) -> dict:
 
 def deserialize_json(data: dict) -> RevokeVpcEndpointAccessRequest:
     out: RevokeVpcEndpointAccessRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("Account") is not None:
         out["account"] = data["Account"]
     if data.get("Service") is not None:

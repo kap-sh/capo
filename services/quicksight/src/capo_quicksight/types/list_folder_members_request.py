@@ -30,4 +30,16 @@ def serialize_json(value: ListFolderMembersRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListFolderMembersRequest:
     out: ListFolderMembersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("FolderId") is not None:
+        out["folder_id"] = data["FolderId"]
+    else:
+        out["folder_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

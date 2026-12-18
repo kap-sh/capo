@@ -21,4 +21,8 @@ def serialize_json(value: DeleteMitigationActionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteMitigationActionRequest:
     out: DeleteMitigationActionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("actionName") is not None:
+        out["action_name"] = data["actionName"]
+    else:
+        out["action_name"] = ""
     return out

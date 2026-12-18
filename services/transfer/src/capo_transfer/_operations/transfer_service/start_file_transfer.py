@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_transfer.types.start_file_transfer_response.StartFileTransferResponse:
     out: capo_transfer.types.start_file_transfer_response.StartFileTransferResponse = (
         capo_transfer.types.start_file_transfer_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_transfer.types.start_file_transfer_response.StartFileTransferResponse:
     out: capo_transfer.types.start_file_transfer_response.StartFileTransferResponse = (
         capo_transfer.types.start_file_transfer_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

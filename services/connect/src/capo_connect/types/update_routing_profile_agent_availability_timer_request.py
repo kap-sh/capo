@@ -36,6 +36,14 @@ def serialize_json(value: UpdateRoutingProfileAgentAvailabilityTimerRequest) -> 
 
 def deserialize_json(data: dict) -> UpdateRoutingProfileAgentAvailabilityTimerRequest:
     out: UpdateRoutingProfileAgentAvailabilityTimerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("RoutingProfileId") is not None:
+        out["routing_profile_id"] = data["RoutingProfileId"]
+    else:
+        out["routing_profile_id"] = ""
     if data.get("AgentAvailabilityTimer") is not None:
         import capo_connect.types.agent_availability_timer
 

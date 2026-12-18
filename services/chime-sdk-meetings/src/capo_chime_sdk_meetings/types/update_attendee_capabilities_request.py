@@ -37,6 +37,14 @@ def serialize_json(value: UpdateAttendeeCapabilitiesRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAttendeeCapabilitiesRequest:
     out: UpdateAttendeeCapabilitiesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MeetingId") is not None:
+        out["meeting_id"] = data["MeetingId"]
+    else:
+        out["meeting_id"] = ""
+    if data.get("AttendeeId") is not None:
+        out["attendee_id"] = data["AttendeeId"]
+    else:
+        out["attendee_id"] = ""
     if data.get("Capabilities") is not None:
         import capo_chime_sdk_meetings.types.attendee_capabilities
 

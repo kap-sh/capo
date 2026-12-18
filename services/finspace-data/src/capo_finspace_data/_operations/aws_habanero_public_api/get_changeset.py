@@ -72,7 +72,7 @@ def handle_response(
 ) -> capo_finspace_data.types.get_changeset_response.GetChangesetResponse:
     out: capo_finspace_data.types.get_changeset_response.GetChangesetResponse = (
         capo_finspace_data.types.get_changeset_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -83,7 +83,7 @@ async def async_handle_response(
 ) -> capo_finspace_data.types.get_changeset_response.GetChangesetResponse:
     out: capo_finspace_data.types.get_changeset_response.GetChangesetResponse = (
         capo_finspace_data.types.get_changeset_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

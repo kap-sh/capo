@@ -32,4 +32,20 @@ def serialize_json(value: ListContactFlowModulesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListContactFlowModulesRequest:
     out: ListContactFlowModulesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("ContactFlowModuleState") is not None:
+        import capo_connect.types.contact_flow_module_state
+
+        out["contact_flow_module_state"] = (
+            capo_connect.types.contact_flow_module_state.deserialize_json(
+                data["ContactFlowModuleState"]
+            )
+        )
     return out

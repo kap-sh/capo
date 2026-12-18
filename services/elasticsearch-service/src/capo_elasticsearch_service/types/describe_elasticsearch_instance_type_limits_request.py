@@ -27,4 +27,25 @@ def serialize_json(value: DescribeElasticsearchInstanceTypeLimitsRequest) -> dic
 
 def deserialize_json(data: dict) -> DescribeElasticsearchInstanceTypeLimitsRequest:
     out: DescribeElasticsearchInstanceTypeLimitsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    if data.get("InstanceType") is not None:
+        import capo_elasticsearch_service.types.es_partition_instance_type
+
+        out["instance_type"] = (
+            capo_elasticsearch_service.types.es_partition_instance_type.deserialize_json(
+                data["InstanceType"]
+            )
+        )
+    else:
+        import typing
+
+        out["instance_type"] = typing.cast(
+            "capo_elasticsearch_service.types.es_partition_instance_type.ESPartitionInstanceType",
+            "",
+        )
+    if data.get("ElasticsearchVersion") is not None:
+        out["elasticsearch_version"] = data["ElasticsearchVersion"]
+    else:
+        out["elasticsearch_version"] = ""
     return out

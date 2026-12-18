@@ -29,4 +29,9 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> DescribeMultiRegionAccessPointOperationRequest:
     out: DescribeMultiRegionAccessPointOperationRequest = {}  # type: ignore[typeddict-item]
+    child_request_token_arn = el.find("RequestTokenARN")
+    if child_request_token_arn is not None:
+        out["request_token_arn"] = str(child_request_token_arn.text or "")
+    else:
+        out["request_token_arn"] = ""
     return out

@@ -23,4 +23,12 @@ def serialize_json(value: StartIngestionRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartIngestionRequest:
     out: StartIngestionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ingestionIdentifier") is not None:
+        out["ingestion_identifier"] = data["ingestionIdentifier"]
+    else:
+        out["ingestion_identifier"] = ""
+    if data.get("appBundleIdentifier") is not None:
+        out["app_bundle_identifier"] = data["appBundleIdentifier"]
+    else:
+        out["app_bundle_identifier"] = ""
     return out

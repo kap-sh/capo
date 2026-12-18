@@ -30,6 +30,10 @@ def serialize_json(value: DisassociateAnalyticsDataSetRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateAnalyticsDataSetRequest:
     out: DisassociateAnalyticsDataSetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("DataSetId") is not None:
         out["data_set_id"] = data["DataSetId"]
     else:

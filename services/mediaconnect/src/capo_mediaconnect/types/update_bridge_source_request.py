@@ -49,6 +49,10 @@ def serialize_json(value: UpdateBridgeSourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateBridgeSourceRequest:
     out: UpdateBridgeSourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("BridgeArn") is not None:
+        out["bridge_arn"] = data["BridgeArn"]
+    else:
+        out["bridge_arn"] = ""
     if data.get("flowSource") is not None:
         import capo_mediaconnect.types.update_bridge_flow_source_request
 
@@ -65,4 +69,8 @@ def deserialize_json(data: dict) -> UpdateBridgeSourceRequest:
                 data["networkSource"]
             )
         )
+    if data.get("SourceName") is not None:
+        out["source_name"] = data["SourceName"]
+    else:
+        out["source_name"] = ""
     return out

@@ -57,6 +57,14 @@ def serialize_json(value: UpdateCapabilityRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCapabilityRequest:
     out: UpdateCapabilityRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clusterName") is not None:
+        out["cluster_name"] = data["clusterName"]
+    else:
+        out["cluster_name"] = ""
+    if data.get("capabilityName") is not None:
+        out["capability_name"] = data["capabilityName"]
+    else:
+        out["capability_name"] = ""
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
     if data.get("configuration") is not None:

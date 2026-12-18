@@ -25,6 +25,10 @@ def serialize_json(value: UpdateGatewayRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateGatewayRequest:
     out: UpdateGatewayRequest = {}  # type: ignore[typeddict-item]
+    if data.get("gatewayId") is not None:
+        out["gateway_id"] = data["gatewayId"]
+    else:
+        out["gateway_id"] = ""
     if data.get("gatewayName") is not None:
         out["gateway_name"] = data["gatewayName"]
     else:

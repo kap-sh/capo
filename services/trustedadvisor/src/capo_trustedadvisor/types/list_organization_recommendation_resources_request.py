@@ -38,4 +38,32 @@ def serialize_json(value: ListOrganizationRecommendationResourcesRequest) -> dic
 
 def deserialize_json(data: dict) -> ListOrganizationRecommendationResourcesRequest:
     out: ListOrganizationRecommendationResourcesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("status") is not None:
+        import capo_trustedadvisor.types.resource_status
+
+        out["status"] = capo_trustedadvisor.types.resource_status.deserialize_json(
+            data["status"]
+        )
+    if data.get("exclusionStatus") is not None:
+        import capo_trustedadvisor.types.exclusion_status
+
+        out["exclusion_status"] = (
+            capo_trustedadvisor.types.exclusion_status.deserialize_json(
+                data["exclusionStatus"]
+            )
+        )
+    if data.get("regionCode") is not None:
+        out["region_code"] = data["regionCode"]
+    if data.get("organizationRecommendationIdentifier") is not None:
+        out["organization_recommendation_identifier"] = data[
+            "organizationRecommendationIdentifier"
+        ]
+    else:
+        out["organization_recommendation_identifier"] = ""
+    if data.get("affectedAccountId") is not None:
+        out["affected_account_id"] = data["affectedAccountId"]
     return out

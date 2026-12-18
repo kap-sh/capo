@@ -32,6 +32,10 @@ def serialize_json(value: UpdateBrokerCountRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateBrokerCountRequest:
     out: UpdateBrokerCountRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ClusterArn") is not None:
+        out["cluster_arn"] = data["ClusterArn"]
+    else:
+        out["cluster_arn"] = ""
     if data.get("currentVersion") is not None:
         out["current_version"] = data["currentVersion"]
     if data.get("targetNumberOfBrokerNodes") is not None:

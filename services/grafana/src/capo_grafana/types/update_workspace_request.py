@@ -156,6 +156,10 @@ def deserialize_json(data: dict) -> UpdateWorkspaceRequest:
         )
     if data.get("workspaceDescription") is not None:
         out["workspace_description"] = data["workspaceDescription"]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
     if data.get("workspaceName") is not None:
         out["workspace_name"] = data["workspaceName"]
     if data.get("workspaceNotificationDestinations") is not None:

@@ -63,6 +63,10 @@ def serialize_json(value: UpdateDeploymentStrategyRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDeploymentStrategyRequest:
     out: UpdateDeploymentStrategyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DeploymentStrategyId") is not None:
+        out["deployment_strategy_id"] = data["DeploymentStrategyId"]
+    else:
+        out["deployment_strategy_id"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("DeploymentDurationInMinutes") is not None:

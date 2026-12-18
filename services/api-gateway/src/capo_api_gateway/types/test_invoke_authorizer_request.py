@@ -79,6 +79,14 @@ def serialize_json(value: TestInvokeAuthorizerRequest) -> dict:
 
 def deserialize_json(data: dict) -> TestInvokeAuthorizerRequest:
     out: TestInvokeAuthorizerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
+    if data.get("authorizerId") is not None:
+        out["authorizer_id"] = data["authorizerId"]
+    else:
+        out["authorizer_id"] = ""
     if data.get("headers") is not None:
         import capo_api_gateway.types.map_of_string_to_string
 

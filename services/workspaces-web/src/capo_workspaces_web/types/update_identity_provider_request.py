@@ -53,6 +53,10 @@ def serialize_json(value: UpdateIdentityProviderRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateIdentityProviderRequest:
     out: UpdateIdentityProviderRequest = {}  # type: ignore[typeddict-item]
+    if data.get("identityProviderArn") is not None:
+        out["identity_provider_arn"] = data["identityProviderArn"]
+    else:
+        out["identity_provider_arn"] = ""
     if data.get("identityProviderName") is not None:
         out["identity_provider_name"] = data["identityProviderName"]
     if data.get("identityProviderType") is not None:

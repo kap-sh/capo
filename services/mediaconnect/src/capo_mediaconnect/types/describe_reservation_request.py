@@ -21,4 +21,8 @@ def serialize_json(value: DescribeReservationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeReservationRequest:
     out: DescribeReservationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ReservationArn") is not None:
+        out["reservation_arn"] = data["ReservationArn"]
+    else:
+        out["reservation_arn"] = ""
     return out

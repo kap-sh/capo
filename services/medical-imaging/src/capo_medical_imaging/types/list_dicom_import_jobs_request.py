@@ -29,4 +29,18 @@ def serialize_json(value: ListDICOMImportJobsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDICOMImportJobsRequest:
     out: ListDICOMImportJobsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("datastoreId") is not None:
+        out["datastore_id"] = data["datastoreId"]
+    else:
+        out["datastore_id"] = ""
+    if data.get("jobStatus") is not None:
+        import capo_medical_imaging.types.job_status
+
+        out["job_status"] = capo_medical_imaging.types.job_status.deserialize_json(
+            data["jobStatus"]
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

@@ -64,6 +64,14 @@ def serialize_json(value: SearchProfilesRequest) -> dict:
 
 def deserialize_json(data: dict) -> SearchProfilesRequest:
     out: SearchProfilesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("KeyName") is not None:
         out["key_name"] = data["KeyName"]
     else:

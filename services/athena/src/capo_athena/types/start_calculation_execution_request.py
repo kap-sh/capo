@@ -51,6 +51,10 @@ def serialize_json(value: StartCalculationExecutionRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartCalculationExecutionRequest:
     out: StartCalculationExecutionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SessionId") is not None:
+        out["session_id"] = data["SessionId"]
+    else:
+        out["session_id"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("CalculationConfiguration") is not None:

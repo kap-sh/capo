@@ -23,4 +23,12 @@ def serialize_json(value: DeleteSegmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteSegmentRequest:
     out: DeleteSegmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("SegmentId") is not None:
+        out["segment_id"] = data["SegmentId"]
+    else:
+        out["segment_id"] = ""
     return out

@@ -21,4 +21,8 @@ def serialize_json(value: StopAdvancedPromptOptimizationJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> StopAdvancedPromptOptimizationJobRequest:
     out: StopAdvancedPromptOptimizationJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("jobIdentifier") is not None:
+        out["job_identifier"] = data["jobIdentifier"]
+    else:
+        out["job_identifier"] = ""
     return out

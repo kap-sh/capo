@@ -21,4 +21,8 @@ def serialize_json(value: GetStreamForSegmentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetStreamForSegmentsRequest:
     out: GetStreamForSegmentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     return out

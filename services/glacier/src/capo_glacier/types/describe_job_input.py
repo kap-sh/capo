@@ -25,4 +25,16 @@ def serialize_json(value: DescribeJobInput) -> dict:
 
 def deserialize_json(data: dict) -> DescribeJobInput:
     out: DescribeJobInput = {}  # type: ignore[typeddict-item]
+    if data.get("accountId") is not None:
+        out["account_id"] = data["accountId"]
+    else:
+        out["account_id"] = ""
+    if data.get("vaultName") is not None:
+        out["vault_name"] = data["vaultName"]
+    else:
+        out["vault_name"] = ""
+    if data.get("jobId") is not None:
+        out["job_id"] = data["jobId"]
+    else:
+        out["job_id"] = ""
     return out

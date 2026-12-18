@@ -33,6 +33,10 @@ def serialize_json(value: UpdateCampaignChannelSubtypeConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCampaignChannelSubtypeConfigRequest:
     out: UpdateCampaignChannelSubtypeConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("channelSubtypeConfig") is not None:
         import capo_connectcampaignsv2.types.channel_subtype_config
 

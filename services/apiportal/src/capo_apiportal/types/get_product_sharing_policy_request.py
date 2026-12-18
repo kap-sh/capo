@@ -21,4 +21,8 @@ def serialize_json(value: GetProductSharingPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetProductSharingPolicyRequest:
     out: GetProductSharingPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("productId") is not None:
+        out["product_id"] = data["productId"]
+    else:
+        out["product_id"] = ""
     return out

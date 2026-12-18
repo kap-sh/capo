@@ -24,4 +24,8 @@ def serialize_json(value: DisableOperatorAppInput) -> dict:
 
 def deserialize_json(data: dict) -> DisableOperatorAppInput:
     out: DisableOperatorAppInput = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
     return out

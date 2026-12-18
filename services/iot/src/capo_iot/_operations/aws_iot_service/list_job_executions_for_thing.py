@@ -58,7 +58,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iot.types.list_job_executions_for_thing_response.ListJobExecutionsForThingResponse:
     out: capo_iot.types.list_job_executions_for_thing_response.ListJobExecutionsForThingResponse = capo_iot.types.list_job_executions_for_thing_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot.types.list_job_executions_for_thing_response.ListJobExecutionsForThingResponse:
     out: capo_iot.types.list_job_executions_for_thing_response.ListJobExecutionsForThingResponse = capo_iot.types.list_job_executions_for_thing_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

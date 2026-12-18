@@ -24,4 +24,10 @@ def serialize_json(value: DeleteWorkspaceRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteWorkspaceRequest:
     out: DeleteWorkspaceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

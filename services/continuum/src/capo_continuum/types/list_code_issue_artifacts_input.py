@@ -35,4 +35,24 @@ def serialize_json(value: ListCodeIssueArtifactsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListCodeIssueArtifactsInput:
     out: ListCodeIssueArtifactsInput = {}  # type: ignore[typeddict-item]
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
+    if data.get("issueId") is not None:
+        out["issue_id"] = data["issueId"]
+    else:
+        out["issue_id"] = ""
+    if data.get("artifactType") is not None:
+        import capo_continuum.types.issue_artifact_type
+
+        out["artifact_type"] = (
+            capo_continuum.types.issue_artifact_type.deserialize_json(
+                data["artifactType"]
+            )
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

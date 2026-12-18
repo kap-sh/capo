@@ -33,4 +33,14 @@ def serialize_json(value: GetApiKeysRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetApiKeysRequest:
     out: GetApiKeysRequest = {}  # type: ignore[typeddict-item]
+    if data.get("position") is not None:
+        out["position"] = data["position"]
+    if data.get("limit") is not None:
+        out["limit"] = data["limit"]
+    if data.get("nameQuery") is not None:
+        out["name_query"] = data["nameQuery"]
+    if data.get("customerId") is not None:
+        out["customer_id"] = data["customerId"]
+    if data.get("includeValues") is not None:
+        out["include_values"] = data["includeValues"]
     return out

@@ -102,7 +102,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_imagebuilder.types.create_container_recipe_response.CreateContainerRecipeResponse:
     out: capo_imagebuilder.types.create_container_recipe_response.CreateContainerRecipeResponse = capo_imagebuilder.types.create_container_recipe_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -111,7 +111,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_imagebuilder.types.create_container_recipe_response.CreateContainerRecipeResponse:
     out: capo_imagebuilder.types.create_container_recipe_response.CreateContainerRecipeResponse = capo_imagebuilder.types.create_container_recipe_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

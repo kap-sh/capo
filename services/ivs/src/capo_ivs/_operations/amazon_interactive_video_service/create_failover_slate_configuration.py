@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ivs.types.create_failover_slate_configuration_response.CreateFailoverSlateConfigurationResponse:
     out: capo_ivs.types.create_failover_slate_configuration_response.CreateFailoverSlateConfigurationResponse = capo_ivs.types.create_failover_slate_configuration_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -76,7 +76,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ivs.types.create_failover_slate_configuration_response.CreateFailoverSlateConfigurationResponse:
     out: capo_ivs.types.create_failover_slate_configuration_response.CreateFailoverSlateConfigurationResponse = capo_ivs.types.create_failover_slate_configuration_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

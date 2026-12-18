@@ -21,4 +21,8 @@ def serialize_json(value: DeleteNetworkSettingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteNetworkSettingsRequest:
     out: DeleteNetworkSettingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkSettingsArn") is not None:
+        out["network_settings_arn"] = data["networkSettingsArn"]
+    else:
+        out["network_settings_arn"] = ""
     return out

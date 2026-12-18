@@ -48,6 +48,11 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> PutBucketReplicationRequest:
     out: PutBucketReplicationRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     child_replication_configuration = el.find("ReplicationConfiguration")
     if child_replication_configuration is not None:
         import capo_s3.types.replication_configuration

@@ -52,10 +52,20 @@ def serialize_json(value: UpdateAppRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAppRequest:
     out: UpdateAppRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("description") is not None:
         out["description"] = data["description"]
+    if data.get("scope") is not None:
+        import capo_appmonetization.types.request_scope
+
+        out["scope"] = capo_appmonetization.types.request_scope.deserialize_json(
+            data["scope"]
+        )
     if data.get("costTracking") is not None:
         import capo_appmonetization.types.cost_tracking_configuration
 

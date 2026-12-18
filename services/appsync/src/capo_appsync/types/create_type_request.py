@@ -32,6 +32,10 @@ def serialize_json(value: CreateTypeRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateTypeRequest:
     out: CreateTypeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("apiId") is not None:
+        out["api_id"] = data["apiId"]
+    else:
+        out["api_id"] = ""
     if data.get("definition") is not None:
         out["definition"] = data["definition"]
     else:

@@ -46,6 +46,10 @@ def serialize_json(value: CreateContactRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateContactRequest:
     out: CreateContactRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ContactListName") is not None:
+        out["contact_list_name"] = data["ContactListName"]
+    else:
+        out["contact_list_name"] = ""
     if data.get("EmailAddress") is not None:
         out["email_address"] = data["EmailAddress"]
     else:

@@ -66,7 +66,7 @@ def handle_response(
 ) -> capo_directory_service_data.types.search_users_result.SearchUsersResult:
     out: capo_directory_service_data.types.search_users_result.SearchUsersResult = (
         capo_directory_service_data.types.search_users_result.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -77,7 +77,7 @@ async def async_handle_response(
 ) -> capo_directory_service_data.types.search_users_result.SearchUsersResult:
     out: capo_directory_service_data.types.search_users_result.SearchUsersResult = (
         capo_directory_service_data.types.search_users_result.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

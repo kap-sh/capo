@@ -32,4 +32,12 @@ def deserialize_json(data: dict) -> UpdateUserHierarchyGroupNameRequest:
         out["name"] = data["Name"]
     else:
         out["name"] = ""
+    if data.get("HierarchyGroupId") is not None:
+        out["hierarchy_group_id"] = data["HierarchyGroupId"]
+    else:
+        out["hierarchy_group_id"] = ""
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     return out

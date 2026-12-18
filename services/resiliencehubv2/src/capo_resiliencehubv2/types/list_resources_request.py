@@ -37,4 +37,26 @@ def serialize_json(value: ListResourcesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListResourcesRequest:
     out: ListResourcesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("serviceArn") is not None:
+        out["service_arn"] = data["serviceArn"]
+    else:
+        out["service_arn"] = ""
+    if data.get("serviceFunctionId") is not None:
+        out["service_function_id"] = data["serviceFunctionId"]
+    if data.get("awsRegion") is not None:
+        out["aws_region"] = data["awsRegion"]
+    if data.get("resourceTypes") is not None:
+        import capo_resiliencehubv2.types.resource_type_filter_list
+
+        out["resource_types"] = (
+            capo_resiliencehubv2.types.resource_type_filter_list.deserialize_json(
+                data["resourceTypes"]
+            )
+        )
+    if data.get("billable") is not None:
+        out["billable"] = data["billable"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

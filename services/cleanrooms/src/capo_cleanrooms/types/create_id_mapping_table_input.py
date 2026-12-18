@@ -58,6 +58,10 @@ def serialize_json(value: CreateIdMappingTableInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateIdMappingTableInput:
     out: CreateIdMappingTableInput = {}  # type: ignore[typeddict-item]
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     else:

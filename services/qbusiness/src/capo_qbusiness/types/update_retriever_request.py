@@ -46,6 +46,14 @@ def serialize_json(value: UpdateRetrieverRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRetrieverRequest:
     out: UpdateRetrieverRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("retrieverId") is not None:
+        out["retriever_id"] = data["retrieverId"]
+    else:
+        out["retriever_id"] = ""
     if data.get("configuration") is not None:
         import capo_qbusiness.types.retriever_configuration
 

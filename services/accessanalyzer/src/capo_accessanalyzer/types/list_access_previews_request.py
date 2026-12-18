@@ -26,4 +26,12 @@ def serialize_json(value: ListAccessPreviewsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAccessPreviewsRequest:
     out: ListAccessPreviewsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("analyzerArn") is not None:
+        out["analyzer_arn"] = data["analyzerArn"]
+    else:
+        out["analyzer_arn"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

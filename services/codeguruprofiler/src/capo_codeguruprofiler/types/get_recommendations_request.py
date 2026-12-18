@@ -31,4 +31,30 @@ def serialize_json(value: GetRecommendationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRecommendationsRequest:
     out: GetRecommendationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profilingGroupName") is not None:
+        out["profiling_group_name"] = data["profilingGroupName"]
+    else:
+        out["profiling_group_name"] = ""
+    if data.get("startTime") is not None:
+        import capo_codeguruprofiler.types.timestamp
+
+        out["start_time"] = capo_codeguruprofiler.types.timestamp.deserialize_json(
+            data["startTime"]
+        )
+    else:
+        import datetime
+
+        out["start_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("endTime") is not None:
+        import capo_codeguruprofiler.types.timestamp
+
+        out["end_time"] = capo_codeguruprofiler.types.timestamp.deserialize_json(
+            data["endTime"]
+        )
+    else:
+        import datetime
+
+        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("locale") is not None:
+        out["locale"] = data["locale"]
     return out

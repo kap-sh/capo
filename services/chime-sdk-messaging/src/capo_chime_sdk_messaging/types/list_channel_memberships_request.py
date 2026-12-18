@@ -39,6 +39,24 @@ def serialize_json(value: ListChannelMembershipsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListChannelMembershipsRequest:
     out: ListChannelMembershipsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelArn") is not None:
+        out["channel_arn"] = data["ChannelArn"]
+    else:
+        out["channel_arn"] = ""
+    if data.get("Type") is not None:
+        import capo_chime_sdk_messaging.types.channel_membership_type
+
+        out["type"] = (
+            capo_chime_sdk_messaging.types.channel_membership_type.deserialize_json(
+                data["Type"]
+            )
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("SubChannelId") is not None:
+        out["sub_channel_id"] = data["SubChannelId"]
     return out
 
 

@@ -76,6 +76,10 @@ def serialize_json(value: UpdatePortalRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdatePortalRequest:
     out: UpdatePortalRequest = {}  # type: ignore[typeddict-item]
+    if data.get("portalId") is not None:
+        out["portal_id"] = data["portalId"]
+    else:
+        out["portal_id"] = ""
     if data.get("portalContent") is not None:
         import capo_apiportal.types.portal_content
 

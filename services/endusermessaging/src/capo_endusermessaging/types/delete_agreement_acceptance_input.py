@@ -21,4 +21,8 @@ def serialize_json(value: DeleteAgreementAcceptanceInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteAgreementAcceptanceInput:
     out: DeleteAgreementAcceptanceInput = {}  # type: ignore[typeddict-item]
+    if data.get("acceptanceId") is not None:
+        out["acceptance_id"] = data["acceptanceId"]
+    else:
+        out["acceptance_id"] = ""
     return out

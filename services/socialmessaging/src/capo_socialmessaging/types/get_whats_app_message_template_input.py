@@ -36,4 +36,14 @@ def serialize_json(value: GetWhatsAppMessageTemplateInput) -> dict:
 
 def deserialize_json(data: dict) -> GetWhatsAppMessageTemplateInput:
     out: GetWhatsAppMessageTemplateInput = {}  # type: ignore[typeddict-item]
+    if data.get("metaTemplateId") is not None:
+        out["meta_template_id"] = data["metaTemplateId"]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
+    if data.get("templateName") is not None:
+        out["template_name"] = data["templateName"]
+    if data.get("templateLanguageCode") is not None:
+        out["template_language_code"] = data["templateLanguageCode"]
     return out

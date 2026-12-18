@@ -36,12 +36,18 @@ def serialize_json(value: CreatePackageRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreatePackageRequest:
     out: CreatePackageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("packageName") is not None:
+        out["package_name"] = data["packageName"]
+    else:
+        out["package_name"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("tags") is not None:
         import capo_iot.types.tag_map
 
         out["tags"] = capo_iot.types.tag_map.deserialize_json(data["tags"])
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out
 
 

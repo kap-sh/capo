@@ -79,4 +79,8 @@ def deserialize_json(data: dict) -> UpdateScheduledAuditRequest:
                 data["targetCheckNames"]
             )
         )
+    if data.get("scheduledAuditName") is not None:
+        out["scheduled_audit_name"] = data["scheduledAuditName"]
+    else:
+        out["scheduled_audit_name"] = ""
     return out

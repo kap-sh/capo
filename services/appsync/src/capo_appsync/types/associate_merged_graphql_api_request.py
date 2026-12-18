@@ -41,6 +41,10 @@ def serialize_json(value: AssociateMergedGraphqlApiRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateMergedGraphqlApiRequest:
     out: AssociateMergedGraphqlApiRequest = {}  # type: ignore[typeddict-item]
+    if data.get("sourceApiIdentifier") is not None:
+        out["source_api_identifier"] = data["sourceApiIdentifier"]
+    else:
+        out["source_api_identifier"] = ""
     if data.get("mergedApiIdentifier") is not None:
         out["merged_api_identifier"] = data["mergedApiIdentifier"]
     else:

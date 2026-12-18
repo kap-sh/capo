@@ -39,6 +39,10 @@ def serialize_json(value: StartNextPendingJobExecutionRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartNextPendingJobExecutionRequest:
     out: StartNextPendingJobExecutionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("thingName") is not None:
+        out["thing_name"] = data["thingName"]
+    else:
+        out["thing_name"] = ""
     if data.get("statusDetails") is not None:
         import capo_iot_jobs_data_plane.types.details_map
 

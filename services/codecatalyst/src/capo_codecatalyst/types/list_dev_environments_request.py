@@ -42,6 +42,10 @@ def serialize_json(value: ListDevEnvironmentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDevEnvironmentsRequest:
     out: ListDevEnvironmentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("spaceName") is not None:
+        out["space_name"] = data["spaceName"]
+    else:
+        out["space_name"] = ""
     if data.get("projectName") is not None:
         out["project_name"] = data["projectName"]
     if data.get("filters") is not None:

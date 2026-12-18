@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_tnb.types.validate_sol_network_package_content_output.ValidateSolNetworkPackageContentOutput:
     out: capo_tnb.types.validate_sol_network_package_content_output.ValidateSolNetworkPackageContentOutput = capo_tnb.types.validate_sol_network_package_content_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_tnb.types.validate_sol_network_package_content_output.ValidateSolNetworkPackageContentOutput:
     out: capo_tnb.types.validate_sol_network_package_content_output.ValidateSolNetworkPackageContentOutput = capo_tnb.types.validate_sol_network_package_content_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

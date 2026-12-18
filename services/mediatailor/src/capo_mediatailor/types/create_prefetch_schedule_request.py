@@ -92,6 +92,14 @@ def deserialize_json(data: dict) -> CreatePrefetchScheduleRequest:
                 data["Consumption"]
             )
         )
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
+    if data.get("PlaybackConfigurationName") is not None:
+        out["playback_configuration_name"] = data["PlaybackConfigurationName"]
+    else:
+        out["playback_configuration_name"] = ""
     if data.get("Retrieval") is not None:
         import capo_mediatailor.types.prefetch_retrieval
 

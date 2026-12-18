@@ -47,6 +47,14 @@ def serialize_json(value: UpdateChannelMessageRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateChannelMessageRequest:
     out: UpdateChannelMessageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelArn") is not None:
+        out["channel_arn"] = data["ChannelArn"]
+    else:
+        out["channel_arn"] = ""
+    if data.get("MessageId") is not None:
+        out["message_id"] = data["MessageId"]
+    else:
+        out["message_id"] = ""
     if data.get("Content") is not None:
         out["content"] = data["Content"]
     else:

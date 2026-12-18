@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_gamelift.types.list_fleet_deployments_output.ListFleetDeploymentsOutput:
     out: capo_gamelift.types.list_fleet_deployments_output.ListFleetDeploymentsOutput = capo_gamelift.types.list_fleet_deployments_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_gamelift.types.list_fleet_deployments_output.ListFleetDeploymentsOutput:
     out: capo_gamelift.types.list_fleet_deployments_output.ListFleetDeploymentsOutput = capo_gamelift.types.list_fleet_deployments_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

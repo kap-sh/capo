@@ -29,4 +29,14 @@ def serialize_json(value: ListBatchJobDefinitionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListBatchJobDefinitionsRequest:
     out: ListBatchJobDefinitionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("prefix") is not None:
+        out["prefix"] = data["prefix"]
     return out

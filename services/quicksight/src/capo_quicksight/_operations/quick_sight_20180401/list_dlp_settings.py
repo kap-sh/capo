@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_quicksight.types.list_dlp_settings_response.ListDlpSettingsResponse:
     out: capo_quicksight.types.list_dlp_settings_response.ListDlpSettingsResponse = (
         capo_quicksight.types.list_dlp_settings_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_quicksight.types.list_dlp_settings_response.ListDlpSettingsResponse:
     out: capo_quicksight.types.list_dlp_settings_response.ListDlpSettingsResponse = (
         capo_quicksight.types.list_dlp_settings_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

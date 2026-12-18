@@ -26,4 +26,14 @@ def serialize_json(value: CancelLegalHoldInput) -> dict:
 
 def deserialize_json(data: dict) -> CancelLegalHoldInput:
     out: CancelLegalHoldInput = {}  # type: ignore[typeddict-item]
+    if data.get("LegalHoldId") is not None:
+        out["legal_hold_id"] = data["LegalHoldId"]
+    else:
+        out["legal_hold_id"] = ""
+    if data.get("CancelDescription") is not None:
+        out["cancel_description"] = data["CancelDescription"]
+    else:
+        out["cancel_description"] = ""
+    if data.get("RetainRecordInDays") is not None:
+        out["retain_record_in_days"] = data["RetainRecordInDays"]
     return out

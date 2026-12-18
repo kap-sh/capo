@@ -62,6 +62,10 @@ def serialize_json(value: ListAnomaliesForInsightRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAnomaliesForInsightRequest:
     out: ListAnomaliesForInsightRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InsightId") is not None:
+        out["insight_id"] = data["InsightId"]
+    else:
+        out["insight_id"] = ""
     if data.get("StartTimeRange") is not None:
         import capo_devops_guru.types.start_time_range
 

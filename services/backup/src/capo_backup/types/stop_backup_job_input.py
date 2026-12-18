@@ -21,4 +21,8 @@ def serialize_json(value: StopBackupJobInput) -> dict:
 
 def deserialize_json(data: dict) -> StopBackupJobInput:
     out: StopBackupJobInput = {}  # type: ignore[typeddict-item]
+    if data.get("BackupJobId") is not None:
+        out["backup_job_id"] = data["BackupJobId"]
+    else:
+        out["backup_job_id"] = ""
     return out

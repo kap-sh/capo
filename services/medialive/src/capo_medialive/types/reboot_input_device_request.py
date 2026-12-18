@@ -38,4 +38,8 @@ def deserialize_json(data: dict) -> RebootInputDeviceRequest:
         out["force"] = capo_medialive.types.reboot_input_device_force.deserialize_json(
             data["force"]
         )
+    if data.get("InputDeviceId") is not None:
+        out["input_device_id"] = data["InputDeviceId"]
+    else:
+        out["input_device_id"] = ""
     return out

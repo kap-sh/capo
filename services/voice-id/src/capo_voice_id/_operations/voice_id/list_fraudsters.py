@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_voice_id.types.list_fraudsters_response.ListFraudstersResponse:
     out: capo_voice_id.types.list_fraudsters_response.ListFraudstersResponse = (
         capo_voice_id.types.list_fraudsters_response.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> capo_voice_id.types.list_fraudsters_response.ListFraudstersResponse:
     out: capo_voice_id.types.list_fraudsters_response.ListFraudstersResponse = (
         capo_voice_id.types.list_fraudsters_response.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

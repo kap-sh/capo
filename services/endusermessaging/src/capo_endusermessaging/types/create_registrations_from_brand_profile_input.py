@@ -44,6 +44,10 @@ def serialize_json(value: CreateRegistrationsFromBrandProfileInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateRegistrationsFromBrandProfileInput:
     out: CreateRegistrationsFromBrandProfileInput = {}  # type: ignore[typeddict-item]
+    if data.get("brandProfileId") is not None:
+        out["brand_profile_id"] = data["brandProfileId"]
+    else:
+        out["brand_profile_id"] = ""
     if data.get("registrationTypes") is not None:
         import capo_endusermessaging.types.registration_type_list
 

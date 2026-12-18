@@ -50,4 +50,44 @@ def serialize_json(value: ListProvisionedModelThroughputsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListProvisionedModelThroughputsRequest:
     out: ListProvisionedModelThroughputsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("creationTimeAfter") is not None:
+        import capo_bedrock.types.timestamp
+
+        out["creation_time_after"] = capo_bedrock.types.timestamp.deserialize_json(
+            data["creationTimeAfter"]
+        )
+    if data.get("creationTimeBefore") is not None:
+        import capo_bedrock.types.timestamp
+
+        out["creation_time_before"] = capo_bedrock.types.timestamp.deserialize_json(
+            data["creationTimeBefore"]
+        )
+    if data.get("statusEquals") is not None:
+        import capo_bedrock.types.provisioned_model_status
+
+        out["status_equals"] = (
+            capo_bedrock.types.provisioned_model_status.deserialize_json(
+                data["statusEquals"]
+            )
+        )
+    if data.get("modelArnEquals") is not None:
+        out["model_arn_equals"] = data["modelArnEquals"]
+    if data.get("nameContains") is not None:
+        out["name_contains"] = data["nameContains"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("sortBy") is not None:
+        import capo_bedrock.types.sort_by_provisioned_models
+
+        out["sort_by"] = capo_bedrock.types.sort_by_provisioned_models.deserialize_json(
+            data["sortBy"]
+        )
+    if data.get("sortOrder") is not None:
+        import capo_bedrock.types.sort_order
+
+        out["sort_order"] = capo_bedrock.types.sort_order.deserialize_json(
+            data["sortOrder"]
+        )
     return out

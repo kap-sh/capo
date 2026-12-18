@@ -31,4 +31,16 @@ def serialize_json(value: ListRetrievalInstructionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRetrievalInstructionsRequest:
     out: ListRetrievalInstructionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("status") is not None:
+        import capo_bedrock_agent.types.retrieval_instruction_status
+
+        out["status"] = (
+            capo_bedrock_agent.types.retrieval_instruction_status.deserialize_json(
+                data["status"]
+            )
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

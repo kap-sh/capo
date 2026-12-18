@@ -35,4 +35,34 @@ def serialize_json(value: ListDependenciesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDependenciesRequest:
     out: ListDependenciesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("serviceArn") is not None:
+        out["service_arn"] = data["serviceArn"]
+    if data.get("queryRangeStartTime") is not None:
+        import capo_resiliencehubv2.types._prelude.timestamp
+
+        out["query_range_start_time"] = (
+            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+                data["queryRangeStartTime"]
+            )
+        )
+    if data.get("queryRangeEndTime") is not None:
+        import capo_resiliencehubv2.types._prelude.timestamp
+
+        out["query_range_end_time"] = (
+            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+                data["queryRangeEndTime"]
+            )
+        )
+    if data.get("queryRangeGranularity") is not None:
+        import capo_resiliencehubv2.types.query_granularity
+
+        out["query_range_granularity"] = (
+            capo_resiliencehubv2.types.query_granularity.deserialize_json(
+                data["queryRangeGranularity"]
+            )
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

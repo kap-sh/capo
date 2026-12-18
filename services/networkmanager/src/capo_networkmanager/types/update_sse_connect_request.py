@@ -46,6 +46,10 @@ def serialize_json(value: UpdateSseConnectRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSseConnectRequest:
     out: UpdateSseConnectRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SseConnectId") is not None:
+        out["sse_connect_id"] = data["SseConnectId"]
+    else:
+        out["sse_connect_id"] = ""
     if data.get("SseRegions") is not None:
         import capo_networkmanager.types.sse_region_name_list
 

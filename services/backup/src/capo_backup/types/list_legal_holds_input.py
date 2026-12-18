@@ -24,4 +24,8 @@ def serialize_json(value: ListLegalHoldsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListLegalHoldsInput:
     out: ListLegalHoldsInput = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

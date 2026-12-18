@@ -34,4 +34,16 @@ def serialize_json(value: ListInferenceProfilesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListInferenceProfilesRequest:
     out: ListInferenceProfilesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("typeEquals") is not None:
+        import capo_bedrock.types.inference_profile_type
+
+        out["type_equals"] = capo_bedrock.types.inference_profile_type.deserialize_json(
+            data["typeEquals"]
+        )
+    if data.get("projectIdentifier") is not None:
+        out["project_identifier"] = data["projectIdentifier"]
     return out

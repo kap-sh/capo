@@ -43,6 +43,10 @@ def serialize_json(value: ListCodeInterpreterSessionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListCodeInterpreterSessionsRequest:
     out: ListCodeInterpreterSessionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("codeInterpreterIdentifier") is not None:
+        out["code_interpreter_identifier"] = data["codeInterpreterIdentifier"]
+    else:
+        out["code_interpreter_identifier"] = ""
     if data.get("maxResults") is not None:
         out["max_results"] = data["maxResults"]
     if data.get("nextToken") is not None:

@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_firehose.types.list_tags_for_delivery_stream_output.ListTagsForDeliveryStreamOutput:
     out: capo_firehose.types.list_tags_for_delivery_stream_output.ListTagsForDeliveryStreamOutput = capo_firehose.types.list_tags_for_delivery_stream_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_firehose.types.list_tags_for_delivery_stream_output.ListTagsForDeliveryStreamOutput:
     out: capo_firehose.types.list_tags_for_delivery_stream_output.ListTagsForDeliveryStreamOutput = capo_firehose.types.list_tags_for_delivery_stream_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

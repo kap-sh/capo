@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_credentialbroker_control.types.get_credential_provider_response.GetCredentialProviderResponse:
     out: capo_credentialbroker_control.types.get_credential_provider_response.GetCredentialProviderResponse = capo_credentialbroker_control.types.get_credential_provider_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_credentialbroker_control.types.get_credential_provider_response.GetCredentialProviderResponse:
     out: capo_credentialbroker_control.types.get_credential_provider_response.GetCredentialProviderResponse = capo_credentialbroker_control.types.get_credential_provider_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

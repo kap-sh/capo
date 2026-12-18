@@ -31,6 +31,14 @@ def serialize_json(value: CreateAnonymousWebExperienceUrlRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateAnonymousWebExperienceUrlRequest:
     out: CreateAnonymousWebExperienceUrlRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("webExperienceId") is not None:
+        out["web_experience_id"] = data["webExperienceId"]
+    else:
+        out["web_experience_id"] = ""
     if data.get("sessionDurationInMinutes") is not None:
         out["session_duration_in_minutes"] = data["sessionDurationInMinutes"]
     return out

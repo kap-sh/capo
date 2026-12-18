@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_pcs.types.list_compute_node_groups_response.ListComputeNodeGroupsResponse:
     out: capo_pcs.types.list_compute_node_groups_response.ListComputeNodeGroupsResponse = capo_pcs.types.list_compute_node_groups_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_pcs.types.list_compute_node_groups_response.ListComputeNodeGroupsResponse:
     out: capo_pcs.types.list_compute_node_groups_response.ListComputeNodeGroupsResponse = capo_pcs.types.list_compute_node_groups_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

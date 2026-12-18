@@ -42,6 +42,14 @@ def deserialize_json(data: dict) -> CreateTargetAccountConfigurationRequest:
     out: CreateTargetAccountConfigurationRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("experimentTemplateId") is not None:
+        out["experiment_template_id"] = data["experimentTemplateId"]
+    else:
+        out["experiment_template_id"] = ""
+    if data.get("accountId") is not None:
+        out["account_id"] = data["accountId"]
+    else:
+        out["account_id"] = ""
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
     else:

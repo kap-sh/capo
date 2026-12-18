@@ -56,7 +56,7 @@ def handle_response(
 ) -> capo_ssm_sap.types.start_application_output.StartApplicationOutput:
     out: capo_ssm_sap.types.start_application_output.StartApplicationOutput = (
         capo_ssm_sap.types.start_application_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -67,7 +67,7 @@ async def async_handle_response(
 ) -> capo_ssm_sap.types.start_application_output.StartApplicationOutput:
     out: capo_ssm_sap.types.start_application_output.StartApplicationOutput = (
         capo_ssm_sap.types.start_application_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

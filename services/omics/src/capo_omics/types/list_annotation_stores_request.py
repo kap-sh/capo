@@ -44,6 +44,10 @@ def deserialize_json(data: dict) -> ListAnnotationStoresRequest:
         import capo_omics.types.id_list
 
         out["ids"] = capo_omics.types.id_list.deserialize_json(data["ids"])
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     if data.get("filter") is not None:
         import capo_omics.types.list_annotation_stores_filter
 

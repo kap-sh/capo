@@ -24,4 +24,12 @@ def serialize_json(value: AbortMultipartReadSetUploadRequest) -> dict:
 
 def deserialize_json(data: dict) -> AbortMultipartReadSetUploadRequest:
     out: AbortMultipartReadSetUploadRequest = {}  # type: ignore[typeddict-item]
+    if data.get("sequenceStoreId") is not None:
+        out["sequence_store_id"] = data["sequenceStoreId"]
+    else:
+        out["sequence_store_id"] = ""
+    if data.get("uploadId") is not None:
+        out["upload_id"] = data["uploadId"]
+    else:
+        out["upload_id"] = ""
     return out

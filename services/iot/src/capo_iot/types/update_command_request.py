@@ -36,6 +36,10 @@ def serialize_json(value: UpdateCommandRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCommandRequest:
     out: UpdateCommandRequest = {}  # type: ignore[typeddict-item]
+    if data.get("commandId") is not None:
+        out["command_id"] = data["commandId"]
+    else:
+        out["command_id"] = ""
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
     if data.get("description") is not None:

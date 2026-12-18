@@ -21,4 +21,8 @@ def serialize_json(value: DescribeRulesetRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeRulesetRequest:
     out: DescribeRulesetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     return out

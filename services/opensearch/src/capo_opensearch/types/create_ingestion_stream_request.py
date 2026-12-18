@@ -60,6 +60,10 @@ def serialize_json(value: CreateIngestionStreamRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateIngestionStreamRequest:
     out: CreateIngestionStreamRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("IngestionStreamName") is not None:
         out["ingestion_stream_name"] = data["IngestionStreamName"]
     else:

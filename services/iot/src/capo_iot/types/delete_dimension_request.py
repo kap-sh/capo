@@ -21,4 +21,8 @@ def serialize_json(value: DeleteDimensionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteDimensionRequest:
     out: DeleteDimensionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
     return out

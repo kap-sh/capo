@@ -30,4 +30,14 @@ def serialize_json(value: ListEnvironmentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListEnvironmentsRequest:
     out: ListEnvironmentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("names") is not None:
+        import capo_m2.types.entity_name_list
+
+        out["names"] = capo_m2.types.entity_name_list.deserialize_json(data["names"])
+    if data.get("engineType") is not None:
+        out["engine_type"] = data["engineType"]
     return out

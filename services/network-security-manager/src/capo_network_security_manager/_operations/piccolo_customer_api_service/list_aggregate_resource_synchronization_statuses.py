@@ -60,7 +60,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_network_security_manager.types.list_aggregate_resource_synchronization_statuses_output.ListAggregateResourceSynchronizationStatusesOutput:
     out: capo_network_security_manager.types.list_aggregate_resource_synchronization_statuses_output.ListAggregateResourceSynchronizationStatusesOutput = capo_network_security_manager.types.list_aggregate_resource_synchronization_statuses_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -69,7 +69,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_network_security_manager.types.list_aggregate_resource_synchronization_statuses_output.ListAggregateResourceSynchronizationStatusesOutput:
     out: capo_network_security_manager.types.list_aggregate_resource_synchronization_statuses_output.ListAggregateResourceSynchronizationStatusesOutput = capo_network_security_manager.types.list_aggregate_resource_synchronization_statuses_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

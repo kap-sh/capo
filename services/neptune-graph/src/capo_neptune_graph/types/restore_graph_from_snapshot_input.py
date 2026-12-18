@@ -67,6 +67,10 @@ def serialize_json(value: RestoreGraphFromSnapshotInput) -> dict:
 
 def deserialize_json(data: dict) -> RestoreGraphFromSnapshotInput:
     out: RestoreGraphFromSnapshotInput = {}  # type: ignore[typeddict-item]
+    if data.get("snapshotIdentifier") is not None:
+        out["snapshot_identifier"] = data["snapshotIdentifier"]
+    else:
+        out["snapshot_identifier"] = ""
     if data.get("graphName") is not None:
         out["graph_name"] = data["graphName"]
     else:

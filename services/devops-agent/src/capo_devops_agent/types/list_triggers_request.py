@@ -31,4 +31,14 @@ def serialize_json(value: ListTriggersRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTriggersRequest:
     out: ListTriggersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
+    if data.get("status") is not None:
+        out["status"] = data["status"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

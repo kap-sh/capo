@@ -21,4 +21,8 @@ def serialize_json(value: DescribeEphemerisRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeEphemerisRequest:
     out: DescribeEphemerisRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ephemerisId") is not None:
+        out["ephemeris_id"] = data["ephemerisId"]
+    else:
+        out["ephemeris_id"] = ""
     return out

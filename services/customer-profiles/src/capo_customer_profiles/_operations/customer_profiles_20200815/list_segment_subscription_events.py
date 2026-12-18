@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_customer_profiles.types.list_segment_subscription_events_response.ListSegmentSubscriptionEventsResponse:
     out: capo_customer_profiles.types.list_segment_subscription_events_response.ListSegmentSubscriptionEventsResponse = capo_customer_profiles.types.list_segment_subscription_events_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_customer_profiles.types.list_segment_subscription_events_response.ListSegmentSubscriptionEventsResponse:
     out: capo_customer_profiles.types.list_segment_subscription_events_response.ListSegmentSubscriptionEventsResponse = capo_customer_profiles.types.list_segment_subscription_events_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

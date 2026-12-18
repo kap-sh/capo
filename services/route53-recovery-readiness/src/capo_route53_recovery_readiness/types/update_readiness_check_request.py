@@ -27,6 +27,10 @@ def serialize_json(value: UpdateReadinessCheckRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateReadinessCheckRequest:
     out: UpdateReadinessCheckRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ReadinessCheckName") is not None:
+        out["readiness_check_name"] = data["ReadinessCheckName"]
+    else:
+        out["readiness_check_name"] = ""
     if data.get("resourceSetName") is not None:
         out["resource_set_name"] = data["resourceSetName"]
     return out

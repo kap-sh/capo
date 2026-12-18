@@ -34,6 +34,10 @@ def serialize_json(value: CreateRequestValidatorRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateRequestValidatorRequest:
     out: CreateRequestValidatorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("validateRequestBody") is not None:

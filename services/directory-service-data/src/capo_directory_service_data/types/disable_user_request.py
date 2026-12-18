@@ -32,6 +32,10 @@ def serialize_json(value: DisableUserRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisableUserRequest:
     out: DisableUserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DirectoryId") is not None:
+        out["directory_id"] = data["DirectoryId"]
+    else:
+        out["directory_id"] = ""
     if data.get("SAMAccountName") is not None:
         out["sam_account_name"] = data["SAMAccountName"]
     else:

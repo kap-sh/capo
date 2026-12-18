@@ -46,4 +46,8 @@ def deserialize_json(data: dict) -> UpdateRestoreTestingPlanInput:
         raise DeserializationError(
             "UpdateRestoreTestingPlanInput.restore_testing_plan required"
         )
+    if data.get("RestoreTestingPlanName") is not None:
+        out["restore_testing_plan_name"] = data["RestoreTestingPlanName"]
+    else:
+        out["restore_testing_plan_name"] = ""
     return out

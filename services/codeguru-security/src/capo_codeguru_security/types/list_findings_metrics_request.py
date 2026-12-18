@@ -29,4 +29,32 @@ def serialize_json(value: ListFindingsMetricsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListFindingsMetricsRequest:
     out: ListFindingsMetricsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("startDate") is not None:
+        import capo_codeguru_security.types._prelude.timestamp
+
+        out["start_date"] = (
+            capo_codeguru_security.types._prelude.timestamp.deserialize_json(
+                data["startDate"]
+            )
+        )
+    else:
+        import datetime
+
+        out["start_date"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("endDate") is not None:
+        import capo_codeguru_security.types._prelude.timestamp
+
+        out["end_date"] = (
+            capo_codeguru_security.types._prelude.timestamp.deserialize_json(
+                data["endDate"]
+            )
+        )
+    else:
+        import datetime
+
+        out["end_date"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
     return out

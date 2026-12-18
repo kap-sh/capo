@@ -26,4 +26,14 @@ def serialize_json(value: GetCollaborationPrivacyBudgetTemplateInput) -> dict:
 
 def deserialize_json(data: dict) -> GetCollaborationPrivacyBudgetTemplateInput:
     out: GetCollaborationPrivacyBudgetTemplateInput = {}  # type: ignore[typeddict-item]
+    if data.get("collaborationIdentifier") is not None:
+        out["collaboration_identifier"] = data["collaborationIdentifier"]
+    else:
+        out["collaboration_identifier"] = ""
+    if data.get("privacyBudgetTemplateIdentifier") is not None:
+        out["privacy_budget_template_identifier"] = data[
+            "privacyBudgetTemplateIdentifier"
+        ]
+    else:
+        out["privacy_budget_template_identifier"] = ""
     return out

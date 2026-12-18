@@ -26,6 +26,10 @@ def serialize_json(value: CreateChannelModeratorRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateChannelModeratorRequest:
     out: CreateChannelModeratorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelArn") is not None:
+        out["channel_arn"] = data["ChannelArn"]
+    else:
+        out["channel_arn"] = ""
     if data.get("ChannelModeratorArn") is not None:
         out["channel_moderator_arn"] = data["ChannelModeratorArn"]
     else:

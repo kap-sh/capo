@@ -63,4 +63,40 @@ def serialize_json(value: ListSubscriptionGrantsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListSubscriptionGrantsInput:
     out: ListSubscriptionGrantsInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    if data.get("subscriptionTargetId") is not None:
+        out["subscription_target_id"] = data["subscriptionTargetId"]
+    if data.get("subscribedListingId") is not None:
+        out["subscribed_listing_id"] = data["subscribedListingId"]
+    if data.get("subscriptionId") is not None:
+        out["subscription_id"] = data["subscriptionId"]
+    if data.get("owningProjectId") is not None:
+        out["owning_project_id"] = data["owningProjectId"]
+    if data.get("owningIamPrincipalArn") is not None:
+        out["owning_iam_principal_arn"] = data["owningIamPrincipalArn"]
+    if data.get("owningUserId") is not None:
+        out["owning_user_id"] = data["owningUserId"]
+    if data.get("owningGroupId") is not None:
+        out["owning_group_id"] = data["owningGroupId"]
+    if data.get("requesterId") is not None:
+        out["requester_id"] = data["requesterId"]
+    if data.get("sortBy") is not None:
+        import capo_datazone.types.sort_key
+
+        out["sort_by"] = capo_datazone.types.sort_key.deserialize_json(data["sortBy"])
+    if data.get("sortOrder") is not None:
+        import capo_datazone.types.sort_order
+
+        out["sort_order"] = capo_datazone.types.sort_order.deserialize_json(
+            data["sortOrder"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

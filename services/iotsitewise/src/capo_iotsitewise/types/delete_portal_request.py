@@ -24,4 +24,10 @@ def serialize_json(value: DeletePortalRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeletePortalRequest:
     out: DeletePortalRequest = {}  # type: ignore[typeddict-item]
+    if data.get("portalId") is not None:
+        out["portal_id"] = data["portalId"]
+    else:
+        out["portal_id"] = ""
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

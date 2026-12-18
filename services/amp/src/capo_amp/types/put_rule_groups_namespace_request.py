@@ -37,6 +37,14 @@ def serialize_json(value: PutRuleGroupsNamespaceRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutRuleGroupsNamespaceRequest:
     out: PutRuleGroupsNamespaceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
     if data.get("data") is not None:
         import capo_amp.types.rule_groups_namespace_data
 

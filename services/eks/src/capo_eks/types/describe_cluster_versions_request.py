@@ -42,4 +42,32 @@ def serialize_json(value: DescribeClusterVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeClusterVersionsRequest:
     out: DescribeClusterVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clusterType") is not None:
+        out["cluster_type"] = data["clusterType"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("defaultOnly") is not None:
+        out["default_only"] = data["defaultOnly"]
+    if data.get("includeAll") is not None:
+        out["include_all"] = data["includeAll"]
+    if data.get("clusterVersions") is not None:
+        import capo_eks.types.string_list
+
+        out["cluster_versions"] = capo_eks.types.string_list.deserialize_json(
+            data["clusterVersions"]
+        )
+    if data.get("status") is not None:
+        import capo_eks.types.cluster_version_status
+
+        out["status"] = capo_eks.types.cluster_version_status.deserialize_json(
+            data["status"]
+        )
+    if data.get("versionStatus") is not None:
+        import capo_eks.types.version_status
+
+        out["version_status"] = capo_eks.types.version_status.deserialize_json(
+            data["versionStatus"]
+        )
     return out

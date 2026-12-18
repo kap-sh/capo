@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_codecatalyst.types.delete_space_response.DeleteSpaceResponse:
     out: capo_codecatalyst.types.delete_space_response.DeleteSpaceResponse = (
         capo_codecatalyst.types.delete_space_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_codecatalyst.types.delete_space_response.DeleteSpaceResponse:
     out: capo_codecatalyst.types.delete_space_response.DeleteSpaceResponse = (
         capo_codecatalyst.types.delete_space_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

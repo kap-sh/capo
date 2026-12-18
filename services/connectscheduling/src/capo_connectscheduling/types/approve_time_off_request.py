@@ -45,6 +45,18 @@ def serialize_json(value: ApproveTimeOffRequest) -> dict:
 
 def deserialize_json(data: dict) -> ApproveTimeOffRequest:
     out: ApproveTimeOffRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("UserId") is not None:
+        out["user_id"] = data["UserId"]
+    else:
+        out["user_id"] = ""
+    if data.get("TimeOffId") is not None:
+        out["time_off_id"] = data["TimeOffId"]
+    else:
+        out["time_off_id"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("RuleFailureAction") is not None:

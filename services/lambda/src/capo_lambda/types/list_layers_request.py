@@ -33,4 +33,28 @@ def serialize_json(value: ListLayersRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListLayersRequest:
     out: ListLayersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CompatibleArchitecture") is not None:
+        import capo_lambda.types.architecture
+
+        out["compatible_architecture"] = (
+            capo_lambda.types.architecture.deserialize_json(
+                data["CompatibleArchitecture"]
+            )
+        )
+    if data.get("CompatibleRuntime") is not None:
+        import capo_lambda.types.runtime
+
+        out["compatible_runtime"] = capo_lambda.types.runtime.deserialize_json(
+            data["CompatibleRuntime"]
+        )
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("MaxItems") is not None:
+        out["max_items"] = data["MaxItems"]
+    if data.get("States") is not None:
+        import capo_lambda.types.layer_state_filters
+
+        out["states"] = capo_lambda.types.layer_state_filters.deserialize_json(
+            data["States"]
+        )
     return out

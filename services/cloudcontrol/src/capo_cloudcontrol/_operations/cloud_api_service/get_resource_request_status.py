@@ -42,7 +42,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudcontrol.types.get_resource_request_status_output.GetResourceRequestStatusOutput:
     out: capo_cloudcontrol.types.get_resource_request_status_output.GetResourceRequestStatusOutput = capo_cloudcontrol.types.get_resource_request_status_output.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -51,7 +51,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudcontrol.types.get_resource_request_status_output.GetResourceRequestStatusOutput:
     out: capo_cloudcontrol.types.get_resource_request_status_output.GetResourceRequestStatusOutput = capo_cloudcontrol.types.get_resource_request_status_output.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

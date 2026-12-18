@@ -29,4 +29,10 @@ def serialize_json(value: ListScheduleGroupsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListScheduleGroupsInput:
     out: ListScheduleGroupsInput = {}  # type: ignore[typeddict-item]
+    if data.get("NamePrefix") is not None:
+        out["name_prefix"] = data["NamePrefix"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

@@ -38,4 +38,28 @@ def serialize_json(value: ListPhoneNumbersRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListPhoneNumbersRequest:
     out: ListPhoneNumbersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Status") is not None:
+        out["status"] = data["Status"]
+    if data.get("ProductType") is not None:
+        import capo_chime_sdk_voice.types.phone_number_product_type
+
+        out["product_type"] = (
+            capo_chime_sdk_voice.types.phone_number_product_type.deserialize_json(
+                data["ProductType"]
+            )
+        )
+    if data.get("FilterName") is not None:
+        import capo_chime_sdk_voice.types.phone_number_association_name
+
+        out["filter_name"] = (
+            capo_chime_sdk_voice.types.phone_number_association_name.deserialize_json(
+                data["FilterName"]
+            )
+        )
+    if data.get("FilterValue") is not None:
+        out["filter_value"] = data["FilterValue"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

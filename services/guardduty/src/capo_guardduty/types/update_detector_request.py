@@ -65,6 +65,10 @@ def serialize_json(value: UpdateDetectorRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDetectorRequest:
     out: UpdateDetectorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DetectorId") is not None:
+        out["detector_id"] = data["DetectorId"]
+    else:
+        out["detector_id"] = ""
     if data.get("enable") is not None:
         out["enable"] = data["enable"]
     if data.get("findingPublishingFrequency") is not None:

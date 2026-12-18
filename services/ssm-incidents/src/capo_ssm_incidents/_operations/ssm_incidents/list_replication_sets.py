@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ssm_incidents.types.list_replication_sets_output.ListReplicationSetsOutput:
     out: capo_ssm_incidents.types.list_replication_sets_output.ListReplicationSetsOutput = capo_ssm_incidents.types.list_replication_sets_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ssm_incidents.types.list_replication_sets_output.ListReplicationSetsOutput:
     out: capo_ssm_incidents.types.list_replication_sets_output.ListReplicationSetsOutput = capo_ssm_incidents.types.list_replication_sets_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

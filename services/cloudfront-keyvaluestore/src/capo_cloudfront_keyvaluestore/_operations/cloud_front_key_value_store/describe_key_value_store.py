@@ -60,7 +60,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront_keyvaluestore.types.describe_key_value_store_response.DescribeKeyValueStoreResponse:
     out: capo_cloudfront_keyvaluestore.types.describe_key_value_store_response.DescribeKeyValueStoreResponse = capo_cloudfront_keyvaluestore.types.describe_key_value_store_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront_keyvaluestore.types.describe_key_value_store_response.DescribeKeyValueStoreResponse:
     out: capo_cloudfront_keyvaluestore.types.describe_key_value_store_response.DescribeKeyValueStoreResponse = capo_cloudfront_keyvaluestore.types.describe_key_value_store_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]

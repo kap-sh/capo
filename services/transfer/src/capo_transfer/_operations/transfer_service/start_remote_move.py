@@ -61,7 +61,7 @@ def handle_response(
 ) -> capo_transfer.types.start_remote_move_response.StartRemoteMoveResponse:
     out: capo_transfer.types.start_remote_move_response.StartRemoteMoveResponse = (
         capo_transfer.types.start_remote_move_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -72,7 +72,7 @@ async def async_handle_response(
 ) -> capo_transfer.types.start_remote_move_response.StartRemoteMoveResponse:
     out: capo_transfer.types.start_remote_move_response.StartRemoteMoveResponse = (
         capo_transfer.types.start_remote_move_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

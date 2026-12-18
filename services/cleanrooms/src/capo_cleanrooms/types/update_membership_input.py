@@ -88,6 +88,10 @@ def serialize_json(value: UpdateMembershipInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateMembershipInput:
     out: UpdateMembershipInput = {}  # type: ignore[typeddict-item]
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
     if data.get("queryLogStatus") is not None:
         import capo_cleanrooms.types.membership_query_log_status
 

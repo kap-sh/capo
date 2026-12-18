@@ -90,6 +90,10 @@ def serialize_json(value: UpdateMissionProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateMissionProfileRequest:
     out: UpdateMissionProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("missionProfileId") is not None:
+        out["mission_profile_id"] = data["missionProfileId"]
+    else:
+        out["mission_profile_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("contactPrePassDurationSeconds") is not None:

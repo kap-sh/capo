@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_elastic_transcoder.types.list_jobs_by_pipeline_response.ListJobsByPipelineResponse:
     out: capo_elastic_transcoder.types.list_jobs_by_pipeline_response.ListJobsByPipelineResponse = capo_elastic_transcoder.types.list_jobs_by_pipeline_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_elastic_transcoder.types.list_jobs_by_pipeline_response.ListJobsByPipelineResponse:
     out: capo_elastic_transcoder.types.list_jobs_by_pipeline_response.ListJobsByPipelineResponse = capo_elastic_transcoder.types.list_jobs_by_pipeline_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

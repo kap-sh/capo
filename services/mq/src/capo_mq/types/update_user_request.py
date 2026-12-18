@@ -43,6 +43,10 @@ def serialize_json(value: UpdateUserRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateUserRequest:
     out: UpdateUserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("BrokerId") is not None:
+        out["broker_id"] = data["BrokerId"]
+    else:
+        out["broker_id"] = ""
     if data.get("consoleAccess") is not None:
         out["console_access"] = data["consoleAccess"]
     if data.get("groups") is not None:
@@ -51,6 +55,10 @@ def deserialize_json(data: dict) -> UpdateUserRequest:
         out["groups"] = capo_mq.types.__list_of__string.deserialize_json(data["groups"])
     if data.get("password") is not None:
         out["password"] = data["password"]
+    if data.get("Username") is not None:
+        out["username"] = data["Username"]
+    else:
+        out["username"] = ""
     if data.get("replicationUser") is not None:
         out["replication_user"] = data["replicationUser"]
     return out

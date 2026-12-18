@@ -41,4 +41,25 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ListCallerAccessGrantsRequest:
     out: ListCallerAccessGrantsRequest = {}  # type: ignore[typeddict-item]
+    child_grant_scope = el.find("GrantScope")
+    if child_grant_scope is not None:
+        out["grant_scope"] = str(child_grant_scope.text or "")
+    child_next_token = el.find("NextToken")
+    if child_next_token is not None:
+        out["next_token"] = str(child_next_token.text or "")
+    child_max_results = el.find("MaxResults")
+    if child_max_results is not None:
+        out["max_results"] = int(child_max_results.text or "")
+    child_allowed_by_application = el.find("AllowedByApplication")
+    if child_allowed_by_application is not None:
+        out["allowed_by_application"] = (
+            child_allowed_by_application.text or ""
+        ).lower() == "true"
+    child_instance_scope = el.find("InstanceScope")
+    if child_instance_scope is not None:
+        import capo_s3_control.types.instance_scope
+
+        out["instance_scope"] = capo_s3_control.types.instance_scope.deserialize_xml(
+            child_instance_scope
+        )
     return out

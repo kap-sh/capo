@@ -29,4 +29,14 @@ def serialize_json(value: GetCommandExecutionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCommandExecutionRequest:
     out: GetCommandExecutionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("executionId") is not None:
+        out["execution_id"] = data["executionId"]
+    else:
+        out["execution_id"] = ""
+    if data.get("targetArn") is not None:
+        out["target_arn"] = data["targetArn"]
+    else:
+        out["target_arn"] = ""
+    if data.get("includeResult") is not None:
+        out["include_result"] = data["includeResult"]
     return out

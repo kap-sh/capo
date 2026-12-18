@@ -34,6 +34,10 @@ def serialize_json(value: AddFlowMediaStreamsRequest) -> dict:
 
 def deserialize_json(data: dict) -> AddFlowMediaStreamsRequest:
     out: AddFlowMediaStreamsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FlowArn") is not None:
+        out["flow_arn"] = data["FlowArn"]
+    else:
+        out["flow_arn"] = ""
     if data.get("mediaStreams") is not None:
         import capo_mediaconnect.types.__list_of_add_media_stream_request
 

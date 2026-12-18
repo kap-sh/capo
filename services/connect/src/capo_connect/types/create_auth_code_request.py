@@ -42,6 +42,10 @@ def serialize_json(value: CreateAuthCodeRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateAuthCodeRequest:
     out: CreateAuthCodeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("Scope") is not None:
         import capo_connect.types.auth_scope
 

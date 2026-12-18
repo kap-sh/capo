@@ -25,4 +25,16 @@ def serialize_json(value: RedactRoomMessageRequest) -> dict:
 
 def deserialize_json(data: dict) -> RedactRoomMessageRequest:
     out: RedactRoomMessageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
+    if data.get("RoomId") is not None:
+        out["room_id"] = data["RoomId"]
+    else:
+        out["room_id"] = ""
+    if data.get("MessageId") is not None:
+        out["message_id"] = data["MessageId"]
+    else:
+        out["message_id"] = ""
     return out

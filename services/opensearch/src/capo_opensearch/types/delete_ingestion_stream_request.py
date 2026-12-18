@@ -24,4 +24,12 @@ def serialize_json(value: DeleteIngestionStreamRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteIngestionStreamRequest:
     out: DeleteIngestionStreamRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("IngestionStreamId") is not None:
+        out["ingestion_stream_id"] = data["IngestionStreamId"]
+    else:
+        out["ingestion_stream_id"] = ""
     return out

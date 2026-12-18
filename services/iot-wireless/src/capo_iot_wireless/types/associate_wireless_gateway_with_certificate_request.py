@@ -25,6 +25,10 @@ def serialize_json(value: AssociateWirelessGatewayWithCertificateRequest) -> dic
 
 def deserialize_json(data: dict) -> AssociateWirelessGatewayWithCertificateRequest:
     out: AssociateWirelessGatewayWithCertificateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     if data.get("IotCertificateId") is not None:
         out["iot_certificate_id"] = data["IotCertificateId"]
     else:

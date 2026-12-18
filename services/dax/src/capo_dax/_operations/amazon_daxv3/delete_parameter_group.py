@@ -61,7 +61,7 @@ def handle_response(
 ) -> capo_dax.types.delete_parameter_group_response.DeleteParameterGroupResponse:
     out: capo_dax.types.delete_parameter_group_response.DeleteParameterGroupResponse = (
         capo_dax.types.delete_parameter_group_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -72,7 +72,7 @@ async def async_handle_response(
 ) -> capo_dax.types.delete_parameter_group_response.DeleteParameterGroupResponse:
     out: capo_dax.types.delete_parameter_group_response.DeleteParameterGroupResponse = (
         capo_dax.types.delete_parameter_group_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

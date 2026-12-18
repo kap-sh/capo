@@ -39,6 +39,20 @@ def serialize_json(value: DeleteCustomMetadataRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteCustomMetadataRequest:
     out: DeleteCustomMetadataRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceId") is not None:
+        out["resource_id"] = data["ResourceId"]
+    else:
+        out["resource_id"] = ""
+    if data.get("VersionId") is not None:
+        out["version_id"] = data["VersionId"]
+    if data.get("Keys") is not None:
+        import capo_workdocs.types.custom_metadata_key_list
+
+        out["keys"] = capo_workdocs.types.custom_metadata_key_list.deserialize_json(
+            data["Keys"]
+        )
+    if data.get("DeleteAll") is not None:
+        out["delete_all"] = data["DeleteAll"]
     return out
 
 

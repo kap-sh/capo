@@ -29,6 +29,10 @@ def serialize_json(value: CountTokensRequest) -> dict:
 
 def deserialize_json(data: dict) -> CountTokensRequest:
     out: CountTokensRequest = {}  # type: ignore[typeddict-item]
+    if data.get("modelId") is not None:
+        out["model_id"] = data["modelId"]
+    else:
+        out["model_id"] = ""
     if data.get("input") is not None:
         import capo_bedrock_runtime.types.count_tokens_input
 

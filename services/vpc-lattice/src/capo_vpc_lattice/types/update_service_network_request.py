@@ -27,6 +27,10 @@ def serialize_json(value: UpdateServiceNetworkRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateServiceNetworkRequest:
     out: UpdateServiceNetworkRequest = {}  # type: ignore[typeddict-item]
+    if data.get("serviceNetworkIdentifier") is not None:
+        out["service_network_identifier"] = data["serviceNetworkIdentifier"]
+    else:
+        out["service_network_identifier"] = ""
     if data.get("authType") is not None:
         out["auth_type"] = data["authType"]
     else:

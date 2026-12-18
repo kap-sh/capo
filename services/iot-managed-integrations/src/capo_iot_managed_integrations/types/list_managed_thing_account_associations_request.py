@@ -36,4 +36,12 @@ def serialize_json(value: ListManagedThingAccountAssociationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListManagedThingAccountAssociationsRequest:
     out: ListManagedThingAccountAssociationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ManagedThingId") is not None:
+        out["managed_thing_id"] = data["ManagedThingId"]
+    if data.get("AccountAssociationId") is not None:
+        out["account_association_id"] = data["AccountAssociationId"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_wellarchitected.types.update_review_template_lens_review_output.UpdateReviewTemplateLensReviewOutput:
     out: capo_wellarchitected.types.update_review_template_lens_review_output.UpdateReviewTemplateLensReviewOutput = capo_wellarchitected.types.update_review_template_lens_review_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_wellarchitected.types.update_review_template_lens_review_output.UpdateReviewTemplateLensReviewOutput:
     out: capo_wellarchitected.types.update_review_template_lens_review_output.UpdateReviewTemplateLensReviewOutput = capo_wellarchitected.types.update_review_template_lens_review_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

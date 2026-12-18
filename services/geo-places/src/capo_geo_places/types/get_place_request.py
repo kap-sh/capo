@@ -45,6 +45,40 @@ def serialize_json(value: GetPlaceRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetPlaceRequest:
     out: GetPlaceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("PlaceId") is not None:
+        out["place_id"] = data["PlaceId"]
+    else:
+        out["place_id"] = ""
+    if data.get("AdditionalFeatures") is not None:
+        import capo_geo_places.types.get_place_additional_feature_list
+
+        out["additional_features"] = (
+            capo_geo_places.types.get_place_additional_feature_list.deserialize_json(
+                data["AdditionalFeatures"]
+            )
+        )
+    if data.get("Language") is not None:
+        out["language"] = data["Language"]
+    if data.get("PoliticalView") is not None:
+        out["political_view"] = data["PoliticalView"]
+    if data.get("IntendedUse") is not None:
+        import capo_geo_places.types.get_place_intended_use
+
+        out["intended_use"] = (
+            capo_geo_places.types.get_place_intended_use.deserialize_json(
+                data["IntendedUse"]
+            )
+        )
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
+    if data.get("AddressNamesMode") is not None:
+        import capo_geo_places.types.get_place_address_names_mode
+
+        out["address_names_mode"] = (
+            capo_geo_places.types.get_place_address_names_mode.deserialize_json(
+                data["AddressNamesMode"]
+            )
+        )
     return out
 
 

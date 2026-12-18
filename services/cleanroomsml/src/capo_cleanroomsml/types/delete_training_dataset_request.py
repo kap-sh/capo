@@ -23,4 +23,8 @@ def serialize_json(value: DeleteTrainingDatasetRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteTrainingDatasetRequest:
     out: DeleteTrainingDatasetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("trainingDatasetArn") is not None:
+        out["training_dataset_arn"] = data["trainingDatasetArn"]
+    else:
+        out["training_dataset_arn"] = ""
     return out

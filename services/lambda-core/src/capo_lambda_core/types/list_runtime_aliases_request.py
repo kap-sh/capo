@@ -25,4 +25,12 @@ def serialize_json(value: ListRuntimeAliasesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRuntimeAliasesRequest:
     out: ListRuntimeAliasesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("RuntimeName") is not None:
+        out["runtime_name"] = data["RuntimeName"]
+    else:
+        out["runtime_name"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

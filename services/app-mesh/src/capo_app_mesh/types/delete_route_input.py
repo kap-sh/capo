@@ -28,4 +28,18 @@ def serialize_json(value: DeleteRouteInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteRouteInput:
     out: DeleteRouteInput = {}  # type: ignore[typeddict-item]
+    if data.get("routeName") is not None:
+        out["route_name"] = data["routeName"]
+    else:
+        out["route_name"] = ""
+    if data.get("meshName") is not None:
+        out["mesh_name"] = data["meshName"]
+    else:
+        out["mesh_name"] = ""
+    if data.get("virtualRouterName") is not None:
+        out["virtual_router_name"] = data["virtualRouterName"]
+    else:
+        out["virtual_router_name"] = ""
+    if data.get("meshOwner") is not None:
+        out["mesh_owner"] = data["meshOwner"]
     return out

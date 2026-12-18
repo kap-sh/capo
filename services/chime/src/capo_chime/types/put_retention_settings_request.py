@@ -31,6 +31,10 @@ def serialize_json(value: PutRetentionSettingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutRetentionSettingsRequest:
     out: PutRetentionSettingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
     if data.get("RetentionSettings") is not None:
         import capo_chime.types.retention_settings
 

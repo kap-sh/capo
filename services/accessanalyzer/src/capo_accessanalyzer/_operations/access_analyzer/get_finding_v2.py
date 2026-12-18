@@ -64,7 +64,7 @@ def handle_response(
 ) -> capo_accessanalyzer.types.get_finding_v2_response.GetFindingV2Response:
     out: capo_accessanalyzer.types.get_finding_v2_response.GetFindingV2Response = (
         capo_accessanalyzer.types.get_finding_v2_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -75,7 +75,7 @@ async def async_handle_response(
 ) -> capo_accessanalyzer.types.get_finding_v2_response.GetFindingV2Response:
     out: capo_accessanalyzer.types.get_finding_v2_response.GetFindingV2Response = (
         capo_accessanalyzer.types.get_finding_v2_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

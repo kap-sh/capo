@@ -21,4 +21,8 @@ def serialize_json(value: GetCaseRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCaseRequest:
     out: GetCaseRequest = {}  # type: ignore[typeddict-item]
+    if data.get("caseId") is not None:
+        out["case_id"] = data["caseId"]
+    else:
+        out["case_id"] = ""
     return out

@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_firehose.types.put_record_batch_output.PutRecordBatchOutput:
     out: capo_firehose.types.put_record_batch_output.PutRecordBatchOutput = (
         capo_firehose.types.put_record_batch_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_firehose.types.put_record_batch_output.PutRecordBatchOutput:
     out: capo_firehose.types.put_record_batch_output.PutRecordBatchOutput = (
         capo_firehose.types.put_record_batch_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

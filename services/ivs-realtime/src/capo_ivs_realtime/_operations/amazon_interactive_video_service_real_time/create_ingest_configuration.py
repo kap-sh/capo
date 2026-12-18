@@ -59,7 +59,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ivs_realtime.types.create_ingest_configuration_response.CreateIngestConfigurationResponse:
     out: capo_ivs_realtime.types.create_ingest_configuration_response.CreateIngestConfigurationResponse = capo_ivs_realtime.types.create_ingest_configuration_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     if "Access-Control-Allow-Origin" in response.headers:
         out["access_control_allow_origin"] = response.headers[
@@ -86,7 +86,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ivs_realtime.types.create_ingest_configuration_response.CreateIngestConfigurationResponse:
     out: capo_ivs_realtime.types.create_ingest_configuration_response.CreateIngestConfigurationResponse = capo_ivs_realtime.types.create_ingest_configuration_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     if "Access-Control-Allow-Origin" in response.headers:
         out["access_control_allow_origin"] = response.headers[

@@ -43,4 +43,32 @@ def serialize_json(value: ListManagedNotificationChildEventsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListManagedNotificationChildEventsRequest:
     out: ListManagedNotificationChildEventsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("aggregateManagedNotificationEventArn") is not None:
+        out["aggregate_managed_notification_event_arn"] = data[
+            "aggregateManagedNotificationEventArn"
+        ]
+    else:
+        out["aggregate_managed_notification_event_arn"] = ""
+    if data.get("startTime") is not None:
+        import datetime
+
+        out["start_time"] = datetime.datetime.fromisoformat(
+            data["startTime"].replace("Z", "+00:00")
+        )
+    if data.get("endTime") is not None:
+        import datetime
+
+        out["end_time"] = datetime.datetime.fromisoformat(
+            data["endTime"].replace("Z", "+00:00")
+        )
+    if data.get("locale") is not None:
+        out["locale"] = data["locale"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("relatedAccount") is not None:
+        out["related_account"] = data["relatedAccount"]
+    if data.get("organizationalUnitId") is not None:
+        out["organizational_unit_id"] = data["organizationalUnitId"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

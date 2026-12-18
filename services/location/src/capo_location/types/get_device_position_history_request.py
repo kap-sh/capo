@@ -50,6 +50,14 @@ def serialize_json(value: GetDevicePositionHistoryRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDevicePositionHistoryRequest:
     out: GetDevicePositionHistoryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TrackerName") is not None:
+        out["tracker_name"] = data["TrackerName"]
+    else:
+        out["tracker_name"] = ""
+    if data.get("DeviceId") is not None:
+        out["device_id"] = data["DeviceId"]
+    else:
+        out["device_id"] = ""
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("StartTimeInclusive") is not None:

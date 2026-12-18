@@ -65,7 +65,7 @@ def handle_response(
     capo_wellarchitected.types.update_agent_context_response.UpdateAgentContextResponse
 ):
     out: capo_wellarchitected.types.update_agent_context_response.UpdateAgentContextResponse = capo_wellarchitected.types.update_agent_context_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -76,7 +76,7 @@ async def async_handle_response(
     capo_wellarchitected.types.update_agent_context_response.UpdateAgentContextResponse
 ):
     out: capo_wellarchitected.types.update_agent_context_response.UpdateAgentContextResponse = capo_wellarchitected.types.update_agent_context_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

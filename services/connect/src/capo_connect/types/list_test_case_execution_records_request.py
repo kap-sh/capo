@@ -40,4 +40,26 @@ def serialize_json(value: ListTestCaseExecutionRecordsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTestCaseExecutionRecordsRequest:
     out: ListTestCaseExecutionRecordsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("TestCaseId") is not None:
+        out["test_case_id"] = data["TestCaseId"]
+    else:
+        out["test_case_id"] = ""
+    if data.get("TestCaseExecutionId") is not None:
+        out["test_case_execution_id"] = data["TestCaseExecutionId"]
+    else:
+        out["test_case_execution_id"] = ""
+    if data.get("Status") is not None:
+        import capo_connect.types.test_case_execution_status
+
+        out["status"] = capo_connect.types.test_case_execution_status.deserialize_json(
+            data["Status"]
+        )
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

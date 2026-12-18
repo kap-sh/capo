@@ -44,6 +44,10 @@ def serialize_json(value: SearchUserProfilesInput) -> dict:
 
 def deserialize_json(data: dict) -> SearchUserProfilesInput:
     out: SearchUserProfilesInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("userType") is not None:
         import capo_datazone.types.user_search_type
 

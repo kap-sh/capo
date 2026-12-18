@@ -35,4 +35,20 @@ def serialize_json(value: ListQueuesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListQueuesRequest:
     out: ListQueuesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("principalId") is not None:
+        out["principal_id"] = data["principalId"]
+    if data.get("status") is not None:
+        import capo_deadline.types.queue_status
+
+        out["status"] = capo_deadline.types.queue_status.deserialize_json(
+            data["status"]
+        )
     return out

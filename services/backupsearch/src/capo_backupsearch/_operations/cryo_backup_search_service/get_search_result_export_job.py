@@ -63,7 +63,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_backupsearch.types.get_search_result_export_job_output.GetSearchResultExportJobOutput:
     out: capo_backupsearch.types.get_search_result_export_job_output.GetSearchResultExportJobOutput = capo_backupsearch.types.get_search_result_export_job_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_backupsearch.types.get_search_result_export_job_output.GetSearchResultExportJobOutput:
     out: capo_backupsearch.types.get_search_result_export_job_output.GetSearchResultExportJobOutput = capo_backupsearch.types.get_search_result_export_job_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

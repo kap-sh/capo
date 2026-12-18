@@ -80,7 +80,7 @@ def handle_response(
 ) -> capo_pinpoint_email.types.send_email_response.SendEmailResponse:
     out: capo_pinpoint_email.types.send_email_response.SendEmailResponse = (
         capo_pinpoint_email.types.send_email_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -91,7 +91,7 @@ async def async_handle_response(
 ) -> capo_pinpoint_email.types.send_email_response.SendEmailResponse:
     out: capo_pinpoint_email.types.send_email_response.SendEmailResponse = (
         capo_pinpoint_email.types.send_email_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

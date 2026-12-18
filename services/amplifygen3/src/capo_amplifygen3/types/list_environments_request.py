@@ -27,4 +27,12 @@ def serialize_json(value: ListEnvironmentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListEnvironmentsRequest:
     out: ListEnvironmentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppName") is not None:
+        out["app_name"] = data["AppName"]
+    else:
+        out["app_name"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

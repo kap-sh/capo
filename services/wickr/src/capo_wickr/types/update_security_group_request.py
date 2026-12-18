@@ -41,6 +41,14 @@ def serialize_json(value: UpdateSecurityGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSecurityGroupRequest:
     out: UpdateSecurityGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkId") is not None:
+        out["network_id"] = data["networkId"]
+    else:
+        out["network_id"] = ""
+    if data.get("groupId") is not None:
+        out["group_id"] = data["groupId"]
+    else:
+        out["group_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("securityGroupSettings") is not None:

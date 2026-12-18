@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_payments.types.get_financial_record_response.GetFinancialRecordResponse:
     out: capo_payments.types.get_financial_record_response.GetFinancialRecordResponse = capo_payments.types.get_financial_record_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_payments.types.get_financial_record_response.GetFinancialRecordResponse:
     out: capo_payments.types.get_financial_record_response.GetFinancialRecordResponse = capo_payments.types.get_financial_record_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

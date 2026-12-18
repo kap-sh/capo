@@ -24,4 +24,12 @@ def serialize_json(value: GetDomainObjectTypeRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDomainObjectTypeRequest:
     out: GetDomainObjectTypeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("ObjectTypeName") is not None:
+        out["object_type_name"] = data["ObjectTypeName"]
+    else:
+        out["object_type_name"] = ""
     return out

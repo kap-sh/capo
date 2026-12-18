@@ -67,6 +67,10 @@ def serialize_json(value: UpdateRecordRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRecordRequest:
     out: UpdateRecordRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FeatureGroupName") is not None:
+        out["feature_group_name"] = data["FeatureGroupName"]
+    else:
+        out["feature_group_name"] = ""
     if data.get("RecordIdentifierValueAsString") is not None:
         out["record_identifier_value_as_string"] = data["RecordIdentifierValueAsString"]
     if data.get("Features") is not None:

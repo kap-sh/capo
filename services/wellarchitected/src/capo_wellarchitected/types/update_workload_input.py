@@ -178,6 +178,10 @@ def serialize_json(value: UpdateWorkloadInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateWorkloadInput:
     out: UpdateWorkloadInput = {}  # type: ignore[typeddict-item]
+    if data.get("WorkloadId") is not None:
+        out["workload_id"] = data["WorkloadId"]
+    else:
+        out["workload_id"] = ""
     if data.get("WorkloadName") is not None:
         out["workload_name"] = data["WorkloadName"]
     if data.get("Description") is not None:

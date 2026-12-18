@@ -32,4 +32,14 @@ def serialize_json(value: ListAssetModelCompositeModelsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAssetModelCompositeModelsRequest:
     out: ListAssetModelCompositeModelsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assetModelId") is not None:
+        out["asset_model_id"] = data["assetModelId"]
+    else:
+        out["asset_model_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("assetModelVersion") is not None:
+        out["asset_model_version"] = data["assetModelVersion"]
     return out

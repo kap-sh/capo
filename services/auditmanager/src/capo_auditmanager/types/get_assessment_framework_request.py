@@ -21,4 +21,8 @@ def serialize_json(value: GetAssessmentFrameworkRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAssessmentFrameworkRequest:
     out: GetAssessmentFrameworkRequest = {}  # type: ignore[typeddict-item]
+    if data.get("frameworkId") is not None:
+        out["framework_id"] = data["frameworkId"]
+    else:
+        out["framework_id"] = ""
     return out

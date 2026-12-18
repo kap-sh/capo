@@ -27,4 +27,20 @@ def serialize_json(value: UntagContactRequest) -> dict:
 
 def deserialize_json(data: dict) -> UntagContactRequest:
     out: UntagContactRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ContactId") is not None:
+        out["contact_id"] = data["ContactId"]
+    else:
+        out["contact_id"] = ""
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("TagKeys") is not None:
+        import capo_connect.types.contact_tag_keys
+
+        out["tag_keys"] = capo_connect.types.contact_tag_keys.deserialize_json(
+            data["TagKeys"]
+        )
+    else:
+        out["tag_keys"] = []
     return out

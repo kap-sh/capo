@@ -36,6 +36,14 @@ def serialize_json(value: RenderMessageTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> RenderMessageTemplateRequest:
     out: RenderMessageTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("knowledgeBaseId") is not None:
+        out["knowledge_base_id"] = data["knowledgeBaseId"]
+    else:
+        out["knowledge_base_id"] = ""
+    if data.get("messageTemplateId") is not None:
+        out["message_template_id"] = data["messageTemplateId"]
+    else:
+        out["message_template_id"] = ""
     if data.get("attributes") is not None:
         import capo_qconnect.types.message_template_attributes
 

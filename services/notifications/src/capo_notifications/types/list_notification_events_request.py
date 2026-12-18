@@ -47,4 +47,30 @@ def serialize_json(value: ListNotificationEventsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListNotificationEventsRequest:
     out: ListNotificationEventsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("startTime") is not None:
+        import datetime
+
+        out["start_time"] = datetime.datetime.fromisoformat(
+            data["startTime"].replace("Z", "+00:00")
+        )
+    if data.get("endTime") is not None:
+        import datetime
+
+        out["end_time"] = datetime.datetime.fromisoformat(
+            data["endTime"].replace("Z", "+00:00")
+        )
+    if data.get("locale") is not None:
+        out["locale"] = data["locale"]
+    if data.get("source") is not None:
+        out["source"] = data["source"]
+    if data.get("includeChildEvents") is not None:
+        out["include_child_events"] = data["includeChildEvents"]
+    if data.get("aggregateNotificationEventArn") is not None:
+        out["aggregate_notification_event_arn"] = data["aggregateNotificationEventArn"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("organizationalUnitId") is not None:
+        out["organizational_unit_id"] = data["organizationalUnitId"]
     return out

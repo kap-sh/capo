@@ -44,6 +44,32 @@ def serialize_json(value: DescribeFolderContentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeFolderContentsRequest:
     out: DescribeFolderContentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FolderId") is not None:
+        out["folder_id"] = data["FolderId"]
+    else:
+        out["folder_id"] = ""
+    if data.get("Sort") is not None:
+        import capo_workdocs.types.resource_sort_type
+
+        out["sort"] = capo_workdocs.types.resource_sort_type.deserialize_json(
+            data["Sort"]
+        )
+    if data.get("Order") is not None:
+        import capo_workdocs.types.order_type
+
+        out["order"] = capo_workdocs.types.order_type.deserialize_json(data["Order"])
+    if data.get("Limit") is not None:
+        out["limit"] = data["Limit"]
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("Type") is not None:
+        import capo_workdocs.types.folder_content_type
+
+        out["type"] = capo_workdocs.types.folder_content_type.deserialize_json(
+            data["Type"]
+        )
+    if data.get("Include") is not None:
+        out["include"] = data["Include"]
     return out
 
 

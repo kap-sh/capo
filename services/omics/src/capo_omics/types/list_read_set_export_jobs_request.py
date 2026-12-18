@@ -35,6 +35,14 @@ def serialize_json(value: ListReadSetExportJobsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListReadSetExportJobsRequest:
     out: ListReadSetExportJobsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("sequenceStoreId") is not None:
+        out["sequence_store_id"] = data["sequenceStoreId"]
+    else:
+        out["sequence_store_id"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     if data.get("filter") is not None:
         import capo_omics.types.export_read_set_filter
 

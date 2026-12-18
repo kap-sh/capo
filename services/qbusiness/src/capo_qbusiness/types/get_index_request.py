@@ -24,4 +24,12 @@ def serialize_json(value: GetIndexRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetIndexRequest:
     out: GetIndexRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("indexId") is not None:
+        out["index_id"] = data["indexId"]
+    else:
+        out["index_id"] = ""
     return out

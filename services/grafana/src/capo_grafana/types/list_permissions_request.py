@@ -34,4 +34,18 @@ def serialize_json(value: ListPermissionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListPermissionsRequest:
     out: ListPermissionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("userType") is not None:
+        out["user_type"] = data["userType"]
+    if data.get("userId") is not None:
+        out["user_id"] = data["userId"]
+    if data.get("groupId") is not None:
+        out["group_id"] = data["groupId"]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
     return out

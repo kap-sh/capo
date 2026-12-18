@@ -23,4 +23,12 @@ def serialize_json(value: DescribeChannelPlacementGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeChannelPlacementGroupRequest:
     out: DescribeChannelPlacementGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelPlacementGroupId") is not None:
+        out["channel_placement_group_id"] = data["ChannelPlacementGroupId"]
+    else:
+        out["channel_placement_group_id"] = ""
+    if data.get("ClusterId") is not None:
+        out["cluster_id"] = data["ClusterId"]
+    else:
+        out["cluster_id"] = ""
     return out

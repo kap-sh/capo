@@ -24,4 +24,12 @@ def serialize_json(value: DisassociateNetworkScopePrincipalRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateNetworkScopePrincipalRequest:
     out: DisassociateNetworkScopePrincipalRequest = {}  # type: ignore[typeddict-item]
+    if data.get("NetworkScopeId") is not None:
+        out["network_scope_id"] = data["NetworkScopeId"]
+    else:
+        out["network_scope_id"] = ""
+    if data.get("Principal") is not None:
+        out["principal"] = data["Principal"]
+    else:
+        out["principal"] = ""
     return out

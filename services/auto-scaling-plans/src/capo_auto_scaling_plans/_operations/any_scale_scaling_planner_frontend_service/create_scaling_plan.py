@@ -62,7 +62,7 @@ def handle_response(
     capo_auto_scaling_plans.types.create_scaling_plan_response.CreateScalingPlanResponse
 ):
     out: capo_auto_scaling_plans.types.create_scaling_plan_response.CreateScalingPlanResponse = capo_auto_scaling_plans.types.create_scaling_plan_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -73,7 +73,7 @@ async def async_handle_response(
     capo_auto_scaling_plans.types.create_scaling_plan_response.CreateScalingPlanResponse
 ):
     out: capo_auto_scaling_plans.types.create_scaling_plan_response.CreateScalingPlanResponse = capo_auto_scaling_plans.types.create_scaling_plan_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

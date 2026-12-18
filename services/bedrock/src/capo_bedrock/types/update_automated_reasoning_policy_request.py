@@ -49,6 +49,10 @@ def serialize_json(value: UpdateAutomatedReasoningPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAutomatedReasoningPolicyRequest:
     out: UpdateAutomatedReasoningPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("policyArn") is not None:
+        out["policy_arn"] = data["policyArn"]
+    else:
+        out["policy_arn"] = ""
     if data.get("policyDefinition") is not None:
         import capo_bedrock.types.automated_reasoning_policy_definition
 

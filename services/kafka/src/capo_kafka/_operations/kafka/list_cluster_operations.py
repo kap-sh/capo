@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_kafka.types.list_cluster_operations_response.ListClusterOperationsResponse:
     out: capo_kafka.types.list_cluster_operations_response.ListClusterOperationsResponse = capo_kafka.types.list_cluster_operations_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kafka.types.list_cluster_operations_response.ListClusterOperationsResponse:
     out: capo_kafka.types.list_cluster_operations_response.ListClusterOperationsResponse = capo_kafka.types.list_cluster_operations_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

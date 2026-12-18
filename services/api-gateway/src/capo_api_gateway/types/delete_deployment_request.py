@@ -23,4 +23,12 @@ def serialize_json(value: DeleteDeploymentRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteDeploymentRequest:
     out: DeleteDeploymentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
+    if data.get("deploymentId") is not None:
+        out["deployment_id"] = data["deploymentId"]
+    else:
+        out["deployment_id"] = ""
     return out

@@ -83,7 +83,7 @@ def handle_response(
 ) -> capo_security_ir.types.list_comments_response.ListCommentsResponse:
     out: capo_security_ir.types.list_comments_response.ListCommentsResponse = (
         capo_security_ir.types.list_comments_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -94,7 +94,7 @@ async def async_handle_response(
 ) -> capo_security_ir.types.list_comments_response.ListCommentsResponse:
     out: capo_security_ir.types.list_comments_response.ListCommentsResponse = (
         capo_security_ir.types.list_comments_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

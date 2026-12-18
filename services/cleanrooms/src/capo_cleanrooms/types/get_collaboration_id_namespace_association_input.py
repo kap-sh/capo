@@ -26,4 +26,14 @@ def serialize_json(value: GetCollaborationIdNamespaceAssociationInput) -> dict:
 
 def deserialize_json(data: dict) -> GetCollaborationIdNamespaceAssociationInput:
     out: GetCollaborationIdNamespaceAssociationInput = {}  # type: ignore[typeddict-item]
+    if data.get("collaborationIdentifier") is not None:
+        out["collaboration_identifier"] = data["collaborationIdentifier"]
+    else:
+        out["collaboration_identifier"] = ""
+    if data.get("idNamespaceAssociationIdentifier") is not None:
+        out["id_namespace_association_identifier"] = data[
+            "idNamespaceAssociationIdentifier"
+        ]
+    else:
+        out["id_namespace_association_identifier"] = ""
     return out

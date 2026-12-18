@@ -21,4 +21,8 @@ def serialize_json(value: GetVpcLinkRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetVpcLinkRequest:
     out: GetVpcLinkRequest = {}  # type: ignore[typeddict-item]
+    if data.get("VpcLinkId") is not None:
+        out["vpc_link_id"] = data["VpcLinkId"]
+    else:
+        out["vpc_link_id"] = ""
     return out

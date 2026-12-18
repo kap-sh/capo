@@ -24,4 +24,12 @@ def serialize_json(value: GetWebFunctionRevisionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetWebFunctionRevisionRequest:
     out: GetWebFunctionRevisionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("functionName") is not None:
+        out["function_name"] = data["functionName"]
+    else:
+        out["function_name"] = ""
+    if data.get("revisionId") is not None:
+        out["revision_id"] = data["revisionId"]
+    else:
+        out["revision_id"] = ""
     return out

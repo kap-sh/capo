@@ -32,4 +32,18 @@ def serialize_json(value: ListMessagesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListMessagesRequest:
     out: ListMessagesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
+    else:
+        out["session_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("filter") is not None:
+        out["filter"] = data["filter"]
     return out

@@ -61,6 +61,10 @@ def serialize_json(value: SearchJobsRequest) -> dict:
 
 def deserialize_json(data: dict) -> SearchJobsRequest:
     out: SearchJobsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
     if data.get("filterExpressions") is not None:
         import capo_deadline.types.search_grouped_filter_expressions
 

@@ -82,7 +82,7 @@ def handle_response(
 ) -> capo_security_ir.types.cancel_membership_response.CancelMembershipResponse:
     out: capo_security_ir.types.cancel_membership_response.CancelMembershipResponse = (
         capo_security_ir.types.cancel_membership_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -93,7 +93,7 @@ async def async_handle_response(
 ) -> capo_security_ir.types.cancel_membership_response.CancelMembershipResponse:
     out: capo_security_ir.types.cancel_membership_response.CancelMembershipResponse = (
         capo_security_ir.types.cancel_membership_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

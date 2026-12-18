@@ -68,7 +68,7 @@ def handle_response(
 ) -> capo_mwaa.types.invoke_rest_api_response.InvokeRestApiResponse:
     out: capo_mwaa.types.invoke_rest_api_response.InvokeRestApiResponse = (
         capo_mwaa.types.invoke_rest_api_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -79,7 +79,7 @@ async def async_handle_response(
 ) -> capo_mwaa.types.invoke_rest_api_response.InvokeRestApiResponse:
     out: capo_mwaa.types.invoke_rest_api_response.InvokeRestApiResponse = (
         capo_mwaa.types.invoke_rest_api_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

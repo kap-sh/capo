@@ -143,6 +143,18 @@ def serialize_json(value: UpdateOriginEndpointRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateOriginEndpointRequest:
     out: UpdateOriginEndpointRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelGroupName") is not None:
+        out["channel_group_name"] = data["ChannelGroupName"]
+    else:
+        out["channel_group_name"] = ""
+    if data.get("ChannelName") is not None:
+        out["channel_name"] = data["ChannelName"]
+    else:
+        out["channel_name"] = ""
+    if data.get("OriginEndpointName") is not None:
+        out["origin_endpoint_name"] = data["OriginEndpointName"]
+    else:
+        out["origin_endpoint_name"] = ""
     if data.get("ContainerType") is not None:
         import capo_mediapackagev2.types.container_type
 

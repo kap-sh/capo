@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_securityhub.types.enable_organization_admin_account_response.EnableOrganizationAdminAccountResponse:
     out: capo_securityhub.types.enable_organization_admin_account_response.EnableOrganizationAdminAccountResponse = capo_securityhub.types.enable_organization_admin_account_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_securityhub.types.enable_organization_admin_account_response.EnableOrganizationAdminAccountResponse:
     out: capo_securityhub.types.enable_organization_admin_account_response.EnableOrganizationAdminAccountResponse = capo_securityhub.types.enable_organization_admin_account_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

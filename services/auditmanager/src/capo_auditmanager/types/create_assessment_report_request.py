@@ -45,6 +45,10 @@ def deserialize_json(data: dict) -> CreateAssessmentReportRequest:
         out["name"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
+    if data.get("assessmentId") is not None:
+        out["assessment_id"] = data["assessmentId"]
+    else:
+        out["assessment_id"] = ""
     if data.get("queryStatement") is not None:
         out["query_statement"] = data["queryStatement"]
     return out

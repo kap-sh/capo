@@ -50,14 +50,14 @@ def handle_error(response: zapros.Response) -> Never:
 
 def handle_response(response: zapros.Response) -> capo_mgn.types.wave.Wave:
     out: capo_mgn.types.wave.Wave = capo_mgn.types.wave.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
 
 async def async_handle_response(response: zapros.Response) -> capo_mgn.types.wave.Wave:
     out: capo_mgn.types.wave.Wave = capo_mgn.types.wave.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -84,7 +84,7 @@ def handle_response(
 ) -> capo_cognito_sync.types.update_records_response.UpdateRecordsResponse:
     out: capo_cognito_sync.types.update_records_response.UpdateRecordsResponse = (
         capo_cognito_sync.types.update_records_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -95,7 +95,7 @@ async def async_handle_response(
 ) -> capo_cognito_sync.types.update_records_response.UpdateRecordsResponse:
     out: capo_cognito_sync.types.update_records_response.UpdateRecordsResponse = (
         capo_cognito_sync.types.update_records_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

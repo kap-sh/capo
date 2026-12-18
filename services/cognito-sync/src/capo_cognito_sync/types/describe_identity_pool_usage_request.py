@@ -21,4 +21,8 @@ def serialize_json(value: DescribeIdentityPoolUsageRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeIdentityPoolUsageRequest:
     out: DescribeIdentityPoolUsageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("IdentityPoolId") is not None:
+        out["identity_pool_id"] = data["IdentityPoolId"]
+    else:
+        out["identity_pool_id"] = ""
     return out

@@ -32,6 +32,10 @@ def serialize_json(value: CreateLabelsRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateLabelsRequest:
     out: CreateLabelsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceId") is not None:
+        out["resource_id"] = data["ResourceId"]
+    else:
+        out["resource_id"] = ""
     if data.get("Labels") is not None:
         import capo_workdocs.types.shared_labels
 

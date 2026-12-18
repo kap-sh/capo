@@ -21,4 +21,8 @@ def serialize_json(value: GetFunctionCodeSigningConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetFunctionCodeSigningConfigRequest:
     out: GetFunctionCodeSigningConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FunctionName") is not None:
+        out["function_name"] = data["FunctionName"]
+    else:
+        out["function_name"] = ""
     return out

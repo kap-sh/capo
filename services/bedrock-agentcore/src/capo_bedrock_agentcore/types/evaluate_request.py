@@ -57,6 +57,10 @@ def serialize_json(value: EvaluateRequest) -> dict:
 
 def deserialize_json(data: dict) -> EvaluateRequest:
     out: EvaluateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("evaluatorId") is not None:
+        out["evaluator_id"] = data["evaluatorId"]
+    else:
+        out["evaluator_id"] = ""
     if data.get("evaluationInput") is not None:
         import capo_bedrock_agentcore.types.evaluation_input
 

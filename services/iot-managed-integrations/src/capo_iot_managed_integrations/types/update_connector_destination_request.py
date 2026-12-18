@@ -70,6 +70,10 @@ def serialize_json(value: UpdateConnectorDestinationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateConnectorDestinationRequest:
     out: UpdateConnectorDestinationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("Name") is not None:

@@ -89,7 +89,7 @@ def handle_response(
     capo_chime_sdk_voice.types.update_voice_profile_response.UpdateVoiceProfileResponse
 ):
     out: capo_chime_sdk_voice.types.update_voice_profile_response.UpdateVoiceProfileResponse = capo_chime_sdk_voice.types.update_voice_profile_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -100,7 +100,7 @@ async def async_handle_response(
     capo_chime_sdk_voice.types.update_voice_profile_response.UpdateVoiceProfileResponse
 ):
     out: capo_chime_sdk_voice.types.update_voice_profile_response.UpdateVoiceProfileResponse = capo_chime_sdk_voice.types.update_voice_profile_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

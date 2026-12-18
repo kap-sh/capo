@@ -58,6 +58,10 @@ def serialize_json(value: UpdateScopeInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateScopeInput:
     out: UpdateScopeInput = {}  # type: ignore[typeddict-item]
+    if data.get("scopeIdentifier") is not None:
+        out["scope_identifier"] = data["scopeIdentifier"]
+    else:
+        out["scope_identifier"] = ""
     if data.get("updateToken") is not None:
         out["update_token"] = data["updateToken"]
     else:

@@ -65,7 +65,7 @@ def handle_response(
 ) -> capo_appmonetization.types.put_event_response.PutEventResponse:
     out: capo_appmonetization.types.put_event_response.PutEventResponse = (
         capo_appmonetization.types.put_event_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -76,7 +76,7 @@ async def async_handle_response(
 ) -> capo_appmonetization.types.put_event_response.PutEventResponse:
     out: capo_appmonetization.types.put_event_response.PutEventResponse = (
         capo_appmonetization.types.put_event_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

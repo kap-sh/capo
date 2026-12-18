@@ -54,6 +54,10 @@ def serialize_json(value: UpdateTrackerRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateTrackerRequest:
     out: UpdateTrackerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TrackerName") is not None:
+        out["tracker_name"] = data["TrackerName"]
+    else:
+        out["tracker_name"] = ""
     if data.get("PricingPlan") is not None:
         out["pricing_plan"] = data["PricingPlan"]
     if data.get("PricingPlanDataSource") is not None:

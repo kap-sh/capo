@@ -30,4 +30,16 @@ def serialize_json(value: ListViewVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListViewVersionsRequest:
     out: ListViewVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("ViewId") is not None:
+        out["view_id"] = data["ViewId"]
+    else:
+        out["view_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

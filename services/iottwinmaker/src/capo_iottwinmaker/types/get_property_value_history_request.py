@@ -122,6 +122,10 @@ def serialize_json(value: GetPropertyValueHistoryRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetPropertyValueHistoryRequest:
     out: GetPropertyValueHistoryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
     if data.get("entityId") is not None:
         out["entity_id"] = data["entityId"]
     if data.get("componentName") is not None:

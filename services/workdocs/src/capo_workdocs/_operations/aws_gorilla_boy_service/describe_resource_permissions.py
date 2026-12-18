@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workdocs.types.describe_resource_permissions_response.DescribeResourcePermissionsResponse:
     out: capo_workdocs.types.describe_resource_permissions_response.DescribeResourcePermissionsResponse = capo_workdocs.types.describe_resource_permissions_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workdocs.types.describe_resource_permissions_response.DescribeResourcePermissionsResponse:
     out: capo_workdocs.types.describe_resource_permissions_response.DescribeResourcePermissionsResponse = capo_workdocs.types.describe_resource_permissions_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

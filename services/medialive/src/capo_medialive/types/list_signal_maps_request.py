@@ -31,4 +31,16 @@ def serialize_json(value: ListSignalMapsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSignalMapsRequest:
     out: ListSignalMapsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CloudWatchAlarmTemplateGroupIdentifier") is not None:
+        out["cloud_watch_alarm_template_group_identifier"] = data[
+            "CloudWatchAlarmTemplateGroupIdentifier"
+        ]
+    if data.get("EventBridgeRuleTemplateGroupIdentifier") is not None:
+        out["event_bridge_rule_template_group_identifier"] = data[
+            "EventBridgeRuleTemplateGroupIdentifier"
+        ]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

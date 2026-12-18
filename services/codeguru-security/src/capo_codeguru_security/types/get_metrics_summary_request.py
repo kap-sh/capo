@@ -21,4 +21,14 @@ def serialize_json(value: GetMetricsSummaryRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetMetricsSummaryRequest:
     out: GetMetricsSummaryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("date") is not None:
+        import capo_codeguru_security.types._prelude.timestamp
+
+        out["date"] = capo_codeguru_security.types._prelude.timestamp.deserialize_json(
+            data["date"]
+        )
+    else:
+        import datetime
+
+        out["date"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
     return out

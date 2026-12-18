@@ -112,6 +112,10 @@ def serialize_json(value: CreateStreamUrlInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateStreamUrlInput:
     out: CreateStreamUrlInput = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("ApplicationIdentifier") is not None:
         out["application_identifier"] = data["ApplicationIdentifier"]
     else:

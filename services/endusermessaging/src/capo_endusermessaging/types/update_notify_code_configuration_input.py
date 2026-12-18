@@ -58,6 +58,10 @@ def serialize_json(value: UpdateNotifyCodeConfigurationInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateNotifyCodeConfigurationInput:
     out: UpdateNotifyCodeConfigurationInput = {}  # type: ignore[typeddict-item]
+    if data.get("notifyCodeConfigurationId") is not None:
+        out["notify_code_configuration_id"] = data["notifyCodeConfigurationId"]
+    else:
+        out["notify_code_configuration_id"] = ""
     if data.get("notifyCodeConfigurationName") is not None:
         out["notify_code_configuration_name"] = data["notifyCodeConfigurationName"]
     if data.get("codeConfigurationParameters") is not None:

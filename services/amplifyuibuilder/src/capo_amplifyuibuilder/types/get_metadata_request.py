@@ -18,4 +18,12 @@ def serialize_json(value: GetMetadataRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetMetadataRequest:
     out: GetMetadataRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
+    if data.get("environmentName") is not None:
+        out["environment_name"] = data["environmentName"]
+    else:
+        out["environment_name"] = ""
     return out

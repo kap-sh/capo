@@ -57,6 +57,10 @@ def serialize_json(value: GetUsageStatisticsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetUsageStatisticsRequest:
     out: GetUsageStatisticsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DetectorId") is not None:
+        out["detector_id"] = data["DetectorId"]
+    else:
+        out["detector_id"] = ""
     if data.get("usageStatisticsType") is not None:
         import capo_guardduty.types.usage_statistic_type
 

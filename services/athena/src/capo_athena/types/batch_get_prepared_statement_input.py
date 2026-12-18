@@ -43,4 +43,8 @@ def deserialize_json(data: dict) -> BatchGetPreparedStatementInput:
         )
     else:
         out["prepared_statement_names"] = []
+    if data.get("WorkGroup") is not None:
+        out["work_group"] = data["WorkGroup"]
+    else:
+        out["work_group"] = ""
     return out

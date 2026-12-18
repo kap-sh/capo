@@ -79,7 +79,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_payment_cryptography.types.get_parameters_for_export_output.GetParametersForExportOutput:
     out: capo_payment_cryptography.types.get_parameters_for_export_output.GetParametersForExportOutput = capo_payment_cryptography.types.get_parameters_for_export_output.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -88,7 +88,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_payment_cryptography.types.get_parameters_for_export_output.GetParametersForExportOutput:
     out: capo_payment_cryptography.types.get_parameters_for_export_output.GetParametersForExportOutput = capo_payment_cryptography.types.get_parameters_for_export_output.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

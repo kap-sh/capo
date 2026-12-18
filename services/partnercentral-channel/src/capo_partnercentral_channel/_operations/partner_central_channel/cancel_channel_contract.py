@@ -70,7 +70,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_partnercentral_channel.types.cancel_channel_contract_response.CancelChannelContractResponse:
     out: capo_partnercentral_channel.types.cancel_channel_contract_response.CancelChannelContractResponse = capo_partnercentral_channel.types.cancel_channel_contract_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -79,7 +79,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_partnercentral_channel.types.cancel_channel_contract_response.CancelChannelContractResponse:
     out: capo_partnercentral_channel.types.cancel_channel_contract_response.CancelChannelContractResponse = capo_partnercentral_channel.types.cancel_channel_contract_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -40,6 +40,14 @@ def serialize_json(value: BatchRemoveChannelRoleFromAccessorsInput) -> dict:
 
 def deserialize_json(data: dict) -> BatchRemoveChannelRoleFromAccessorsInput:
     out: BatchRemoveChannelRoleFromAccessorsInput = {}  # type: ignore[typeddict-item]
+    if data.get("spaceId") is not None:
+        out["space_id"] = data["spaceId"]
+    else:
+        out["space_id"] = ""
+    if data.get("channelId") is not None:
+        out["channel_id"] = data["channelId"]
+    else:
+        out["channel_id"] = ""
     if data.get("accessorIds") is not None:
         import capo_repostspace.types.accessor_id_list
 

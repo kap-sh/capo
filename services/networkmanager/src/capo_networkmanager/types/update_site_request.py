@@ -40,6 +40,14 @@ def serialize_json(value: UpdateSiteRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSiteRequest:
     out: UpdateSiteRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GlobalNetworkId") is not None:
+        out["global_network_id"] = data["GlobalNetworkId"]
+    else:
+        out["global_network_id"] = ""
+    if data.get("SiteId") is not None:
+        out["site_id"] = data["SiteId"]
+    else:
+        out["site_id"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("Location") is not None:

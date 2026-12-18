@@ -29,4 +29,14 @@ def serialize_json(value: ListCapacityProvidersRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListCapacityProvidersRequest:
     out: ListCapacityProvidersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("State") is not None:
+        import capo_lambda.types.capacity_provider_state
+
+        out["state"] = capo_lambda.types.capacity_provider_state.deserialize_json(
+            data["State"]
+        )
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("MaxItems") is not None:
+        out["max_items"] = data["MaxItems"]
     return out

@@ -24,4 +24,10 @@ def serialize_json(value: GetClusterInput) -> dict:
 
 def deserialize_json(data: dict) -> GetClusterInput:
     out: GetClusterInput = {}  # type: ignore[typeddict-item]
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("includeDeleted") is not None:
+        out["include_deleted"] = data["includeDeleted"]
     return out

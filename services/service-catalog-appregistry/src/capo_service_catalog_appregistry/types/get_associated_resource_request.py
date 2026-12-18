@@ -44,4 +44,38 @@ def serialize_json(value: GetAssociatedResourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAssociatedResourceRequest:
     out: GetAssociatedResourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("application") is not None:
+        out["application"] = data["application"]
+    else:
+        out["application"] = ""
+    if data.get("resourceType") is not None:
+        import capo_service_catalog_appregistry.types.resource_type
+
+        out["resource_type"] = (
+            capo_service_catalog_appregistry.types.resource_type.deserialize_json(
+                data["resourceType"]
+            )
+        )
+    else:
+        import typing
+
+        out["resource_type"] = typing.cast(
+            "capo_service_catalog_appregistry.types.resource_type.ResourceType", ""
+        )
+    if data.get("resource") is not None:
+        out["resource"] = data["resource"]
+    else:
+        out["resource"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("resourceTagStatus") is not None:
+        import capo_service_catalog_appregistry.types.get_associated_resource_filter
+
+        out["resource_tag_status"] = (
+            capo_service_catalog_appregistry.types.get_associated_resource_filter.deserialize_json(
+                data["resourceTagStatus"]
+            )
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

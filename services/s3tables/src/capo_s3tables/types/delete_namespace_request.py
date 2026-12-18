@@ -24,4 +24,12 @@ def serialize_json(value: DeleteNamespaceRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteNamespaceRequest:
     out: DeleteNamespaceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableBucketARN") is not None:
+        out["table_bucket_arn"] = data["tableBucketARN"]
+    else:
+        out["table_bucket_arn"] = ""
+    if data.get("namespace") is not None:
+        out["namespace"] = data["namespace"]
+    else:
+        out["namespace"] = ""
     return out

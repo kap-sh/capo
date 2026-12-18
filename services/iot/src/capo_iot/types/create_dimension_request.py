@@ -46,6 +46,10 @@ def serialize_json(value: CreateDimensionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateDimensionRequest:
     out: CreateDimensionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
     if data.get("type") is not None:
         import capo_iot.types.dimension_type
 

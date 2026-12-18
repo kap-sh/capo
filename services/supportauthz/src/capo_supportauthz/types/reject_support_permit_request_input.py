@@ -21,4 +21,8 @@ def serialize_json(value: RejectSupportPermitRequestInput) -> dict:
 
 def deserialize_json(data: dict) -> RejectSupportPermitRequestInput:
     out: RejectSupportPermitRequestInput = {}  # type: ignore[typeddict-item]
+    if data.get("requestArn") is not None:
+        out["request_arn"] = data["requestArn"]
+    else:
+        out["request_arn"] = ""
     return out

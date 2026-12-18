@@ -38,4 +38,30 @@ def serialize_json(value: ListGroupsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListGroupsRequest:
     out: ListGroupsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("indexId") is not None:
+        out["index_id"] = data["indexId"]
+    else:
+        out["index_id"] = ""
+    if data.get("updatedEarlierThan") is not None:
+        import capo_qbusiness.types.timestamp
+
+        out["updated_earlier_than"] = capo_qbusiness.types.timestamp.deserialize_json(
+            data["updatedEarlierThan"]
+        )
+    else:
+        import datetime
+
+        out["updated_earlier_than"] = datetime.datetime.fromtimestamp(
+            0, tz=datetime.timezone.utc
+        )
+    if data.get("dataSourceId") is not None:
+        out["data_source_id"] = data["dataSourceId"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

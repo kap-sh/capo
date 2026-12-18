@@ -50,6 +50,10 @@ def serialize_json(value: UpdateMultiplexRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateMultiplexRequest:
     out: UpdateMultiplexRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MultiplexId") is not None:
+        out["multiplex_id"] = data["MultiplexId"]
+    else:
+        out["multiplex_id"] = ""
     if data.get("multiplexSettings") is not None:
         import capo_medialive.types.multiplex_settings
 

@@ -51,7 +51,7 @@ def handle_response(
 ) -> capo_amplifyuibuilder.types.list_themes_response.ListThemesResponse:
     out: capo_amplifyuibuilder.types.list_themes_response.ListThemesResponse = (
         capo_amplifyuibuilder.types.list_themes_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -62,7 +62,7 @@ async def async_handle_response(
 ) -> capo_amplifyuibuilder.types.list_themes_response.ListThemesResponse:
     out: capo_amplifyuibuilder.types.list_themes_response.ListThemesResponse = (
         capo_amplifyuibuilder.types.list_themes_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

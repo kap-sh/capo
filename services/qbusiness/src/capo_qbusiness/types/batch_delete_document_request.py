@@ -37,6 +37,14 @@ def serialize_json(value: BatchDeleteDocumentRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchDeleteDocumentRequest:
     out: BatchDeleteDocumentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("indexId") is not None:
+        out["index_id"] = data["indexId"]
+    else:
+        out["index_id"] = ""
     if data.get("documents") is not None:
         import capo_qbusiness.types.delete_documents
 

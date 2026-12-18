@@ -78,6 +78,14 @@ def serialize_json(value: CreateRouteRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateRouteRequest:
     out: CreateRouteRequest = {}  # type: ignore[typeddict-item]
+    if data.get("EnvironmentIdentifier") is not None:
+        out["environment_identifier"] = data["EnvironmentIdentifier"]
+    else:
+        out["environment_identifier"] = ""
+    if data.get("ApplicationIdentifier") is not None:
+        out["application_identifier"] = data["ApplicationIdentifier"]
+    else:
+        out["application_identifier"] = ""
     if data.get("ServiceIdentifier") is not None:
         out["service_identifier"] = data["ServiceIdentifier"]
     else:

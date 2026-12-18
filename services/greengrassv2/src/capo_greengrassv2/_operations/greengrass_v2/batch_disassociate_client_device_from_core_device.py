@@ -63,7 +63,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_greengrassv2.types.batch_disassociate_client_device_from_core_device_response.BatchDisassociateClientDeviceFromCoreDeviceResponse:
     out: capo_greengrassv2.types.batch_disassociate_client_device_from_core_device_response.BatchDisassociateClientDeviceFromCoreDeviceResponse = capo_greengrassv2.types.batch_disassociate_client_device_from_core_device_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_greengrassv2.types.batch_disassociate_client_device_from_core_device_response.BatchDisassociateClientDeviceFromCoreDeviceResponse:
     out: capo_greengrassv2.types.batch_disassociate_client_device_from_core_device_response.BatchDisassociateClientDeviceFromCoreDeviceResponse = capo_greengrassv2.types.batch_disassociate_client_device_from_core_device_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

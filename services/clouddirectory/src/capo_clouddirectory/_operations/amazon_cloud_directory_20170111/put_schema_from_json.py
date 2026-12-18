@@ -75,7 +75,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_clouddirectory.types.put_schema_from_json_response.PutSchemaFromJsonResponse:
     out: capo_clouddirectory.types.put_schema_from_json_response.PutSchemaFromJsonResponse = capo_clouddirectory.types.put_schema_from_json_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -84,7 +84,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_clouddirectory.types.put_schema_from_json_response.PutSchemaFromJsonResponse:
     out: capo_clouddirectory.types.put_schema_from_json_response.PutSchemaFromJsonResponse = capo_clouddirectory.types.put_schema_from_json_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

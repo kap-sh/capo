@@ -23,4 +23,8 @@ def serialize_json(value: GetBrowserProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetBrowserProfileRequest:
     out: GetBrowserProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profileId") is not None:
+        out["profile_id"] = data["profileId"]
+    else:
+        out["profile_id"] = ""
     return out

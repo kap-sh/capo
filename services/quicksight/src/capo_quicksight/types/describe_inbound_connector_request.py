@@ -26,4 +26,12 @@ def serialize_json(value: DescribeInboundConnectorRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeInboundConnectorRequest:
     out: DescribeInboundConnectorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("InboundConnectorId") is not None:
+        out["inbound_connector_id"] = data["InboundConnectorId"]
+    else:
+        out["inbound_connector_id"] = ""
     return out

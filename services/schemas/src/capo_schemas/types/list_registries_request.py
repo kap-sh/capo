@@ -27,4 +27,12 @@ def serialize_json(value: ListRegistriesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRegistriesRequest:
     out: ListRegistriesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Limit") is not None:
+        out["limit"] = data["Limit"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("RegistryNamePrefix") is not None:
+        out["registry_name_prefix"] = data["RegistryNamePrefix"]
+    if data.get("Scope") is not None:
+        out["scope"] = data["Scope"]
     return out

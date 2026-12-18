@@ -29,4 +29,16 @@ def serialize_json(value: ListSupportPermitsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListSupportPermitsInput:
     out: ListSupportPermitsInput = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("supportPermitStatuses") is not None:
+        import capo_supportauthz.types.support_permit_statuses
+
+        out["support_permit_statuses"] = (
+            capo_supportauthz.types.support_permit_statuses.deserialize_json(
+                data["supportPermitStatuses"]
+            )
+        )
     return out

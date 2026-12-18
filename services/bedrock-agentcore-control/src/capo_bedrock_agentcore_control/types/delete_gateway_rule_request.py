@@ -26,4 +26,12 @@ def serialize_json(value: DeleteGatewayRuleRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteGatewayRuleRequest:
     out: DeleteGatewayRuleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("gatewayIdentifier") is not None:
+        out["gateway_identifier"] = data["gatewayIdentifier"]
+    else:
+        out["gateway_identifier"] = ""
+    if data.get("ruleId") is not None:
+        out["rule_id"] = data["ruleId"]
+    else:
+        out["rule_id"] = ""
     return out

@@ -65,7 +65,7 @@ def handle_response(
 ) -> capo_repostspace.types.batch_remove_role_output.BatchRemoveRoleOutput:
     out: capo_repostspace.types.batch_remove_role_output.BatchRemoveRoleOutput = (
         capo_repostspace.types.batch_remove_role_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -76,7 +76,7 @@ async def async_handle_response(
 ) -> capo_repostspace.types.batch_remove_role_output.BatchRemoveRoleOutput:
     out: capo_repostspace.types.batch_remove_role_output.BatchRemoveRoleOutput = (
         capo_repostspace.types.batch_remove_role_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

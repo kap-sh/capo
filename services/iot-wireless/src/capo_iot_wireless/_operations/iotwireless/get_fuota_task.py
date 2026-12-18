@@ -65,7 +65,7 @@ def handle_response(
 ) -> capo_iot_wireless.types.get_fuota_task_response.GetFuotaTaskResponse:
     out: capo_iot_wireless.types.get_fuota_task_response.GetFuotaTaskResponse = (
         capo_iot_wireless.types.get_fuota_task_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -76,7 +76,7 @@ async def async_handle_response(
 ) -> capo_iot_wireless.types.get_fuota_task_response.GetFuotaTaskResponse:
     out: capo_iot_wireless.types.get_fuota_task_response.GetFuotaTaskResponse = (
         capo_iot_wireless.types.get_fuota_task_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

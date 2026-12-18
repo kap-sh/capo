@@ -55,7 +55,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_drs.types.get_failback_replication_configuration_response.GetFailbackReplicationConfigurationResponse:
     out: capo_drs.types.get_failback_replication_configuration_response.GetFailbackReplicationConfigurationResponse = capo_drs.types.get_failback_replication_configuration_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -64,7 +64,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_drs.types.get_failback_replication_configuration_response.GetFailbackReplicationConfigurationResponse:
     out: capo_drs.types.get_failback_replication_configuration_response.GetFailbackReplicationConfigurationResponse = capo_drs.types.get_failback_replication_configuration_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

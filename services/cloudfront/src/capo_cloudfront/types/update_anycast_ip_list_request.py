@@ -44,6 +44,11 @@ def serialize_xml(value: UpdateAnycastIpListRequest, parent: Element, tag: str) 
 
 def deserialize_xml(el: Element) -> UpdateAnycastIpListRequest:
     out: UpdateAnycastIpListRequest = {}  # type: ignore[typeddict-item]
+    child_id = el.find("Id")
+    if child_id is not None:
+        out["id"] = str(child_id.text or "")
+    else:
+        out["id"] = ""
     child_ip_address_type = el.find("IpAddressType")
     if child_ip_address_type is not None:
         import capo_cloudfront.types.ip_address_type

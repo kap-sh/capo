@@ -68,7 +68,7 @@ def handle_response(
 ) -> capo_osis.types.start_pipeline_response.StartPipelineResponse:
     out: capo_osis.types.start_pipeline_response.StartPipelineResponse = (
         capo_osis.types.start_pipeline_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -79,7 +79,7 @@ async def async_handle_response(
 ) -> capo_osis.types.start_pipeline_response.StartPipelineResponse:
     out: capo_osis.types.start_pipeline_response.StartPipelineResponse = (
         capo_osis.types.start_pipeline_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

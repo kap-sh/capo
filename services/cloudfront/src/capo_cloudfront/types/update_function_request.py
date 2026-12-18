@@ -42,6 +42,11 @@ def serialize_xml(value: UpdateFunctionRequest, parent: Element, tag: str) -> No
 
 def deserialize_xml(el: Element) -> UpdateFunctionRequest:
     out: UpdateFunctionRequest = {}  # type: ignore[typeddict-item]
+    child_name = el.find("Name")
+    if child_name is not None:
+        out["name"] = str(child_name.text or "")
+    else:
+        out["name"] = ""
     child_function_config = el.find("FunctionConfig")
     if child_function_config is not None:
         import capo_cloudfront.types.function_config

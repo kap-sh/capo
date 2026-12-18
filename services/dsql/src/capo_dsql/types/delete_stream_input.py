@@ -27,4 +27,14 @@ def serialize_json(value: DeleteStreamInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteStreamInput:
     out: DeleteStreamInput = {}  # type: ignore[typeddict-item]
+    if data.get("clusterIdentifier") is not None:
+        out["cluster_identifier"] = data["clusterIdentifier"]
+    else:
+        out["cluster_identifier"] = ""
+    if data.get("streamIdentifier") is not None:
+        out["stream_identifier"] = data["streamIdentifier"]
+    else:
+        out["stream_identifier"] = ""
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

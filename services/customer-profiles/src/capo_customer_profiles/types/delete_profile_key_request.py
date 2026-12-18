@@ -54,4 +54,8 @@ def deserialize_json(data: dict) -> DeleteProfileKeyRequest:
         )
     else:
         out["values"] = []
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     return out

@@ -47,6 +47,10 @@ def serialize_json(value: ListInvestigationRecordsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListInvestigationRecordsRequest:
     out: ListInvestigationRecordsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DetectorId") is not None:
+        out["detector_id"] = data["DetectorId"]
+    else:
+        out["detector_id"] = ""
     if data.get("investigationId") is not None:
         out["investigation_id"] = data["investigationId"]
     if data.get("recordTypes") is not None:

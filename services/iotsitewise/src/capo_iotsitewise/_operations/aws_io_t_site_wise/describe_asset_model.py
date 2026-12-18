@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iotsitewise.types.describe_asset_model_response.DescribeAssetModelResponse:
     out: capo_iotsitewise.types.describe_asset_model_response.DescribeAssetModelResponse = capo_iotsitewise.types.describe_asset_model_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
@@ -76,7 +76,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iotsitewise.types.describe_asset_model_response.DescribeAssetModelResponse:
     out: capo_iotsitewise.types.describe_asset_model_response.DescribeAssetModelResponse = capo_iotsitewise.types.describe_asset_model_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]

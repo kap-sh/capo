@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.get_organization_conformance_pack_detailed_status_response.GetOrganizationConformancePackDetailedStatusResponse:
     out: capo_config_service.types.get_organization_conformance_pack_detailed_status_response.GetOrganizationConformancePackDetailedStatusResponse = capo_config_service.types.get_organization_conformance_pack_detailed_status_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.get_organization_conformance_pack_detailed_status_response.GetOrganizationConformancePackDetailedStatusResponse:
     out: capo_config_service.types.get_organization_conformance_pack_detailed_status_response.GetOrganizationConformancePackDetailedStatusResponse = capo_config_service.types.get_organization_conformance_pack_detailed_status_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

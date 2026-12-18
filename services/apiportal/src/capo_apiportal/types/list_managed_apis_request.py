@@ -27,4 +27,10 @@ def serialize_json(value: ListManagedApisRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListManagedApisRequest:
     out: ListManagedApisRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("productId") is not None:
+        out["product_id"] = data["productId"]
     return out

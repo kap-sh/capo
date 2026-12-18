@@ -26,4 +26,12 @@ def serialize_json(value: DeleteBrandRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteBrandRequest:
     out: DeleteBrandRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("BrandId") is not None:
+        out["brand_id"] = data["BrandId"]
+    else:
+        out["brand_id"] = ""
     return out

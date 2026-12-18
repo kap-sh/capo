@@ -21,4 +21,8 @@ def serialize_json(value: DescribeFleetMetricRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeFleetMetricRequest:
     out: DescribeFleetMetricRequest = {}  # type: ignore[typeddict-item]
+    if data.get("metricName") is not None:
+        out["metric_name"] = data["metricName"]
+    else:
+        out["metric_name"] = ""
     return out

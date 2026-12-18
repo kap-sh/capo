@@ -29,6 +29,10 @@ def serialize_json(value: AssociateLinkRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateLinkRequest:
     out: AssociateLinkRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GlobalNetworkId") is not None:
+        out["global_network_id"] = data["GlobalNetworkId"]
+    else:
+        out["global_network_id"] = ""
     if data.get("DeviceId") is not None:
         out["device_id"] = data["DeviceId"]
     else:

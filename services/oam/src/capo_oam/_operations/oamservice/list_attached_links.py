@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_oam.types.list_attached_links_output.ListAttachedLinksOutput:
     out: capo_oam.types.list_attached_links_output.ListAttachedLinksOutput = (
         capo_oam.types.list_attached_links_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_oam.types.list_attached_links_output.ListAttachedLinksOutput:
     out: capo_oam.types.list_attached_links_output.ListAttachedLinksOutput = (
         capo_oam.types.list_attached_links_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

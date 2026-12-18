@@ -155,6 +155,10 @@ def serialize_json(value: CreateWorkflowVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateWorkflowVersionRequest:
     out: CreateWorkflowVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workflowId") is not None:
+        out["workflow_id"] = data["workflowId"]
+    else:
+        out["workflow_id"] = ""
     if data.get("versionName") is not None:
         out["version_name"] = data["versionName"]
     else:

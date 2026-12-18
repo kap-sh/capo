@@ -21,4 +21,8 @@ def serialize_json(value: GetOnlineEvaluationConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetOnlineEvaluationConfigRequest:
     out: GetOnlineEvaluationConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("onlineEvaluationConfigId") is not None:
+        out["online_evaluation_config_id"] = data["onlineEvaluationConfigId"]
+    else:
+        out["online_evaluation_config_id"] = ""
     return out

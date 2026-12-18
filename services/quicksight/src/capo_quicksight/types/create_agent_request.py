@@ -121,6 +121,10 @@ def deserialize_json(data: dict) -> CreateAgentRequest:
                 data["ActionConnectors"]
             )
         )
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
     if data.get("AgentId") is not None:
         out["agent_id"] = data["AgentId"]
     else:

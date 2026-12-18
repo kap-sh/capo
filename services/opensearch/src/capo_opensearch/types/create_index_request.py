@@ -28,6 +28,10 @@ def serialize_json(value: CreateIndexRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateIndexRequest:
     out: CreateIndexRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("IndexName") is not None:
         out["index_name"] = data["IndexName"]
     else:

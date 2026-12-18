@@ -25,4 +25,14 @@ def serialize_json(value: ListAccessSourcesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListAccessSourcesInput:
     out: ListAccessSourcesInput = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("filters") is not None:
+        import capo_route53globalresolver.types.filters
+
+        out["filters"] = capo_route53globalresolver.types.filters.deserialize_json(
+            data["filters"]
+        )
     return out

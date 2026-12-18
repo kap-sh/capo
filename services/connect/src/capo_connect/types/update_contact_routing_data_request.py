@@ -49,6 +49,14 @@ def serialize_json(value: UpdateContactRoutingDataRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateContactRoutingDataRequest:
     out: UpdateContactRoutingDataRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("ContactId") is not None:
+        out["contact_id"] = data["ContactId"]
+    else:
+        out["contact_id"] = ""
     if data.get("QueueTimeAdjustmentSeconds") is not None:
         out["queue_time_adjustment_seconds"] = data["QueueTimeAdjustmentSeconds"]
     if data.get("QueuePriority") is not None:

@@ -130,6 +130,10 @@ def serialize_json(value: CreateOTAUpdateRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateOTAUpdateRequest:
     out: CreateOTAUpdateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("otaUpdateId") is not None:
+        out["ota_update_id"] = data["otaUpdateId"]
+    else:
+        out["ota_update_id"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("targets") is not None:

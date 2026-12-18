@@ -85,7 +85,7 @@ def handle_response(
 ) -> capo_acm.types.import_certificate_response.ImportCertificateResponse:
     out: capo_acm.types.import_certificate_response.ImportCertificateResponse = (
         capo_acm.types.import_certificate_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -96,7 +96,7 @@ async def async_handle_response(
 ) -> capo_acm.types.import_certificate_response.ImportCertificateResponse:
     out: capo_acm.types.import_certificate_response.ImportCertificateResponse = (
         capo_acm.types.import_certificate_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

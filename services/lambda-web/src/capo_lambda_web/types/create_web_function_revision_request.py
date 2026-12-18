@@ -49,6 +49,10 @@ def serialize_json(value: CreateWebFunctionRevisionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateWebFunctionRevisionRequest:
     out: CreateWebFunctionRevisionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("functionName") is not None:
+        out["function_name"] = data["functionName"]
+    else:
+        out["function_name"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("kmsKeyArn") is not None:

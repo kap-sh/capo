@@ -60,7 +60,7 @@ def handle_response(
 ) -> capo_snow_device_management.types.list_devices_output.ListDevicesOutput:
     out: capo_snow_device_management.types.list_devices_output.ListDevicesOutput = (
         capo_snow_device_management.types.list_devices_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -71,7 +71,7 @@ async def async_handle_response(
 ) -> capo_snow_device_management.types.list_devices_output.ListDevicesOutput:
     out: capo_snow_device_management.types.list_devices_output.ListDevicesOutput = (
         capo_snow_device_management.types.list_devices_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -314,6 +314,8 @@ def deserialize_json(data: dict) -> CalculateRoutesRequest:
                 data["InstructionsMeasurementSystem"]
             )
         )
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     if data.get("Languages") is not None:
         import capo_geo_routes.types.language_tag_list
 

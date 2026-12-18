@@ -47,6 +47,10 @@ def serialize_json(value: CreateOneTimePriceRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateOneTimePriceRequest:
     out: CreateOneTimePriceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
     if data.get("definition") is not None:
         import capo_appmonetization.types.one_time_price_definition
 

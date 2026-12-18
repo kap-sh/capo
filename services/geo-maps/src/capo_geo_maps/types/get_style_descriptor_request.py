@@ -51,6 +51,62 @@ def serialize_json(value: GetStyleDescriptorRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetStyleDescriptorRequest:
     out: GetStyleDescriptorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Style") is not None:
+        import capo_geo_maps.types.map_style
+
+        out["style"] = capo_geo_maps.types.map_style.deserialize_json(data["Style"])
+    else:
+        import typing
+
+        out["style"] = typing.cast("capo_geo_maps.types.map_style.MapStyle", "")
+    if data.get("ColorScheme") is not None:
+        import capo_geo_maps.types.color_scheme
+
+        out["color_scheme"] = capo_geo_maps.types.color_scheme.deserialize_json(
+            data["ColorScheme"]
+        )
+    if data.get("PoliticalView") is not None:
+        out["political_view"] = data["PoliticalView"]
+    if data.get("Terrain") is not None:
+        import capo_geo_maps.types.terrain
+
+        out["terrain"] = capo_geo_maps.types.terrain.deserialize_json(data["Terrain"])
+    if data.get("ContourDensity") is not None:
+        import capo_geo_maps.types.contour_density
+
+        out["contour_density"] = capo_geo_maps.types.contour_density.deserialize_json(
+            data["ContourDensity"]
+        )
+    if data.get("Traffic") is not None:
+        import capo_geo_maps.types.traffic
+
+        out["traffic"] = capo_geo_maps.types.traffic.deserialize_json(data["Traffic"])
+    if data.get("TravelModes") is not None:
+        import capo_geo_maps.types.travel_mode_list
+
+        out["travel_modes"] = capo_geo_maps.types.travel_mode_list.deserialize_json(
+            data["TravelModes"]
+        )
+    if data.get("Buildings") is not None:
+        import capo_geo_maps.types.buildings
+
+        out["buildings"] = capo_geo_maps.types.buildings.deserialize_json(
+            data["Buildings"]
+        )
+    if data.get("PoiDensity") is not None:
+        import capo_geo_maps.types.poi_density
+
+        out["poi_density"] = capo_geo_maps.types.poi_density.deserialize_json(
+            data["PoiDensity"]
+        )
+    if data.get("PoiCategories") is not None:
+        import capo_geo_maps.types.poi_category_list
+
+        out["poi_categories"] = capo_geo_maps.types.poi_category_list.deserialize_json(
+            data["PoiCategories"]
+        )
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     return out
 
 

@@ -26,4 +26,12 @@ def serialize_json(value: ListConnectorOperationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListConnectorOperationsRequest:
     out: ListConnectorOperationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("connectorArn") is not None:
+        out["connector_arn"] = data["connectorArn"]
+    else:
+        out["connector_arn"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

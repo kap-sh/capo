@@ -31,10 +31,18 @@ def serialize_json(value: PutKeyRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutKeyRequest:
     out: PutKeyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
+    else:
+        out["key"] = ""
     if data.get("Value") is not None:
         out["value"] = data["Value"]
     else:
         out["value"] = ""
+    if data.get("KvsARN") is not None:
+        out["kvs_arn"] = data["KvsARN"]
+    else:
+        out["kvs_arn"] = ""
     return out
 
 

@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_device_farm.types.get_network_profile_result.GetNetworkProfileResult:
     out: capo_device_farm.types.get_network_profile_result.GetNetworkProfileResult = (
         capo_device_farm.types.get_network_profile_result.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_device_farm.types.get_network_profile_result.GetNetworkProfileResult:
     out: capo_device_farm.types.get_network_profile_result.GetNetworkProfileResult = (
         capo_device_farm.types.get_network_profile_result.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

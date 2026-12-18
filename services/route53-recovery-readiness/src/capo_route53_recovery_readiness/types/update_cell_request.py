@@ -34,6 +34,10 @@ def serialize_json(value: UpdateCellRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCellRequest:
     out: UpdateCellRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CellName") is not None:
+        out["cell_name"] = data["CellName"]
+    else:
+        out["cell_name"] = ""
     if data.get("cells") is not None:
         import capo_route53_recovery_readiness.types.__list_of__string
 

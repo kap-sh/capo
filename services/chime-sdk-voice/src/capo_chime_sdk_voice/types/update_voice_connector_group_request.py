@@ -53,6 +53,10 @@ def serialize_json(value: UpdateVoiceConnectorGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateVoiceConnectorGroupRequest:
     out: UpdateVoiceConnectorGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("VoiceConnectorGroupId") is not None:
+        out["voice_connector_group_id"] = data["VoiceConnectorGroupId"]
+    else:
+        out["voice_connector_group_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

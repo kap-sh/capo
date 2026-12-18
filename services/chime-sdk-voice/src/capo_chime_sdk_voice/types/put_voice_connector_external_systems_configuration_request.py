@@ -49,6 +49,10 @@ def deserialize_json(
     data: dict,
 ) -> PutVoiceConnectorExternalSystemsConfigurationRequest:
     out: PutVoiceConnectorExternalSystemsConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("VoiceConnectorId") is not None:
+        out["voice_connector_id"] = data["VoiceConnectorId"]
+    else:
+        out["voice_connector_id"] = ""
     if data.get("SessionBorderControllerTypes") is not None:
         import capo_chime_sdk_voice.types.session_border_controller_type_list
 

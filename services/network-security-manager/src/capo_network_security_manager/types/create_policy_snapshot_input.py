@@ -39,6 +39,10 @@ def serialize_json(value: CreatePolicySnapshotInput) -> dict:
 
 def deserialize_json(data: dict) -> CreatePolicySnapshotInput:
     out: CreatePolicySnapshotInput = {}  # type: ignore[typeddict-item]
+    if data.get("policyIdentifier") is not None:
+        out["policy_identifier"] = data["policyIdentifier"]
+    else:
+        out["policy_identifier"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("tags") is not None:

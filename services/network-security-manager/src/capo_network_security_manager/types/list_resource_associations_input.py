@@ -31,4 +31,12 @@ def serialize_json(value: ListResourceAssociationsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListResourceAssociationsInput:
     out: ListResourceAssociationsInput = {}  # type: ignore[typeddict-item]
+    if data.get("resourceIdentifier") is not None:
+        out["resource_identifier"] = data["resourceIdentifier"]
+    else:
+        out["resource_identifier"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

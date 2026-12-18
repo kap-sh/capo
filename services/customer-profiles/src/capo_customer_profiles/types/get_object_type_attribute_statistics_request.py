@@ -27,4 +27,16 @@ def serialize_json(value: GetObjectTypeAttributeStatisticsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetObjectTypeAttributeStatisticsRequest:
     out: GetObjectTypeAttributeStatisticsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("ObjectTypeName") is not None:
+        out["object_type_name"] = data["ObjectTypeName"]
+    else:
+        out["object_type_name"] = ""
+    if data.get("AttributeName") is not None:
+        out["attribute_name"] = data["AttributeName"]
+    else:
+        out["attribute_name"] = ""
     return out

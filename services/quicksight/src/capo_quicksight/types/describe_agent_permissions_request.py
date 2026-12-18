@@ -24,4 +24,12 @@ def serialize_json(value: DescribeAgentPermissionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeAgentPermissionsRequest:
     out: DescribeAgentPermissionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AgentId") is not None:
+        out["agent_id"] = data["AgentId"]
+    else:
+        out["agent_id"] = ""
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
     return out

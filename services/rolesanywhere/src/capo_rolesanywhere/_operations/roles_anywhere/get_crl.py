@@ -48,7 +48,7 @@ def handle_response(
 ) -> capo_rolesanywhere.types.crl_detail_response.CrlDetailResponse:
     out: capo_rolesanywhere.types.crl_detail_response.CrlDetailResponse = (
         capo_rolesanywhere.types.crl_detail_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -59,7 +59,7 @@ async def async_handle_response(
 ) -> capo_rolesanywhere.types.crl_detail_response.CrlDetailResponse:
     out: capo_rolesanywhere.types.crl_detail_response.CrlDetailResponse = (
         capo_rolesanywhere.types.crl_detail_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -28,4 +28,18 @@ def serialize_xml(value: UntagResourceRequest, parent: Element, tag: str) -> Non
 
 def deserialize_xml(el: Element) -> UntagResourceRequest:
     out: UntagResourceRequest = {}  # type: ignore[typeddict-item]
+    child_resource_arn = el.find("ResourceArn")
+    if child_resource_arn is not None:
+        out["resource_arn"] = str(child_resource_arn.text or "")
+    else:
+        out["resource_arn"] = ""
+    child_tag_keys = el.find("TagKeys")
+    if child_tag_keys is not None:
+        import capo_s3_control.types.tag_key_list
+
+        out["tag_keys"] = capo_s3_control.types.tag_key_list.deserialize_xml(
+            child_tag_keys
+        )
+    else:
+        out["tag_keys"] = []
     return out

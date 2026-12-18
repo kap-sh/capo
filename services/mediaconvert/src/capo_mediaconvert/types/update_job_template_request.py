@@ -131,6 +131,10 @@ def deserialize_json(data: dict) -> UpdateJobTemplateRequest:
                 data["hopDestinations"]
             )
         )
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     if data.get("priority") is not None:
         out["priority"] = data["priority"]
     if data.get("queue") is not None:

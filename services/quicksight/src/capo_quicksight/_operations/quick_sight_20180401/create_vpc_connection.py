@@ -82,7 +82,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.create_vpc_connection_response.CreateVPCConnectionResponse:
     out: capo_quicksight.types.create_vpc_connection_response.CreateVPCConnectionResponse = capo_quicksight.types.create_vpc_connection_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     out["status"] = response.status
     return out
@@ -92,7 +92,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.create_vpc_connection_response.CreateVPCConnectionResponse:
     out: capo_quicksight.types.create_vpc_connection_response.CreateVPCConnectionResponse = capo_quicksight.types.create_vpc_connection_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     out["status"] = response.status
     return out

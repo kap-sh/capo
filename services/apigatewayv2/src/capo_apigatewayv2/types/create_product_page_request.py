@@ -40,4 +40,8 @@ def deserialize_json(data: dict) -> CreateProductPageRequest:
                 data["displayContent"]
             )
         )
+    if data.get("PortalProductId") is not None:
+        out["portal_product_id"] = data["PortalProductId"]
+    else:
+        out["portal_product_id"] = ""
     return out

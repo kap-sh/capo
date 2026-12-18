@@ -29,4 +29,12 @@ def serialize_json(value: ListVoiceProfilesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListVoiceProfilesRequest:
     out: ListVoiceProfilesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("VoiceProfileDomainId") is not None:
+        out["voice_profile_domain_id"] = data["VoiceProfileDomainId"]
+    else:
+        out["voice_profile_domain_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

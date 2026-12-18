@@ -24,4 +24,10 @@ def serialize_json(value: DeleteAssetRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteAssetRequest:
     out: DeleteAssetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assetId") is not None:
+        out["asset_id"] = data["assetId"]
+    else:
+        out["asset_id"] = ""
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

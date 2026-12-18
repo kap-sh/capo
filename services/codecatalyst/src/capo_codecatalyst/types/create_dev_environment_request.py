@@ -81,6 +81,14 @@ def serialize_json(value: CreateDevEnvironmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateDevEnvironmentRequest:
     out: CreateDevEnvironmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("spaceName") is not None:
+        out["space_name"] = data["spaceName"]
+    else:
+        out["space_name"] = ""
+    if data.get("projectName") is not None:
+        out["project_name"] = data["projectName"]
+    else:
+        out["project_name"] = ""
     if data.get("repositories") is not None:
         import capo_codecatalyst.types.repositories_input
 

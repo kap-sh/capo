@@ -47,4 +47,24 @@ def serialize_json(value: ListShareInvitationsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListShareInvitationsInput:
     out: ListShareInvitationsInput = {}  # type: ignore[typeddict-item]
+    if data.get("WorkloadNamePrefix") is not None:
+        out["workload_name_prefix"] = data["WorkloadNamePrefix"]
+    if data.get("LensNamePrefix") is not None:
+        out["lens_name_prefix"] = data["LensNamePrefix"]
+    if data.get("ShareResourceType") is not None:
+        import capo_wellarchitected.types.share_resource_type
+
+        out["share_resource_type"] = (
+            capo_wellarchitected.types.share_resource_type.deserialize_json(
+                data["ShareResourceType"]
+            )
+        )
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("ProfileNamePrefix") is not None:
+        out["profile_name_prefix"] = data["ProfileNamePrefix"]
+    if data.get("TemplateNamePrefix") is not None:
+        out["template_name_prefix"] = data["TemplateNamePrefix"]
     return out

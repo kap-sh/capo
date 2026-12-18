@@ -48,6 +48,10 @@ def serialize_json(value: MergeProfilesRequest) -> dict:
 
 def deserialize_json(data: dict) -> MergeProfilesRequest:
     out: MergeProfilesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("MainProfileId") is not None:
         out["main_profile_id"] = data["MainProfileId"]
     else:

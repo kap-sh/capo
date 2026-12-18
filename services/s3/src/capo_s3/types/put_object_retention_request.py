@@ -55,6 +55,16 @@ def serialize_xml(value: PutObjectRetentionRequest, parent: Element, tag: str) -
 
 def deserialize_xml(el: Element) -> PutObjectRetentionRequest:
     out: PutObjectRetentionRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
+    child_key = el.find("Key")
+    if child_key is not None:
+        out["key"] = str(child_key.text or "")
+    else:
+        out["key"] = ""
     child_retention = el.find("Retention")
     if child_retention is not None:
         import capo_s3.types.object_lock_retention
@@ -62,4 +72,7 @@ def deserialize_xml(el: Element) -> PutObjectRetentionRequest:
         out["retention"] = capo_s3.types.object_lock_retention.deserialize_xml(
             child_retention
         )
+    child_version_id = el.find("VersionId")
+    if child_version_id is not None:
+        out["version_id"] = str(child_version_id.text or "")
     return out

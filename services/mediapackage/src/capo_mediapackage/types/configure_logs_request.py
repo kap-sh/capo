@@ -53,6 +53,10 @@ def deserialize_json(data: dict) -> ConfigureLogsRequest:
                 data["egressAccessLogs"]
             )
         )
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     if data.get("ingressAccessLogs") is not None:
         import capo_mediapackage.types.ingress_access_logs
 

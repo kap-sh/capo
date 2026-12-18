@@ -33,6 +33,10 @@ def serialize_json(value: UpdateConnectivityInfoRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateConnectivityInfoRequest:
     out: UpdateConnectivityInfoRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ThingName") is not None:
+        out["thing_name"] = data["ThingName"]
+    else:
+        out["thing_name"] = ""
     if data.get("ConnectivityInfo") is not None:
         import capo_greengrassv2.types.connectivity_info_list
 

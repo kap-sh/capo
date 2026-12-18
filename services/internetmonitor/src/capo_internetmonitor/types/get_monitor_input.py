@@ -24,4 +24,10 @@ def serialize_json(value: GetMonitorInput) -> dict:
 
 def deserialize_json(data: dict) -> GetMonitorInput:
     out: GetMonitorInput = {}  # type: ignore[typeddict-item]
+    if data.get("MonitorName") is not None:
+        out["monitor_name"] = data["MonitorName"]
+    else:
+        out["monitor_name"] = ""
+    if data.get("LinkedAccountId") is not None:
+        out["linked_account_id"] = data["LinkedAccountId"]
     return out

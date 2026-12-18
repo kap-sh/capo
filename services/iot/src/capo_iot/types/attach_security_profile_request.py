@@ -26,4 +26,12 @@ def serialize_json(value: AttachSecurityProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> AttachSecurityProfileRequest:
     out: AttachSecurityProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("securityProfileName") is not None:
+        out["security_profile_name"] = data["securityProfileName"]
+    else:
+        out["security_profile_name"] = ""
+    if data.get("securityProfileTargetArn") is not None:
+        out["security_profile_target_arn"] = data["securityProfileTargetArn"]
+    else:
+        out["security_profile_target_arn"] = ""
     return out

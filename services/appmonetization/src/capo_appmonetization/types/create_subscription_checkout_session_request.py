@@ -51,6 +51,14 @@ def serialize_json(value: CreateSubscriptionCheckoutSessionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateSubscriptionCheckoutSessionRequest:
     out: CreateSubscriptionCheckoutSessionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
+    if data.get("userId") is not None:
+        out["user_id"] = data["userId"]
+    else:
+        out["user_id"] = ""
     if data.get("planId") is not None:
         out["plan_id"] = data["planId"]
     if data.get("returnUrl") is not None:
@@ -65,4 +73,16 @@ def deserialize_json(data: dict) -> CreateSubscriptionCheckoutSessionRequest:
         out["session_duration_seconds"] = data["sessionDurationSeconds"]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("scope") is not None:
+        import capo_appmonetization.types.request_scope
+
+        out["scope"] = capo_appmonetization.types.request_scope.deserialize_json(
+            data["scope"]
+        )
+    else:
+        import typing
+
+        out["scope"] = typing.cast(
+            "capo_appmonetization.types.request_scope.RequestScope", ""
+        )
     return out

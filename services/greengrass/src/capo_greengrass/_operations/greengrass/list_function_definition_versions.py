@@ -42,7 +42,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_greengrass.types.list_function_definition_versions_response.ListFunctionDefinitionVersionsResponse:
     out: capo_greengrass.types.list_function_definition_versions_response.ListFunctionDefinitionVersionsResponse = capo_greengrass.types.list_function_definition_versions_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -51,7 +51,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_greengrass.types.list_function_definition_versions_response.ListFunctionDefinitionVersionsResponse:
     out: capo_greengrass.types.list_function_definition_versions_response.ListFunctionDefinitionVersionsResponse = capo_greengrass.types.list_function_definition_versions_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -73,7 +73,7 @@ def handle_response(
     capo_bedrock_agentcore_control.types.create_registry_response.CreateRegistryResponse
 ):
     out: capo_bedrock_agentcore_control.types.create_registry_response.CreateRegistryResponse = capo_bedrock_agentcore_control.types.create_registry_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -84,7 +84,7 @@ async def async_handle_response(
     capo_bedrock_agentcore_control.types.create_registry_response.CreateRegistryResponse
 ):
     out: capo_bedrock_agentcore_control.types.create_registry_response.CreateRegistryResponse = capo_bedrock_agentcore_control.types.create_registry_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

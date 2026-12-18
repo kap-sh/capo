@@ -29,4 +29,12 @@ def serialize_json(value: ListPreparedStatementsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListPreparedStatementsInput:
     out: ListPreparedStatementsInput = {}  # type: ignore[typeddict-item]
+    if data.get("WorkGroup") is not None:
+        out["work_group"] = data["WorkGroup"]
+    else:
+        out["work_group"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

@@ -76,7 +76,7 @@ def handle_response(
 ) -> capo_rekognition.types.get_face_search_response.GetFaceSearchResponse:
     out: capo_rekognition.types.get_face_search_response.GetFaceSearchResponse = (
         capo_rekognition.types.get_face_search_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -87,7 +87,7 @@ async def async_handle_response(
 ) -> capo_rekognition.types.get_face_search_response.GetFaceSearchResponse:
     out: capo_rekognition.types.get_face_search_response.GetFaceSearchResponse = (
         capo_rekognition.types.get_face_search_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

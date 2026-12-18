@@ -21,4 +21,8 @@ def serialize_json(value: GetEventSourceMappingRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetEventSourceMappingRequest:
     out: GetEventSourceMappingRequest = {}  # type: ignore[typeddict-item]
+    if data.get("UUID") is not None:
+        out["uuid"] = data["UUID"]
+    else:
+        out["uuid"] = ""
     return out

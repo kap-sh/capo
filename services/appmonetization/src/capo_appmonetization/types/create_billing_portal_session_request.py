@@ -46,6 +46,14 @@ def serialize_json(value: CreateBillingPortalSessionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateBillingPortalSessionRequest:
     out: CreateBillingPortalSessionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
+    if data.get("userId") is not None:
+        out["user_id"] = data["userId"]
+    else:
+        out["user_id"] = ""
     if data.get("returnUrl") is not None:
         out["return_url"] = data["returnUrl"]
     else:
@@ -58,4 +66,16 @@ def deserialize_json(data: dict) -> CreateBillingPortalSessionRequest:
         out["session_duration_seconds"] = data["sessionDurationSeconds"]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("scope") is not None:
+        import capo_appmonetization.types.request_scope
+
+        out["scope"] = capo_appmonetization.types.request_scope.deserialize_json(
+            data["scope"]
+        )
+    else:
+        import typing
+
+        out["scope"] = typing.cast(
+            "capo_appmonetization.types.request_scope.RequestScope", ""
+        )
     return out

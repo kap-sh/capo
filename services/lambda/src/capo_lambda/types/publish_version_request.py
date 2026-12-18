@@ -48,6 +48,10 @@ def serialize_json(value: PublishVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> PublishVersionRequest:
     out: PublishVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FunctionName") is not None:
+        out["function_name"] = data["FunctionName"]
+    else:
+        out["function_name"] = ""
     if data.get("CodeSha256") is not None:
         out["code_sha256"] = data["CodeSha256"]
     if data.get("Description") is not None:

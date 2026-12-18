@@ -30,6 +30,14 @@ def serialize_json(value: CancelBatchJobExecutionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CancelBatchJobExecutionRequest:
     out: CancelBatchJobExecutionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("executionId") is not None:
+        out["execution_id"] = data["executionId"]
+    else:
+        out["execution_id"] = ""
     if data.get("authSecretsManagerArn") is not None:
         out["auth_secrets_manager_arn"] = data["authSecretsManagerArn"]
     return out

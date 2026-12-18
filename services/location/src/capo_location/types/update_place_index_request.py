@@ -46,6 +46,10 @@ def serialize_json(value: UpdatePlaceIndexRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdatePlaceIndexRequest:
     out: UpdatePlaceIndexRequest = {}  # type: ignore[typeddict-item]
+    if data.get("IndexName") is not None:
+        out["index_name"] = data["IndexName"]
+    else:
+        out["index_name"] = ""
     if data.get("PricingPlan") is not None:
         out["pricing_plan"] = data["PricingPlan"]
     if data.get("Description") is not None:

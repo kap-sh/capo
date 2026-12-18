@@ -111,7 +111,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codecommit.types.create_pull_request_approval_rule_output.CreatePullRequestApprovalRuleOutput:
     out: capo_codecommit.types.create_pull_request_approval_rule_output.CreatePullRequestApprovalRuleOutput = capo_codecommit.types.create_pull_request_approval_rule_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -120,7 +120,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codecommit.types.create_pull_request_approval_rule_output.CreatePullRequestApprovalRuleOutput:
     out: capo_codecommit.types.create_pull_request_approval_rule_output.CreatePullRequestApprovalRuleOutput = capo_codecommit.types.create_pull_request_approval_rule_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -59,6 +59,10 @@ def serialize_json(value: UpdateProvisioningTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateProvisioningTemplateRequest:
     out: UpdateProvisioningTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("templateName") is not None:
+        out["template_name"] = data["templateName"]
+    else:
+        out["template_name"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("enabled") is not None:

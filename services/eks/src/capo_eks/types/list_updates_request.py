@@ -34,4 +34,18 @@ def serialize_json(value: ListUpdatesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListUpdatesRequest:
     out: ListUpdatesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
+    if data.get("nodegroupName") is not None:
+        out["nodegroup_name"] = data["nodegroupName"]
+    if data.get("addonName") is not None:
+        out["addon_name"] = data["addonName"]
+    if data.get("capabilityName") is not None:
+        out["capability_name"] = data["capabilityName"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

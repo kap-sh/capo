@@ -41,4 +41,19 @@ def serialize_xml(value: ListAccessPointsRequest, parent: Element, tag: str) -> 
 
 def deserialize_xml(el: Element) -> ListAccessPointsRequest:
     out: ListAccessPointsRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    child_next_token = el.find("NextToken")
+    if child_next_token is not None:
+        out["next_token"] = str(child_next_token.text or "")
+    child_max_results = el.find("MaxResults")
+    if child_max_results is not None:
+        out["max_results"] = int(child_max_results.text or "")
+    child_data_source_id = el.find("DataSourceId")
+    if child_data_source_id is not None:
+        out["data_source_id"] = str(child_data_source_id.text or "")
+    child_data_source_type = el.find("DataSourceType")
+    if child_data_source_type is not None:
+        out["data_source_type"] = str(child_data_source_type.text or "")
     return out

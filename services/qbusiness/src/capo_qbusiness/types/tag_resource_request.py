@@ -27,6 +27,10 @@ def serialize_json(value: TagResourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> TagResourceRequest:
     out: TagResourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("resourceARN") is not None:
+        out["resource_arn"] = data["resourceARN"]
+    else:
+        out["resource_arn"] = ""
     if data.get("tags") is not None:
         import capo_qbusiness.types.tags
 

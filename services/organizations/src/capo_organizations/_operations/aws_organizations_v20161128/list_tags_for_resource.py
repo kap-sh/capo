@@ -68,7 +68,7 @@ def handle_response(
     capo_organizations.types.list_tags_for_resource_response.ListTagsForResourceResponse
 ):
     out: capo_organizations.types.list_tags_for_resource_response.ListTagsForResourceResponse = capo_organizations.types.list_tags_for_resource_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -79,7 +79,7 @@ async def async_handle_response(
     capo_organizations.types.list_tags_for_resource_response.ListTagsForResourceResponse
 ):
     out: capo_organizations.types.list_tags_for_resource_response.ListTagsForResourceResponse = capo_organizations.types.list_tags_for_resource_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

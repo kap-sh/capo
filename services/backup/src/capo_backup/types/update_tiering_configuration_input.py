@@ -35,6 +35,10 @@ def serialize_json(value: UpdateTieringConfigurationInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateTieringConfigurationInput:
     out: UpdateTieringConfigurationInput = {}  # type: ignore[typeddict-item]
+    if data.get("TieringConfigurationName") is not None:
+        out["tiering_configuration_name"] = data["TieringConfigurationName"]
+    else:
+        out["tiering_configuration_name"] = ""
     if data.get("TieringConfiguration") is not None:
         import capo_backup.types.tiering_configuration_input_for_update
 

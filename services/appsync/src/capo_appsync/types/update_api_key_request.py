@@ -32,6 +32,14 @@ def serialize_json(value: UpdateApiKeyRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateApiKeyRequest:
     out: UpdateApiKeyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("apiId") is not None:
+        out["api_id"] = data["apiId"]
+    else:
+        out["api_id"] = ""
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("expires") is not None:

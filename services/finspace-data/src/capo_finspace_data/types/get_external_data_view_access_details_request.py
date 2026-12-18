@@ -24,4 +24,12 @@ def serialize_json(value: GetExternalDataViewAccessDetailsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetExternalDataViewAccessDetailsRequest:
     out: GetExternalDataViewAccessDetailsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("dataViewId") is not None:
+        out["data_view_id"] = data["dataViewId"]
+    else:
+        out["data_view_id"] = ""
+    if data.get("datasetId") is not None:
+        out["dataset_id"] = data["datasetId"]
+    else:
+        out["dataset_id"] = ""
     return out

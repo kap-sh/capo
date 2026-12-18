@@ -32,4 +32,16 @@ def serialize_json(value: GetChangeLogsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetChangeLogsRequest:
     out: GetChangeLogsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assessmentId") is not None:
+        out["assessment_id"] = data["assessmentId"]
+    else:
+        out["assessment_id"] = ""
+    if data.get("controlSetId") is not None:
+        out["control_set_id"] = data["controlSetId"]
+    if data.get("controlId") is not None:
+        out["control_id"] = data["controlId"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

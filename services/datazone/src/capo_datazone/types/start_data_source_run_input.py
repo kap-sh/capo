@@ -28,6 +28,14 @@ def serialize_json(value: StartDataSourceRunInput) -> dict:
 
 def deserialize_json(data: dict) -> StartDataSourceRunInput:
     out: StartDataSourceRunInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("dataSourceIdentifier") is not None:
+        out["data_source_identifier"] = data["dataSourceIdentifier"]
+    else:
+        out["data_source_identifier"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     return out

@@ -71,4 +71,9 @@ def deserialize_xml(el: Element) -> PutBucketAclRequest:
                 child_access_control_policy
             )
         )
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     return out

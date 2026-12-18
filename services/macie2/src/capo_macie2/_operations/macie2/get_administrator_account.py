@@ -73,7 +73,7 @@ def handle_response(
     capo_macie2.types.get_administrator_account_response.GetAdministratorAccountResponse
 ):
     out: capo_macie2.types.get_administrator_account_response.GetAdministratorAccountResponse = capo_macie2.types.get_administrator_account_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -84,7 +84,7 @@ async def async_handle_response(
     capo_macie2.types.get_administrator_account_response.GetAdministratorAccountResponse
 ):
     out: capo_macie2.types.get_administrator_account_response.GetAdministratorAccountResponse = capo_macie2.types.get_administrator_account_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

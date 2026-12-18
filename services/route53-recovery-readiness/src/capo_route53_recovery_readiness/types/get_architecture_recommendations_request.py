@@ -28,4 +28,12 @@ def serialize_json(value: GetArchitectureRecommendationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetArchitectureRecommendationsRequest:
     out: GetArchitectureRecommendationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("RecoveryGroupName") is not None:
+        out["recovery_group_name"] = data["RecoveryGroupName"]
+    else:
+        out["recovery_group_name"] = ""
     return out

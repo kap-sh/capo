@@ -21,4 +21,8 @@ def serialize_json(value: DescribeUserHierarchyStructureRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeUserHierarchyStructureRequest:
     out: DescribeUserHierarchyStructureRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     return out

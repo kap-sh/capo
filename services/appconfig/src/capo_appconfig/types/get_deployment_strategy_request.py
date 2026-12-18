@@ -23,4 +23,8 @@ def serialize_json(value: GetDeploymentStrategyRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDeploymentStrategyRequest:
     out: GetDeploymentStrategyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DeploymentStrategyId") is not None:
+        out["deployment_strategy_id"] = data["DeploymentStrategyId"]
+    else:
+        out["deployment_strategy_id"] = ""
     return out

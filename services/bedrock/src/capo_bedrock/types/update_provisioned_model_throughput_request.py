@@ -33,6 +33,10 @@ def serialize_json(value: UpdateProvisionedModelThroughputRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateProvisionedModelThroughputRequest:
     out: UpdateProvisionedModelThroughputRequest = {}  # type: ignore[typeddict-item]
+    if data.get("provisionedModelId") is not None:
+        out["provisioned_model_id"] = data["provisionedModelId"]
+    else:
+        out["provisioned_model_id"] = ""
     if data.get("desiredProvisionedModelName") is not None:
         out["desired_provisioned_model_name"] = data["desiredProvisionedModelName"]
     if data.get("desiredModelId") is not None:

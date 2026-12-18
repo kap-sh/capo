@@ -24,4 +24,8 @@ def serialize_json(value: DescribeViewRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeViewRequest:
     out: DescribeViewRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ViewToken") is not None:
+        out["view_token"] = data["ViewToken"]
+    else:
+        out["view_token"] = ""
     return out

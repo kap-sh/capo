@@ -21,4 +21,6 @@ def serialize_json(value: GetCostEstimationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCostEstimationRequest:
     out: GetCostEstimationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

@@ -79,7 +79,7 @@ def handle_response(
 ) -> capo_omics.types.list_runs_in_batch_response.ListRunsInBatchResponse:
     out: capo_omics.types.list_runs_in_batch_response.ListRunsInBatchResponse = (
         capo_omics.types.list_runs_in_batch_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -90,7 +90,7 @@ async def async_handle_response(
 ) -> capo_omics.types.list_runs_in_batch_response.ListRunsInBatchResponse:
     out: capo_omics.types.list_runs_in_batch_response.ListRunsInBatchResponse = (
         capo_omics.types.list_runs_in_batch_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

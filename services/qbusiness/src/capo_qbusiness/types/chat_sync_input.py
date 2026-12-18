@@ -113,6 +113,18 @@ def serialize_json(value: ChatSyncInput) -> dict:
 
 def deserialize_json(data: dict) -> ChatSyncInput:
     out: ChatSyncInput = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("userId") is not None:
+        out["user_id"] = data["userId"]
+    if data.get("userGroups") is not None:
+        import capo_qbusiness.types.user_groups
+
+        out["user_groups"] = capo_qbusiness.types.user_groups.deserialize_json(
+            data["userGroups"]
+        )
     if data.get("userMessage") is not None:
         out["user_message"] = data["userMessage"]
     if data.get("attachments") is not None:

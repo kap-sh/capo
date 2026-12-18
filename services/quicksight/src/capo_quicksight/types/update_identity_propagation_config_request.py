@@ -37,6 +37,22 @@ def serialize_json(value: UpdateIdentityPropagationConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateIdentityPropagationConfigRequest:
     out: UpdateIdentityPropagationConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("Service") is not None:
+        import capo_quicksight.types.service_type
+
+        out["service"] = capo_quicksight.types.service_type.deserialize_json(
+            data["Service"]
+        )
+    else:
+        import typing
+
+        out["service"] = typing.cast(
+            "capo_quicksight.types.service_type.ServiceType", ""
+        )
     if data.get("AuthorizedTargets") is not None:
         import capo_quicksight.types.authorized_targets_list
 

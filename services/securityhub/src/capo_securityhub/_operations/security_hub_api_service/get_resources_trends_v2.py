@@ -61,7 +61,7 @@ def handle_response(
     capo_securityhub.types.get_resources_trends_v2_response.GetResourcesTrendsV2Response
 ):
     out: capo_securityhub.types.get_resources_trends_v2_response.GetResourcesTrendsV2Response = capo_securityhub.types.get_resources_trends_v2_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -72,7 +72,7 @@ async def async_handle_response(
     capo_securityhub.types.get_resources_trends_v2_response.GetResourcesTrendsV2Response
 ):
     out: capo_securityhub.types.get_resources_trends_v2_response.GetResourcesTrendsV2Response = capo_securityhub.types.get_resources_trends_v2_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -64,10 +64,24 @@ def serialize_json(value: PublishRequest) -> dict:
 
 def deserialize_json(data: dict) -> PublishRequest:
     out: PublishRequest = {}  # type: ignore[typeddict-item]
+    if data.get("topic") is not None:
+        out["topic"] = data["topic"]
+    else:
+        out["topic"] = ""
+    if data.get("qos") is not None:
+        out["qos"] = data["qos"]
+    if data.get("retain") is not None:
+        out["retain"] = data["retain"]
     if data.get("payload") is not None:
         import capo_iot_data_plane.types.payload
 
         out["payload"] = capo_iot_data_plane.types.payload.deserialize_json(
             data["payload"]
         )
+    if data.get("contentType") is not None:
+        out["content_type"] = data["contentType"]
+    if data.get("responseTopic") is not None:
+        out["response_topic"] = data["responseTopic"]
+    if data.get("messageExpiry") is not None:
+        out["message_expiry"] = data["messageExpiry"]
     return out

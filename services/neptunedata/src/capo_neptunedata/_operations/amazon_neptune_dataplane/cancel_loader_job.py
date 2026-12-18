@@ -102,7 +102,7 @@ def handle_response(
 ) -> capo_neptunedata.types.cancel_loader_job_output.CancelLoaderJobOutput:
     out: capo_neptunedata.types.cancel_loader_job_output.CancelLoaderJobOutput = (
         capo_neptunedata.types.cancel_loader_job_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -113,7 +113,7 @@ async def async_handle_response(
 ) -> capo_neptunedata.types.cancel_loader_job_output.CancelLoaderJobOutput:
     out: capo_neptunedata.types.cancel_loader_job_output.CancelLoaderJobOutput = (
         capo_neptunedata.types.cancel_loader_job_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

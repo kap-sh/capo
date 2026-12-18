@@ -24,4 +24,12 @@ def serialize_json(value: DeleteBranchRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteBranchRequest:
     out: DeleteBranchRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
+    if data.get("branchName") is not None:
+        out["branch_name"] = data["branchName"]
+    else:
+        out["branch_name"] = ""
     return out

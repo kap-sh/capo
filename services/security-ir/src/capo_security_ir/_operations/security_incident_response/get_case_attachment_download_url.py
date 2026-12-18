@@ -81,7 +81,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_security_ir.types.get_case_attachment_download_url_response.GetCaseAttachmentDownloadUrlResponse:
     out: capo_security_ir.types.get_case_attachment_download_url_response.GetCaseAttachmentDownloadUrlResponse = capo_security_ir.types.get_case_attachment_download_url_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -90,7 +90,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_security_ir.types.get_case_attachment_download_url_response.GetCaseAttachmentDownloadUrlResponse:
     out: capo_security_ir.types.get_case_attachment_download_url_response.GetCaseAttachmentDownloadUrlResponse = capo_security_ir.types.get_case_attachment_download_url_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

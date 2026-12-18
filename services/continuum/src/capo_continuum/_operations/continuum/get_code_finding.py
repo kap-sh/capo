@@ -75,7 +75,7 @@ def handle_response(
 ) -> capo_continuum.types.get_code_finding_output.GetCodeFindingOutput:
     out: capo_continuum.types.get_code_finding_output.GetCodeFindingOutput = (
         capo_continuum.types.get_code_finding_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -86,7 +86,7 @@ async def async_handle_response(
 ) -> capo_continuum.types.get_code_finding_output.GetCodeFindingOutput:
     out: capo_continuum.types.get_code_finding_output.GetCodeFindingOutput = (
         capo_continuum.types.get_code_finding_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

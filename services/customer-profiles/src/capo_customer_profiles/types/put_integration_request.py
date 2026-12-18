@@ -89,6 +89,10 @@ def serialize_json(value: PutIntegrationRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutIntegrationRequest:
     out: PutIntegrationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("Uri") is not None:
         out["uri"] = data["Uri"]
     if data.get("ObjectTypeName") is not None:

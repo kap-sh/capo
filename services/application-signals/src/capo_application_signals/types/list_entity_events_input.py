@@ -82,4 +82,8 @@ def deserialize_json(data: dict) -> ListEntityEventsInput:
         import datetime
 
         out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

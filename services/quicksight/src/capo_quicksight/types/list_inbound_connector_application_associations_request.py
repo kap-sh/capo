@@ -33,4 +33,16 @@ def serialize_json(value: ListInboundConnectorApplicationAssociationsRequest) ->
 
 def deserialize_json(data: dict) -> ListInboundConnectorApplicationAssociationsRequest:
     out: ListInboundConnectorApplicationAssociationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("InboundConnectorId") is not None:
+        out["inbound_connector_id"] = data["InboundConnectorId"]
+    else:
+        out["inbound_connector_id"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

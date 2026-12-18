@@ -110,6 +110,10 @@ def serialize_json(value: UpdateUserSettingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateUserSettingsRequest:
     out: UpdateUserSettingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("userSettingsArn") is not None:
+        out["user_settings_arn"] = data["userSettingsArn"]
+    else:
+        out["user_settings_arn"] = ""
     if data.get("copyAllowed") is not None:
         out["copy_allowed"] = data["copyAllowed"]
     if data.get("pasteAllowed") is not None:

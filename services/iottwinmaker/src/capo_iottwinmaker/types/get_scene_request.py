@@ -23,4 +23,12 @@ def serialize_json(value: GetSceneRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSceneRequest:
     out: GetSceneRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
+    if data.get("sceneId") is not None:
+        out["scene_id"] = data["sceneId"]
+    else:
+        out["scene_id"] = ""
     return out

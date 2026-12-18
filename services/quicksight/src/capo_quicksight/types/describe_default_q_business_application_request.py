@@ -24,4 +24,10 @@ def serialize_json(value: DescribeDefaultQBusinessApplicationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeDefaultQBusinessApplicationRequest:
     out: DescribeDefaultQBusinessApplicationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("Namespace") is not None:
+        out["namespace"] = data["Namespace"]
     return out

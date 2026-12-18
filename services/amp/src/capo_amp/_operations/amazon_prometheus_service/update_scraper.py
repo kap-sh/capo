@@ -78,7 +78,7 @@ def handle_response(
 ) -> capo_amp.types.update_scraper_response.UpdateScraperResponse:
     out: capo_amp.types.update_scraper_response.UpdateScraperResponse = (
         capo_amp.types.update_scraper_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -89,7 +89,7 @@ async def async_handle_response(
 ) -> capo_amp.types.update_scraper_response.UpdateScraperResponse:
     out: capo_amp.types.update_scraper_response.UpdateScraperResponse = (
         capo_amp.types.update_scraper_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

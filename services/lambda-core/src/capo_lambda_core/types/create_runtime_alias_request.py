@@ -49,6 +49,10 @@ def serialize_json(value: CreateRuntimeAliasRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateRuntimeAliasRequest:
     out: CreateRuntimeAliasRequest = {}  # type: ignore[typeddict-item]
+    if data.get("RuntimeName") is not None:
+        out["runtime_name"] = data["RuntimeName"]
+    else:
+        out["runtime_name"] = ""
     if data.get("RuntimeVersion") is not None:
         out["runtime_version"] = data["RuntimeVersion"]
     else:

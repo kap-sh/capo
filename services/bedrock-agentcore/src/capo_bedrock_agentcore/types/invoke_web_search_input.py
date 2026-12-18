@@ -52,6 +52,10 @@ def serialize_json(value: InvokeWebSearchInput) -> dict:
 
 def deserialize_json(data: dict) -> InvokeWebSearchInput:
     out: InvokeWebSearchInput = {}  # type: ignore[typeddict-item]
+    if data.get("webSearchId") is not None:
+        out["web_search_id"] = data["webSearchId"]
+    else:
+        out["web_search_id"] = ""
     if data.get("searchQuery") is not None:
         out["search_query"] = data["searchQuery"]
     else:

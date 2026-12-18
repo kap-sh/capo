@@ -28,6 +28,10 @@ def serialize_json(value: StopDurableExecutionRequest) -> dict:
 
 def deserialize_json(data: dict) -> StopDurableExecutionRequest:
     out: StopDurableExecutionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DurableExecutionArn") is not None:
+        out["durable_execution_arn"] = data["DurableExecutionArn"]
+    else:
+        out["durable_execution_arn"] = ""
     if data.get("Error") is not None:
         import capo_lambda.types.error_object
 

@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_bedrock.types.list_prompt_routers_response.ListPromptRoutersResponse:
     out: capo_bedrock.types.list_prompt_routers_response.ListPromptRoutersResponse = (
         capo_bedrock.types.list_prompt_routers_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_bedrock.types.list_prompt_routers_response.ListPromptRoutersResponse:
     out: capo_bedrock.types.list_prompt_routers_response.ListPromptRoutersResponse = (
         capo_bedrock.types.list_prompt_routers_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

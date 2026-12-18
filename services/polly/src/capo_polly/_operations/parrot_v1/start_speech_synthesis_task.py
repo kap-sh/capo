@@ -113,7 +113,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_polly.types.start_speech_synthesis_task_output.StartSpeechSynthesisTaskOutput:
     out: capo_polly.types.start_speech_synthesis_task_output.StartSpeechSynthesisTaskOutput = capo_polly.types.start_speech_synthesis_task_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -122,7 +122,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_polly.types.start_speech_synthesis_task_output.StartSpeechSynthesisTaskOutput:
     out: capo_polly.types.start_speech_synthesis_task_output.StartSpeechSynthesisTaskOutput = capo_polly.types.start_speech_synthesis_task_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

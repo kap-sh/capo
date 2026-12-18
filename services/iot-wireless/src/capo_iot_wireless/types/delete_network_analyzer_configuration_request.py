@@ -20,4 +20,8 @@ def serialize_json(value: DeleteNetworkAnalyzerConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteNetworkAnalyzerConfigurationRequest:
     out: DeleteNetworkAnalyzerConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ConfigurationName") is not None:
+        out["configuration_name"] = data["ConfigurationName"]
+    else:
+        out["configuration_name"] = ""
     return out

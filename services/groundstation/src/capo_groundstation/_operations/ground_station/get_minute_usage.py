@@ -51,7 +51,7 @@ def handle_response(
 ) -> capo_groundstation.types.get_minute_usage_response.GetMinuteUsageResponse:
     out: capo_groundstation.types.get_minute_usage_response.GetMinuteUsageResponse = (
         capo_groundstation.types.get_minute_usage_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -62,7 +62,7 @@ async def async_handle_response(
 ) -> capo_groundstation.types.get_minute_usage_response.GetMinuteUsageResponse:
     out: capo_groundstation.types.get_minute_usage_response.GetMinuteUsageResponse = (
         capo_groundstation.types.get_minute_usage_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

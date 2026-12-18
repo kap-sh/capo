@@ -60,6 +60,10 @@ def deserialize_json(data: dict) -> CreateProfilingGroupRequest:
         out["profiling_group_name"] = ""
     if data.get("computePlatform") is not None:
         out["compute_platform"] = data["computePlatform"]
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
+    else:
+        out["client_token"] = ""
     if data.get("agentOrchestrationConfig") is not None:
         import capo_codeguruprofiler.types.agent_orchestration_config
 

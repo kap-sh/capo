@@ -49,7 +49,7 @@ def handle_response(
 ) -> capo_datasync.types.create_agent_response.CreateAgentResponse:
     out: capo_datasync.types.create_agent_response.CreateAgentResponse = (
         capo_datasync.types.create_agent_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -60,7 +60,7 @@ async def async_handle_response(
 ) -> capo_datasync.types.create_agent_response.CreateAgentResponse:
     out: capo_datasync.types.create_agent_response.CreateAgentResponse = (
         capo_datasync.types.create_agent_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

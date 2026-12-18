@@ -41,4 +41,40 @@ def serialize_json(value: ListAssetInstancesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListAssetInstancesInput:
     out: ListAssetInstancesInput = {}  # type: ignore[typeddict-item]
+    if data.get("OutpostIdentifier") is not None:
+        out["outpost_identifier"] = data["OutpostIdentifier"]
+    else:
+        out["outpost_identifier"] = ""
+    if data.get("AssetIdFilter") is not None:
+        import capo_outposts.types.asset_id_list
+
+        out["asset_id_filter"] = capo_outposts.types.asset_id_list.deserialize_json(
+            data["AssetIdFilter"]
+        )
+    if data.get("InstanceTypeFilter") is not None:
+        import capo_outposts.types.outpost_instance_type_list
+
+        out["instance_type_filter"] = (
+            capo_outposts.types.outpost_instance_type_list.deserialize_json(
+                data["InstanceTypeFilter"]
+            )
+        )
+    if data.get("AccountIdFilter") is not None:
+        import capo_outposts.types.account_id_list
+
+        out["account_id_filter"] = capo_outposts.types.account_id_list.deserialize_json(
+            data["AccountIdFilter"]
+        )
+    if data.get("AwsServiceFilter") is not None:
+        import capo_outposts.types.aws_service_name_list
+
+        out["aws_service_filter"] = (
+            capo_outposts.types.aws_service_name_list.deserialize_json(
+                data["AwsServiceFilter"]
+            )
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

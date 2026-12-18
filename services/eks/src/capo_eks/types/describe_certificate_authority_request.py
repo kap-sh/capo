@@ -23,4 +23,12 @@ def serialize_json(value: DescribeCertificateAuthorityRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeCertificateAuthorityRequest:
     out: DescribeCertificateAuthorityRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clusterName") is not None:
+        out["cluster_name"] = data["clusterName"]
+    else:
+        out["cluster_name"] = ""
+    if data.get("certificateAuthorityId") is not None:
+        out["certificate_authority_id"] = data["certificateAuthorityId"]
+    else:
+        out["certificate_authority_id"] = ""
     return out

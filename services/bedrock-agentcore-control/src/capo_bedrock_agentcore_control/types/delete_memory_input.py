@@ -26,4 +26,10 @@ def serialize_json(value: DeleteMemoryInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteMemoryInput:
     out: DeleteMemoryInput = {}  # type: ignore[typeddict-item]
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
+    if data.get("memoryId") is not None:
+        out["memory_id"] = data["memoryId"]
+    else:
+        out["memory_id"] = ""
     return out

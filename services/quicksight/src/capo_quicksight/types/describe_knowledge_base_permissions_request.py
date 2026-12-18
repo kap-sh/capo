@@ -24,4 +24,12 @@ def serialize_json(value: DescribeKnowledgeBasePermissionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeKnowledgeBasePermissionsRequest:
     out: DescribeKnowledgeBasePermissionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("KnowledgeBaseId") is not None:
+        out["knowledge_base_id"] = data["KnowledgeBaseId"]
+    else:
+        out["knowledge_base_id"] = ""
     return out

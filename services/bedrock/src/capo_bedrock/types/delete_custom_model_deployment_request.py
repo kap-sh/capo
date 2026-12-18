@@ -21,4 +21,10 @@ def serialize_json(value: DeleteCustomModelDeploymentRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteCustomModelDeploymentRequest:
     out: DeleteCustomModelDeploymentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("customModelDeploymentIdentifier") is not None:
+        out["custom_model_deployment_identifier"] = data[
+            "customModelDeploymentIdentifier"
+        ]
+    else:
+        out["custom_model_deployment_identifier"] = ""
     return out

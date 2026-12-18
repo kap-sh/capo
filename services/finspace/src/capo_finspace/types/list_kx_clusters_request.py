@@ -30,4 +30,18 @@ def serialize_json(value: ListKxClustersRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListKxClustersRequest:
     out: ListKxClustersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
+    if data.get("clusterType") is not None:
+        import capo_finspace.types.kx_cluster_type
+
+        out["cluster_type"] = capo_finspace.types.kx_cluster_type.deserialize_json(
+            data["clusterType"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

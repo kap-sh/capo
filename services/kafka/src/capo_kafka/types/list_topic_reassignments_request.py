@@ -28,4 +28,14 @@ def serialize_json(value: ListTopicReassignmentsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTopicReassignmentsRequest:
     out: ListTopicReassignmentsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ClusterArn") is not None:
+        out["cluster_arn"] = data["ClusterArn"]
+    else:
+        out["cluster_arn"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("StatusFilter") is not None:
+        out["status_filter"] = data["StatusFilter"]
     return out

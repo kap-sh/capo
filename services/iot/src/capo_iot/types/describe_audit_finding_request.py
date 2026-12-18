@@ -21,4 +21,8 @@ def serialize_json(value: DescribeAuditFindingRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeAuditFindingRequest:
     out: DescribeAuditFindingRequest = {}  # type: ignore[typeddict-item]
+    if data.get("findingId") is not None:
+        out["finding_id"] = data["findingId"]
+    else:
+        out["finding_id"] = ""
     return out

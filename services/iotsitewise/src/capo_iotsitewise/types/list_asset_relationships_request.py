@@ -30,4 +30,24 @@ def serialize_json(value: ListAssetRelationshipsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAssetRelationshipsRequest:
     out: ListAssetRelationshipsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assetId") is not None:
+        out["asset_id"] = data["assetId"]
+    else:
+        out["asset_id"] = ""
+    if data.get("traversalType") is not None:
+        import capo_iotsitewise.types.traversal_type
+
+        out["traversal_type"] = capo_iotsitewise.types.traversal_type.deserialize_json(
+            data["traversalType"]
+        )
+    else:
+        import typing
+
+        out["traversal_type"] = typing.cast(
+            "capo_iotsitewise.types.traversal_type.TraversalType", ""
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

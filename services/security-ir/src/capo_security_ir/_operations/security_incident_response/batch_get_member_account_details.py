@@ -84,7 +84,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_security_ir.types.batch_get_member_account_details_response.BatchGetMemberAccountDetailsResponse:
     out: capo_security_ir.types.batch_get_member_account_details_response.BatchGetMemberAccountDetailsResponse = capo_security_ir.types.batch_get_member_account_details_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -93,7 +93,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_security_ir.types.batch_get_member_account_details_response.BatchGetMemberAccountDetailsResponse:
     out: capo_security_ir.types.batch_get_member_account_details_response.BatchGetMemberAccountDetailsResponse = capo_security_ir.types.batch_get_member_account_details_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

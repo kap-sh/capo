@@ -69,6 +69,18 @@ def serialize_json(value: PostTextRequest) -> dict:
 
 def deserialize_json(data: dict) -> PostTextRequest:
     out: PostTextRequest = {}  # type: ignore[typeddict-item]
+    if data.get("botName") is not None:
+        out["bot_name"] = data["botName"]
+    else:
+        out["bot_name"] = ""
+    if data.get("botAlias") is not None:
+        out["bot_alias"] = data["botAlias"]
+    else:
+        out["bot_alias"] = ""
+    if data.get("userId") is not None:
+        out["user_id"] = data["userId"]
+    else:
+        out["user_id"] = ""
     if data.get("sessionAttributes") is not None:
         import capo_lex_runtime_service.types.string_map
 

@@ -40,6 +40,10 @@ def serialize_json(value: StartReferenceImportJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartReferenceImportJobRequest:
     out: StartReferenceImportJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("referenceStoreId") is not None:
+        out["reference_store_id"] = data["referenceStoreId"]
+    else:
+        out["reference_store_id"] = ""
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
     else:

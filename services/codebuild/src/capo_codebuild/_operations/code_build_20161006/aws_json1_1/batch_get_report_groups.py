@@ -42,7 +42,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codebuild.types.batch_get_report_groups_output.BatchGetReportGroupsOutput:
     out: capo_codebuild.types.batch_get_report_groups_output.BatchGetReportGroupsOutput = capo_codebuild.types.batch_get_report_groups_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -51,7 +51,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codebuild.types.batch_get_report_groups_output.BatchGetReportGroupsOutput:
     out: capo_codebuild.types.batch_get_report_groups_output.BatchGetReportGroupsOutput = capo_codebuild.types.batch_get_report_groups_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

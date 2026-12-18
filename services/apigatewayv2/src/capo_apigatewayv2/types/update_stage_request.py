@@ -104,6 +104,10 @@ def deserialize_json(data: dict) -> UpdateStageRequest:
                 data["accessLogSettings"]
             )
         )
+    if data.get("ApiId") is not None:
+        out["api_id"] = data["ApiId"]
+    else:
+        out["api_id"] = ""
     if data.get("autoDeploy") is not None:
         out["auto_deploy"] = data["autoDeploy"]
     if data.get("clientCertificateId") is not None:
@@ -128,6 +132,10 @@ def deserialize_json(data: dict) -> UpdateStageRequest:
                 data["routeSettings"]
             )
         )
+    if data.get("StageName") is not None:
+        out["stage_name"] = data["StageName"]
+    else:
+        out["stage_name"] = ""
     if data.get("stageVariables") is not None:
         import capo_apigatewayv2.types.stage_variables_map
 

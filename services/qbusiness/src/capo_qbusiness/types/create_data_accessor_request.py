@@ -66,6 +66,10 @@ def serialize_json(value: CreateDataAccessorRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateDataAccessorRequest:
     out: CreateDataAccessorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("principal") is not None:
         out["principal"] = data["principal"]
     else:

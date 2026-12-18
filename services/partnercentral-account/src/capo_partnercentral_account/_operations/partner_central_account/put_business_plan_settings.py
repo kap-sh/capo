@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_partnercentral_account.types.put_business_plan_settings_response.PutBusinessPlanSettingsResponse:
     out: capo_partnercentral_account.types.put_business_plan_settings_response.PutBusinessPlanSettingsResponse = capo_partnercentral_account.types.put_business_plan_settings_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_partnercentral_account.types.put_business_plan_settings_response.PutBusinessPlanSettingsResponse:
     out: capo_partnercentral_account.types.put_business_plan_settings_response.PutBusinessPlanSettingsResponse = capo_partnercentral_account.types.put_business_plan_settings_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

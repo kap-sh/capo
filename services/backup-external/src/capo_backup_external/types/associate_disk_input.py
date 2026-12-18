@@ -35,6 +35,14 @@ def serialize_json(value: AssociateDiskInput) -> dict:
 
 def deserialize_json(data: dict) -> AssociateDiskInput:
     out: AssociateDiskInput = {}  # type: ignore[typeddict-item]
+    if data.get("ApplianceArn") is not None:
+        out["appliance_arn"] = data["ApplianceArn"]
+    else:
+        out["appliance_arn"] = ""
+    if data.get("NodeArn") is not None:
+        out["node_arn"] = data["NodeArn"]
+    else:
+        out["node_arn"] = ""
     if data.get("DiskIdentifier") is not None:
         out["disk_identifier"] = data["DiskIdentifier"]
     else:

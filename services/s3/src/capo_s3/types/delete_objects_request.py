@@ -47,6 +47,11 @@ def serialize_xml(value: DeleteObjectsRequest, parent: Element, tag: str) -> Non
 
 def deserialize_xml(el: Element) -> DeleteObjectsRequest:
     out: DeleteObjectsRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     child_delete = el.find("Delete")
     if child_delete is not None:
         import capo_s3.types.delete

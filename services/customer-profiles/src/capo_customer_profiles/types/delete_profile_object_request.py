@@ -45,4 +45,8 @@ def deserialize_json(data: dict) -> DeleteProfileObjectRequest:
         out["object_type_name"] = data["ObjectTypeName"]
     else:
         out["object_type_name"] = ""
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     return out

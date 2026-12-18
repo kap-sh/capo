@@ -36,6 +36,10 @@ def serialize_json(value: RegisterOidcConfigTestRequest) -> dict:
 
 def deserialize_json(data: dict) -> RegisterOidcConfigTestRequest:
     out: RegisterOidcConfigTestRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkId") is not None:
+        out["network_id"] = data["networkId"]
+    else:
+        out["network_id"] = ""
     if data.get("extraAuthParams") is not None:
         out["extra_auth_params"] = data["extraAuthParams"]
     if data.get("issuer") is not None:

@@ -54,6 +54,10 @@ def serialize_json(value: CreateListenerRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateListenerRequest:
     out: CreateListenerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("serviceIdentifier") is not None:
+        out["service_identifier"] = data["serviceIdentifier"]
+    else:
+        out["service_identifier"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     else:

@@ -33,6 +33,10 @@ def serialize_json(value: UpdateGcmChannelRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateGcmChannelRequest:
     out: UpdateGcmChannelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("GCMChannelRequest") is not None:
         import capo_pinpoint.types.gcm_channel_request
 

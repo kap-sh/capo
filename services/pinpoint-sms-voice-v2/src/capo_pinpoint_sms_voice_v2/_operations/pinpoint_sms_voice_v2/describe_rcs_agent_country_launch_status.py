@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_pinpoint_sms_voice_v2.types.describe_rcs_agent_country_launch_status_result.DescribeRcsAgentCountryLaunchStatusResult:
     out: capo_pinpoint_sms_voice_v2.types.describe_rcs_agent_country_launch_status_result.DescribeRcsAgentCountryLaunchStatusResult = capo_pinpoint_sms_voice_v2.types.describe_rcs_agent_country_launch_status_result.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_pinpoint_sms_voice_v2.types.describe_rcs_agent_country_launch_status_result.DescribeRcsAgentCountryLaunchStatusResult:
     out: capo_pinpoint_sms_voice_v2.types.describe_rcs_agent_country_launch_status_result.DescribeRcsAgentCountryLaunchStatusResult = capo_pinpoint_sms_voice_v2.types.describe_rcs_agent_country_launch_status_result.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

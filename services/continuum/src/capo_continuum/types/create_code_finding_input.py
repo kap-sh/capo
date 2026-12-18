@@ -31,6 +31,10 @@ def serialize_json(value: CreateCodeFindingInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateCodeFindingInput:
     out: CreateCodeFindingInput = {}  # type: ignore[typeddict-item]
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
     if data.get("ocsfDocument") is not None:
         out["ocsf_document"] = data["ocsfDocument"]
     else:

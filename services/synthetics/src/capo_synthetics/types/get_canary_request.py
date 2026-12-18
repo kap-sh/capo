@@ -24,4 +24,10 @@ def serialize_json(value: GetCanaryRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCanaryRequest:
     out: GetCanaryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
+    if data.get("DryRunId") is not None:
+        out["dry_run_id"] = data["DryRunId"]
     return out

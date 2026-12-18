@@ -55,6 +55,10 @@ def serialize_json(value: UpdateSubscriberRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSubscriberRequest:
     out: UpdateSubscriberRequest = {}  # type: ignore[typeddict-item]
+    if data.get("subscriberId") is not None:
+        out["subscriber_id"] = data["subscriberId"]
+    else:
+        out["subscriber_id"] = ""
     if data.get("subscriberIdentity") is not None:
         import capo_securitylake.types.aws_identity
 

@@ -52,6 +52,22 @@ def serialize_json(value: RecognizeTextRequest) -> dict:
 
 def deserialize_json(data: dict) -> RecognizeTextRequest:
     out: RecognizeTextRequest = {}  # type: ignore[typeddict-item]
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
+    if data.get("botAliasId") is not None:
+        out["bot_alias_id"] = data["botAliasId"]
+    else:
+        out["bot_alias_id"] = ""
+    if data.get("localeId") is not None:
+        out["locale_id"] = data["localeId"]
+    else:
+        out["locale_id"] = ""
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
+    else:
+        out["session_id"] = ""
     if data.get("text") is not None:
         out["text"] = data["text"]
     else:

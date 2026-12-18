@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_mpa.types.get_identity_source_response.GetIdentitySourceResponse:
     out: capo_mpa.types.get_identity_source_response.GetIdentitySourceResponse = (
         capo_mpa.types.get_identity_source_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_mpa.types.get_identity_source_response.GetIdentitySourceResponse:
     out: capo_mpa.types.get_identity_source_response.GetIdentitySourceResponse = (
         capo_mpa.types.get_identity_source_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

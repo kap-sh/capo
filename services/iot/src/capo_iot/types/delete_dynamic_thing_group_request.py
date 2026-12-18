@@ -24,4 +24,10 @@ def serialize_json(value: DeleteDynamicThingGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteDynamicThingGroupRequest:
     out: DeleteDynamicThingGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("thingGroupName") is not None:
+        out["thing_group_name"] = data["thingGroupName"]
+    else:
+        out["thing_group_name"] = ""
+    if data.get("expectedVersion") is not None:
+        out["expected_version"] = data["expectedVersion"]
     return out

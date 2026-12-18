@@ -66,7 +66,7 @@ def handle_response(
 ) -> capo_location.types.batch_put_geofence_response.BatchPutGeofenceResponse:
     out: capo_location.types.batch_put_geofence_response.BatchPutGeofenceResponse = (
         capo_location.types.batch_put_geofence_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -77,7 +77,7 @@ async def async_handle_response(
 ) -> capo_location.types.batch_put_geofence_response.BatchPutGeofenceResponse:
     out: capo_location.types.batch_put_geofence_response.BatchPutGeofenceResponse = (
         capo_location.types.batch_put_geofence_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

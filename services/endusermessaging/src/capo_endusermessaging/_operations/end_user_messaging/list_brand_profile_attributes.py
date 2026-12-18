@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_endusermessaging.types.list_brand_profile_attributes_output.ListBrandProfileAttributesOutput:
     out: capo_endusermessaging.types.list_brand_profile_attributes_output.ListBrandProfileAttributesOutput = capo_endusermessaging.types.list_brand_profile_attributes_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_endusermessaging.types.list_brand_profile_attributes_output.ListBrandProfileAttributesOutput:
     out: capo_endusermessaging.types.list_brand_profile_attributes_output.ListBrandProfileAttributesOutput = capo_endusermessaging.types.list_brand_profile_attributes_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

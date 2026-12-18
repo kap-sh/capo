@@ -39,4 +39,24 @@ def serialize_json(value: ListJobsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListJobsRequest:
     out: ListJobsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("status") is not None:
+        import capo_iot.types.job_status
+
+        out["status"] = capo_iot.types.job_status.deserialize_json(data["status"])
+    if data.get("targetSelection") is not None:
+        import capo_iot.types.target_selection
+
+        out["target_selection"] = capo_iot.types.target_selection.deserialize_json(
+            data["targetSelection"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("thingGroupName") is not None:
+        out["thing_group_name"] = data["thingGroupName"]
+    if data.get("thingGroupId") is not None:
+        out["thing_group_id"] = data["thingGroupId"]
+    if data.get("namespaceId") is not None:
+        out["namespace_id"] = data["namespaceId"]
     return out

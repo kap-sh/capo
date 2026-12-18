@@ -24,4 +24,10 @@ def serialize_json(value: DeleteCertificateRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteCertificateRequest:
     out: DeleteCertificateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("certificateId") is not None:
+        out["certificate_id"] = data["certificateId"]
+    else:
+        out["certificate_id"] = ""
+    if data.get("forceDelete") is not None:
+        out["force_delete"] = data["forceDelete"]
     return out

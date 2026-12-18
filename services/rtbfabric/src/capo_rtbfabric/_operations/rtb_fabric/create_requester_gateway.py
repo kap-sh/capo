@@ -69,7 +69,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_rtbfabric.types.create_requester_gateway_response.CreateRequesterGatewayResponse:
     out: capo_rtbfabric.types.create_requester_gateway_response.CreateRequesterGatewayResponse = capo_rtbfabric.types.create_requester_gateway_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -78,7 +78,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_rtbfabric.types.create_requester_gateway_response.CreateRequesterGatewayResponse:
     out: capo_rtbfabric.types.create_requester_gateway_response.CreateRequesterGatewayResponse = capo_rtbfabric.types.create_requester_gateway_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

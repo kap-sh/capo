@@ -32,4 +32,14 @@ def serialize_json(value: ListSecurityProfilesForTargetRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSecurityProfilesForTargetRequest:
     out: ListSecurityProfilesForTargetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("recursive") is not None:
+        out["recursive"] = data["recursive"]
+    if data.get("securityProfileTargetArn") is not None:
+        out["security_profile_target_arn"] = data["securityProfileTargetArn"]
+    else:
+        out["security_profile_target_arn"] = ""
     return out

@@ -37,6 +37,20 @@ def serialize_json(value: GetResourcesRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetResourcesRequest:
     out: GetResourcesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("UserId") is not None:
+        out["user_id"] = data["UserId"]
+    if data.get("CollectionType") is not None:
+        import capo_workdocs.types.resource_collection_type
+
+        out["collection_type"] = (
+            capo_workdocs.types.resource_collection_type.deserialize_json(
+                data["CollectionType"]
+            )
+        )
+    if data.get("Limit") is not None:
+        out["limit"] = data["Limit"]
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
     return out
 
 

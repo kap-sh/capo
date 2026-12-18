@@ -44,4 +44,38 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ListTrafficPolicyInstancesByPolicyRequest:
     out: ListTrafficPolicyInstancesByPolicyRequest = {}  # type: ignore[typeddict-item]
+    child_traffic_policy_id = el.find("TrafficPolicyId")
+    if child_traffic_policy_id is not None:
+        out["traffic_policy_id"] = str(child_traffic_policy_id.text or "")
+    else:
+        out["traffic_policy_id"] = ""
+    child_traffic_policy_version = el.find("TrafficPolicyVersion")
+    if child_traffic_policy_version is not None:
+        out["traffic_policy_version"] = int(child_traffic_policy_version.text or "")
+    else:
+        out["traffic_policy_version"] = 0
+    child_hosted_zone_id_marker = el.find("HostedZoneIdMarker")
+    if child_hosted_zone_id_marker is not None:
+        out["hosted_zone_id_marker"] = str(child_hosted_zone_id_marker.text or "")
+    child_traffic_policy_instance_name_marker = el.find(
+        "TrafficPolicyInstanceNameMarker"
+    )
+    if child_traffic_policy_instance_name_marker is not None:
+        out["traffic_policy_instance_name_marker"] = str(
+            child_traffic_policy_instance_name_marker.text or ""
+        )
+    child_traffic_policy_instance_type_marker = el.find(
+        "TrafficPolicyInstanceTypeMarker"
+    )
+    if child_traffic_policy_instance_type_marker is not None:
+        import capo_route_53.types.rr_type
+
+        out["traffic_policy_instance_type_marker"] = (
+            capo_route_53.types.rr_type.deserialize_xml(
+                child_traffic_policy_instance_type_marker
+            )
+        )
+    child_max_items = el.find("MaxItems")
+    if child_max_items is not None:
+        out["max_items"] = int(child_max_items.text or "")
     return out

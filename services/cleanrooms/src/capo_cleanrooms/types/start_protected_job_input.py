@@ -88,6 +88,10 @@ def deserialize_json(data: dict) -> StartProtectedJobInput:
         out["type"] = typing.cast(
             "capo_cleanrooms.types.protected_job_type.ProtectedJobType", ""
         )
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
     if data.get("jobParameters") is not None:
         import capo_cleanrooms.types.protected_job_parameters
 

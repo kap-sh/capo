@@ -27,4 +27,16 @@ def serialize_json(value: ListTemplateVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTemplateVersionsRequest:
     out: ListTemplateVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("PageSize") is not None:
+        out["page_size"] = data["PageSize"]
+    if data.get("TemplateName") is not None:
+        out["template_name"] = data["TemplateName"]
+    else:
+        out["template_name"] = ""
+    if data.get("TemplateType") is not None:
+        out["template_type"] = data["TemplateType"]
+    else:
+        out["template_type"] = ""
     return out

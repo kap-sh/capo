@@ -35,6 +35,10 @@ def serialize_json(value: PutCaseEventConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutCaseEventConfigurationRequest:
     out: PutCaseEventConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainId") is not None:
+        out["domain_id"] = data["domainId"]
+    else:
+        out["domain_id"] = ""
     if data.get("eventBridge") is not None:
         import capo_connectcases.types.event_bridge_configuration
 

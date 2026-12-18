@@ -21,4 +21,8 @@ def serialize_json(value: GetEventLogConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetEventLogConfigurationRequest:
     out: GetEventLogConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     return out

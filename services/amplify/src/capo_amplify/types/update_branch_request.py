@@ -144,6 +144,14 @@ def serialize_json(value: UpdateBranchRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateBranchRequest:
     out: UpdateBranchRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
+    if data.get("branchName") is not None:
+        out["branch_name"] = data["branchName"]
+    else:
+        out["branch_name"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("framework") is not None:

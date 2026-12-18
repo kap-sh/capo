@@ -63,7 +63,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cleanrooms.types.preview_privacy_impact_output.PreviewPrivacyImpactOutput:
     out: capo_cleanrooms.types.preview_privacy_impact_output.PreviewPrivacyImpactOutput = capo_cleanrooms.types.preview_privacy_impact_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cleanrooms.types.preview_privacy_impact_output.PreviewPrivacyImpactOutput:
     out: capo_cleanrooms.types.preview_privacy_impact_output.PreviewPrivacyImpactOutput = capo_cleanrooms.types.preview_privacy_impact_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

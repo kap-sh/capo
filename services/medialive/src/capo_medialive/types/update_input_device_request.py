@@ -62,6 +62,10 @@ def deserialize_json(data: dict) -> UpdateInputDeviceRequest:
                 data["hdDeviceSettings"]
             )
         )
+    if data.get("InputDeviceId") is not None:
+        out["input_device_id"] = data["InputDeviceId"]
+    else:
+        out["input_device_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("uhdDeviceSettings") is not None:

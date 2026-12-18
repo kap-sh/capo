@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_workspaces.types.create_ip_group_result.CreateIpGroupResult:
     out: capo_workspaces.types.create_ip_group_result.CreateIpGroupResult = (
         capo_workspaces.types.create_ip_group_result.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_workspaces.types.create_ip_group_result.CreateIpGroupResult:
     out: capo_workspaces.types.create_ip_group_result.CreateIpGroupResult = (
         capo_workspaces.types.create_ip_group_result.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

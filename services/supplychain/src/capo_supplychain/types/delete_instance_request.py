@@ -21,4 +21,8 @@ def serialize_json(value: DeleteInstanceRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteInstanceRequest:
     out: DeleteInstanceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("instanceId") is not None:
+        out["instance_id"] = data["instanceId"]
+    else:
+        out["instance_id"] = ""
     return out

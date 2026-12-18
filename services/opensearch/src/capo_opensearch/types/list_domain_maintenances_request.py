@@ -33,4 +33,24 @@ def serialize_json(value: ListDomainMaintenancesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDomainMaintenancesRequest:
     out: ListDomainMaintenancesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("Action") is not None:
+        import capo_opensearch.types.maintenance_type
+
+        out["action"] = capo_opensearch.types.maintenance_type.deserialize_json(
+            data["Action"]
+        )
+    if data.get("Status") is not None:
+        import capo_opensearch.types.maintenance_status
+
+        out["status"] = capo_opensearch.types.maintenance_status.deserialize_json(
+            data["Status"]
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

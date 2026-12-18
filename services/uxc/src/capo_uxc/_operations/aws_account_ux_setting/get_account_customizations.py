@@ -58,7 +58,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_uxc.types.get_account_customizations_output.GetAccountCustomizationsOutput:
     out: capo_uxc.types.get_account_customizations_output.GetAccountCustomizationsOutput = capo_uxc.types.get_account_customizations_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_uxc.types.get_account_customizations_output.GetAccountCustomizationsOutput:
     out: capo_uxc.types.get_account_customizations_output.GetAccountCustomizationsOutput = capo_uxc.types.get_account_customizations_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

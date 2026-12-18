@@ -21,4 +21,8 @@ def serialize_json(value: DeleteDomainVerificationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteDomainVerificationRequest:
     out: DeleteDomainVerificationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainVerificationIdentifier") is not None:
+        out["domain_verification_identifier"] = data["domainVerificationIdentifier"]
+    else:
+        out["domain_verification_identifier"] = ""
     return out

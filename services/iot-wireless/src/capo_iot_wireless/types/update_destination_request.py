@@ -47,6 +47,10 @@ def serialize_json(value: UpdateDestinationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDestinationRequest:
     out: UpdateDestinationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     if data.get("ExpressionType") is not None:
         import capo_iot_wireless.types.expression_type
 

@@ -21,4 +21,8 @@ def serialize_json(value: GetRetentionSettingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRetentionSettingsRequest:
     out: GetRetentionSettingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
     return out

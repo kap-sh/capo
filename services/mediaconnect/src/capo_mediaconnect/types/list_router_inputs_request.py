@@ -35,6 +35,10 @@ def serialize_json(value: ListRouterInputsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRouterInputsRequest:
     out: ListRouterInputsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     if data.get("filters") is not None:
         import capo_mediaconnect.types.router_input_filter_list
 

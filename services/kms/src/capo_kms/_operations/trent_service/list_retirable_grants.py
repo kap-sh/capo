@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_kms.types.list_grants_response.ListGrantsResponse:
     out: capo_kms.types.list_grants_response.ListGrantsResponse = (
         capo_kms.types.list_grants_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> capo_kms.types.list_grants_response.ListGrantsResponse:
     out: capo_kms.types.list_grants_response.ListGrantsResponse = (
         capo_kms.types.list_grants_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

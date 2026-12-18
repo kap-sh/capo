@@ -77,7 +77,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iotfleetwise.types.import_signal_catalog_response.ImportSignalCatalogResponse:
     out: capo_iotfleetwise.types.import_signal_catalog_response.ImportSignalCatalogResponse = capo_iotfleetwise.types.import_signal_catalog_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -86,7 +86,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iotfleetwise.types.import_signal_catalog_response.ImportSignalCatalogResponse:
     out: capo_iotfleetwise.types.import_signal_catalog_response.ImportSignalCatalogResponse = capo_iotfleetwise.types.import_signal_catalog_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

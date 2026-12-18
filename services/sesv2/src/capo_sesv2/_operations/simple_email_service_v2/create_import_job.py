@@ -54,7 +54,7 @@ def handle_response(
 ) -> capo_sesv2.types.create_import_job_response.CreateImportJobResponse:
     out: capo_sesv2.types.create_import_job_response.CreateImportJobResponse = (
         capo_sesv2.types.create_import_job_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -65,7 +65,7 @@ async def async_handle_response(
 ) -> capo_sesv2.types.create_import_job_response.CreateImportJobResponse:
     out: capo_sesv2.types.create_import_job_response.CreateImportJobResponse = (
         capo_sesv2.types.create_import_job_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

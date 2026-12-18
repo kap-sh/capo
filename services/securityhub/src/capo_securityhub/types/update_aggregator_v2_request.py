@@ -36,6 +36,10 @@ def serialize_json(value: UpdateAggregatorV2Request) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAggregatorV2Request:
     out: UpdateAggregatorV2Request = {}  # type: ignore[typeddict-item]
+    if data.get("AggregatorV2Arn") is not None:
+        out["aggregator_v2_arn"] = data["AggregatorV2Arn"]
+    else:
+        out["aggregator_v2_arn"] = ""
     if data.get("RegionLinkingMode") is not None:
         out["region_linking_mode"] = data["RegionLinkingMode"]
     if data.get("LinkedRegions") is not None:

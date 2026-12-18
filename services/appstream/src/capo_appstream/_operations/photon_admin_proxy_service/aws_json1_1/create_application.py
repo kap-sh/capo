@@ -66,7 +66,7 @@ def handle_response(
 ) -> capo_appstream.types.create_application_result.CreateApplicationResult:
     out: capo_appstream.types.create_application_result.CreateApplicationResult = (
         capo_appstream.types.create_application_result.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -77,7 +77,7 @@ async def async_handle_response(
 ) -> capo_appstream.types.create_application_result.CreateApplicationResult:
     out: capo_appstream.types.create_application_result.CreateApplicationResult = (
         capo_appstream.types.create_application_result.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -30,6 +30,10 @@ def serialize_json(value: UpdateTestSetRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateTestSetRequest:
     out: UpdateTestSetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("testSetId") is not None:
+        out["test_set_id"] = data["testSetId"]
+    else:
+        out["test_set_id"] = ""
     if data.get("testSetName") is not None:
         out["test_set_name"] = data["testSetName"]
     else:

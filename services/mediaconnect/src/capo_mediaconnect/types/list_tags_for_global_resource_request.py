@@ -16,4 +16,8 @@ def serialize_json(value: ListTagsForGlobalResourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTagsForGlobalResourceRequest:
     out: ListTagsForGlobalResourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceArn") is not None:
+        out["resource_arn"] = data["ResourceArn"]
+    else:
+        out["resource_arn"] = ""
     return out

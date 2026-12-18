@@ -30,6 +30,10 @@ def serialize_json(value: BatchDeleteUserRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchDeleteUserRequest:
     out: BatchDeleteUserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkId") is not None:
+        out["network_id"] = data["networkId"]
+    else:
+        out["network_id"] = ""
     if data.get("userIds") is not None:
         import capo_wickr.types.user_ids
 

@@ -21,4 +21,8 @@ def serialize_json(value: AcceptDataGrantRequest) -> dict:
 
 def deserialize_json(data: dict) -> AcceptDataGrantRequest:
     out: AcceptDataGrantRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DataGrantArn") is not None:
+        out["data_grant_arn"] = data["DataGrantArn"]
+    else:
+        out["data_grant_arn"] = ""
     return out

@@ -27,4 +27,14 @@ def serialize_json(value: ListProductPagesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListProductPagesRequest:
     out: ListProductPagesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("PortalProductId") is not None:
+        out["portal_product_id"] = data["PortalProductId"]
+    else:
+        out["portal_product_id"] = ""
+    if data.get("ResourceOwnerAccountId") is not None:
+        out["resource_owner_account_id"] = data["ResourceOwnerAccountId"]
     return out

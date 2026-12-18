@@ -57,7 +57,9 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_api_gateway.types.account.Account:
     out: capo_api_gateway.types.account.Account = (
-        capo_api_gateway.types.account.deserialize_json(json.loads(response.read()))
+        capo_api_gateway.types.account.deserialize_json(
+            json.loads(response.read() or b"{}")
+        )
     )
     return out
 
@@ -67,7 +69,7 @@ async def async_handle_response(
 ) -> capo_api_gateway.types.account.Account:
     out: capo_api_gateway.types.account.Account = (
         capo_api_gateway.types.account.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

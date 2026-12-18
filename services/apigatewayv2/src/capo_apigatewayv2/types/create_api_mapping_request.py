@@ -42,6 +42,10 @@ def deserialize_json(data: dict) -> CreateApiMappingRequest:
         out["api_id"] = data["apiId"]
     if data.get("apiMappingKey") is not None:
         out["api_mapping_key"] = data["apiMappingKey"]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("stage") is not None:
         out["stage"] = data["stage"]
     return out

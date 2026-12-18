@@ -31,6 +31,10 @@ def serialize_json(value: UpdateCampaignCommunicationLimitsRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCampaignCommunicationLimitsRequest:
     out: UpdateCampaignCommunicationLimitsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("communicationLimitsOverride") is not None:
         import capo_connectcampaignsv2.types.communication_limits_config
 

@@ -89,6 +89,10 @@ def deserialize_json(data: dict) -> CreateFlowAliasRequest:
                 data["concurrencyConfiguration"]
             )
         )
+    if data.get("flowIdentifier") is not None:
+        out["flow_identifier"] = data["flowIdentifier"]
+    else:
+        out["flow_identifier"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("tags") is not None:

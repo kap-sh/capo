@@ -27,4 +27,16 @@ def serialize_json(value: GetCodeIssueArtifactInput) -> dict:
 
 def deserialize_json(data: dict) -> GetCodeIssueArtifactInput:
     out: GetCodeIssueArtifactInput = {}  # type: ignore[typeddict-item]
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
+    if data.get("issueId") is not None:
+        out["issue_id"] = data["issueId"]
+    else:
+        out["issue_id"] = ""
+    if data.get("artifactId") is not None:
+        out["artifact_id"] = data["artifactId"]
+    else:
+        out["artifact_id"] = ""
     return out

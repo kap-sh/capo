@@ -76,6 +76,10 @@ def serialize_json(value: UpdateConfiguredTableInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateConfiguredTableInput:
     out: UpdateConfiguredTableInput = {}  # type: ignore[typeddict-item]
+    if data.get("configuredTableIdentifier") is not None:
+        out["configured_table_identifier"] = data["configuredTableIdentifier"]
+    else:
+        out["configured_table_identifier"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("description") is not None:

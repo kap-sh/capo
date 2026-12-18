@@ -21,4 +21,8 @@ def serialize_json(value: DescribePackagingConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribePackagingConfigurationRequest:
     out: DescribePackagingConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     return out

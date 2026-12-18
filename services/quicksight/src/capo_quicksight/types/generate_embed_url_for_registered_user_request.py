@@ -53,6 +53,10 @@ def serialize_json(value: GenerateEmbedUrlForRegisteredUserRequest) -> dict:
 
 def deserialize_json(data: dict) -> GenerateEmbedUrlForRegisteredUserRequest:
     out: GenerateEmbedUrlForRegisteredUserRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
     if data.get("SessionLifetimeInMinutes") is not None:
         out["session_lifetime_in_minutes"] = data["SessionLifetimeInMinutes"]
     if data.get("UserArn") is not None:

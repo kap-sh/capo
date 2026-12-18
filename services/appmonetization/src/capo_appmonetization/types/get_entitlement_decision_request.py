@@ -52,6 +52,10 @@ def serialize_json(value: GetEntitlementDecisionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetEntitlementDecisionRequest:
     out: GetEntitlementDecisionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appId") is not None:
+        out["app_id"] = data["appId"]
+    else:
+        out["app_id"] = ""
     if data.get("userId") is not None:
         out["user_id"] = data["userId"]
     else:

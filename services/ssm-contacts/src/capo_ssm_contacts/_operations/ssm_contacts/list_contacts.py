@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_ssm_contacts.types.list_contacts_result.ListContactsResult:
     out: capo_ssm_contacts.types.list_contacts_result.ListContactsResult = (
         capo_ssm_contacts.types.list_contacts_result.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_ssm_contacts.types.list_contacts_result.ListContactsResult:
     out: capo_ssm_contacts.types.list_contacts_result.ListContactsResult = (
         capo_ssm_contacts.types.list_contacts_result.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

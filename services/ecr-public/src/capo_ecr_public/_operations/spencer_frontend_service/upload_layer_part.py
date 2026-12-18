@@ -78,7 +78,7 @@ def handle_response(
 ) -> capo_ecr_public.types.upload_layer_part_response.UploadLayerPartResponse:
     out: capo_ecr_public.types.upload_layer_part_response.UploadLayerPartResponse = (
         capo_ecr_public.types.upload_layer_part_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -89,7 +89,7 @@ async def async_handle_response(
 ) -> capo_ecr_public.types.upload_layer_part_response.UploadLayerPartResponse:
     out: capo_ecr_public.types.upload_layer_part_response.UploadLayerPartResponse = (
         capo_ecr_public.types.upload_layer_part_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -27,4 +27,12 @@ def serialize_json(value: ListTargetsForPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTargetsForPolicyRequest:
     out: ListTargetsForPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("policyName") is not None:
+        out["policy_name"] = data["policyName"]
+    else:
+        out["policy_name"] = ""
+    if data.get("marker") is not None:
+        out["marker"] = data["marker"]
+    if data.get("pageSize") is not None:
+        out["page_size"] = data["pageSize"]
     return out

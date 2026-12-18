@@ -50,7 +50,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_database_migration_service.types.describe_recommendation_limitations_response.DescribeRecommendationLimitationsResponse:
     out: capo_database_migration_service.types.describe_recommendation_limitations_response.DescribeRecommendationLimitationsResponse = capo_database_migration_service.types.describe_recommendation_limitations_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -59,7 +59,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_database_migration_service.types.describe_recommendation_limitations_response.DescribeRecommendationLimitationsResponse:
     out: capo_database_migration_service.types.describe_recommendation_limitations_response.DescribeRecommendationLimitationsResponse = capo_database_migration_service.types.describe_recommendation_limitations_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -38,6 +38,14 @@ def serialize_json(value: ListTargetsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTargetsRequest:
     out: ListTargetsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("targetGroupIdentifier") is not None:
+        out["target_group_identifier"] = data["targetGroupIdentifier"]
+    else:
+        out["target_group_identifier"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     if data.get("targets") is not None:
         import capo_vpc_lattice.types.target_list
 

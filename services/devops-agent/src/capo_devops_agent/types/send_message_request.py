@@ -60,6 +60,10 @@ def serialize_json(value: SendMessageRequest) -> dict:
 
 def deserialize_json(data: dict) -> SendMessageRequest:
     out: SendMessageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
     if data.get("executionId") is not None:
         out["execution_id"] = data["executionId"]
     else:

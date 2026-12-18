@@ -30,6 +30,10 @@ def serialize_json(value: UpdateClassificationJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateClassificationJobRequest:
     out: UpdateClassificationJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("jobId") is not None:
+        out["job_id"] = data["jobId"]
+    else:
+        out["job_id"] = ""
     if data.get("jobStatus") is not None:
         import capo_macie2.types.job_status
 

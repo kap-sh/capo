@@ -22,4 +22,9 @@ def serialize_xml(value: GetTrustStoreRequest, parent: Element, tag: str) -> Non
 
 def deserialize_xml(el: Element) -> GetTrustStoreRequest:
     out: GetTrustStoreRequest = {}  # type: ignore[typeddict-item]
+    child_identifier = el.find("Identifier")
+    if child_identifier is not None:
+        out["identifier"] = str(child_identifier.text or "")
+    else:
+        out["identifier"] = ""
     return out

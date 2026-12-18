@@ -72,7 +72,9 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_chime.types.get_user_response.GetUserResponse:
     out: capo_chime.types.get_user_response.GetUserResponse = (
-        capo_chime.types.get_user_response.deserialize_json(json.loads(response.read()))
+        capo_chime.types.get_user_response.deserialize_json(
+            json.loads(response.read() or b"{}")
+        )
     )
     return out
 
@@ -82,7 +84,7 @@ async def async_handle_response(
 ) -> capo_chime.types.get_user_response.GetUserResponse:
     out: capo_chime.types.get_user_response.GetUserResponse = (
         capo_chime.types.get_user_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

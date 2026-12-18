@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_geo_places.types.suggest_response.SuggestResponse:
     out: capo_geo_places.types.suggest_response.SuggestResponse = (
         capo_geo_places.types.suggest_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     if "x-amz-geo-pricing-bucket" in response.headers:
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_geo_places.types.suggest_response.SuggestResponse:
     out: capo_geo_places.types.suggest_response.SuggestResponse = (
         capo_geo_places.types.suggest_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     if "x-amz-geo-pricing-bucket" in response.headers:

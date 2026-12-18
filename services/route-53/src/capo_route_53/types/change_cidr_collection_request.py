@@ -39,6 +39,11 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ChangeCidrCollectionRequest:
     out: ChangeCidrCollectionRequest = {}  # type: ignore[typeddict-item]
+    child_id = el.find("Id")
+    if child_id is not None:
+        out["id"] = str(child_id.text or "")
+    else:
+        out["id"] = ""
     child_collection_version = el.find("CollectionVersion")
     if child_collection_version is not None:
         out["collection_version"] = int(child_collection_version.text or "")

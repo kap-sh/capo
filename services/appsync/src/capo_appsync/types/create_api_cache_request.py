@@ -61,6 +61,10 @@ def serialize_json(value: CreateApiCacheRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateApiCacheRequest:
     out: CreateApiCacheRequest = {}  # type: ignore[typeddict-item]
+    if data.get("apiId") is not None:
+        out["api_id"] = data["apiId"]
+    else:
+        out["api_id"] = ""
     if data.get("ttl") is not None:
         out["ttl"] = data["ttl"]
     else:

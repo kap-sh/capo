@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_securityagent.types.batch_get_artifact_metadata_output.BatchGetArtifactMetadataOutput:
     out: capo_securityagent.types.batch_get_artifact_metadata_output.BatchGetArtifactMetadataOutput = capo_securityagent.types.batch_get_artifact_metadata_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_securityagent.types.batch_get_artifact_metadata_output.BatchGetArtifactMetadataOutput:
     out: capo_securityagent.types.batch_get_artifact_metadata_output.BatchGetArtifactMetadataOutput = capo_securityagent.types.batch_get_artifact_metadata_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

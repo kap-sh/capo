@@ -46,6 +46,10 @@ def serialize_json(value: CreateTemplateGroupAccessControlEntryRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateTemplateGroupAccessControlEntryRequest:
     out: CreateTemplateGroupAccessControlEntryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("TemplateArn") is not None:
+        out["template_arn"] = data["TemplateArn"]
+    else:
+        out["template_arn"] = ""
     if data.get("GroupSecurityIdentifier") is not None:
         out["group_security_identifier"] = data["GroupSecurityIdentifier"]
     else:

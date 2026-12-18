@@ -21,4 +21,8 @@ def serialize_json(value: DeleteRouterInputRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteRouterInputRequest:
     out: DeleteRouterInputRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Arn") is not None:
+        out["arn"] = data["Arn"]
+    else:
+        out["arn"] = ""
     return out

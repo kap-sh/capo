@@ -49,6 +49,14 @@ def serialize_json(value: UpdateKxVolumeRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateKxVolumeRequest:
     out: UpdateKxVolumeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
+    if data.get("volumeName") is not None:
+        out["volume_name"] = data["volumeName"]
+    else:
+        out["volume_name"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("clientToken") is not None:

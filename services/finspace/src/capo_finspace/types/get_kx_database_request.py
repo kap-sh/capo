@@ -24,4 +24,12 @@ def serialize_json(value: GetKxDatabaseRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetKxDatabaseRequest:
     out: GetKxDatabaseRequest = {}  # type: ignore[typeddict-item]
+    if data.get("environmentId") is not None:
+        out["environment_id"] = data["environmentId"]
+    else:
+        out["environment_id"] = ""
+    if data.get("databaseName") is not None:
+        out["database_name"] = data["databaseName"]
+    else:
+        out["database_name"] = ""
     return out

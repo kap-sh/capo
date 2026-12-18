@@ -36,6 +36,14 @@ def serialize_json(value: UpdateSelfUpgradeRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSelfUpgradeRequest:
     out: UpdateSelfUpgradeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("Namespace") is not None:
+        out["namespace"] = data["Namespace"]
+    else:
+        out["namespace"] = ""
     if data.get("UpgradeRequestId") is not None:
         out["upgrade_request_id"] = data["UpgradeRequestId"]
     else:

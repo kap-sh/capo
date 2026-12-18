@@ -24,4 +24,12 @@ def serialize_json(value: GetDataSetDetailsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetDataSetDetailsRequest:
     out: GetDataSetDetailsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("applicationId") is not None:
+        out["application_id"] = data["applicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("dataSetName") is not None:
+        out["data_set_name"] = data["dataSetName"]
+    else:
+        out["data_set_name"] = ""
     return out

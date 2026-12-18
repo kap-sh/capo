@@ -34,6 +34,10 @@ def serialize_json(value: AddBridgeSourcesRequest) -> dict:
 
 def deserialize_json(data: dict) -> AddBridgeSourcesRequest:
     out: AddBridgeSourcesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("BridgeArn") is not None:
+        out["bridge_arn"] = data["BridgeArn"]
+    else:
+        out["bridge_arn"] = ""
     if data.get("sources") is not None:
         import capo_mediaconnect.types.__list_of_add_bridge_source_request
 

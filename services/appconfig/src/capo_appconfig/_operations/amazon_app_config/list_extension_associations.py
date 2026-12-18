@@ -47,7 +47,7 @@ def handle_response(
 ) -> capo_appconfig.types.extension_associations.ExtensionAssociations:
     out: capo_appconfig.types.extension_associations.ExtensionAssociations = (
         capo_appconfig.types.extension_associations.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -58,7 +58,7 @@ async def async_handle_response(
 ) -> capo_appconfig.types.extension_associations.ExtensionAssociations:
     out: capo_appconfig.types.extension_associations.ExtensionAssociations = (
         capo_appconfig.types.extension_associations.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

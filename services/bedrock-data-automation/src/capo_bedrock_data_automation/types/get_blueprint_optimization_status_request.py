@@ -21,4 +21,8 @@ def serialize_json(value: GetBlueprintOptimizationStatusRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetBlueprintOptimizationStatusRequest:
     out: GetBlueprintOptimizationStatusRequest = {}  # type: ignore[typeddict-item]
+    if data.get("invocationArn") is not None:
+        out["invocation_arn"] = data["invocationArn"]
+    else:
+        out["invocation_arn"] = ""
     return out

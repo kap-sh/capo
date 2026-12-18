@@ -37,6 +37,10 @@ def serialize_json(value: UpdateVoiceProfileDomainRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateVoiceProfileDomainRequest:
     out: UpdateVoiceProfileDomainRequest = {}  # type: ignore[typeddict-item]
+    if data.get("VoiceProfileDomainId") is not None:
+        out["voice_profile_domain_id"] = data["VoiceProfileDomainId"]
+    else:
+        out["voice_profile_domain_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Description") is not None:

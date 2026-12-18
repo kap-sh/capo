@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iotthingsgraph.types.create_system_instance_response.CreateSystemInstanceResponse:
     out: capo_iotthingsgraph.types.create_system_instance_response.CreateSystemInstanceResponse = capo_iotthingsgraph.types.create_system_instance_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iotthingsgraph.types.create_system_instance_response.CreateSystemInstanceResponse:
     out: capo_iotthingsgraph.types.create_system_instance_response.CreateSystemInstanceResponse = capo_iotthingsgraph.types.create_system_instance_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

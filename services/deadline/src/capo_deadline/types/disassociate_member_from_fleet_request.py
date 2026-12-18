@@ -29,4 +29,16 @@ def serialize_json(value: DisassociateMemberFromFleetRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociateMemberFromFleetRequest:
     out: DisassociateMemberFromFleetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("fleetId") is not None:
+        out["fleet_id"] = data["fleetId"]
+    else:
+        out["fleet_id"] = ""
+    if data.get("principalId") is not None:
+        out["principal_id"] = data["principalId"]
+    else:
+        out["principal_id"] = ""
     return out

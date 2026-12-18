@@ -47,7 +47,7 @@ def handle_response(
 ) -> capo_mturk.types.list_bonus_payments_response.ListBonusPaymentsResponse:
     out: capo_mturk.types.list_bonus_payments_response.ListBonusPaymentsResponse = (
         capo_mturk.types.list_bonus_payments_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -58,7 +58,7 @@ async def async_handle_response(
 ) -> capo_mturk.types.list_bonus_payments_response.ListBonusPaymentsResponse:
     out: capo_mturk.types.list_bonus_payments_response.ListBonusPaymentsResponse = (
         capo_mturk.types.list_bonus_payments_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

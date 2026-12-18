@@ -46,6 +46,18 @@ def serialize_json(value: CreateActRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateActRequest:
     out: CreateActRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workflowDefinitionName") is not None:
+        out["workflow_definition_name"] = data["workflowDefinitionName"]
+    else:
+        out["workflow_definition_name"] = ""
+    if data.get("workflowRunId") is not None:
+        out["workflow_run_id"] = data["workflowRunId"]
+    else:
+        out["workflow_run_id"] = ""
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
+    else:
+        out["session_id"] = ""
     if data.get("task") is not None:
         out["task"] = data["task"]
     else:

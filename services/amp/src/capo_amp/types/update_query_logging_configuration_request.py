@@ -34,6 +34,10 @@ def serialize_json(value: UpdateQueryLoggingConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateQueryLoggingConfigurationRequest:
     out: UpdateQueryLoggingConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
     if data.get("destinations") is not None:
         import capo_amp.types.logging_destinations
 

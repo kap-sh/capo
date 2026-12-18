@@ -27,4 +27,12 @@ def serialize_json(value: ListThingsInBillingGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListThingsInBillingGroupRequest:
     out: ListThingsInBillingGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("billingGroupName") is not None:
+        out["billing_group_name"] = data["billingGroupName"]
+    else:
+        out["billing_group_name"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

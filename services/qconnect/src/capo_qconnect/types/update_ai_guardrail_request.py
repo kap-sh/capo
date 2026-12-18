@@ -118,6 +118,14 @@ def deserialize_json(data: dict) -> UpdateAIGuardrailRequest:
     out: UpdateAIGuardrailRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
+    if data.get("aiGuardrailId") is not None:
+        out["ai_guardrail_id"] = data["aiGuardrailId"]
+    else:
+        out["ai_guardrail_id"] = ""
     if data.get("visibilityStatus") is not None:
         out["visibility_status"] = data["visibilityStatus"]
     else:

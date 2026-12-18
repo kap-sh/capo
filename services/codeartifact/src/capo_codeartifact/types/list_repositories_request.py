@@ -31,4 +31,10 @@ def serialize_json(value: ListRepositoriesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRepositoriesRequest:
     out: ListRepositoriesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("repositoryPrefix") is not None:
+        out["repository_prefix"] = data["repositoryPrefix"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

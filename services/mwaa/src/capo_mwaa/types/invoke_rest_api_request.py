@@ -38,6 +38,10 @@ def serialize_json(value: InvokeRestApiRequest) -> dict:
 
 def deserialize_json(data: dict) -> InvokeRestApiRequest:
     out: InvokeRestApiRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     if data.get("Path") is not None:
         out["path"] = data["Path"]
     else:

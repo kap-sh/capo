@@ -39,6 +39,29 @@ def serialize_json(value: UpdateIntermediateTableAnalysisRuleInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateIntermediateTableAnalysisRuleInput:
     out: UpdateIntermediateTableAnalysisRuleInput = {}  # type: ignore[typeddict-item]
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
+    if data.get("intermediateTableIdentifier") is not None:
+        out["intermediate_table_identifier"] = data["intermediateTableIdentifier"]
+    else:
+        out["intermediate_table_identifier"] = ""
+    if data.get("analysisRuleType") is not None:
+        import capo_cleanrooms.types.intermediate_table_analysis_rule_type
+
+        out["analysis_rule_type"] = (
+            capo_cleanrooms.types.intermediate_table_analysis_rule_type.deserialize_json(
+                data["analysisRuleType"]
+            )
+        )
+    else:
+        import typing
+
+        out["analysis_rule_type"] = typing.cast(
+            "capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType",
+            "",
+        )
     if data.get("analysisRulePolicy") is not None:
         import capo_cleanrooms.types.intermediate_table_analysis_rule_policy
 

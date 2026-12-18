@@ -32,6 +32,18 @@ def serialize_json(value: UpdateGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateGroupRequest:
     out: UpdateGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GroupName") is not None:
+        out["group_name"] = data["GroupName"]
+    else:
+        out["group_name"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("Namespace") is not None:
+        out["namespace"] = data["Namespace"]
+    else:
+        out["namespace"] = ""
     return out

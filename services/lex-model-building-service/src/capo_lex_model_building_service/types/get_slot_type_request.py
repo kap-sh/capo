@@ -24,4 +24,12 @@ def serialize_json(value: GetSlotTypeRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSlotTypeRequest:
     out: GetSlotTypeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("name") is not None:
+        out["name"] = data["name"]
+    else:
+        out["name"] = ""
+    if data.get("version") is not None:
+        out["version"] = data["version"]
+    else:
+        out["version"] = ""
     return out

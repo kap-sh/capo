@@ -39,6 +39,10 @@ def serialize_json(value: ConfigureAgentRequest) -> dict:
 
 def deserialize_json(data: dict) -> ConfigureAgentRequest:
     out: ConfigureAgentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profilingGroupName") is not None:
+        out["profiling_group_name"] = data["profilingGroupName"]
+    else:
+        out["profiling_group_name"] = ""
     if data.get("fleetInstanceId") is not None:
         out["fleet_instance_id"] = data["fleetInstanceId"]
     if data.get("metadata") is not None:

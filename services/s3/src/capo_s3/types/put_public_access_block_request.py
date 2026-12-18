@@ -46,6 +46,11 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> PutPublicAccessBlockRequest:
     out: PutPublicAccessBlockRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     child_public_access_block_configuration = el.find("PublicAccessBlockConfiguration")
     if child_public_access_block_configuration is not None:
         import capo_s3.types.public_access_block_configuration

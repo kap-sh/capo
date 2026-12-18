@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3outposts.types.list_shared_endpoints_result.ListSharedEndpointsResult:
     out: capo_s3outposts.types.list_shared_endpoints_result.ListSharedEndpointsResult = capo_s3outposts.types.list_shared_endpoints_result.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3outposts.types.list_shared_endpoints_result.ListSharedEndpointsResult:
     out: capo_s3outposts.types.list_shared_endpoints_result.ListSharedEndpointsResult = capo_s3outposts.types.list_shared_endpoints_result.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

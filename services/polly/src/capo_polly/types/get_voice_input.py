@@ -21,4 +21,8 @@ def serialize_json(value: GetVoiceInput) -> dict:
 
 def deserialize_json(data: dict) -> GetVoiceInput:
     out: GetVoiceInput = {}  # type: ignore[typeddict-item]
+    if data.get("VoiceId") is not None:
+        out["voice_id"] = data["VoiceId"]
+    else:
+        out["voice_id"] = ""
     return out

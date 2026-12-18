@@ -43,4 +43,28 @@ def serialize_json(value: ListTableMetadataInput) -> dict:
 
 def deserialize_json(data: dict) -> ListTableMetadataInput:
     out: ListTableMetadataInput = {}  # type: ignore[typeddict-item]
+    if data.get("CatalogName") is not None:
+        out["catalog_name"] = data["CatalogName"]
+    else:
+        out["catalog_name"] = ""
+    if data.get("DatabaseName") is not None:
+        out["database_name"] = data["DatabaseName"]
+    else:
+        out["database_name"] = ""
+    if data.get("Expression") is not None:
+        out["expression"] = data["Expression"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("WorkGroup") is not None:
+        out["work_group"] = data["WorkGroup"]
+    if data.get("AttributesToGet") is not None:
+        import capo_athena.types.table_attributes_list
+
+        out["attributes_to_get"] = (
+            capo_athena.types.table_attributes_list.deserialize_json(
+                data["AttributesToGet"]
+            )
+        )
     return out

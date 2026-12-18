@@ -42,4 +42,8 @@ def deserialize_json(data: dict) -> UpdateConnectivityInfoRequest:
                 data["ConnectivityInfo"]
             )
         )
+    if data.get("ThingName") is not None:
+        out["thing_name"] = data["ThingName"]
+    else:
+        out["thing_name"] = ""
     return out

@@ -57,6 +57,14 @@ def serialize_json(value: UpdateSceneRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSceneRequest:
     out: UpdateSceneRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
+    if data.get("sceneId") is not None:
+        out["scene_id"] = data["sceneId"]
+    else:
+        out["scene_id"] = ""
     if data.get("contentLocation") is not None:
         out["content_location"] = data["contentLocation"]
     if data.get("description") is not None:

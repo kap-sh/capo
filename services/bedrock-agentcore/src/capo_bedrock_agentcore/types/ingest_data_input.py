@@ -75,6 +75,10 @@ def serialize_json(value: IngestDataInput) -> dict:
 
 def deserialize_json(data: dict) -> IngestDataInput:
     out: IngestDataInput = {}  # type: ignore[typeddict-item]
+    if data.get("memoryId") is not None:
+        out["memory_id"] = data["memoryId"]
+    else:
+        out["memory_id"] = ""
     if data.get("source") is not None:
         import capo_bedrock_agentcore.types.content_source
 

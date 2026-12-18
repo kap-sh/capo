@@ -36,6 +36,10 @@ def serialize_json(value: UpdateMonitorRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateMonitorRequest:
     out: UpdateMonitorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("monitorId") is not None:
+        out["monitor_id"] = data["monitorId"]
+    else:
+        out["monitor_id"] = ""
     if data.get("subdomain") is not None:
         out["subdomain"] = data["subdomain"]
     if data.get("displayName") is not None:

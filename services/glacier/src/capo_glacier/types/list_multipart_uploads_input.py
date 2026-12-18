@@ -27,4 +27,16 @@ def serialize_json(value: ListMultipartUploadsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListMultipartUploadsInput:
     out: ListMultipartUploadsInput = {}  # type: ignore[typeddict-item]
+    if data.get("accountId") is not None:
+        out["account_id"] = data["accountId"]
+    else:
+        out["account_id"] = ""
+    if data.get("vaultName") is not None:
+        out["vault_name"] = data["vaultName"]
+    else:
+        out["vault_name"] = ""
+    if data.get("limit") is not None:
+        out["limit"] = data["limit"]
+    if data.get("marker") is not None:
+        out["marker"] = data["marker"]
     return out

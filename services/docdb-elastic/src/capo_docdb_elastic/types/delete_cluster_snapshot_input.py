@@ -16,4 +16,8 @@ def serialize_json(value: DeleteClusterSnapshotInput) -> dict:
 
 def deserialize_json(data: dict) -> DeleteClusterSnapshotInput:
     out: DeleteClusterSnapshotInput = {}  # type: ignore[typeddict-item]
+    if data.get("snapshotArn") is not None:
+        out["snapshot_arn"] = data["snapshotArn"]
+    else:
+        out["snapshot_arn"] = ""
     return out

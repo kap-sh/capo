@@ -28,4 +28,16 @@ def serialize_json(value: ListAutoshiftsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAutoshiftsRequest:
     out: ListAutoshiftsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("status") is not None:
+        import capo_arc_zonal_shift.types.autoshift_execution_status
+
+        out["status"] = (
+            capo_arc_zonal_shift.types.autoshift_execution_status.deserialize_json(
+                data["status"]
+            )
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

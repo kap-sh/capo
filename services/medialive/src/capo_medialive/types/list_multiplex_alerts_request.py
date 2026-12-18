@@ -28,4 +28,14 @@ def serialize_json(value: ListMultiplexAlertsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListMultiplexAlertsRequest:
     out: ListMultiplexAlertsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("MultiplexId") is not None:
+        out["multiplex_id"] = data["MultiplexId"]
+    else:
+        out["multiplex_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("StateFilter") is not None:
+        out["state_filter"] = data["StateFilter"]
     return out

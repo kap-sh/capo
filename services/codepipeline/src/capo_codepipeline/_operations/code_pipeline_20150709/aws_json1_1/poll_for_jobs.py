@@ -49,7 +49,7 @@ def handle_response(
 ) -> capo_codepipeline.types.poll_for_jobs_output.PollForJobsOutput:
     out: capo_codepipeline.types.poll_for_jobs_output.PollForJobsOutput = (
         capo_codepipeline.types.poll_for_jobs_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -60,7 +60,7 @@ async def async_handle_response(
 ) -> capo_codepipeline.types.poll_for_jobs_output.PollForJobsOutput:
     out: capo_codepipeline.types.poll_for_jobs_output.PollForJobsOutput = (
         capo_codepipeline.types.poll_for_jobs_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -94,8 +94,16 @@ def deserialize_json(data: dict) -> CreateProgramRequest:
         out["ad_breaks"] = capo_mediatailor.types.__list_of_ad_break.deserialize_json(
             data["AdBreaks"]
         )
+    if data.get("ChannelName") is not None:
+        out["channel_name"] = data["ChannelName"]
+    else:
+        out["channel_name"] = ""
     if data.get("LiveSourceName") is not None:
         out["live_source_name"] = data["LiveSourceName"]
+    if data.get("ProgramName") is not None:
+        out["program_name"] = data["ProgramName"]
+    else:
+        out["program_name"] = ""
     if data.get("ScheduleConfiguration") is not None:
         import capo_mediatailor.types.schedule_configuration
 

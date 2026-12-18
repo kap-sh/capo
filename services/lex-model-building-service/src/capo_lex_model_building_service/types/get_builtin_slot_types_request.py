@@ -36,4 +36,16 @@ def serialize_json(value: GetBuiltinSlotTypesRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetBuiltinSlotTypesRequest:
     out: GetBuiltinSlotTypesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("locale") is not None:
+        import capo_lex_model_building_service.types.locale
+
+        out["locale"] = capo_lex_model_building_service.types.locale.deserialize_json(
+            data["locale"]
+        )
+    if data.get("signatureContains") is not None:
+        out["signature_contains"] = data["signatureContains"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

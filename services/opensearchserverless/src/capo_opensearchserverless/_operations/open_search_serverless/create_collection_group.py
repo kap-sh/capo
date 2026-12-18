@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_opensearchserverless.types.create_collection_group_response.CreateCollectionGroupResponse:
     out: capo_opensearchserverless.types.create_collection_group_response.CreateCollectionGroupResponse = capo_opensearchserverless.types.create_collection_group_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_opensearchserverless.types.create_collection_group_response.CreateCollectionGroupResponse:
     out: capo_opensearchserverless.types.create_collection_group_response.CreateCollectionGroupResponse = capo_opensearchserverless.types.create_collection_group_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

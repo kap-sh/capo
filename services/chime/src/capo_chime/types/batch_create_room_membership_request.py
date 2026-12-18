@@ -31,6 +31,14 @@ def serialize_json(value: BatchCreateRoomMembershipRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchCreateRoomMembershipRequest:
     out: BatchCreateRoomMembershipRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
+    if data.get("RoomId") is not None:
+        out["room_id"] = data["RoomId"]
+    else:
+        out["room_id"] = ""
     if data.get("MembershipItemList") is not None:
         import capo_chime.types.membership_item_list
 

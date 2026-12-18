@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_wafv2.types.list_available_managed_rule_group_versions_response.ListAvailableManagedRuleGroupVersionsResponse:
     out: capo_wafv2.types.list_available_managed_rule_group_versions_response.ListAvailableManagedRuleGroupVersionsResponse = capo_wafv2.types.list_available_managed_rule_group_versions_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_wafv2.types.list_available_managed_rule_group_versions_response.ListAvailableManagedRuleGroupVersionsResponse:
     out: capo_wafv2.types.list_available_managed_rule_group_versions_response.ListAvailableManagedRuleGroupVersionsResponse = capo_wafv2.types.list_available_managed_rule_group_versions_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

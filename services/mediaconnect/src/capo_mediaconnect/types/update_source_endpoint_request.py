@@ -38,6 +38,10 @@ def serialize_json(value: UpdateSourceEndpointRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSourceEndpointRequest:
     out: UpdateSourceEndpointRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Arn") is not None:
+        out["arn"] = data["Arn"]
+    else:
+        out["arn"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("configuration") is not None:

@@ -33,6 +33,10 @@ def serialize_json(value: PutAppInstanceRetentionSettingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutAppInstanceRetentionSettingsRequest:
     out: PutAppInstanceRetentionSettingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppInstanceArn") is not None:
+        out["app_instance_arn"] = data["AppInstanceArn"]
+    else:
+        out["app_instance_arn"] = ""
     if data.get("AppInstanceRetentionSettings") is not None:
         import capo_chime_sdk_identity.types.app_instance_retention_settings
 

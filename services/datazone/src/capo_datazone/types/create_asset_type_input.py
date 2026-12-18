@@ -42,6 +42,10 @@ def serialize_json(value: CreateAssetTypeInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateAssetTypeInput:
     out: CreateAssetTypeInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     else:

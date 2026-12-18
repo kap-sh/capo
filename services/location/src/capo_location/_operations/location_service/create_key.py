@@ -70,7 +70,7 @@ def handle_response(
 ) -> capo_location.types.create_key_response.CreateKeyResponse:
     out: capo_location.types.create_key_response.CreateKeyResponse = (
         capo_location.types.create_key_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -81,7 +81,7 @@ async def async_handle_response(
 ) -> capo_location.types.create_key_response.CreateKeyResponse:
     out: capo_location.types.create_key_response.CreateKeyResponse = (
         capo_location.types.create_key_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

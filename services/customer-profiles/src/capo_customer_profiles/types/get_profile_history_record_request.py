@@ -26,4 +26,16 @@ def serialize_json(value: GetProfileHistoryRecordRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetProfileHistoryRecordRequest:
     out: GetProfileHistoryRecordRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("ProfileId") is not None:
+        out["profile_id"] = data["ProfileId"]
+    else:
+        out["profile_id"] = ""
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     return out

@@ -29,6 +29,12 @@ def serialize_json(value: GetFolderRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetFolderRequest:
     out: GetFolderRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FolderId") is not None:
+        out["folder_id"] = data["FolderId"]
+    else:
+        out["folder_id"] = ""
+    if data.get("IncludeCustomMetadata") is not None:
+        out["include_custom_metadata"] = data["IncludeCustomMetadata"]
     return out
 
 

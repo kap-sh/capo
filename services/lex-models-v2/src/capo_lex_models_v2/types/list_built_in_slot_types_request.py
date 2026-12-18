@@ -46,6 +46,10 @@ def serialize_json(value: ListBuiltInSlotTypesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListBuiltInSlotTypesRequest:
     out: ListBuiltInSlotTypesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("localeId") is not None:
+        out["locale_id"] = data["localeId"]
+    else:
+        out["locale_id"] = ""
     if data.get("sortBy") is not None:
         import capo_lex_models_v2.types.built_in_slot_type_sort_by
 

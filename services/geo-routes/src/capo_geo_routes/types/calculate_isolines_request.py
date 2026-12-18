@@ -247,6 +247,8 @@ def deserialize_json(data: dict) -> CalculateIsolinesRequest:
                 data["IsolineGranularity"]
             )
         )
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     if data.get("OptimizeIsolineFor") is not None:
         import capo_geo_routes.types.isoline_optimization_objective
 

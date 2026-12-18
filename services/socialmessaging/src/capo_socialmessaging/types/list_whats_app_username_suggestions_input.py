@@ -23,4 +23,8 @@ def serialize_json(value: ListWhatsAppUsernameSuggestionsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListWhatsAppUsernameSuggestionsInput:
     out: ListWhatsAppUsernameSuggestionsInput = {}  # type: ignore[typeddict-item]
+    if data.get("originationPhoneNumberId") is not None:
+        out["origination_phone_number_id"] = data["originationPhoneNumberId"]
+    else:
+        out["origination_phone_number_id"] = ""
     return out

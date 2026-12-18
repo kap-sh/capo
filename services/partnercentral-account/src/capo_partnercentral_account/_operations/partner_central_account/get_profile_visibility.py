@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_partnercentral_account.types.get_profile_visibility_response.GetProfileVisibilityResponse:
     out: capo_partnercentral_account.types.get_profile_visibility_response.GetProfileVisibilityResponse = capo_partnercentral_account.types.get_profile_visibility_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_partnercentral_account.types.get_profile_visibility_response.GetProfileVisibilityResponse:
     out: capo_partnercentral_account.types.get_profile_visibility_response.GetProfileVisibilityResponse = capo_partnercentral_account.types.get_profile_visibility_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -70,7 +70,7 @@ def handle_response(
     capo_partnercentral_selling.types.list_engagements_response.ListEngagementsResponse
 ):
     out: capo_partnercentral_selling.types.list_engagements_response.ListEngagementsResponse = capo_partnercentral_selling.types.list_engagements_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -81,7 +81,7 @@ async def async_handle_response(
     capo_partnercentral_selling.types.list_engagements_response.ListEngagementsResponse
 ):
     out: capo_partnercentral_selling.types.list_engagements_response.ListEngagementsResponse = capo_partnercentral_selling.types.list_engagements_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -16,4 +16,8 @@ def serialize_json(value: CancelIndexRebuildInput) -> dict:
 
 def deserialize_json(data: dict) -> CancelIndexRebuildInput:
     out: CancelIndexRebuildInput = {}  # type: ignore[typeddict-item]
+    if data.get("rebuildId") is not None:
+        out["rebuild_id"] = data["rebuildId"]
+    else:
+        out["rebuild_id"] = ""
     return out

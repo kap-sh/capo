@@ -26,4 +26,10 @@ def serialize_json(value: GetFunctionConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetFunctionConfigurationRequest:
     out: GetFunctionConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FunctionName") is not None:
+        out["function_name"] = data["FunctionName"]
+    else:
+        out["function_name"] = ""
+    if data.get("Qualifier") is not None:
+        out["qualifier"] = data["Qualifier"]
     return out

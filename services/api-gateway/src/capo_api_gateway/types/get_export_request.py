@@ -32,4 +32,24 @@ def serialize_json(value: GetExportRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetExportRequest:
     out: GetExportRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
+    if data.get("stageName") is not None:
+        out["stage_name"] = data["stageName"]
+    else:
+        out["stage_name"] = ""
+    if data.get("exportType") is not None:
+        out["export_type"] = data["exportType"]
+    else:
+        out["export_type"] = ""
+    if data.get("parameters") is not None:
+        import capo_api_gateway.types.map_of_string_to_string
+
+        out["parameters"] = (
+            capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+                data["parameters"]
+            )
+        )
     return out

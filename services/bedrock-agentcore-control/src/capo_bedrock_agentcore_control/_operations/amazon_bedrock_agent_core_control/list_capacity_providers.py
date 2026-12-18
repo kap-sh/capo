@@ -59,7 +59,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_bedrock_agentcore_control.types.list_capacity_providers_output.ListCapacityProvidersOutput:
     out: capo_bedrock_agentcore_control.types.list_capacity_providers_output.ListCapacityProvidersOutput = capo_bedrock_agentcore_control.types.list_capacity_providers_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -68,7 +68,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_bedrock_agentcore_control.types.list_capacity_providers_output.ListCapacityProvidersOutput:
     out: capo_bedrock_agentcore_control.types.list_capacity_providers_output.ListCapacityProvidersOutput = capo_bedrock_agentcore_control.types.list_capacity_providers_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

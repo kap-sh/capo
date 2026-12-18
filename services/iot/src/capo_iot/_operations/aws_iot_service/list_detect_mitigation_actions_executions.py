@@ -52,7 +52,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iot.types.list_detect_mitigation_actions_executions_response.ListDetectMitigationActionsExecutionsResponse:
     out: capo_iot.types.list_detect_mitigation_actions_executions_response.ListDetectMitigationActionsExecutionsResponse = capo_iot.types.list_detect_mitigation_actions_executions_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -61,7 +61,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot.types.list_detect_mitigation_actions_executions_response.ListDetectMitigationActionsExecutionsResponse:
     out: capo_iot.types.list_detect_mitigation_actions_executions_response.ListDetectMitigationActionsExecutionsResponse = capo_iot.types.list_detect_mitigation_actions_executions_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

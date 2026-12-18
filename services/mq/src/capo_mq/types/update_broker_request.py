@@ -132,6 +132,10 @@ def deserialize_json(data: dict) -> UpdateBrokerRequest:
         )
     if data.get("autoMinorVersionUpgrade") is not None:
         out["auto_minor_version_upgrade"] = data["autoMinorVersionUpgrade"]
+    if data.get("BrokerId") is not None:
+        out["broker_id"] = data["BrokerId"]
+    else:
+        out["broker_id"] = ""
     if data.get("configuration") is not None:
         import capo_mq.types.configuration_id
 

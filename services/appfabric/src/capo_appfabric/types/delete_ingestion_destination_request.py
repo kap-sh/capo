@@ -25,4 +25,16 @@ def serialize_json(value: DeleteIngestionDestinationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteIngestionDestinationRequest:
     out: DeleteIngestionDestinationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appBundleIdentifier") is not None:
+        out["app_bundle_identifier"] = data["appBundleIdentifier"]
+    else:
+        out["app_bundle_identifier"] = ""
+    if data.get("ingestionIdentifier") is not None:
+        out["ingestion_identifier"] = data["ingestionIdentifier"]
+    else:
+        out["ingestion_identifier"] = ""
+    if data.get("ingestionDestinationIdentifier") is not None:
+        out["ingestion_destination_identifier"] = data["ingestionDestinationIdentifier"]
+    else:
+        out["ingestion_destination_identifier"] = ""
     return out

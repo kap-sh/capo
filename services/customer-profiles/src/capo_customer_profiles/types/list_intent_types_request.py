@@ -31,4 +31,16 @@ def serialize_json(value: ListIntentTypesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListIntentTypesRequest:
     out: ListIntentTypesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("IntentDomain") is not None:
+        import capo_customer_profiles.types.intent_domain
+
+        out["intent_domain"] = (
+            capo_customer_profiles.types.intent_domain.deserialize_json(
+                data["IntentDomain"]
+            )
+        )
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

@@ -39,4 +39,18 @@ def serialize_json(value: GetBotChannelAssociationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetBotChannelAssociationsRequest:
     out: GetBotChannelAssociationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("botName") is not None:
+        out["bot_name"] = data["botName"]
+    else:
+        out["bot_name"] = ""
+    if data.get("botAlias") is not None:
+        out["bot_alias"] = data["botAlias"]
+    else:
+        out["bot_alias"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nameContains") is not None:
+        out["name_contains"] = data["nameContains"]
     return out

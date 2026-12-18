@@ -45,6 +45,14 @@ def serialize_json(value: UpdateRecommendationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRecommendationRequest:
     out: UpdateRecommendationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentSpaceId") is not None:
+        out["agent_space_id"] = data["agentSpaceId"]
+    else:
+        out["agent_space_id"] = ""
+    if data.get("recommendationId") is not None:
+        out["recommendation_id"] = data["recommendationId"]
+    else:
+        out["recommendation_id"] = ""
     if data.get("status") is not None:
         import capo_devops_agent.types.recommendation_status
 

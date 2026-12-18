@@ -18,4 +18,12 @@ def serialize_json(value: GetRestoreTestingSelectionInput) -> dict:
 
 def deserialize_json(data: dict) -> GetRestoreTestingSelectionInput:
     out: GetRestoreTestingSelectionInput = {}  # type: ignore[typeddict-item]
+    if data.get("RestoreTestingPlanName") is not None:
+        out["restore_testing_plan_name"] = data["RestoreTestingPlanName"]
+    else:
+        out["restore_testing_plan_name"] = ""
+    if data.get("RestoreTestingSelectionName") is not None:
+        out["restore_testing_selection_name"] = data["RestoreTestingSelectionName"]
+    else:
+        out["restore_testing_selection_name"] = ""
     return out

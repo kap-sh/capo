@@ -59,8 +59,16 @@ def serialize_json(value: CreateContactFlowVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateContactFlowVersionRequest:
     out: CreateContactFlowVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
+    if data.get("ContactFlowId") is not None:
+        out["contact_flow_id"] = data["ContactFlowId"]
+    else:
+        out["contact_flow_id"] = ""
     if data.get("FlowContentSha256") is not None:
         out["flow_content_sha256"] = data["FlowContentSha256"]
     if data.get("ContactFlowVersion") is not None:

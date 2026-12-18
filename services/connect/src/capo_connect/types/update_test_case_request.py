@@ -87,6 +87,14 @@ def serialize_json(value: UpdateTestCaseRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateTestCaseRequest:
     out: UpdateTestCaseRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("TestCaseId") is not None:
+        out["test_case_id"] = data["TestCaseId"]
+    else:
+        out["test_case_id"] = ""
     if data.get("Content") is not None:
         out["content"] = data["Content"]
     if data.get("EntryPoint") is not None:

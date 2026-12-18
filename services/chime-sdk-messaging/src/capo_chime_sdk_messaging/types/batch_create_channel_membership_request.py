@@ -51,6 +51,10 @@ def serialize_json(value: BatchCreateChannelMembershipRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchCreateChannelMembershipRequest:
     out: BatchCreateChannelMembershipRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelArn") is not None:
+        out["channel_arn"] = data["ChannelArn"]
+    else:
+        out["channel_arn"] = ""
     if data.get("Type") is not None:
         import capo_chime_sdk_messaging.types.channel_membership_type
 

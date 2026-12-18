@@ -33,4 +33,16 @@ def serialize_json(value: ListAccessorsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListAccessorsInput:
     out: ListAccessorsInput = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("NetworkType") is not None:
+        import capo_managedblockchain.types.accessor_network_type
+
+        out["network_type"] = (
+            capo_managedblockchain.types.accessor_network_type.deserialize_json(
+                data["NetworkType"]
+            )
+        )
     return out

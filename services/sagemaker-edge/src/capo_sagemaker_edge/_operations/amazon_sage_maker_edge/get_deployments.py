@@ -42,7 +42,7 @@ def handle_response(
 ) -> capo_sagemaker_edge.types.get_deployments_result.GetDeploymentsResult:
     out: capo_sagemaker_edge.types.get_deployments_result.GetDeploymentsResult = (
         capo_sagemaker_edge.types.get_deployments_result.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -53,7 +53,7 @@ async def async_handle_response(
 ) -> capo_sagemaker_edge.types.get_deployments_result.GetDeploymentsResult:
     out: capo_sagemaker_edge.types.get_deployments_result.GetDeploymentsResult = (
         capo_sagemaker_edge.types.get_deployments_result.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

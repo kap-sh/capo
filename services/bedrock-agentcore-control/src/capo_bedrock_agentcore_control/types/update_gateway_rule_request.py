@@ -62,6 +62,14 @@ def serialize_json(value: UpdateGatewayRuleRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateGatewayRuleRequest:
     out: UpdateGatewayRuleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("gatewayIdentifier") is not None:
+        out["gateway_identifier"] = data["gatewayIdentifier"]
+    else:
+        out["gateway_identifier"] = ""
+    if data.get("ruleId") is not None:
+        out["rule_id"] = data["ruleId"]
+    else:
+        out["rule_id"] = ""
     if data.get("priority") is not None:
         out["priority"] = data["priority"]
     if data.get("conditions") is not None:

@@ -40,6 +40,10 @@ def serialize_json(value: AssociateFlowRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateFlowRequest:
     out: AssociateFlowRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("ResourceId") is not None:
         out["resource_id"] = data["ResourceId"]
     else:

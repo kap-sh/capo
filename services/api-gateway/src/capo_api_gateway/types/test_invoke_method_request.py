@@ -73,6 +73,18 @@ def serialize_json(value: TestInvokeMethodRequest) -> dict:
 
 def deserialize_json(data: dict) -> TestInvokeMethodRequest:
     out: TestInvokeMethodRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
+    if data.get("resourceId") is not None:
+        out["resource_id"] = data["resourceId"]
+    else:
+        out["resource_id"] = ""
+    if data.get("httpMethod") is not None:
+        out["http_method"] = data["httpMethod"]
+    else:
+        out["http_method"] = ""
     if data.get("pathWithQueryString") is not None:
         out["path_with_query_string"] = data["pathWithQueryString"]
     if data.get("body") is not None:

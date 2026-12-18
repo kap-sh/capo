@@ -112,6 +112,10 @@ def serialize_json(value: CreateDataSourceRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateDataSourceRequest:
     out: CreateDataSourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
     if data.get("DataSourceId") is not None:
         out["data_source_id"] = data["DataSourceId"]
     else:

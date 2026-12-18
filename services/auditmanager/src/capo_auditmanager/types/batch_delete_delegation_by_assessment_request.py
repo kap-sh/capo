@@ -37,4 +37,8 @@ def deserialize_json(data: dict) -> BatchDeleteDelegationByAssessmentRequest:
         )
     else:
         out["delegation_ids"] = []
+    if data.get("assessmentId") is not None:
+        out["assessment_id"] = data["assessmentId"]
+    else:
+        out["assessment_id"] = ""
     return out

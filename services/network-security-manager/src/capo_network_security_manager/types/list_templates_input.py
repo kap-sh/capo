@@ -36,4 +36,24 @@ def serialize_json(value: ListTemplatesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListTemplatesInput:
     out: ListTemplatesInput = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("status") is not None:
+        import capo_network_security_manager.types.entity_status_filter
+
+        out["status"] = (
+            capo_network_security_manager.types.entity_status_filter.deserialize_json(
+                data["status"]
+            )
+        )
+    if data.get("templateOwner") is not None:
+        import capo_network_security_manager.types.template_owner
+
+        out["template_owner"] = (
+            capo_network_security_manager.types.template_owner.deserialize_json(
+                data["templateOwner"]
+            )
+        )
     return out

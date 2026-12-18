@@ -27,4 +27,12 @@ def serialize_json(value: DeleteUtterancesRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteUtterancesRequest:
     out: DeleteUtterancesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
+    if data.get("localeId") is not None:
+        out["locale_id"] = data["localeId"]
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
     return out

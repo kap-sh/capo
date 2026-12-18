@@ -97,6 +97,10 @@ def serialize_json(value: CreateEventInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateEventInput:
     out: CreateEventInput = {}  # type: ignore[typeddict-item]
+    if data.get("memoryId") is not None:
+        out["memory_id"] = data["memoryId"]
+    else:
+        out["memory_id"] = ""
     if data.get("actorId") is not None:
         out["actor_id"] = data["actorId"]
     else:

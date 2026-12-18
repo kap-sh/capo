@@ -24,4 +24,12 @@ def serialize_json(value: GetAgentRecommendationGenerationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAgentRecommendationGenerationRequest:
     out: GetAgentRecommendationGenerationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profileArn") is not None:
+        out["profile_arn"] = data["profileArn"]
+    else:
+        out["profile_arn"] = ""
+    if data.get("generationId") is not None:
+        out["generation_id"] = data["generationId"]
+    else:
+        out["generation_id"] = ""
     return out

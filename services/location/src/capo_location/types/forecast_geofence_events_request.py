@@ -64,6 +64,10 @@ def serialize_json(value: ForecastGeofenceEventsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ForecastGeofenceEventsRequest:
     out: ForecastGeofenceEventsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CollectionName") is not None:
+        out["collection_name"] = data["CollectionName"]
+    else:
+        out["collection_name"] = ""
     if data.get("DeviceState") is not None:
         import capo_location.types.forecast_geofence_events_device_state
 

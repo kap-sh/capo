@@ -27,4 +27,14 @@ def serialize_json(value: ListAutomatedDiscoveryAccountsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAutomatedDiscoveryAccountsRequest:
     out: ListAutomatedDiscoveryAccountsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("accountIds") is not None:
+        import capo_macie2.types.__list_of__string
+
+        out["account_ids"] = capo_macie2.types.__list_of__string.deserialize_json(
+            data["accountIds"]
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

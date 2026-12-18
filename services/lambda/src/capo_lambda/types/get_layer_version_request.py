@@ -24,4 +24,12 @@ def serialize_json(value: GetLayerVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetLayerVersionRequest:
     out: GetLayerVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("LayerName") is not None:
+        out["layer_name"] = data["LayerName"]
+    else:
+        out["layer_name"] = ""
+    if data.get("VersionNumber") is not None:
+        out["version_number"] = data["VersionNumber"]
+    else:
+        out["version_number"] = 0
     return out

@@ -48,7 +48,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker.types.batch_add_cluster_nodes_response.BatchAddClusterNodesResponse:
     out: capo_sagemaker.types.batch_add_cluster_nodes_response.BatchAddClusterNodesResponse = capo_sagemaker.types.batch_add_cluster_nodes_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker.types.batch_add_cluster_nodes_response.BatchAddClusterNodesResponse:
     out: capo_sagemaker.types.batch_add_cluster_nodes_response.BatchAddClusterNodesResponse = capo_sagemaker.types.batch_add_cluster_nodes_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -21,4 +21,8 @@ def serialize_json(value: GetPipelineRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetPipelineRequest:
     out: GetPipelineRequest = {}  # type: ignore[typeddict-item]
+    if data.get("PipelineName") is not None:
+        out["pipeline_name"] = data["PipelineName"]
+    else:
+        out["pipeline_name"] = ""
     return out

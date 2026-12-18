@@ -61,6 +61,14 @@ def serialize_json(value: CreateDataTableAttributeRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateDataTableAttributeRequest:
     out: CreateDataTableAttributeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("DataTableId") is not None:
+        out["data_table_id"] = data["DataTableId"]
+    else:
+        out["data_table_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

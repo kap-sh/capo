@@ -35,4 +35,22 @@ def serialize_json(value: GetConnectionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetConnectionsRequest:
     out: GetConnectionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GlobalNetworkId") is not None:
+        out["global_network_id"] = data["GlobalNetworkId"]
+    else:
+        out["global_network_id"] = ""
+    if data.get("ConnectionIds") is not None:
+        import capo_networkmanager.types.connection_id_list
+
+        out["connection_ids"] = (
+            capo_networkmanager.types.connection_id_list.deserialize_json(
+                data["ConnectionIds"]
+            )
+        )
+    if data.get("DeviceId") is not None:
+        out["device_id"] = data["DeviceId"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

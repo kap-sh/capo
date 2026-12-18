@@ -50,6 +50,10 @@ def deserialize_json(data: dict) -> ChannelFlowCallbackRequest:
         out["callback_id"] = data["CallbackId"]
     else:
         out["callback_id"] = ""
+    if data.get("ChannelArn") is not None:
+        out["channel_arn"] = data["ChannelArn"]
+    else:
+        out["channel_arn"] = ""
     if data.get("DeleteResource") is not None:
         out["delete_resource"] = data["DeleteResource"]
     if data.get("ChannelMessage") is not None:

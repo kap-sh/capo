@@ -47,7 +47,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_taxsettings.types.get_tax_registration_document_response.GetTaxRegistrationDocumentResponse:
     out: capo_taxsettings.types.get_tax_registration_document_response.GetTaxRegistrationDocumentResponse = capo_taxsettings.types.get_tax_registration_document_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -56,7 +56,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_taxsettings.types.get_tax_registration_document_response.GetTaxRegistrationDocumentResponse:
     out: capo_taxsettings.types.get_tax_registration_document_response.GetTaxRegistrationDocumentResponse = capo_taxsettings.types.get_tax_registration_document_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

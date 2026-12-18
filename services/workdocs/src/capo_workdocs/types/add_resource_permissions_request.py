@@ -47,6 +47,10 @@ def serialize_json(value: AddResourcePermissionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> AddResourcePermissionsRequest:
     out: AddResourcePermissionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceId") is not None:
+        out["resource_id"] = data["ResourceId"]
+    else:
+        out["resource_id"] = ""
     if data.get("Principals") is not None:
         import capo_workdocs.types.share_principal_list
 

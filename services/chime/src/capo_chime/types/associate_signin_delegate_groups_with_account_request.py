@@ -33,6 +33,10 @@ def serialize_json(value: AssociateSigninDelegateGroupsWithAccountRequest) -> di
 
 def deserialize_json(data: dict) -> AssociateSigninDelegateGroupsWithAccountRequest:
     out: AssociateSigninDelegateGroupsWithAccountRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AccountId") is not None:
+        out["account_id"] = data["AccountId"]
+    else:
+        out["account_id"] = ""
     if data.get("SigninDelegateGroups") is not None:
         import capo_chime.types.signin_delegate_group_list
 

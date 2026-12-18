@@ -24,4 +24,12 @@ def serialize_json(value: DeleteContactRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteContactRequest:
     out: DeleteContactRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ContactListName") is not None:
+        out["contact_list_name"] = data["ContactListName"]
+    else:
+        out["contact_list_name"] = ""
+    if data.get("EmailAddress") is not None:
+        out["email_address"] = data["EmailAddress"]
+    else:
+        out["email_address"] = ""
     return out

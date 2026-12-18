@@ -65,7 +65,7 @@ def handle_response(
     capo_mediaconnect.types.batch_get_router_input_response.BatchGetRouterInputResponse
 ):
     out: capo_mediaconnect.types.batch_get_router_input_response.BatchGetRouterInputResponse = capo_mediaconnect.types.batch_get_router_input_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -76,7 +76,7 @@ async def async_handle_response(
     capo_mediaconnect.types.batch_get_router_input_response.BatchGetRouterInputResponse
 ):
     out: capo_mediaconnect.types.batch_get_router_input_response.BatchGetRouterInputResponse = capo_mediaconnect.types.batch_get_router_input_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

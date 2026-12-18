@@ -59,4 +59,58 @@ def serialize_json(value: ListPackageVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListPackageVersionsRequest:
     out: ListPackageVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domain") is not None:
+        out["domain"] = data["domain"]
+    else:
+        out["domain"] = ""
+    if data.get("domainOwner") is not None:
+        out["domain_owner"] = data["domainOwner"]
+    if data.get("repository") is not None:
+        out["repository"] = data["repository"]
+    else:
+        out["repository"] = ""
+    if data.get("format") is not None:
+        import capo_codeartifact.types.package_format
+
+        out["format"] = capo_codeartifact.types.package_format.deserialize_json(
+            data["format"]
+        )
+    else:
+        import typing
+
+        out["format"] = typing.cast(
+            "capo_codeartifact.types.package_format.PackageFormat", ""
+        )
+    if data.get("namespace") is not None:
+        out["namespace"] = data["namespace"]
+    if data.get("package") is not None:
+        out["package"] = data["package"]
+    else:
+        out["package"] = ""
+    if data.get("status") is not None:
+        import capo_codeartifact.types.package_version_status
+
+        out["status"] = capo_codeartifact.types.package_version_status.deserialize_json(
+            data["status"]
+        )
+    if data.get("sortBy") is not None:
+        import capo_codeartifact.types.package_version_sort_type
+
+        out["sort_by"] = (
+            capo_codeartifact.types.package_version_sort_type.deserialize_json(
+                data["sortBy"]
+            )
+        )
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("originType") is not None:
+        import capo_codeartifact.types.package_version_origin_type
+
+        out["origin_type"] = (
+            capo_codeartifact.types.package_version_origin_type.deserialize_json(
+                data["originType"]
+            )
+        )
     return out

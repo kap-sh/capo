@@ -38,6 +38,10 @@ def serialize_json(value: UpdateSpendingLimitRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSpendingLimitRequest:
     out: UpdateSpendingLimitRequest = {}  # type: ignore[typeddict-item]
+    if data.get("spendingLimitArn") is not None:
+        out["spending_limit_arn"] = data["spendingLimitArn"]
+    else:
+        out["spending_limit_arn"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     else:

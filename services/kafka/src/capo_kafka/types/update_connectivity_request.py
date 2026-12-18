@@ -45,6 +45,10 @@ def serialize_json(value: UpdateConnectivityRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateConnectivityRequest:
     out: UpdateConnectivityRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ClusterArn") is not None:
+        out["cluster_arn"] = data["ClusterArn"]
+    else:
+        out["cluster_arn"] = ""
     if data.get("connectivityInfo") is not None:
         import capo_kafka.types.connectivity_info
 

@@ -21,4 +21,8 @@ def serialize_json(value: GetMediaPipelineKinesisVideoStreamPoolRequest) -> dict
 
 def deserialize_json(data: dict) -> GetMediaPipelineKinesisVideoStreamPoolRequest:
     out: GetMediaPipelineKinesisVideoStreamPoolRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     return out

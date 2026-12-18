@@ -42,6 +42,11 @@ def serialize_xml(value: PutBucketCorsRequest, parent: Element, tag: str) -> Non
 
 def deserialize_xml(el: Element) -> PutBucketCorsRequest:
     out: PutBucketCorsRequest = {}  # type: ignore[typeddict-item]
+    child_bucket = el.find("Bucket")
+    if child_bucket is not None:
+        out["bucket"] = str(child_bucket.text or "")
+    else:
+        out["bucket"] = ""
     child_cors_configuration = el.find("CORSConfiguration")
     if child_cors_configuration is not None:
         import capo_s3.types.cors_configuration

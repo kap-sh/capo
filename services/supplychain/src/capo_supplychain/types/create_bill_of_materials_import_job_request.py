@@ -30,6 +30,10 @@ def serialize_json(value: CreateBillOfMaterialsImportJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateBillOfMaterialsImportJobRequest:
     out: CreateBillOfMaterialsImportJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("instanceId") is not None:
+        out["instance_id"] = data["instanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("s3uri") is not None:
         out["s3uri"] = data["s3uri"]
     else:

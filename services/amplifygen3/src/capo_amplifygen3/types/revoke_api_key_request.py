@@ -29,4 +29,8 @@ def deserialize_json(data: dict) -> RevokeApiKeyRequest:
         out["branch_arn"] = data["BranchArn"]
     else:
         out["branch_arn"] = ""
+    if data.get("ApiKeyId") is not None:
+        out["api_key_id"] = data["ApiKeyId"]
+    else:
+        out["api_key_id"] = ""
     return out

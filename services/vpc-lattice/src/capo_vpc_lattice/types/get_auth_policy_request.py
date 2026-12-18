@@ -21,4 +21,8 @@ def serialize_json(value: GetAuthPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAuthPolicyRequest:
     out: GetAuthPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("resourceIdentifier") is not None:
+        out["resource_identifier"] = data["resourceIdentifier"]
+    else:
+        out["resource_identifier"] = ""
     return out

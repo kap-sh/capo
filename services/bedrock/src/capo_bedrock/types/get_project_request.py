@@ -21,4 +21,8 @@ def serialize_json(value: GetProjectRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetProjectRequest:
     out: GetProjectRequest = {}  # type: ignore[typeddict-item]
+    if data.get("projectIdentifier") is not None:
+        out["project_identifier"] = data["projectIdentifier"]
+    else:
+        out["project_identifier"] = ""
     return out

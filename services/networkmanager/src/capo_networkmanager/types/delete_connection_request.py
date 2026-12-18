@@ -24,4 +24,12 @@ def serialize_json(value: DeleteConnectionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteConnectionRequest:
     out: DeleteConnectionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("GlobalNetworkId") is not None:
+        out["global_network_id"] = data["GlobalNetworkId"]
+    else:
+        out["global_network_id"] = ""
+    if data.get("ConnectionId") is not None:
+        out["connection_id"] = data["ConnectionId"]
+    else:
+        out["connection_id"] = ""
     return out

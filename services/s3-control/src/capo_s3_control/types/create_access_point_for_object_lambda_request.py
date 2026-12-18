@@ -38,6 +38,11 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> CreateAccessPointForObjectLambdaRequest:
     out: CreateAccessPointForObjectLambdaRequest = {}  # type: ignore[typeddict-item]
+    child_name = el.find("Name")
+    if child_name is not None:
+        out["name"] = str(child_name.text or "")
+    else:
+        out["name"] = ""
     child_configuration = el.find("Configuration")
     if child_configuration is not None:
         import capo_s3_control.types.object_lambda_configuration

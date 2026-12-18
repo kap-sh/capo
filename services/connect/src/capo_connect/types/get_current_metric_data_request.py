@@ -69,6 +69,10 @@ def serialize_json(value: GetCurrentMetricDataRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCurrentMetricDataRequest:
     out: GetCurrentMetricDataRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("Filters") is not None:
         import capo_connect.types.filters
 

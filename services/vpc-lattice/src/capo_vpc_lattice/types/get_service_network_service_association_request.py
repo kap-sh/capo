@@ -21,4 +21,10 @@ def serialize_json(value: GetServiceNetworkServiceAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetServiceNetworkServiceAssociationRequest:
     out: GetServiceNetworkServiceAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("serviceNetworkServiceAssociationIdentifier") is not None:
+        out["service_network_service_association_identifier"] = data[
+            "serviceNetworkServiceAssociationIdentifier"
+        ]
+    else:
+        out["service_network_service_association_identifier"] = ""
     return out

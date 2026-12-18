@@ -69,6 +69,14 @@ def serialize_json(value: UpdateSessionRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSessionRequest:
     out: UpdateSessionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
+    else:
+        out["session_id"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("tagFilter") is not None:

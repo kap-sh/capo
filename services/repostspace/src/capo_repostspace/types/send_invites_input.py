@@ -37,6 +37,10 @@ def serialize_json(value: SendInvitesInput) -> dict:
 
 def deserialize_json(data: dict) -> SendInvitesInput:
     out: SendInvitesInput = {}  # type: ignore[typeddict-item]
+    if data.get("spaceId") is not None:
+        out["space_id"] = data["spaceId"]
+    else:
+        out["space_id"] = ""
     if data.get("accessorIds") is not None:
         import capo_repostspace.types.accessor_id_list
 

@@ -30,4 +30,16 @@ def serialize_json(value: GetReadinessCheckResourceStatusRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetReadinessCheckResourceStatusRequest:
     out: GetReadinessCheckResourceStatusRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("ReadinessCheckName") is not None:
+        out["readiness_check_name"] = data["ReadinessCheckName"]
+    else:
+        out["readiness_check_name"] = ""
+    if data.get("ResourceIdentifier") is not None:
+        out["resource_identifier"] = data["ResourceIdentifier"]
+    else:
+        out["resource_identifier"] = ""
     return out

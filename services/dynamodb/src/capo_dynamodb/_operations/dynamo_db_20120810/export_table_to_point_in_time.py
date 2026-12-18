@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_dynamodb.types.export_table_to_point_in_time_output.ExportTableToPointInTimeOutput:
     out: capo_dynamodb.types.export_table_to_point_in_time_output.ExportTableToPointInTimeOutput = capo_dynamodb.types.export_table_to_point_in_time_output.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -81,7 +81,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_dynamodb.types.export_table_to_point_in_time_output.ExportTableToPointInTimeOutput:
     out: capo_dynamodb.types.export_table_to_point_in_time_output.ExportTableToPointInTimeOutput = capo_dynamodb.types.export_table_to_point_in_time_output.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

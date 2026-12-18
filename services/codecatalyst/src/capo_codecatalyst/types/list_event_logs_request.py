@@ -48,6 +48,10 @@ def serialize_json(value: ListEventLogsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListEventLogsRequest:
     out: ListEventLogsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("spaceName") is not None:
+        out["space_name"] = data["spaceName"]
+    else:
+        out["space_name"] = ""
     if data.get("startTime") is not None:
         import datetime
 

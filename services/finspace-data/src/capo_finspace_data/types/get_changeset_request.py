@@ -24,4 +24,12 @@ def serialize_json(value: GetChangesetRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetChangesetRequest:
     out: GetChangesetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("datasetId") is not None:
+        out["dataset_id"] = data["datasetId"]
+    else:
+        out["dataset_id"] = ""
+    if data.get("changesetId") is not None:
+        out["changeset_id"] = data["changesetId"]
+    else:
+        out["changeset_id"] = ""
     return out

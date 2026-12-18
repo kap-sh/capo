@@ -68,7 +68,7 @@ def handle_response(
     capo_migrationhuborchestrator.types.create_template_response.CreateTemplateResponse
 ):
     out: capo_migrationhuborchestrator.types.create_template_response.CreateTemplateResponse = capo_migrationhuborchestrator.types.create_template_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -79,7 +79,7 @@ async def async_handle_response(
     capo_migrationhuborchestrator.types.create_template_response.CreateTemplateResponse
 ):
     out: capo_migrationhuborchestrator.types.create_template_response.CreateTemplateResponse = capo_migrationhuborchestrator.types.create_template_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

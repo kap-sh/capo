@@ -33,6 +33,10 @@ def serialize_json(value: UpdateChannelFlowRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateChannelFlowRequest:
     out: UpdateChannelFlowRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelFlowArn") is not None:
+        out["channel_flow_arn"] = data["ChannelFlowArn"]
+    else:
+        out["channel_flow_arn"] = ""
     if data.get("Processors") is not None:
         import capo_chime_sdk_messaging.types.processor_list
 

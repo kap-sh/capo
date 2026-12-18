@@ -24,4 +24,12 @@ def serialize_json(value: CancelQueryRequest) -> dict:
 
 def deserialize_json(data: dict) -> CancelQueryRequest:
     out: CancelQueryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceName") is not None:
+        out["workspace_name"] = data["workspaceName"]
+    else:
+        out["workspace_name"] = ""
+    if data.get("queryId") is not None:
+        out["query_id"] = data["queryId"]
+    else:
+        out["query_id"] = ""
     return out

@@ -142,6 +142,14 @@ def deserialize_json(data: dict) -> UpdateSecurityProfileRequest:
         out["permissions"] = capo_connect.types.permissions_list.deserialize_json(
             data["Permissions"]
         )
+    if data.get("SecurityProfileId") is not None:
+        out["security_profile_id"] = data["SecurityProfileId"]
+    else:
+        out["security_profile_id"] = ""
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("AllowedAccessControlTags") is not None:
         import capo_connect.types.allowed_access_control_tags
 

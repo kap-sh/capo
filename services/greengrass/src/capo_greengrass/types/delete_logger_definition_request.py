@@ -21,4 +21,8 @@ def serialize_json(value: DeleteLoggerDefinitionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteLoggerDefinitionRequest:
     out: DeleteLoggerDefinitionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("LoggerDefinitionId") is not None:
+        out["logger_definition_id"] = data["LoggerDefinitionId"]
+    else:
+        out["logger_definition_id"] = ""
     return out

@@ -46,6 +46,10 @@ def serialize_json(value: ExecuteTrainingOperationInput) -> dict:
 
 def deserialize_json(data: dict) -> ExecuteTrainingOperationInput:
     out: ExecuteTrainingOperationInput = {}  # type: ignore[typeddict-item]
+    if data.get("trainingSessionName") is not None:
+        out["training_session_name"] = data["trainingSessionName"]
+    else:
+        out["training_session_name"] = ""
     if data.get("sequenceNumber") is not None:
         out["sequence_number"] = data["sequenceNumber"]
     else:

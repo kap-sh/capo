@@ -53,6 +53,10 @@ def serialize_json(value: CreateNodeRegistrationScriptRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateNodeRegistrationScriptRequest:
     out: CreateNodeRegistrationScriptRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ClusterId") is not None:
+        out["cluster_id"] = data["ClusterId"]
+    else:
+        out["cluster_id"] = ""
     if data.get("id") is not None:
         out["id"] = data["id"]
     if data.get("name") is not None:

@@ -77,7 +77,7 @@ def handle_response(
 ) -> capo_memorydb.types.failover_shard_response.FailoverShardResponse:
     out: capo_memorydb.types.failover_shard_response.FailoverShardResponse = (
         capo_memorydb.types.failover_shard_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -88,7 +88,7 @@ async def async_handle_response(
 ) -> capo_memorydb.types.failover_shard_response.FailoverShardResponse:
     out: capo_memorydb.types.failover_shard_response.FailoverShardResponse = (
         capo_memorydb.types.failover_shard_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

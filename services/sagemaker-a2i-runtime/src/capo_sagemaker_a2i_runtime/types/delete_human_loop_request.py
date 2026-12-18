@@ -21,4 +21,8 @@ def serialize_json(value: DeleteHumanLoopRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteHumanLoopRequest:
     out: DeleteHumanLoopRequest = {}  # type: ignore[typeddict-item]
+    if data.get("HumanLoopName") is not None:
+        out["human_loop_name"] = data["HumanLoopName"]
+    else:
+        out["human_loop_name"] = ""
     return out

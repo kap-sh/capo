@@ -40,6 +40,14 @@ def serialize_json(value: PutAssetModelInterfaceRelationshipRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutAssetModelInterfaceRelationshipRequest:
     out: PutAssetModelInterfaceRelationshipRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assetModelId") is not None:
+        out["asset_model_id"] = data["assetModelId"]
+    else:
+        out["asset_model_id"] = ""
+    if data.get("interfaceAssetModelId") is not None:
+        out["interface_asset_model_id"] = data["interfaceAssetModelId"]
+    else:
+        out["interface_asset_model_id"] = ""
     if data.get("propertyMappingConfiguration") is not None:
         import capo_iotsitewise.types.property_mapping_configuration
 

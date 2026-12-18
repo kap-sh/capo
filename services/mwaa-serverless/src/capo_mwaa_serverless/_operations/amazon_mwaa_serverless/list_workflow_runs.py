@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mwaa_serverless.types.list_workflow_runs_response.ListWorkflowRunsResponse:
     out: capo_mwaa_serverless.types.list_workflow_runs_response.ListWorkflowRunsResponse = capo_mwaa_serverless.types.list_workflow_runs_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mwaa_serverless.types.list_workflow_runs_response.ListWorkflowRunsResponse:
     out: capo_mwaa_serverless.types.list_workflow_runs_response.ListWorkflowRunsResponse = capo_mwaa_serverless.types.list_workflow_runs_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -52,4 +52,9 @@ def deserialize_xml(el: Element) -> UpdateCloudFrontOriginAccessIdentityRequest:
         raise DeserializationError(
             "UpdateCloudFrontOriginAccessIdentityRequest.cloud_front_origin_access_identity_config required"
         )
+    child_id = el.find("Id")
+    if child_id is not None:
+        out["id"] = str(child_id.text or "")
+    else:
+        out["id"] = ""
     return out

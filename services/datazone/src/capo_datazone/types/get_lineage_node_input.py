@@ -28,4 +28,20 @@ def serialize_json(value: GetLineageNodeInput) -> dict:
 
 def deserialize_json(data: dict) -> GetLineageNodeInput:
     out: GetLineageNodeInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
+    if data.get("eventTimestamp") is not None:
+        import capo_datazone.types._prelude.timestamp
+
+        out["event_timestamp"] = (
+            capo_datazone.types._prelude.timestamp.deserialize_json(
+                data["eventTimestamp"]
+            )
+        )
     return out

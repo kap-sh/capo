@@ -35,6 +35,10 @@ def serialize_json(value: PutTableBucketLoggingRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutTableBucketLoggingRequest:
     out: PutTableBucketLoggingRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableBucketARN") is not None:
+        out["table_bucket_arn"] = data["tableBucketARN"]
+    else:
+        out["table_bucket_arn"] = ""
     if data.get("tableBucketLoggingStatus") is not None:
         import capo_s3tables.types.table_bucket_logging_status
 

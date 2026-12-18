@@ -32,4 +32,38 @@ def serialize_json(value: GetRevocationStatusRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRevocationStatusRequest:
     out: GetRevocationStatusRequest = {}  # type: ignore[typeddict-item]
+    if data.get("signatureTimestamp") is not None:
+        import capo_signer.types.timestamp
+
+        out["signature_timestamp"] = capo_signer.types.timestamp.deserialize_json(
+            data["signatureTimestamp"]
+        )
+    else:
+        import datetime
+
+        out["signature_timestamp"] = datetime.datetime.fromtimestamp(
+            0, tz=datetime.timezone.utc
+        )
+    if data.get("platformId") is not None:
+        out["platform_id"] = data["platformId"]
+    else:
+        out["platform_id"] = ""
+    if data.get("profileVersionArn") is not None:
+        out["profile_version_arn"] = data["profileVersionArn"]
+    else:
+        out["profile_version_arn"] = ""
+    if data.get("jobArn") is not None:
+        out["job_arn"] = data["jobArn"]
+    else:
+        out["job_arn"] = ""
+    if data.get("certificateHashes") is not None:
+        import capo_signer.types.certificate_hashes
+
+        out["certificate_hashes"] = (
+            capo_signer.types.certificate_hashes.deserialize_json(
+                data["certificateHashes"]
+            )
+        )
+    else:
+        out["certificate_hashes"] = []
     return out

@@ -21,4 +21,8 @@ def serialize_json(value: DeleteEventBridgeRuleTemplateGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteEventBridgeRuleTemplateGroupRequest:
     out: DeleteEventBridgeRuleTemplateGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     return out

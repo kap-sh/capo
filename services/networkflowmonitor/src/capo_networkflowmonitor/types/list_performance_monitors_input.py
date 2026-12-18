@@ -33,4 +33,24 @@ def serialize_json(value: ListPerformanceMonitorsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListPerformanceMonitorsInput:
     out: ListPerformanceMonitorsInput = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("monitorStatus") is not None:
+        import capo_networkflowmonitor.types.monitor_status
+
+        out["monitor_status"] = (
+            capo_networkflowmonitor.types.monitor_status.deserialize_json(
+                data["monitorStatus"]
+            )
+        )
+    if data.get("monitorType") is not None:
+        import capo_networkflowmonitor.types.performance_monitor_type
+
+        out["monitor_type"] = (
+            capo_networkflowmonitor.types.performance_monitor_type.deserialize_json(
+                data["monitorType"]
+            )
+        )
     return out

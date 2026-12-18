@@ -51,6 +51,12 @@ def serialize_json(value: UpdateFunctionEventInvokeConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateFunctionEventInvokeConfigRequest:
     out: UpdateFunctionEventInvokeConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FunctionName") is not None:
+        out["function_name"] = data["FunctionName"]
+    else:
+        out["function_name"] = ""
+    if data.get("Qualifier") is not None:
+        out["qualifier"] = data["Qualifier"]
     if data.get("MaximumRetryAttempts") is not None:
         out["maximum_retry_attempts"] = data["MaximumRetryAttempts"]
     if data.get("MaximumEventAgeInSeconds") is not None:

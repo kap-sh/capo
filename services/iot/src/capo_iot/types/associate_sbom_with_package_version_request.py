@@ -34,6 +34,14 @@ def serialize_json(value: AssociateSbomWithPackageVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateSbomWithPackageVersionRequest:
     out: AssociateSbomWithPackageVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("packageName") is not None:
+        out["package_name"] = data["packageName"]
+    else:
+        out["package_name"] = ""
+    if data.get("versionName") is not None:
+        out["version_name"] = data["versionName"]
+    else:
+        out["version_name"] = ""
     if data.get("sbom") is not None:
         import capo_iot.types.sbom
 
@@ -42,4 +50,6 @@ def deserialize_json(data: dict) -> AssociateSbomWithPackageVersionRequest:
         raise DeserializationError(
             "AssociateSbomWithPackageVersionRequest.sbom required"
         )
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

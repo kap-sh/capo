@@ -50,4 +50,40 @@ def serialize_json(value: ListPackagesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListPackagesRequest:
     out: ListPackagesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domain") is not None:
+        out["domain"] = data["domain"]
+    else:
+        out["domain"] = ""
+    if data.get("domainOwner") is not None:
+        out["domain_owner"] = data["domainOwner"]
+    if data.get("repository") is not None:
+        out["repository"] = data["repository"]
+    else:
+        out["repository"] = ""
+    if data.get("format") is not None:
+        import capo_codeartifact.types.package_format
+
+        out["format"] = capo_codeartifact.types.package_format.deserialize_json(
+            data["format"]
+        )
+    if data.get("namespace") is not None:
+        out["namespace"] = data["namespace"]
+    if data.get("packagePrefix") is not None:
+        out["package_prefix"] = data["packagePrefix"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("publish") is not None:
+        import capo_codeartifact.types.allow_publish
+
+        out["publish"] = capo_codeartifact.types.allow_publish.deserialize_json(
+            data["publish"]
+        )
+    if data.get("upstream") is not None:
+        import capo_codeartifact.types.allow_upstream
+
+        out["upstream"] = capo_codeartifact.types.allow_upstream.deserialize_json(
+            data["upstream"]
+        )
     return out

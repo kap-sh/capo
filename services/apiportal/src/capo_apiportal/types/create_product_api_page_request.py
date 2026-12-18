@@ -52,6 +52,10 @@ def serialize_json(value: CreateProductApiPageRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateProductApiPageRequest:
     out: CreateProductApiPageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("productId") is not None:
+        out["product_id"] = data["productId"]
+    else:
+        out["product_id"] = ""
     if data.get("managedApiId") is not None:
         out["managed_api_id"] = data["managedApiId"]
     else:

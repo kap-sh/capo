@@ -29,4 +29,20 @@ def serialize_json(value: DescribeSlotTypeRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeSlotTypeRequest:
     out: DescribeSlotTypeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("slotTypeId") is not None:
+        out["slot_type_id"] = data["slotTypeId"]
+    else:
+        out["slot_type_id"] = ""
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
+    if data.get("botVersion") is not None:
+        out["bot_version"] = data["botVersion"]
+    else:
+        out["bot_version"] = ""
+    if data.get("localeId") is not None:
+        out["locale_id"] = data["localeId"]
+    else:
+        out["locale_id"] = ""
     return out

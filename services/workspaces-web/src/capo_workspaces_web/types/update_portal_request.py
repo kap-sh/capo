@@ -52,6 +52,10 @@ def serialize_json(value: UpdatePortalRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdatePortalRequest:
     out: UpdatePortalRequest = {}  # type: ignore[typeddict-item]
+    if data.get("portalArn") is not None:
+        out["portal_arn"] = data["portalArn"]
+    else:
+        out["portal_arn"] = ""
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
     if data.get("authenticationType") is not None:

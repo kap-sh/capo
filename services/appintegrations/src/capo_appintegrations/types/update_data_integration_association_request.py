@@ -39,6 +39,16 @@ def serialize_json(value: UpdateDataIntegrationAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDataIntegrationAssociationRequest:
     out: UpdateDataIntegrationAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DataIntegrationIdentifier") is not None:
+        out["data_integration_identifier"] = data["DataIntegrationIdentifier"]
+    else:
+        out["data_integration_identifier"] = ""
+    if data.get("DataIntegrationAssociationIdentifier") is not None:
+        out["data_integration_association_identifier"] = data[
+            "DataIntegrationAssociationIdentifier"
+        ]
+    else:
+        out["data_integration_association_identifier"] = ""
     if data.get("ExecutionConfiguration") is not None:
         import capo_appintegrations.types.execution_configuration
 

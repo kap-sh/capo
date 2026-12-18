@@ -31,4 +31,15 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> ListHealthChecksBySourceRequest:
     out: ListHealthChecksBySourceRequest = {}  # type: ignore[typeddict-item]
+    child_health_check_source_id = el.find("HealthCheckSourceId")
+    if child_health_check_source_id is not None:
+        out["health_check_source_id"] = str(child_health_check_source_id.text or "")
+    else:
+        out["health_check_source_id"] = ""
+    child_marker = el.find("Marker")
+    if child_marker is not None:
+        out["marker"] = str(child_marker.text or "")
+    child_max_items = el.find("MaxItems")
+    if child_max_items is not None:
+        out["max_items"] = int(child_max_items.text or "")
     return out

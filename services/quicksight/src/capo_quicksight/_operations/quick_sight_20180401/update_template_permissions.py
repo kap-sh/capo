@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.update_template_permissions_response.UpdateTemplatePermissionsResponse:
     out: capo_quicksight.types.update_template_permissions_response.UpdateTemplatePermissionsResponse = capo_quicksight.types.update_template_permissions_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     out["status"] = response.status
     return out
@@ -82,7 +82,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.update_template_permissions_response.UpdateTemplatePermissionsResponse:
     out: capo_quicksight.types.update_template_permissions_response.UpdateTemplatePermissionsResponse = capo_quicksight.types.update_template_permissions_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     out["status"] = response.status
     return out

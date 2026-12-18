@@ -25,6 +25,10 @@ def serialize_json(value: CancelDomainConfigChangeRequest) -> dict:
 
 def deserialize_json(data: dict) -> CancelDomainConfigChangeRequest:
     out: CancelDomainConfigChangeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("DryRun") is not None:
         out["dry_run"] = data["DryRun"]
     return out

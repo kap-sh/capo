@@ -31,6 +31,10 @@ def serialize_json(value: PutVoiceConnectorOriginationRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutVoiceConnectorOriginationRequest:
     out: PutVoiceConnectorOriginationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("VoiceConnectorId") is not None:
+        out["voice_connector_id"] = data["VoiceConnectorId"]
+    else:
+        out["voice_connector_id"] = ""
     if data.get("Origination") is not None:
         import capo_chime_sdk_voice.types.origination
 

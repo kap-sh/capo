@@ -47,6 +47,14 @@ def serialize_json(value: UpdateHarnessEndpointRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateHarnessEndpointRequest:
     out: UpdateHarnessEndpointRequest = {}  # type: ignore[typeddict-item]
+    if data.get("harnessId") is not None:
+        out["harness_id"] = data["harnessId"]
+    else:
+        out["harness_id"] = ""
+    if data.get("endpointName") is not None:
+        out["endpoint_name"] = data["endpointName"]
+    else:
+        out["endpoint_name"] = ""
     if data.get("targetVersion") is not None:
         out["target_version"] = data["targetVersion"]
     if data.get("description") is not None:

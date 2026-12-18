@@ -43,6 +43,10 @@ def serialize_json(value: UpdateContactRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateContactRequest:
     out: UpdateContactRequest = {}  # type: ignore[typeddict-item]
+    if data.get("contactId") is not None:
+        out["contact_id"] = data["contactId"]
+    else:
+        out["contact_id"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("trackingOverrides") is not None:

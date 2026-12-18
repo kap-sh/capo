@@ -31,6 +31,14 @@ def serialize_json(value: UpdateDomainAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDomainAssociationRequest:
     out: UpdateDomainAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AppName") is not None:
+        out["app_name"] = data["AppName"]
+    else:
+        out["app_name"] = ""
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("Routing") is not None:
         import capo_amplifygen3.types.routing
 

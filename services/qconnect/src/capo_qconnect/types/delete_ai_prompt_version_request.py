@@ -27,4 +27,16 @@ def serialize_json(value: DeleteAIPromptVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteAIPromptVersionRequest:
     out: DeleteAIPromptVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
+    if data.get("aiPromptId") is not None:
+        out["ai_prompt_id"] = data["aiPromptId"]
+    else:
+        out["ai_prompt_id"] = ""
+    if data.get("versionNumber") is not None:
+        out["version_number"] = data["versionNumber"]
+    else:
+        out["version_number"] = 0
     return out

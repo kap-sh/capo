@@ -73,6 +73,10 @@ def deserialize_json(data: dict) -> CreateGroupVersionRequest:
         out["device_definition_version_arn"] = data["DeviceDefinitionVersionArn"]
     if data.get("FunctionDefinitionVersionArn") is not None:
         out["function_definition_version_arn"] = data["FunctionDefinitionVersionArn"]
+    if data.get("GroupId") is not None:
+        out["group_id"] = data["GroupId"]
+    else:
+        out["group_id"] = ""
     if data.get("LoggerDefinitionVersionArn") is not None:
         out["logger_definition_version_arn"] = data["LoggerDefinitionVersionArn"]
     if data.get("ResourceDefinitionVersionArn") is not None:

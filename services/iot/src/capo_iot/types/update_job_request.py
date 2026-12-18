@@ -84,6 +84,10 @@ def serialize_json(value: UpdateJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateJobRequest:
     out: UpdateJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("jobId") is not None:
+        out["job_id"] = data["jobId"]
+    else:
+        out["job_id"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("presignedUrlConfig") is not None:
@@ -114,6 +118,8 @@ def deserialize_json(data: dict) -> UpdateJobRequest:
         out["timeout_config"] = capo_iot.types.timeout_config.deserialize_json(
             data["timeoutConfig"]
         )
+    if data.get("namespaceId") is not None:
+        out["namespace_id"] = data["namespaceId"]
     if data.get("jobExecutionsRetryConfig") is not None:
         import capo_iot.types.job_executions_retry_config
 

@@ -31,6 +31,16 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> UpdateTrafficPolicyCommentRequest:
     out: UpdateTrafficPolicyCommentRequest = {}  # type: ignore[typeddict-item]
+    child_id = el.find("Id")
+    if child_id is not None:
+        out["id"] = str(child_id.text or "")
+    else:
+        out["id"] = ""
+    child_version = el.find("Version")
+    if child_version is not None:
+        out["version"] = int(child_version.text or "")
+    else:
+        out["version"] = 0
     child_comment = el.find("Comment")
     if child_comment is not None:
         out["comment"] = str(child_comment.text or "")

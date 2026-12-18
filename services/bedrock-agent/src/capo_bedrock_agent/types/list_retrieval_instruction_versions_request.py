@@ -31,4 +31,12 @@ def serialize_json(value: ListRetrievalInstructionVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRetrievalInstructionVersionsRequest:
     out: ListRetrievalInstructionVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("retrievalInstructionId") is not None:
+        out["retrieval_instruction_id"] = data["retrievalInstructionId"]
+    else:
+        out["retrieval_instruction_id"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

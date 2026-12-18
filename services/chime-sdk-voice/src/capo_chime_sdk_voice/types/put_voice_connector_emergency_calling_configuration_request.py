@@ -37,6 +37,10 @@ def deserialize_json(
     data: dict,
 ) -> PutVoiceConnectorEmergencyCallingConfigurationRequest:
     out: PutVoiceConnectorEmergencyCallingConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("VoiceConnectorId") is not None:
+        out["voice_connector_id"] = data["VoiceConnectorId"]
+    else:
+        out["voice_connector_id"] = ""
     if data.get("EmergencyCallingConfiguration") is not None:
         import capo_chime_sdk_voice.types.emergency_calling_configuration
 

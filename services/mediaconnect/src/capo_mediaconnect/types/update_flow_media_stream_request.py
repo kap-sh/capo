@@ -73,6 +73,14 @@ def deserialize_json(data: dict) -> UpdateFlowMediaStreamRequest:
         out["clock_rate"] = data["clockRate"]
     if data.get("description") is not None:
         out["description"] = data["description"]
+    if data.get("FlowArn") is not None:
+        out["flow_arn"] = data["FlowArn"]
+    else:
+        out["flow_arn"] = ""
+    if data.get("MediaStreamName") is not None:
+        out["media_stream_name"] = data["MediaStreamName"]
+    else:
+        out["media_stream_name"] = ""
     if data.get("mediaStreamType") is not None:
         import capo_mediaconnect.types.media_stream_type
 

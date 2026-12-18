@@ -47,6 +47,14 @@ def serialize_json(value: CreateApplicationVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateApplicationVersionRequest:
     out: CreateApplicationVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("SemanticVersion") is not None:
+        out["semantic_version"] = data["SemanticVersion"]
+    else:
+        out["semantic_version"] = ""
     if data.get("sourceCodeArchiveUrl") is not None:
         out["source_code_archive_url"] = data["sourceCodeArchiveUrl"]
     if data.get("sourceCodeUrl") is not None:

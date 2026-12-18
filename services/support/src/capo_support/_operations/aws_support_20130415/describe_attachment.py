@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_support.types.describe_attachment_response.DescribeAttachmentResponse:
     out: capo_support.types.describe_attachment_response.DescribeAttachmentResponse = (
         capo_support.types.describe_attachment_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_support.types.describe_attachment_response.DescribeAttachmentResponse:
     out: capo_support.types.describe_attachment_response.DescribeAttachmentResponse = (
         capo_support.types.describe_attachment_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

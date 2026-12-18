@@ -33,6 +33,13 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> UpdateAccessGrantsLocationRequest:
     out: UpdateAccessGrantsLocationRequest = {}  # type: ignore[typeddict-item]
+    child_access_grants_location_id = el.find("AccessGrantsLocationId")
+    if child_access_grants_location_id is not None:
+        out["access_grants_location_id"] = str(
+            child_access_grants_location_id.text or ""
+        )
+    else:
+        out["access_grants_location_id"] = ""
     child_iam_role_arn = el.find("IAMRoleArn")
     if child_iam_role_arn is not None:
         out["iam_role_arn"] = str(child_iam_role_arn.text or "")

@@ -25,4 +25,12 @@ def serialize_json(value: GetImportJobsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetImportJobsRequest:
     out: GetImportJobsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("PageSize") is not None:
+        out["page_size"] = data["PageSize"]
+    if data.get("Token") is not None:
+        out["token"] = data["Token"]
     return out

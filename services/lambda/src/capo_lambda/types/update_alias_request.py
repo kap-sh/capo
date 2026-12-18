@@ -54,6 +54,14 @@ def serialize_json(value: UpdateAliasRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAliasRequest:
     out: UpdateAliasRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FunctionName") is not None:
+        out["function_name"] = data["FunctionName"]
+    else:
+        out["function_name"] = ""
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     if data.get("FunctionVersion") is not None:
         out["function_version"] = data["FunctionVersion"]
     if data.get("Description") is not None:

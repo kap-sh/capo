@@ -51,6 +51,10 @@ def serialize_json(value: ListIntentPathsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListIntentPathsRequest:
     out: ListIntentPathsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
     if data.get("startDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 

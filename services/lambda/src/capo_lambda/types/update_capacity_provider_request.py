@@ -57,6 +57,10 @@ def serialize_json(value: UpdateCapacityProviderRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCapacityProviderRequest:
     out: UpdateCapacityProviderRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CapacityProviderName") is not None:
+        out["capacity_provider_name"] = data["CapacityProviderName"]
+    else:
+        out["capacity_provider_name"] = ""
     if data.get("CapacityProviderScalingConfig") is not None:
         import capo_lambda.types.capacity_provider_scaling_config
 

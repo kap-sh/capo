@@ -21,4 +21,8 @@ def serialize_json(value: GetTrafficDistributionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetTrafficDistributionRequest:
     out: GetTrafficDistributionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     return out

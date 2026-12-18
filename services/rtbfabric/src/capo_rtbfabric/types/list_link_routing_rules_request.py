@@ -28,4 +28,16 @@ def serialize_json(value: ListLinkRoutingRulesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListLinkRoutingRulesRequest:
     out: ListLinkRoutingRulesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("gatewayId") is not None:
+        out["gateway_id"] = data["gatewayId"]
+    else:
+        out["gateway_id"] = ""
+    if data.get("linkId") is not None:
+        out["link_id"] = data["linkId"]
+    else:
+        out["link_id"] = ""
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

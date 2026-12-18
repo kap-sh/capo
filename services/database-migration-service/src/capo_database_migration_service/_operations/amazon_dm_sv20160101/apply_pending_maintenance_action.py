@@ -44,7 +44,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_database_migration_service.types.apply_pending_maintenance_action_response.ApplyPendingMaintenanceActionResponse:
     out: capo_database_migration_service.types.apply_pending_maintenance_action_response.ApplyPendingMaintenanceActionResponse = capo_database_migration_service.types.apply_pending_maintenance_action_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -53,7 +53,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_database_migration_service.types.apply_pending_maintenance_action_response.ApplyPendingMaintenanceActionResponse:
     out: capo_database_migration_service.types.apply_pending_maintenance_action_response.ApplyPendingMaintenanceActionResponse = capo_database_migration_service.types.apply_pending_maintenance_action_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

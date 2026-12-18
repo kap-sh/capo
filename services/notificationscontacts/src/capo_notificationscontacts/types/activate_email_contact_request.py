@@ -24,6 +24,14 @@ def serialize_json(value: ActivateEmailContactRequest) -> dict:
 
 def deserialize_json(data: dict) -> ActivateEmailContactRequest:
     out: ActivateEmailContactRequest = {}  # type: ignore[typeddict-item]
+    if data.get("arn") is not None:
+        out["arn"] = data["arn"]
+    else:
+        out["arn"] = ""
+    if data.get("code") is not None:
+        out["code"] = data["code"]
+    else:
+        out["code"] = ""
     return out
 
 

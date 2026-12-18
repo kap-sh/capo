@@ -142,6 +142,8 @@ def deserialize_json(data: dict) -> SuggestRequest:
         out["travel_mode"] = capo_geo_places.types.suggest_travel_mode.deserialize_json(
             data["TravelMode"]
         )
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     return out
 
 

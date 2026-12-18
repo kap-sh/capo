@@ -122,7 +122,7 @@ def handle_response(
 ) -> capo_cloudcontrol.types.list_resources_output.ListResourcesOutput:
     out: capo_cloudcontrol.types.list_resources_output.ListResourcesOutput = (
         capo_cloudcontrol.types.list_resources_output.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -133,7 +133,7 @@ async def async_handle_response(
 ) -> capo_cloudcontrol.types.list_resources_output.ListResourcesOutput:
     out: capo_cloudcontrol.types.list_resources_output.ListResourcesOutput = (
         capo_cloudcontrol.types.list_resources_output.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

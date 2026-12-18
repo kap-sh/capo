@@ -21,4 +21,8 @@ def serialize_json(value: GetDomainInput) -> dict:
 
 def deserialize_json(data: dict) -> GetDomainInput:
     out: GetDomainInput = {}  # type: ignore[typeddict-item]
+    if data.get("identifier") is not None:
+        out["identifier"] = data["identifier"]
+    else:
+        out["identifier"] = ""
     return out

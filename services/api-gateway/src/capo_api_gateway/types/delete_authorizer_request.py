@@ -23,4 +23,12 @@ def serialize_json(value: DeleteAuthorizerRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteAuthorizerRequest:
     out: DeleteAuthorizerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("restApiId") is not None:
+        out["rest_api_id"] = data["restApiId"]
+    else:
+        out["rest_api_id"] = ""
+    if data.get("authorizerId") is not None:
+        out["authorizer_id"] = data["authorizerId"]
+    else:
+        out["authorizer_id"] = ""
     return out

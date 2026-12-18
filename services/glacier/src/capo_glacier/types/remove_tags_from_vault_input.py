@@ -32,6 +32,14 @@ def serialize_json(value: RemoveTagsFromVaultInput) -> dict:
 
 def deserialize_json(data: dict) -> RemoveTagsFromVaultInput:
     out: RemoveTagsFromVaultInput = {}  # type: ignore[typeddict-item]
+    if data.get("accountId") is not None:
+        out["account_id"] = data["accountId"]
+    else:
+        out["account_id"] = ""
+    if data.get("vaultName") is not None:
+        out["vault_name"] = data["vaultName"]
+    else:
+        out["vault_name"] = ""
     if data.get("TagKeys") is not None:
         import capo_glacier.types.tag_key_list
 

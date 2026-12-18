@@ -26,6 +26,14 @@ def serialize_json(value: GetBrandProfileAttributeInput) -> dict:
 
 def deserialize_json(data: dict) -> GetBrandProfileAttributeInput:
     out: GetBrandProfileAttributeInput = {}  # type: ignore[typeddict-item]
+    if data.get("brandProfileId") is not None:
+        out["brand_profile_id"] = data["brandProfileId"]
+    else:
+        out["brand_profile_id"] = ""
+    if data.get("attributeName") is not None:
+        out["attribute_name"] = data["attributeName"]
+    else:
+        out["attribute_name"] = ""
     return out
 
 

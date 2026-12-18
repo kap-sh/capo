@@ -21,4 +21,8 @@ def serialize_json(value: DescribeDetectorModelAnalysisRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeDetectorModelAnalysisRequest:
     out: DescribeDetectorModelAnalysisRequest = {}  # type: ignore[typeddict-item]
+    if data.get("analysisId") is not None:
+        out["analysis_id"] = data["analysisId"]
+    else:
+        out["analysis_id"] = ""
     return out

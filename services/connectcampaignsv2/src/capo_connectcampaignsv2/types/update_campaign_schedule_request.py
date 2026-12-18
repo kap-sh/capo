@@ -29,6 +29,10 @@ def serialize_json(value: UpdateCampaignScheduleRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCampaignScheduleRequest:
     out: UpdateCampaignScheduleRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("schedule") is not None:
         import capo_connectcampaignsv2.types.schedule
 

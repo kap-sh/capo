@@ -63,7 +63,7 @@ def handle_response(
     capo_route53resolver.types.delete_firewall_rule_response.DeleteFirewallRuleResponse
 ):
     out: capo_route53resolver.types.delete_firewall_rule_response.DeleteFirewallRuleResponse = capo_route53resolver.types.delete_firewall_rule_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     capo_route53resolver.types.delete_firewall_rule_response.DeleteFirewallRuleResponse
 ):
     out: capo_route53resolver.types.delete_firewall_rule_response.DeleteFirewallRuleResponse = capo_route53resolver.types.delete_firewall_rule_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

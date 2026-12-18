@@ -28,4 +28,14 @@ def serialize_json(value: GetBasePathMappingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetBasePathMappingsRequest:
     out: GetBasePathMappingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("domainName") is not None:
+        out["domain_name"] = data["domainName"]
+    else:
+        out["domain_name"] = ""
+    if data.get("domainNameId") is not None:
+        out["domain_name_id"] = data["domainNameId"]
+    if data.get("position") is not None:
+        out["position"] = data["position"]
+    if data.get("limit") is not None:
+        out["limit"] = data["limit"]
     return out

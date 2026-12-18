@@ -50,6 +50,11 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> UpdateConnectionGroupRequest:
     out: UpdateConnectionGroupRequest = {}  # type: ignore[typeddict-item]
+    child_id = el.find("Id")
+    if child_id is not None:
+        out["id"] = str(child_id.text or "")
+    else:
+        out["id"] = ""
     child_ipv6_enabled = el.find("Ipv6Enabled")
     if child_ipv6_enabled is not None:
         out["ipv6_enabled"] = (child_ipv6_enabled.text or "").lower() == "true"

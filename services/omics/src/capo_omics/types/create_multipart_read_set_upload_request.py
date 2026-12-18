@@ -64,6 +64,10 @@ def serialize_json(value: CreateMultipartReadSetUploadRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateMultipartReadSetUploadRequest:
     out: CreateMultipartReadSetUploadRequest = {}  # type: ignore[typeddict-item]
+    if data.get("sequenceStoreId") is not None:
+        out["sequence_store_id"] = data["sequenceStoreId"]
+    else:
+        out["sequence_store_id"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     if data.get("sourceFileType") is not None:

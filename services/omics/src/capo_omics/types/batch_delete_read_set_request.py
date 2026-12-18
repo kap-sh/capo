@@ -33,4 +33,8 @@ def deserialize_json(data: dict) -> BatchDeleteReadSetRequest:
         out["ids"] = capo_omics.types.read_set_id_list.deserialize_json(data["ids"])
     else:
         out["ids"] = []
+    if data.get("sequenceStoreId") is not None:
+        out["sequence_store_id"] = data["sequenceStoreId"]
+    else:
+        out["sequence_store_id"] = ""
     return out

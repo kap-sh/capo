@@ -114,6 +114,10 @@ def deserialize_json(data: dict) -> CreateBotAliasRequest:
                 data["sentimentAnalysisSettings"]
             )
         )
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
     if data.get("tags") is not None:
         import capo_lex_models_v2.types.tag_map
 

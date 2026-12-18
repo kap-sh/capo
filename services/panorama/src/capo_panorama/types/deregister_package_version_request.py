@@ -38,4 +38,20 @@ def serialize_json(value: DeregisterPackageVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeregisterPackageVersionRequest:
     out: DeregisterPackageVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("OwnerAccount") is not None:
+        out["owner_account"] = data["OwnerAccount"]
+    if data.get("PackageId") is not None:
+        out["package_id"] = data["PackageId"]
+    else:
+        out["package_id"] = ""
+    if data.get("PackageVersion") is not None:
+        out["package_version"] = data["PackageVersion"]
+    else:
+        out["package_version"] = ""
+    if data.get("PatchVersion") is not None:
+        out["patch_version"] = data["PatchVersion"]
+    else:
+        out["patch_version"] = ""
+    if data.get("UpdatedLatestPatchVersion") is not None:
+        out["updated_latest_patch_version"] = data["UpdatedLatestPatchVersion"]
     return out

@@ -32,6 +32,11 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> CreateResourceRecordSetProtectionsRequest:
     out: CreateResourceRecordSetProtectionsRequest = {}  # type: ignore[typeddict-item]
+    child_hosted_zone_id = el.find("HostedZoneId")
+    if child_hosted_zone_id is not None:
+        out["hosted_zone_id"] = str(child_hosted_zone_id.text or "")
+    else:
+        out["hosted_zone_id"] = ""
     child_protections = el.find("Protections")
     if child_protections is not None:
         import capo_route_53.types.resource_record_set_protection_config_batch

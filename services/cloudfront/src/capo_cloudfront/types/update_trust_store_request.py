@@ -41,6 +41,11 @@ def serialize_xml(value: UpdateTrustStoreRequest, parent: Element, tag: str) -> 
 
 def deserialize_xml(el: Element) -> UpdateTrustStoreRequest:
     out: UpdateTrustStoreRequest = {}  # type: ignore[typeddict-item]
+    child_id = el.find("Id")
+    if child_id is not None:
+        out["id"] = str(child_id.text or "")
+    else:
+        out["id"] = ""
     child_ca_certificates_bundle_source = el.find("CaCertificatesBundleSource")
     if child_ca_certificates_bundle_source is not None:
         import capo_cloudfront.types.ca_certificates_bundle_source

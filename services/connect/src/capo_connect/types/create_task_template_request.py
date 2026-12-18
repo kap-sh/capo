@@ -100,6 +100,10 @@ def serialize_json(value: CreateTaskTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateTaskTemplateRequest:
     out: CreateTaskTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

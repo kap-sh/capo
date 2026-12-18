@@ -73,7 +73,7 @@ def handle_response(
 ) -> capo_supplychain.types.delete_instance_response.DeleteInstanceResponse:
     out: capo_supplychain.types.delete_instance_response.DeleteInstanceResponse = (
         capo_supplychain.types.delete_instance_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_supplychain.types.delete_instance_response.DeleteInstanceResponse:
     out: capo_supplychain.types.delete_instance_response.DeleteInstanceResponse = (
         capo_supplychain.types.delete_instance_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

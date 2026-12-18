@@ -25,4 +25,14 @@ def serialize_json(value: GetLoggerDefinitionVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetLoggerDefinitionVersionRequest:
     out: GetLoggerDefinitionVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("LoggerDefinitionId") is not None:
+        out["logger_definition_id"] = data["LoggerDefinitionId"]
+    else:
+        out["logger_definition_id"] = ""
+    if data.get("LoggerDefinitionVersionId") is not None:
+        out["logger_definition_version_id"] = data["LoggerDefinitionVersionId"]
+    else:
+        out["logger_definition_version_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

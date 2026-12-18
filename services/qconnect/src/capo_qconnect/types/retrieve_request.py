@@ -41,6 +41,10 @@ def serialize_json(value: RetrieveRequest) -> dict:
 
 def deserialize_json(data: dict) -> RetrieveRequest:
     out: RetrieveRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assistantId") is not None:
+        out["assistant_id"] = data["assistantId"]
+    else:
+        out["assistant_id"] = ""
     if data.get("retrievalConfiguration") is not None:
         import capo_qconnect.types.retrieval_configuration
 

@@ -24,4 +24,12 @@ def serialize_json(value: GetSubscriptionInput) -> dict:
 
 def deserialize_json(data: dict) -> GetSubscriptionInput:
     out: GetSubscriptionInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainId") is not None:
+        out["domain_id"] = data["domainId"]
+    else:
+        out["domain_id"] = ""
+    if data.get("subscriptionId") is not None:
+        out["subscription_id"] = data["subscriptionId"]
+    else:
+        out["subscription_id"] = ""
     return out

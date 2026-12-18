@@ -33,4 +33,14 @@ def serialize_json(value: DescribeMountTargetsRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeMountTargetsRequest:
     out: DescribeMountTargetsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxItems") is not None:
+        out["max_items"] = data["MaxItems"]
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("FileSystemId") is not None:
+        out["file_system_id"] = data["FileSystemId"]
+    if data.get("MountTargetId") is not None:
+        out["mount_target_id"] = data["MountTargetId"]
+    if data.get("AccessPointId") is not None:
+        out["access_point_id"] = data["AccessPointId"]
     return out

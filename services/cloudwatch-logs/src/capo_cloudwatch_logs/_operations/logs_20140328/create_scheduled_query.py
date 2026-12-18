@@ -75,7 +75,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch_logs.types.create_scheduled_query_response.CreateScheduledQueryResponse:
     out: capo_cloudwatch_logs.types.create_scheduled_query_response.CreateScheduledQueryResponse = capo_cloudwatch_logs.types.create_scheduled_query_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -84,7 +84,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch_logs.types.create_scheduled_query_response.CreateScheduledQueryResponse:
     out: capo_cloudwatch_logs.types.create_scheduled_query_response.CreateScheduledQueryResponse = capo_cloudwatch_logs.types.create_scheduled_query_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_workspaces_thin_client.types.get_device_response.GetDeviceResponse:
     out: capo_workspaces_thin_client.types.get_device_response.GetDeviceResponse = (
         capo_workspaces_thin_client.types.get_device_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_workspaces_thin_client.types.get_device_response.GetDeviceResponse:
     out: capo_workspaces_thin_client.types.get_device_response.GetDeviceResponse = (
         capo_workspaces_thin_client.types.get_device_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

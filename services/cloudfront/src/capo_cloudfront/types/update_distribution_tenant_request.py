@@ -86,6 +86,11 @@ def serialize_xml(
 
 def deserialize_xml(el: Element) -> UpdateDistributionTenantRequest:
     out: UpdateDistributionTenantRequest = {}  # type: ignore[typeddict-item]
+    child_id = el.find("Id")
+    if child_id is not None:
+        out["id"] = str(child_id.text or "")
+    else:
+        out["id"] = ""
     child_distribution_id = el.find("DistributionId")
     if child_distribution_id is not None:
         out["distribution_id"] = str(child_distribution_id.text or "")

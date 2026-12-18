@@ -77,7 +77,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_lightsail.types.get_instance_access_details_result.GetInstanceAccessDetailsResult:
     out: capo_lightsail.types.get_instance_access_details_result.GetInstanceAccessDetailsResult = capo_lightsail.types.get_instance_access_details_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -86,7 +86,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_lightsail.types.get_instance_access_details_result.GetInstanceAccessDetailsResult:
     out: capo_lightsail.types.get_instance_access_details_result.GetInstanceAccessDetailsResult = capo_lightsail.types.get_instance_access_details_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

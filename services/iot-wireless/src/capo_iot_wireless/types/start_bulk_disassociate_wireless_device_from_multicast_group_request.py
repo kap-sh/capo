@@ -36,6 +36,10 @@ def deserialize_json(
     data: dict,
 ) -> StartBulkDisassociateWirelessDeviceFromMulticastGroupRequest:
     out: StartBulkDisassociateWirelessDeviceFromMulticastGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     if data.get("QueryString") is not None:
         out["query_string"] = data["QueryString"]
     if data.get("Tags") is not None:

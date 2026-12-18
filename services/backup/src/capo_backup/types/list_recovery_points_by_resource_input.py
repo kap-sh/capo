@@ -30,4 +30,14 @@ def serialize_json(value: ListRecoveryPointsByResourceInput) -> dict:
 
 def deserialize_json(data: dict) -> ListRecoveryPointsByResourceInput:
     out: ListRecoveryPointsByResourceInput = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceArn") is not None:
+        out["resource_arn"] = data["ResourceArn"]
+    else:
+        out["resource_arn"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("ManagedByAWSBackupOnly") is not None:
+        out["managed_by_aws_backup_only"] = data["ManagedByAWSBackupOnly"]
     return out

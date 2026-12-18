@@ -25,4 +25,12 @@ def serialize_json(value: GetOutpostInstanceTypesInput) -> dict:
 
 def deserialize_json(data: dict) -> GetOutpostInstanceTypesInput:
     out: GetOutpostInstanceTypesInput = {}  # type: ignore[typeddict-item]
+    if data.get("OutpostId") is not None:
+        out["outpost_id"] = data["OutpostId"]
+    else:
+        out["outpost_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

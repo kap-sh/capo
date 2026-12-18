@@ -25,4 +25,10 @@ def serialize_json(value: DeregisterGatewayInstanceRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeregisterGatewayInstanceRequest:
     out: DeregisterGatewayInstanceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Force") is not None:
+        out["force"] = data["Force"]
+    if data.get("GatewayInstanceArn") is not None:
+        out["gateway_instance_arn"] = data["GatewayInstanceArn"]
+    else:
+        out["gateway_instance_arn"] = ""
     return out

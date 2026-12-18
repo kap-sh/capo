@@ -24,4 +24,12 @@ def serialize_json(value: DescribeLimitsProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeLimitsProfileRequest:
     out: DescribeLimitsProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("profileId") is not None:
+        out["profile_id"] = data["profileId"]
+    else:
+        out["profile_id"] = ""
+    if data.get("accountId") is not None:
+        out["account_id"] = data["accountId"]
+    else:
+        out["account_id"] = ""
     return out

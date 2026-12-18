@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_apigatewayv2.types.get_portal_product_sharing_policy_response.GetPortalProductSharingPolicyResponse:
     out: capo_apigatewayv2.types.get_portal_product_sharing_policy_response.GetPortalProductSharingPolicyResponse = capo_apigatewayv2.types.get_portal_product_sharing_policy_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_apigatewayv2.types.get_portal_product_sharing_policy_response.GetPortalProductSharingPolicyResponse:
     out: capo_apigatewayv2.types.get_portal_product_sharing_policy_response.GetPortalProductSharingPolicyResponse = capo_apigatewayv2.types.get_portal_product_sharing_policy_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

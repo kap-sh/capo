@@ -24,6 +24,10 @@ def serialize_json(value: PutChannelPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutChannelPolicyRequest:
     out: PutChannelPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ChannelName") is not None:
+        out["channel_name"] = data["ChannelName"]
+    else:
+        out["channel_name"] = ""
     if data.get("Policy") is not None:
         out["policy"] = data["Policy"]
     else:

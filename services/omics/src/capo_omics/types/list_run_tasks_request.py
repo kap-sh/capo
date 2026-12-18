@@ -29,4 +29,14 @@ def serialize_json(value: ListRunTasksRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRunTasksRequest:
     out: ListRunTasksRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
+    if data.get("status") is not None:
+        out["status"] = data["status"]
+    if data.get("startingToken") is not None:
+        out["starting_token"] = data["startingToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

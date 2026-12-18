@@ -30,6 +30,10 @@ def serialize_json(value: PostLineageEventInput) -> dict:
 
 def deserialize_json(data: dict) -> PostLineageEventInput:
     out: PostLineageEventInput = {}  # type: ignore[typeddict-item]
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("event") is not None:
         import capo_datazone.types.lineage_event
 

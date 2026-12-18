@@ -26,4 +26,14 @@ def serialize_json(value: ListManagedNotificationChannelAssociationsRequest) -> 
 
 def deserialize_json(data: dict) -> ListManagedNotificationChannelAssociationsRequest:
     out: ListManagedNotificationChannelAssociationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("managedNotificationConfigurationArn") is not None:
+        out["managed_notification_configuration_arn"] = data[
+            "managedNotificationConfigurationArn"
+        ]
+    else:
+        out["managed_notification_configuration_arn"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out

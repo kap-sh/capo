@@ -21,4 +21,8 @@ def serialize_json(value: GetLinkedWhatsAppBusinessAccountPhoneNumberInput) -> d
 
 def deserialize_json(data: dict) -> GetLinkedWhatsAppBusinessAccountPhoneNumberInput:
     out: GetLinkedWhatsAppBusinessAccountPhoneNumberInput = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     return out

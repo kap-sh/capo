@@ -91,7 +91,7 @@ def handle_response(
 ) -> capo_bedrock_agent_runtime.types.retrieve_response.RetrieveResponse:
     out: capo_bedrock_agent_runtime.types.retrieve_response.RetrieveResponse = (
         capo_bedrock_agent_runtime.types.retrieve_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -102,7 +102,7 @@ async def async_handle_response(
 ) -> capo_bedrock_agent_runtime.types.retrieve_response.RetrieveResponse:
     out: capo_bedrock_agent_runtime.types.retrieve_response.RetrieveResponse = (
         capo_bedrock_agent_runtime.types.retrieve_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

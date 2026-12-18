@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_savingsplans.types.describe_savings_plans_offerings_response.DescribeSavingsPlansOfferingsResponse:
     out: capo_savingsplans.types.describe_savings_plans_offerings_response.DescribeSavingsPlansOfferingsResponse = capo_savingsplans.types.describe_savings_plans_offerings_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_savingsplans.types.describe_savings_plans_offerings_response.DescribeSavingsPlansOfferingsResponse:
     out: capo_savingsplans.types.describe_savings_plans_offerings_response.DescribeSavingsPlansOfferingsResponse = capo_savingsplans.types.describe_savings_plans_offerings_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

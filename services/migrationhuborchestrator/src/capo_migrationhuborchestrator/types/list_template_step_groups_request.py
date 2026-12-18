@@ -27,4 +27,14 @@ def serialize_json(value: ListTemplateStepGroupsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTemplateStepGroupsRequest:
     out: ListTemplateStepGroupsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    else:
+        out["max_results"] = 0
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("templateId") is not None:
+        out["template_id"] = data["templateId"]
+    else:
+        out["template_id"] = ""
     return out

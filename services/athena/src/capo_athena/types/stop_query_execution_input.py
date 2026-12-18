@@ -21,4 +21,8 @@ def serialize_json(value: StopQueryExecutionInput) -> dict:
 
 def deserialize_json(data: dict) -> StopQueryExecutionInput:
     out: StopQueryExecutionInput = {}  # type: ignore[typeddict-item]
+    if data.get("QueryExecutionId") is not None:
+        out["query_execution_id"] = data["QueryExecutionId"]
+    else:
+        out["query_execution_id"] = ""
     return out

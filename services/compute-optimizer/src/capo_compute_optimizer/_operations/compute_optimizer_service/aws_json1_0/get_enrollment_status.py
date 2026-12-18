@@ -70,7 +70,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_compute_optimizer.types.get_enrollment_status_response.GetEnrollmentStatusResponse:
     out: capo_compute_optimizer.types.get_enrollment_status_response.GetEnrollmentStatusResponse = capo_compute_optimizer.types.get_enrollment_status_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -79,7 +79,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_compute_optimizer.types.get_enrollment_status_response.GetEnrollmentStatusResponse:
     out: capo_compute_optimizer.types.get_enrollment_status_response.GetEnrollmentStatusResponse = capo_compute_optimizer.types.get_enrollment_status_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

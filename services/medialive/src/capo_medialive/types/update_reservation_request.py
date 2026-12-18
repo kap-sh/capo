@@ -46,4 +46,8 @@ def deserialize_json(data: dict) -> UpdateReservationRequest:
                 data["renewalSettings"]
             )
         )
+    if data.get("ReservationId") is not None:
+        out["reservation_id"] = data["ReservationId"]
+    else:
+        out["reservation_id"] = ""
     return out

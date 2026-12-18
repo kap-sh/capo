@@ -27,4 +27,16 @@ def serialize_json(value: GetRouteResponsesRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRouteResponsesRequest:
     out: GetRouteResponsesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApiId") is not None:
+        out["api_id"] = data["ApiId"]
+    else:
+        out["api_id"] = ""
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("RouteId") is not None:
+        out["route_id"] = data["RouteId"]
+    else:
+        out["route_id"] = ""
     return out

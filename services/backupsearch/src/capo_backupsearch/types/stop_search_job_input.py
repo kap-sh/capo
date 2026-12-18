@@ -21,4 +21,8 @@ def serialize_json(value: StopSearchJobInput) -> dict:
 
 def deserialize_json(data: dict) -> StopSearchJobInput:
     out: StopSearchJobInput = {}  # type: ignore[typeddict-item]
+    if data.get("SearchJobIdentifier") is not None:
+        out["search_job_identifier"] = data["SearchJobIdentifier"]
+    else:
+        out["search_job_identifier"] = ""
     return out

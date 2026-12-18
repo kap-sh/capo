@@ -41,7 +41,7 @@ def handle_response(
 ) -> capo_support_app.types.get_account_alias_result.GetAccountAliasResult:
     out: capo_support_app.types.get_account_alias_result.GetAccountAliasResult = (
         capo_support_app.types.get_account_alias_result.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -52,7 +52,7 @@ async def async_handle_response(
 ) -> capo_support_app.types.get_account_alias_result.GetAccountAliasResult:
     out: capo_support_app.types.get_account_alias_result.GetAccountAliasResult = (
         capo_support_app.types.get_account_alias_result.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -25,4 +25,12 @@ def serialize_json(value: ListSubscriptionDefinitionVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSubscriptionDefinitionVersionsRequest:
     out: ListSubscriptionDefinitionVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("SubscriptionDefinitionId") is not None:
+        out["subscription_definition_id"] = data["SubscriptionDefinitionId"]
+    else:
+        out["subscription_definition_id"] = ""
     return out

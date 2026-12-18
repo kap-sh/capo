@@ -74,7 +74,7 @@ def handle_response(
 ) -> capo_omics.types.put_s3_access_policy_response.PutS3AccessPolicyResponse:
     out: capo_omics.types.put_s3_access_policy_response.PutS3AccessPolicyResponse = (
         capo_omics.types.put_s3_access_policy_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -85,7 +85,7 @@ async def async_handle_response(
 ) -> capo_omics.types.put_s3_access_policy_response.PutS3AccessPolicyResponse:
     out: capo_omics.types.put_s3_access_policy_response.PutS3AccessPolicyResponse = (
         capo_omics.types.put_s3_access_policy_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

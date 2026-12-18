@@ -49,6 +49,10 @@ def serialize_json(value: ListDatasetExamplesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDatasetExamplesRequest:
     out: ListDatasetExamplesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("datasetId") is not None:
+        out["dataset_id"] = data["datasetId"]
+    else:
+        out["dataset_id"] = ""
     if data.get("datasetVersion") is not None:
         out["dataset_version"] = data["datasetVersion"]
     if data.get("filter") is not None:

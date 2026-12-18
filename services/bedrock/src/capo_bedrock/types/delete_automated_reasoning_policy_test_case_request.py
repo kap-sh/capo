@@ -29,4 +29,24 @@ def serialize_json(value: DeleteAutomatedReasoningPolicyTestCaseRequest) -> dict
 
 def deserialize_json(data: dict) -> DeleteAutomatedReasoningPolicyTestCaseRequest:
     out: DeleteAutomatedReasoningPolicyTestCaseRequest = {}  # type: ignore[typeddict-item]
+    if data.get("policyArn") is not None:
+        out["policy_arn"] = data["policyArn"]
+    else:
+        out["policy_arn"] = ""
+    if data.get("testCaseId") is not None:
+        out["test_case_id"] = data["testCaseId"]
+    else:
+        out["test_case_id"] = ""
+    if data.get("lastUpdatedAt") is not None:
+        import capo_bedrock.types.timestamp
+
+        out["last_updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+            data["lastUpdatedAt"]
+        )
+    else:
+        import datetime
+
+        out["last_updated_at"] = datetime.datetime.fromtimestamp(
+            0, tz=datetime.timezone.utc
+        )
     return out

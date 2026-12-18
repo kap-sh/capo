@@ -48,7 +48,7 @@ def handle_response(
 ) -> capo_xray.types.update_sampling_rule_result.UpdateSamplingRuleResult:
     out: capo_xray.types.update_sampling_rule_result.UpdateSamplingRuleResult = (
         capo_xray.types.update_sampling_rule_result.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -59,7 +59,7 @@ async def async_handle_response(
 ) -> capo_xray.types.update_sampling_rule_result.UpdateSamplingRuleResult:
     out: capo_xray.types.update_sampling_rule_result.UpdateSamplingRuleResult = (
         capo_xray.types.update_sampling_rule_result.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -85,6 +85,10 @@ def serialize_json(value: CreateDomainRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateDomainRequest:
     out: CreateDomainRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("DefaultExpirationDays") is not None:
         out["default_expiration_days"] = data["DefaultExpirationDays"]
     else:

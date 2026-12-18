@@ -28,6 +28,10 @@ def serialize_json(value: AssociateContextStoreRequest) -> dict:
 
 def deserialize_json(data: dict) -> AssociateContextStoreRequest:
     out: AssociateContextStoreRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ContextStoreId") is not None:
+        out["context_store_id"] = data["ContextStoreId"]
+    else:
+        out["context_store_id"] = ""
     if data.get("TransitGatewayArn") is not None:
         out["transit_gateway_arn"] = data["TransitGatewayArn"]
     return out

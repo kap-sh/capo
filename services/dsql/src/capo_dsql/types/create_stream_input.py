@@ -53,6 +53,10 @@ def serialize_json(value: CreateStreamInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateStreamInput:
     out: CreateStreamInput = {}  # type: ignore[typeddict-item]
+    if data.get("clusterIdentifier") is not None:
+        out["cluster_identifier"] = data["clusterIdentifier"]
+    else:
+        out["cluster_identifier"] = ""
     if data.get("targetDefinition") is not None:
         import capo_dsql.types.target_definition
 

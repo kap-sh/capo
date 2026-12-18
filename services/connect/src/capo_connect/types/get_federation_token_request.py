@@ -21,4 +21,8 @@ def serialize_json(value: GetFederationTokenRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetFederationTokenRequest:
     out: GetFederationTokenRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     return out

@@ -21,4 +21,8 @@ def serialize_json(value: GetRuntimeRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetRuntimeRequest:
     out: GetRuntimeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("RuntimeName") is not None:
+        out["runtime_name"] = data["RuntimeName"]
+    else:
+        out["runtime_name"] = ""
     return out

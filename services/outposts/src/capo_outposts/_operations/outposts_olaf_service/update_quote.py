@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_outposts.types.update_quote_output.UpdateQuoteOutput:
     out: capo_outposts.types.update_quote_output.UpdateQuoteOutput = (
         capo_outposts.types.update_quote_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> capo_outposts.types.update_quote_output.UpdateQuoteOutput:
     out: capo_outposts.types.update_quote_output.UpdateQuoteOutput = (
         capo_outposts.types.update_quote_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

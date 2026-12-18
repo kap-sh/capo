@@ -70,6 +70,10 @@ def serialize_json(value: ListSessionAnalyticsDataRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListSessionAnalyticsDataRequest:
     out: ListSessionAnalyticsDataRequest = {}  # type: ignore[typeddict-item]
+    if data.get("botId") is not None:
+        out["bot_id"] = data["botId"]
+    else:
+        out["bot_id"] = ""
     if data.get("startDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 

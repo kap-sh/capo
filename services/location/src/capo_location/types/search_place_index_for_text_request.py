@@ -82,6 +82,10 @@ def serialize_json(value: SearchPlaceIndexForTextRequest) -> dict:
 
 def deserialize_json(data: dict) -> SearchPlaceIndexForTextRequest:
     out: SearchPlaceIndexForTextRequest = {}  # type: ignore[typeddict-item]
+    if data.get("IndexName") is not None:
+        out["index_name"] = data["IndexName"]
+    else:
+        out["index_name"] = ""
     if data.get("Text") is not None:
         out["text"] = data["Text"]
     else:
@@ -118,6 +122,8 @@ def deserialize_json(data: dict) -> SearchPlaceIndexForTextRequest:
                 data["FilterCategories"]
             )
         )
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
     return out
 
 

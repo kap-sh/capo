@@ -34,6 +34,10 @@ def serialize_json(value: StartApprovalTeamBaselineRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartApprovalTeamBaselineRequest:
     out: StartApprovalTeamBaselineRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Arn") is not None:
+        out["arn"] = data["Arn"]
+    else:
+        out["arn"] = ""
     if data.get("ApproverIds") is not None:
         import capo_mpa.types.start_approval_team_baseline_approver_ids
 

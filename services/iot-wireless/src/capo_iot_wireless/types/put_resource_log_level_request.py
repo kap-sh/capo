@@ -32,6 +32,14 @@ def serialize_json(value: PutResourceLogLevelRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutResourceLogLevelRequest:
     out: PutResourceLogLevelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceIdentifier") is not None:
+        out["resource_identifier"] = data["ResourceIdentifier"]
+    else:
+        out["resource_identifier"] = ""
+    if data.get("ResourceType") is not None:
+        out["resource_type"] = data["ResourceType"]
+    else:
+        out["resource_type"] = ""
     if data.get("LogLevel") is not None:
         import capo_iot_wireless.types.log_level
 

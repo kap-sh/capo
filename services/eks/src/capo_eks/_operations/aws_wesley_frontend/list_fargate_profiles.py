@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_eks.types.list_fargate_profiles_response.ListFargateProfilesResponse:
     out: capo_eks.types.list_fargate_profiles_response.ListFargateProfilesResponse = (
         capo_eks.types.list_fargate_profiles_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_eks.types.list_fargate_profiles_response.ListFargateProfilesResponse:
     out: capo_eks.types.list_fargate_profiles_response.ListFargateProfilesResponse = (
         capo_eks.types.list_fargate_profiles_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

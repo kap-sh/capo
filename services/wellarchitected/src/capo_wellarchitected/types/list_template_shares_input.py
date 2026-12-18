@@ -33,4 +33,20 @@ def serialize_json(value: ListTemplateSharesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListTemplateSharesInput:
     out: ListTemplateSharesInput = {}  # type: ignore[typeddict-item]
+    if data.get("TemplateArn") is not None:
+        out["template_arn"] = data["TemplateArn"]
+    else:
+        out["template_arn"] = ""
+    if data.get("SharedWithPrefix") is not None:
+        out["shared_with_prefix"] = data["SharedWithPrefix"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("Status") is not None:
+        import capo_wellarchitected.types.share_status
+
+        out["status"] = capo_wellarchitected.types.share_status.deserialize_json(
+            data["Status"]
+        )
     return out

@@ -30,6 +30,10 @@ def serialize_json(value: PutSolFunctionPackageContentInput) -> dict:
 
 def deserialize_json(data: dict) -> PutSolFunctionPackageContentInput:
     out: PutSolFunctionPackageContentInput = {}  # type: ignore[typeddict-item]
+    if data.get("vnfPkgId") is not None:
+        out["vnf_pkg_id"] = data["vnfPkgId"]
+    else:
+        out["vnf_pkg_id"] = ""
     if data.get("file") is not None:
         import capo_tnb.types.sensitive_blob
 

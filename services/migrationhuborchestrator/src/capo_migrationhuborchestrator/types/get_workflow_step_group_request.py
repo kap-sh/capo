@@ -26,4 +26,12 @@ def serialize_json(value: GetWorkflowStepGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetWorkflowStepGroupRequest:
     out: GetWorkflowStepGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
+    if data.get("workflowId") is not None:
+        out["workflow_id"] = data["workflowId"]
+    else:
+        out["workflow_id"] = ""
     return out

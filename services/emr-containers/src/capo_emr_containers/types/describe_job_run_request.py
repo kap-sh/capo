@@ -23,4 +23,12 @@ def serialize_json(value: DescribeJobRunRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeJobRunRequest:
     out: DescribeJobRunRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
+    if data.get("virtualClusterId") is not None:
+        out["virtual_cluster_id"] = data["virtualClusterId"]
+    else:
+        out["virtual_cluster_id"] = ""
     return out

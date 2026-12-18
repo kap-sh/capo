@@ -30,6 +30,12 @@ def serialize_json(value: StopRuntimeSessionRequest) -> dict:
 
 def deserialize_json(data: dict) -> StopRuntimeSessionRequest:
     out: StopRuntimeSessionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentRuntimeArn") is not None:
+        out["agent_runtime_arn"] = data["agentRuntimeArn"]
+    else:
+        out["agent_runtime_arn"] = ""
+    if data.get("qualifier") is not None:
+        out["qualifier"] = data["qualifier"]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     return out

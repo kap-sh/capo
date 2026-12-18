@@ -69,7 +69,7 @@ def handle_response(
 ) -> capo_entityresolution.types.generate_match_id_output.GenerateMatchIdOutput:
     out: capo_entityresolution.types.generate_match_id_output.GenerateMatchIdOutput = (
         capo_entityresolution.types.generate_match_id_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -80,7 +80,7 @@ async def async_handle_response(
 ) -> capo_entityresolution.types.generate_match_id_output.GenerateMatchIdOutput:
     out: capo_entityresolution.types.generate_match_id_output.GenerateMatchIdOutput = (
         capo_entityresolution.types.generate_match_id_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

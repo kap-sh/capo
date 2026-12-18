@@ -60,7 +60,7 @@ def handle_response(
 ) -> capo_network_firewall.types.describe_proxy_response.DescribeProxyResponse:
     out: capo_network_firewall.types.describe_proxy_response.DescribeProxyResponse = (
         capo_network_firewall.types.describe_proxy_response.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -71,7 +71,7 @@ async def async_handle_response(
 ) -> capo_network_firewall.types.describe_proxy_response.DescribeProxyResponse:
     out: capo_network_firewall.types.describe_proxy_response.DescribeProxyResponse = (
         capo_network_firewall.types.describe_proxy_response.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

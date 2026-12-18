@@ -21,4 +21,8 @@ def serialize_json(value: GetCatalogItemInput) -> dict:
 
 def deserialize_json(data: dict) -> GetCatalogItemInput:
     out: GetCatalogItemInput = {}  # type: ignore[typeddict-item]
+    if data.get("CatalogItemId") is not None:
+        out["catalog_item_id"] = data["CatalogItemId"]
+    else:
+        out["catalog_item_id"] = ""
     return out

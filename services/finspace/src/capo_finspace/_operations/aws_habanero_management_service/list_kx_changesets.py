@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_finspace.types.list_kx_changesets_response.ListKxChangesetsResponse:
     out: capo_finspace.types.list_kx_changesets_response.ListKxChangesetsResponse = (
         capo_finspace.types.list_kx_changesets_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_finspace.types.list_kx_changesets_response.ListKxChangesetsResponse:
     out: capo_finspace.types.list_kx_changesets_response.ListKxChangesetsResponse = (
         capo_finspace.types.list_kx_changesets_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

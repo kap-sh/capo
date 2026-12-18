@@ -18,4 +18,10 @@ def serialize_json(value: GetMLDataProcessingJobInput) -> dict:
 
 def deserialize_json(data: dict) -> GetMLDataProcessingJobInput:
     out: GetMLDataProcessingJobInput = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
+    if data.get("neptuneIamRoleArn") is not None:
+        out["neptune_iam_role_arn"] = data["neptuneIamRoleArn"]
     return out

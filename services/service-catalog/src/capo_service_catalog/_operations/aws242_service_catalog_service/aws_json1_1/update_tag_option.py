@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_service_catalog.types.update_tag_option_output.UpdateTagOptionOutput:
     out: capo_service_catalog.types.update_tag_option_output.UpdateTagOptionOutput = (
         capo_service_catalog.types.update_tag_option_output.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_service_catalog.types.update_tag_option_output.UpdateTagOptionOutput:
     out: capo_service_catalog.types.update_tag_option_output.UpdateTagOptionOutput = (
         capo_service_catalog.types.update_tag_option_output.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

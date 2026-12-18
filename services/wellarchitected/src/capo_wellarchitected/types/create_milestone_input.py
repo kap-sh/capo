@@ -32,6 +32,10 @@ def serialize_json(value: CreateMilestoneInput) -> dict:
 
 def deserialize_json(data: dict) -> CreateMilestoneInput:
     out: CreateMilestoneInput = {}  # type: ignore[typeddict-item]
+    if data.get("WorkloadId") is not None:
+        out["workload_id"] = data["WorkloadId"]
+    else:
+        out["workload_id"] = ""
     if data.get("MilestoneName") is not None:
         out["milestone_name"] = data["MilestoneName"]
     if data.get("ClientRequestToken") is not None:

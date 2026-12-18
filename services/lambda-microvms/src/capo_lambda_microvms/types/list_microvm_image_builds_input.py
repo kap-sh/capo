@@ -41,4 +41,30 @@ def serialize_json(value: ListMicrovmImageBuildsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListMicrovmImageBuildsInput:
     out: ListMicrovmImageBuildsInput = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("imageIdentifier") is not None:
+        out["image_identifier"] = data["imageIdentifier"]
+    else:
+        out["image_identifier"] = ""
+    if data.get("imageVersion") is not None:
+        out["image_version"] = data["imageVersion"]
+    else:
+        out["image_version"] = ""
+    if data.get("architecture") is not None:
+        import capo_lambda_microvms.types.architecture
+
+        out["architecture"] = capo_lambda_microvms.types.architecture.deserialize_json(
+            data["architecture"]
+        )
+    if data.get("chipset") is not None:
+        import capo_lambda_microvms.types.chipset
+
+        out["chipset"] = capo_lambda_microvms.types.chipset.deserialize_json(
+            data["chipset"]
+        )
+    if data.get("chipsetGeneration") is not None:
+        out["chipset_generation"] = data["chipsetGeneration"]
     return out

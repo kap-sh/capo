@@ -21,4 +21,8 @@ def serialize_json(value: GetActivationCredentialsInput) -> dict:
 
 def deserialize_json(data: dict) -> GetActivationCredentialsInput:
     out: GetActivationCredentialsInput = {}  # type: ignore[typeddict-item]
+    if data.get("ApplianceArn") is not None:
+        out["appliance_arn"] = data["ApplianceArn"]
+    else:
+        out["appliance_arn"] = ""
     return out

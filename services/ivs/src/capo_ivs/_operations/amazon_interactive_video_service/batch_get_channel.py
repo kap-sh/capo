@@ -54,7 +54,7 @@ def handle_response(
 ) -> capo_ivs.types.batch_get_channel_response.BatchGetChannelResponse:
     out: capo_ivs.types.batch_get_channel_response.BatchGetChannelResponse = (
         capo_ivs.types.batch_get_channel_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     if "Access-Control-Allow-Origin" in response.headers:
@@ -83,7 +83,7 @@ async def async_handle_response(
 ) -> capo_ivs.types.batch_get_channel_response.BatchGetChannelResponse:
     out: capo_ivs.types.batch_get_channel_response.BatchGetChannelResponse = (
         capo_ivs.types.batch_get_channel_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     if "Access-Control-Allow-Origin" in response.headers:

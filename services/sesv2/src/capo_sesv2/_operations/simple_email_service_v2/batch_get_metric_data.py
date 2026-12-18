@@ -60,7 +60,7 @@ def handle_response(
 ) -> capo_sesv2.types.batch_get_metric_data_response.BatchGetMetricDataResponse:
     out: capo_sesv2.types.batch_get_metric_data_response.BatchGetMetricDataResponse = (
         capo_sesv2.types.batch_get_metric_data_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -71,7 +71,7 @@ async def async_handle_response(
 ) -> capo_sesv2.types.batch_get_metric_data_response.BatchGetMetricDataResponse:
     out: capo_sesv2.types.batch_get_metric_data_response.BatchGetMetricDataResponse = (
         capo_sesv2.types.batch_get_metric_data_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

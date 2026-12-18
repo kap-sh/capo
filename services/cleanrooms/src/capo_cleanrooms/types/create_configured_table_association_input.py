@@ -55,6 +55,10 @@ def deserialize_json(data: dict) -> CreateConfiguredTableAssociationInput:
         out["name"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
     if data.get("configuredTableIdentifier") is not None:
         out["configured_table_identifier"] = data["configuredTableIdentifier"]
     else:

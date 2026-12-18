@@ -182,6 +182,10 @@ def serialize_json(value: UpdateEnvironmentInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateEnvironmentInput:
     out: UpdateEnvironmentInput = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     if data.get("ExecutionRoleArn") is not None:
         out["execution_role_arn"] = data["ExecutionRoleArn"]
     if data.get("AirflowConfigurationOptions") is not None:

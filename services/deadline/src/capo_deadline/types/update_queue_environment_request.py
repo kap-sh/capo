@@ -55,6 +55,18 @@ def serialize_json(value: UpdateQueueEnvironmentRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateQueueEnvironmentRequest:
     out: UpdateQueueEnvironmentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("queueId") is not None:
+        out["queue_id"] = data["queueId"]
+    else:
+        out["queue_id"] = ""
+    if data.get("queueEnvironmentId") is not None:
+        out["queue_environment_id"] = data["queueEnvironmentId"]
+    else:
+        out["queue_environment_id"] = ""
     if data.get("priority") is not None:
         out["priority"] = data["priority"]
     if data.get("templateType") is not None:

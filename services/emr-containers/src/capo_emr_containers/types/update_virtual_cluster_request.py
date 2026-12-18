@@ -38,6 +38,10 @@ def serialize_json(value: UpdateVirtualClusterRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateVirtualClusterRequest:
     out: UpdateVirtualClusterRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("schedulerConfiguration") is not None:
         import capo_emr_containers.types.scheduler_configuration
 

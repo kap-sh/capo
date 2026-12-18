@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_timestream_query.types.update_account_settings_response.UpdateAccountSettingsResponse:
     out: capo_timestream_query.types.update_account_settings_response.UpdateAccountSettingsResponse = capo_timestream_query.types.update_account_settings_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_timestream_query.types.update_account_settings_response.UpdateAccountSettingsResponse:
     out: capo_timestream_query.types.update_account_settings_response.UpdateAccountSettingsResponse = capo_timestream_query.types.update_account_settings_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

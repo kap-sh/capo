@@ -64,7 +64,7 @@ def handle_response(
 ) -> capo_account_access.types.get_entitlement_response.GetEntitlementResponse:
     out: capo_account_access.types.get_entitlement_response.GetEntitlementResponse = (
         capo_account_access.types.get_entitlement_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -75,7 +75,7 @@ async def async_handle_response(
 ) -> capo_account_access.types.get_entitlement_response.GetEntitlementResponse:
     out: capo_account_access.types.get_entitlement_response.GetEntitlementResponse = (
         capo_account_access.types.get_entitlement_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

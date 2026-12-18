@@ -68,7 +68,7 @@ def handle_response(
 ) -> capo_proton.types.create_repository_output.CreateRepositoryOutput:
     out: capo_proton.types.create_repository_output.CreateRepositoryOutput = (
         capo_proton.types.create_repository_output.deserialize_aws_json_1_0(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -79,7 +79,7 @@ async def async_handle_response(
 ) -> capo_proton.types.create_repository_output.CreateRepositoryOutput:
     out: capo_proton.types.create_repository_output.CreateRepositoryOutput = (
         capo_proton.types.create_repository_output.deserialize_aws_json_1_0(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

@@ -44,6 +44,10 @@ def serialize_json(value: UpdateInsightRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateInsightRequest:
     out: UpdateInsightRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InsightArn") is not None:
+        out["insight_arn"] = data["InsightArn"]
+    else:
+        out["insight_arn"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Filters") is not None:

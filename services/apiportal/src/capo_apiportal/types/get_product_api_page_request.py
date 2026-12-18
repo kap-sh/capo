@@ -29,4 +29,16 @@ def serialize_json(value: GetProductApiPageRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetProductApiPageRequest:
     out: GetProductApiPageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("productId") is not None:
+        out["product_id"] = data["productId"]
+    else:
+        out["product_id"] = ""
+    if data.get("productApiPageId") is not None:
+        out["product_api_page_id"] = data["productApiPageId"]
+    else:
+        out["product_api_page_id"] = ""
+    if data.get("resourceOwnerAccountId") is not None:
+        out["resource_owner_account_id"] = data["resourceOwnerAccountId"]
+    if data.get("includeRawDisplayContent") is not None:
+        out["include_raw_display_content"] = data["includeRawDisplayContent"]
     return out

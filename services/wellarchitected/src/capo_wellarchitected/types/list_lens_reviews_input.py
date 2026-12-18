@@ -28,4 +28,14 @@ def serialize_json(value: ListLensReviewsInput) -> dict:
 
 def deserialize_json(data: dict) -> ListLensReviewsInput:
     out: ListLensReviewsInput = {}  # type: ignore[typeddict-item]
+    if data.get("WorkloadId") is not None:
+        out["workload_id"] = data["WorkloadId"]
+    else:
+        out["workload_id"] = ""
+    if data.get("MilestoneNumber") is not None:
+        out["milestone_number"] = data["MilestoneNumber"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

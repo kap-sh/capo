@@ -38,4 +38,18 @@ def serialize_json(value: ListInstanceTypeDetailsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListInstanceTypeDetailsRequest:
     out: ListInstanceTypeDetailsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("EngineVersion") is not None:
+        out["engine_version"] = data["EngineVersion"]
+    else:
+        out["engine_version"] = ""
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("RetrieveAZs") is not None:
+        out["retrieve_a_zs"] = data["RetrieveAZs"]
+    if data.get("InstanceType") is not None:
+        out["instance_type"] = data["InstanceType"]
     return out

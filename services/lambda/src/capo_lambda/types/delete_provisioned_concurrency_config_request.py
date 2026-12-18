@@ -24,4 +24,12 @@ def serialize_json(value: DeleteProvisionedConcurrencyConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteProvisionedConcurrencyConfigRequest:
     out: DeleteProvisionedConcurrencyConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FunctionName") is not None:
+        out["function_name"] = data["FunctionName"]
+    else:
+        out["function_name"] = ""
+    if data.get("Qualifier") is not None:
+        out["qualifier"] = data["Qualifier"]
+    else:
+        out["qualifier"] = ""
     return out

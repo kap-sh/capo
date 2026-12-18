@@ -22,4 +22,12 @@ def serialize_json(value: DisassociateMulticastGroupFromFuotaTaskRequest) -> dic
 
 def deserialize_json(data: dict) -> DisassociateMulticastGroupFromFuotaTaskRequest:
     out: DisassociateMulticastGroupFromFuotaTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
+    if data.get("MulticastGroupId") is not None:
+        out["multicast_group_id"] = data["MulticastGroupId"]
+    else:
+        out["multicast_group_id"] = ""
     return out

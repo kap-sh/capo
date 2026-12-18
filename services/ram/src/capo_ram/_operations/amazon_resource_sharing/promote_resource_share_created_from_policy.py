@@ -85,7 +85,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ram.types.promote_resource_share_created_from_policy_response.PromoteResourceShareCreatedFromPolicyResponse:
     out: capo_ram.types.promote_resource_share_created_from_policy_response.PromoteResourceShareCreatedFromPolicyResponse = capo_ram.types.promote_resource_share_created_from_policy_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -94,7 +94,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ram.types.promote_resource_share_created_from_policy_response.PromoteResourceShareCreatedFromPolicyResponse:
     out: capo_ram.types.promote_resource_share_created_from_policy_response.PromoteResourceShareCreatedFromPolicyResponse = capo_ram.types.promote_resource_share_created_from_policy_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

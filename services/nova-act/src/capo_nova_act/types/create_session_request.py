@@ -31,6 +31,14 @@ def serialize_json(value: CreateSessionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateSessionRequest:
     out: CreateSessionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workflowDefinitionName") is not None:
+        out["workflow_definition_name"] = data["workflowDefinitionName"]
+    else:
+        out["workflow_definition_name"] = ""
+    if data.get("workflowRunId") is not None:
+        out["workflow_run_id"] = data["workflowRunId"]
+    else:
+        out["workflow_run_id"] = ""
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     return out

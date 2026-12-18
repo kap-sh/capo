@@ -26,4 +26,12 @@ def serialize_json(value: DeleteMLInputChannelDataRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteMLInputChannelDataRequest:
     out: DeleteMLInputChannelDataRequest = {}  # type: ignore[typeddict-item]
+    if data.get("mlInputChannelArn") is not None:
+        out["ml_input_channel_arn"] = data["mlInputChannelArn"]
+    else:
+        out["ml_input_channel_arn"] = ""
+    if data.get("membershipIdentifier") is not None:
+        out["membership_identifier"] = data["membershipIdentifier"]
+    else:
+        out["membership_identifier"] = ""
     return out

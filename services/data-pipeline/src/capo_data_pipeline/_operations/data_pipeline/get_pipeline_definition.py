@@ -60,7 +60,7 @@ def handle_response(
     capo_data_pipeline.types.get_pipeline_definition_output.GetPipelineDefinitionOutput
 ):
     out: capo_data_pipeline.types.get_pipeline_definition_output.GetPipelineDefinitionOutput = capo_data_pipeline.types.get_pipeline_definition_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -71,7 +71,7 @@ async def async_handle_response(
     capo_data_pipeline.types.get_pipeline_definition_output.GetPipelineDefinitionOutput
 ):
     out: capo_data_pipeline.types.get_pipeline_definition_output.GetPipelineDefinitionOutput = capo_data_pipeline.types.get_pipeline_definition_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

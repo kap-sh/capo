@@ -36,6 +36,14 @@ def serialize_json(value: UpdateTargetAccountConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateTargetAccountConfigurationRequest:
     out: UpdateTargetAccountConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("experimentTemplateId") is not None:
+        out["experiment_template_id"] = data["experimentTemplateId"]
+    else:
+        out["experiment_template_id"] = ""
+    if data.get("accountId") is not None:
+        out["account_id"] = data["accountId"]
+    else:
+        out["account_id"] = ""
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
     if data.get("description") is not None:

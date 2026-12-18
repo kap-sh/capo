@@ -86,7 +86,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ram.types.accept_resource_share_invitation_response.AcceptResourceShareInvitationResponse:
     out: capo_ram.types.accept_resource_share_invitation_response.AcceptResourceShareInvitationResponse = capo_ram.types.accept_resource_share_invitation_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -95,7 +95,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ram.types.accept_resource_share_invitation_response.AcceptResourceShareInvitationResponse:
     out: capo_ram.types.accept_resource_share_invitation_response.AcceptResourceShareInvitationResponse = capo_ram.types.accept_resource_share_invitation_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_groundstation.types.list_dataflow_endpoint_groups_response.ListDataflowEndpointGroupsResponse:
     out: capo_groundstation.types.list_dataflow_endpoint_groups_response.ListDataflowEndpointGroupsResponse = capo_groundstation.types.list_dataflow_endpoint_groups_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_groundstation.types.list_dataflow_endpoint_groups_response.ListDataflowEndpointGroupsResponse:
     out: capo_groundstation.types.list_dataflow_endpoint_groups_response.ListDataflowEndpointGroupsResponse = capo_groundstation.types.list_dataflow_endpoint_groups_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

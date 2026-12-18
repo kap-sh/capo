@@ -21,4 +21,8 @@ def serialize_json(value: GetTableBucketMetricsConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetTableBucketMetricsConfigurationRequest:
     out: GetTableBucketMetricsConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tableBucketARN") is not None:
+        out["table_bucket_arn"] = data["tableBucketARN"]
+    else:
+        out["table_bucket_arn"] = ""
     return out

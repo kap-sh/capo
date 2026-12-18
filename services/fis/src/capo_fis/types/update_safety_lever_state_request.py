@@ -31,6 +31,10 @@ def serialize_json(value: UpdateSafetyLeverStateRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSafetyLeverStateRequest:
     out: UpdateSafetyLeverStateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("state") is not None:
         import capo_fis.types.update_safety_lever_state_input
 

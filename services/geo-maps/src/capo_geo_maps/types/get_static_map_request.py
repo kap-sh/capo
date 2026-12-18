@@ -79,6 +79,74 @@ def serialize_json(value: GetStaticMapRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetStaticMapRequest:
     out: GetStaticMapRequest = {}  # type: ignore[typeddict-item]
+    if data.get("BoundingBox") is not None:
+        out["bounding_box"] = data["BoundingBox"]
+    if data.get("BoundedPositions") is not None:
+        out["bounded_positions"] = data["BoundedPositions"]
+    if data.get("Center") is not None:
+        out["center"] = data["Center"]
+    if data.get("ColorScheme") is not None:
+        import capo_geo_maps.types.color_scheme
+
+        out["color_scheme"] = capo_geo_maps.types.color_scheme.deserialize_json(
+            data["ColorScheme"]
+        )
+    if data.get("CompactOverlay") is not None:
+        out["compact_overlay"] = data["CompactOverlay"]
+    if data.get("CropLabels") is not None:
+        out["crop_labels"] = data["CropLabels"]
+    if data.get("GeoJsonOverlay") is not None:
+        out["geo_json_overlay"] = data["GeoJsonOverlay"]
+    if data.get("Height") is not None:
+        out["height"] = data["Height"]
+    else:
+        out["height"] = 0
+    if data.get("Key") is not None:
+        out["key"] = data["Key"]
+    if data.get("LabelSize") is not None:
+        import capo_geo_maps.types.label_size
+
+        out["label_size"] = capo_geo_maps.types.label_size.deserialize_json(
+            data["LabelSize"]
+        )
+    if data.get("Language") is not None:
+        out["language"] = data["Language"]
+    if data.get("Padding") is not None:
+        out["padding"] = data["Padding"]
+    if data.get("PoliticalView") is not None:
+        out["political_view"] = data["PoliticalView"]
+    if data.get("PointsOfInterests") is not None:
+        import capo_geo_maps.types.map_feature_mode
+
+        out["points_of_interests"] = (
+            capo_geo_maps.types.map_feature_mode.deserialize_json(
+                data["PointsOfInterests"]
+            )
+        )
+    if data.get("Radius") is not None:
+        out["radius"] = data["Radius"]
+    if data.get("FileName") is not None:
+        out["file_name"] = data["FileName"]
+    else:
+        out["file_name"] = ""
+    if data.get("ScaleBarUnit") is not None:
+        import capo_geo_maps.types.scale_bar_unit
+
+        out["scale_bar_unit"] = capo_geo_maps.types.scale_bar_unit.deserialize_json(
+            data["ScaleBarUnit"]
+        )
+    if data.get("Style") is not None:
+        import capo_geo_maps.types.static_map_style
+
+        out["style"] = capo_geo_maps.types.static_map_style.deserialize_json(
+            data["Style"]
+        )
+    if data.get("Width") is not None:
+        out["width"] = data["Width"]
+    else:
+        out["width"] = 0
+    if data.get("Zoom") is not None:
+        out["zoom"] = float(data["Zoom"])
     return out
 
 

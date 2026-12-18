@@ -24,4 +24,12 @@ def serialize_json(value: GetIdMappingJobInput) -> dict:
 
 def deserialize_json(data: dict) -> GetIdMappingJobInput:
     out: GetIdMappingJobInput = {}  # type: ignore[typeddict-item]
+    if data.get("workflowName") is not None:
+        out["workflow_name"] = data["workflowName"]
+    else:
+        out["workflow_name"] = ""
+    if data.get("jobId") is not None:
+        out["job_id"] = data["jobId"]
+    else:
+        out["job_id"] = ""
     return out

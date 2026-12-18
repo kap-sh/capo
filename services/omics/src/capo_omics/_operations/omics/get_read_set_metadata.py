@@ -71,7 +71,7 @@ def handle_response(
 ) -> capo_omics.types.get_read_set_metadata_response.GetReadSetMetadataResponse:
     out: capo_omics.types.get_read_set_metadata_response.GetReadSetMetadataResponse = (
         capo_omics.types.get_read_set_metadata_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -82,7 +82,7 @@ async def async_handle_response(
 ) -> capo_omics.types.get_read_set_metadata_response.GetReadSetMetadataResponse:
     out: capo_omics.types.get_read_set_metadata_response.GetReadSetMetadataResponse = (
         capo_omics.types.get_read_set_metadata_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

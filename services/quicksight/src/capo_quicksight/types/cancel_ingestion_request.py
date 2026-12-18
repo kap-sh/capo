@@ -27,4 +27,16 @@ def serialize_json(value: CancelIngestionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CancelIngestionRequest:
     out: CancelIngestionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("DataSetId") is not None:
+        out["data_set_id"] = data["DataSetId"]
+    else:
+        out["data_set_id"] = ""
+    if data.get("IngestionId") is not None:
+        out["ingestion_id"] = data["IngestionId"]
+    else:
+        out["ingestion_id"] = ""
     return out

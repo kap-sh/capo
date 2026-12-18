@@ -39,10 +39,22 @@ def serialize_json(value: ListDataTableAttributesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListDataTableAttributesRequest:
     out: ListDataTableAttributesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("DataTableId") is not None:
+        out["data_table_id"] = data["DataTableId"]
+    else:
+        out["data_table_id"] = ""
     if data.get("AttributeIds") is not None:
         import capo_connect.types.attribute_ids
 
         out["attribute_ids"] = capo_connect.types.attribute_ids.deserialize_json(
             data["AttributeIds"]
         )
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

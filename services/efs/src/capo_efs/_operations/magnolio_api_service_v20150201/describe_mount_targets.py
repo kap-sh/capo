@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_efs.types.describe_mount_targets_response.DescribeMountTargetsResponse:
     out: capo_efs.types.describe_mount_targets_response.DescribeMountTargetsResponse = (
         capo_efs.types.describe_mount_targets_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> capo_efs.types.describe_mount_targets_response.DescribeMountTargetsResponse:
     out: capo_efs.types.describe_mount_targets_response.DescribeMountTargetsResponse = (
         capo_efs.types.describe_mount_targets_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

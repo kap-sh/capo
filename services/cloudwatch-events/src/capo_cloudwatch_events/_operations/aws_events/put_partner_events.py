@@ -50,7 +50,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch_events.types.put_partner_events_response.PutPartnerEventsResponse:
     out: capo_cloudwatch_events.types.put_partner_events_response.PutPartnerEventsResponse = capo_cloudwatch_events.types.put_partner_events_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -59,7 +59,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch_events.types.put_partner_events_response.PutPartnerEventsResponse:
     out: capo_cloudwatch_events.types.put_partner_events_response.PutPartnerEventsResponse = capo_cloudwatch_events.types.put_partner_events_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

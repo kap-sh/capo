@@ -69,7 +69,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_managedblockchain_query.types.list_filtered_transaction_events_output.ListFilteredTransactionEventsOutput:
     out: capo_managedblockchain_query.types.list_filtered_transaction_events_output.ListFilteredTransactionEventsOutput = capo_managedblockchain_query.types.list_filtered_transaction_events_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -78,7 +78,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_managedblockchain_query.types.list_filtered_transaction_events_output.ListFilteredTransactionEventsOutput:
     out: capo_managedblockchain_query.types.list_filtered_transaction_events_output.ListFilteredTransactionEventsOutput = capo_managedblockchain_query.types.list_filtered_transaction_events_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

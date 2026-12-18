@@ -21,4 +21,8 @@ def serialize_json(value: DeleteRegistryRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteRegistryRequest:
     out: DeleteRegistryRequest = {}  # type: ignore[typeddict-item]
+    if data.get("RegistryName") is not None:
+        out["registry_name"] = data["RegistryName"]
+    else:
+        out["registry_name"] = ""
     return out

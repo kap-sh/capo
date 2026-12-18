@@ -81,7 +81,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appflow.types.update_connector_registration_response.UpdateConnectorRegistrationResponse:
     out: capo_appflow.types.update_connector_registration_response.UpdateConnectorRegistrationResponse = capo_appflow.types.update_connector_registration_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -90,7 +90,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appflow.types.update_connector_registration_response.UpdateConnectorRegistrationResponse:
     out: capo_appflow.types.update_connector_registration_response.UpdateConnectorRegistrationResponse = capo_appflow.types.update_connector_registration_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

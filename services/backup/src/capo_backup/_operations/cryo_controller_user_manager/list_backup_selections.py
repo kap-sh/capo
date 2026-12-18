@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_backup.types.list_backup_selections_output.ListBackupSelectionsOutput:
     out: capo_backup.types.list_backup_selections_output.ListBackupSelectionsOutput = (
         capo_backup.types.list_backup_selections_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_backup.types.list_backup_selections_output.ListBackupSelectionsOutput:
     out: capo_backup.types.list_backup_selections_output.ListBackupSelectionsOutput = (
         capo_backup.types.list_backup_selections_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

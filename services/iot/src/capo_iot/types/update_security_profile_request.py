@@ -114,6 +114,10 @@ def serialize_json(value: UpdateSecurityProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSecurityProfileRequest:
     out: UpdateSecurityProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("securityProfileName") is not None:
+        out["security_profile_name"] = data["securityProfileName"]
+    else:
+        out["security_profile_name"] = ""
     if data.get("securityProfileDescription") is not None:
         out["security_profile_description"] = data["securityProfileDescription"]
     if data.get("behaviors") is not None:
@@ -150,6 +154,8 @@ def deserialize_json(data: dict) -> UpdateSecurityProfileRequest:
         out["delete_additional_metrics_to_retain"] = data[
             "deleteAdditionalMetricsToRetain"
         ]
+    if data.get("expectedVersion") is not None:
+        out["expected_version"] = data["expectedVersion"]
     if data.get("metricsExportConfig") is not None:
         import capo_iot.types.metrics_export_config
 

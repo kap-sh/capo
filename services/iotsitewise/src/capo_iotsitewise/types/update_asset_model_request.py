@@ -94,6 +94,10 @@ def serialize_json(value: UpdateAssetModelRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAssetModelRequest:
     out: UpdateAssetModelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assetModelId") is not None:
+        out["asset_model_id"] = data["assetModelId"]
+    else:
+        out["asset_model_id"] = ""
     if data.get("assetModelExternalId") is not None:
         out["asset_model_external_id"] = data["assetModelExternalId"]
     if data.get("assetModelName") is not None:

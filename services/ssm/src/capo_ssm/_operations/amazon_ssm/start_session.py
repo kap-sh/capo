@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_ssm.types.start_session_response.StartSessionResponse:
     out: capo_ssm.types.start_session_response.StartSessionResponse = (
         capo_ssm.types.start_session_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_ssm.types.start_session_response.StartSessionResponse:
     out: capo_ssm.types.start_session_response.StartSessionResponse = (
         capo_ssm.types.start_session_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

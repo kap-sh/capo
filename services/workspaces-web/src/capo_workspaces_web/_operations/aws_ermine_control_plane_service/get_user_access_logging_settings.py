@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workspaces_web.types.get_user_access_logging_settings_response.GetUserAccessLoggingSettingsResponse:
     out: capo_workspaces_web.types.get_user_access_logging_settings_response.GetUserAccessLoggingSettingsResponse = capo_workspaces_web.types.get_user_access_logging_settings_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workspaces_web.types.get_user_access_logging_settings_response.GetUserAccessLoggingSettingsResponse:
     out: capo_workspaces_web.types.get_user_access_logging_settings_response.GetUserAccessLoggingSettingsResponse = capo_workspaces_web.types.get_user_access_logging_settings_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -58,6 +58,10 @@ def serialize_json(value: TestInvokeAuthorizerRequest) -> dict:
 
 def deserialize_json(data: dict) -> TestInvokeAuthorizerRequest:
     out: TestInvokeAuthorizerRequest = {}  # type: ignore[typeddict-item]
+    if data.get("authorizerName") is not None:
+        out["authorizer_name"] = data["authorizerName"]
+    else:
+        out["authorizer_name"] = ""
     if data.get("token") is not None:
         out["token"] = data["token"]
     if data.get("tokenSignature") is not None:

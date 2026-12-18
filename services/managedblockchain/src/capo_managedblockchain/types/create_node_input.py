@@ -58,6 +58,10 @@ def deserialize_json(data: dict) -> CreateNodeInput:
         out["client_request_token"] = data["ClientRequestToken"]
     else:
         out["client_request_token"] = ""
+    if data.get("NetworkId") is not None:
+        out["network_id"] = data["NetworkId"]
+    else:
+        out["network_id"] = ""
     if data.get("MemberId") is not None:
         out["member_id"] = data["MemberId"]
     if data.get("NodeConfiguration") is not None:

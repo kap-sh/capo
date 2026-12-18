@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_drs.types.start_source_network_recovery_response.StartSourceNetworkRecoveryResponse:
     out: capo_drs.types.start_source_network_recovery_response.StartSourceNetworkRecoveryResponse = capo_drs.types.start_source_network_recovery_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_drs.types.start_source_network_recovery_response.StartSourceNetworkRecoveryResponse:
     out: capo_drs.types.start_source_network_recovery_response.StartSourceNetworkRecoveryResponse = capo_drs.types.start_source_network_recovery_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

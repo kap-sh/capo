@@ -54,7 +54,7 @@ def handle_response(
 ) -> capo_groundstation.types.get_satellite_response.GetSatelliteResponse:
     out: capo_groundstation.types.get_satellite_response.GetSatelliteResponse = (
         capo_groundstation.types.get_satellite_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -65,7 +65,7 @@ async def async_handle_response(
 ) -> capo_groundstation.types.get_satellite_response.GetSatelliteResponse:
     out: capo_groundstation.types.get_satellite_response.GetSatelliteResponse = (
         capo_groundstation.types.get_satellite_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

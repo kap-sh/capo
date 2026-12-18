@@ -41,12 +41,18 @@ def serialize_json(value: UpdatePackageRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdatePackageRequest:
     out: UpdatePackageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("packageName") is not None:
+        out["package_name"] = data["packageName"]
+    else:
+        out["package_name"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("defaultVersionName") is not None:
         out["default_version_name"] = data["defaultVersionName"]
     if data.get("unsetDefaultVersion") is not None:
         out["unset_default_version"] = data["unsetDefaultVersion"]
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out
 
 

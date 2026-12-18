@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_securityagent.types.initiate_provider_registration_output.InitiateProviderRegistrationOutput:
     out: capo_securityagent.types.initiate_provider_registration_output.InitiateProviderRegistrationOutput = capo_securityagent.types.initiate_provider_registration_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_securityagent.types.initiate_provider_registration_output.InitiateProviderRegistrationOutput:
     out: capo_securityagent.types.initiate_provider_registration_output.InitiateProviderRegistrationOutput = capo_securityagent.types.initiate_provider_registration_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

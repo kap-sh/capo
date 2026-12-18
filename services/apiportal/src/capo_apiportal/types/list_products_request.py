@@ -30,4 +30,16 @@ def serialize_json(value: ListProductsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListProductsRequest:
     out: ListProductsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("resourceOwner") is not None:
+        import capo_apiportal.types.resource_owner
+
+        out["resource_owner"] = capo_apiportal.types.resource_owner.deserialize_json(
+            data["resourceOwner"]
+        )
+    if data.get("managedApiId") is not None:
+        out["managed_api_id"] = data["managedApiId"]
     return out

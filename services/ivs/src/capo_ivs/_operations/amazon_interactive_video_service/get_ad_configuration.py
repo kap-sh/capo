@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_ivs.types.get_ad_configuration_response.GetAdConfigurationResponse:
     out: capo_ivs.types.get_ad_configuration_response.GetAdConfigurationResponse = (
         capo_ivs.types.get_ad_configuration_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_ivs.types.get_ad_configuration_response.GetAdConfigurationResponse:
     out: capo_ivs.types.get_ad_configuration_response.GetAdConfigurationResponse = (
         capo_ivs.types.get_ad_configuration_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

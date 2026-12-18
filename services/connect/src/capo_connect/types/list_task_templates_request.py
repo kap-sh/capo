@@ -33,4 +33,20 @@ def serialize_json(value: ListTaskTemplatesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTaskTemplatesRequest:
     out: ListTaskTemplatesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("Status") is not None:
+        import capo_connect.types.task_template_status
+
+        out["status"] = capo_connect.types.task_template_status.deserialize_json(
+            data["Status"]
+        )
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
     return out

@@ -31,6 +31,14 @@ def serialize_json(value: UpdateWorkspaceThemeRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateWorkspaceThemeRequest:
     out: UpdateWorkspaceThemeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("WorkspaceId") is not None:
+        out["workspace_id"] = data["WorkspaceId"]
+    else:
+        out["workspace_id"] = ""
     if data.get("Theme") is not None:
         import capo_connect.types.workspace_theme
 

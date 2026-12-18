@@ -87,7 +87,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cognito_identity_provider.types.create_terms_response.CreateTermsResponse:
     out: capo_cognito_identity_provider.types.create_terms_response.CreateTermsResponse = capo_cognito_identity_provider.types.create_terms_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -96,7 +96,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cognito_identity_provider.types.create_terms_response.CreateTermsResponse:
     out: capo_cognito_identity_provider.types.create_terms_response.CreateTermsResponse = capo_cognito_identity_provider.types.create_terms_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

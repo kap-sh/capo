@@ -294,6 +294,10 @@ def deserialize_json(data: dict) -> InvokeInlineAgentRequest:
         )
     if data.get("agentName") is not None:
         out["agent_name"] = data["agentName"]
+    if data.get("sessionId") is not None:
+        out["session_id"] = data["sessionId"]
+    else:
+        out["session_id"] = ""
     if data.get("endSession") is not None:
         out["end_session"] = data["endSession"]
     if data.get("enableTrace") is not None:

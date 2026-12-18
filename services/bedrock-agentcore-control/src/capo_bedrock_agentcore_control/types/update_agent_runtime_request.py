@@ -234,6 +234,10 @@ def serialize_json(value: UpdateAgentRuntimeRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateAgentRuntimeRequest:
     out: UpdateAgentRuntimeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("agentRuntimeId") is not None:
+        out["agent_runtime_id"] = data["agentRuntimeId"]
+    else:
+        out["agent_runtime_id"] = ""
     if data.get("agentRuntimeArtifact") is not None:
         import capo_bedrock_agentcore_control.types.agent_runtime_artifact
 

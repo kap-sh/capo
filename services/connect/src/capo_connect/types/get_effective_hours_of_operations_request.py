@@ -29,4 +29,20 @@ def serialize_json(value: GetEffectiveHoursOfOperationsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetEffectiveHoursOfOperationsRequest:
     out: GetEffectiveHoursOfOperationsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("HoursOfOperationId") is not None:
+        out["hours_of_operation_id"] = data["HoursOfOperationId"]
+    else:
+        out["hours_of_operation_id"] = ""
+    if data.get("FromDate") is not None:
+        out["from_date"] = data["FromDate"]
+    else:
+        out["from_date"] = ""
+    if data.get("ToDate") is not None:
+        out["to_date"] = data["ToDate"]
+    else:
+        out["to_date"] = ""
     return out

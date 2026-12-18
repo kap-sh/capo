@@ -23,4 +23,8 @@ def serialize_json(value: GetComponentPolicyRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetComponentPolicyRequest:
     out: GetComponentPolicyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("componentArn") is not None:
+        out["component_arn"] = data["componentArn"]
+    else:
+        out["component_arn"] = ""
     return out

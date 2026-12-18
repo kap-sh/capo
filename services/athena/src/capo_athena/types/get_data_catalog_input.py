@@ -24,4 +24,10 @@ def serialize_json(value: GetDataCatalogInput) -> dict:
 
 def deserialize_json(data: dict) -> GetDataCatalogInput:
     out: GetDataCatalogInput = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
+    if data.get("WorkGroup") is not None:
+        out["work_group"] = data["WorkGroup"]
     return out

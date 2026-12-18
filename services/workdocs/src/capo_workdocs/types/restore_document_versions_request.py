@@ -26,6 +26,10 @@ def serialize_json(value: RestoreDocumentVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> RestoreDocumentVersionsRequest:
     out: RestoreDocumentVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DocumentId") is not None:
+        out["document_id"] = data["DocumentId"]
+    else:
+        out["document_id"] = ""
     return out
 
 

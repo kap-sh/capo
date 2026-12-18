@@ -44,6 +44,10 @@ def serialize_json(value: UpdateScraperLoggingConfigurationRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateScraperLoggingConfigurationRequest:
     out: UpdateScraperLoggingConfigurationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("scraperId") is not None:
+        out["scraper_id"] = data["scraperId"]
+    else:
+        out["scraper_id"] = ""
     if data.get("loggingDestination") is not None:
         import capo_amp.types.scraper_logging_destination
 

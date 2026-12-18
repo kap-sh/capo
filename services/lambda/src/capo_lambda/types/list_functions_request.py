@@ -30,4 +30,16 @@ def serialize_json(value: ListFunctionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListFunctionsRequest:
     out: ListFunctionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MasterRegion") is not None:
+        out["master_region"] = data["MasterRegion"]
+    if data.get("FunctionVersion") is not None:
+        import capo_lambda.types.function_version
+
+        out["function_version"] = capo_lambda.types.function_version.deserialize_json(
+            data["FunctionVersion"]
+        )
+    if data.get("Marker") is not None:
+        out["marker"] = data["Marker"]
+    if data.get("MaxItems") is not None:
+        out["max_items"] = data["MaxItems"]
     return out

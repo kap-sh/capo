@@ -74,6 +74,14 @@ def serialize_json(value: StartDeploymentRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartDeploymentRequest:
     out: StartDeploymentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
+    if data.get("EnvironmentId") is not None:
+        out["environment_id"] = data["EnvironmentId"]
+    else:
+        out["environment_id"] = ""
     if data.get("DeploymentStrategyId") is not None:
         out["deployment_strategy_id"] = data["DeploymentStrategyId"]
     else:

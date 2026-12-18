@@ -28,6 +28,10 @@ def serialize_json(value: TakeRouterInputRequest) -> dict:
 
 def deserialize_json(data: dict) -> TakeRouterInputRequest:
     out: TakeRouterInputRequest = {}  # type: ignore[typeddict-item]
+    if data.get("RouterOutputArn") is not None:
+        out["router_output_arn"] = data["RouterOutputArn"]
+    else:
+        out["router_output_arn"] = ""
     if data.get("routerInputArn") is not None:
         out["router_input_arn"] = data["routerInputArn"]
     return out

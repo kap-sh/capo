@@ -24,4 +24,12 @@ def serialize_json(value: GetApiKeyRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetApiKeyRequest:
     out: GetApiKeyRequest = {}  # type: ignore[typeddict-item]
+    if data.get("BranchArn") is not None:
+        out["branch_arn"] = data["BranchArn"]
+    else:
+        out["branch_arn"] = ""
+    if data.get("ApiKeyId") is not None:
+        out["api_key_id"] = data["ApiKeyId"]
+    else:
+        out["api_key_id"] = ""
     return out

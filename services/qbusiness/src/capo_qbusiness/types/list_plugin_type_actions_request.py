@@ -29,4 +29,20 @@ def serialize_json(value: ListPluginTypeActionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListPluginTypeActionsRequest:
     out: ListPluginTypeActionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("pluginType") is not None:
+        import capo_qbusiness.types.plugin_type
+
+        out["plugin_type"] = capo_qbusiness.types.plugin_type.deserialize_json(
+            data["pluginType"]
+        )
+    else:
+        import typing
+
+        out["plugin_type"] = typing.cast(
+            "capo_qbusiness.types.plugin_type.PluginType", ""
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

@@ -29,4 +29,16 @@ def serialize_json(value: GetProductRestEndpointPageRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetProductRestEndpointPageRequest:
     out: GetProductRestEndpointPageRequest = {}  # type: ignore[typeddict-item]
+    if data.get("IncludeRawDisplayContent") is not None:
+        out["include_raw_display_content"] = data["IncludeRawDisplayContent"]
+    if data.get("PortalProductId") is not None:
+        out["portal_product_id"] = data["PortalProductId"]
+    else:
+        out["portal_product_id"] = ""
+    if data.get("ProductRestEndpointPageId") is not None:
+        out["product_rest_endpoint_page_id"] = data["ProductRestEndpointPageId"]
+    else:
+        out["product_rest_endpoint_page_id"] = ""
+    if data.get("ResourceOwnerAccountId") is not None:
+        out["resource_owner_account_id"] = data["ResourceOwnerAccountId"]
     return out

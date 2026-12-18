@@ -45,6 +45,10 @@ def serialize_json(value: GetCanaryRunsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCanaryRunsRequest:
     out: GetCanaryRunsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Name") is not None:
+        out["name"] = data["Name"]
+    else:
+        out["name"] = ""
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("MaxResults") is not None:

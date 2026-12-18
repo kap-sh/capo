@@ -40,6 +40,10 @@ def serialize_json(value: SampleTrainingSessionInput) -> dict:
 
 def deserialize_json(data: dict) -> SampleTrainingSessionInput:
     out: SampleTrainingSessionInput = {}  # type: ignore[typeddict-item]
+    if data.get("trainingSessionName") is not None:
+        out["training_session_name"] = data["trainingSessionName"]
+    else:
+        out["training_session_name"] = ""
     if data.get("body") is not None:
         import capo_sagemakertrainingsessionruntime.types.inference_body
 

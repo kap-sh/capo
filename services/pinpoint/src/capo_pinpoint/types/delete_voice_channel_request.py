@@ -21,4 +21,8 @@ def serialize_json(value: DeleteVoiceChannelRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteVoiceChannelRequest:
     out: DeleteVoiceChannelRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
     return out

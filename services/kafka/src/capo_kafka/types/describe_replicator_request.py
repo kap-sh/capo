@@ -21,4 +21,8 @@ def serialize_json(value: DescribeReplicatorRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeReplicatorRequest:
     out: DescribeReplicatorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ReplicatorArn") is not None:
+        out["replicator_arn"] = data["ReplicatorArn"]
+    else:
+        out["replicator_arn"] = ""
     return out

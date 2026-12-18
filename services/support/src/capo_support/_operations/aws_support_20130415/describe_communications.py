@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_support.types.describe_communications_response.DescribeCommunicationsResponse:
     out: capo_support.types.describe_communications_response.DescribeCommunicationsResponse = capo_support.types.describe_communications_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_support.types.describe_communications_response.DescribeCommunicationsResponse:
     out: capo_support.types.describe_communications_response.DescribeCommunicationsResponse = capo_support.types.describe_communications_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

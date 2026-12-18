@@ -110,7 +110,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_rds_data.types.rollback_transaction_response.RollbackTransactionResponse:
     out: capo_rds_data.types.rollback_transaction_response.RollbackTransactionResponse = capo_rds_data.types.rollback_transaction_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -119,7 +119,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_rds_data.types.rollback_transaction_response.RollbackTransactionResponse:
     out: capo_rds_data.types.rollback_transaction_response.RollbackTransactionResponse = capo_rds_data.types.rollback_transaction_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

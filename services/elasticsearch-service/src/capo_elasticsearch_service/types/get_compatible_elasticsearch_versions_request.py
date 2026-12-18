@@ -20,4 +20,6 @@ def serialize_json(value: GetCompatibleElasticsearchVersionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCompatibleElasticsearchVersionsRequest:
     out: GetCompatibleElasticsearchVersionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
     return out

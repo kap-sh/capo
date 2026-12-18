@@ -94,6 +94,10 @@ def deserialize_json(data: dict) -> CreateEnvironmentInput:
         out["project_identifier"] = data["projectIdentifier"]
     else:
         out["project_identifier"] = ""
+    if data.get("domainIdentifier") is not None:
+        out["domain_identifier"] = data["domainIdentifier"]
+    else:
+        out["domain_identifier"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("name") is not None:

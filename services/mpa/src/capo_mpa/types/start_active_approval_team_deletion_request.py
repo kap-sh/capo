@@ -27,4 +27,8 @@ def deserialize_json(data: dict) -> StartActiveApprovalTeamDeletionRequest:
     out: StartActiveApprovalTeamDeletionRequest = {}  # type: ignore[typeddict-item]
     if data.get("PendingWindowDays") is not None:
         out["pending_window_days"] = data["PendingWindowDays"]
+    if data.get("Arn") is not None:
+        out["arn"] = data["Arn"]
+    else:
+        out["arn"] = ""
     return out

@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_comprehend.types.describe_dataset_response.DescribeDatasetResponse:
     out: capo_comprehend.types.describe_dataset_response.DescribeDatasetResponse = (
         capo_comprehend.types.describe_dataset_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_comprehend.types.describe_dataset_response.DescribeDatasetResponse:
     out: capo_comprehend.types.describe_dataset_response.DescribeDatasetResponse = (
         capo_comprehend.types.describe_dataset_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

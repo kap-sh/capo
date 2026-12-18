@@ -119,7 +119,7 @@ def handle_response(
 ) -> capo_neptunedata.types.start_index_rebuild_output.StartIndexRebuildOutput:
     out: capo_neptunedata.types.start_index_rebuild_output.StartIndexRebuildOutput = (
         capo_neptunedata.types.start_index_rebuild_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -130,7 +130,7 @@ async def async_handle_response(
 ) -> capo_neptunedata.types.start_index_rebuild_output.StartIndexRebuildOutput:
     out: capo_neptunedata.types.start_index_rebuild_output.StartIndexRebuildOutput = (
         capo_neptunedata.types.start_index_rebuild_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

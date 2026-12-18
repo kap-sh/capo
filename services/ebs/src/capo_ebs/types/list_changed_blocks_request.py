@@ -32,4 +32,16 @@ def serialize_json(value: ListChangedBlocksRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListChangedBlocksRequest:
     out: ListChangedBlocksRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FirstSnapshotId") is not None:
+        out["first_snapshot_id"] = data["FirstSnapshotId"]
+    if data.get("SecondSnapshotId") is not None:
+        out["second_snapshot_id"] = data["SecondSnapshotId"]
+    else:
+        out["second_snapshot_id"] = ""
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("StartingBlockIndex") is not None:
+        out["starting_block_index"] = data["StartingBlockIndex"]
     return out

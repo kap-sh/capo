@@ -31,4 +31,16 @@ def serialize_json(value: ListPoliciesInput) -> dict:
 
 def deserialize_json(data: dict) -> ListPoliciesInput:
     out: ListPoliciesInput = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("status") is not None:
+        import capo_network_security_manager.types.entity_status_filter
+
+        out["status"] = (
+            capo_network_security_manager.types.entity_status_filter.deserialize_json(
+                data["status"]
+            )
+        )
     return out

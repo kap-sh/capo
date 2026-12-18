@@ -98,6 +98,10 @@ def serialize_json(value: UpdateDataAutomationProjectRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateDataAutomationProjectRequest:
     out: UpdateDataAutomationProjectRequest = {}  # type: ignore[typeddict-item]
+    if data.get("projectArn") is not None:
+        out["project_arn"] = data["projectArn"]
+    else:
+        out["project_arn"] = ""
     if data.get("projectStage") is not None:
         import capo_bedrock_data_automation.types.data_automation_project_stage
 

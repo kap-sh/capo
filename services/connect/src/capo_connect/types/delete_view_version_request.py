@@ -27,4 +27,16 @@ def serialize_json(value: DeleteViewVersionRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteViewVersionRequest:
     out: DeleteViewVersionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
+    if data.get("ViewId") is not None:
+        out["view_id"] = data["ViewId"]
+    else:
+        out["view_id"] = ""
+    if data.get("ViewVersion") is not None:
+        out["view_version"] = data["ViewVersion"]
+    else:
+        out["view_version"] = 0
     return out

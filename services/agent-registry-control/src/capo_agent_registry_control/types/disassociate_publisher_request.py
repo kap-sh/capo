@@ -23,4 +23,8 @@ def serialize_json(value: DisassociatePublisherRequest) -> dict:
 
 def deserialize_json(data: dict) -> DisassociatePublisherRequest:
     out: DisassociatePublisherRequest = {}  # type: ignore[typeddict-item]
+    if data.get("recordArn") is not None:
+        out["record_arn"] = data["recordArn"]
+    else:
+        out["record_arn"] = ""
     return out

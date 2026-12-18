@@ -38,4 +38,6 @@ def deserialize_json(data: dict) -> UsagePlanKeys:
         out["items"] = capo_api_gateway.types.list_of_usage_plan_key.deserialize_json(
             data["item"]
         )
+    if data.get("position") is not None:
+        out["position"] = data["position"]
     return out

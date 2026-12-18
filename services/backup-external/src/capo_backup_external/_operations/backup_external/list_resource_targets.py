@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_backup_external.types.list_resource_targets_output.ListResourceTargetsOutput:
     out: capo_backup_external.types.list_resource_targets_output.ListResourceTargetsOutput = capo_backup_external.types.list_resource_targets_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -76,7 +76,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_backup_external.types.list_resource_targets_output.ListResourceTargetsOutput:
     out: capo_backup_external.types.list_resource_targets_output.ListResourceTargetsOutput = capo_backup_external.types.list_resource_targets_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

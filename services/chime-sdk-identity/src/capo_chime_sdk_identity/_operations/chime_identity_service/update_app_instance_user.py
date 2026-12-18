@@ -79,7 +79,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_chime_sdk_identity.types.update_app_instance_user_response.UpdateAppInstanceUserResponse:
     out: capo_chime_sdk_identity.types.update_app_instance_user_response.UpdateAppInstanceUserResponse = capo_chime_sdk_identity.types.update_app_instance_user_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -88,7 +88,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_chime_sdk_identity.types.update_app_instance_user_response.UpdateAppInstanceUserResponse:
     out: capo_chime_sdk_identity.types.update_app_instance_user_response.UpdateAppInstanceUserResponse = capo_chime_sdk_identity.types.update_app_instance_user_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

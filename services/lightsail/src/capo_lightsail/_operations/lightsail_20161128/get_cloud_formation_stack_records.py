@@ -76,7 +76,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_lightsail.types.get_cloud_formation_stack_records_result.GetCloudFormationStackRecordsResult:
     out: capo_lightsail.types.get_cloud_formation_stack_records_result.GetCloudFormationStackRecordsResult = capo_lightsail.types.get_cloud_formation_stack_records_result.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -85,7 +85,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_lightsail.types.get_cloud_formation_stack_records_result.GetCloudFormationStackRecordsResult:
     out: capo_lightsail.types.get_cloud_formation_stack_records_result.GetCloudFormationStackRecordsResult = capo_lightsail.types.get_cloud_formation_stack_records_result.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

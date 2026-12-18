@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_cloudwatch_logs.types.list_log_groups_response.ListLogGroupsResponse:
     out: capo_cloudwatch_logs.types.list_log_groups_response.ListLogGroupsResponse = (
         capo_cloudwatch_logs.types.list_log_groups_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_cloudwatch_logs.types.list_log_groups_response.ListLogGroupsResponse:
     out: capo_cloudwatch_logs.types.list_log_groups_response.ListLogGroupsResponse = (
         capo_cloudwatch_logs.types.list_log_groups_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

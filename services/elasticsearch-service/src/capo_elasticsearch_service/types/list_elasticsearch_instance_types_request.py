@@ -30,4 +30,14 @@ def serialize_json(value: ListElasticsearchInstanceTypesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListElasticsearchInstanceTypesRequest:
     out: ListElasticsearchInstanceTypesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ElasticsearchVersion") is not None:
+        out["elasticsearch_version"] = data["ElasticsearchVersion"]
+    else:
+        out["elasticsearch_version"] = ""
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
     return out

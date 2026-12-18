@@ -45,6 +45,10 @@ def serialize_json(value: StartSpeakerSearchTaskRequest) -> dict:
 
 def deserialize_json(data: dict) -> StartSpeakerSearchTaskRequest:
     out: StartSpeakerSearchTaskRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Identifier") is not None:
+        out["identifier"] = data["Identifier"]
+    else:
+        out["identifier"] = ""
     if data.get("VoiceProfileDomainArn") is not None:
         out["voice_profile_domain_arn"] = data["VoiceProfileDomainArn"]
     else:

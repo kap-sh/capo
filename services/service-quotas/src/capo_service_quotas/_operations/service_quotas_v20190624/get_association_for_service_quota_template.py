@@ -76,7 +76,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_service_quotas.types.get_association_for_service_quota_template_response.GetAssociationForServiceQuotaTemplateResponse:
     out: capo_service_quotas.types.get_association_for_service_quota_template_response.GetAssociationForServiceQuotaTemplateResponse = capo_service_quotas.types.get_association_for_service_quota_template_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -85,7 +85,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_service_quotas.types.get_association_for_service_quota_template_response.GetAssociationForServiceQuotaTemplateResponse:
     out: capo_service_quotas.types.get_association_for_service_quota_template_response.GetAssociationForServiceQuotaTemplateResponse = capo_service_quotas.types.get_association_for_service_quota_template_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

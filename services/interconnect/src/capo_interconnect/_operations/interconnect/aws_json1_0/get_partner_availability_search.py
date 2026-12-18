@@ -77,7 +77,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_interconnect.types.get_partner_availability_search_response.GetPartnerAvailabilitySearchResponse:
     out: capo_interconnect.types.get_partner_availability_search_response.GetPartnerAvailabilitySearchResponse = capo_interconnect.types.get_partner_availability_search_response.deserialize_aws_json_1_0(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -86,7 +86,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_interconnect.types.get_partner_availability_search_response.GetPartnerAvailabilitySearchResponse:
     out: capo_interconnect.types.get_partner_availability_search_response.GetPartnerAvailabilitySearchResponse = capo_interconnect.types.get_partner_availability_search_response.deserialize_aws_json_1_0(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

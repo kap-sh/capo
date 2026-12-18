@@ -37,6 +37,10 @@ def serialize_json(value: CreateMountSessionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateMountSessionRequest:
     out: CreateMountSessionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FileSystemId") is not None:
+        out["file_system_id"] = data["FileSystemId"]
+    else:
+        out["file_system_id"] = ""
     if data.get("PreferredAvailabilityZoneId") is not None:
         out["preferred_availability_zone_id"] = data["PreferredAvailabilityZoneId"]
     if data.get("NetworkOrigin") is not None:

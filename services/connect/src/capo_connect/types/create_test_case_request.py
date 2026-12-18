@@ -92,6 +92,10 @@ def serialize_json(value: CreateTestCaseRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateTestCaseRequest:
     out: CreateTestCaseRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

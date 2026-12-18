@@ -47,7 +47,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_forecast.types.list_explainability_exports_response.ListExplainabilityExportsResponse:
     out: capo_forecast.types.list_explainability_exports_response.ListExplainabilityExportsResponse = capo_forecast.types.list_explainability_exports_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -56,7 +56,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_forecast.types.list_explainability_exports_response.ListExplainabilityExportsResponse:
     out: capo_forecast.types.list_explainability_exports_response.ListExplainabilityExportsResponse = capo_forecast.types.list_explainability_exports_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

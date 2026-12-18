@@ -51,6 +51,10 @@ def serialize_json(value: CreateStorageProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateStorageProfileRequest:
     out: CreateStorageProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
     else:

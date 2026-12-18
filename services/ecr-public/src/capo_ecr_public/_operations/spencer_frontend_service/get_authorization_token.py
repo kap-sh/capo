@@ -53,7 +53,7 @@ def handle_response(
     capo_ecr_public.types.get_authorization_token_response.GetAuthorizationTokenResponse
 ):
     out: capo_ecr_public.types.get_authorization_token_response.GetAuthorizationTokenResponse = capo_ecr_public.types.get_authorization_token_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -64,7 +64,7 @@ async def async_handle_response(
     capo_ecr_public.types.get_authorization_token_response.GetAuthorizationTokenResponse
 ):
     out: capo_ecr_public.types.get_authorization_token_response.GetAuthorizationTokenResponse = capo_ecr_public.types.get_authorization_token_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

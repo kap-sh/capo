@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_ssm.types.get_resource_policies_response.GetResourcePoliciesResponse:
     out: capo_ssm.types.get_resource_policies_response.GetResourcePoliciesResponse = (
         capo_ssm.types.get_resource_policies_response.deserialize_aws_json_1_1(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_ssm.types.get_resource_policies_response.GetResourcePoliciesResponse:
     out: capo_ssm.types.get_resource_policies_response.GetResourcePoliciesResponse = (
         capo_ssm.types.get_resource_policies_response.deserialize_aws_json_1_1(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

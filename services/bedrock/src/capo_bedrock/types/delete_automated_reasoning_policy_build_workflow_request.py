@@ -29,4 +29,24 @@ def serialize_json(value: DeleteAutomatedReasoningPolicyBuildWorkflowRequest) ->
 
 def deserialize_json(data: dict) -> DeleteAutomatedReasoningPolicyBuildWorkflowRequest:
     out: DeleteAutomatedReasoningPolicyBuildWorkflowRequest = {}  # type: ignore[typeddict-item]
+    if data.get("policyArn") is not None:
+        out["policy_arn"] = data["policyArn"]
+    else:
+        out["policy_arn"] = ""
+    if data.get("buildWorkflowId") is not None:
+        out["build_workflow_id"] = data["buildWorkflowId"]
+    else:
+        out["build_workflow_id"] = ""
+    if data.get("lastUpdatedAt") is not None:
+        import capo_bedrock.types.timestamp
+
+        out["last_updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+            data["lastUpdatedAt"]
+        )
+    else:
+        import datetime
+
+        out["last_updated_at"] = datetime.datetime.fromtimestamp(
+            0, tz=datetime.timezone.utc
+        )
     return out

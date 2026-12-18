@@ -30,6 +30,10 @@ def serialize_json(value: UnarchiveFindingsRequest) -> dict:
 
 def deserialize_json(data: dict) -> UnarchiveFindingsRequest:
     out: UnarchiveFindingsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DetectorId") is not None:
+        out["detector_id"] = data["DetectorId"]
+    else:
+        out["detector_id"] = ""
     if data.get("findingIds") is not None:
         import capo_guardduty.types.finding_ids
 

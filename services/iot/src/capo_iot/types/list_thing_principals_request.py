@@ -27,4 +27,12 @@ def serialize_json(value: ListThingPrincipalsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListThingPrincipalsRequest:
     out: ListThingPrincipalsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("thingName") is not None:
+        out["thing_name"] = data["thingName"]
+    else:
+        out["thing_name"] = ""
     return out

@@ -35,4 +35,8 @@ def deserialize_json(data: dict) -> ListGroupResourcesRequest:
         out["next_token"] = data["NextToken"]
     if data.get("MaxResults") is not None:
         out["max_results"] = data["MaxResults"]
+    if data.get("GroupIdentifier") is not None:
+        out["group_identifier"] = data["GroupIdentifier"]
+    else:
+        out["group_identifier"] = ""
     return out

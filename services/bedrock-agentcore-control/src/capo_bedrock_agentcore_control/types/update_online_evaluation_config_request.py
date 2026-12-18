@@ -130,6 +130,10 @@ def deserialize_json(data: dict) -> UpdateOnlineEvaluationConfigRequest:
     out: UpdateOnlineEvaluationConfigRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("onlineEvaluationConfigId") is not None:
+        out["online_evaluation_config_id"] = data["onlineEvaluationConfigId"]
+    else:
+        out["online_evaluation_config_id"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("rule") is not None:

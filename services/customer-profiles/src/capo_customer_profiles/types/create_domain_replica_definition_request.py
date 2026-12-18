@@ -36,6 +36,10 @@ def serialize_json(value: CreateDomainReplicaDefinitionRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateDomainReplicaDefinitionRequest:
     out: CreateDomainReplicaDefinitionRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("Region") is not None:
         out["region"] = data["Region"]
     else:

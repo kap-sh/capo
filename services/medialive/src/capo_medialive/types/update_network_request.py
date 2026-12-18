@@ -61,6 +61,10 @@ def deserialize_json(data: dict) -> UpdateNetworkRequest:
         )
     if data.get("name") is not None:
         out["name"] = data["name"]
+    if data.get("NetworkId") is not None:
+        out["network_id"] = data["NetworkId"]
+    else:
+        out["network_id"] = ""
     if data.get("routes") is not None:
         import capo_medialive.types.__list_of_route_update_request
 

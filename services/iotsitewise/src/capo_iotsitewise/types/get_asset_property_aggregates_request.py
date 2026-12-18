@@ -53,4 +53,60 @@ def serialize_json(value: GetAssetPropertyAggregatesRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetAssetPropertyAggregatesRequest:
     out: GetAssetPropertyAggregatesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("assetId") is not None:
+        out["asset_id"] = data["assetId"]
+    if data.get("propertyId") is not None:
+        out["property_id"] = data["propertyId"]
+    if data.get("propertyAlias") is not None:
+        out["property_alias"] = data["propertyAlias"]
+    if data.get("aggregateTypes") is not None:
+        import capo_iotsitewise.types.aggregate_types
+
+        out["aggregate_types"] = (
+            capo_iotsitewise.types.aggregate_types.deserialize_json(
+                data["aggregateTypes"]
+            )
+        )
+    else:
+        out["aggregate_types"] = []
+    if data.get("resolution") is not None:
+        out["resolution"] = data["resolution"]
+    else:
+        out["resolution"] = ""
+    if data.get("qualities") is not None:
+        import capo_iotsitewise.types.qualities
+
+        out["qualities"] = capo_iotsitewise.types.qualities.deserialize_json(
+            data["qualities"]
+        )
+    if data.get("startDate") is not None:
+        import capo_iotsitewise.types.timestamp
+
+        out["start_date"] = capo_iotsitewise.types.timestamp.deserialize_json(
+            data["startDate"]
+        )
+    else:
+        import datetime
+
+        out["start_date"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("endDate") is not None:
+        import capo_iotsitewise.types.timestamp
+
+        out["end_date"] = capo_iotsitewise.types.timestamp.deserialize_json(
+            data["endDate"]
+        )
+    else:
+        import datetime
+
+        out["end_date"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("timeOrdering") is not None:
+        import capo_iotsitewise.types.time_ordering
+
+        out["time_ordering"] = capo_iotsitewise.types.time_ordering.deserialize_json(
+            data["timeOrdering"]
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

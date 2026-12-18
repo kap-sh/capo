@@ -30,4 +30,24 @@ def serialize_json(value: ListTypesRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListTypesRequest:
     out: ListTypesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("apiId") is not None:
+        out["api_id"] = data["apiId"]
+    else:
+        out["api_id"] = ""
+    if data.get("format") is not None:
+        import capo_appsync.types.type_definition_format
+
+        out["format"] = capo_appsync.types.type_definition_format.deserialize_json(
+            data["format"]
+        )
+    else:
+        import typing
+
+        out["format"] = typing.cast(
+            "capo_appsync.types.type_definition_format.TypeDefinitionFormat", ""
+        )
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
     return out

@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_amplifybackend.types.update_backend_api_response.UpdateBackendAPIResponse:
     out: capo_amplifybackend.types.update_backend_api_response.UpdateBackendAPIResponse = capo_amplifybackend.types.update_backend_api_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_amplifybackend.types.update_backend_api_response.UpdateBackendAPIResponse:
     out: capo_amplifybackend.types.update_backend_api_response.UpdateBackendAPIResponse = capo_amplifybackend.types.update_backend_api_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

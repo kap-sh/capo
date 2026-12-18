@@ -23,4 +23,8 @@ def serialize_json(value: GetHostedZoneAssociationInput) -> dict:
 
 def deserialize_json(data: dict) -> GetHostedZoneAssociationInput:
     out: GetHostedZoneAssociationInput = {}  # type: ignore[typeddict-item]
+    if data.get("hostedZoneAssociationId") is not None:
+        out["hosted_zone_association_id"] = data["hostedZoneAssociationId"]
+    else:
+        out["hosted_zone_association_id"] = ""
     return out

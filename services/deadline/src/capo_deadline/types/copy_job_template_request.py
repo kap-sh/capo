@@ -37,6 +37,18 @@ def serialize_json(value: CopyJobTemplateRequest) -> dict:
 
 def deserialize_json(data: dict) -> CopyJobTemplateRequest:
     out: CopyJobTemplateRequest = {}  # type: ignore[typeddict-item]
+    if data.get("farmId") is not None:
+        out["farm_id"] = data["farmId"]
+    else:
+        out["farm_id"] = ""
+    if data.get("queueId") is not None:
+        out["queue_id"] = data["queueId"]
+    else:
+        out["queue_id"] = ""
+    if data.get("jobId") is not None:
+        out["job_id"] = data["jobId"]
+    else:
+        out["job_id"] = ""
     if data.get("targetS3Location") is not None:
         import capo_deadline.types.s3_location
 

@@ -72,6 +72,10 @@ def deserialize_json(data: dict) -> UpdateFindingsFilterRequest:
         out["finding_criteria"] = capo_macie2.types.finding_criteria.deserialize_json(
             data["findingCriteria"]
         )
+    if data.get("id") is not None:
+        out["id"] = data["id"]
+    else:
+        out["id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("position") is not None:

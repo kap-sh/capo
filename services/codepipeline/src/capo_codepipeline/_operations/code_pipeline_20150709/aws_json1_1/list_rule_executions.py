@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.list_rule_executions_output.ListRuleExecutionsOutput:
     out: capo_codepipeline.types.list_rule_executions_output.ListRuleExecutionsOutput = capo_codepipeline.types.list_rule_executions_output.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -66,7 +66,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.list_rule_executions_output.ListRuleExecutionsOutput:
     out: capo_codepipeline.types.list_rule_executions_output.ListRuleExecutionsOutput = capo_codepipeline.types.list_rule_executions_output.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

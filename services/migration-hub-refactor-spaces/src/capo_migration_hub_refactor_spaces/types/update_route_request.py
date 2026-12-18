@@ -35,6 +35,18 @@ def serialize_json(value: UpdateRouteRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateRouteRequest:
     out: UpdateRouteRequest = {}  # type: ignore[typeddict-item]
+    if data.get("EnvironmentIdentifier") is not None:
+        out["environment_identifier"] = data["EnvironmentIdentifier"]
+    else:
+        out["environment_identifier"] = ""
+    if data.get("ApplicationIdentifier") is not None:
+        out["application_identifier"] = data["ApplicationIdentifier"]
+    else:
+        out["application_identifier"] = ""
+    if data.get("RouteIdentifier") is not None:
+        out["route_identifier"] = data["RouteIdentifier"]
+    else:
+        out["route_identifier"] = ""
     if data.get("ActivationState") is not None:
         out["activation_state"] = data["ActivationState"]
     else:

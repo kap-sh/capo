@@ -58,6 +58,10 @@ def serialize_json(value: PredictQAResultsRequest) -> dict:
 
 def deserialize_json(data: dict) -> PredictQAResultsRequest:
     out: PredictQAResultsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
     if data.get("QueryText") is not None:
         out["query_text"] = data["QueryText"]
     else:

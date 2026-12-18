@@ -88,6 +88,10 @@ def serialize_json(value: CreateCommandRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateCommandRequest:
     out: CreateCommandRequest = {}  # type: ignore[typeddict-item]
+    if data.get("commandId") is not None:
+        out["command_id"] = data["commandId"]
+    else:
+        out["command_id"] = ""
     if data.get("namespace") is not None:
         import capo_iot.types.command_namespace
 

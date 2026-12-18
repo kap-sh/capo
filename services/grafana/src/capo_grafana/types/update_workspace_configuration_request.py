@@ -36,6 +36,10 @@ def deserialize_json(data: dict) -> UpdateWorkspaceConfigurationRequest:
         out["configuration"] = data["configuration"]
     else:
         out["configuration"] = ""
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
     if data.get("grafanaVersion") is not None:
         out["grafana_version"] = data["grafanaVersion"]
     return out

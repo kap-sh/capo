@@ -66,7 +66,7 @@ def handle_response(
     capo_workspaces_web.types.update_session_logger_response.UpdateSessionLoggerResponse
 ):
     out: capo_workspaces_web.types.update_session_logger_response.UpdateSessionLoggerResponse = capo_workspaces_web.types.update_session_logger_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -77,7 +77,7 @@ async def async_handle_response(
     capo_workspaces_web.types.update_session_logger_response.UpdateSessionLoggerResponse
 ):
     out: capo_workspaces_web.types.update_session_logger_response.UpdateSessionLoggerResponse = capo_workspaces_web.types.update_session_logger_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

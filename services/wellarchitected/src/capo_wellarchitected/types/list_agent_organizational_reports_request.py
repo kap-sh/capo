@@ -29,4 +29,16 @@ def serialize_json(value: ListAgentOrganizationalReportsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListAgentOrganizationalReportsRequest:
     out: ListAgentOrganizationalReportsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
+    if data.get("state") is not None:
+        import capo_wellarchitected.types.organizational_report_state
+
+        out["state"] = (
+            capo_wellarchitected.types.organizational_report_state.deserialize_json(
+                data["state"]
+            )
+        )
     return out

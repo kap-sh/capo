@@ -79,7 +79,7 @@ def handle_response(
 ) -> capo_finspace.types.create_kx_database_response.CreateKxDatabaseResponse:
     out: capo_finspace.types.create_kx_database_response.CreateKxDatabaseResponse = (
         capo_finspace.types.create_kx_database_response.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -90,7 +90,7 @@ async def async_handle_response(
 ) -> capo_finspace.types.create_kx_database_response.CreateKxDatabaseResponse:
     out: capo_finspace.types.create_kx_database_response.CreateKxDatabaseResponse = (
         capo_finspace.types.create_kx_database_response.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

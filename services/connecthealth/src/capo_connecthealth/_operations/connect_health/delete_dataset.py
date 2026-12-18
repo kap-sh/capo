@@ -68,7 +68,7 @@ def handle_response(
 ) -> capo_connecthealth.types.delete_dataset_output.DeleteDatasetOutput:
     out: capo_connecthealth.types.delete_dataset_output.DeleteDatasetOutput = (
         capo_connecthealth.types.delete_dataset_output.deserialize_json(
-            json.loads(response.read())
+            json.loads(response.read() or b"{}")
         )
     )
     return out
@@ -79,7 +79,7 @@ async def async_handle_response(
 ) -> capo_connecthealth.types.delete_dataset_output.DeleteDatasetOutput:
     out: capo_connecthealth.types.delete_dataset_output.DeleteDatasetOutput = (
         capo_connecthealth.types.delete_dataset_output.deserialize_json(
-            json.loads(await response.aread())
+            json.loads(await response.aread() or b"{}")
         )
     )
     return out

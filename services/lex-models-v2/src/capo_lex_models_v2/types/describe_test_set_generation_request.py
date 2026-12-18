@@ -21,4 +21,8 @@ def serialize_json(value: DescribeTestSetGenerationRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeTestSetGenerationRequest:
     out: DescribeTestSetGenerationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("testSetGenerationId") is not None:
+        out["test_set_generation_id"] = data["testSetGenerationId"]
+    else:
+        out["test_set_generation_id"] = ""
     return out

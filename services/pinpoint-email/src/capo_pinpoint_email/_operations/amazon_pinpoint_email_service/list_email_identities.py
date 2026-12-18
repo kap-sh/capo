@@ -48,7 +48,7 @@ def handle_response(
     capo_pinpoint_email.types.list_email_identities_response.ListEmailIdentitiesResponse
 ):
     out: capo_pinpoint_email.types.list_email_identities_response.ListEmailIdentitiesResponse = capo_pinpoint_email.types.list_email_identities_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -59,7 +59,7 @@ async def async_handle_response(
     capo_pinpoint_email.types.list_email_identities_response.ListEmailIdentitiesResponse
 ):
     out: capo_pinpoint_email.types.list_email_identities_response.ListEmailIdentitiesResponse = capo_pinpoint_email.types.list_email_identities_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

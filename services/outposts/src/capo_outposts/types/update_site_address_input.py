@@ -37,6 +37,10 @@ def serialize_json(value: UpdateSiteAddressInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateSiteAddressInput:
     out: UpdateSiteAddressInput = {}  # type: ignore[typeddict-item]
+    if data.get("SiteId") is not None:
+        out["site_id"] = data["SiteId"]
+    else:
+        out["site_id"] = ""
     if data.get("AddressType") is not None:
         import capo_outposts.types.address_type
 

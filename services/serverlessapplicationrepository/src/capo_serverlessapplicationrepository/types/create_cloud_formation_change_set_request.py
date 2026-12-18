@@ -133,6 +133,10 @@ def serialize_json(value: CreateCloudFormationChangeSetRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateCloudFormationChangeSetRequest:
     out: CreateCloudFormationChangeSetRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ApplicationId") is not None:
+        out["application_id"] = data["ApplicationId"]
+    else:
+        out["application_id"] = ""
     if data.get("capabilities") is not None:
         import capo_serverlessapplicationrepository.types.__list_of__string
 

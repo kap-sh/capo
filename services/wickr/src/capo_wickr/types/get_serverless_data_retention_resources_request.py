@@ -21,4 +21,8 @@ def serialize_json(value: GetServerlessDataRetentionResourcesRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetServerlessDataRetentionResourcesRequest:
     out: GetServerlessDataRetentionResourcesRequest = {}  # type: ignore[typeddict-item]
+    if data.get("networkId") is not None:
+        out["network_id"] = data["networkId"]
+    else:
+        out["network_id"] = ""
     return out

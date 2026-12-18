@@ -51,4 +51,46 @@ def serialize_json(value: GetTileInput) -> dict:
 
 def deserialize_json(data: dict) -> GetTileInput:
     out: GetTileInput = {}  # type: ignore[typeddict-item]
+    if data.get("x") is not None:
+        out["x"] = data["x"]
+    else:
+        out["x"] = 0
+    if data.get("y") is not None:
+        out["y"] = data["y"]
+    else:
+        out["y"] = 0
+    if data.get("z") is not None:
+        out["z"] = data["z"]
+    else:
+        out["z"] = 0
+    if data.get("ImageAssets") is not None:
+        import capo_sagemaker_geospatial.types.string_list_input
+
+        out["image_assets"] = (
+            capo_sagemaker_geospatial.types.string_list_input.deserialize_json(
+                data["ImageAssets"]
+            )
+        )
+    else:
+        out["image_assets"] = []
+    if data.get("Target") is not None:
+        out["target"] = data["Target"]
+    else:
+        out["target"] = ""
+    if data.get("Arn") is not None:
+        out["arn"] = data["Arn"]
+    else:
+        out["arn"] = ""
+    if data.get("ImageMask") is not None:
+        out["image_mask"] = data["ImageMask"]
+    if data.get("OutputFormat") is not None:
+        out["output_format"] = data["OutputFormat"]
+    if data.get("TimeRangeFilter") is not None:
+        out["time_range_filter"] = data["TimeRangeFilter"]
+    if data.get("PropertyFilters") is not None:
+        out["property_filters"] = data["PropertyFilters"]
+    if data.get("OutputDataType") is not None:
+        out["output_data_type"] = data["OutputDataType"]
+    if data.get("ExecutionRoleArn") is not None:
+        out["execution_role_arn"] = data["ExecutionRoleArn"]
     return out

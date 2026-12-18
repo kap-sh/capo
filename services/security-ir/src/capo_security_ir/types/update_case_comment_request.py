@@ -28,6 +28,14 @@ def serialize_json(value: UpdateCaseCommentRequest) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCaseCommentRequest:
     out: UpdateCaseCommentRequest = {}  # type: ignore[typeddict-item]
+    if data.get("caseId") is not None:
+        out["case_id"] = data["caseId"]
+    else:
+        out["case_id"] = ""
+    if data.get("commentId") is not None:
+        out["comment_id"] = data["commentId"]
+    else:
+        out["comment_id"] = ""
     if data.get("body") is not None:
         out["body"] = data["body"]
     else:

@@ -47,6 +47,14 @@ def serialize_json(value: BatchGetCalculatedAttributeForProfileRequest) -> dict:
 
 def deserialize_json(data: dict) -> BatchGetCalculatedAttributeForProfileRequest:
     out: BatchGetCalculatedAttributeForProfileRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CalculatedAttributeName") is not None:
+        out["calculated_attribute_name"] = data["CalculatedAttributeName"]
+    else:
+        out["calculated_attribute_name"] = ""
+    if data.get("DomainName") is not None:
+        out["domain_name"] = data["DomainName"]
+    else:
+        out["domain_name"] = ""
     if data.get("ProfileIds") is not None:
         import capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_id_list
 

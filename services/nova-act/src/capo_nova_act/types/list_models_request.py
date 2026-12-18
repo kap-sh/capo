@@ -16,4 +16,8 @@ def serialize_json(value: ListModelsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListModelsRequest:
     out: ListModelsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("clientCompatibilityVersion") is not None:
+        out["client_compatibility_version"] = data["clientCompatibilityVersion"]
+    else:
+        out["client_compatibility_version"] = 0
     return out

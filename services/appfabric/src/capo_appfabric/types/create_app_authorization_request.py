@@ -59,6 +59,10 @@ def serialize_json(value: CreateAppAuthorizationRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateAppAuthorizationRequest:
     out: CreateAppAuthorizationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("appBundleIdentifier") is not None:
+        out["app_bundle_identifier"] = data["appBundleIdentifier"]
+    else:
+        out["app_bundle_identifier"] = ""
     if data.get("app") is not None:
         out["app"] = data["app"]
     else:

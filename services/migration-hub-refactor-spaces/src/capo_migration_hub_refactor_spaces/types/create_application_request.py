@@ -68,6 +68,10 @@ def deserialize_json(data: dict) -> CreateApplicationRequest:
         out["name"] = data["Name"]
     else:
         out["name"] = ""
+    if data.get("EnvironmentIdentifier") is not None:
+        out["environment_identifier"] = data["EnvironmentIdentifier"]
+    else:
+        out["environment_identifier"] = ""
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]
     else:

@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.start_network_migration_deployer_job_response.StartNetworkMigrationDeployerJobResponse:
     out: capo_mgn.types.start_network_migration_deployer_job_response.StartNetworkMigrationDeployerJobResponse = capo_mgn.types.start_network_migration_deployer_job_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.start_network_migration_deployer_job_response.StartNetworkMigrationDeployerJobResponse:
     out: capo_mgn.types.start_network_migration_deployer_job_response.StartNetworkMigrationDeployerJobResponse = capo_mgn.types.start_network_migration_deployer_job_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

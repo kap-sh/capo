@@ -23,4 +23,12 @@ def serialize_json(value: GetSourceApiAssociationRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetSourceApiAssociationRequest:
     out: GetSourceApiAssociationRequest = {}  # type: ignore[typeddict-item]
+    if data.get("mergedApiIdentifier") is not None:
+        out["merged_api_identifier"] = data["mergedApiIdentifier"]
+    else:
+        out["merged_api_identifier"] = ""
+    if data.get("associationId") is not None:
+        out["association_id"] = data["associationId"]
+    else:
+        out["association_id"] = ""
     return out

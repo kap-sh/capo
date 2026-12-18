@@ -52,6 +52,10 @@ def serialize_json(value: SearchUsersRequest) -> dict:
 
 def deserialize_json(data: dict) -> SearchUsersRequest:
     out: SearchUsersRequest = {}  # type: ignore[typeddict-item]
+    if data.get("DirectoryId") is not None:
+        out["directory_id"] = data["DirectoryId"]
+    else:
+        out["directory_id"] = ""
     if data.get("Realm") is not None:
         out["realm"] = data["Realm"]
     if data.get("SearchString") is not None:

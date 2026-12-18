@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cognito_identity.types.get_principal_tag_attribute_map_response.GetPrincipalTagAttributeMapResponse:
     out: capo_cognito_identity.types.get_principal_tag_attribute_map_response.GetPrincipalTagAttributeMapResponse = capo_cognito_identity.types.get_principal_tag_attribute_map_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cognito_identity.types.get_principal_tag_attribute_map_response.GetPrincipalTagAttributeMapResponse:
     out: capo_cognito_identity.types.get_principal_tag_attribute_map_response.GetPrincipalTagAttributeMapResponse = capo_cognito_identity.types.get_principal_tag_attribute_map_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mediaconnect.types.update_router_network_interface_response.UpdateRouterNetworkInterfaceResponse:
     out: capo_mediaconnect.types.update_router_network_interface_response.UpdateRouterNetworkInterfaceResponse = capo_mediaconnect.types.update_router_network_interface_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mediaconnect.types.update_router_network_interface_response.UpdateRouterNetworkInterfaceResponse:
     out: capo_mediaconnect.types.update_router_network_interface_response.UpdateRouterNetworkInterfaceResponse = capo_mediaconnect.types.update_router_network_interface_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

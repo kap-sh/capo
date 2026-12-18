@@ -55,7 +55,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch_logs.types.get_data_protection_policy_response.GetDataProtectionPolicyResponse:
     out: capo_cloudwatch_logs.types.get_data_protection_policy_response.GetDataProtectionPolicyResponse = capo_cloudwatch_logs.types.get_data_protection_policy_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -64,7 +64,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch_logs.types.get_data_protection_policy_response.GetDataProtectionPolicyResponse:
     out: capo_cloudwatch_logs.types.get_data_protection_policy_response.GetDataProtectionPolicyResponse = capo_cloudwatch_logs.types.get_data_protection_policy_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

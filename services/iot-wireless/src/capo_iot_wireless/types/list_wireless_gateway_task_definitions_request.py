@@ -29,4 +29,16 @@ def serialize_json(value: ListWirelessGatewayTaskDefinitionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListWirelessGatewayTaskDefinitionsRequest:
     out: ListWirelessGatewayTaskDefinitionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("TaskDefinitionType") is not None:
+        import capo_iot_wireless.types.wireless_gateway_task_definition_type
+
+        out["task_definition_type"] = (
+            capo_iot_wireless.types.wireless_gateway_task_definition_type.deserialize_json(
+                data["TaskDefinitionType"]
+            )
+        )
     return out

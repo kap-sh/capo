@@ -70,6 +70,14 @@ def serialize_json(value: PutAnomalyDetectorRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutAnomalyDetectorRequest:
     out: PutAnomalyDetectorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("workspaceId") is not None:
+        out["workspace_id"] = data["workspaceId"]
+    else:
+        out["workspace_id"] = ""
+    if data.get("anomalyDetectorId") is not None:
+        out["anomaly_detector_id"] = data["anomalyDetectorId"]
+    else:
+        out["anomaly_detector_id"] = ""
     if data.get("evaluationIntervalInSeconds") is not None:
         out["evaluation_interval_in_seconds"] = data["evaluationIntervalInSeconds"]
     if data.get("missingDataAction") is not None:

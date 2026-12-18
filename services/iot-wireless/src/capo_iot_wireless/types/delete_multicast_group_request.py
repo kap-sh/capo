@@ -20,4 +20,8 @@ def serialize_json(value: DeleteMulticastGroupRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteMulticastGroupRequest:
     out: DeleteMulticastGroupRequest = {}  # type: ignore[typeddict-item]
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
+    else:
+        out["id"] = ""
     return out

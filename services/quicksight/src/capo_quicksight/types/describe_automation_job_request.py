@@ -33,4 +33,24 @@ def serialize_json(value: DescribeAutomationJobRequest) -> dict:
 
 def deserialize_json(data: dict) -> DescribeAutomationJobRequest:
     out: DescribeAutomationJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("AwsAccountId") is not None:
+        out["aws_account_id"] = data["AwsAccountId"]
+    else:
+        out["aws_account_id"] = ""
+    if data.get("AutomationGroupId") is not None:
+        out["automation_group_id"] = data["AutomationGroupId"]
+    else:
+        out["automation_group_id"] = ""
+    if data.get("AutomationId") is not None:
+        out["automation_id"] = data["AutomationId"]
+    else:
+        out["automation_id"] = ""
+    if data.get("IncludeInputPayload") is not None:
+        out["include_input_payload"] = data["IncludeInputPayload"]
+    if data.get("IncludeOutputPayload") is not None:
+        out["include_output_payload"] = data["IncludeOutputPayload"]
+    if data.get("JobId") is not None:
+        out["job_id"] = data["JobId"]
+    else:
+        out["job_id"] = ""
     return out

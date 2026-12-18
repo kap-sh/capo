@@ -28,6 +28,10 @@ def serialize_json(value: PutConfigurationSetReputationOptionsRequest) -> dict:
 
 def deserialize_json(data: dict) -> PutConfigurationSetReputationOptionsRequest:
     out: PutConfigurationSetReputationOptionsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ConfigurationSetName") is not None:
+        out["configuration_set_name"] = data["ConfigurationSetName"]
+    else:
+        out["configuration_set_name"] = ""
     if data.get("ReputationMetricsEnabled") is not None:
         out["reputation_metrics_enabled"] = data["ReputationMetricsEnabled"]
     return out

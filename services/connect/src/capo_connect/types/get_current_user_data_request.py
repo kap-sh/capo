@@ -41,6 +41,10 @@ def serialize_json(value: GetCurrentUserDataRequest) -> dict:
 
 def deserialize_json(data: dict) -> GetCurrentUserDataRequest:
     out: GetCurrentUserDataRequest = {}  # type: ignore[typeddict-item]
+    if data.get("InstanceId") is not None:
+        out["instance_id"] = data["InstanceId"]
+    else:
+        out["instance_id"] = ""
     if data.get("Filters") is not None:
         import capo_connect.types.user_data_filters
 

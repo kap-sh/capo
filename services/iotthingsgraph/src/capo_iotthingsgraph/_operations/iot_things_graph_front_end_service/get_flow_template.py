@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iotthingsgraph.types.get_flow_template_response.GetFlowTemplateResponse:
     out: capo_iotthingsgraph.types.get_flow_template_response.GetFlowTemplateResponse = capo_iotthingsgraph.types.get_flow_template_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iotthingsgraph.types.get_flow_template_response.GetFlowTemplateResponse:
     out: capo_iotthingsgraph.types.get_flow_template_response.GetFlowTemplateResponse = capo_iotthingsgraph.types.get_flow_template_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

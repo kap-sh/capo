@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_lambda_microvms.types.list_microvm_image_builds_output.ListMicrovmImageBuildsOutput:
     out: capo_lambda_microvms.types.list_microvm_image_builds_output.ListMicrovmImageBuildsOutput = capo_lambda_microvms.types.list_microvm_image_builds_output.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_lambda_microvms.types.list_microvm_image_builds_output.ListMicrovmImageBuildsOutput:
     out: capo_lambda_microvms.types.list_microvm_image_builds_output.ListMicrovmImageBuildsOutput = capo_lambda_microvms.types.list_microvm_image_builds_output.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

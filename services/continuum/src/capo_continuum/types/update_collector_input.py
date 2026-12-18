@@ -39,6 +39,10 @@ def serialize_json(value: UpdateCollectorInput) -> dict:
 
 def deserialize_json(data: dict) -> UpdateCollectorInput:
     out: UpdateCollectorInput = {}  # type: ignore[typeddict-item]
+    if data.get("collectorId") is not None:
+        out["collector_id"] = data["collectorId"]
+    else:
+        out["collector_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("k8ClusterRole") is not None:

@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_kafka.types.describe_cluster_operation_v2_response.DescribeClusterOperationV2Response:
     out: capo_kafka.types.describe_cluster_operation_v2_response.DescribeClusterOperationV2Response = capo_kafka.types.describe_cluster_operation_v2_response.deserialize_json(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -81,7 +81,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kafka.types.describe_cluster_operation_v2_response.DescribeClusterOperationV2Response:
     out: capo_kafka.types.describe_cluster_operation_v2_response.DescribeClusterOperationV2Response = capo_kafka.types.describe_cluster_operation_v2_response.deserialize_json(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

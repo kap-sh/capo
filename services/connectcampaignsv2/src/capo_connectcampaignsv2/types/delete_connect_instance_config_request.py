@@ -24,4 +24,10 @@ def serialize_json(value: DeleteConnectInstanceConfigRequest) -> dict:
 
 def deserialize_json(data: dict) -> DeleteConnectInstanceConfigRequest:
     out: DeleteConnectInstanceConfigRequest = {}  # type: ignore[typeddict-item]
+    if data.get("connectInstanceId") is not None:
+        out["connect_instance_id"] = data["connectInstanceId"]
+    else:
+        out["connect_instance_id"] = ""
+    if data.get("campaignDeletionPolicy") is not None:
+        out["campaign_deletion_policy"] = data["campaignDeletionPolicy"]
     return out

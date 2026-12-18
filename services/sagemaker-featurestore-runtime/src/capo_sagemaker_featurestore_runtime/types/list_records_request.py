@@ -42,6 +42,10 @@ def serialize_json(value: ListRecordsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListRecordsRequest:
     out: ListRecordsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("FeatureGroupName") is not None:
+        out["feature_group_name"] = data["FeatureGroupName"]
+    else:
+        out["feature_group_name"] = ""
     if data.get("MaxResults") is not None:
         out["max_results"] = data["MaxResults"]
     if data.get("NextToken") is not None:

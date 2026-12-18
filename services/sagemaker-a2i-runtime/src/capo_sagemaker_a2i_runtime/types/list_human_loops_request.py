@@ -41,4 +41,34 @@ def serialize_json(value: ListHumanLoopsRequest) -> dict:
 
 def deserialize_json(data: dict) -> ListHumanLoopsRequest:
     out: ListHumanLoopsRequest = {}  # type: ignore[typeddict-item]
+    if data.get("CreationTimeAfter") is not None:
+        import capo_sagemaker_a2i_runtime.types.timestamp
+
+        out["creation_time_after"] = (
+            capo_sagemaker_a2i_runtime.types.timestamp.deserialize_json(
+                data["CreationTimeAfter"]
+            )
+        )
+    if data.get("CreationTimeBefore") is not None:
+        import capo_sagemaker_a2i_runtime.types.timestamp
+
+        out["creation_time_before"] = (
+            capo_sagemaker_a2i_runtime.types.timestamp.deserialize_json(
+                data["CreationTimeBefore"]
+            )
+        )
+    if data.get("FlowDefinitionArn") is not None:
+        out["flow_definition_arn"] = data["FlowDefinitionArn"]
+    if data.get("SortOrder") is not None:
+        import capo_sagemaker_a2i_runtime.types.sort_order
+
+        out["sort_order"] = (
+            capo_sagemaker_a2i_runtime.types.sort_order.deserialize_json(
+                data["SortOrder"]
+            )
+        )
+    if data.get("NextToken") is not None:
+        out["next_token"] = data["NextToken"]
+    if data.get("MaxResults") is not None:
+        out["max_results"] = data["MaxResults"]
     return out

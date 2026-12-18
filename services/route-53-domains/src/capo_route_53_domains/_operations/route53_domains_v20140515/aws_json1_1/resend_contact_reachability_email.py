@@ -58,7 +58,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.resend_contact_reachability_email_response.ResendContactReachabilityEmailResponse:
     out: capo_route_53_domains.types.resend_contact_reachability_email_response.ResendContactReachabilityEmailResponse = capo_route_53_domains.types.resend_contact_reachability_email_response.deserialize_aws_json_1_1(
-        json.loads(response.read())
+        json.loads(response.read() or b"{}")
     )
     return out
 
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.resend_contact_reachability_email_response.ResendContactReachabilityEmailResponse:
     out: capo_route_53_domains.types.resend_contact_reachability_email_response.ResendContactReachabilityEmailResponse = capo_route_53_domains.types.resend_contact_reachability_email_response.deserialize_aws_json_1_1(
-        json.loads(await response.aread())
+        json.loads(await response.aread() or b"{}")
     )
     return out
 

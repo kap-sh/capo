@@ -56,6 +56,10 @@ def serialize_json(value: CreateNodeRequest) -> dict:
 
 def deserialize_json(data: dict) -> CreateNodeRequest:
     out: CreateNodeRequest = {}  # type: ignore[typeddict-item]
+    if data.get("ClusterId") is not None:
+        out["cluster_id"] = data["ClusterId"]
+    else:
+        out["cluster_id"] = ""
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("nodeInterfaceMappings") is not None:

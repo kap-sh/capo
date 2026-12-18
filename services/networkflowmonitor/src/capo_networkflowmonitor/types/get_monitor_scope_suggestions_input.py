@@ -26,4 +26,12 @@ def serialize_json(value: GetMonitorScopeSuggestionsInput) -> dict:
 
 def deserialize_json(data: dict) -> GetMonitorScopeSuggestionsInput:
     out: GetMonitorScopeSuggestionsInput = {}  # type: ignore[typeddict-item]
+    if data.get("monitorArn") is not None:
+        out["monitor_arn"] = data["monitorArn"]
+    else:
+        out["monitor_arn"] = ""
+    if data.get("maxResults") is not None:
+        out["max_results"] = data["maxResults"]
+    if data.get("nextToken") is not None:
+        out["next_token"] = data["nextToken"]
     return out
