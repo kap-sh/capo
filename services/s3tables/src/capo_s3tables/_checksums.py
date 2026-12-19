@@ -39,7 +39,7 @@ else:
         google_crc32c = None
 
 if TYPE_CHECKING:
-    import xxhash
+    import xxhash  # ty: ignore[unresolved-import]
 else:
     try:
         import xxhash
