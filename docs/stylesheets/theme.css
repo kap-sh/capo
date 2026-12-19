@@ -240,6 +240,7 @@
 
 /* Cards. */
 .md-typeset .grid.cards > ul > li {
+  position: relative;
   font-size: 0.72rem;
   border: 1px solid var(--capo-border);
   border-radius: 0.6rem;
@@ -259,6 +260,13 @@
 
 .md-typeset .grid.cards a {
   text-decoration: none;
+}
+
+/* Stretches the title link over its card, so the whole card is clickable. */
+.md-typeset .grid.cards a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 /* Landing page ---------------------------------------------------------- */
