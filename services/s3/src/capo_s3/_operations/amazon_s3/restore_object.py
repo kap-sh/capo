@@ -167,10 +167,9 @@ def build_request(
         headers["content-type"] = "application/xml"
     else:
         body = b""
-    if "checksum_algorithm" in input_:
-        capo_s3._checksums.set_request_checksum(
-            headers, body, input_.get("checksum_algorithm")
-        )
+    capo_s3._checksums.set_request_checksum(
+        headers, body, input_.get("checksum_algorithm")
+    )
     signer = (
         None
         if options.anonymous

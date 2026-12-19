@@ -190,6 +190,8 @@ SDK_ALGORITHM_HEADER = "x-amz-sdk-checksum-algorithm"
 TRAILER_HEADER = "x-amz-trailer"
 DECODED_LENGTH_HEADER = "x-amz-decoded-content-length"
 STREAMING_UNSIGNED_PAYLOAD_TRAILER = "STREAMING-UNSIGNED-PAYLOAD-TRAILER"
+# S3 rejects an aws-chunked chunk below this size, unless it is the last one.
+MIN_CHUNK_SIZE = 8 * 1024
 _FLEXIBLE_HEADERS: frozenset[str] = frozenset(
     spec.header for spec in ALGORITHMS.values()
 )
@@ -282,14 +284,15 @@ class TrailingChecksumStream(AsyncIterator[bytes], Iterator[bytes]):
     """A streaming request body in ``aws-chunked`` framing, hashed on its way out.
 
     Each chunk goes out as ``<hex size>\r\n<data>\r\n``; once the source is
-    exhausted, one last item carries the completion chunk and the trailer,
+    exhausted, one last item carries any data left, the completion chunk and the trailer,
     ``0\r\nx-amz-checksum-<algorithm>:<base64>\r\n\r\n``. The framing is part of
     the entity, not the transfer coding: the service parses it *after* the HTTP
     layer has undone ``Transfer-Encoding: chunked``, so a trailer in the HTTP
     trailer section never reaches it.
 
-    Empty chunks are skipped -- ``0\r\n`` is the completion chunk, so one in the
-    middle would end the body early. Whichever of ``__next__`` / ``__anext__``
+    Chunks smaller than ``MIN_CHUNK_SIZE`` are held back and joined, and only the
+    last one may stay smaller. That covers empty chunks too -- ``0\r\n`` is the
+    completion chunk, so one in the middle would end the body early. Whichever of ``__next__`` / ``__anext__``
     the transport drives is the one the wrapped stream supports.
     """
 
@@ -301,6 +304,7 @@ class TrailingChecksumStream(AsyncIterator[bytes], Iterator[bytes]):
         self.stream = stream
         self.algorithm = algorithm
         self.hasher = ALGORITHMS[algorithm].factory()
+        self._pending = bytearray()
         self._done = False
 
     @property
@@ -310,6 +314,18 @@ class TrailingChecksumStream(AsyncIterator[bytes], Iterator[bytes]):
     def _frame(self, chunk: bytes) -> bytes:
         self.hasher.update(chunk)
         return f"{len(chunk):x}\r\n".encode("ascii") + chunk + b"\r\n"
+
+    def _add(self, chunk: bytes) -> bytes | None:
+        """The next frame, or None while there is too little data for one."""
+        if not self._pending and len(chunk) >= MIN_CHUNK_SIZE:
+            return self._frame(chunk)
+        self._pending += chunk
+        return self._flush() if len(self._pending) >= MIN_CHUNK_SIZE else None
+
+    def _flush(self) -> bytes:
+        chunk = bytes(self._pending)
+        self._pending.clear()
+        return self._frame(chunk) if chunk else b""
 
     def _trailer(self) -> bytes:
         self._done = True
@@ -321,11 +337,11 @@ class TrailingChecksumStream(AsyncIterator[bytes], Iterator[bytes]):
         stream = cast(Iterator[bytes], self.stream)
         try:
             while True:
-                chunk = next(stream)
-                if chunk:
-                    return self._frame(chunk)
+                frame = self._add(next(stream))
+                if frame is not None:
+                    return frame
         except StopIteration:
-            return self._trailer()
+            return self._flush() + self._trailer()
 
     async def __anext__(self) -> bytes:
         if self._done:
@@ -333,11 +349,11 @@ class TrailingChecksumStream(AsyncIterator[bytes], Iterator[bytes]):
         stream = cast(AsyncIterator[bytes], self.stream)
         try:
             while True:
-                chunk = await stream.__anext__()
-                if chunk:
-                    return self._frame(chunk)
+                frame = self._add(await stream.__anext__())
+                if frame is not None:
+                    return frame
         except StopAsyncIteration:
-            return self._trailer()
+            return self._flush() + self._trailer()
 
 
 def trailing_checksum(

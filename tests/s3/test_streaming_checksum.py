@@ -115,22 +115,8 @@ class TestAsyncStreamingChecksum:  # unasync: generate
         )
         assert out.get("checksum_sha256") == expected_checksum("SHA256", b"")
 
-    async def test_small_chunks(
-        self,
-        async_s3: AsyncS3Client,
-        bucket: str,
-        s3_backend: str,
-        request: pytest.FixtureRequest,
-    ):
-        if s3_backend == "aws":
-            request.applymarker(
-                pytest.mark.xfail(
-                    strict=True,
-                    raises=ServiceError,
-                    reason="each yielded chunk becomes one aws-chunked frame and AWS rejects frames under 8 KiB "
-                    "(InvalidChunkSizeError); the SDK does not coalesce small chunks",
-                )
-            )
+    async def test_small_chunks(self, async_s3: AsyncS3Client, bucket: str):
+        # S3 rejects aws-chunked frames under 8 KiB (InvalidChunkSizeError), so the SDK joins small chunks.
         out = await async_s3.put_object(
             bucket,
             "small.bin",
@@ -200,6 +186,30 @@ class TestAsyncStreamingChecksum:  # unasync: generate
         )
         assert await aread_body(async_s3.get_object(bucket, "mpu.bin")) == PART + DATA
 
+    async def test_crc32_is_the_default(self, async_s3: AsyncS3Client, bucket: str):
+        # Nothing asked for: a buffered and a streamed upload both store a CRC32.
+        out = await async_s3.put_object(bucket, "default.bin", body=DATA)
+        assert out.get("checksum_crc32") == crc32_b64(DATA)
+        out = await async_s3.put_object(
+            bucket, "default-stream.bin", body=astream(parts_of(DATA, size=1000)), content_length=len(DATA)
+        )
+        assert out.get("checksum_crc32") == crc32_b64(DATA)
+        assert await aread_body(async_s3.get_object(bucket, "default-stream.bin", checksum_mode="ENABLED")) == DATA
+
+    async def test_multipart_without_a_declared_algorithm(self, async_s3: AsyncS3Client, bucket: str):
+        upload_id = (await async_s3.create_multipart_upload(bucket, "mpu-default.bin"))["upload_id"]
+        p1 = await async_s3.upload_part(bucket, "mpu-default.bin", part_number=1, upload_id=upload_id, body=PART)
+        p2 = await async_s3.upload_part(bucket, "mpu-default.bin", part_number=2, upload_id=upload_id, body=DATA)
+        await async_s3.complete_multipart_upload(
+            bucket,
+            "mpu-default.bin",
+            upload_id=upload_id,
+            multipart_upload={
+                "parts": [{"part_number": 1, "e_tag": p1["e_tag"]}, {"part_number": 2, "e_tag": p2["e_tag"]}]
+            },
+        )
+        assert await aread_body(async_s3.get_object(bucket, "mpu-default.bin")) == PART + DATA
+
 
 class TestStreamingChecksum:  # unasync: generated
     @pytest.mark.parametrize("algorithm", CHECKSUM_ALGORITHMS)
@@ -267,22 +277,8 @@ class TestStreamingChecksum:  # unasync: generated
         )
         assert out.get("checksum_sha256") == expected_checksum("SHA256", b"")
 
-    def test_small_chunks(
-        self,
-        s3: S3Client,
-        bucket: str,
-        s3_backend: str,
-        request: pytest.FixtureRequest,
-    ):
-        if s3_backend == "aws":
-            request.applymarker(
-                pytest.mark.xfail(
-                    strict=True,
-                    raises=ServiceError,
-                    reason="each yielded chunk becomes one aws-chunked frame and AWS rejects frames under 8 KiB "
-                    "(InvalidChunkSizeError); the SDK does not coalesce small chunks",
-                )
-            )
+    def test_small_chunks(self, s3: S3Client, bucket: str):
+        # S3 rejects aws-chunked frames under 8 KiB (InvalidChunkSizeError), so the SDK joins small chunks.
         out = s3.put_object(
             bucket,
             "small.bin",
@@ -351,3 +347,27 @@ class TestStreamingChecksum:  # unasync: generated
             },
         )
         assert read_body(s3.get_object(bucket, "mpu.bin")) == PART + DATA
+
+    def test_crc32_is_the_default(self, s3: S3Client, bucket: str):
+        # Nothing asked for: a buffered and a streamed upload both store a CRC32.
+        out = s3.put_object(bucket, "default.bin", body=DATA)
+        assert out.get("checksum_crc32") == crc32_b64(DATA)
+        out = s3.put_object(
+            bucket, "default-stream.bin", body=stream(parts_of(DATA, size=1000)), content_length=len(DATA)
+        )
+        assert out.get("checksum_crc32") == crc32_b64(DATA)
+        assert read_body(s3.get_object(bucket, "default-stream.bin", checksum_mode="ENABLED")) == DATA
+
+    def test_multipart_without_a_declared_algorithm(self, s3: S3Client, bucket: str):
+        upload_id = (s3.create_multipart_upload(bucket, "mpu-default.bin"))["upload_id"]
+        p1 = s3.upload_part(bucket, "mpu-default.bin", part_number=1, upload_id=upload_id, body=PART)
+        p2 = s3.upload_part(bucket, "mpu-default.bin", part_number=2, upload_id=upload_id, body=DATA)
+        s3.complete_multipart_upload(
+            bucket,
+            "mpu-default.bin",
+            upload_id=upload_id,
+            multipart_upload={
+                "parts": [{"part_number": 1, "e_tag": p1["e_tag"]}, {"part_number": 2, "e_tag": p2["e_tag"]}]
+            },
+        )
+        assert read_body(s3.get_object(bucket, "mpu-default.bin")) == PART + DATA

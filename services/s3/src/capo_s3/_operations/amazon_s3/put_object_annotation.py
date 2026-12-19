@@ -310,13 +310,12 @@ def build_request(
         header.lower() for header in headers
     ]:
         raise ValueError("Content-Length is required for streaming input")
-    if "checksum_algorithm" in input_:
-        if not capo_s3._checksums.set_request_checksum(
-            headers, body, input_.get("checksum_algorithm")
-        ):
-            body = capo_s3._checksums.trailing_checksum(
-                headers, cast(Iterator[bytes], body), input_.get("checksum_algorithm")
-            )
+    if not capo_s3._checksums.set_request_checksum(
+        headers, body, input_.get("checksum_algorithm")
+    ):
+        body = capo_s3._checksums.trailing_checksum(
+            headers, cast(Iterator[bytes], body), input_.get("checksum_algorithm")
+        )
     signer = (
         None
         if options.anonymous
@@ -420,15 +419,12 @@ async def async_build_request(
         header.lower() for header in headers
     ]:
         raise ValueError("Content-Length is required for streaming input")
-    if "checksum_algorithm" in input_:
-        if not capo_s3._checksums.set_request_checksum(
-            headers, body, input_.get("checksum_algorithm")
-        ):
-            body = capo_s3._checksums.trailing_checksum(
-                headers,
-                cast(AsyncIterator[bytes], body),
-                input_.get("checksum_algorithm"),
-            )
+    if not capo_s3._checksums.set_request_checksum(
+        headers, body, input_.get("checksum_algorithm")
+    ):
+        body = capo_s3._checksums.trailing_checksum(
+            headers, cast(AsyncIterator[bytes], body), input_.get("checksum_algorithm")
+        )
     signer = (
         None
         if options.anonymous
