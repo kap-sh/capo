@@ -4,6 +4,84 @@
 
 ### Highlights
 
+- feat(s3): send a CRC32 checksum with every upload by default (1 package)
+
+  Uploads used to carry a checksum only when you passed `checksum_algorithm`. Now `put_object`, `upload_part`, `put_object_annotation`, `restore_object`, `put_bucket_abac` and `put_bucket_accelerate_configuration` send a CRC32 when you choose nothing, as boto3 does. S3 checks the upload against it, and for `put_object` stores it with the object, so a later download can be validated quickly.
+
+  ```python
+  from capo_s3 import AsyncS3Client
+
+  async with AsyncS3Client() as s3:
+      out = await s3.put_object("my-bucket", "hello.txt", body=b"Hello, World!")
+      out.get("checksum_crc32")  # "7ErD0A=="
+  ```
+
+  A streamed body now goes out in `aws-chunked` encoding with the checksum at the end, so an S3-compatible server has to support trailing checksums to accept one. Chunks smaller than 8 KiB are joined before they are sent: S3 used to reject a streamed upload with a checksum when the stream yielded smaller ones.
+- feat: sync smithy models for 53 services (53 packages)
+- feat: add coda and coda-access services (2 packages)
+
+### Packages
+
+- [aws-sdk-acm v0.22.0](services/acm/CHANGELOG.md)
+- [aws-sdk-appstream v0.22.0](services/appstream/CHANGELOG.md)
+- [aws-sdk-bedrock-agentcore v0.25.0](services/bedrock-agentcore/CHANGELOG.md)
+- [aws-sdk-bedrock-agentcore-control v0.25.0](services/bedrock-agentcore-control/CHANGELOG.md)
+- [aws-sdk-billing v0.21.0](services/billing/CHANGELOG.md)
+- [aws-sdk-cleanrooms v0.23.0](services/cleanrooms/CHANGELOG.md)
+- [aws-sdk-cloudformation v0.20.0](services/cloudformation/CHANGELOG.md)
+- [aws-sdk-cloudfront v0.29.0](services/cloudfront/CHANGELOG.md)
+- [aws-sdk-cloudwatch-logs v0.26.0](services/cloudwatch-logs/CHANGELOG.md)
+- [aws-sdk-coda v0.1.0](services/coda/CHANGELOG.md)
+- [aws-sdk-coda-access v0.1.0](services/coda-access/CHANGELOG.md)
+- [aws-sdk-codebuild v0.20.0](services/codebuild/CHANGELOG.md)
+- [aws-sdk-codedeploy v0.20.0](services/codedeploy/CHANGELOG.md)
+- [aws-sdk-connect v0.23.0](services/connect/CHANGELOG.md)
+- [aws-sdk-connectcases v0.22.0](services/connectcases/CHANGELOG.md)
+- [aws-sdk-continuum v0.8.0](services/continuum/CHANGELOG.md)
+- [aws-sdk-cost-explorer v0.18.0](services/cost-explorer/CHANGELOG.md)
+- [aws-sdk-deadline v0.19.0](services/deadline/CHANGELOG.md)
+- [aws-sdk-detective v0.17.0](services/detective/CHANGELOG.md)
+- [aws-sdk-devops-agent v0.20.0](services/devops-agent/CHANGELOG.md)
+- [aws-sdk-dsql v0.18.0](services/dsql/CHANGELOG.md)
+- [aws-sdk-ec2 v0.37.0](services/ec2/CHANGELOG.md)
+- [aws-sdk-ecs v0.35.0](services/ecs/CHANGELOG.md)
+- [aws-sdk-eks v0.19.0](services/eks/CHANGELOG.md)
+- [aws-sdk-gamelift v0.18.0](services/gamelift/CHANGELOG.md)
+- [aws-sdk-glue v0.20.0](services/glue/CHANGELOG.md)
+- [aws-sdk-iam v0.32.0](services/iam/CHANGELOG.md)
+- [aws-sdk-iam-toolbox v0.16.0](services/iam-toolbox/CHANGELOG.md)
+- [aws-sdk-inspector-scan v0.17.0](services/inspector-scan/CHANGELOG.md)
+- [aws-sdk-invoicing v0.17.0](services/invoicing/CHANGELOG.md)
+- [aws-sdk-ivschat v0.18.0](services/ivschat/CHANGELOG.md)
+- [aws-sdk-kinesis-analytics-v2 v0.18.0](services/kinesis-analytics-v2/CHANGELOG.md)
+- [aws-sdk-lambda v0.34.0](services/lambda/CHANGELOG.md)
+- [aws-sdk-license-manager v0.18.0](services/license-manager/CHANGELOG.md)
+- [aws-sdk-license-manager-linux-subscriptions v0.17.0](services/license-manager-linux-subscriptions/CHANGELOG.md)
+- [aws-sdk-marketplace-agreement v0.19.0](services/marketplace-agreement/CHANGELOG.md)
+- [aws-sdk-marketplace-catalog v0.19.0](services/marketplace-catalog/CHANGELOG.md)
+- [aws-sdk-marketplace-discovery v0.18.0](services/marketplace-discovery/CHANGELOG.md)
+- [aws-sdk-network-firewall v0.19.0](services/network-firewall/CHANGELOG.md)
+- [aws-sdk-observabilityadmin v0.19.0](services/observabilityadmin/CHANGELOG.md)
+- [aws-sdk-omics v0.19.0](services/omics/CHANGELOG.md)
+- [aws-sdk-payment-cryptography v0.18.0](services/payment-cryptography/CHANGELOG.md)
+- [aws-sdk-payment-cryptography-data v0.18.0](services/payment-cryptography-data/CHANGELOG.md)
+- [aws-sdk-pinpoint-sms-voice-v2 v0.18.0](services/pinpoint-sms-voice-v2/CHANGELOG.md)
+- [aws-sdk-polly v0.19.0](services/polly/CHANGELOG.md)
+- [aws-sdk-rds v0.29.0](services/rds/CHANGELOG.md)
+- [aws-sdk-resiliencehubv2 v0.19.0](services/resiliencehubv2/CHANGELOG.md)
+- [aws-sdk-route-53 v0.28.0](services/route-53/CHANGELOG.md)
+- [aws-sdk-s3 v0.38.0](services/s3/CHANGELOG.md)
+- [aws-sdk-sagemaker v0.20.0](services/sagemaker/CHANGELOG.md)
+- [aws-sdk-securityhub v0.19.0](services/securityhub/CHANGELOG.md)
+- [aws-sdk-sesv2 v0.19.0](services/sesv2/CHANGELOG.md)
+- [aws-sdk-ssm-sap v0.17.0](services/ssm-sap/CHANGELOG.md)
+- [aws-sdk-sso-admin v0.19.0](services/sso-admin/CHANGELOG.md)
+- [aws-sdk-vpc-lattice v0.19.0](services/vpc-lattice/CHANGELOG.md)
+
+## 2026-12-19
+
+### Highlights
+
 - fix: send no Content-Length on a GET, HEAD or DELETE request without a body (239 packages)
 
   Requests that carry no body, such as S3's `get_object`, `head_object` and `delete_object`, used to send `Content-Length: 0`. They now leave the header out, as HTTP recommends for methods that expect no body. A POST, PUT or PATCH request without a body still sends `Content-Length: 0`.

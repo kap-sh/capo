@@ -1,5 +1,11 @@
 # aws-sdk-route-53
 
+## 0.28.0
+
+### Minor Changes
+
+- d544aa9: feat: sync smithy models for 53 services
+
 ## 0.27.0
 
 ### Minor Changes
