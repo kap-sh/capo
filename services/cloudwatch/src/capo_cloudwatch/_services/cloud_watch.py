@@ -272,6 +272,8 @@ class CloudWatchClientConfig(TypedDict, total=False, closed=True):
     region: str | None
     credentials_provider: IdentityProvider[Credentials] | None
     anonymous: bool | None
+    disable_request_compression: bool | None
+    request_min_compression_size_bytes: int | None
 
 
 class CloudWatchClient:
@@ -290,6 +292,8 @@ class CloudWatchClient:
         credentials: AWS credentials for request signing.
         credentials_provider: Provider that resolves AWS credentials. Takes precedence over ``credentials``.
         anonymous: Send requests unsigned, without resolving credentials, even for operations that require authentication.
+        disable_request_compression: Send request bodies uncompressed, even to operations that accept gzip. Defaults to ``False``.
+        request_min_compression_size_bytes: The smallest request body, in bytes, that gets compressed; 0 to 10485760. Defaults to 10240.
     """
 
     def __init__(
@@ -306,6 +310,8 @@ class CloudWatchClient:
         credentials: Credentials | None = None,
         credentials_provider: CredentialsProvider | None = None,
         anonymous: bool | None = None,
+        disable_request_compression: bool | None = None,
+        request_min_compression_size_bytes: int | None = None,
     ):
         client = Client(http_handler)
         # The handler the user gave us, or the default one for this environment.
@@ -342,6 +348,8 @@ class CloudWatchClient:
                 "region": region,
                 "credentials_provider": resolved_credentials_provider,
                 "anonymous": anonymous,
+                "disable_request_compression": disable_request_compression,
+                "request_min_compression_size_bytes": request_min_compression_size_bytes,
             }
         )
 
@@ -382,6 +390,14 @@ class CloudWatchClient:
                 "credentials_provider", self._config.get("credentials_provider")
             ),
             anonymous=overrides.get("anonymous", self._config.get("anonymous")),
+            disable_request_compression=overrides.get(
+                "disable_request_compression",
+                self._config.get("disable_request_compression"),
+            ),
+            request_min_compression_size_bytes=overrides.get(
+                "request_min_compression_size_bytes",
+                self._config.get("request_min_compression_size_bytes"),
+            ),
         )
         return interceptors_, options_
 

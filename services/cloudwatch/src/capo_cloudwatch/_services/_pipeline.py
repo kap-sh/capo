@@ -221,6 +221,8 @@ class OperationOptions:
     protocol: Literal["awsJson1_0", "awsQuery", "rpcv2Cbor"] = "awsJson1_0"
     credentials_provider: IdentityProvider[Credentials] | None = None
     anonymous: bool | None = None
+    disable_request_compression: bool | None = None
+    request_min_compression_size_bytes: int | None = None
 
 
 @dataclass
@@ -237,6 +239,8 @@ class AsyncOperationOptions:
     protocol: Literal["awsJson1_0", "awsQuery", "rpcv2Cbor"] = "awsJson1_0"
     credentials_provider: IdentityProvider[Credentials] | None = None
     anonymous: bool | None = None
+    disable_request_compression: bool | None = None
+    request_min_compression_size_bytes: int | None = None
 
 
 @dataclass

@@ -9,6 +9,7 @@ from typing_extensions import Never
 
 import capo_cloudwatch._auth._signers
 import capo_cloudwatch._auth._sigv4
+import capo_cloudwatch._compression
 import capo_cloudwatch._protocol.eventstream
 import capo_cloudwatch.errors.internal_service_fault
 import capo_cloudwatch.errors.invalid_parameter_combination_exception
@@ -102,6 +103,12 @@ def build_request(
         capo_cloudwatch.types.put_metric_data_input.serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
+    body = capo_cloudwatch._compression.compress_request(
+        headers,
+        body,
+        disabled=options.disable_request_compression,
+        min_size=options.request_min_compression_size_bytes,
+    )
     signer = (
         None
         if options.anonymous
