@@ -9,6 +9,7 @@ from typing_extensions import Never
 
 import capo_s3_control._auth._signers
 import capo_s3_control._auth._sigv4
+import capo_s3_control._checksums
 import capo_s3_control._protocol.eventstream
 import capo_s3_control.types.access_grants_location_configuration
 import capo_s3_control.types.create_access_grant_request
@@ -148,6 +149,7 @@ def build_request(
         capo_s3_control.types.tag_list.serialize_xml(input_["tags"], root, "Tags")
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
+    capo_s3_control._checksums.set_content_md5(headers, body)
     signer = (
         None
         if options.anonymous

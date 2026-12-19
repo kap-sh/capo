@@ -10,6 +10,7 @@ from typing_extensions import Never
 
 import capo_s3_control._auth._signers
 import capo_s3_control._auth._sigv4
+import capo_s3_control._checksums
 import capo_s3_control._protocol.eventstream
 import capo_s3_control.errors.bucket_already_exists
 import capo_s3_control.errors.bucket_already_owned_by_you
@@ -159,6 +160,7 @@ def build_request(
         headers["content-type"] = "application/xml"
     else:
         body = b""
+    capo_s3_control._checksums.set_content_md5(headers, body)
     signer = (
         None
         if options.anonymous

@@ -10,6 +10,7 @@ from typing_extensions import Never
 
 import capo_s3_control._auth._signers
 import capo_s3_control._auth._sigv4
+import capo_s3_control._checksums
 import capo_s3_control._protocol.eventstream
 import capo_s3_control.types.async_operation
 import capo_s3_control.types.describe_multi_region_access_point_operation_request
@@ -111,6 +112,7 @@ def build_request(
     if "account_id" in input_:
         headers["x-amz-account-id"] = input_["account_id"]
     body: bytes | None = None
+    capo_s3_control._checksums.set_content_md5(headers, body)
     signer = (
         None
         if options.anonymous
