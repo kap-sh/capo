@@ -72,12 +72,19 @@ jobs:
           print("services=" + " ".join(services))
           EOF
 
+      # Label the version PR `silent-release` before merging it to publish without
+      # a GitHub release or tag. PyPI, docs and the changelogs are not affected.
       - name: Create GitHub release
         if: steps.changed.outputs.services != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          labels=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[].labels[].name')
+          if grep -qx "silent-release" <<< "$labels"; then
+            echo "Version PR is labeled silent-release; skipping the GitHub release."
+            exit 0
+          fi
           date=$(python3 scripts/release_notes.py "$RUNNER_TEMP/notes.md")
           tag="release-$date"
           # Same-day re-releases get a numeric suffix (tags fetched via fetch-depth 0).
