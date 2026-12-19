@@ -70,11 +70,14 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.create_cloud_front_origin_access_identity_result.CreateCloudFrontOriginAccessIdentityResult:
-    out: capo_cloudfront.types.create_cloud_front_origin_access_identity_result.CreateCloudFrontOriginAccessIdentityResult = {
-        "cloud_front_origin_access_identity": capo_cloudfront.types.cloud_front_origin_access_identity.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_cloudfront.types.create_cloud_front_origin_access_identity_result.CreateCloudFrontOriginAccessIdentityResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["cloud_front_origin_access_identity"] = (
+            capo_cloudfront.types.cloud_front_origin_access_identity.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     if "Location" in response.headers:
         out["location"] = response.headers["Location"]
     if "ETag" in response.headers:
@@ -85,11 +88,14 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.create_cloud_front_origin_access_identity_result.CreateCloudFrontOriginAccessIdentityResult:
-    out: capo_cloudfront.types.create_cloud_front_origin_access_identity_result.CreateCloudFrontOriginAccessIdentityResult = {
-        "cloud_front_origin_access_identity": capo_cloudfront.types.cloud_front_origin_access_identity.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_cloudfront.types.create_cloud_front_origin_access_identity_result.CreateCloudFrontOriginAccessIdentityResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["cloud_front_origin_access_identity"] = (
+            capo_cloudfront.types.cloud_front_origin_access_identity.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     if "Location" in response.headers:
         out["location"] = response.headers["Location"]
     if "ETag" in response.headers:

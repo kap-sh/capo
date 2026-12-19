@@ -49,22 +49,24 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.list_key_groups_result.ListKeyGroupsResult:
-    out: capo_cloudfront.types.list_key_groups_result.ListKeyGroupsResult = {
-        "key_group_list": capo_cloudfront.types.key_group_list.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_cloudfront.types.list_key_groups_result.ListKeyGroupsResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["key_group_list"] = capo_cloudfront.types.key_group_list.deserialize_xml(
+            fromstring(payload)
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.list_key_groups_result.ListKeyGroupsResult:
-    out: capo_cloudfront.types.list_key_groups_result.ListKeyGroupsResult = {
-        "key_group_list": capo_cloudfront.types.key_group_list.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_cloudfront.types.list_key_groups_result.ListKeyGroupsResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["key_group_list"] = capo_cloudfront.types.key_group_list.deserialize_xml(
+            fromstring(payload)
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

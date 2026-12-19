@@ -72,22 +72,24 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_pinpoint.types.update_campaign_response.UpdateCampaignResponse:
-    out: capo_pinpoint.types.update_campaign_response.UpdateCampaignResponse = {
-        "campaign_response": capo_pinpoint.types.campaign_response.deserialize_json(
-            json.loads(response.read())
+    payload = response.read()
+    out: capo_pinpoint.types.update_campaign_response.UpdateCampaignResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["campaign_response"] = (
+            capo_pinpoint.types.campaign_response.deserialize_json(json.loads(payload))
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_pinpoint.types.update_campaign_response.UpdateCampaignResponse:
-    out: capo_pinpoint.types.update_campaign_response.UpdateCampaignResponse = {
-        "campaign_response": capo_pinpoint.types.campaign_response.deserialize_json(
-            json.loads(await response.aread())
+    payload = await response.aread()
+    out: capo_pinpoint.types.update_campaign_response.UpdateCampaignResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["campaign_response"] = (
+            capo_pinpoint.types.campaign_response.deserialize_json(json.loads(payload))
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

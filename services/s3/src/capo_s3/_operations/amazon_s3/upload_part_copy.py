@@ -45,11 +45,12 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.upload_part_copy_output.UploadPartCopyOutput:
-    out: capo_s3.types.upload_part_copy_output.UploadPartCopyOutput = {
-        "copy_part_result": capo_s3.types.copy_part_result.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_s3.types.upload_part_copy_output.UploadPartCopyOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["copy_part_result"] = capo_s3.types.copy_part_result.deserialize_xml(
+            fromstring(payload)
         )
-    }  # type: ignore[typeddict-item]
     if "x-amz-copy-source-version-id" in response.headers:
         out["copy_source_version_id"] = response.headers["x-amz-copy-source-version-id"]
     if "x-amz-server-side-encryption" in response.headers:
@@ -87,11 +88,12 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.upload_part_copy_output.UploadPartCopyOutput:
-    out: capo_s3.types.upload_part_copy_output.UploadPartCopyOutput = {
-        "copy_part_result": capo_s3.types.copy_part_result.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_s3.types.upload_part_copy_output.UploadPartCopyOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["copy_part_result"] = capo_s3.types.copy_part_result.deserialize_xml(
+            fromstring(payload)
         )
-    }  # type: ignore[typeddict-item]
     if "x-amz-copy-source-version-id" in response.headers:
         out["copy_source_version_id"] = response.headers["x-amz-copy-source-version-id"]
     if "x-amz-server-side-encryption" in response.headers:

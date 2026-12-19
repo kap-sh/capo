@@ -73,11 +73,14 @@ def handle_response(
 ) -> (
     capo_pinpoint.types.get_application_settings_response.GetApplicationSettingsResponse
 ):
-    out: capo_pinpoint.types.get_application_settings_response.GetApplicationSettingsResponse = {
-        "application_settings_resource": capo_pinpoint.types.application_settings_resource.deserialize_json(
-            json.loads(response.read())
+    payload = response.read()
+    out: capo_pinpoint.types.get_application_settings_response.GetApplicationSettingsResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["application_settings_resource"] = (
+            capo_pinpoint.types.application_settings_resource.deserialize_json(
+                json.loads(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
@@ -86,11 +89,14 @@ async def async_handle_response(
 ) -> (
     capo_pinpoint.types.get_application_settings_response.GetApplicationSettingsResponse
 ):
-    out: capo_pinpoint.types.get_application_settings_response.GetApplicationSettingsResponse = {
-        "application_settings_resource": capo_pinpoint.types.application_settings_resource.deserialize_json(
-            json.loads(await response.aread())
+    payload = await response.aread()
+    out: capo_pinpoint.types.get_application_settings_response.GetApplicationSettingsResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["application_settings_resource"] = (
+            capo_pinpoint.types.application_settings_resource.deserialize_json(
+                json.loads(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

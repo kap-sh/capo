@@ -50,11 +50,12 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.get_key_group_config_result.GetKeyGroupConfigResult:
-    out: capo_cloudfront.types.get_key_group_config_result.GetKeyGroupConfigResult = {
-        "key_group_config": capo_cloudfront.types.key_group_config.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_cloudfront.types.get_key_group_config_result.GetKeyGroupConfigResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["key_group_config"] = (
+            capo_cloudfront.types.key_group_config.deserialize_xml(fromstring(payload))
         )
-    }  # type: ignore[typeddict-item]
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
     return out
@@ -63,11 +64,12 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.get_key_group_config_result.GetKeyGroupConfigResult:
-    out: capo_cloudfront.types.get_key_group_config_result.GetKeyGroupConfigResult = {
-        "key_group_config": capo_cloudfront.types.key_group_config.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_cloudfront.types.get_key_group_config_result.GetKeyGroupConfigResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["key_group_config"] = (
+            capo_cloudfront.types.key_group_config.deserialize_xml(fromstring(payload))
         )
-    }  # type: ignore[typeddict-item]
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
     return out

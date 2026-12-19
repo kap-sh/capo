@@ -71,11 +71,12 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.copy_object_output.CopyObjectOutput:
-    out: capo_s3.types.copy_object_output.CopyObjectOutput = {
-        "copy_object_result": capo_s3.types.copy_object_result.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_s3.types.copy_object_output.CopyObjectOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["copy_object_result"] = capo_s3.types.copy_object_result.deserialize_xml(
+            fromstring(payload)
         )
-    }  # type: ignore[typeddict-item]
     if "x-amz-expiration" in response.headers:
         out["expiration"] = response.headers["x-amz-expiration"]
     if "x-amz-copy-source-version-id" in response.headers:
@@ -119,11 +120,12 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.copy_object_output.CopyObjectOutput:
-    out: capo_s3.types.copy_object_output.CopyObjectOutput = {
-        "copy_object_result": capo_s3.types.copy_object_result.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_s3.types.copy_object_output.CopyObjectOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["copy_object_result"] = capo_s3.types.copy_object_result.deserialize_xml(
+            fromstring(payload)
         )
-    }  # type: ignore[typeddict-item]
     if "x-amz-expiration" in response.headers:
         out["expiration"] = response.headers["x-amz-expiration"]
     if "x-amz-copy-source-version-id" in response.headers:

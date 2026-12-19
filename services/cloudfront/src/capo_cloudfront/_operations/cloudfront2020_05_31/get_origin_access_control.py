@@ -57,11 +57,14 @@ def handle_response(
 ) -> (
     capo_cloudfront.types.get_origin_access_control_result.GetOriginAccessControlResult
 ):
-    out: capo_cloudfront.types.get_origin_access_control_result.GetOriginAccessControlResult = {
-        "origin_access_control": capo_cloudfront.types.origin_access_control.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_cloudfront.types.get_origin_access_control_result.GetOriginAccessControlResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["origin_access_control"] = (
+            capo_cloudfront.types.origin_access_control.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
     return out
@@ -72,11 +75,14 @@ async def async_handle_response(
 ) -> (
     capo_cloudfront.types.get_origin_access_control_result.GetOriginAccessControlResult
 ):
-    out: capo_cloudfront.types.get_origin_access_control_result.GetOriginAccessControlResult = {
-        "origin_access_control": capo_cloudfront.types.origin_access_control.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_cloudfront.types.get_origin_access_control_result.GetOriginAccessControlResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["origin_access_control"] = (
+            capo_cloudfront.types.origin_access_control.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
     return out

@@ -72,22 +72,24 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_pinpoint.types.create_journey_response.CreateJourneyResponse:
-    out: capo_pinpoint.types.create_journey_response.CreateJourneyResponse = {
-        "journey_response": capo_pinpoint.types.journey_response.deserialize_json(
-            json.loads(response.read())
+    payload = response.read()
+    out: capo_pinpoint.types.create_journey_response.CreateJourneyResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["journey_response"] = capo_pinpoint.types.journey_response.deserialize_json(
+            json.loads(payload)
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_pinpoint.types.create_journey_response.CreateJourneyResponse:
-    out: capo_pinpoint.types.create_journey_response.CreateJourneyResponse = {
-        "journey_response": capo_pinpoint.types.journey_response.deserialize_json(
-            json.loads(await response.aread())
+    payload = await response.aread()
+    out: capo_pinpoint.types.create_journey_response.CreateJourneyResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["journey_response"] = capo_pinpoint.types.journey_response.deserialize_json(
+            json.loads(payload)
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

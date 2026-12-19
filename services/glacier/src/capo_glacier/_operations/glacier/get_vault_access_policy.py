@@ -61,22 +61,24 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_glacier.types.get_vault_access_policy_output.GetVaultAccessPolicyOutput:
-    out: capo_glacier.types.get_vault_access_policy_output.GetVaultAccessPolicyOutput = {
-        "policy": capo_glacier.types.vault_access_policy.deserialize_json(
-            json.loads(response.read())
+    payload = response.read()
+    out: capo_glacier.types.get_vault_access_policy_output.GetVaultAccessPolicyOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["policy"] = capo_glacier.types.vault_access_policy.deserialize_json(
+            json.loads(payload)
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_glacier.types.get_vault_access_policy_output.GetVaultAccessPolicyOutput:
-    out: capo_glacier.types.get_vault_access_policy_output.GetVaultAccessPolicyOutput = {
-        "policy": capo_glacier.types.vault_access_policy.deserialize_json(
-            json.loads(await response.aread())
+    payload = await response.aread()
+    out: capo_glacier.types.get_vault_access_policy_output.GetVaultAccessPolicyOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["policy"] = capo_glacier.types.vault_access_policy.deserialize_json(
+            json.loads(payload)
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

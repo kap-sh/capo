@@ -64,22 +64,28 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.list_response_headers_policies_result.ListResponseHeadersPoliciesResult:
-    out: capo_cloudfront.types.list_response_headers_policies_result.ListResponseHeadersPoliciesResult = {
-        "response_headers_policy_list": capo_cloudfront.types.response_headers_policy_list.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_cloudfront.types.list_response_headers_policies_result.ListResponseHeadersPoliciesResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["response_headers_policy_list"] = (
+            capo_cloudfront.types.response_headers_policy_list.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.list_response_headers_policies_result.ListResponseHeadersPoliciesResult:
-    out: capo_cloudfront.types.list_response_headers_policies_result.ListResponseHeadersPoliciesResult = {
-        "response_headers_policy_list": capo_cloudfront.types.response_headers_policy_list.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_cloudfront.types.list_response_headers_policies_result.ListResponseHeadersPoliciesResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["response_headers_policy_list"] = (
+            capo_cloudfront.types.response_headers_policy_list.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

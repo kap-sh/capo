@@ -72,22 +72,24 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_pinpoint.types.update_voice_template_response.UpdateVoiceTemplateResponse:
-    out: capo_pinpoint.types.update_voice_template_response.UpdateVoiceTemplateResponse = {
-        "message_body": capo_pinpoint.types.message_body.deserialize_json(
-            json.loads(response.read())
+    payload = response.read()
+    out: capo_pinpoint.types.update_voice_template_response.UpdateVoiceTemplateResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["message_body"] = capo_pinpoint.types.message_body.deserialize_json(
+            json.loads(payload)
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_pinpoint.types.update_voice_template_response.UpdateVoiceTemplateResponse:
-    out: capo_pinpoint.types.update_voice_template_response.UpdateVoiceTemplateResponse = {
-        "message_body": capo_pinpoint.types.message_body.deserialize_json(
-            json.loads(await response.aread())
+    payload = await response.aread()
+    out: capo_pinpoint.types.update_voice_template_response.UpdateVoiceTemplateResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["message_body"] = capo_pinpoint.types.message_body.deserialize_json(
+            json.loads(payload)
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

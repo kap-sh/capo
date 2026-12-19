@@ -55,22 +55,28 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.get_managed_certificate_details_result.GetManagedCertificateDetailsResult:
-    out: capo_cloudfront.types.get_managed_certificate_details_result.GetManagedCertificateDetailsResult = {
-        "managed_certificate_details": capo_cloudfront.types.managed_certificate_details.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_cloudfront.types.get_managed_certificate_details_result.GetManagedCertificateDetailsResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["managed_certificate_details"] = (
+            capo_cloudfront.types.managed_certificate_details.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.get_managed_certificate_details_result.GetManagedCertificateDetailsResult:
-    out: capo_cloudfront.types.get_managed_certificate_details_result.GetManagedCertificateDetailsResult = {
-        "managed_certificate_details": capo_cloudfront.types.managed_certificate_details.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_cloudfront.types.get_managed_certificate_details_result.GetManagedCertificateDetailsResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["managed_certificate_details"] = (
+            capo_cloudfront.types.managed_certificate_details.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

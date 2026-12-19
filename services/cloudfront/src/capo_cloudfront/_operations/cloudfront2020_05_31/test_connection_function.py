@@ -81,22 +81,28 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.test_connection_function_result.TestConnectionFunctionResult:
-    out: capo_cloudfront.types.test_connection_function_result.TestConnectionFunctionResult = {
-        "connection_function_test_result": capo_cloudfront.types.connection_function_test_result.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_cloudfront.types.test_connection_function_result.TestConnectionFunctionResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["connection_function_test_result"] = (
+            capo_cloudfront.types.connection_function_test_result.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.test_connection_function_result.TestConnectionFunctionResult:
-    out: capo_cloudfront.types.test_connection_function_result.TestConnectionFunctionResult = {
-        "connection_function_test_result": capo_cloudfront.types.connection_function_test_result.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_cloudfront.types.test_connection_function_result.TestConnectionFunctionResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["connection_function_test_result"] = (
+            capo_cloudfront.types.connection_function_test_result.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

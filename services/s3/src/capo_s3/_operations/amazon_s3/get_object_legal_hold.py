@@ -41,22 +41,24 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_object_legal_hold_output.GetObjectLegalHoldOutput:
-    out: capo_s3.types.get_object_legal_hold_output.GetObjectLegalHoldOutput = {
-        "legal_hold": capo_s3.types.object_lock_legal_hold.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_s3.types.get_object_legal_hold_output.GetObjectLegalHoldOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["legal_hold"] = capo_s3.types.object_lock_legal_hold.deserialize_xml(
+            fromstring(payload)
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_object_legal_hold_output.GetObjectLegalHoldOutput:
-    out: capo_s3.types.get_object_legal_hold_output.GetObjectLegalHoldOutput = {
-        "legal_hold": capo_s3.types.object_lock_legal_hold.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_s3.types.get_object_legal_hold_output.GetObjectLegalHoldOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["legal_hold"] = capo_s3.types.object_lock_legal_hold.deserialize_xml(
+            fromstring(payload)
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

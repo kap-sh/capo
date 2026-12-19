@@ -39,22 +39,28 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_bucket_metadata_configuration_output.GetBucketMetadataConfigurationOutput:
-    out: capo_s3.types.get_bucket_metadata_configuration_output.GetBucketMetadataConfigurationOutput = {
-        "get_bucket_metadata_configuration_result": capo_s3.types.get_bucket_metadata_configuration_result.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_s3.types.get_bucket_metadata_configuration_output.GetBucketMetadataConfigurationOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["get_bucket_metadata_configuration_result"] = (
+            capo_s3.types.get_bucket_metadata_configuration_result.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_bucket_metadata_configuration_output.GetBucketMetadataConfigurationOutput:
-    out: capo_s3.types.get_bucket_metadata_configuration_output.GetBucketMetadataConfigurationOutput = {
-        "get_bucket_metadata_configuration_result": capo_s3.types.get_bucket_metadata_configuration_result.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_s3.types.get_bucket_metadata_configuration_output.GetBucketMetadataConfigurationOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["get_bucket_metadata_configuration_result"] = (
+            capo_s3.types.get_bucket_metadata_configuration_result.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

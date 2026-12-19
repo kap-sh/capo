@@ -54,11 +54,12 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.get_connection_group_by_routing_endpoint_result.GetConnectionGroupByRoutingEndpointResult:
-    out: capo_cloudfront.types.get_connection_group_by_routing_endpoint_result.GetConnectionGroupByRoutingEndpointResult = {
-        "connection_group": capo_cloudfront.types.connection_group.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_cloudfront.types.get_connection_group_by_routing_endpoint_result.GetConnectionGroupByRoutingEndpointResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["connection_group"] = (
+            capo_cloudfront.types.connection_group.deserialize_xml(fromstring(payload))
         )
-    }  # type: ignore[typeddict-item]
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
     return out
@@ -67,11 +68,12 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.get_connection_group_by_routing_endpoint_result.GetConnectionGroupByRoutingEndpointResult:
-    out: capo_cloudfront.types.get_connection_group_by_routing_endpoint_result.GetConnectionGroupByRoutingEndpointResult = {
-        "connection_group": capo_cloudfront.types.connection_group.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_cloudfront.types.get_connection_group_by_routing_endpoint_result.GetConnectionGroupByRoutingEndpointResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["connection_group"] = (
+            capo_cloudfront.types.connection_group.deserialize_xml(fromstring(payload))
         )
-    }  # type: ignore[typeddict-item]
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
     return out

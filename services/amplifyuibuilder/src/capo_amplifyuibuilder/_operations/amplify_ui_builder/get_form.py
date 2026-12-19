@@ -54,22 +54,24 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_amplifyuibuilder.types.get_form_response.GetFormResponse:
-    out: capo_amplifyuibuilder.types.get_form_response.GetFormResponse = {
-        "form": capo_amplifyuibuilder.types.form.deserialize_json(
-            json.loads(response.read())
+    payload = response.read()
+    out: capo_amplifyuibuilder.types.get_form_response.GetFormResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["form"] = capo_amplifyuibuilder.types.form.deserialize_json(
+            json.loads(payload)
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_amplifyuibuilder.types.get_form_response.GetFormResponse:
-    out: capo_amplifyuibuilder.types.get_form_response.GetFormResponse = {
-        "form": capo_amplifyuibuilder.types.form.deserialize_json(
-            json.loads(await response.aread())
+    payload = await response.aread()
+    out: capo_amplifyuibuilder.types.get_form_response.GetFormResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["form"] = capo_amplifyuibuilder.types.form.deserialize_json(
+            json.loads(payload)
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

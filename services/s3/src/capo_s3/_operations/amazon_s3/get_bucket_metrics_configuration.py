@@ -39,22 +39,24 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_bucket_metrics_configuration_output.GetBucketMetricsConfigurationOutput:
-    out: capo_s3.types.get_bucket_metrics_configuration_output.GetBucketMetricsConfigurationOutput = {
-        "metrics_configuration": capo_s3.types.metrics_configuration.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_s3.types.get_bucket_metrics_configuration_output.GetBucketMetricsConfigurationOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["metrics_configuration"] = (
+            capo_s3.types.metrics_configuration.deserialize_xml(fromstring(payload))
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_bucket_metrics_configuration_output.GetBucketMetricsConfigurationOutput:
-    out: capo_s3.types.get_bucket_metrics_configuration_output.GetBucketMetricsConfigurationOutput = {
-        "metrics_configuration": capo_s3.types.metrics_configuration.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_s3.types.get_bucket_metrics_configuration_output.GetBucketMetricsConfigurationOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["metrics_configuration"] = (
+            capo_s3.types.metrics_configuration.deserialize_xml(fromstring(payload))
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

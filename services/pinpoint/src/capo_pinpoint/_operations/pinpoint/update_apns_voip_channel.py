@@ -74,11 +74,14 @@ def handle_response(
 ) -> (
     capo_pinpoint.types.update_apns_voip_channel_response.UpdateApnsVoipChannelResponse
 ):
-    out: capo_pinpoint.types.update_apns_voip_channel_response.UpdateApnsVoipChannelResponse = {
-        "apns_voip_channel_response": capo_pinpoint.types.apns_voip_channel_response.deserialize_json(
-            json.loads(response.read())
+    payload = response.read()
+    out: capo_pinpoint.types.update_apns_voip_channel_response.UpdateApnsVoipChannelResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["apns_voip_channel_response"] = (
+            capo_pinpoint.types.apns_voip_channel_response.deserialize_json(
+                json.loads(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
@@ -87,11 +90,14 @@ async def async_handle_response(
 ) -> (
     capo_pinpoint.types.update_apns_voip_channel_response.UpdateApnsVoipChannelResponse
 ):
-    out: capo_pinpoint.types.update_apns_voip_channel_response.UpdateApnsVoipChannelResponse = {
-        "apns_voip_channel_response": capo_pinpoint.types.apns_voip_channel_response.deserialize_json(
-            json.loads(await response.aread())
+    payload = await response.aread()
+    out: capo_pinpoint.types.update_apns_voip_channel_response.UpdateApnsVoipChannelResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["apns_voip_channel_response"] = (
+            capo_pinpoint.types.apns_voip_channel_response.deserialize_json(
+                json.loads(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

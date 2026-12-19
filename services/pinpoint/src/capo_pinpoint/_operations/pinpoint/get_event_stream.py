@@ -71,22 +71,24 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_pinpoint.types.get_event_stream_response.GetEventStreamResponse:
-    out: capo_pinpoint.types.get_event_stream_response.GetEventStreamResponse = {
-        "event_stream": capo_pinpoint.types.event_stream.deserialize_json(
-            json.loads(response.read())
+    payload = response.read()
+    out: capo_pinpoint.types.get_event_stream_response.GetEventStreamResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["event_stream"] = capo_pinpoint.types.event_stream.deserialize_json(
+            json.loads(payload)
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_pinpoint.types.get_event_stream_response.GetEventStreamResponse:
-    out: capo_pinpoint.types.get_event_stream_response.GetEventStreamResponse = {
-        "event_stream": capo_pinpoint.types.event_stream.deserialize_json(
-            json.loads(await response.aread())
+    payload = await response.aread()
+    out: capo_pinpoint.types.get_event_stream_response.GetEventStreamResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["event_stream"] = capo_pinpoint.types.event_stream.deserialize_json(
+            json.loads(payload)
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

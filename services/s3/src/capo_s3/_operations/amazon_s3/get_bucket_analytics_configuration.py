@@ -39,22 +39,24 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_bucket_analytics_configuration_output.GetBucketAnalyticsConfigurationOutput:
-    out: capo_s3.types.get_bucket_analytics_configuration_output.GetBucketAnalyticsConfigurationOutput = {
-        "analytics_configuration": capo_s3.types.analytics_configuration.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_s3.types.get_bucket_analytics_configuration_output.GetBucketAnalyticsConfigurationOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["analytics_configuration"] = (
+            capo_s3.types.analytics_configuration.deserialize_xml(fromstring(payload))
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_bucket_analytics_configuration_output.GetBucketAnalyticsConfigurationOutput:
-    out: capo_s3.types.get_bucket_analytics_configuration_output.GetBucketAnalyticsConfigurationOutput = {
-        "analytics_configuration": capo_s3.types.analytics_configuration.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_s3.types.get_bucket_analytics_configuration_output.GetBucketAnalyticsConfigurationOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["analytics_configuration"] = (
+            capo_s3.types.analytics_configuration.deserialize_xml(fromstring(payload))
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

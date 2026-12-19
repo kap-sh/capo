@@ -81,11 +81,12 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.update_function_result.UpdateFunctionResult:
-    out: capo_cloudfront.types.update_function_result.UpdateFunctionResult = {
-        "function_summary": capo_cloudfront.types.function_summary.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_cloudfront.types.update_function_result.UpdateFunctionResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["function_summary"] = (
+            capo_cloudfront.types.function_summary.deserialize_xml(fromstring(payload))
         )
-    }  # type: ignore[typeddict-item]
     if "ETtag" in response.headers:
         out["e_tag"] = response.headers["ETtag"]
     return out
@@ -94,11 +95,12 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.update_function_result.UpdateFunctionResult:
-    out: capo_cloudfront.types.update_function_result.UpdateFunctionResult = {
-        "function_summary": capo_cloudfront.types.function_summary.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_cloudfront.types.update_function_result.UpdateFunctionResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["function_summary"] = (
+            capo_cloudfront.types.function_summary.deserialize_xml(fromstring(payload))
         )
-    }  # type: ignore[typeddict-item]
     if "ETtag" in response.headers:
         out["e_tag"] = response.headers["ETtag"]
     return out

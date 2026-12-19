@@ -57,11 +57,14 @@ def handle_response(
 ) -> (
     capo_cloudfront.types.get_origin_request_policy_result.GetOriginRequestPolicyResult
 ):
-    out: capo_cloudfront.types.get_origin_request_policy_result.GetOriginRequestPolicyResult = {
-        "origin_request_policy": capo_cloudfront.types.origin_request_policy.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_cloudfront.types.get_origin_request_policy_result.GetOriginRequestPolicyResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["origin_request_policy"] = (
+            capo_cloudfront.types.origin_request_policy.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
     return out
@@ -72,11 +75,14 @@ async def async_handle_response(
 ) -> (
     capo_cloudfront.types.get_origin_request_policy_result.GetOriginRequestPolicyResult
 ):
-    out: capo_cloudfront.types.get_origin_request_policy_result.GetOriginRequestPolicyResult = {
-        "origin_request_policy": capo_cloudfront.types.origin_request_policy.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_cloudfront.types.get_origin_request_policy_result.GetOriginRequestPolicyResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["origin_request_policy"] = (
+            capo_cloudfront.types.origin_request_policy.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
     return out

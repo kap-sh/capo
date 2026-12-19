@@ -72,22 +72,28 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_pinpoint.types.create_export_job_response.CreateExportJobResponse:
-    out: capo_pinpoint.types.create_export_job_response.CreateExportJobResponse = {
-        "export_job_response": capo_pinpoint.types.export_job_response.deserialize_json(
-            json.loads(response.read())
+    payload = response.read()
+    out: capo_pinpoint.types.create_export_job_response.CreateExportJobResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["export_job_response"] = (
+            capo_pinpoint.types.export_job_response.deserialize_json(
+                json.loads(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_pinpoint.types.create_export_job_response.CreateExportJobResponse:
-    out: capo_pinpoint.types.create_export_job_response.CreateExportJobResponse = {
-        "export_job_response": capo_pinpoint.types.export_job_response.deserialize_json(
-            json.loads(await response.aread())
+    payload = await response.aread()
+    out: capo_pinpoint.types.create_export_job_response.CreateExportJobResponse = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["export_job_response"] = (
+            capo_pinpoint.types.export_job_response.deserialize_json(
+                json.loads(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

@@ -65,11 +65,14 @@ def handle_response(
 ) -> (
     capo_cloudfront.types.list_realtime_log_configs_result.ListRealtimeLogConfigsResult
 ):
-    out: capo_cloudfront.types.list_realtime_log_configs_result.ListRealtimeLogConfigsResult = {
-        "realtime_log_configs": capo_cloudfront.types.realtime_log_configs.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_cloudfront.types.list_realtime_log_configs_result.ListRealtimeLogConfigsResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["realtime_log_configs"] = (
+            capo_cloudfront.types.realtime_log_configs.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
@@ -78,11 +81,14 @@ async def async_handle_response(
 ) -> (
     capo_cloudfront.types.list_realtime_log_configs_result.ListRealtimeLogConfigsResult
 ):
-    out: capo_cloudfront.types.list_realtime_log_configs_result.ListRealtimeLogConfigsResult = {
-        "realtime_log_configs": capo_cloudfront.types.realtime_log_configs.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_cloudfront.types.list_realtime_log_configs_result.ListRealtimeLogConfigsResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["realtime_log_configs"] = (
+            capo_cloudfront.types.realtime_log_configs.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

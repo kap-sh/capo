@@ -55,11 +55,14 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.get_distribution_config_result.GetDistributionConfigResult:
-    out: capo_cloudfront.types.get_distribution_config_result.GetDistributionConfigResult = {
-        "distribution_config": capo_cloudfront.types.distribution_config.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_cloudfront.types.get_distribution_config_result.GetDistributionConfigResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["distribution_config"] = (
+            capo_cloudfront.types.distribution_config.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
     return out
@@ -68,11 +71,14 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.get_distribution_config_result.GetDistributionConfigResult:
-    out: capo_cloudfront.types.get_distribution_config_result.GetDistributionConfigResult = {
-        "distribution_config": capo_cloudfront.types.distribution_config.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_cloudfront.types.get_distribution_config_result.GetDistributionConfigResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["distribution_config"] = (
+            capo_cloudfront.types.distribution_config.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
     return out

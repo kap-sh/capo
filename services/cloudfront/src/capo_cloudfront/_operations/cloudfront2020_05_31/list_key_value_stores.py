@@ -59,22 +59,28 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.list_key_value_stores_result.ListKeyValueStoresResult:
-    out: capo_cloudfront.types.list_key_value_stores_result.ListKeyValueStoresResult = {
-        "key_value_store_list": capo_cloudfront.types.key_value_store_list.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_cloudfront.types.list_key_value_stores_result.ListKeyValueStoresResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["key_value_store_list"] = (
+            capo_cloudfront.types.key_value_store_list.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.list_key_value_stores_result.ListKeyValueStoresResult:
-    out: capo_cloudfront.types.list_key_value_stores_result.ListKeyValueStoresResult = {
-        "key_value_store_list": capo_cloudfront.types.key_value_store_list.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_cloudfront.types.list_key_value_stores_result.ListKeyValueStoresResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["key_value_store_list"] = (
+            capo_cloudfront.types.key_value_store_list.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

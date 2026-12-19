@@ -63,22 +63,24 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.list_distributions_by_connection_function_result.ListDistributionsByConnectionFunctionResult:
-    out: capo_cloudfront.types.list_distributions_by_connection_function_result.ListDistributionsByConnectionFunctionResult = {
-        "distribution_list": capo_cloudfront.types.distribution_list.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_cloudfront.types.list_distributions_by_connection_function_result.ListDistributionsByConnectionFunctionResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["distribution_list"] = (
+            capo_cloudfront.types.distribution_list.deserialize_xml(fromstring(payload))
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.list_distributions_by_connection_function_result.ListDistributionsByConnectionFunctionResult:
-    out: capo_cloudfront.types.list_distributions_by_connection_function_result.ListDistributionsByConnectionFunctionResult = {
-        "distribution_list": capo_cloudfront.types.distribution_list.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_cloudfront.types.list_distributions_by_connection_function_result.ListDistributionsByConnectionFunctionResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["distribution_list"] = (
+            capo_cloudfront.types.distribution_list.deserialize_xml(fromstring(payload))
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

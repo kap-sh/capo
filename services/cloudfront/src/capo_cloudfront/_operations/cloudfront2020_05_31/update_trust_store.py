@@ -75,11 +75,12 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.update_trust_store_result.UpdateTrustStoreResult:
-    out: capo_cloudfront.types.update_trust_store_result.UpdateTrustStoreResult = {
-        "trust_store": capo_cloudfront.types.trust_store.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_cloudfront.types.update_trust_store_result.UpdateTrustStoreResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["trust_store"] = capo_cloudfront.types.trust_store.deserialize_xml(
+            fromstring(payload)
         )
-    }  # type: ignore[typeddict-item]
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
     return out
@@ -88,11 +89,12 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.update_trust_store_result.UpdateTrustStoreResult:
-    out: capo_cloudfront.types.update_trust_store_result.UpdateTrustStoreResult = {
-        "trust_store": capo_cloudfront.types.trust_store.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_cloudfront.types.update_trust_store_result.UpdateTrustStoreResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["trust_store"] = capo_cloudfront.types.trust_store.deserialize_xml(
+            fromstring(payload)
         )
-    }  # type: ignore[typeddict-item]
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
     return out

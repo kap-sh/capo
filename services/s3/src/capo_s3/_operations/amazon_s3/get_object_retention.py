@@ -41,22 +41,24 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_object_retention_output.GetObjectRetentionOutput:
-    out: capo_s3.types.get_object_retention_output.GetObjectRetentionOutput = {
-        "retention": capo_s3.types.object_lock_retention.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_s3.types.get_object_retention_output.GetObjectRetentionOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["retention"] = capo_s3.types.object_lock_retention.deserialize_xml(
+            fromstring(payload)
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_object_retention_output.GetObjectRetentionOutput:
-    out: capo_s3.types.get_object_retention_output.GetObjectRetentionOutput = {
-        "retention": capo_s3.types.object_lock_retention.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_s3.types.get_object_retention_output.GetObjectRetentionOutput = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["retention"] = capo_s3.types.object_lock_retention.deserialize_xml(
+            fromstring(payload)
         )
-    }  # type: ignore[typeddict-item]
     return out
 
 

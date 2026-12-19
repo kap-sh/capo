@@ -60,11 +60,14 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.create_origin_access_control_result.CreateOriginAccessControlResult:
-    out: capo_cloudfront.types.create_origin_access_control_result.CreateOriginAccessControlResult = {
-        "origin_access_control": capo_cloudfront.types.origin_access_control.deserialize_xml(
-            fromstring(response.read())
+    payload = response.read()
+    out: capo_cloudfront.types.create_origin_access_control_result.CreateOriginAccessControlResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["origin_access_control"] = (
+            capo_cloudfront.types.origin_access_control.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     if "Location" in response.headers:
         out["location"] = response.headers["Location"]
     if "ETag" in response.headers:
@@ -75,11 +78,14 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.create_origin_access_control_result.CreateOriginAccessControlResult:
-    out: capo_cloudfront.types.create_origin_access_control_result.CreateOriginAccessControlResult = {
-        "origin_access_control": capo_cloudfront.types.origin_access_control.deserialize_xml(
-            fromstring(await response.aread())
+    payload = await response.aread()
+    out: capo_cloudfront.types.create_origin_access_control_result.CreateOriginAccessControlResult = {}  # type: ignore[typeddict-item]
+    if payload:
+        out["origin_access_control"] = (
+            capo_cloudfront.types.origin_access_control.deserialize_xml(
+                fromstring(payload)
+            )
         )
-    }  # type: ignore[typeddict-item]
     if "Location" in response.headers:
         out["location"] = response.headers["Location"]
     if "ETag" in response.headers:
