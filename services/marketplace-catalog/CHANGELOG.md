@@ -1,5 +1,17 @@
 # aws-sdk-marketplace-catalog
 
+## 0.18.0
+
+### Minor Changes
+
+- d8b4c25: fix: send no Content-Length on a GET, HEAD or DELETE request without a body
+
+  Requests that carry no body, such as S3's `get_object`, `head_object` and `delete_object`, used to send `Content-Length: 0`. They now leave the header out, as HTTP recommends for methods that expect no body. A POST, PUT or PATCH request without a body still sends `Content-Length: 0`.
+
+- 0843a98: fix: accept an empty response body where a JSON object is expected
+
+  A service may answer with no body at all instead of `{}`. That raised a `JSONDecodeError`; it now reads as an empty response.
+
 ## 0.17.0
 
 ### Minor Changes

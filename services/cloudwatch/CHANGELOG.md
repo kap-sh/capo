@@ -1,5 +1,34 @@
 # aws-sdk-cloudwatch
 
+## 0.31.0
+
+### Minor Changes
+
+- 0843a98: fix: accept an empty response body where a JSON object is expected
+
+  A service may answer with no body at all instead of `{}`. That raised a `JSONDecodeError`; it now reads as an empty response.
+
+- 092b9ef: feat(cloudwatch): gzip large `put_metric_data` request bodies
+
+  CloudWatch accepts `PutMetricData` requests compressed with gzip. The client now gzips the request body when it is at least 10240 bytes, before signing it, and sends `Content-Encoding: gzip`. `request_min_compression_size_bytes` changes the threshold (0 to 10485760), and `disable_request_compression` turns compression off.
+
+  ```python
+  from capo_cloudwatch import AsyncCloudWatchClient
+
+  async with AsyncCloudWatchClient(region="us-east-1", request_min_compression_size_bytes=1024) as cloudwatch:
+      data = [{"metric_name": f"latency-{i}", "value": float(i)} for i in range(100)]
+
+      await cloudwatch.put_metric_data(namespace="MyApp", metric_data=data)  # sent gzipped: the body is over 1024 bytes
+
+      await cloudwatch.put_metric_data(  # sent as is
+          namespace="MyApp",
+          metric_data=data,
+          config_overrides={"disable_request_compression": True},
+      )
+  ```
+
+  Both settings can also come from the `AWS_DISABLE_REQUEST_COMPRESSION` and `AWS_REQUEST_MIN_COMPRESSION_SIZE_BYTES` environment variables, or from `disable_request_compression` and `request_min_compression_size_bytes` in the AWS config file. A value set on the client or on the call wins over both. A minimum outside 0 to 10485760 raises `ValueError`.
+
 ## 0.30.0
 
 ### Minor Changes
