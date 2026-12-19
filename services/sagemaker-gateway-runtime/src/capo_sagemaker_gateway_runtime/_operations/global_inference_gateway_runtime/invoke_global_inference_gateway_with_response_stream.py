@@ -183,7 +183,7 @@ def build_request(
             "customer_identity_token"
         ]
     body: bytes | None = input_["body"]
-    headers["content-type"] = "application/octet-stream"
+    headers["content-type"] = "application/json"
     signer = (
         None
         if options.anonymous
