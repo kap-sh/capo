@@ -1,5 +1,37 @@
 # aws-sdk-s3
 
+## 0.37.0
+
+### Minor Changes
+
+- d8b4c25: fix: send no Content-Length on a GET, HEAD or DELETE request without a body
+
+  Requests that carry no body, such as S3's `get_object`, `head_object` and `delete_object`, used to send `Content-Length: 0`. They now leave the header out, as HTTP recommends for methods that expect no body. A POST, PUT or PATCH request without a body still sends `Content-Length: 0`.
+
+- 0843a98: fix: accept an empty response body where a JSON object is expected
+
+  A service may answer with no body at all instead of `{}`. That raised a `JSONDecodeError`; it now reads as an empty response.
+
+- 228c46f: fix: send a streamed upload as application/octet-stream when no content type is given
+
+  Uploads whose body is raw bytes or a stream, such as S3's `put_object` and `upload_part`, used to go out with no `Content-Type` header. They now send `application/octet-stream`, the same as other binary request bodies, and storage services such as S3 keep that type on the object. A content type you pass yourself still wins.
+
+  ```python
+  from capo_s3 import AsyncS3Client
+
+  async with AsyncS3Client() as s3:
+      await s3.put_object("my-bucket", "data.bin", body=b"\x00\x01")  # stored as application/octet-stream
+      await s3.put_object("my-bucket", "index.html", body=b"<h1>Hi</h1>", content_type="text/html")  # stored as text/html
+  ```
+
+  This applies to every client with a streamed upload: S3, Glacier, Lambda, EBS, CodeArtifact, CloudSearch Domain, Lex runtime, MediaStore Data and Omics.
+
+- 3177b2d: fix: leave an optional output document unset when the response body is empty
+
+  Some operations return their whole response body as one optional field, such as Glacier's `get_vault_notifications` (`vault_notification_config`) and S3's `get_bucket_encryption` (`server_side_encryption_configuration`). An empty response body used to fail to parse and raise. The field is now left out of the response instead.
+
+- e843500: refactor: add Content-MD5 support to the shared checksum module
+
 ## 0.36.0
 
 ### Minor Changes

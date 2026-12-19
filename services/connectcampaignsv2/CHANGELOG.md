@@ -1,5 +1,35 @@
 # aws-sdk-connectcampaignsv2
 
+## 0.19.0
+
+### Minor Changes
+
+- d8b4c25: fix: send no Content-Length on a GET, HEAD or DELETE request without a body
+
+  Requests that carry no body, such as S3's `get_object`, `head_object` and `delete_object`, used to send `Content-Length: 0`. They now leave the header out, as HTTP recommends for methods that expect no body. A POST, PUT or PATCH request without a body still sends `Content-Length: 0`.
+
+- 0843a98: fix: accept an empty response body where a JSON object is expected
+
+  A service may answer with no body at all instead of `{}`. That raised a `JSONDecodeError`; it now reads as an empty response.
+
+- 1776d72: fix: fill error fields that the service sends in response headers
+
+  Some errors carry part of their data in HTTP headers rather than the body, most often `retry_after_seconds` from `Retry-After` on `ThrottlingException`, `TooManyRequestsException` and `InternalServerException`. Those fields were always missing from `e.data`; they are now read from the response headers. This applies to every client of a restJson1 service whose errors model such headers.
+
+  ```python
+  from capo_lambda import AsyncLambdaClient
+  from capo_lambda.errors import TooManyRequestsException
+
+  async with AsyncLambdaClient(region="us-east-1") as lambda_:
+      try:
+          await lambda_.invoke("my-function", payload=b"{}")
+      except TooManyRequestsException as e:
+          # before: e.response.headers.get("Retry-After")
+          print(e.data.get("retry_after_seconds"))  # "7"
+  ```
+
+  A header value that does not parse, such as a `Retry-After` sent as an HTTP date where the model expects a number, leaves the field at its default or unset: the error itself is still raised.
+
 ## 0.18.0
 
 ### Minor Changes

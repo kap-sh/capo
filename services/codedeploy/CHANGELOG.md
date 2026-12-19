@@ -1,5 +1,13 @@
 # aws-sdk-codedeploy
 
+## 0.19.0
+
+### Minor Changes
+
+- 0843a98: fix: accept an empty response body where a JSON object is expected
+
+  A service may answer with no body at all instead of `{}`. That raised a `JSONDecodeError`; it now reads as an empty response.
+
 ## 0.18.0
 
 ### Minor Changes

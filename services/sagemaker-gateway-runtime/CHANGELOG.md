@@ -1,5 +1,15 @@
 # aws-sdk-sagemaker-gateway-runtime
 
+## 0.4.0
+
+### Minor Changes
+
+- 0843a98: fix: accept an empty response body where a JSON object is expected
+
+  A service may answer with no body at all instead of `{}`. That raised a `JSONDecodeError`; it now reads as an empty response.
+
+- b29e3bc: fix(sagemaker-gateway-runtime): default the request Content-Type to application/json
+
 ## 0.3.0
 
 ### Minor Changes
