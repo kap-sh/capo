@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 from collections.abc import AsyncIterator, Iterator
 from typing import Any, cast
@@ -107,15 +108,19 @@ def handle_response(
     if "x-amz-lex-intent-name" in response.headers:
         out["intent_name"] = response.headers["x-amz-lex-intent-name"]
     if "x-amz-lex-nlu-intent-confidence" in response.headers:
-        out["nlu_intent_confidence"] = response.headers[
-            "x-amz-lex-nlu-intent-confidence"
-        ]
+        out["nlu_intent_confidence"] = base64.b64decode(
+            response.headers["x-amz-lex-nlu-intent-confidence"]
+        ).decode()
     if "x-amz-lex-alternative-intents" in response.headers:
-        out["alternative_intents"] = response.headers["x-amz-lex-alternative-intents"]
+        out["alternative_intents"] = base64.b64decode(
+            response.headers["x-amz-lex-alternative-intents"]
+        ).decode()
     if "x-amz-lex-slots" in response.headers:
-        out["slots"] = response.headers["x-amz-lex-slots"]
+        out["slots"] = base64.b64decode(response.headers["x-amz-lex-slots"]).decode()
     if "x-amz-lex-session-attributes" in response.headers:
-        out["session_attributes"] = response.headers["x-amz-lex-session-attributes"]
+        out["session_attributes"] = base64.b64decode(
+            response.headers["x-amz-lex-session-attributes"]
+        ).decode()
     if "x-amz-lex-sentiment" in response.headers:
         out["sentiment_response"] = response.headers["x-amz-lex-sentiment"]
     if "x-amz-lex-message" in response.headers:
@@ -147,7 +152,9 @@ def handle_response(
     if "x-amz-lex-session-id" in response.headers:
         out["session_id"] = response.headers["x-amz-lex-session-id"]
     if "x-amz-lex-active-contexts" in response.headers:
-        out["active_contexts"] = response.headers["x-amz-lex-active-contexts"]
+        out["active_contexts"] = base64.b64decode(
+            response.headers["x-amz-lex-active-contexts"]
+        ).decode()
     return out
 
 
@@ -163,15 +170,19 @@ async def async_handle_response(
     if "x-amz-lex-intent-name" in response.headers:
         out["intent_name"] = response.headers["x-amz-lex-intent-name"]
     if "x-amz-lex-nlu-intent-confidence" in response.headers:
-        out["nlu_intent_confidence"] = response.headers[
-            "x-amz-lex-nlu-intent-confidence"
-        ]
+        out["nlu_intent_confidence"] = base64.b64decode(
+            response.headers["x-amz-lex-nlu-intent-confidence"]
+        ).decode()
     if "x-amz-lex-alternative-intents" in response.headers:
-        out["alternative_intents"] = response.headers["x-amz-lex-alternative-intents"]
+        out["alternative_intents"] = base64.b64decode(
+            response.headers["x-amz-lex-alternative-intents"]
+        ).decode()
     if "x-amz-lex-slots" in response.headers:
-        out["slots"] = response.headers["x-amz-lex-slots"]
+        out["slots"] = base64.b64decode(response.headers["x-amz-lex-slots"]).decode()
     if "x-amz-lex-session-attributes" in response.headers:
-        out["session_attributes"] = response.headers["x-amz-lex-session-attributes"]
+        out["session_attributes"] = base64.b64decode(
+            response.headers["x-amz-lex-session-attributes"]
+        ).decode()
     if "x-amz-lex-sentiment" in response.headers:
         out["sentiment_response"] = response.headers["x-amz-lex-sentiment"]
     if "x-amz-lex-message" in response.headers:
@@ -203,7 +214,9 @@ async def async_handle_response(
     if "x-amz-lex-session-id" in response.headers:
         out["session_id"] = response.headers["x-amz-lex-session-id"]
     if "x-amz-lex-active-contexts" in response.headers:
-        out["active_contexts"] = response.headers["x-amz-lex-active-contexts"]
+        out["active_contexts"] = base64.b64decode(
+            response.headers["x-amz-lex-active-contexts"]
+        ).decode()
     return out
 
 
@@ -251,6 +264,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
+    import capo_lex_runtime_service._protocol.serialize
+
     url = (
         endpoint.url.rstrip("/")
         + "/bot/{botName}/alias/{botAlias}/user/{userId}/content"
@@ -261,15 +276,27 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "session_attributes" in input_:
-        headers["x-amz-lex-session-attributes"] = input_["session_attributes"]
+        headers["x-amz-lex-session-attributes"] = (
+            capo_lex_runtime_service._protocol.serialize.b64(
+                input_["session_attributes"].encode()
+            )
+        )
     if "request_attributes" in input_:
-        headers["x-amz-lex-request-attributes"] = input_["request_attributes"]
+        headers["x-amz-lex-request-attributes"] = (
+            capo_lex_runtime_service._protocol.serialize.b64(
+                input_["request_attributes"].encode()
+            )
+        )
     if "content_type" in input_:
         headers["Content-Type"] = input_["content_type"]
     if "accept" in input_:
         headers["Accept"] = input_["accept"]
     if "active_contexts" in input_:
-        headers["x-amz-lex-active-contexts"] = input_["active_contexts"]
+        headers["x-amz-lex-active-contexts"] = (
+            capo_lex_runtime_service._protocol.serialize.b64(
+                input_["active_contexts"].encode()
+            )
+        )
     body = input_["input_stream"]
     if "content-type" not in [header.lower() for header in headers]:
         headers["content-type"] = "application/octet-stream"
@@ -315,6 +342,8 @@ async def async_build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
+    import capo_lex_runtime_service._protocol.serialize
+
     url = (
         endpoint.url.rstrip("/")
         + "/bot/{botName}/alias/{botAlias}/user/{userId}/content"
@@ -325,15 +354,27 @@ async def async_build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "session_attributes" in input_:
-        headers["x-amz-lex-session-attributes"] = input_["session_attributes"]
+        headers["x-amz-lex-session-attributes"] = (
+            capo_lex_runtime_service._protocol.serialize.b64(
+                input_["session_attributes"].encode()
+            )
+        )
     if "request_attributes" in input_:
-        headers["x-amz-lex-request-attributes"] = input_["request_attributes"]
+        headers["x-amz-lex-request-attributes"] = (
+            capo_lex_runtime_service._protocol.serialize.b64(
+                input_["request_attributes"].encode()
+            )
+        )
     if "content_type" in input_:
         headers["Content-Type"] = input_["content_type"]
     if "accept" in input_:
         headers["Accept"] = input_["accept"]
     if "active_contexts" in input_:
-        headers["x-amz-lex-active-contexts"] = input_["active_contexts"]
+        headers["x-amz-lex-active-contexts"] = (
+            capo_lex_runtime_service._protocol.serialize.b64(
+                input_["active_contexts"].encode()
+            )
+        )
     body = input_["input_stream"]
     if "content-type" not in [header.lower() for header in headers]:
         headers["content-type"] = "application/octet-stream"

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 from typing import Any, cast
 from urllib.parse import quote
@@ -94,9 +95,11 @@ def handle_response(
     if "x-amz-lex-intent-name" in response.headers:
         out["intent_name"] = response.headers["x-amz-lex-intent-name"]
     if "x-amz-lex-slots" in response.headers:
-        out["slots"] = response.headers["x-amz-lex-slots"]
+        out["slots"] = base64.b64decode(response.headers["x-amz-lex-slots"]).decode()
     if "x-amz-lex-session-attributes" in response.headers:
-        out["session_attributes"] = response.headers["x-amz-lex-session-attributes"]
+        out["session_attributes"] = base64.b64decode(
+            response.headers["x-amz-lex-session-attributes"]
+        ).decode()
     if "x-amz-lex-message" in response.headers:
         out["message"] = response.headers["x-amz-lex-message"]
     if "x-amz-lex-encoded-message" in response.headers:
@@ -118,7 +121,9 @@ def handle_response(
     if "x-amz-lex-session-id" in response.headers:
         out["session_id"] = response.headers["x-amz-lex-session-id"]
     if "x-amz-lex-active-contexts" in response.headers:
-        out["active_contexts"] = response.headers["x-amz-lex-active-contexts"]
+        out["active_contexts"] = base64.b64decode(
+            response.headers["x-amz-lex-active-contexts"]
+        ).decode()
     return out
 
 
@@ -134,9 +139,11 @@ async def async_handle_response(
     if "x-amz-lex-intent-name" in response.headers:
         out["intent_name"] = response.headers["x-amz-lex-intent-name"]
     if "x-amz-lex-slots" in response.headers:
-        out["slots"] = response.headers["x-amz-lex-slots"]
+        out["slots"] = base64.b64decode(response.headers["x-amz-lex-slots"]).decode()
     if "x-amz-lex-session-attributes" in response.headers:
-        out["session_attributes"] = response.headers["x-amz-lex-session-attributes"]
+        out["session_attributes"] = base64.b64decode(
+            response.headers["x-amz-lex-session-attributes"]
+        ).decode()
     if "x-amz-lex-message" in response.headers:
         out["message"] = response.headers["x-amz-lex-message"]
     if "x-amz-lex-encoded-message" in response.headers:
@@ -158,7 +165,9 @@ async def async_handle_response(
     if "x-amz-lex-session-id" in response.headers:
         out["session_id"] = response.headers["x-amz-lex-session-id"]
     if "x-amz-lex-active-contexts" in response.headers:
-        out["active_contexts"] = response.headers["x-amz-lex-active-contexts"]
+        out["active_contexts"] = base64.b64decode(
+            response.headers["x-amz-lex-active-contexts"]
+        ).decode()
     return out
 
 

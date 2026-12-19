@@ -98,6 +98,7 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
+    import capo_iot_data_plane._protocol.serialize
     import capo_iot_data_plane.types.payload_format_indicator
 
     url = endpoint.url.rstrip("/") + "/topics/{topic}"
@@ -115,7 +116,11 @@ def build_request(
         params.append(("messageExpiry", str(input_["message_expiry"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "user_properties" in input_:
-        headers["x-amz-mqtt5-user-properties"] = input_["user_properties"]
+        headers["x-amz-mqtt5-user-properties"] = (
+            capo_iot_data_plane._protocol.serialize.b64(
+                input_["user_properties"].encode()
+            )
+        )
     if "payload_format_indicator" in input_:
         headers["x-amz-mqtt5-payload-format-indicator"] = (
             capo_iot_data_plane.types.payload_format_indicator.serialize_json(
