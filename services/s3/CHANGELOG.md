@@ -1,5 +1,25 @@
 # aws-sdk-s3
 
+## 0.38.0
+
+### Minor Changes
+
+- 5c27351: feat(s3): send a CRC32 checksum with every upload by default
+
+  Uploads used to carry a checksum only when you passed `checksum_algorithm`. Now `put_object`, `upload_part`, `put_object_annotation`, `restore_object`, `put_bucket_abac` and `put_bucket_accelerate_configuration` send a CRC32 when you choose nothing, as boto3 does. S3 checks the upload against it, and for `put_object` stores it with the object, so a later download can be validated quickly.
+
+  ```python
+  from capo_s3 import AsyncS3Client
+
+  async with AsyncS3Client() as s3:
+      out = await s3.put_object("my-bucket", "hello.txt", body=b"Hello, World!")
+      out.get("checksum_crc32")  # "7ErD0A=="
+  ```
+
+  A streamed body now goes out in `aws-chunked` encoding with the checksum at the end, so an S3-compatible server has to support trailing checksums to accept one. Chunks smaller than 8 KiB are joined before they are sent: S3 used to reject a streamed upload with a checksum when the stream yielded smaller ones.
+
+- d544aa9: feat: sync smithy models for 53 services
+
 ## 0.37.0
 
 ### Minor Changes

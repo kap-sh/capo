@@ -1,5 +1,11 @@
 # aws-sdk-iam
 
+## 0.32.0
+
+### Minor Changes
+
+- d544aa9: feat: sync smithy models for 53 services
+
 ## 0.31.0
 
 ### Minor Changes

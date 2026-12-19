@@ -1,5 +1,11 @@
 # aws-sdk-connect
 
+## 0.23.0
+
+### Minor Changes
+
+- d544aa9: feat: sync smithy models for 53 services
+
 ## 0.22.0
 
 ### Minor Changes

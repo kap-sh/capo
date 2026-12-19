@@ -1,5 +1,11 @@
 # aws-sdk-marketplace-discovery
 
+## 0.18.0
+
+### Minor Changes
+
+- d544aa9: feat: sync smithy models for 53 services
+
 ## 0.17.0
 
 ### Minor Changes

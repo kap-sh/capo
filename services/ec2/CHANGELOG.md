@@ -1,5 +1,11 @@
 # aws-sdk-ec2
 
+## 0.37.0
+
+### Minor Changes
+
+- d544aa9: feat: sync smithy models for 53 services
+
 ## 0.36.0
 
 ### Minor Changes
