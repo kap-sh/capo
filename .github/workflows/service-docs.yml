@@ -87,6 +87,13 @@ jobs:
           with open(path, "w") as f:
               f.write(text)
           EOF
+            # The theme saves the light/dark choice in localStorage under the
+            # path of the site. Use `/`, the path of the main site, so that all
+            # sites share one choice. The grep fails the build if a new theme
+            # version no longer matches.
+            find "services/$service/site" -name '*.html' -exec \
+              perl -pi -e 's|__md_scope=new URL\("[^"]*",location\)|__md_scope=new URL("/",location)|' {} +
+            grep -qF '__md_scope=new URL("/",location)' "services/$service/site/index.html"
             aws s3 sync "services/$service/site" "s3://$BUCKET/$service" --delete --no-progress
             rm -rf "services/$service/site"
             echo "::endgroup::"
