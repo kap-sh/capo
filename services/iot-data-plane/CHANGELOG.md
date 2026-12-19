@@ -1,5 +1,42 @@
 # aws-sdk-iot-data-plane
 
+## 0.16.0
+
+### Minor Changes
+
+- d8b4c25: fix: send no Content-Length on a GET, HEAD or DELETE request without a body
+
+  Requests that carry no body, such as S3's `get_object`, `head_object` and `delete_object`, used to send `Content-Length: 0`. They now leave the header out, as HTTP recommends for methods that expect no body. A POST, PUT or PATCH request without a body still sends `Content-Length: 0`.
+
+- 0843a98: fix: accept an empty response body where a JSON object is expected
+
+  A service may answer with no body at all instead of `{}`. That raised a `JSONDecodeError`; it now reads as an empty response.
+
+- 78a5a3d: fix: base64-encode the JSON headers of Lex V1 and IoT Data Plane
+
+  Some Lex V1 and IoT Data Plane values travel as JSON in an HTTP header, which the service expects base64-encoded. The client now does the encoding: you pass the JSON string as is, and get plain JSON back. This covers Lex `post_content` (`session_attributes`, `request_attributes`, `active_contexts` and the slots and intent headers it returns), Lex `put_session` (`slots`, `session_attributes`, `active_contexts` in the response), and the `user_properties` of IoT Data Plane `publish` and `send_direct_message`.
+
+  ```python
+  import json
+
+  from capo_lex_runtime_service import AsyncLexRuntimeServiceClient
+
+  async with AsyncLexRuntimeServiceClient(region="us-east-1") as lex:
+      async with lex.post_content(
+          bot_name="OrderPizza",
+          bot_alias="prod",
+          user_id="user-1",
+          content_type="text/plain; charset=utf-8",
+          input_stream=b"I want a large pizza",
+          # before: base64.b64encode(json.dumps(...).encode()).decode()
+          session_attributes=json.dumps({"crust": "thin"}),
+      ) as response:
+          # before: json.loads(base64.b64decode(response["slots"]))
+          slots = json.loads(response["slots"])  # {"size": "large"}
+  ```
+
+  If you base64-encode these values yourself or decode what comes back, remove that step: otherwise they are encoded twice.
+
 ## 0.15.0
 
 ### Minor Changes
