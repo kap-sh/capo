@@ -71,4 +71,12 @@ class ThrottlingException(ServiceError):
     def from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ThrottlingException":
-        return cls(deserialize_json(data), message, response=response)
+        out = deserialize_json(data)
+        if "Retry-After" in response.headers:
+            try:
+                out["retry_after_seconds"] = int(response.headers["Retry-After"])
+            except (ValueError, TypeError):
+                out["retry_after_seconds"] = 0
+        else:
+            out["retry_after_seconds"] = 0
+        return cls(out, message, response=response)

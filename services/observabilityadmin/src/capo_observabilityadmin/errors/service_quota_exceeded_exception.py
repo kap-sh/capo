@@ -77,4 +77,7 @@ class ServiceQuotaExceededException(ServiceError):
     def from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ServiceQuotaExceededException":
-        return cls(deserialize_json(data), message, response=response)
+        out = deserialize_json(data)
+        if "x-amzn-ErrorType" in response.headers:
+            out["amzn_error_type"] = response.headers["x-amzn-ErrorType"]
+        return cls(out, message, response=response)

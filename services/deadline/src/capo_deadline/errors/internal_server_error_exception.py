@@ -60,4 +60,10 @@ class InternalServerErrorException(ServiceError):
     def from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InternalServerErrorException":
-        return cls(deserialize_json(data), message, response=response)
+        out = deserialize_json(data)
+        if "Retry-After" in response.headers:
+            try:
+                out["retry_after_seconds"] = int(response.headers["Retry-After"])
+            except (ValueError, TypeError):
+                pass
+        return cls(out, message, response=response)

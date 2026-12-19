@@ -55,4 +55,12 @@ class InternalServerException(ServiceError):
     def from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InternalServerException":
-        return cls(deserialize_json(data), message, response=response)
+        out = deserialize_json(data)
+        if "x-amzn-ErrorType" in response.headers:
+            out["amzn_error_type"] = response.headers["x-amzn-ErrorType"]
+        if "Retry-After" in response.headers:
+            try:
+                out["retry_after_seconds"] = int(response.headers["Retry-After"])
+            except (ValueError, TypeError):
+                pass
+        return cls(out, message, response=response)

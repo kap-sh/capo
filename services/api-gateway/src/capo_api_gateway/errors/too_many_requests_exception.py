@@ -57,4 +57,7 @@ class TooManyRequestsException(ServiceError):
     def from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "TooManyRequestsException":
-        return cls(deserialize_json(data), message, response=response)
+        out = deserialize_json(data)
+        if "Retry-After" in response.headers:
+            out["retry_after_seconds"] = response.headers["Retry-After"]
+        return cls(out, message, response=response)

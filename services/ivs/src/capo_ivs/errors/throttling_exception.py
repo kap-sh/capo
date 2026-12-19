@@ -74,4 +74,27 @@ class ThrottlingException(ServiceError):
     def from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ThrottlingException":
-        return cls(deserialize_json(data), message, response=response)
+        out = deserialize_json(data)
+        if "Access-Control-Allow-Origin" in response.headers:
+            out["access_control_allow_origin"] = response.headers[
+                "Access-Control-Allow-Origin"
+            ]
+        if "Access-Control-Expose-Headers" in response.headers:
+            out["access_control_expose_headers"] = response.headers[
+                "Access-Control-Expose-Headers"
+            ]
+        if "Cache-Control" in response.headers:
+            out["cache_control"] = response.headers["Cache-Control"]
+        if "Content-Security-Policy" in response.headers:
+            out["content_security_policy"] = response.headers["Content-Security-Policy"]
+        if "Strict-Transport-Security" in response.headers:
+            out["strict_transport_security"] = response.headers[
+                "Strict-Transport-Security"
+            ]
+        if "X-Content-Type-Options" in response.headers:
+            out["x_content_type_options"] = response.headers["X-Content-Type-Options"]
+        if "X-Frame-Options" in response.headers:
+            out["x_frame_options"] = response.headers["X-Frame-Options"]
+        if "x-amzn-ErrorType" in response.headers:
+            out["x_amzn_error_type"] = response.headers["x-amzn-ErrorType"]
+        return cls(out, message, response=response)
