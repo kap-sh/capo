@@ -13,11 +13,11 @@ class EnvironmentSourceConfiguration(TypedDict, closed=True):
     s3_sources: NotRequired[
         "capo_continuum.types.environment_s3_sources.EnvironmentS3Sources"
     ]
-    """S3 sources backed by previously-created S3 integrations."""
+    """<p>The s3 Sources.</p>"""
     repository_sources: NotRequired[
         "capo_continuum.types.environment_repository_sources.EnvironmentRepositorySources"
     ]
-    """Explicit repository selections from previously-created integrations."""
+    """<p>The repository Sources.</p>"""
 
 
 # --- restJson1 ser/de ---

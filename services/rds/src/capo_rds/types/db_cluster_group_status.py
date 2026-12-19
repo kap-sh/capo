@@ -10,6 +10,7 @@ DBClusterGroupStatus: TypeAlias = Literal[
     "deleting",
     "modifying",
     "incompatible-restore",
+    "upgrading",
 ]
 
 

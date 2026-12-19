@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 class FunctionConfig(TypedDict, closed=True):
     comment: "capo_cloudfront.types.string.string"
-    """<p>A comment to describe the function.</p>"""
+    """<p>A comment to describe the function. The comment cannot be longer than 128 characters.</p>"""
     runtime: "capo_cloudfront.types.function_runtime.FunctionRuntime"
     """<p>The function's runtime environment version.</p>"""
     key_value_store_associations: NotRequired[

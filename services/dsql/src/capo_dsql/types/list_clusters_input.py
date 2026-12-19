@@ -16,7 +16,7 @@ class ListClustersInput(TypedDict, closed=True):
     next_token: NotRequired["capo_dsql.types.next_token.NextToken"]
     """<p>If your initial ListClusters operation returns a nextToken, you can include the returned nextToken in following ListClusters operations, which returns results in the next page.</p>"""
     include_deleted: NotRequired["capo_dsql.types.include_deleted.IncludeDeleted"]
-    """<p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>"""
+    """<p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose <code>recoverableUntil</code> time hasn't passed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>"""
 
 
 # --- restJson1 ser/de ---

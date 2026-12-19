@@ -2068,6 +2068,8 @@ if TYPE_CHECKING:
     import capo_ec2.types.modify_reserved_instances_result
     import capo_ec2.types.modify_route_server_request
     import capo_ec2.types.modify_route_server_result
+    import capo_ec2.types.modify_security_group_attribute_request
+    import capo_ec2.types.modify_security_group_attribute_result
     import capo_ec2.types.modify_security_group_rules_request
     import capo_ec2.types.modify_security_group_rules_result
     import capo_ec2.types.modify_snapshot_attribute_request
@@ -2377,6 +2379,8 @@ if TYPE_CHECKING:
     import capo_ec2.types.reset_image_attribute_request
     import capo_ec2.types.reset_instance_attribute_request
     import capo_ec2.types.reset_network_interface_attribute_request
+    import capo_ec2.types.reset_security_group_attribute_request
+    import capo_ec2.types.reset_security_group_attribute_result
     import capo_ec2.types.reset_snapshot_attribute_request
     import capo_ec2.types.resource_configuration_arn
     import capo_ec2.types.resource_id_list
@@ -2467,6 +2471,7 @@ if TYPE_CHECKING:
     import capo_ec2.types.secret_arn
     import capo_ec2.types.secure_blob_attribute_value
     import capo_ec2.types.security_group
+    import capo_ec2.types.security_group_attribute_name
     import capo_ec2.types.security_group_for_vpc
     import capo_ec2.types.security_group_id
     import capo_ec2.types.security_group_id_list
@@ -13031,6 +13036,7 @@ class EC2Client:
         tag_specifications: Optional[
             "capo_ec2.types.tag_specification_list.TagSpecificationList"
         ] = None,
+        max_rules: Optional["capo_ec2.types.boxed_integer.BoxedInteger"] = None,
         dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
     ) -> "capo_ec2.types.create_security_group_result.CreateSecurityGroupResult":
         """<p>Creates a security group.</p> <p>A security group acts as a virtual firewall for your instance to control inbound and outbound traffic. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html">Amazon EC2 security groups</a> in the <i>Amazon EC2 User Guide</i> and <a href="https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_SecurityGroups.html">Security groups for your VPC</a> in the <i>Amazon VPC User Guide</i>.</p> <p>When you create a security group, you specify a friendly name of your choice. You can't have two security groups for the same VPC with the same name.</p> <p>You have a default security group for use in your VPC. If you don't specify a security group when you launch an instance, the instance is launched into the appropriate default security group. A default security group includes a default rule that grants instances unrestricted network access to each other.</p> <p>You can add or remove rules from your security groups using <a>AuthorizeSecurityGroupIngress</a>, <a>AuthorizeSecurityGroupEgress</a>, <a>RevokeSecurityGroupIngress</a>, and <a>RevokeSecurityGroupEgress</a>.</p> <p>For more information about VPC security group limits, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html">Amazon VPC Limits</a>.</p>
@@ -13040,6 +13046,7 @@ class EC2Client:
             group_name: <p>The name of the security group. Names are case-insensitive and must be unique within the VPC.</p> <p>Constraints: Up to 255 characters in length. Can't start with <code>sg-</code>.</p> <p>Valid characters: a-z, A-Z, 0-9, spaces, and ._-:/()#,@[]+=&;{}!$*</p>
             vpc_id: <p>The ID of the VPC. Required for a nondefault VPC.</p>
             tag_specifications: <p>The tags to assign to the security group.</p>
+            max_rules: <p>The maximum number of inbound or outbound rules for the security group. Use this parameter to set a limit that differs from your quota for inbound or outbound rules per security group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules. The value must be at least 1 and can't exceed your quota for security group rules per network interface.</p>
             dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
 
         Raises:
@@ -13078,6 +13085,8 @@ class EC2Client:
             input_["vpc_id"] = vpc_id
         if tag_specifications is not None:
             input_["tag_specifications"] = tag_specifications
+        if max_rules is not None:
+            input_["max_rules"] = max_rules
         if dry_run is not None:
             input_["dry_run"] = dry_run
 
@@ -60949,6 +60958,58 @@ class EC2Client:
         response.response.close()
         return response.output
 
+    def modify_security_group_attribute(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        group_id: Optional["capo_ec2.types.security_group_id.SecurityGroupId"] = None,
+        max_rules: Optional["capo_ec2.types.integer.Integer"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.modify_security_group_attribute_result.ModifySecurityGroupAttributeResult":
+        """<p>Modifies an attribute of the specified security group. To modify the maximum number of inbound or outbound rules, specify <code>MaxRules</code>. If you don't specify an attribute, the request fails. Use <code>MaxRules</code> to set a limit for one security group that differs from your quota for inbound or outbound rules per security group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules.</p> <p>The update is asynchronous. The operation returns <code>maxRulesUpdate</code> with a status of <code>modify-in-progress</code>. To check the result, use <a>DescribeSecurityGroups</a>. The update fails if the security group has more rules than the new value, or if a network interface that uses the security group would exceed its quota for security group rules per network interface. If another update is in progress, the request fails with an <code>IncorrectState</code> error. To remove <code>MaxRules</code>, use <a>ResetSecurityGroupAttribute</a>.</p> <p>For more information about <code>MaxRules</code> and security group quotas, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups">Amazon VPC quotas</a> in the <i>Amazon VPC User Guide</i>.</p>
+
+        Args:
+            group_id: <p>The ID of the security group.</p>
+            max_rules: <p>The maximum number of inbound or outbound rules for the security group. The value must be at least 1 and can't exceed your quota for security group rules per network interface. If the security group has a <code>MaxRules</code> value, the new value must differ from it.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.modify_security_group_attribute_request.ModifySecurityGroupAttributeRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.modify_security_group_attribute_result.ModifySecurityGroupAttributeResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.modify_security_group_attribute
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.modify_security_group_attribute.modify_security_group_attribute(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ModifySecurityGroupAttribute")
+        )
+        input_: capo_ec2.types.modify_security_group_attribute_request.ModifySecurityGroupAttributeRequest = {}
+        if group_id is not None:
+            input_["group_id"] = group_id
+        if max_rules is not None:
+            input_["max_rules"] = max_rules
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def modify_security_group_rules(
         self,
         *,
@@ -67002,6 +67063,60 @@ class EC2Client:
             input_["network_interface_id"] = network_interface_id
         if source_dest_check is not None:
             input_["source_dest_check"] = source_dest_check
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def reset_security_group_attribute(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        group_id: Optional["capo_ec2.types.security_group_id.SecurityGroupId"] = None,
+        attribute: Optional[
+            "capo_ec2.types.security_group_attribute_name.SecurityGroupAttributeName"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.reset_security_group_attribute_result.ResetSecurityGroupAttributeResult":
+        """<p>Resets an attribute of the specified security group to its default value. To reset <code>MaxRules</code> and use your account-level quota for inbound or outbound rules per security group, specify <code>maxRules</code> for <code>Attribute</code>.</p> <p>The reset is asynchronous. To check the result, use <a>DescribeSecurityGroups</a>. The reset fails if the security group has more rules than that quota, or if a network interface that uses the security group would exceed one of its security group quotas. If another update is in progress, the request fails with an <code>IncorrectState</code> error.</p> <p>For more information about <code>MaxRules</code> and security group quotas, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups">Amazon VPC quotas</a> in the <i>Amazon VPC User Guide</i>.</p>
+
+        Args:
+            group_id: <p>The ID of the security group.</p>
+            attribute: <p>The name of the attribute to reset. Specify <code>maxRules</code>.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.reset_security_group_attribute_request.ResetSecurityGroupAttributeRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.reset_security_group_attribute_result.ResetSecurityGroupAttributeResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.reset_security_group_attribute
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.reset_security_group_attribute.reset_security_group_attribute(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ResetSecurityGroupAttribute")
+        )
+        input_: capo_ec2.types.reset_security_group_attribute_request.ResetSecurityGroupAttributeRequest = {}
+        if group_id is not None:
+            input_["group_id"] = group_id
+        if attribute is not None:
+            input_["attribute"] = attribute
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

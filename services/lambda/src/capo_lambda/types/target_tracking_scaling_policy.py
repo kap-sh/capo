@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class TargetTrackingScalingPolicy(TypedDict, closed=True):
     predefined_metric_type: "capo_lambda.types.capacity_provider_predefined_metric_type.CapacityProviderPredefinedMetricType"
-    """<p>The predefined metric type to track for scaling decisions.</p>"""
+    """<p>The predefined metric type to track for scaling decisions. Use <code>LambdaCapacityProviderAverageCPUUtilization</code> to scale on the average CPU utilization of compute instances, or <code>LambdaCapacityProviderAverageGPUUtilization</code> to scale on the average GPU utilization of GPU instances.</p>"""
     target_value: "capo_lambda.types.metric_target_value.MetricTargetValue"
     """<p>The target value for the metric that the scaling policy attempts to maintain through scaling actions.</p>"""
 

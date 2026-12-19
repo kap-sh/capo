@@ -13,11 +13,11 @@ class KubernetesClusterRoleConfiguration(TypedDict, closed=True):
     role_arn: (
         "capo_continuum.types.kubernetes_cluster_role_arn.KubernetesClusterRoleArn"
     )
-    """IAM role the authenticated caller passes to Continuum."""
+    """<p>The Amazon Resource Name (ARN) of the role.</p>"""
     external_id: NotRequired[
         "capo_continuum.types.kubernetes_cluster_external_id.KubernetesClusterExternalId"
     ]
-    """Optional external ID Continuum supplies when assuming roleArn. This must match the role trust policy when configured and does not replace the caller's iam:PassRole permission."""
+    """<p>The identifier of the external.</p>"""
 
 
 # --- restJson1 ser/de ---

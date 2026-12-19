@@ -13,8 +13,11 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.service_owned_arn
     import capo_resiliencehubv2.types.stop_condition_list
     import capo_resiliencehubv2.types.test_action_list
+    import capo_resiliencehubv2.types.test_boundary
+    import capo_resiliencehubv2.types.test_evaluation_criteria
     import capo_resiliencehubv2.types.test_id
     import capo_resiliencehubv2.types.test_parameters
+    import capo_resiliencehubv2.types.test_template_version_id
 
 
 class Test(TypedDict, closed=True):
@@ -22,6 +25,10 @@ class Test(TypedDict, closed=True):
     """<p>The unique identifier of the test.</p>"""
     test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn"
     """<p>The ARN of the test template the test was created from.</p>"""
+    test_template_version: NotRequired[
+        "capo_resiliencehubv2.types.test_template_version_id.TestTemplateVersionId"
+    ]
+    """<p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>"""
     service_arn: "capo_resiliencehubv2.types.arn.Arn"
     """<p>The ARN of the service the test belongs to.</p>"""
     name: "str"
@@ -40,6 +47,14 @@ class Test(TypedDict, closed=True):
     """<p>The name of the IAM execution role used to run the test.</p>"""
     parameters: NotRequired["capo_resiliencehubv2.types.test_parameters.TestParameters"]
     """<p>The parameter values configured for the test.</p>"""
+    evaluation_criteria: NotRequired[
+        "capo_resiliencehubv2.types.test_evaluation_criteria.TestEvaluationCriteria"
+    ]
+    """<p>How AWS Resilience Hub evaluates the runs of the test, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>"""
+    test_boundary: NotRequired["capo_resiliencehubv2.types.test_boundary.TestBoundary"]
+    """<p>The test boundary of the test template that the test was created from. Present for tests created from custom test templates only.</p>"""
+    max_duration_in_minutes: NotRequired["int"]
+    """<p>The maximum duration of a test run, in minutes, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>"""
     total_test_runs: "int"
     """<p>The total number of runs of the test.</p>"""
     successful_test_runs: "int"
@@ -53,6 +68,8 @@ def serialize_json(value: Test) -> dict:
     out: dict = {}
     out["testId"] = value["test_id"]
     out["testTemplateArn"] = value["test_template_arn"]
+    if "test_template_version" in value:
+        out["testTemplateVersion"] = value["test_template_version"]
     out["serviceArn"] = value["service_arn"]
     out["name"] = value["name"]
     if "actions" in value:
@@ -85,6 +102,22 @@ def serialize_json(value: Test) -> dict:
         out["parameters"] = capo_resiliencehubv2.types.test_parameters.serialize_json(
             value["parameters"]
         )
+    if "evaluation_criteria" in value:
+        import capo_resiliencehubv2.types.test_evaluation_criteria
+
+        out["evaluationCriteria"] = (
+            capo_resiliencehubv2.types.test_evaluation_criteria.serialize_json(
+                value["evaluation_criteria"]
+            )
+        )
+    if "test_boundary" in value:
+        import capo_resiliencehubv2.types.test_boundary
+
+        out["testBoundary"] = capo_resiliencehubv2.types.test_boundary.serialize_json(
+            value["test_boundary"]
+        )
+    if "max_duration_in_minutes" in value:
+        out["maxDurationInMinutes"] = value["max_duration_in_minutes"]
     out["totalTestRuns"] = value["total_test_runs"]
     out["successfulTestRuns"] = value["successful_test_runs"]
     import capo_resiliencehubv2.types._prelude.timestamp
@@ -105,6 +138,8 @@ def deserialize_json(data: dict) -> Test:
         out["test_template_arn"] = data["testTemplateArn"]
     else:
         out["test_template_arn"] = ""
+    if data.get("testTemplateVersion") is not None:
+        out["test_template_version"] = data["testTemplateVersion"]
     if data.get("serviceArn") is not None:
         out["service_arn"] = data["serviceArn"]
     else:
@@ -143,6 +178,24 @@ def deserialize_json(data: dict) -> Test:
         out["parameters"] = capo_resiliencehubv2.types.test_parameters.deserialize_json(
             data["parameters"]
         )
+    if data.get("evaluationCriteria") is not None:
+        import capo_resiliencehubv2.types.test_evaluation_criteria
+
+        out["evaluation_criteria"] = (
+            capo_resiliencehubv2.types.test_evaluation_criteria.deserialize_json(
+                data["evaluationCriteria"]
+            )
+        )
+    if data.get("testBoundary") is not None:
+        import capo_resiliencehubv2.types.test_boundary
+
+        out["test_boundary"] = (
+            capo_resiliencehubv2.types.test_boundary.deserialize_json(
+                data["testBoundary"]
+            )
+        )
+    if data.get("maxDurationInMinutes") is not None:
+        out["max_duration_in_minutes"] = data["maxDurationInMinutes"]
     if data.get("totalTestRuns") is not None:
         out["total_test_runs"] = data["totalTestRuns"]
     else:

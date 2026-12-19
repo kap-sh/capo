@@ -58,7 +58,13 @@ def serialize_aws_json_1_0(value: ExportTr34KeyBlock) -> dict:
         out["SigningKeyIdentifier"] = value["signing_key_identifier"]
     if "signing_key_certificate" in value:
         out["SigningKeyCertificate"] = value["signing_key_certificate"]
-    out["KeyBlockFormat"] = value["key_block_format"]
+    import capo_payment_cryptography.types.tr34_key_block_format
+
+    out["KeyBlockFormat"] = (
+        capo_payment_cryptography.types.tr34_key_block_format.serialize_aws_json_1_0(
+            value["key_block_format"]
+        )
+    )
     if "random_nonce" in value:
         out["RandomNonce"] = value["random_nonce"]
     if "key_block_headers" in value:
@@ -93,9 +99,20 @@ def deserialize_aws_json_1_0(data: dict) -> ExportTr34KeyBlock:
     if data.get("SigningKeyCertificate") is not None:
         out["signing_key_certificate"] = data["SigningKeyCertificate"]
     if data.get("KeyBlockFormat") is not None:
-        out["key_block_format"] = data["KeyBlockFormat"]
+        import capo_payment_cryptography.types.tr34_key_block_format
+
+        out["key_block_format"] = (
+            capo_payment_cryptography.types.tr34_key_block_format.deserialize_aws_json_1_0(
+                data["KeyBlockFormat"]
+            )
+        )
     else:
-        out["key_block_format"] = ""
+        import typing
+
+        out["key_block_format"] = typing.cast(
+            "capo_payment_cryptography.types.tr34_key_block_format.Tr34KeyBlockFormat",
+            "",
+        )
     if data.get("RandomNonce") is not None:
         out["random_nonce"] = data["RandomNonce"]
     if data.get("KeyBlockHeaders") is not None:

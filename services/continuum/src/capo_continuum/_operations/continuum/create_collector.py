@@ -22,6 +22,7 @@ import capo_continuum.types.collector_type
 import capo_continuum.types.create_collector_input
 import capo_continuum.types.create_collector_output
 import capo_continuum.types.kubernetes_cluster_role_configuration
+import capo_continuum.types.tag_map
 from capo_continuum._protocol.errors import parse_error_metadata_json
 from capo_continuum._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_continuum._services._pipeline import (

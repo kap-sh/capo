@@ -69,6 +69,7 @@
 - [CustomerManagedPolicyReference](customer_managed_policy_reference.md)
 - [CustomerManagedPolicyReferenceList](customer_managed_policy_reference_list.md)
 - [Date](date.md)
+- [DelegatedAdministratorList](delegated_administrator_list.md)
 - [DeleteAccountAssignmentRequest](delete_account_assignment_request.md)
 - [DeleteAccountAssignmentResponse](delete_account_assignment_response.md)
 - [DeleteApplicationAccessScopeRequest](delete_application_access_scope_request.md)

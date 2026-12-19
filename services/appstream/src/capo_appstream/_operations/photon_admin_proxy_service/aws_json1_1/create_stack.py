@@ -26,6 +26,7 @@ import capo_appstream.types.content_redirection
 import capo_appstream.types.create_stack_request
 import capo_appstream.types.create_stack_result
 import capo_appstream.types.embed_host_domains
+import capo_appstream.types.network_optimizer_configuration
 import capo_appstream.types.stack
 import capo_appstream.types.storage_connector_authentication
 import capo_appstream.types.storage_connector_list

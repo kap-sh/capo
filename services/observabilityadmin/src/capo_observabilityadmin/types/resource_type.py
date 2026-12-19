@@ -28,6 +28,7 @@ ResourceType: TypeAlias = Literal[
     "AWS::XRay::TransactionSearchConfig",
     "AWS::CloudWatchOmni",
     "AWS::NetworkFirewall::Firewall",
+    "AWS::Config::ConfigurationRecorder",
 ]
 
 

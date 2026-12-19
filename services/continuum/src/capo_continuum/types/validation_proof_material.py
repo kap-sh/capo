@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class ValidationProofMaterial(TypedDict, closed=True):
     content: "capo_continuum.types.validation_proof_material_text.ValidationProofMaterialText"
-    """Pre-gate file text, including whitespace-only files, or the actual command for command-only."""
+    """<p>The content.</p>"""
     path: NotRequired["capo_continuum.types.validation_proof_path.ValidationProofPath"]
-    """Where the file lived, relative to the validation workspace root, e.g. ".scanner/harness/ctxmod.py". Absent on command-only entries or when not recorded."""
+    """<p>Where the file lived, relative to the validation workspace root, e.g. ".scanner/harness/ctxmod.py". Absent on command-only entries or when not recorded.</p>"""
 
 
 # --- restJson1 ser/de ---

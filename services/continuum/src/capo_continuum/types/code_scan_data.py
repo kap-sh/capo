@@ -16,23 +16,23 @@ if TYPE_CHECKING:
 
 class CodeScanData(TypedDict, closed=True):
     scan_run_id: "capo_continuum.types.scan_run_id.ScanRunId"
-    """The unique scan identifier."""
+    """<p>The identifier of the scan Run.</p>"""
     status: "capo_continuum.types.scan_status.ScanStatus"
-    """Current customer-visible status."""
+    """<p>The current status of the resource.</p>"""
     origin: "capo_continuum.types.scan_origin.ScanOrigin"
-    """Why the scan was created. Always present."""
+    """<p>The origin.</p>"""
     created_at: "datetime.datetime"
-    """Time at which Continuum accepted the scan request."""
+    """<p>The timestamp when the resource was created.</p>"""
     completed_at: NotRequired["datetime.datetime"]
-    """Time at which a terminal result was recorded."""
+    """<p>The completed At.</p>"""
     failure_message: NotRequired[
         "capo_continuum.types.scan_run_failure_message.ScanRunFailureMessage"
     ]
-    """Failure detail present for unsuccessful scans."""
+    """<p>The failure Message.</p>"""
     failure_stage: NotRequired[
         "capo_continuum.types.scan_failure_stage.ScanFailureStage"
     ]
-    """Phase this scan failed in. Present only when `status` is FAILED, and absent for a scan that failed before this field existed."""
+    """<p>The failure Stage.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -2,11 +2,12 @@
 
 from typing import TYPE_CHECKING
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_sesv2.types.contact_list_import_action
     import capo_sesv2.types.contact_list_name
+    import capo_sesv2.types.email_address_validation
 
 
 class ContactListDestination(TypedDict, closed=True):
@@ -16,6 +17,10 @@ class ContactListDestination(TypedDict, closed=True):
         "capo_sesv2.types.contact_list_import_action.ContactListImportAction"
     )
     """<p>>The type of action to perform on the addresses. The following are the possible values:</p> <ul> <li> <p>PUT: add the addresses to the contact list. If the record already exists, it will override it with the new value.</p> </li> <li> <p>DELETE: remove the addresses from the contact list.</p> </li> </ul>"""
+    email_address_validation: NotRequired[
+        "capo_sesv2.types.email_address_validation.EmailAddressValidation"
+    ]
+    """<p>The email address validation options for the import job. Use these options to import only the contacts whose email addresses meet a confidence threshold. You can specify these options only when <code>ContactListImportAction</code> is <code>PUT</code>. Otherwise, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -29,6 +34,14 @@ def serialize_json(value: ContactListDestination) -> dict:
             value["contact_list_import_action"]
         )
     )
+    if "email_address_validation" in value:
+        import capo_sesv2.types.email_address_validation
+
+        out["EmailAddressValidation"] = (
+            capo_sesv2.types.email_address_validation.serialize_json(
+                value["email_address_validation"]
+            )
+        )
     return out
 
 
@@ -51,5 +64,13 @@ def deserialize_json(data: dict) -> ContactListDestination:
 
         out["contact_list_import_action"] = typing.cast(
             "capo_sesv2.types.contact_list_import_action.ContactListImportAction", ""
+        )
+    if data.get("EmailAddressValidation") is not None:
+        import capo_sesv2.types.email_address_validation
+
+        out["email_address_validation"] = (
+            capo_sesv2.types.email_address_validation.deserialize_json(
+                data["EmailAddressValidation"]
+            )
         )
     return out

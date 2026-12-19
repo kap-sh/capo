@@ -45,6 +45,7 @@ if TYPE_CHECKING:
     import capo_appstream.types.agent_access_config_for_update
     import capo_appstream.types.agent_software_version
     import capo_appstream.types.ami_name
+    import capo_appstream.types.app_block_arn
     import capo_appstream.types.app_block_builder_attributes
     import capo_appstream.types.app_block_builder_platform_type
     import capo_appstream.types.app_catalog_config
@@ -229,6 +230,7 @@ if TYPE_CHECKING:
     import capo_appstream.types.max_results
     import capo_appstream.types.message_action
     import capo_appstream.types.name
+    import capo_appstream.types.network_optimizer_configuration
     import capo_appstream.types.organizational_unit_distinguished_names_list
     import capo_appstream.types.packaging_type
     import capo_appstream.types.photon_ami_id
@@ -433,7 +435,9 @@ class AsyncAppStreamClient:
         self,
         *,
         config_overrides: Optional[AsyncAppStreamClientConfig] = None,
-        app_block_arn: Optional["capo_appstream.types.arn.Arn"] = None,
+        app_block_arn: Optional[
+            "capo_appstream.types.app_block_arn.AppBlockArn"
+        ] = None,
         app_block_builder_name: Optional["capo_appstream.types.name.Name"] = None,
     ) -> "capo_appstream.types.associate_app_block_builder_app_block_result.AssociateAppBlockBuilderAppBlockResult":
         """<p>Associates the specified app block builder with the specified app block.</p>
@@ -957,7 +961,10 @@ class AsyncAppStreamClient:
         Raises:
             capo_appstream.errors.incompatible_image_exception.IncompatibleImageException: <p>The image can't be updated because it's not compatible for updates.</p>
             capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException: <p>The resource cannot be created because your AWS account is suspended. For assistance, contact AWS Support. </p>
+            capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
             capo_appstream.errors.limit_exceeded_exception.LimitExceededException: <p>The requested limit exceeds the permitted limit for an account.</p>
+            capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
+            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
             capo_appstream.errors.resource_already_exists_exception.ResourceAlreadyExistsException: <p>The specified resource already exists.</p>
             capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException: <p>The specified resource exists and is not in use, but isn't available.</p>
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -1146,7 +1153,7 @@ class AsyncAppStreamClient:
             enable_default_internet_access: <p>Enables or disables default internet access for the app block builder.</p>
             iam_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role to apply to the app block builder. To assume a role, the app block builder calls the AWS Security Token Service (STS) <code>AssumeRole</code> API operation and passes the ARN of the role to use. The operation creates a new session with temporary credentials. WorkSpaces Applications retrieves the temporary credentials and creates the <b>appstream_machine_role</b> credential profile on the instance.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html">Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces Applications Streaming Instances</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
             access_endpoints: <p>The list of interface VPC endpoint (interface endpoint) objects. Administrators can connect to the app block builder only through the specified endpoints.</p>
-            disable_imdsv1: <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>
+            disable_imdsv1: <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Starting July 8, 2026, app block builders default to IMDSv2 only when this parameter is not explicitly set. To retain IMDSv1 access, explicitly set this parameter to false.</p> </note>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -1155,7 +1162,7 @@ class AsyncAppStreamClient:
             capo_appstream.errors.invalid_role_exception.InvalidRoleException: <p>The specified role is invalid.</p>
             capo_appstream.errors.limit_exceeded_exception.LimitExceededException: <p>The requested limit exceeds the permitted limit for an account.</p>
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
-            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can’t process the request right now because the Describe calls from your AWS account are being throttled by Amazon EC2. Try again later.</p>
+            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
             capo_appstream.errors.resource_already_exists_exception.ResourceAlreadyExistsException: <p>The specified resource already exists.</p>
             capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException: <p>The specified resource exists and is not in use, but isn't available.</p>
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -1316,7 +1323,9 @@ class AsyncAppStreamClient:
         instance_families: Optional[
             "capo_appstream.types.string_list.StringList"
         ] = None,
-        app_block_arn: Optional["capo_appstream.types.arn.Arn"] = None,
+        app_block_arn: Optional[
+            "capo_appstream.types.app_block_arn.AppBlockArn"
+        ] = None,
         tags: Optional["capo_appstream.types.tags.Tags"] = None,
     ) -> "capo_appstream.types.create_application_result.CreateApplicationResult":
         """<p>Creates an application.</p> <p>Applications are a WorkSpaces Applications resource that stores the details about how to launch applications on Elastic fleet streaming instances. An application consists of the launch details, icon, and display name. Applications are associated with an app block that contains the application binaries and other files. The applications assigned to an Elastic fleet are the applications users can launch. </p> <p>This is only supported for Elastic fleets.</p>
@@ -1432,6 +1441,7 @@ class AsyncAppStreamClient:
 
         Raises:
             capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException: <p>The resource cannot be created because your AWS account is suspended. For assistance, contact AWS Support. </p>
+            capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
             capo_appstream.errors.invalid_role_exception.InvalidRoleException: <p>The specified role is invalid.</p>
             capo_appstream.errors.limit_exceeded_exception.LimitExceededException: <p>The requested limit exceeds the permitted limit for an account.</p>
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
@@ -1622,9 +1632,11 @@ class AsyncAppStreamClient:
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
             capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException: <p>The resource cannot be created because your AWS account is suspended. For assistance, contact AWS Support. </p>
+            capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
             capo_appstream.errors.invalid_role_exception.InvalidRoleException: <p>The specified role is invalid.</p>
             capo_appstream.errors.limit_exceeded_exception.LimitExceededException: <p>The requested limit exceeds the permitted limit for an account.</p>
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
+            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
             capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException: <p>The specified resource exists and is not in use, but isn't available.</p>
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
             capo_appstream.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1726,11 +1738,11 @@ class AsyncAppStreamClient:
         max_sessions_per_instance: Optional[
             "capo_appstream.types.integer.Integer"
         ] = None,
-        root_volume_config: Optional[
-            "capo_appstream.types.volume_config.VolumeConfig"
-        ] = None,
         disable_imdsv1: Optional[
             "capo_appstream.types.boolean_object.BooleanObject"
+        ] = None,
+        root_volume_config: Optional[
+            "capo_appstream.types.volume_config.VolumeConfig"
         ] = None,
     ) -> "capo_appstream.types.create_fleet_result.CreateFleetResult":
         r"""<p>Creates a fleet. A fleet consists of streaming instances that your users access for their applications and desktops.</p>
@@ -1744,7 +1756,7 @@ class AsyncAppStreamClient:
             compute_capacity: <p>The desired capacity for the fleet. This is not allowed for Elastic fleets. For Elastic fleets, specify MaxConcurrentSessions instead.</p>
             vpc_config: <p>The VPC configuration for the fleet. This is required for Elastic fleets, but not required for other fleet types. Elastic fleets require that you specify at least two subnets in different availability zones.</p>
             max_user_duration_in_seconds: <p>The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance.</p> <p>Specify a value between 600 and 432000.</p>
-            disconnect_timeout_in_seconds: <p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p> <p>Specify a value between 60 and 36000.</p>
+            disconnect_timeout_in_seconds: <p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p> <p>Specify a value between 60 and 432000.</p>
             description: <p>The description to display.</p>
             display_name: <p>The fleet name to display.</p>
             enable_default_internet_access: <p>Enables or disables default internet access for the fleet.</p>
@@ -1758,8 +1770,8 @@ class AsyncAppStreamClient:
             usb_device_filter_strings: <p>The USB device filter strings that specify which USB devices a user can redirect to the fleet streaming session, when using the Windows native client. This is allowed but not required for Elastic fleets.</p>
             session_script_s3_location: <p>The S3 location of the session scripts configuration zip file. This only applies to Elastic fleets.</p>
             max_sessions_per_instance: <p>The maximum number of user sessions on an instance. This only applies to multi-session fleets.</p>
+            disable_imdsv1: <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Starting July 8, 2026, resources default to IMDSv2 only when this parameter is not explicitly set, if the fleet uses a compatible image or is an elastic fleet. A compatible image uses a base image or managed image update released on or after January 16, 2024. Elastic fleets always use compatible base images. To retain IMDSv1 access, explicitly set this parameter to false.</p> </note>
             root_volume_config: <p>The configuration for the root volume of fleet instances. Use this to customize storage capacity from 200 GB up to 500 GB based on your application requirements.</p>
-            disable_imdsv1: <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p> </note>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -1769,7 +1781,7 @@ class AsyncAppStreamClient:
             capo_appstream.errors.invalid_role_exception.InvalidRoleException: <p>The specified role is invalid.</p>
             capo_appstream.errors.limit_exceeded_exception.LimitExceededException: <p>The requested limit exceeds the permitted limit for an account.</p>
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
-            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can’t process the request right now because the Describe calls from your AWS account are being throttled by Amazon EC2. Try again later.</p>
+            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
             capo_appstream.errors.resource_already_exists_exception.ResourceAlreadyExistsException: <p>The specified resource already exists.</p>
             capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException: <p>The specified resource exists and is not in use, but isn't available.</p>
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -1853,10 +1865,10 @@ class AsyncAppStreamClient:
             input_["session_script_s3_location"] = session_script_s3_location
         if max_sessions_per_instance is not None:
             input_["max_sessions_per_instance"] = max_sessions_per_instance
-        if root_volume_config is not None:
-            input_["root_volume_config"] = root_volume_config
         if disable_imdsv1 is not None:
             input_["disable_imdsv1"] = disable_imdsv1
+        if root_volume_config is not None:
+            input_["root_volume_config"] = root_volume_config
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1894,14 +1906,14 @@ class AsyncAppStreamClient:
         root_volume_config: Optional[
             "capo_appstream.types.volume_config.VolumeConfig"
         ] = None,
+        disable_imdsv1: Optional[
+            "capo_appstream.types.boolean_object.BooleanObject"
+        ] = None,
         softwares_to_install: Optional[
             "capo_appstream.types.string_list.StringList"
         ] = None,
         softwares_to_uninstall: Optional[
             "capo_appstream.types.string_list.StringList"
-        ] = None,
-        disable_imdsv1: Optional[
-            "capo_appstream.types.boolean_object.BooleanObject"
         ] = None,
         agent_access_config: Optional[
             "capo_appstream.types.image_builder_agent_access_config.ImageBuilderAgentAccessConfig"
@@ -1924,9 +1936,9 @@ class AsyncAppStreamClient:
             tags: <p>The tags to associate with the image builder. A tag is a key-value pair, and the value is optional. For example, Environment=Test. If you do not specify a value, Environment=. </p> <p>Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following special characters: </p> <p>_ . : / = + \ - @</p> <p>If you do not specify a value, the value is set to an empty string.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html">Tagging Your Resources</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
             access_endpoints: <p>The list of interface VPC endpoint (interface endpoint) objects. Administrators can connect to the image builder only through the specified endpoints.</p>
             root_volume_config: <p>The configuration for the root volume of the image builder. Use this to customize storage capacity from 200 GB up to 500 GB based on your application installation requirements.</p>
+            disable_imdsv1: <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Starting July 8, 2026, resources created with compatible images default to IMDSv2 only when this parameter is not explicitly set. A compatible image uses a base image or managed image update released on or after January 16, 2024. To retain IMDSv1 access, explicitly set this parameter to false.</p> </note>
             softwares_to_install: <p>The list of license included applications to install on the image builder during creation.</p> <p>Possible values include the following:</p> <ul> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_64Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_64Bit</p> </li> </ul>
             softwares_to_uninstall: <p>The list of license included applications to uninstall from the image builder during creation.</p> <p>Possible values include the following:</p> <ul> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_64Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_64Bit</p> </li> </ul>
-            disable_imdsv1: <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p> </note>
             agent_access_config: <p>The configuration for agent access on the image builder. If specified, agent access is enabled for the image builder.</p>
 
         Raises:
@@ -1937,7 +1949,7 @@ class AsyncAppStreamClient:
             capo_appstream.errors.invalid_role_exception.InvalidRoleException: <p>The specified role is invalid.</p>
             capo_appstream.errors.limit_exceeded_exception.LimitExceededException: <p>The requested limit exceeds the permitted limit for an account.</p>
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
-            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can’t process the request right now because the Describe calls from your AWS account are being throttled by Amazon EC2. Try again later.</p>
+            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
             capo_appstream.errors.resource_already_exists_exception.ResourceAlreadyExistsException: <p>The specified resource already exists.</p>
             capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException: <p>The specified resource exists and is not in use, but isn't available.</p>
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -2003,12 +2015,12 @@ class AsyncAppStreamClient:
             input_["access_endpoints"] = access_endpoints
         if root_volume_config is not None:
             input_["root_volume_config"] = root_volume_config
+        if disable_imdsv1 is not None:
+            input_["disable_imdsv1"] = disable_imdsv1
         if softwares_to_install is not None:
             input_["softwares_to_install"] = softwares_to_install
         if softwares_to_uninstall is not None:
             input_["softwares_to_uninstall"] = softwares_to_uninstall
-        if disable_imdsv1 is not None:
-            input_["disable_imdsv1"] = disable_imdsv1
         if agent_access_config is not None:
             input_["agent_access_config"] = agent_access_config
 
@@ -2035,6 +2047,7 @@ class AsyncAppStreamClient:
 
         Raises:
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
+            capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException: <p>The specified resource exists and is not in use, but isn't available.</p>
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
             capo_appstream.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
@@ -2148,7 +2161,9 @@ class AsyncAppStreamClient:
             capo_appstream.errors.invalid_role_exception.InvalidRoleException: <p>The specified role is invalid.</p>
             capo_appstream.errors.limit_exceeded_exception.LimitExceededException: <p>The requested limit exceeds the permitted limit for an account.</p>
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
+            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
             capo_appstream.errors.resource_already_exists_exception.ResourceAlreadyExistsException: <p>The specified resource already exists.</p>
+            capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException: <p>The specified resource exists and is not in use, but isn't available.</p>
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
             capo_appstream.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
@@ -2265,6 +2280,9 @@ class AsyncAppStreamClient:
         storage_connector_authentication: Optional[
             "capo_appstream.types.storage_connector_authentication.StorageConnectorAuthentication"
         ] = None,
+        network_optimizer_configuration: Optional[
+            "capo_appstream.types.network_optimizer_configuration.NetworkOptimizerConfiguration"
+        ] = None,
     ) -> "capo_appstream.types.create_stack_result.CreateStackResult":
         r"""<p>Creates a stack to start streaming applications to users. A stack consists of an associated fleet, user access policies, and storage configurations. </p>
 
@@ -2281,9 +2299,11 @@ class AsyncAppStreamClient:
             access_endpoints: <p>The list of interface VPC endpoint (interface endpoint) objects. Users of the stack can connect to WorkSpaces Applications only through the specified endpoints.</p>
             embed_host_domains: <p>The domains where WorkSpaces Applications streaming sessions can be embedded in an iframe. You must approve the domains that you want to host embedded WorkSpaces Applications streaming sessions. </p>
             streaming_experience_settings: <p>The streaming protocol you want your stack to prefer. This can be UDP or TCP. Currently, UDP is only supported in the Windows native client.</p>
+            content_redirection: <p>Configuration for bidirectional URL redirection between the streaming session and the local client. Use HostToClient to redirect URLs from the remote desktop to the local browser.</p>
             web_authn_redirection: <p>Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets.</p>
             agent_access_config: <p>The configuration for agent access on the stack. If specified, agent access is enabled for the stack.</p>
             storage_connector_authentication: <p>Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. The default is REUSE_CREDENTIALS.</p>
+            network_optimizer_configuration: <p>The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -2362,6 +2382,8 @@ class AsyncAppStreamClient:
             input_["storage_connector_authentication"] = (
                 storage_connector_authentication
             )
+        if network_optimizer_configuration is not None:
+            input_["network_optimizer_configuration"] = network_optimizer_configuration
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -2586,9 +2608,12 @@ class AsyncAppStreamClient:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
             capo_appstream.errors.incompatible_image_exception.IncompatibleImageException: <p>The image can't be updated because it's not compatible for updates.</p>
             capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException: <p>The resource cannot be created because your AWS account is suspended. For assistance, contact AWS Support. </p>
+            capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
             capo_appstream.errors.limit_exceeded_exception.LimitExceededException: <p>The requested limit exceeds the permitted limit for an account.</p>
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
+            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
             capo_appstream.errors.resource_already_exists_exception.ResourceAlreadyExistsException: <p>The specified resource already exists.</p>
+            capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException: <p>The specified resource exists and is not in use, but isn't available.</p>
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
             capo_appstream.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
@@ -3591,7 +3616,9 @@ class AsyncAppStreamClient:
         self,
         *,
         config_overrides: Optional[AsyncAppStreamClientConfig] = None,
-        app_block_arn: Optional["capo_appstream.types.arn.Arn"] = None,
+        app_block_arn: Optional[
+            "capo_appstream.types.app_block_arn.AppBlockArn"
+        ] = None,
         app_block_builder_name: Optional["capo_appstream.types.name.Name"] = None,
         max_results: Optional["capo_appstream.types.integer.Integer"] = None,
         next_token: Optional["capo_appstream.types.string.String"] = None,
@@ -3663,7 +3690,9 @@ class AsyncAppStreamClient:
         self,
         *,
         config_overrides: Optional[AsyncAppStreamClientConfig] = None,
-        app_block_arn: Optional["capo_appstream.types.arn.Arn"] = None,
+        app_block_arn: Optional[
+            "capo_appstream.types.app_block_arn.AppBlockArn"
+        ] = None,
         app_block_builder_name: Optional["capo_appstream.types.name.Name"] = None,
         max_results: Optional["capo_appstream.types.integer.Integer"] = None,
         next_token: Optional["capo_appstream.types.string.String"] = None,
@@ -5255,7 +5284,9 @@ class AsyncAppStreamClient:
         self,
         *,
         config_overrides: Optional[AsyncAppStreamClientConfig] = None,
-        app_block_arn: Optional["capo_appstream.types.arn.Arn"] = None,
+        app_block_arn: Optional[
+            "capo_appstream.types.app_block_arn.AppBlockArn"
+        ] = None,
         app_block_builder_name: Optional["capo_appstream.types.name.Name"] = None,
     ) -> "capo_appstream.types.disassociate_app_block_builder_app_block_result.DisassociateAppBlockBuilderAppBlockResult":
         """<p>Disassociates a specified app block builder from a specified app block.</p>
@@ -6170,7 +6201,7 @@ class AsyncAppStreamClient:
             capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException: <p>The resource cannot be created because your AWS account is suspended. For assistance, contact AWS Support. </p>
             capo_appstream.errors.limit_exceeded_exception.LimitExceededException: <p>The requested limit exceeds the permitted limit for an account.</p>
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
-            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can’t process the request right now because the Describe calls from your AWS account are being throttled by Amazon EC2. Try again later.</p>
+            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
             capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException: <p>The specified resource exists and is not in use, but isn't available.</p>
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
             capo_appstream.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -6235,7 +6266,7 @@ class AsyncAppStreamClient:
             capo_appstream.errors.invalid_role_exception.InvalidRoleException: <p>The specified role is invalid.</p>
             capo_appstream.errors.limit_exceeded_exception.LimitExceededException: <p>The requested limit exceeds the permitted limit for an account.</p>
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
-            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can’t process the request right now because the Describe calls from your AWS account are being throttled by Amazon EC2. Try again later.</p>
+            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
             capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException: <p>The specified resource exists and is not in use, but isn't available.</p>
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
             capo_appstream.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -6302,6 +6333,9 @@ class AsyncAppStreamClient:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
             capo_appstream.errors.incompatible_image_exception.IncompatibleImageException: <p>The image can't be updated because it's not compatible for updates.</p>
             capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException: <p>The resource cannot be created because your AWS account is suspended. For assistance, contact AWS Support. </p>
+            capo_appstream.errors.limit_exceeded_exception.LimitExceededException: <p>The requested limit exceeds the permitted limit for an account.</p>
+            capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
+            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
             capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException: <p>The specified resource exists and is not in use, but isn't available.</p>
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
             capo_appstream.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -6768,7 +6802,7 @@ class AsyncAppStreamClient:
             capo_appstream.errors.invalid_role_exception.InvalidRoleException: <p>The specified role is invalid.</p>
             capo_appstream.errors.limit_exceeded_exception.LimitExceededException: <p>The requested limit exceeds the permitted limit for an account.</p>
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
-            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can’t process the request right now because the Describe calls from your AWS account are being throttled by Amazon EC2. Try again later.</p>
+            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
             capo_appstream.errors.resource_in_use_exception.ResourceInUseException: <p>The specified resource is in use.</p>
             capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException: <p>The specified resource exists and is not in use, but isn't available.</p>
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -6850,7 +6884,9 @@ class AsyncAppStreamClient:
         launch_path: Optional["capo_appstream.types.string.String"] = None,
         working_directory: Optional["capo_appstream.types.string.String"] = None,
         launch_parameters: Optional["capo_appstream.types.string.String"] = None,
-        app_block_arn: Optional["capo_appstream.types.arn.Arn"] = None,
+        app_block_arn: Optional[
+            "capo_appstream.types.app_block_arn.AppBlockArn"
+        ] = None,
         attributes_to_delete: Optional[
             "capo_appstream.types.application_attributes.ApplicationAttributes"
         ] = None,
@@ -6961,6 +6997,7 @@ class AsyncAppStreamClient:
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
             capo_appstream.errors.incompatible_image_exception.IncompatibleImageException: <p>The image can't be updated because it's not compatible for updates.</p>
+            capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
             capo_appstream.errors.invalid_role_exception.InvalidRoleException: <p>The specified role is invalid.</p>
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
             capo_appstream.errors.resource_in_use_exception.ResourceInUseException: <p>The specified resource is in use.</p>
@@ -7174,14 +7211,14 @@ class AsyncAppStreamClient:
         max_sessions_per_instance: Optional[
             "capo_appstream.types.integer.Integer"
         ] = None,
-        root_volume_config: Optional[
-            "capo_appstream.types.volume_config.VolumeConfig"
-        ] = None,
         disable_imdsv1: Optional[
             "capo_appstream.types.boolean_object.BooleanObject"
         ] = None,
+        root_volume_config: Optional[
+            "capo_appstream.types.volume_config.VolumeConfig"
+        ] = None,
     ) -> "capo_appstream.types.update_fleet_result.UpdateFleetResult":
-        """<p>Updates the specified fleet.</p> <p>If the fleet is in the <code>STOPPED</code> state, you can update any attribute except the fleet name.</p> <p>If the fleet is in the <code>RUNNING</code> state, you can update the following based on the fleet type:</p> <ul> <li> <p>Always-On and On-Demand fleet types</p> <p>You can update the <code>DisplayName</code>, <code>ComputeCapacity</code>, <code>ImageARN</code>, <code>ImageName</code>, <code>IdleDisconnectTimeoutInSeconds</code>, and <code>DisconnectTimeoutInSeconds</code> attributes.</p> </li> <li> <p>Elastic fleet type</p> <p>You can update the <code>DisplayName</code>, <code>IdleDisconnectTimeoutInSeconds</code>, <code>DisconnectTimeoutInSeconds</code>, <code>MaxConcurrentSessions</code>, <code>SessionScriptS3Location</code> and <code>UsbDeviceFilterStrings</code> attributes.</p> </li> </ul> <p>If the fleet is in the <code>STARTING</code> or <code>STOPPED</code> state, you can't update it.</p>
+        """<p>Updates the specified fleet.</p> <p>If the fleet is in the <code>STOPPED</code> state, you can update any attribute except the fleet name.</p> <p>If the fleet is in the <code>RUNNING</code> state, you can update the following based on the fleet type:</p> <ul> <li> <p>Always-On and On-Demand fleet types</p> <p>You can update the <code>DisplayName</code>, <code>ComputeCapacity</code>, <code>ImageARN</code>, <code>ImageName</code>, <code>IdleDisconnectTimeoutInSeconds</code>, and <code>RootVolumeConfig</code>, and <code>DisconnectTimeoutInSeconds</code> attributes.</p> </li> <li> <p>Elastic fleet type</p> <p>You can update the <code>DisplayName</code>, <code>IdleDisconnectTimeoutInSeconds</code>, <code>DisconnectTimeoutInSeconds</code>, <code>MaxConcurrentSessions</code>, <code>SessionScriptS3Location</code> and <code>UsbDeviceFilterStrings</code> attributes.</p> </li> </ul> <p>If the fleet is in the <code>STARTING</code> or <code>STOPPED</code> state, you can't update it.</p>
 
         Args:
             image_name: <p>The name of the image used to create the fleet.</p>
@@ -7191,7 +7228,7 @@ class AsyncAppStreamClient:
             compute_capacity: <p>The desired capacity for the fleet. This is not allowed for Elastic fleets.</p>
             vpc_config: <p>The VPC configuration for the fleet. This is required for Elastic fleets, but not required for other fleet types. Elastic fleets require that you specify at least two subnets in different availability zones. </p>
             max_user_duration_in_seconds: <p>The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance.</p> <p>Specify a value between 600 and 432000.</p>
-            disconnect_timeout_in_seconds: <p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p> <p>Specify a value between 60 and 36000.</p>
+            disconnect_timeout_in_seconds: <p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p> <p>Specify a value between 60 and 432000.</p>
             delete_vpc_config: <p>Deletes the VPC association for the specified fleet.</p>
             description: <p>The description to display.</p>
             display_name: <p>The fleet name to display.</p>
@@ -7206,8 +7243,8 @@ class AsyncAppStreamClient:
             usb_device_filter_strings: <p>The USB device filter strings that specify which USB devices a user can redirect to the fleet streaming session, when using the Windows native client. This is allowed but not required for Elastic fleets.</p>
             session_script_s3_location: <p>The S3 location of the session scripts configuration zip file. This only applies to Elastic fleets. </p>
             max_sessions_per_instance: <p>The maximum number of user sessions on an instance. This only applies to multi-session fleets.</p>
-            root_volume_config: <p>The updated configuration for the root volume of fleet instances. Note that volume size cannot be decreased below the image volume size.</p>
             disable_imdsv1: <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p> </note>
+            root_volume_config: <p>The updated configuration for the root volume of fleet instances. Note that volume size cannot be decreased below the image volume size.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -7217,7 +7254,7 @@ class AsyncAppStreamClient:
             capo_appstream.errors.invalid_role_exception.InvalidRoleException: <p>The specified role is invalid.</p>
             capo_appstream.errors.limit_exceeded_exception.LimitExceededException: <p>The requested limit exceeds the permitted limit for an account.</p>
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
-            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can’t process the request right now because the Describe calls from your AWS account are being throttled by Amazon EC2. Try again later.</p>
+            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
             capo_appstream.errors.resource_in_use_exception.ResourceInUseException: <p>The specified resource is in use.</p>
             capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException: <p>The specified resource exists and is not in use, but isn't available.</p>
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -7301,10 +7338,10 @@ class AsyncAppStreamClient:
             input_["session_script_s3_location"] = session_script_s3_location
         if max_sessions_per_instance is not None:
             input_["max_sessions_per_instance"] = max_sessions_per_instance
-        if root_volume_config is not None:
-            input_["root_volume_config"] = root_volume_config
         if disable_imdsv1 is not None:
             input_["disable_imdsv1"] = disable_imdsv1
+        if root_volume_config is not None:
+            input_["root_volume_config"] = root_volume_config
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -7343,7 +7380,7 @@ class AsyncAppStreamClient:
             capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException: <p>The resource cannot be created because your AWS account is suspended. For assistance, contact AWS Support. </p>
             capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
-            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can’t process the request right now because the Describe calls from your AWS account are being throttled by Amazon EC2. Try again later.</p>
+            capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException: <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
             capo_appstream.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
@@ -7515,6 +7552,9 @@ class AsyncAppStreamClient:
         storage_connector_authentication: Optional[
             "capo_appstream.types.storage_connector_authentication.StorageConnectorAuthentication"
         ] = None,
+        network_optimizer_configuration: Optional[
+            "capo_appstream.types.network_optimizer_configuration.NetworkOptimizerConfiguration"
+        ] = None,
     ) -> "capo_appstream.types.update_stack_result.UpdateStackResult":
         """<p>Updates the specified fields for the specified stack.</p>
 
@@ -7532,9 +7572,11 @@ class AsyncAppStreamClient:
             access_endpoints: <p>The list of interface VPC endpoint (interface endpoint) objects. Users of the stack can connect to WorkSpaces Applications only through the specified endpoints.</p>
             embed_host_domains: <p>The domains where WorkSpaces Applications streaming sessions can be embedded in an iframe. You must approve the domains that you want to host embedded WorkSpaces Applications streaming sessions. </p>
             streaming_experience_settings: <p>The streaming protocol you want your stack to prefer. This can be UDP or TCP. Currently, UDP is only supported in the Windows native client.</p>
+            content_redirection: <p>Configuration for bidirectional URL redirection between the streaming session and the local client. Use HostToClient to redirect URLs from the remote desktop to the local browser.</p>
             web_authn_redirection: <p>Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets. To remove WebAuthn redirection, use AttributesToDelete with the WEB_AUTHN_REDIRECTION value.</p>
             agent_access_config: <p>The configuration for agent access on the stack. Specify this to update agent access settings. To remove agent access, use AttributesToDelete with the AGENT_ACCESS_CONFIG value.</p>
             storage_connector_authentication: <p>Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. To clear this attribute, add STORAGE_CONNECTOR_AUTHENTICATION to AttributesToDelete.</p>
+            network_optimizer_configuration: <p>The network optimization configuration for the stack. If you omit this parameter, the current configuration is unchanged. To return the stack to the AWS default, use AttributesToDelete with the NETWORK_OPTIMIZER_CONFIGURATION value.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -7616,6 +7658,8 @@ class AsyncAppStreamClient:
             input_["storage_connector_authentication"] = (
                 storage_connector_authentication
             )
+        if network_optimizer_configuration is not None:
+            input_["network_optimizer_configuration"] = network_optimizer_configuration
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

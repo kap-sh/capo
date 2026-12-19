@@ -14,6 +14,7 @@ import capo_continuum._protocol.eventstream
 import capo_continuum.errors.access_denied_exception
 import capo_continuum.errors.conflict_exception
 import capo_continuum.errors.internal_server_exception
+import capo_continuum.errors.service_quota_exceeded_exception
 import capo_continuum.errors.throttling_exception
 import capo_continuum.errors.validation_exception
 import capo_continuum.types.integration_authorization_provider_type
@@ -48,6 +49,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "ConflictException":
             raise capo_continuum.errors.conflict_exception.ConflictException.from_json(
+                data, message, response=response
+            )
+        case "ServiceQuotaExceededException":
+            raise capo_continuum.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
                 data, message, response=response
             )
         case "ValidationException":

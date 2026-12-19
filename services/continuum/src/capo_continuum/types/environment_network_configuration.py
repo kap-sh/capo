@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class EnvironmentNetworkConfiguration(TypedDict, closed=True):
     allowed_domains: NotRequired["capo_continuum.types.domain_names.DomainNames"]
-    """Domains that an environment's agent execution may contact."""
+    """<p>The allowed Domains.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -12,10 +12,11 @@ if TYPE_CHECKING:
 
 class S3Target(TypedDict, closed=True):
     bucket: "capo_continuum.types.environment_source_bucket_name.EnvironmentSourceBucketName"
+    """<p>The bucket.</p>"""
     key: "capo_continuum.types.delivery_object_key.DeliveryObjectKey"
-    """The object key of the delivered patch."""
+    """<p>The key.</p>"""
     version: NotRequired["capo_continuum.types.delivery_version_id.DeliveryVersionId"]
-    """The S3 version ID of the delivered object, when the bucket is versioned."""
+    """<p>The version.</p>"""
 
 
 # --- restJson1 ser/de ---

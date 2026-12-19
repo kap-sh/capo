@@ -24,13 +24,13 @@ class PayPalConfigurationOutput(TypedDict, closed=True):
     client_secret_json_key: NotRequired[
         "capo_bedrock_agentcore_control.types.secret_json_key_type.SecretJsonKeyType"
     ]
-    """The key within the Secrets Manager secret's JSON payload that holds the client secret. Present only when the secret stores the value under a named key rather than as the whole payload."""
+    """<p>The key in the secret's JSON value that holds the client secret. Present only when the secret stores the client secret under a named key.</p>"""
     client_secret_source: NotRequired[
         "capo_bedrock_agentcore_control.types.secret_source_type.SecretSourceType"
     ]
-    """Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference)."""
+    """<p>Where the client secret is stored.</p> <ul> <li> <p> <code>MANAGED</code> - AgentCore stores the client secret.</p> </li> <li> <p> <code>EXTERNAL</code> - The client secret is in your own Amazon Web Services Secrets Manager secret.</p> </li> </ul>"""
     environment: "capo_bedrock_agentcore_control.types.pay_pal_environment_type.PayPalEnvironmentType"
-    """PayPal environment: LIVE or SANDBOX."""
+    """<p>The PayPal environment that the REST app belongs to.</p> <ul> <li> <p> <code>LIVE</code> - The PayPal production environment.</p> </li> <li> <p> <code>SANDBOX</code> - The PayPal sandbox environment, for testing.</p> </li> </ul>"""
 
 
 # --- restJson1 ser/de ---

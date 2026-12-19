@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class SlackBidirectionalConfiguration(TypedDict, closed=True):
     role_arn: "capo_devops_agent.types.role_arn.RoleArn"
-    """<p>IAM role ARN that AWS DevOps Agent assumes to exchange messages with your Slack workspace on behalf of this association.</p>"""
+    """<p>IAM role ARN that AWS Ops Agent assumes to exchange messages with your Slack workspace on behalf of this association.</p>"""
     enabled: NotRequired["bool"]
     """<p>Whether bidirectional communication is enabled for this association. When you set this value to true, you can mention the agent in a configured Slack channel and it responds in that channel. When you omit this value or set it to false, the agent ignores mentions and only sends notifications.</p>"""
 

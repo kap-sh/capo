@@ -7,6 +7,7 @@ PlatformType: TypeAlias = Literal[
     "AMAZON_LINUX",
     "UBUNTU",
     "WINDOWS_SERVER",
+    "ARM_LAMBDA_MICROVM",
 ]
 
 

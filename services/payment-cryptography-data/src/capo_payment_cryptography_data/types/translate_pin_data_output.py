@@ -2,12 +2,13 @@
 
 from typing import TYPE_CHECKING, Any
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_payment_cryptography_data.types.encrypted_pin_block_type
     import capo_payment_cryptography_data.types.key_arn
     import capo_payment_cryptography_data.types.key_check_value
+    import capo_payment_cryptography_data.types.zka_random_value
 
 
 class TranslatePinDataOutput(TypedDict, closed=True):
@@ -19,6 +20,10 @@ class TranslatePinDataOutput(TypedDict, closed=True):
         "capo_payment_cryptography_data.types.key_check_value.KeyCheckValue"
     )
     """<p>The key check value (KCV) of the encryption key. The KCV is used to check if all parties holding a given key have the same key or to detect that a key has changed.</p> <p>Amazon Web Services Payment Cryptography computes the KCV according to the CMAC specification.</p>"""
+    random_value: NotRequired[
+        "capo_payment_cryptography_data.types.zka_random_value.ZkaRandomValue"
+    ]
+    """<p>This is the random value used to derive the outgoing PIN block session key. Amazon Web Services Payment Cryptography returns it only when the outgoing key is a DK (ZKA) key.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -27,6 +32,8 @@ def serialize_json(value: TranslatePinDataOutput) -> dict:
     out["PinBlock"] = value["pin_block"]
     out["KeyArn"] = value["key_arn"]
     out["KeyCheckValue"] = value["key_check_value"]
+    if "random_value" in value:
+        out["RandomValue"] = value["random_value"]
     return out
 
 
@@ -44,6 +51,8 @@ def deserialize_json(data: dict) -> TranslatePinDataOutput:
         out["key_check_value"] = data["KeyCheckValue"]
     else:
         out["key_check_value"] = ""
+    if data.get("RandomValue") is not None:
+        out["random_value"] = data["RandomValue"]
     return out
 
 
@@ -51,4 +60,6 @@ def redact_sensitive(value: TranslatePinDataOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pin_block" in value:
         out["pin_block"] = "*** Sensitive Data Redacted ***"
+    if "random_value" in value:
+        out["random_value"] = "*** Sensitive Data Redacted ***"
     return out

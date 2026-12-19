@@ -12,9 +12,11 @@ import capo_appstream._auth._sigv4
 import capo_appstream._protocol.eventstream
 import capo_appstream.errors.concurrent_modification_exception
 import capo_appstream.errors.invalid_account_status_exception
+import capo_appstream.errors.invalid_parameter_combination_exception
 import capo_appstream.errors.invalid_role_exception
 import capo_appstream.errors.limit_exceeded_exception
 import capo_appstream.errors.operation_not_permitted_exception
+import capo_appstream.errors.request_limit_exceeded_exception
 import capo_appstream.errors.resource_not_available_exception
 import capo_appstream.errors.resource_not_found_exception
 import capo_appstream.types.create_export_image_task_request
@@ -42,6 +44,10 @@ def handle_error(response: zapros.Response) -> Never:
             raise capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException.from_cbor(
                 data, message, response=response
             )
+        case "InvalidParameterCombinationException":
+            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_cbor(
+                data, message, response=response
+            )
         case "InvalidRoleException":
             raise capo_appstream.errors.invalid_role_exception.InvalidRoleException.from_cbor(
                 data, message, response=response
@@ -52,6 +58,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "OperationNotPermittedException":
             raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException.from_cbor(
+                data, message, response=response
+            )
+        case "RequestLimitExceededException":
+            raise capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException.from_cbor(
                 data, message, response=response
             )
         case "ResourceNotAvailableException":

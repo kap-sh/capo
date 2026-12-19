@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""GitLab access token (personal, group or project). Write-only; not stored or returned."""
+"""<p>GitLab access token (personal, group or project). Write-only; not stored or returned.</p>"""
 GitLabAccessToken: TypeAlias = str

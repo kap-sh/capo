@@ -63,6 +63,7 @@ UpdateParamType: TypeAlias = Literal[
     "TrustedCertificateAuthorities",
     "CertificateAuthorityId",
     "SigningStatus",
+    "PreviousPlatformVersion",
 ]
 
 

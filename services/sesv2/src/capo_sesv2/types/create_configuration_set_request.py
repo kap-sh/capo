@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_sesv2.types.archiving_options
     import capo_sesv2.types.configuration_set_name
+    import capo_sesv2.types.contact_list_options
     import capo_sesv2.types.delivery_options
     import capo_sesv2.types.message_security_options
     import capo_sesv2.types.reputation_options
@@ -48,6 +49,10 @@ class CreateConfigurationSetRequest(TypedDict, closed=True):
         "capo_sesv2.types.message_security_options.MessageSecurityOptions"
     ]
     """<p>The message security options to apply to the configuration set, such as the signing scheme used for messages that you send with the configuration set.</p>"""
+    contact_list_options: NotRequired[
+        "capo_sesv2.types.contact_list_options.ContactListOptions"
+    ]
+    """<p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.</p> <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p> <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:CreateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -106,6 +111,14 @@ def serialize_json(value: CreateConfigurationSetRequest) -> dict:
         out["MessageSecurityOptions"] = (
             capo_sesv2.types.message_security_options.serialize_json(
                 value["message_security_options"]
+            )
+        )
+    if "contact_list_options" in value:
+        import capo_sesv2.types.contact_list_options
+
+        out["ContactListOptions"] = (
+            capo_sesv2.types.contact_list_options.serialize_json(
+                value["contact_list_options"]
             )
         )
     return out
@@ -173,6 +186,14 @@ def deserialize_json(data: dict) -> CreateConfigurationSetRequest:
         out["message_security_options"] = (
             capo_sesv2.types.message_security_options.deserialize_json(
                 data["MessageSecurityOptions"]
+            )
+        )
+    if data.get("ContactListOptions") is not None:
+        import capo_sesv2.types.contact_list_options
+
+        out["contact_list_options"] = (
+            capo_sesv2.types.contact_list_options.deserialize_json(
+                data["ContactListOptions"]
             )
         )
     return out

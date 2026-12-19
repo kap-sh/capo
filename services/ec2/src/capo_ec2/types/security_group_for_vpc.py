@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 from capo_ec2._protocol.xml import Element
 
 if TYPE_CHECKING:
+    import capo_ec2.types.integer
     import capo_ec2.types.string
     import capo_ec2.types.tag_list
 
@@ -24,6 +25,8 @@ class SecurityGroupForVpc(TypedDict, closed=True):
     """<p>The security group tags.</p>"""
     primary_vpc_id: NotRequired["capo_ec2.types.string.String"]
     """<p>The VPC ID in which the security group was created.</p>"""
+    max_rules: NotRequired["capo_ec2.types.integer.Integer"]
+    """<p>The maximum number of inbound or outbound rules for the security group.</p>"""
 
 
 # --- ec2Query ser/de ---
@@ -47,6 +50,8 @@ def serialize_ec2_query(
         )
     if "primary_vpc_id" in value:
         pairs.append((f"{key_prefix}PrimaryVpcId", str(value["primary_vpc_id"])))
+    if "max_rules" in value:
+        pairs.append((f"{key_prefix}MaxRules", str(value["max_rules"])))
 
 
 def deserialize_ec2_query(el: Element) -> SecurityGroupForVpc:
@@ -71,4 +76,7 @@ def deserialize_ec2_query(el: Element) -> SecurityGroupForVpc:
     child_primary_vpc_id = el.find("primaryVpcId")
     if child_primary_vpc_id is not None:
         out["primary_vpc_id"] = str(child_primary_vpc_id.text or "")
+    child_max_rules = el.find("maxRules")
+    if child_max_rules is not None:
+        out["max_rules"] = int(child_max_rules.text or "")
     return out

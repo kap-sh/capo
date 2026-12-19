@@ -12,13 +12,13 @@ if TYPE_CHECKING:
 
 class SignalBlastRadiusDimension(TypedDict, closed=True):
     value: NotRequired["capo_continuum.types.signal_blast_radius.SignalBlastRadius"]
-    """How far the consequences reach. Absent when the producer reported a value with no mapping yet."""
+    """<p>The value.</p>"""
     basis: NotRequired["capo_continuum.types.signal_basis.SignalBasis"]
-    """Where the producer's determination came from."""
+    """<p>The basis.</p>"""
     reason: NotRequired["capo_continuum.types.artifact_text.ArtifactText"]
-    """The producer's explanation."""
+    """<p>The reason.</p>"""
     missing_info: NotRequired["capo_continuum.types.artifact_text.ArtifactText"]
-    """What the producer could not determine, when anything was missing."""
+    """<p>The missing Info.</p>"""
 
 
 # --- restJson1 ser/de ---

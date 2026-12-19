@@ -21,6 +21,8 @@ import capo_payment_cryptography.errors.throttling_exception
 import capo_payment_cryptography.errors.validation_exception
 import capo_payment_cryptography.types.get_parameters_for_import_input
 import capo_payment_cryptography.types.get_parameters_for_import_output
+import capo_payment_cryptography.types.key_algorithm
+import capo_payment_cryptography.types.key_material_type
 import capo_payment_cryptography.types.timestamp
 from capo_payment_cryptography._protocol.errors import parse_error_metadata_json
 from capo_payment_cryptography._rule_engine._endpoint_rule_set import (

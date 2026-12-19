@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Provider authorization reference produced at Authorize and consumed by CapturePaymentIntent (Stripe pi_, PayPal authorization_id, Amazon Pay chargeId)."""
+"""<p>The payment provider's authorization reference, such as the Stripe PaymentIntent ID, the PayPal authorization ID, or the Amazon Pay charge ID. It is created at authorization and used to capture or cancel the payment intent.</p>"""
 PartnerAuthorizationReference: TypeAlias = str

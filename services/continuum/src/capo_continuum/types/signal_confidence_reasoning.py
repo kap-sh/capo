@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class SignalConfidenceReasoning(TypedDict, closed=True):
     summary: "capo_continuum.types.artifact_text.ArtifactText"
-    """One-line rationale."""
+    """<p>The summary.</p>"""
     factors: NotRequired["capo_continuum.types.artifact_citations.ArtifactCitations"]
-    """The individual factors behind it."""
+    """<p>The factors.</p>"""
 
 
 # --- restJson1 ser/de ---

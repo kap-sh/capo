@@ -11,11 +11,11 @@ if TYPE_CHECKING:
 
 class FindingEvidence(TypedDict, closed=True):
     file: NotRequired["capo_continuum.types.finding_file_path.FindingFilePath"]
-    """The file the evidence was found in."""
+    """<p>The file.</p>"""
     line: NotRequired["int"]
-    """The 1-indexed line, when known."""
+    """<p>The line.</p>"""
     snippet: NotRequired["capo_continuum.types.finding_code_snippet.FindingCodeSnippet"]
-    """The cited excerpt."""
+    """<p>The snippet.</p>"""
 
 
 # --- restJson1 ser/de ---

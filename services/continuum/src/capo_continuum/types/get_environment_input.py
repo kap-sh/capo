@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class GetEnvironmentInput(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """The unique identifier of the environment to retrieve."""
+    """<p>The identifier of the environment.</p>"""
 
 
 # --- restJson1 ser/de ---

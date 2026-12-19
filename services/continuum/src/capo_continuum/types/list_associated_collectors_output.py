@@ -13,7 +13,7 @@ class ListAssociatedCollectorsOutput(TypedDict, closed=True):
     associated_collectors: (
         "capo_continuum.types.associated_collectors.AssociatedCollectors"
     )
-    """The Collectors associated with this Environment, ordered by collectorId ascending. Empty when the Environment has no associations, and also when every association on the page predates Continuum persisting the ARN — the page is still advanced by `nextToken` in that case."""
+    """<p>The associated Collectors.</p>"""
     next_token: NotRequired["capo_continuum.types.next_token.NextToken"]
     """Pagination token for the next page, if present."""
 

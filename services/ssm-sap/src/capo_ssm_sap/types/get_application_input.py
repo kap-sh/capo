@@ -16,7 +16,7 @@ class GetApplicationInput(TypedDict, closed=True):
     application_arn: NotRequired["capo_ssm_sap.types.ssm_sap_arn.SsmSapArn"]
     """<p>The Amazon Resource Name (ARN) of the application. </p>"""
     app_registry_arn: NotRequired["capo_ssm_sap.types.app_registry_arn.AppRegistryArn"]
-    """<p>The Amazon Resource Name (ARN) of the application registry.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application. This member is deprecated. Use ApplicationId or ApplicationArn instead.</p>"""
 
 
 # --- restJson1 ser/de ---

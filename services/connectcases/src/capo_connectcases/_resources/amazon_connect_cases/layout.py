@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     import capo_connectcases.types.domain_id
     import capo_connectcases.types.get_layout_request
     import capo_connectcases.types.get_layout_response
+    import capo_connectcases.types.identifier_type
     import capo_connectcases.types.layout_content
     import capo_connectcases.types.layout_id
     import capo_connectcases.types.layout_name
@@ -108,12 +109,16 @@ class Layout:
         layout_id: "capo_connectcases.types.layout_id.LayoutId",
         *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.get_layout_response.GetLayoutResponse":
         """<p>Returns the details for the requested layout.</p>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain. </p>
             layout_id: <p>The unique identifier of the layout.</p>
+            identifier_type: <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -145,6 +150,8 @@ class Layout:
             "domain_id": domain_id,
             "layout_id": layout_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -164,6 +171,9 @@ class Layout:
         content: Optional[
             "capo_connectcases.types.layout_content.LayoutContent"
         ] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.update_layout_response.UpdateLayoutResponse":
         """<p>Updates the attributes of an existing layout.</p> <p>If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.</p> <p>A <code>ValidationException</code> is returned when you add non-existent <code>fieldIds</code> to a layout.</p> <note> <p>Title and Status fields cannot be part of layouts because they are not configurable.</p> </note>
 
@@ -172,6 +182,7 @@ class Layout:
             layout_id: <p>The unique identifier of the layout.</p>
             name: <p>The name of the layout. It must be unique per domain.</p>
             content: <p>Information about which fields will be present in the layout, the order of the fields.</p>
+            identifier_type: <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -209,6 +220,8 @@ class Layout:
             input_["name"] = name
         if content is not None:
             input_["content"] = content
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -224,12 +237,16 @@ class Layout:
         layout_id: "capo_connectcases.types.layout_id.LayoutId",
         *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.delete_layout_response.DeleteLayoutResponse":
         """<p>Deletes a layout from a Cases template. You can delete up to 100 layouts per domain.</p> <p>After a layout is deleted:</p> <ul> <li> <p>You can still retrieve the layout by calling <code>GetLayout</code>.</p> </li> <li> <p>You cannot update a deleted layout by calling <code>UpdateLayout</code>; it throws a <code>ValidationException</code>.</p> </li> <li> <p>Deleted layouts are not included in the <code>ListLayouts</code> response.</p> </li> </ul>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain.</p>
             layout_id: <p>The unique identifier of the layout.</p>
+            identifier_type: <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -262,6 +279,8 @@ class Layout:
             "domain_id": domain_id,
             "layout_id": layout_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -397,12 +416,16 @@ class AsyncLayout:
         layout_id: "capo_connectcases.types.layout_id.LayoutId",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.get_layout_response.GetLayoutResponse":
         """<p>Returns the details for the requested layout.</p>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain. </p>
             layout_id: <p>The unique identifier of the layout.</p>
+            identifier_type: <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -435,6 +458,8 @@ class AsyncLayout:
             "domain_id": domain_id,
             "layout_id": layout_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -454,6 +479,9 @@ class AsyncLayout:
         content: Optional[
             "capo_connectcases.types.layout_content.LayoutContent"
         ] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.update_layout_response.UpdateLayoutResponse":
         """<p>Updates the attributes of an existing layout.</p> <p>If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.</p> <p>A <code>ValidationException</code> is returned when you add non-existent <code>fieldIds</code> to a layout.</p> <note> <p>Title and Status fields cannot be part of layouts because they are not configurable.</p> </note>
 
@@ -462,6 +490,7 @@ class AsyncLayout:
             layout_id: <p>The unique identifier of the layout.</p>
             name: <p>The name of the layout. It must be unique per domain.</p>
             content: <p>Information about which fields will be present in the layout, the order of the fields.</p>
+            identifier_type: <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -500,6 +529,8 @@ class AsyncLayout:
             input_["name"] = name
         if content is not None:
             input_["content"] = content
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -515,12 +546,16 @@ class AsyncLayout:
         layout_id: "capo_connectcases.types.layout_id.LayoutId",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.delete_layout_response.DeleteLayoutResponse":
         """<p>Deletes a layout from a Cases template. You can delete up to 100 layouts per domain.</p> <p>After a layout is deleted:</p> <ul> <li> <p>You can still retrieve the layout by calling <code>GetLayout</code>.</p> </li> <li> <p>You cannot update a deleted layout by calling <code>UpdateLayout</code>; it throws a <code>ValidationException</code>.</p> </li> <li> <p>Deleted layouts are not included in the <code>ListLayouts</code> response.</p> </li> </ul>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain.</p>
             layout_id: <p>The unique identifier of the layout.</p>
+            identifier_type: <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -554,6 +589,8 @@ class AsyncLayout:
             "domain_id": domain_id,
             "layout_id": layout_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

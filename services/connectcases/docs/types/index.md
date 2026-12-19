@@ -184,6 +184,7 @@
 - [GetTemplateResponse](get_template_response.md)
 - [HiddenCaseRule](hidden_case_rule.md)
 - [IamPrincipalArn](iam_principal_arn.md)
+- [IdentifierType](identifier_type.md)
 - [LastModifiedTime](last_modified_time.md)
 - [LayoutArn](layout_arn.md)
 - [LayoutConfiguration](layout_configuration.md)

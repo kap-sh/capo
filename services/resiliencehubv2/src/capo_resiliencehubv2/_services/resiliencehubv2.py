@@ -91,6 +91,10 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.create_system_response
     import capo_resiliencehubv2.types.create_test_request
     import capo_resiliencehubv2.types.create_test_response
+    import capo_resiliencehubv2.types.create_test_template_request
+    import capo_resiliencehubv2.types.create_test_template_response
+    import capo_resiliencehubv2.types.create_test_template_version_request
+    import capo_resiliencehubv2.types.create_test_template_version_response
     import capo_resiliencehubv2.types.create_user_journey_request
     import capo_resiliencehubv2.types.create_user_journey_response
     import capo_resiliencehubv2.types.data_recovery_targets
@@ -112,6 +116,8 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.delete_test_response
     import capo_resiliencehubv2.types.delete_test_sources_request
     import capo_resiliencehubv2.types.delete_test_sources_response
+    import capo_resiliencehubv2.types.delete_test_template_request
+    import capo_resiliencehubv2.types.delete_test_template_response
     import capo_resiliencehubv2.types.delete_user_journey_request
     import capo_resiliencehubv2.types.delete_user_journey_response
     import capo_resiliencehubv2.types.dependency_criticality
@@ -206,6 +212,8 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.list_test_runs_response
     import capo_resiliencehubv2.types.list_test_sources_request
     import capo_resiliencehubv2.types.list_test_sources_response
+    import capo_resiliencehubv2.types.list_test_template_versions_request
+    import capo_resiliencehubv2.types.list_test_template_versions_response
     import capo_resiliencehubv2.types.list_test_templates_request
     import capo_resiliencehubv2.types.list_test_templates_response
     import capo_resiliencehubv2.types.list_tests_request
@@ -281,7 +289,13 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.test_source_summary
     import capo_resiliencehubv2.types.test_source_type
     import capo_resiliencehubv2.types.test_summary
+    import capo_resiliencehubv2.types.test_template_action_inputs_list
+    import capo_resiliencehubv2.types.test_template_evaluation_criteria
+    import capo_resiliencehubv2.types.test_template_source
     import capo_resiliencehubv2.types.test_template_summary
+    import capo_resiliencehubv2.types.test_template_test_boundary
+    import capo_resiliencehubv2.types.test_template_version_id
+    import capo_resiliencehubv2.types.test_template_version_summary
     import capo_resiliencehubv2.types.untag_resource_request
     import capo_resiliencehubv2.types.untag_resource_response
     import capo_resiliencehubv2.types.update_assertion_request
@@ -300,6 +314,8 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.update_system_response
     import capo_resiliencehubv2.types.update_test_request
     import capo_resiliencehubv2.types.update_test_response
+    import capo_resiliencehubv2.types.update_test_template_request
+    import capo_resiliencehubv2.types.update_test_template_response
     import capo_resiliencehubv2.types.update_user_journey_request
     import capo_resiliencehubv2.types.update_user_journey_response
     import capo_resiliencehubv2.types.user_journey_id
@@ -677,6 +693,9 @@ class resiliencehubv2Client:
         report_type: "capo_resiliencehubv2.types.report_type.ReportType",
         *,
         config_overrides: Optional[resiliencehubv2ClientConfig] = None,
+        test_run_id: Optional[
+            "capo_resiliencehubv2.types.test_run_id.TestRunId"
+        ] = None,
         client_token: Optional[
             "capo_resiliencehubv2.types.client_token.ClientToken"
         ] = None,
@@ -685,6 +704,7 @@ class resiliencehubv2Client:
 
         Args:
             report_type: <p>The type of report to generate.</p>
+            test_run_id: <p>The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -717,6 +737,8 @@ class resiliencehubv2Client:
             "service_arn": service_arn,
             "report_type": report_type,
         }
+        if test_run_id is not None:
+            input_["test_run_id"] = test_run_id
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
@@ -1077,6 +1099,9 @@ class resiliencehubv2Client:
         parameters: Optional[
             "capo_resiliencehubv2.types.test_parameters.TestParameters"
         ] = None,
+        test_template_version: Optional[
+            "capo_resiliencehubv2.types.test_template_version_id.TestTemplateVersionId"
+        ] = None,
     ) -> "capo_resiliencehubv2.types.create_test_response.CreateTestResponse":
         """<p>Creates a test for a service by configuring a test template. Each service has one test per template.</p>
 
@@ -1087,6 +1112,7 @@ class resiliencehubv2Client:
             stop_conditions: <p>The stop conditions for the test.</p>
             role_name: <p>The name of the IAM execution role to use when running the test.</p>
             parameters: <p>The parameter values for the test.</p>
+            test_template_version: <p>The version of a custom test template to create the test from. If you don't specify a version, the test uses the latest version. Member accounts can use only the latest version of a shared test template, and recommended test templates have only version 1.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -1126,6 +1152,193 @@ class resiliencehubv2Client:
             input_["role_name"] = role_name
         if parameters is not None:
             input_["parameters"] = parameters
+        if test_template_version is not None:
+            input_["test_template_version"] = test_template_version
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_test_template(
+        self,
+        name: "capo_resiliencehubv2.types.entity_name.EntityName",
+        description: "capo_resiliencehubv2.types.entity_description.EntityDescription",
+        test_boundary: "capo_resiliencehubv2.types.test_template_test_boundary.TestTemplateTestBoundary",
+        evaluation_criteria: "capo_resiliencehubv2.types.test_template_evaluation_criteria.TestTemplateEvaluationCriteria",
+        actions: "capo_resiliencehubv2.types.test_template_action_inputs_list.TestTemplateActionInputsList",
+        *,
+        config_overrides: Optional[resiliencehubv2ClientConfig] = None,
+        tags: Optional["capo_resiliencehubv2.types.tag_map.TagMap"] = None,
+        sharing_enabled: Optional[bool] = None,
+        client_token: Optional[
+            "capo_resiliencehubv2.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_resiliencehubv2.types.create_test_template_response.CreateTestTemplateResponse":
+        """<p>The <code>CreateTestTemplate</code> operation creates a custom test template in AWS Resilience Hub. A custom test template defines the fault actions to run, the order to run them in, the test boundary, and the evaluation criteria. You can then create tests for your services from the template. The new template starts at version 1.</p> <p>You don't specify a test duration. The maximum duration of a test run is the duration of the longest chain of actions in the template, up to 720 minutes. Each account has a quota of 100 test templates. If you exceed this quota, the operation fails with a <code>ServiceQuotaExceededException</code>.</p>
+
+        Args:
+            name: <p>The name of the test template. The name must meet the following requirements:</p> <ul> <li> <p>Contains 2-60 letters, numbers, hyphens, or underscores, and starts with a letter or number.</p> </li> <li> <p>Doesn't start with <code>aws</code>, in any combination of uppercase and lowercase letters.</p> </li> <li> <p>Is unique among the test templates in your account and Region.</p> </li> </ul> <p>You can't change the name after you create the template.</p>
+            description: <p>A description of the test template. You must provide a description, and it can't be blank.</p>
+            test_boundary: <p>The scope of the disruption that the test template simulates. You can't change the test boundary after you create the template.</p>
+            evaluation_criteria: <p>How AWS Resilience Hub evaluates the runs of tests that you create from this template.</p>
+            actions: <p>The fault actions that the test template runs. A template can have up to 10 actions, including wait actions.</p>
+            tags: <p>The tags to add to the test template.</p>
+            sharing_enabled: <p>Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization. The default is false.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error, and returns the test template that the first request created.</p>
+
+        Raises:
+            capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
+            capo_resiliencehubv2.errors.conflict_exception.ConflictException: <p>Conflict — resource already exists.</p>
+            capo_resiliencehubv2.errors.internal_server_exception.InternalServerException: <p>Internal service error.</p>
+            capo_resiliencehubv2.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>Service quota exceeded.</p>
+            capo_resiliencehubv2.errors.throttling_exception.ThrottlingException: <p>Too many requests — rate limit exceeded.</p>
+            capo_resiliencehubv2.errors.validation_exception.ValidationException: <p>Validation error — invalid input parameters.</p>
+            capo_resiliencehubv2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_resiliencehubv2.types.create_test_template_request.CreateTestTemplateRequest]",
+        ) -> OperationResponse[
+            "capo_resiliencehubv2.types.create_test_template_response.CreateTestTemplateResponse"
+        ]:
+            import capo_resiliencehubv2._operations.ngrh_service_core.create_test_template
+
+            output, http_response = (
+                capo_resiliencehubv2._operations.ngrh_service_core.create_test_template.create_test_template(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_resiliencehubv2.types.create_test_template_request.CreateTestTemplateRequest",
+        ) -> dict[str, Any]:
+            import capo_resiliencehubv2.types.create_test_template_request
+
+            return capo_resiliencehubv2.types.create_test_template_request.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_resiliencehubv2.types.create_test_template_response.CreateTestTemplateResponse",
+        ) -> dict[str, Any]:
+            import capo_resiliencehubv2.types.create_test_template_response
+
+            return capo_resiliencehubv2.types.create_test_template_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "CreateTestTemplate",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_resiliencehubv2.types.create_test_template_request.CreateTestTemplateRequest = {
+            "name": name,
+            "description": description,
+            "test_boundary": test_boundary,
+            "evaluation_criteria": evaluation_criteria,
+            "actions": actions,
+        }
+        if tags is not None:
+            input_["tags"] = tags
+        if sharing_enabled is not None:
+            input_["sharing_enabled"] = sharing_enabled
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_test_template_version(
+        self,
+        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
+        *,
+        config_overrides: Optional[resiliencehubv2ClientConfig] = None,
+        evaluation_criteria: Optional[
+            "capo_resiliencehubv2.types.test_template_evaluation_criteria.TestTemplateEvaluationCriteria"
+        ] = None,
+        actions: Optional[
+            "capo_resiliencehubv2.types.test_template_action_inputs_list.TestTemplateActionInputsList"
+        ] = None,
+        version_description: Optional[
+            "capo_resiliencehubv2.types.entity_description.EntityDescription"
+        ] = None,
+        client_token: Optional[
+            "capo_resiliencehubv2.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_resiliencehubv2.types.create_test_template_version_response.CreateTestTemplateVersionResponse":
+        """<p>Creates a new version of a custom test template. You must specify at least one of <code>evaluationCriteria</code>, <code>actions</code>, or <code>versionDescription</code>. Every request creates a new version, even if it matches the previous version. The new version becomes the latest version of the template, and fields that you don't specify keep their values from the previous latest version.</p> <p>Tests that you pinned to an earlier version keep using that version until you update them. You can't create versions of recommended test templates.</p>
+
+        Args:
+            test_template_arn: <p>The ARN of the test template to create a version of.</p>
+            evaluation_criteria: <p>How AWS Resilience Hub evaluates the runs of tests that use this version.</p>
+            actions: <p>The fault actions for the new version. When specified, this list replaces all of the actions of the previous version.</p>
+            version_description: <p>A description of the changes in this version.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error.</p>
+
+        Raises:
+            capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
+            capo_resiliencehubv2.errors.conflict_exception.ConflictException: <p>Conflict — resource already exists.</p>
+            capo_resiliencehubv2.errors.internal_server_exception.InternalServerException: <p>Internal service error.</p>
+            capo_resiliencehubv2.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found.</p>
+            capo_resiliencehubv2.errors.throttling_exception.ThrottlingException: <p>Too many requests — rate limit exceeded.</p>
+            capo_resiliencehubv2.errors.validation_exception.ValidationException: <p>Validation error — invalid input parameters.</p>
+            capo_resiliencehubv2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_resiliencehubv2.types.create_test_template_version_request.CreateTestTemplateVersionRequest]",
+        ) -> OperationResponse[
+            "capo_resiliencehubv2.types.create_test_template_version_response.CreateTestTemplateVersionResponse"
+        ]:
+            import capo_resiliencehubv2._operations.ngrh_service_core.create_test_template_version
+
+            output, http_response = (
+                capo_resiliencehubv2._operations.ngrh_service_core.create_test_template_version.create_test_template_version(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_resiliencehubv2.types.create_test_template_version_response.CreateTestTemplateVersionResponse",
+        ) -> dict[str, Any]:
+            import capo_resiliencehubv2.types.create_test_template_version_response
+
+            return capo_resiliencehubv2.types.create_test_template_version_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreateTestTemplateVersion", redact_output=_redact_output),
+        )
+        input_: capo_resiliencehubv2.types.create_test_template_version_request.CreateTestTemplateVersionRequest = {
+            "test_template_arn": test_template_arn
+        }
+        if evaluation_criteria is not None:
+            input_["evaluation_criteria"] = evaluation_criteria
+        if actions is not None:
+            input_["actions"] = actions
+        if version_description is not None:
+            input_["version_description"] = version_description
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1638,6 +1851,56 @@ class resiliencehubv2Client:
             "test_id": test_id,
             "service_arn": service_arn,
             "test_sources": test_sources,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_test_template(
+        self,
+        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
+        *,
+        config_overrides: Optional[resiliencehubv2ClientConfig] = None,
+    ) -> "capo_resiliencehubv2.types.delete_test_template_response.DeleteTestTemplateResponse":
+        """<p>Deletes a custom test template and all of its versions. You can't delete recommended test templates.</p>
+
+        Args:
+            test_template_arn: <p>The ARN of the test template to delete.</p>
+
+        Raises:
+            capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
+            capo_resiliencehubv2.errors.conflict_exception.ConflictException: <p>Conflict — resource already exists.</p>
+            capo_resiliencehubv2.errors.internal_server_exception.InternalServerException: <p>Internal service error.</p>
+            capo_resiliencehubv2.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found.</p>
+            capo_resiliencehubv2.errors.throttling_exception.ThrottlingException: <p>Too many requests — rate limit exceeded.</p>
+            capo_resiliencehubv2.errors.validation_exception.ValidationException: <p>Validation error — invalid input parameters.</p>
+            capo_resiliencehubv2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_resiliencehubv2.types.delete_test_template_request.DeleteTestTemplateRequest]",
+        ) -> OperationResponse[
+            "capo_resiliencehubv2.types.delete_test_template_response.DeleteTestTemplateResponse"
+        ]:
+            import capo_resiliencehubv2._operations.ngrh_service_core.delete_test_template
+
+            output, http_response = (
+                capo_resiliencehubv2._operations.ngrh_service_core.delete_test_template.delete_test_template(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteTestTemplate")
+        )
+        input_: capo_resiliencehubv2.types.delete_test_template_request.DeleteTestTemplateRequest = {
+            "test_template_arn": test_template_arn
         }
 
         response = execute_pipeline(
@@ -2285,6 +2548,9 @@ class resiliencehubv2Client:
         test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
         *,
         config_overrides: Optional[resiliencehubv2ClientConfig] = None,
+        test_template_version: Optional[
+            "capo_resiliencehubv2.types.test_template_version_id.TestTemplateVersionId"
+        ] = None,
     ) -> (
         "capo_resiliencehubv2.types.get_test_template_response.GetTestTemplateResponse"
     ):
@@ -2292,6 +2558,7 @@ class resiliencehubv2Client:
 
         Args:
             test_template_arn: <p>The ARN of the test template to retrieve.</p>
+            test_template_version: <p>The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -2316,12 +2583,26 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_resiliencehubv2.types.get_test_template_response.GetTestTemplateResponse",
+        ) -> dict[str, Any]:
+            import capo_resiliencehubv2.types.get_test_template_response
+
+            return (
+                capo_resiliencehubv2.types.get_test_template_response.redact_sensitive(
+                    output
+                )
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("GetTestTemplate")
+            config_overrides,
+            OperationLogging("GetTestTemplate", redact_output=_redact_output),
         )
         input_: capo_resiliencehubv2.types.get_test_template_request.GetTestTemplateRequest = {
             "test_template_arn": test_template_arn
         }
+        if test_template_version is not None:
+            input_["test_template_version"] = test_template_version
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -5127,12 +5408,18 @@ class resiliencehubv2Client:
         self,
         *,
         config_overrides: Optional[resiliencehubv2ClientConfig] = None,
+        source: Optional[
+            "capo_resiliencehubv2.types.test_template_source.TestTemplateSource"
+        ] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
         ] = None,
         next_token: Optional["capo_resiliencehubv2.types.next_token.NextToken"] = None,
     ) -> "capo_resiliencehubv2.types.list_test_templates_response.ListTestTemplatesResponse":
         """<p>Lists the available resilience test templates. A test template is a pre-configured, AWS recommended test that defines which resilience capability to validate.</p>
+
+        Args:
+            source: <p>Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -5160,6 +5447,8 @@ class resiliencehubv2Client:
             config_overrides, OperationLogging("ListTestTemplates")
         )
         input_: capo_resiliencehubv2.types.list_test_templates_request.ListTestTemplatesRequest = {}
+        if source is not None:
+            input_["source"] = source
         if max_results is not None:
             input_["max_results"] = max_results
         if next_token is not None:
@@ -5177,6 +5466,9 @@ class resiliencehubv2Client:
         self,
         *,
         config_overrides: Optional[resiliencehubv2ClientConfig] = None,
+        source: Optional[
+            "capo_resiliencehubv2.types.test_template_source.TestTemplateSource"
+        ] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
         ] = None,
@@ -5188,10 +5480,96 @@ class resiliencehubv2Client:
         while True:
             _response = self.list_test_templates(
                 config_overrides=config_overrides,
+                source=source,
                 max_results=max_results,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("test_templates",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
+    def list_test_template_versions(
+        self,
+        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
+        *,
+        config_overrides: Optional[resiliencehubv2ClientConfig] = None,
+        max_results: Optional[
+            "capo_resiliencehubv2.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_resiliencehubv2.types.next_token.NextToken"] = None,
+    ) -> "capo_resiliencehubv2.types.list_test_template_versions_response.ListTestTemplateVersionsResponse":
+        """<p>Lists the versions of a test template. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
+
+        Args:
+            test_template_arn: <p>The ARN of the test template to list versions for.</p>
+            max_results: <p>The maximum number of results to return in a single call. The default is 100.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
+            capo_resiliencehubv2.errors.internal_server_exception.InternalServerException: <p>Internal service error.</p>
+            capo_resiliencehubv2.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found.</p>
+            capo_resiliencehubv2.errors.throttling_exception.ThrottlingException: <p>Too many requests — rate limit exceeded.</p>
+            capo_resiliencehubv2.errors.validation_exception.ValidationException: <p>Validation error — invalid input parameters.</p>
+            capo_resiliencehubv2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_resiliencehubv2.types.list_test_template_versions_request.ListTestTemplateVersionsRequest]",
+        ) -> OperationResponse[
+            "capo_resiliencehubv2.types.list_test_template_versions_response.ListTestTemplateVersionsResponse"
+        ]:
+            import capo_resiliencehubv2._operations.ngrh_service_core.list_test_template_versions
+
+            output, http_response = (
+                capo_resiliencehubv2._operations.ngrh_service_core.list_test_template_versions.list_test_template_versions(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListTestTemplateVersions")
+        )
+        input_: capo_resiliencehubv2.types.list_test_template_versions_request.ListTestTemplateVersionsRequest = {
+            "test_template_arn": test_template_arn
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_test_template_versions(
+        self,
+        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
+        *,
+        config_overrides: Optional[resiliencehubv2ClientConfig] = None,
+        max_results: Optional[
+            "capo_resiliencehubv2.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_resiliencehubv2.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_resiliencehubv2.types.test_template_version_summary.TestTemplateVersionSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_test_template_versions(
+                test_template_arn=test_template_arn,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("test_template_versions",))
             for _item in _page or []:
                 yield _item
             _next_token = _resolve_path(_response, ("next_token",))
@@ -6243,6 +6621,9 @@ class resiliencehubv2Client:
         parameters: Optional[
             "capo_resiliencehubv2.types.test_parameters.TestParameters"
         ] = None,
+        test_template_version: Optional[
+            "capo_resiliencehubv2.types.test_template_version_id.TestTemplateVersionId"
+        ] = None,
     ) -> "capo_resiliencehubv2.types.update_test_response.UpdateTestResponse":
         """<p>Updates the configuration of an existing test.</p>
 
@@ -6253,6 +6634,7 @@ class resiliencehubv2Client:
             stop_conditions: <p>The updated stop conditions for the test.</p>
             role_name: <p>The updated IAM execution role name.</p>
             parameters: <p>The updated parameter values for the test.</p>
+            test_template_version: <p>The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you created from a recommended test template.</p> <p>AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with the message <code>Version N can't be used for this test</code>, followed by the reason.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -6292,6 +6674,78 @@ class resiliencehubv2Client:
             input_["role_name"] = role_name
         if parameters is not None:
             input_["parameters"] = parameters
+        if test_template_version is not None:
+            input_["test_template_version"] = test_template_version
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_test_template(
+        self,
+        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
+        *,
+        config_overrides: Optional[resiliencehubv2ClientConfig] = None,
+        description: Optional[
+            "capo_resiliencehubv2.types.entity_description.EntityDescription"
+        ] = None,
+        sharing_enabled: Optional[bool] = None,
+    ) -> "capo_resiliencehubv2.types.update_test_template_response.UpdateTestTemplateResponse":
+        """<p>Updates the description and organization sharing of a custom test template. These settings apply to the template as a whole and don't create a new version. To change the actions or evaluation criteria, use <code>CreateTestTemplateVersion</code>.</p>
+
+        Args:
+            test_template_arn: <p>The Amazon Resource Name (ARN) of the test template to update.</p>
+            description: <p>The new description of the test template.</p>
+            sharing_enabled: <p>Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization.</p>
+
+        Raises:
+            capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
+            capo_resiliencehubv2.errors.conflict_exception.ConflictException: <p>Conflict — resource already exists.</p>
+            capo_resiliencehubv2.errors.internal_server_exception.InternalServerException: <p>Internal service error.</p>
+            capo_resiliencehubv2.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found.</p>
+            capo_resiliencehubv2.errors.throttling_exception.ThrottlingException: <p>Too many requests — rate limit exceeded.</p>
+            capo_resiliencehubv2.errors.validation_exception.ValidationException: <p>Validation error — invalid input parameters.</p>
+            capo_resiliencehubv2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_resiliencehubv2.types.update_test_template_request.UpdateTestTemplateRequest]",
+        ) -> OperationResponse[
+            "capo_resiliencehubv2.types.update_test_template_response.UpdateTestTemplateResponse"
+        ]:
+            import capo_resiliencehubv2._operations.ngrh_service_core.update_test_template
+
+            output, http_response = (
+                capo_resiliencehubv2._operations.ngrh_service_core.update_test_template.update_test_template(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_resiliencehubv2.types.update_test_template_response.UpdateTestTemplateResponse",
+        ) -> dict[str, Any]:
+            import capo_resiliencehubv2.types.update_test_template_response
+
+            return capo_resiliencehubv2.types.update_test_template_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("UpdateTestTemplate", redact_output=_redact_output),
+        )
+        input_: capo_resiliencehubv2.types.update_test_template_request.UpdateTestTemplateRequest = {
+            "test_template_arn": test_template_arn
+        }
+        if description is not None:
+            input_["description"] = description
+        if sharing_enabled is not None:
+            input_["sharing_enabled"] = sharing_enabled
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

@@ -15,33 +15,33 @@ if TYPE_CHECKING:
 
 class FindingValidation(TypedDict, closed=True):
     verdict: "capo_continuum.types.finding_verdict.FindingVerdict"
-    """The validator's conclusion."""
+    """<p>A validator's conclusion about whether a finding is real.</p>"""
     blocking_reason: NotRequired[
         "capo_continuum.types.finding_blocking_reason.FindingBlockingReason"
     ]
-    """Why the validator reached that verdict."""
+    """<p>Why a validator rejected a finding. NONE accompanies a true positive.</p>"""
     confidence: NotRequired["float"]
-    """The validator's confidence, from 0.0 to 1.0 inclusive. Advisory: it does not drive Continuum's own routing decisions. The range is enforced server-side, not by a @range trait -- the smithy-rs server SDK does not support range constraints on double shapes (smithy-rs#2007)."""
+    """<p>The confidence.</p>"""
     rationale: NotRequired[
         "capo_continuum.types.finding_description.FindingDescription"
     ]
-    """The validator's reasoning."""
+    """<p>The rationale.</p>"""
     severity_adjustment: NotRequired[
         "capo_continuum.types.finding_severity_adjustment.FindingSeverityAdjustment"
     ]
-    """The validator's severity conclusion."""
+    """<p>A validator's severity conclusion. UNCHANGED means the producer's reported severity stands.</p>"""
     mitigating_controls: NotRequired[
         "capo_continuum.types.finding_string_list.FindingStringList"
     ]
-    """Controls the validator found that reduce exploitability."""
+    """<p>The mitigating Controls.</p>"""
     preconditions: NotRequired[
         "capo_continuum.types.finding_string_list.FindingStringList"
     ]
-    """Conditions exploitation depends on, which bound the severity."""
+    """<p>The preconditions.</p>"""
     evidence: NotRequired[
         "capo_continuum.types.finding_evidence_list.FindingEvidenceList"
     ]
-    """Code citations supporting the verdict."""
+    """<p>The evidence.</p>"""
 
 
 # --- restJson1 ser/de ---

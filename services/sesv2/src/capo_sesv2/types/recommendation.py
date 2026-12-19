@@ -6,9 +6,12 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_sesv2.types.amazon_resource_name
+    import capo_sesv2.types.health_vital_name
     import capo_sesv2.types.recommendation_description
+    import capo_sesv2.types.recommendation_id
     import capo_sesv2.types.recommendation_impact
     import capo_sesv2.types.recommendation_status
+    import capo_sesv2.types.recommendation_title
     import capo_sesv2.types.recommendation_type
     import capo_sesv2.types.timestamp
 
@@ -17,21 +20,29 @@ class Recommendation(TypedDict, closed=True):
     resource_arn: NotRequired[
         "capo_sesv2.types.amazon_resource_name.AmazonResourceName"
     ]
-    """<p>The resource affected by the recommendation, with values like <code>arn:aws:ses:us-east-1:123456789012:identity/example.com</code>.</p>"""
+    """<p>The optional <code>ARN</code> of the resource affected by the recommendation, for example <code>arn:aws:ses:us-east-1:123456789012:identity/example.com</code>.</p>"""
     type: NotRequired["capo_sesv2.types.recommendation_type.RecommendationType"]
     """<p>The recommendation type, with values like <code>DKIM</code>, <code>SPF</code>, <code>DMARC</code>, <code>BIMI</code>, or <code>COMPLAINT</code>.</p>"""
     description: NotRequired[
         "capo_sesv2.types.recommendation_description.RecommendationDescription"
     ]
-    """<p>The recommendation description / disambiguator - e.g. <code>DKIM1</code> and <code>DKIM2</code> are different recommendations about your DKIM setup.</p>"""
+    """<p>A description of the problem or a code identifying the specific issue, such as <code>DKIM1</code> or <code>DKIM2</code>.</p>"""
     status: NotRequired["capo_sesv2.types.recommendation_status.RecommendationStatus"]
-    """<p>The recommendation status, with values like <code>OPEN</code> or <code>FIXED</code>.</p>"""
+    """<p>The status of the recommendation. See <code>RecommendationStatus</code> for possible values.</p>"""
     created_timestamp: NotRequired["capo_sesv2.types.timestamp.Timestamp"]
     """<p>The first time this issue was encountered and the recommendation was generated.</p>"""
     last_updated_timestamp: NotRequired["capo_sesv2.types.timestamp.Timestamp"]
     """<p>The last time the recommendation was updated.</p>"""
     impact: NotRequired["capo_sesv2.types.recommendation_impact.RecommendationImpact"]
-    """<p>The recommendation impact, with values like <code>HIGH</code> or <code>LOW</code>.</p>"""
+    """<p>How much the recommendation affects your sending. Possible values are <code>NONE</code>, <code>LOW</code>, <code>MEDIUM</code>, <code>HIGH</code>, and <code>CRITICAL</code>.</p>"""
+    recommendation_id: NotRequired[
+        "capo_sesv2.types.recommendation_id.RecommendationId"
+    ]
+    """<p>The ID of the recommendation, when available. Use an ID returned by Amazon SES to call <code>GetRecommendation</code>, <code>UpdateRecommendation</code>, and <code>ListRecommendationEvents</code>. <code>GetHealth</code> also returns IDs for recommendations associated with a health issue. The recommendation ID is the only identifier these operations accept.</p>"""
+    title: NotRequired["capo_sesv2.types.recommendation_title.RecommendationTitle"]
+    """<p>A one-line summary of the recommendation.</p>"""
+    vital: NotRequired["capo_sesv2.types.health_vital_name.HealthVitalName"]
+    """<p>The aspect of email deliverability that the recommendation concerns: <code>READINESS</code>, <code>DELIVERY</code>, or <code>ENGAGEMENT</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -69,6 +80,14 @@ def serialize_json(value: Recommendation) -> dict:
         out["Impact"] = capo_sesv2.types.recommendation_impact.serialize_json(
             value["impact"]
         )
+    if "recommendation_id" in value:
+        out["RecommendationId"] = value["recommendation_id"]
+    if "title" in value:
+        out["Title"] = value["title"]
+    if "vital" in value:
+        import capo_sesv2.types.health_vital_name
+
+        out["Vital"] = capo_sesv2.types.health_vital_name.serialize_json(value["vital"])
     return out
 
 
@@ -107,5 +126,15 @@ def deserialize_json(data: dict) -> Recommendation:
 
         out["impact"] = capo_sesv2.types.recommendation_impact.deserialize_json(
             data["Impact"]
+        )
+    if data.get("RecommendationId") is not None:
+        out["recommendation_id"] = data["RecommendationId"]
+    if data.get("Title") is not None:
+        out["title"] = data["Title"]
+    if data.get("Vital") is not None:
+        import capo_sesv2.types.health_vital_name
+
+        out["vital"] = capo_sesv2.types.health_vital_name.deserialize_json(
+            data["Vital"]
         )
     return out

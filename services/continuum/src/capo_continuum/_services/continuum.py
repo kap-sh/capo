@@ -51,6 +51,22 @@ if TYPE_CHECKING:
     import capo_continuum.types.association_client_token
     import capo_continuum.types.association_collector_arn
     import capo_continuum.types.aws_account_id
+    import capo_continuum.types.batch_delete_pentests_input
+    import capo_continuum.types.batch_delete_pentests_output
+    import capo_continuum.types.batch_get_pentest_findings_input
+    import capo_continuum.types.batch_get_pentest_findings_output
+    import capo_continuum.types.batch_get_pentest_job_tasks_input
+    import capo_continuum.types.batch_get_pentest_job_tasks_output
+    import capo_continuum.types.batch_get_pentest_jobs_input
+    import capo_continuum.types.batch_get_pentest_jobs_output
+    import capo_continuum.types.batch_get_pentest_threat_model_runs_input
+    import capo_continuum.types.batch_get_pentest_threat_model_runs_output
+    import capo_continuum.types.batch_get_pentest_threats_input
+    import capo_continuum.types.batch_get_pentest_threats_output
+    import capo_continuum.types.batch_get_pentests_input
+    import capo_continuum.types.batch_get_pentests_output
+    import capo_continuum.types.batch_get_target_domains_input
+    import capo_continuum.types.batch_get_target_domains_output
     import capo_continuum.types.client_token
     import capo_continuum.types.code_scan_summary
     import capo_continuum.types.collector_client_token
@@ -70,10 +86,14 @@ if TYPE_CHECKING:
     import capo_continuum.types.create_integration_output
     import capo_continuum.types.create_package_decision_request
     import capo_continuum.types.create_package_decision_response
+    import capo_continuum.types.create_pentest_input
+    import capo_continuum.types.create_pentest_output
     import capo_continuum.types.create_supply_chain_policy_exception_request
     import capo_continuum.types.create_supply_chain_policy_exception_response
     import capo_continuum.types.create_supply_chain_policy_request
     import capo_continuum.types.create_supply_chain_policy_response
+    import capo_continuum.types.create_target_domain_input
+    import capo_continuum.types.create_target_domain_output
     import capo_continuum.types.decision_evidence
     import capo_continuum.types.decision_id
     import capo_continuum.types.delete_collector_input
@@ -81,7 +101,10 @@ if TYPE_CHECKING:
     import capo_continuum.types.delete_integration_input
     import capo_continuum.types.delete_supply_chain_policy_exception_request
     import capo_continuum.types.delete_supply_chain_policy_request
+    import capo_continuum.types.delete_target_domain_input
+    import capo_continuum.types.delete_target_domain_output
     import capo_continuum.types.disassociate_collector_input
+    import capo_continuum.types.domain_verification_method
     import capo_continuum.types.environment_arn
     import capo_continuum.types.environment_id
     import capo_continuum.types.environment_list_entry
@@ -153,17 +176,70 @@ if TYPE_CHECKING:
     import capo_continuum.types.list_integrations_output
     import capo_continuum.types.list_package_decisions_request
     import capo_continuum.types.list_package_decisions_response
+    import capo_continuum.types.list_pentest_actor_messages_input
+    import capo_continuum.types.list_pentest_actor_messages_output
+    import capo_continuum.types.list_pentest_discovered_endpoints_input
+    import capo_continuum.types.list_pentest_discovered_endpoints_output
+    import capo_continuum.types.list_pentest_findings_input
+    import capo_continuum.types.list_pentest_findings_output
+    import capo_continuum.types.list_pentest_integrated_resources_input
+    import capo_continuum.types.list_pentest_integrated_resources_output
+    import capo_continuum.types.list_pentest_job_tasks_input
+    import capo_continuum.types.list_pentest_job_tasks_output
+    import capo_continuum.types.list_pentest_jobs_input
+    import capo_continuum.types.list_pentest_jobs_output
+    import capo_continuum.types.list_pentest_threat_model_runs_input
+    import capo_continuum.types.list_pentest_threat_model_runs_output
+    import capo_continuum.types.list_pentest_threats_input
+    import capo_continuum.types.list_pentest_threats_output
+    import capo_continuum.types.list_pentests_input
+    import capo_continuum.types.list_pentests_output
     import capo_continuum.types.list_supply_chain_policies_request
     import capo_continuum.types.list_supply_chain_policies_response
     import capo_continuum.types.list_supply_chain_policy_exceptions_request
     import capo_continuum.types.list_supply_chain_policy_exceptions_response
     import capo_continuum.types.list_tags_for_resource_input
     import capo_continuum.types.list_tags_for_resource_output
+    import capo_continuum.types.list_target_domains_input
+    import capo_continuum.types.list_target_domains_output
     import capo_continuum.types.managed_policy_id
     import capo_continuum.types.max_results
     import capo_continuum.types.next_token
     import capo_continuum.types.package_decision_summary
     import capo_continuum.types.package_url
+    import capo_continuum.types.pentest_actor_message
+    import capo_continuum.types.pentest_assets
+    import capo_continuum.types.pentest_clean_up_strategy
+    import capo_continuum.types.pentest_cloud_watch_log
+    import capo_continuum.types.pentest_code_remediation_strategy
+    import capo_continuum.types.pentest_confidence_level
+    import capo_continuum.types.pentest_discovered_endpoint
+    import capo_continuum.types.pentest_finding_id_list
+    import capo_continuum.types.pentest_finding_status
+    import capo_continuum.types.pentest_finding_summary
+    import capo_continuum.types.pentest_id_list
+    import capo_continuum.types.pentest_integrated_resource_input_item_list
+    import capo_continuum.types.pentest_integrated_resource_summary
+    import capo_continuum.types.pentest_integration_id
+    import capo_continuum.types.pentest_job_id_list
+    import capo_continuum.types.pentest_job_summary
+    import capo_continuum.types.pentest_job_type
+    import capo_continuum.types.pentest_network_traffic_config
+    import capo_continuum.types.pentest_resource_type
+    import capo_continuum.types.pentest_risk_level
+    import capo_continuum.types.pentest_risk_type_list
+    import capo_continuum.types.pentest_service_role
+    import capo_continuum.types.pentest_skill_type_list
+    import capo_continuum.types.pentest_step_name
+    import capo_continuum.types.pentest_summary
+    import capo_continuum.types.pentest_task_id_list
+    import capo_continuum.types.pentest_task_summary
+    import capo_continuum.types.pentest_threat_id_list
+    import capo_continuum.types.pentest_threat_model_run_id_list
+    import capo_continuum.types.pentest_threat_model_run_summary
+    import capo_continuum.types.pentest_threat_modeling_strategy
+    import capo_continuum.types.pentest_threat_summary
+    import capo_continuum.types.pentest_vpc_config
     import capo_continuum.types.policy_exception_id
     import capo_continuum.types.policy_exception_summary
     import capo_continuum.types.policy_id
@@ -176,8 +252,23 @@ if TYPE_CHECKING:
     import capo_continuum.types.resource_policy_target_arn
     import capo_continuum.types.scan_client_token
     import capo_continuum.types.scan_run_id
+    import capo_continuum.types.sensitive_customer_note
+    import capo_continuum.types.sensitive_exploit_code
+    import capo_continuum.types.sensitive_finding_reasoning
+    import capo_continuum.types.sensitive_vulnerability_description
     import capo_continuum.types.start_integration_authorization_input
     import capo_continuum.types.start_integration_authorization_output
+    import capo_continuum.types.start_pentest_code_remediation_input
+    import capo_continuum.types.start_pentest_code_remediation_output
+    import capo_continuum.types.start_pentest_job_input
+    import capo_continuum.types.start_pentest_job_output
+    import capo_continuum.types.start_pentest_threat_model_run_input
+    import capo_continuum.types.start_pentest_threat_model_run_output
+    import capo_continuum.types.stop_pentest_job_input
+    import capo_continuum.types.stop_pentest_job_output
+    import capo_continuum.types.stop_pentest_threat_model_run_input
+    import capo_continuum.types.stop_pentest_threat_model_run_output
+    import capo_continuum.types.string_list
     import capo_continuum.types.supply_chain_policy
     import capo_continuum.types.supply_chain_policy_exception
     import capo_continuum.types.supply_chain_policy_type
@@ -186,6 +277,9 @@ if TYPE_CHECKING:
     import capo_continuum.types.tag_resource_input
     import capo_continuum.types.tag_resource_output
     import capo_continuum.types.taggable_resource_arn
+    import capo_continuum.types.target_domain_id
+    import capo_continuum.types.target_domain_id_list
+    import capo_continuum.types.target_domain_summary
     import capo_continuum.types.untag_resource_input
     import capo_continuum.types.untag_resource_output
     import capo_continuum.types.update_collector_input
@@ -195,11 +289,21 @@ if TYPE_CHECKING:
     import capo_continuum.types.update_environment_output
     import capo_continuum.types.update_integration_input
     import capo_continuum.types.update_integration_output
+    import capo_continuum.types.update_pentest_finding_input
+    import capo_continuum.types.update_pentest_finding_output
+    import capo_continuum.types.update_pentest_input
+    import capo_continuum.types.update_pentest_integrated_resources_input
+    import capo_continuum.types.update_pentest_integrated_resources_output
+    import capo_continuum.types.update_pentest_output
     import capo_continuum.types.update_provider_configuration
     import capo_continuum.types.update_supply_chain_policy_exception_request
     import capo_continuum.types.update_supply_chain_policy_exception_response
     import capo_continuum.types.update_supply_chain_policy_request
     import capo_continuum.types.update_supply_chain_policy_response
+    import capo_continuum.types.update_target_domain_input
+    import capo_continuum.types.update_target_domain_output
+    import capo_continuum.types.verify_target_domain_input
+    import capo_continuum.types.verify_target_domain_output
     import capo_continuum.types.vulnerability_id
 
 
@@ -318,6 +422,497 @@ class ContinuumClient:
         )
         return interceptors_, options_
 
+    def batch_delete_pentests(
+        self,
+        pentest_ids: "capo_continuum.types.pentest_id_list.PentestIdList",
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.batch_delete_pentests_output.BatchDeletePentestsOutput":
+        """<p>Deletes multiple penetration tests in a single request.</p>
+
+        Args:
+            pentest_ids: <p>List of pentest IDs to delete.</p>
+            environment_id: <p>ID of the Continuum Environment.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.batch_delete_pentests_input.BatchDeletePentestsInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.batch_delete_pentests_output.BatchDeletePentestsOutput"
+        ]:
+            import capo_continuum._operations.continuum.batch_delete_pentests
+
+            output, http_response = (
+                capo_continuum._operations.continuum.batch_delete_pentests.batch_delete_pentests(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_continuum.types.batch_delete_pentests_output.BatchDeletePentestsOutput",
+        ) -> dict[str, Any]:
+            import capo_continuum.types.batch_delete_pentests_output
+
+            return capo_continuum.types.batch_delete_pentests_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("BatchDeletePentests", redact_output=_redact_output),
+        )
+        input_: capo_continuum.types.batch_delete_pentests_input.BatchDeletePentestsInput = {
+            "pentest_ids": pentest_ids,
+            "environment_id": environment_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def batch_get_pentest_findings(
+        self,
+        environment_id: str,
+        finding_ids: "capo_continuum.types.pentest_finding_id_list.PentestFindingIdList",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.batch_get_pentest_findings_output.BatchGetPentestFindingsOutput":
+        """<p>Retrieves multiple security testing findings in a single request.</p>
+
+        Args:
+            environment_id: <p>ID of the Continuum Environment.</p>
+            finding_ids: <p>List of finding IDs to retrieve.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.batch_get_pentest_findings_input.BatchGetPentestFindingsInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.batch_get_pentest_findings_output.BatchGetPentestFindingsOutput"
+        ]:
+            import capo_continuum._operations.continuum.batch_get_pentest_findings
+
+            output, http_response = (
+                capo_continuum._operations.continuum.batch_get_pentest_findings.batch_get_pentest_findings(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_continuum.types.batch_get_pentest_findings_output.BatchGetPentestFindingsOutput",
+        ) -> dict[str, Any]:
+            import capo_continuum.types.batch_get_pentest_findings_output
+
+            return (
+                capo_continuum.types.batch_get_pentest_findings_output.redact_sensitive(
+                    output
+                )
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("BatchGetPentestFindings", redact_output=_redact_output),
+        )
+        input_: capo_continuum.types.batch_get_pentest_findings_input.BatchGetPentestFindingsInput = {
+            "environment_id": environment_id,
+            "finding_ids": finding_ids,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def batch_get_pentest_jobs(
+        self,
+        pentest_job_ids: "capo_continuum.types.pentest_job_id_list.PentestJobIdList",
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.batch_get_pentest_jobs_output.BatchGetPentestJobsOutput":
+        """<p>Retrieves multiple security testing jobs in a single request.</p>
+
+        Args:
+            pentest_job_ids: <p>List of pentest job IDs to retrieve.</p>
+            environment_id: <p>ID of the Continuum Environment.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.batch_get_pentest_jobs_input.BatchGetPentestJobsInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.batch_get_pentest_jobs_output.BatchGetPentestJobsOutput"
+        ]:
+            import capo_continuum._operations.continuum.batch_get_pentest_jobs
+
+            output, http_response = (
+                capo_continuum._operations.continuum.batch_get_pentest_jobs.batch_get_pentest_jobs(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_continuum.types.batch_get_pentest_jobs_output.BatchGetPentestJobsOutput",
+        ) -> dict[str, Any]:
+            import capo_continuum.types.batch_get_pentest_jobs_output
+
+            return capo_continuum.types.batch_get_pentest_jobs_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("BatchGetPentestJobs", redact_output=_redact_output),
+        )
+        input_: capo_continuum.types.batch_get_pentest_jobs_input.BatchGetPentestJobsInput = {
+            "pentest_job_ids": pentest_job_ids,
+            "environment_id": environment_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def batch_get_pentest_job_tasks(
+        self,
+        environment_id: str,
+        task_ids: "capo_continuum.types.pentest_task_id_list.PentestTaskIdList",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.batch_get_pentest_job_tasks_output.BatchGetPentestJobTasksOutput":
+        """<p>Retrieves multiple security testing tasks for a pentest job in a single request.</p>
+
+        Args:
+            environment_id: <p>ID of the Continuum Environment.</p>
+            task_ids: <p>List of task IDs to retrieve.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.batch_get_pentest_job_tasks_input.BatchGetPentestJobTasksInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.batch_get_pentest_job_tasks_output.BatchGetPentestJobTasksOutput"
+        ]:
+            import capo_continuum._operations.continuum.batch_get_pentest_job_tasks
+
+            output, http_response = (
+                capo_continuum._operations.continuum.batch_get_pentest_job_tasks.batch_get_pentest_job_tasks(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_continuum.types.batch_get_pentest_job_tasks_output.BatchGetPentestJobTasksOutput",
+        ) -> dict[str, Any]:
+            import capo_continuum.types.batch_get_pentest_job_tasks_output
+
+            return capo_continuum.types.batch_get_pentest_job_tasks_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("BatchGetPentestJobTasks", redact_output=_redact_output),
+        )
+        input_: capo_continuum.types.batch_get_pentest_job_tasks_input.BatchGetPentestJobTasksInput = {
+            "environment_id": environment_id,
+            "task_ids": task_ids,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def batch_get_pentests(
+        self,
+        pentest_ids: "capo_continuum.types.pentest_id_list.PentestIdList",
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.batch_get_pentests_output.BatchGetPentestsOutput":
+        """<p>Retrieves multiple penetration tests in a single request.</p>
+
+        Args:
+            pentest_ids: <p>List of pentest IDs to retrieve.</p>
+            environment_id: <p>ID of the Continuum Environment.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.batch_get_pentests_input.BatchGetPentestsInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.batch_get_pentests_output.BatchGetPentestsOutput"
+        ]:
+            import capo_continuum._operations.continuum.batch_get_pentests
+
+            output, http_response = (
+                capo_continuum._operations.continuum.batch_get_pentests.batch_get_pentests(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_continuum.types.batch_get_pentests_output.BatchGetPentestsOutput",
+        ) -> dict[str, Any]:
+            import capo_continuum.types.batch_get_pentests_output
+
+            return capo_continuum.types.batch_get_pentests_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("BatchGetPentests", redact_output=_redact_output),
+        )
+        input_: capo_continuum.types.batch_get_pentests_input.BatchGetPentestsInput = {
+            "pentest_ids": pentest_ids,
+            "environment_id": environment_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def batch_get_pentest_threat_model_runs(
+        self,
+        pentest_threat_model_run_ids: "capo_continuum.types.pentest_threat_model_run_id_list.PentestThreatModelRunIdList",
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.batch_get_pentest_threat_model_runs_output.BatchGetPentestThreatModelRunsOutput":
+        """<p>Retrieves details for one or more pentest threat model runs.</p>
+
+        Args:
+            pentest_threat_model_run_ids: <p>The list of pentest threat model run identifiers to retrieve.</p>
+            environment_id: <p>ID of the Continuum Environment.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.batch_get_pentest_threat_model_runs_input.BatchGetPentestThreatModelRunsInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.batch_get_pentest_threat_model_runs_output.BatchGetPentestThreatModelRunsOutput"
+        ]:
+            import capo_continuum._operations.continuum.batch_get_pentest_threat_model_runs
+
+            output, http_response = (
+                capo_continuum._operations.continuum.batch_get_pentest_threat_model_runs.batch_get_pentest_threat_model_runs(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_continuum.types.batch_get_pentest_threat_model_runs_output.BatchGetPentestThreatModelRunsOutput",
+        ) -> dict[str, Any]:
+            import capo_continuum.types.batch_get_pentest_threat_model_runs_output
+
+            return capo_continuum.types.batch_get_pentest_threat_model_runs_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "BatchGetPentestThreatModelRuns", redact_output=_redact_output
+            ),
+        )
+        input_: capo_continuum.types.batch_get_pentest_threat_model_runs_input.BatchGetPentestThreatModelRunsInput = {
+            "pentest_threat_model_run_ids": pentest_threat_model_run_ids,
+            "environment_id": environment_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def batch_get_pentest_threats(
+        self,
+        threat_ids: "capo_continuum.types.pentest_threat_id_list.PentestThreatIdList",
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.batch_get_pentest_threats_output.BatchGetPentestThreatsOutput":
+        """<p>Retrieves details for one or more threats.</p>
+
+        Args:
+            threat_ids: <p>List of threat IDs to retrieve.</p>
+            environment_id: <p>ID of the Continuum Environment.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.batch_get_pentest_threats_input.BatchGetPentestThreatsInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.batch_get_pentest_threats_output.BatchGetPentestThreatsOutput"
+        ]:
+            import capo_continuum._operations.continuum.batch_get_pentest_threats
+
+            output, http_response = (
+                capo_continuum._operations.continuum.batch_get_pentest_threats.batch_get_pentest_threats(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_continuum.types.batch_get_pentest_threats_output.BatchGetPentestThreatsOutput",
+        ) -> dict[str, Any]:
+            import capo_continuum.types.batch_get_pentest_threats_output
+
+            return (
+                capo_continuum.types.batch_get_pentest_threats_output.redact_sensitive(
+                    output
+                )
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("BatchGetPentestThreats", redact_output=_redact_output),
+        )
+        input_: capo_continuum.types.batch_get_pentest_threats_input.BatchGetPentestThreatsInput = {
+            "threat_ids": threat_ids,
+            "environment_id": environment_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def batch_get_target_domains(
+        self,
+        target_domain_ids: "capo_continuum.types.target_domain_id_list.TargetDomainIdList",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.batch_get_target_domains_output.BatchGetTargetDomainsOutput":
+        """<p>Retrieves multiple target domains in a single request.</p>
+
+        Args:
+            target_domain_ids: <p>List of target domain IDs to retrieve.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.batch_get_target_domains_input.BatchGetTargetDomainsInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.batch_get_target_domains_output.BatchGetTargetDomainsOutput"
+        ]:
+            import capo_continuum._operations.continuum.batch_get_target_domains
+
+            output, http_response = (
+                capo_continuum._operations.continuum.batch_get_target_domains.batch_get_target_domains(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("BatchGetTargetDomains")
+        )
+        input_: capo_continuum.types.batch_get_target_domains_input.BatchGetTargetDomainsInput = {
+            "target_domain_ids": target_domain_ids
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def create_package_decision(
         self,
         purl: "capo_continuum.types.package_url.PackageUrl",
@@ -362,6 +957,141 @@ class ContinuumClient:
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_pentest(
+        self,
+        title: str,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        assets: Optional["capo_continuum.types.pentest_assets.PentestAssets"] = None,
+        exclude_risk_types: Optional[
+            "capo_continuum.types.pentest_risk_type_list.PentestRiskTypeList"
+        ] = None,
+        service_role: Optional[
+            "capo_continuum.types.pentest_service_role.PentestServiceRole"
+        ] = None,
+        log_config: Optional[
+            "capo_continuum.types.pentest_cloud_watch_log.PentestCloudWatchLog"
+        ] = None,
+        network_traffic_config: Optional[
+            "capo_continuum.types.pentest_network_traffic_config.PentestNetworkTrafficConfig"
+        ] = None,
+        code_remediation_strategy: Optional[
+            "capo_continuum.types.pentest_code_remediation_strategy.PentestCodeRemediationStrategy"
+        ] = None,
+        threat_modeling_strategy: Optional[
+            "capo_continuum.types.pentest_threat_modeling_strategy.PentestThreatModelingStrategy"
+        ] = None,
+        clean_up_strategy: Optional[
+            "capo_continuum.types.pentest_clean_up_strategy.PentestCleanUpStrategy"
+        ] = None,
+        disable_managed_skills: Optional[
+            "capo_continuum.types.pentest_skill_type_list.PentestSkillTypeList"
+        ] = None,
+        vpc_config: Optional[
+            "capo_continuum.types.pentest_vpc_config.PentestVpcConfig"
+        ] = None,
+        max_task_hours: Optional[float] = None,
+    ) -> "capo_continuum.types.create_pentest_output.CreatePentestOutput":
+        """<p>Creates a new penetration test configuration.</p>
+
+        Args:
+            title: <p>Title of the penetration test.</p>
+            assets: <p>Assets to be tested during the penetration test.</p>
+            exclude_risk_types: <p>A list of risk types excluded from the pentest execution.</p>
+            service_role: <p>Service role ARN for accessing customer resources.</p>
+            log_config: <p>CloudWatch log group and stream prefix where pentest execution logs are stored.</p>
+            environment_id: <p>ID of the Continuum Environment.</p>
+            network_traffic_config: <p>Configuration for network traffic filtering.</p>
+            code_remediation_strategy: <p>Strategy for code remediation on findings.</p>
+            threat_modeling_strategy: <p>Strategy for threat modeling when the pentest runs.</p>
+            clean_up_strategy: <p>Strategy for cleaning up resources after pentest job completion.</p>
+            disable_managed_skills: <p>List of managed skills to disable for this pentest.</p>
+            vpc_config: <p>VPC configuration that the security testing environment accesses.</p>
+            max_task_hours: <p>Max billable agent-hours for jobs created from this pentest.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.create_pentest_input.CreatePentestInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.create_pentest_output.CreatePentestOutput"
+        ]:
+            import capo_continuum._operations.continuum.create_pentest
+
+            output, http_response = (
+                capo_continuum._operations.continuum.create_pentest.create_pentest(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_continuum.types.create_pentest_input.CreatePentestInput",
+        ) -> dict[str, Any]:
+            import capo_continuum.types.create_pentest_input
+
+            return capo_continuum.types.create_pentest_input.redact_sensitive(input_)
+
+        def _redact_output(
+            output: "capo_continuum.types.create_pentest_output.CreatePentestOutput",
+        ) -> dict[str, Any]:
+            import capo_continuum.types.create_pentest_output
+
+            return capo_continuum.types.create_pentest_output.redact_sensitive(output)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "CreatePentest",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_continuum.types.create_pentest_input.CreatePentestInput = {
+            "title": title,
+            "environment_id": environment_id,
+        }
+        if assets is not None:
+            input_["assets"] = assets
+        if exclude_risk_types is not None:
+            input_["exclude_risk_types"] = exclude_risk_types
+        if service_role is not None:
+            input_["service_role"] = service_role
+        if log_config is not None:
+            input_["log_config"] = log_config
+        if network_traffic_config is not None:
+            input_["network_traffic_config"] = network_traffic_config
+        if code_remediation_strategy is not None:
+            input_["code_remediation_strategy"] = code_remediation_strategy
+        if threat_modeling_strategy is not None:
+            input_["threat_modeling_strategy"] = threat_modeling_strategy
+        if clean_up_strategy is not None:
+            input_["clean_up_strategy"] = clean_up_strategy
+        if disable_managed_skills is not None:
+            input_["disable_managed_skills"] = disable_managed_skills
+        if vpc_config is not None:
+            input_["vpc_config"] = vpc_config
+        if max_task_hours is not None:
+            input_["max_task_hours"] = max_task_hours
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -488,6 +1218,63 @@ class ContinuumClient:
         response.response.close()
         return response.output
 
+    def create_target_domain(
+        self,
+        target_domain_name: str,
+        verification_method: "capo_continuum.types.domain_verification_method.DomainVerificationMethod",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        tags: Optional["capo_continuum.types.tag_map.TagMap"] = None,
+    ) -> "capo_continuum.types.create_target_domain_output.CreateTargetDomainOutput":
+        """<p>Creates a target domain.</p>
+
+        Args:
+            target_domain_name: <p>Domain name of the target domain.</p>
+            verification_method: <p>Verification method for the target domain.</p>
+            tags: <p>Tags to add to the target domain when it's created.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.create_target_domain_input.CreateTargetDomainInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.create_target_domain_output.CreateTargetDomainOutput"
+        ]:
+            import capo_continuum._operations.continuum.create_target_domain
+
+            output, http_response = (
+                capo_continuum._operations.continuum.create_target_domain.create_target_domain(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateTargetDomain")
+        )
+        input_: capo_continuum.types.create_target_domain_input.CreateTargetDomainInput = {
+            "target_domain_name": target_domain_name,
+            "verification_method": verification_method,
+        }
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def delete_supply_chain_policy(
         self,
         id: "capo_continuum.types.policy_id.PolicyId",
@@ -582,6 +1369,56 @@ class ContinuumClient:
         response.response.close()
         return response.output
 
+    def delete_target_domain(
+        self,
+        target_domain_id: "capo_continuum.types.target_domain_id.TargetDomainId",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.delete_target_domain_output.DeleteTargetDomainOutput":
+        """<p>Deletes a target domain record.</p>
+
+        Args:
+            target_domain_id: <p>Unique identifier of the target domain to delete.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.delete_target_domain_input.DeleteTargetDomainInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.delete_target_domain_output.DeleteTargetDomainOutput"
+        ]:
+            import capo_continuum._operations.continuum.delete_target_domain
+
+            output, http_response = (
+                capo_continuum._operations.continuum.delete_target_domain.delete_target_domain(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteTargetDomain")
+        )
+        input_: capo_continuum.types.delete_target_domain_input.DeleteTargetDomainInput = {
+            "target_domain_id": target_domain_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def get_package_decision(
         self,
         decision_id: "capo_continuum.types.decision_id.DecisionId",
@@ -639,10 +1476,10 @@ class ContinuumClient:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_resource_policy_output.GetResourcePolicyOutput":
-        """Retrieves the resource policy attached to a Continuum resource.
+        """<p>Retrieves the resource policy attached to a Continuum resource.</p>
 
         Args:
-            arn: The ARN of a resource in the caller's account.
+            arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1057,6 +1894,902 @@ class ContinuumClient:
                 break
             _token = _next_token
 
+    def list_pentest_actor_messages(
+        self,
+        environment_id: str,
+        pentest_id: str,
+        actor_identifier: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> "capo_continuum.types.list_pentest_actor_messages_output.ListPentestActorMessagesOutput":
+        """<p>Lists the MFA messages received for an actor at its server-generated address.</p>
+
+        Args:
+            environment_id: <p>ID of the Continuum Environment.</p>
+            pentest_id: <p>ID of the pentest the actor belongs to.</p>
+            actor_identifier: <p>Identifier of the actor whose messages to list (case-insensitive).</p>
+            max_results: <p>Maximum number of messages to return in a single request.</p>
+            next_token: <p>Token for pagination.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.list_pentest_actor_messages_input.ListPentestActorMessagesInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.list_pentest_actor_messages_output.ListPentestActorMessagesOutput"
+        ]:
+            import capo_continuum._operations.continuum.list_pentest_actor_messages
+
+            output, http_response = (
+                capo_continuum._operations.continuum.list_pentest_actor_messages.list_pentest_actor_messages(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_continuum.types.list_pentest_actor_messages_output.ListPentestActorMessagesOutput",
+        ) -> dict[str, Any]:
+            import capo_continuum.types.list_pentest_actor_messages_output
+
+            return capo_continuum.types.list_pentest_actor_messages_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ListPentestActorMessages", redact_output=_redact_output),
+        )
+        input_: capo_continuum.types.list_pentest_actor_messages_input.ListPentestActorMessagesInput = {
+            "environment_id": environment_id,
+            "pentest_id": pentest_id,
+            "actor_identifier": actor_identifier,
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_pentest_actor_messages(
+        self,
+        environment_id: str,
+        pentest_id: str,
+        actor_identifier: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_continuum.types.pentest_actor_message.PentestActorMessage]":
+        _token = next_token
+        while True:
+            _response = self.list_pentest_actor_messages(
+                environment_id=environment_id,
+                pentest_id=pentest_id,
+                actor_identifier=actor_identifier,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("messages",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
+    def list_pentest_discovered_endpoints(
+        self,
+        pentest_job_id: str,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+        prefix: Optional[str] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> "capo_continuum.types.list_pentest_discovered_endpoints_output.ListPentestDiscoveredEndpointsOutput":
+        """<p>Lists discovered endpoints associated with a pentest job with optional URI prefix filtering.</p>
+
+        Args:
+            max_results: <p>Maximum number of discovered endpoints to return in a single request (default: 50).</p>
+            pentest_job_id: <p>Identifier of the pentest job ID for which to retrieve discovered endpoints.</p>
+            environment_id: <p>ID of the Continuum Environment.</p>
+            prefix: <p>Optional URI prefix filter to narrow down results.</p>
+            next_token: <p>Token for pagination.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.list_pentest_discovered_endpoints_input.ListPentestDiscoveredEndpointsInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.list_pentest_discovered_endpoints_output.ListPentestDiscoveredEndpointsOutput"
+        ]:
+            import capo_continuum._operations.continuum.list_pentest_discovered_endpoints
+
+            output, http_response = (
+                capo_continuum._operations.continuum.list_pentest_discovered_endpoints.list_pentest_discovered_endpoints(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_continuum.types.list_pentest_discovered_endpoints_output.ListPentestDiscoveredEndpointsOutput",
+        ) -> dict[str, Any]:
+            import capo_continuum.types.list_pentest_discovered_endpoints_output
+
+            return capo_continuum.types.list_pentest_discovered_endpoints_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "ListPentestDiscoveredEndpoints", redact_output=_redact_output
+            ),
+        )
+        input_: capo_continuum.types.list_pentest_discovered_endpoints_input.ListPentestDiscoveredEndpointsInput = {
+            "pentest_job_id": pentest_job_id,
+            "environment_id": environment_id,
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if prefix is not None:
+            input_["prefix"] = prefix
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_pentest_discovered_endpoints(
+        self,
+        pentest_job_id: str,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+        prefix: Optional[str] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_continuum.types.pentest_discovered_endpoint.PentestDiscoveredEndpoint]":
+        _token = next_token
+        while True:
+            _response = self.list_pentest_discovered_endpoints(
+                pentest_job_id=pentest_job_id,
+                environment_id=environment_id,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                prefix=prefix,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("discovered_endpoints",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
+    def list_pentest_findings(
+        self,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+        pentest_job_id: Optional[str] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+        risk_level: Optional[
+            "capo_continuum.types.pentest_risk_level.PentestRiskLevel"
+        ] = None,
+        status: Optional[
+            "capo_continuum.types.pentest_finding_status.PentestFindingStatus"
+        ] = None,
+        confidence: Optional[
+            "capo_continuum.types.pentest_confidence_level.PentestConfidenceLevel"
+        ] = None,
+        name: Optional[str] = None,
+        risk_type: Optional[str] = None,
+    ) -> "capo_continuum.types.list_pentest_findings_output.ListPentestFindingsOutput":
+        """<p>Lists findings with filtering and pagination support. When filters are applied, the actual number of results returned may be less than the specified limit.</p>
+
+        Args:
+            max_results: <p>Maximum number of findings to return in a single request (default: 50).</p>
+            pentest_job_id: <p>Identifier of the pentest job to list findings for.</p>
+            environment_id: <p>ID of the Continuum Environment.</p>
+            next_token: <p>Token for pagination.</p>
+            risk_level: <p>Filter findings by risk level.</p>
+            status: <p>Filter findings by status.</p>
+            confidence: <p>Filter findings by confidence level.</p>
+            name: <p>Filter findings by name (case-insensitive substring search).</p>
+            risk_type: <p>Filter findings by risk type.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.list_pentest_findings_input.ListPentestFindingsInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.list_pentest_findings_output.ListPentestFindingsOutput"
+        ]:
+            import capo_continuum._operations.continuum.list_pentest_findings
+
+            output, http_response = (
+                capo_continuum._operations.continuum.list_pentest_findings.list_pentest_findings(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListPentestFindings")
+        )
+        input_: capo_continuum.types.list_pentest_findings_input.ListPentestFindingsInput = {
+            "environment_id": environment_id
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if pentest_job_id is not None:
+            input_["pentest_job_id"] = pentest_job_id
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if risk_level is not None:
+            input_["risk_level"] = risk_level
+        if status is not None:
+            input_["status"] = status
+        if confidence is not None:
+            input_["confidence"] = confidence
+        if name is not None:
+            input_["name"] = name
+        if risk_type is not None:
+            input_["risk_type"] = risk_type
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_pentest_findings(
+        self,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+        pentest_job_id: Optional[str] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+        risk_level: Optional[
+            "capo_continuum.types.pentest_risk_level.PentestRiskLevel"
+        ] = None,
+        status: Optional[
+            "capo_continuum.types.pentest_finding_status.PentestFindingStatus"
+        ] = None,
+        confidence: Optional[
+            "capo_continuum.types.pentest_confidence_level.PentestConfidenceLevel"
+        ] = None,
+        name: Optional[str] = None,
+        risk_type: Optional[str] = None,
+    ) -> "Iterator[capo_continuum.types.pentest_finding_summary.PentestFindingSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_pentest_findings(
+                environment_id=environment_id,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                pentest_job_id=pentest_job_id,
+                next_token=_token,
+                risk_level=risk_level,
+                status=status,
+                confidence=confidence,
+                name=name,
+                risk_type=risk_type,
+            )
+            _page = _resolve_path(_response, ("findings_summaries",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
+    def list_pentest_integrated_resources(
+        self,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        integration_id: Optional[
+            "capo_continuum.types.pentest_integration_id.PentestIntegrationId"
+        ] = None,
+        resource_type: Optional[
+            "capo_continuum.types.pentest_resource_type.PentestResourceType"
+        ] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+    ) -> "capo_continuum.types.list_pentest_integrated_resources_output.ListPentestIntegratedResourcesOutput":
+        """<p>Lists the integrated resources for an Environment.</p>
+
+        Args:
+            environment_id: <p>ID of the Continuum Environment.</p>
+            integration_id: <p>Filter integrated resources by a specific integration.</p>
+            resource_type: <p>Filter integrated resources by resource type.</p>
+            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results: <p>The maximum number of results to return in a single call.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.list_pentest_integrated_resources_input.ListPentestIntegratedResourcesInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.list_pentest_integrated_resources_output.ListPentestIntegratedResourcesOutput"
+        ]:
+            import capo_continuum._operations.continuum.list_pentest_integrated_resources
+
+            output, http_response = (
+                capo_continuum._operations.continuum.list_pentest_integrated_resources.list_pentest_integrated_resources(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListPentestIntegratedResources")
+        )
+        input_: capo_continuum.types.list_pentest_integrated_resources_input.ListPentestIntegratedResourcesInput = {
+            "environment_id": environment_id
+        }
+        if integration_id is not None:
+            input_["integration_id"] = integration_id
+        if resource_type is not None:
+            input_["resource_type"] = resource_type
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if max_results is not None:
+            input_["max_results"] = max_results
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_pentest_integrated_resources(
+        self,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        integration_id: Optional[
+            "capo_continuum.types.pentest_integration_id.PentestIntegrationId"
+        ] = None,
+        resource_type: Optional[
+            "capo_continuum.types.pentest_resource_type.PentestResourceType"
+        ] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+    ) -> "Iterator[capo_continuum.types.pentest_integrated_resource_summary.PentestIntegratedResourceSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_pentest_integrated_resources(
+                environment_id=environment_id,
+                config_overrides=config_overrides,
+                integration_id=integration_id,
+                resource_type=resource_type,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("integrated_resource_summaries",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
+    def list_pentest_jobs(
+        self,
+        pentest_id: str,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+        job_type: Optional[
+            "capo_continuum.types.pentest_job_type.PentestJobType"
+        ] = None,
+    ) -> "capo_continuum.types.list_pentest_jobs_output.ListPentestJobsOutput":
+        """<p>Lists penetration test jobs associated with a penetration test.</p>
+
+        Args:
+            max_results: <p>Maximum number of pentest jobs to return in a single request.</p>
+            pentest_id: <p>Identifier of the pentest for which to retrieve associated jobs.</p>
+            environment_id: <p>ID of the Continuum Environment.</p>
+            next_token: <p>Token for pagination.</p>
+            job_type: <p>Optional filter that returns only pentest jobs of the given type.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.list_pentest_jobs_input.ListPentestJobsInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.list_pentest_jobs_output.ListPentestJobsOutput"
+        ]:
+            import capo_continuum._operations.continuum.list_pentest_jobs
+
+            output, http_response = (
+                capo_continuum._operations.continuum.list_pentest_jobs.list_pentest_jobs(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListPentestJobs")
+        )
+        input_: capo_continuum.types.list_pentest_jobs_input.ListPentestJobsInput = {
+            "pentest_id": pentest_id,
+            "environment_id": environment_id,
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if job_type is not None:
+            input_["job_type"] = job_type
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_pentest_jobs(
+        self,
+        pentest_id: str,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+        job_type: Optional[
+            "capo_continuum.types.pentest_job_type.PentestJobType"
+        ] = None,
+    ) -> "Iterator[capo_continuum.types.pentest_job_summary.PentestJobSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_pentest_jobs(
+                pentest_id=pentest_id,
+                environment_id=environment_id,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+                job_type=job_type,
+            )
+            _page = _resolve_path(_response, ("pentest_job_summaries",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
+    def list_pentest_job_tasks(
+        self,
+        environment_id: str,
+        pentest_job_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+        step_name: Optional[
+            "capo_continuum.types.pentest_step_name.PentestStepName"
+        ] = None,
+        category_name: Optional[str] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> "capo_continuum.types.list_pentest_job_tasks_output.ListPentestJobTasksOutput":
+        """<p>Lists tasks associated with a specific pentest job.</p>
+
+        Args:
+            environment_id: <p>ID of the Continuum Environment.</p>
+            max_results: <p>Maximum number of tasks to return in a single request.</p>
+            pentest_job_id: <p>Identifier of the pentest job whose tasks to list.</p>
+            step_name: <p>Filter tasks by step name.</p>
+            category_name: <p>Filter tasks by category name.</p>
+            next_token: <p>Token for pagination to retrieve the next set of results.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.list_pentest_job_tasks_input.ListPentestJobTasksInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.list_pentest_job_tasks_output.ListPentestJobTasksOutput"
+        ]:
+            import capo_continuum._operations.continuum.list_pentest_job_tasks
+
+            output, http_response = (
+                capo_continuum._operations.continuum.list_pentest_job_tasks.list_pentest_job_tasks(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListPentestJobTasks")
+        )
+        input_: capo_continuum.types.list_pentest_job_tasks_input.ListPentestJobTasksInput = {
+            "environment_id": environment_id,
+            "pentest_job_id": pentest_job_id,
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if step_name is not None:
+            input_["step_name"] = step_name
+        if category_name is not None:
+            input_["category_name"] = category_name
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_pentest_job_tasks(
+        self,
+        environment_id: str,
+        pentest_job_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+        step_name: Optional[
+            "capo_continuum.types.pentest_step_name.PentestStepName"
+        ] = None,
+        category_name: Optional[str] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_continuum.types.pentest_task_summary.PentestTaskSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_pentest_job_tasks(
+                environment_id=environment_id,
+                pentest_job_id=pentest_job_id,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                step_name=step_name,
+                category_name=category_name,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("task_summaries",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
+    def list_pentests(
+        self,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> "capo_continuum.types.list_pentests_output.ListPentestsOutput":
+        """<p>Lists penetration tests in an Environment.</p>
+
+        Args:
+            max_results: <p>Maximum number of pentests to return in a single request.</p>
+            next_token: <p>Token for pagination.</p>
+            environment_id: <p>ID of the Continuum Environment.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.list_pentests_input.ListPentestsInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.list_pentests_output.ListPentestsOutput"
+        ]:
+            import capo_continuum._operations.continuum.list_pentests
+
+            output, http_response = (
+                capo_continuum._operations.continuum.list_pentests.list_pentests(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListPentests")
+        )
+        input_: capo_continuum.types.list_pentests_input.ListPentestsInput = {
+            "environment_id": environment_id
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_pentests(
+        self,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_continuum.types.pentest_summary.PentestSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_pentests(
+                environment_id=environment_id,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("pentest_summaries",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
+    def list_pentest_threat_model_runs(
+        self,
+        pentest_id: str,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> "capo_continuum.types.list_pentest_threat_model_runs_output.ListPentestThreatModelRunsOutput":
+        """<p>Lists pentest threat model runs for a pentest.</p>
+
+        Args:
+            pentest_id: <p>Identifier of the parent pentest whose threat model runs to list.</p>
+            environment_id: <p>ID of the Continuum Environment.</p>
+            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.list_pentest_threat_model_runs_input.ListPentestThreatModelRunsInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.list_pentest_threat_model_runs_output.ListPentestThreatModelRunsOutput"
+        ]:
+            import capo_continuum._operations.continuum.list_pentest_threat_model_runs
+
+            output, http_response = (
+                capo_continuum._operations.continuum.list_pentest_threat_model_runs.list_pentest_threat_model_runs(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListPentestThreatModelRuns")
+        )
+        input_: capo_continuum.types.list_pentest_threat_model_runs_input.ListPentestThreatModelRunsInput = {
+            "pentest_id": pentest_id,
+            "environment_id": environment_id,
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_pentest_threat_model_runs(
+        self,
+        pentest_id: str,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_continuum.types.pentest_threat_model_run_summary.PentestThreatModelRunSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_pentest_threat_model_runs(
+                pentest_id=pentest_id,
+                environment_id=environment_id,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("pentest_threat_model_run_summaries",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
+    def list_pentest_threats(
+        self,
+        pentest_threat_model_run_id: str,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+    ) -> "capo_continuum.types.list_pentest_threats_output.ListPentestThreatsOutput":
+        """<p>Lists the threats from a pentest threat model run.</p>
+
+        Args:
+            pentest_threat_model_run_id: <p>Identifier of the pentest threat model run.</p>
+            environment_id: <p>ID of the Continuum Environment.</p>
+            next_token: <p>Pagination token.</p>
+            max_results: <p>Maximum number of threats to return.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.list_pentest_threats_input.ListPentestThreatsInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.list_pentest_threats_output.ListPentestThreatsOutput"
+        ]:
+            import capo_continuum._operations.continuum.list_pentest_threats
+
+            output, http_response = (
+                capo_continuum._operations.continuum.list_pentest_threats.list_pentest_threats(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_continuum.types.list_pentest_threats_output.ListPentestThreatsOutput",
+        ) -> dict[str, Any]:
+            import capo_continuum.types.list_pentest_threats_output
+
+            return capo_continuum.types.list_pentest_threats_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ListPentestThreats", redact_output=_redact_output),
+        )
+        input_: capo_continuum.types.list_pentest_threats_input.ListPentestThreatsInput = {
+            "pentest_threat_model_run_id": pentest_threat_model_run_id,
+            "environment_id": environment_id,
+        }
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if max_results is not None:
+            input_["max_results"] = max_results
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_pentest_threats(
+        self,
+        pentest_threat_model_run_id: str,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+    ) -> "Iterator[capo_continuum.types.pentest_threat_summary.PentestThreatSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_pentest_threats(
+                pentest_threat_model_run_id=pentest_threat_model_run_id,
+                environment_id=environment_id,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("threats",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
     def list_supply_chain_policies(
         self,
         *,
@@ -1266,6 +2999,80 @@ class ContinuumClient:
         response.response.close()
         return response.output
 
+    def list_target_domains(
+        self,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+    ) -> "capo_continuum.types.list_target_domains_output.ListTargetDomainsOutput":
+        """<p>Lists target domains.</p>
+
+        Args:
+            next_token: <p>Token for pagination.</p>
+            max_results: <p>Maximum number of target domains to return.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.list_target_domains_input.ListTargetDomainsInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.list_target_domains_output.ListTargetDomainsOutput"
+        ]:
+            import capo_continuum._operations.continuum.list_target_domains
+
+            output, http_response = (
+                capo_continuum._operations.continuum.list_target_domains.list_target_domains(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListTargetDomains")
+        )
+        input_: capo_continuum.types.list_target_domains_input.ListTargetDomainsInput = {}
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if max_results is not None:
+            input_["max_results"] = max_results
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_target_domains(
+        self,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
+    ) -> "Iterator[capo_continuum.types.target_domain_summary.TargetDomainSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_target_domains(
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("target_domain_summaries",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
     def put_resource_policy(
         self,
         arn: "capo_continuum.types.resource_policy_target_arn.ResourcePolicyTargetArn",
@@ -1278,12 +3085,12 @@ class ContinuumClient:
             "capo_continuum.types.resource_policy_revision_id.ResourcePolicyRevisionId"
         ] = None,
     ) -> "capo_continuum.types.put_resource_policy_output.PutResourcePolicyOutput":
-        """Creates or replaces the resource policy attached to a Continuum resource.
+        """<p>Creates or replaces the resource policy attached to a Continuum resource.</p>
 
         Args:
-            arn: The ARN of a resource in the caller's account.
-            policy: Omit or supply an empty Statement array to clear resource-policy grants and store the canonical empty-statement policy. Cross-account access is denied; same-account access remains subject to identity policies. Use an explicit Deny statement to deny same-account principals too.
-            expected_revision_id: Optional optimistic-concurrency token for the currently observed policy.
+            arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            policy: <p>The resource policy document to attach.</p> <p>The following example policy allows the specified AWS account (the environment account) to call <code>continuum:GetCollectorDataAccessAuthorization</code> on the collector identified by the resource ARN. This authorizes cross-account collector data access.</p>
+            expected_revision_id: <p>The identifier of the expected Revision.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1358,17 +3165,18 @@ class ContinuumClient:
         config_overrides: Optional[ContinuumClientConfig] = None,
         name: Optional["capo_continuum.types.integration_name.IntegrationName"] = None,
     ) -> "capo_continuum.types.start_integration_authorization_output.StartIntegrationAuthorizationOutput":
-        """Starts an OAuth authorization for a new Continuum integration. Returns a server-stored OAuth `state` nonce and the PKCE code challenge for the matching code verifier HoFES retains. The caller sends the state and code challenge to the provider's authorize endpoint; CreateIntegration redeems the authorization code with the matching state.
+        """<p>Starts an OAuth authorization for a new integration and returns the values the caller sends to the provider's authorization endpoint. The authorization belongs to the calling AWS account, can be redeemed once by CreateIntegration from that same account, and expires after ten minutes.</p>
 
         Args:
-            provider_type: Provider to authorize.
-            name: Optional name the resulting integration will be created with. When set, the service pre-reserves the name against the forwarded customer account.
+            provider_type: <p>Provider to authorize.</p>
+            name: <p>The name of the resource.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
             capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
             capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
             capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
             capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
@@ -1407,6 +3215,289 @@ class ContinuumClient:
         }
         if name is not None:
             input_["name"] = name
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def start_pentest_code_remediation(
+        self,
+        environment_id: str,
+        pentest_job_id: str,
+        finding_ids: "capo_continuum.types.pentest_finding_id_list.PentestFindingIdList",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.start_pentest_code_remediation_output.StartPentestCodeRemediationOutput":
+        """<p>Start code remediation for the findings.</p>
+
+        Args:
+            environment_id: <p>ID of the Continuum Environment.</p>
+            pentest_job_id: <p>Identifier of the pentest job to start code remediation for.</p>
+            finding_ids: <p>Identifiers of the findings to start code remediation for.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.start_pentest_code_remediation_input.StartPentestCodeRemediationInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.start_pentest_code_remediation_output.StartPentestCodeRemediationOutput"
+        ]:
+            import capo_continuum._operations.continuum.start_pentest_code_remediation
+
+            output, http_response = (
+                capo_continuum._operations.continuum.start_pentest_code_remediation.start_pentest_code_remediation(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("StartPentestCodeRemediation")
+        )
+        input_: capo_continuum.types.start_pentest_code_remediation_input.StartPentestCodeRemediationInput = {
+            "environment_id": environment_id,
+            "pentest_job_id": pentest_job_id,
+            "finding_ids": finding_ids,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def start_pentest_job(
+        self,
+        environment_id: str,
+        pentest_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        job_type: Optional[
+            "capo_continuum.types.pentest_job_type.PentestJobType"
+        ] = None,
+        selected_finding_ids: Optional[
+            "capo_continuum.types.string_list.StringList"
+        ] = None,
+    ) -> "capo_continuum.types.start_pentest_job_output.StartPentestJobOutput":
+        """<p>Initiates the execution of a penetration test.</p>
+
+        Args:
+            environment_id: <p>ID of the Continuum Environment.</p>
+            pentest_id: <p>Identifier of the pentest to execute.</p>
+            job_type: <p>Type of job execution. Defaults to FULL if not specified.</p>
+            selected_finding_ids: <p>List of finding IDs to revalidate. Required when jobType is REVALIDATION.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.start_pentest_job_input.StartPentestJobInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.start_pentest_job_output.StartPentestJobOutput"
+        ]:
+            import capo_continuum._operations.continuum.start_pentest_job
+
+            output, http_response = (
+                capo_continuum._operations.continuum.start_pentest_job.start_pentest_job(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("StartPentestJob")
+        )
+        input_: capo_continuum.types.start_pentest_job_input.StartPentestJobInput = {
+            "environment_id": environment_id,
+            "pentest_id": pentest_id,
+        }
+        if job_type is not None:
+            input_["job_type"] = job_type
+        if selected_finding_ids is not None:
+            input_["selected_finding_ids"] = selected_finding_ids
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def start_pentest_threat_model_run(
+        self,
+        environment_id: str,
+        pentest_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.start_pentest_threat_model_run_output.StartPentestThreatModelRunOutput":
+        """<p>Starts a threat model run for a pentest.</p>
+
+        Args:
+            environment_id: <p>ID of the Continuum Environment.</p>
+            pentest_id: <p>Identifier of the pentest to generate a threat model run for.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.start_pentest_threat_model_run_input.StartPentestThreatModelRunInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.start_pentest_threat_model_run_output.StartPentestThreatModelRunOutput"
+        ]:
+            import capo_continuum._operations.continuum.start_pentest_threat_model_run
+
+            output, http_response = (
+                capo_continuum._operations.continuum.start_pentest_threat_model_run.start_pentest_threat_model_run(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("StartPentestThreatModelRun")
+        )
+        input_: capo_continuum.types.start_pentest_threat_model_run_input.StartPentestThreatModelRunInput = {
+            "environment_id": environment_id,
+            "pentest_id": pentest_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def stop_pentest_job(
+        self,
+        environment_id: str,
+        pentest_job_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.stop_pentest_job_output.StopPentestJobOutput":
+        """<p>Stops the execution of a running penetration test.</p>
+
+        Args:
+            environment_id: <p>ID of the Continuum Environment.</p>
+            pentest_job_id: <p>Identifier of the pentest job to stop.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.stop_pentest_job_input.StopPentestJobInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.stop_pentest_job_output.StopPentestJobOutput"
+        ]:
+            import capo_continuum._operations.continuum.stop_pentest_job
+
+            output, http_response = (
+                capo_continuum._operations.continuum.stop_pentest_job.stop_pentest_job(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("StopPentestJob")
+        )
+        input_: capo_continuum.types.stop_pentest_job_input.StopPentestJobInput = {
+            "environment_id": environment_id,
+            "pentest_job_id": pentest_job_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def stop_pentest_threat_model_run(
+        self,
+        environment_id: str,
+        pentest_threat_model_run_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.stop_pentest_threat_model_run_output.StopPentestThreatModelRunOutput":
+        """<p>Stops a running pentest threat model run.</p>
+
+        Args:
+            environment_id: <p>ID of the Continuum Environment.</p>
+            pentest_threat_model_run_id: <p>Unique identifier of the pentest threat model run to stop.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.stop_pentest_threat_model_run_input.StopPentestThreatModelRunInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.stop_pentest_threat_model_run_output.StopPentestThreatModelRunOutput"
+        ]:
+            import capo_continuum._operations.continuum.stop_pentest_threat_model_run
+
+            output, http_response = (
+                capo_continuum._operations.continuum.stop_pentest_threat_model_run.stop_pentest_threat_model_run(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("StopPentestThreatModelRun")
+        )
+        input_: capo_continuum.types.stop_pentest_threat_model_run_input.StopPentestThreatModelRunInput = {
+            "environment_id": environment_id,
+            "pentest_threat_model_run_id": pentest_threat_model_run_id,
+        }
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1510,6 +3601,313 @@ class ContinuumClient:
         input_: capo_continuum.types.untag_resource_input.UntagResourceInput = {
             "resource_arn": resource_arn,
             "tag_keys": tag_keys,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_pentest(
+        self,
+        pentest_id: str,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        title: Optional[str] = None,
+        assets: Optional["capo_continuum.types.pentest_assets.PentestAssets"] = None,
+        exclude_risk_types: Optional[
+            "capo_continuum.types.pentest_risk_type_list.PentestRiskTypeList"
+        ] = None,
+        service_role: Optional[
+            "capo_continuum.types.pentest_service_role.PentestServiceRole"
+        ] = None,
+        log_config: Optional[
+            "capo_continuum.types.pentest_cloud_watch_log.PentestCloudWatchLog"
+        ] = None,
+        network_traffic_config: Optional[
+            "capo_continuum.types.pentest_network_traffic_config.PentestNetworkTrafficConfig"
+        ] = None,
+        code_remediation_strategy: Optional[
+            "capo_continuum.types.pentest_code_remediation_strategy.PentestCodeRemediationStrategy"
+        ] = None,
+        threat_modeling_strategy: Optional[
+            "capo_continuum.types.pentest_threat_modeling_strategy.PentestThreatModelingStrategy"
+        ] = None,
+        clean_up_strategy: Optional[
+            "capo_continuum.types.pentest_clean_up_strategy.PentestCleanUpStrategy"
+        ] = None,
+        disable_managed_skills: Optional[
+            "capo_continuum.types.pentest_skill_type_list.PentestSkillTypeList"
+        ] = None,
+        vpc_config: Optional[
+            "capo_continuum.types.pentest_vpc_config.PentestVpcConfig"
+        ] = None,
+        max_task_hours: Optional[float] = None,
+    ) -> "capo_continuum.types.update_pentest_output.UpdatePentestOutput":
+        """<p>Updates an existing penetration test with new configuration or settings.</p>
+
+        Args:
+            pentest_id: <p>Identifier of the pentest to update.</p>
+            title: <p>New title for the pentest.</p>
+            assets: <p>Updated assets to be tested.</p>
+            exclude_risk_types: <p>A list of risk types excluded from the pentest execution.</p>
+            service_role: <p>Updated service role ARN for accessing customer resources.</p>
+            log_config: <p>CloudWatch log group and stream prefix where pentest execution logs are stored.</p>
+            environment_id: <p>ID of the Continuum Environment.</p>
+            network_traffic_config: <p>Configuration for network traffic filtering.</p>
+            code_remediation_strategy: <p>Strategy for code remediation on findings.</p>
+            threat_modeling_strategy: <p>Strategy for threat modeling when the pentest runs.</p>
+            clean_up_strategy: <p>Strategy for cleaning up resources after pentest job completion.</p>
+            disable_managed_skills: <p>List of managed skills to disable for this pentest.</p>
+            vpc_config: <p>VPC configuration that the security testing environment accesses.</p>
+            max_task_hours: <p>Max billable agent-hours for jobs created from this pentest.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.update_pentest_input.UpdatePentestInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.update_pentest_output.UpdatePentestOutput"
+        ]:
+            import capo_continuum._operations.continuum.update_pentest
+
+            output, http_response = (
+                capo_continuum._operations.continuum.update_pentest.update_pentest(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_continuum.types.update_pentest_input.UpdatePentestInput",
+        ) -> dict[str, Any]:
+            import capo_continuum.types.update_pentest_input
+
+            return capo_continuum.types.update_pentest_input.redact_sensitive(input_)
+
+        def _redact_output(
+            output: "capo_continuum.types.update_pentest_output.UpdatePentestOutput",
+        ) -> dict[str, Any]:
+            import capo_continuum.types.update_pentest_output
+
+            return capo_continuum.types.update_pentest_output.redact_sensitive(output)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "UpdatePentest",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_continuum.types.update_pentest_input.UpdatePentestInput = {
+            "pentest_id": pentest_id,
+            "environment_id": environment_id,
+        }
+        if title is not None:
+            input_["title"] = title
+        if assets is not None:
+            input_["assets"] = assets
+        if exclude_risk_types is not None:
+            input_["exclude_risk_types"] = exclude_risk_types
+        if service_role is not None:
+            input_["service_role"] = service_role
+        if log_config is not None:
+            input_["log_config"] = log_config
+        if network_traffic_config is not None:
+            input_["network_traffic_config"] = network_traffic_config
+        if code_remediation_strategy is not None:
+            input_["code_remediation_strategy"] = code_remediation_strategy
+        if threat_modeling_strategy is not None:
+            input_["threat_modeling_strategy"] = threat_modeling_strategy
+        if clean_up_strategy is not None:
+            input_["clean_up_strategy"] = clean_up_strategy
+        if disable_managed_skills is not None:
+            input_["disable_managed_skills"] = disable_managed_skills
+        if vpc_config is not None:
+            input_["vpc_config"] = vpc_config
+        if max_task_hours is not None:
+            input_["max_task_hours"] = max_task_hours
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_pentest_finding(
+        self,
+        finding_id: str,
+        environment_id: str,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        risk_level: Optional[
+            "capo_continuum.types.pentest_risk_level.PentestRiskLevel"
+        ] = None,
+        status: Optional[
+            "capo_continuum.types.pentest_finding_status.PentestFindingStatus"
+        ] = None,
+        customer_note: Optional[
+            "capo_continuum.types.sensitive_customer_note.SensitiveCustomerNote"
+        ] = None,
+        name: Optional[str] = None,
+        description: Optional[
+            "capo_continuum.types.sensitive_vulnerability_description.SensitiveVulnerabilityDescription"
+        ] = None,
+        risk_type: Optional[str] = None,
+        risk_score: Optional[str] = None,
+        attack_script: Optional[
+            "capo_continuum.types.sensitive_exploit_code.SensitiveExploitCode"
+        ] = None,
+        reasoning: Optional[
+            "capo_continuum.types.sensitive_finding_reasoning.SensitiveFindingReasoning"
+        ] = None,
+    ) -> (
+        "capo_continuum.types.update_pentest_finding_output.UpdatePentestFindingOutput"
+    ):
+        """<p>Updates an existing security finding with new details or status.</p>
+
+        Args:
+            finding_id: <p>Identifier of the finding to update.</p>
+            environment_id: <p>ID of the Continuum Environment.</p>
+            risk_level: <p>Updated severity level of the identified risk.</p>
+            status: <p>Updated status of the finding.</p>
+            customer_note: <p>Optional customer note for the finding.</p>
+            name: <p>Updated name or title of the finding.</p>
+            description: <p>Updated description of the security vulnerability.</p>
+            risk_type: <p>Updated type of security risk identified.</p>
+            risk_score: <p>Updated risk score associated with the finding.</p>
+            attack_script: <p>Updated proof-of-concept code demonstrating the vulnerability.</p>
+            reasoning: <p>Updated justification or evidence for the assigned risk score.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.update_pentest_finding_input.UpdatePentestFindingInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.update_pentest_finding_output.UpdatePentestFindingOutput"
+        ]:
+            import capo_continuum._operations.continuum.update_pentest_finding
+
+            output, http_response = (
+                capo_continuum._operations.continuum.update_pentest_finding.update_pentest_finding(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_continuum.types.update_pentest_finding_input.UpdatePentestFindingInput",
+        ) -> dict[str, Any]:
+            import capo_continuum.types.update_pentest_finding_input
+
+            return capo_continuum.types.update_pentest_finding_input.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("UpdatePentestFinding", redact_input=_redact_input),
+        )
+        input_: capo_continuum.types.update_pentest_finding_input.UpdatePentestFindingInput = {
+            "finding_id": finding_id,
+            "environment_id": environment_id,
+        }
+        if risk_level is not None:
+            input_["risk_level"] = risk_level
+        if status is not None:
+            input_["status"] = status
+        if customer_note is not None:
+            input_["customer_note"] = customer_note
+        if name is not None:
+            input_["name"] = name
+        if description is not None:
+            input_["description"] = description
+        if risk_type is not None:
+            input_["risk_type"] = risk_type
+        if risk_score is not None:
+            input_["risk_score"] = risk_score
+        if attack_script is not None:
+            input_["attack_script"] = attack_script
+        if reasoning is not None:
+            input_["reasoning"] = reasoning
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_pentest_integrated_resources(
+        self,
+        environment_id: str,
+        integration_id: "capo_continuum.types.pentest_integration_id.PentestIntegrationId",
+        items: "capo_continuum.types.pentest_integrated_resource_input_item_list.PentestIntegratedResourceInputItemList",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.update_pentest_integrated_resources_output.UpdatePentestIntegratedResourcesOutput":
+        """<p>Updates the integrated resources for an Environment.</p>
+
+        Args:
+            environment_id: <p>ID of the Continuum Environment.</p>
+            integration_id: <p>ID of the integration.</p>
+            items: <p>List of integrated resources.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.update_pentest_integrated_resources_input.UpdatePentestIntegratedResourcesInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.update_pentest_integrated_resources_output.UpdatePentestIntegratedResourcesOutput"
+        ]:
+            import capo_continuum._operations.continuum.update_pentest_integrated_resources
+
+            output, http_response = (
+                capo_continuum._operations.continuum.update_pentest_integrated_resources.update_pentest_integrated_resources(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdatePentestIntegratedResources")
+        )
+        input_: capo_continuum.types.update_pentest_integrated_resources_input.UpdatePentestIntegratedResourcesInput = {
+            "environment_id": environment_id,
+            "integration_id": integration_id,
+            "items": items,
         }
 
         response = execute_pipeline(
@@ -1626,6 +4024,109 @@ class ContinuumClient:
         response.response.close()
         return response.output
 
+    def update_target_domain(
+        self,
+        target_domain_id: "capo_continuum.types.target_domain_id.TargetDomainId",
+        verification_method: "capo_continuum.types.domain_verification_method.DomainVerificationMethod",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.update_target_domain_output.UpdateTargetDomainOutput":
+        """<p>Updates a target domain record.</p>
+
+        Args:
+            target_domain_id: <p>Unique identifier of the created target domain.</p>
+            verification_method: <p>Verification method for the target domain.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.update_target_domain_input.UpdateTargetDomainInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.update_target_domain_output.UpdateTargetDomainOutput"
+        ]:
+            import capo_continuum._operations.continuum.update_target_domain
+
+            output, http_response = (
+                capo_continuum._operations.continuum.update_target_domain.update_target_domain(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateTargetDomain")
+        )
+        input_: capo_continuum.types.update_target_domain_input.UpdateTargetDomainInput = {
+            "target_domain_id": target_domain_id,
+            "verification_method": verification_method,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def verify_target_domain(
+        self,
+        target_domain_id: "capo_continuum.types.target_domain_id.TargetDomainId",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.verify_target_domain_output.VerifyTargetDomainOutput":
+        """<p>Verify ownership for a registered target domain.</p>
+
+        Args:
+            target_domain_id: <p>Unique identifier of the target domain.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.verify_target_domain_input.VerifyTargetDomainInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.verify_target_domain_output.VerifyTargetDomainOutput"
+        ]:
+            import capo_continuum._operations.continuum.verify_target_domain
+
+            output, http_response = (
+                capo_continuum._operations.continuum.verify_target_domain.verify_target_domain(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("VerifyTargetDomain")
+        )
+        input_: capo_continuum.types.verify_target_domain_input.VerifyTargetDomainInput = {
+            "target_domain_id": target_domain_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def create_collector(
         self,
         *,
@@ -1637,13 +4138,15 @@ class ContinuumClient:
         client_token: Optional[
             "capo_continuum.types.collector_client_token.CollectorClientToken"
         ] = None,
+        tags: Optional["capo_continuum.types.tag_map.TagMap"] = None,
     ) -> "capo_continuum.types.create_collector_output.CreateCollectorOutput":
-        """Creates the Collector for the caller's account. Provisions an AWS Config service-linked recorder using the caller's federated access session and begins recording infrastructure changes.
+        """<p>Creates the Collector for the caller's account. Provisions an AWS Config service-linked recorder using the caller's federated access session and begins recording infrastructure changes.</p>
 
         Args:
-            type: Source to collect. Defaults to AWS_COLLECTOR when omitted.
-            kubernetes_cluster_role: IAM role configuration used to collect Kubernetes cluster metadata. The authenticated caller must be allowed to pass its exact roleArn to Continuum.
-            client_token: Caller-provided token that makes retried create requests return the original Collector rather than creating a duplicate.
+            type: <p>The type.</p>
+            kubernetes_cluster_role: <p>The kubernetes Cluster Role.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            tags: Tags to add to the Collector when it is created.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1688,6 +4191,8 @@ class ContinuumClient:
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
+        if tags is not None:
+            input_["tags"] = tags
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1703,10 +4208,10 @@ class ContinuumClient:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_collector_output.GetCollectorOutput":
-        """Retrieves the current state of the Collector for the caller's account.
+        """<p>Retrieves the current state of the Collector for the caller's account.</p>
 
         Args:
-            collector_id: The unique identifier of the Collector to retrieve.
+            collector_id: <p>The identifier of the collector.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1756,12 +4261,12 @@ class ContinuumClient:
             "capo_continuum.types.kubernetes_cluster_role_update.KubernetesClusterRoleUpdate"
         ] = None,
     ) -> "capo_continuum.types.update_collector_output.UpdateCollectorOutput":
-        """Updates the customer-controlled mutable properties of a Collector. Only the name and Kubernetes cluster IAM role can be changed.
+        """<p>Updates the customer-controlled mutable properties of a Collector. Only the name and Kubernetes cluster IAM role can be changed.</p>
 
         Args:
-            collector_id: The unique identifier of the Collector to update.
-            name: The new customer-visible name.
-            kubernetes_cluster_role: Atomic update to the IAM role configuration used to collect Kubernetes cluster metadata. The set variant requires a complete configuration; the authenticated caller must be allowed to pass its exact roleArn to Continuum. The remove variant clears both the role and external ID.
+            collector_id: <p>The identifier of the collector.</p>
+            name: <p>The name of the resource.</p>
+            kubernetes_cluster_role: <p>The kubernetes Cluster Role.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1820,10 +4325,10 @@ class ContinuumClient:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> None:
-        """Deletes the Collector for the caller's account. The Collector first enters PENDING_DELETION, then the service removes its schedule, AWS Config service-linked recorder, versioned S3 bucket, KMS key, and persisted record.
+        """<p>Deletes the Collector for the caller's account. The Collector first enters PENDING_DELETION, then the service removes its schedule, AWS Config service-linked recorder, versioned S3 bucket, KMS key, and persisted record.</p>
 
         Args:
-            collector_id: The unique identifier of the Collector to delete.
+            collector_id: <p>The identifier of the collector.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1865,7 +4370,7 @@ class ContinuumClient:
     def list_collectors(
         self, *, config_overrides: Optional[ContinuumClientConfig] = None
     ) -> "capo_continuum.types.list_collectors_output.ListCollectorsOutput":
-        """Lists the Collectors owned by the authenticated caller's account, including a Collector whose deletion is in progress. A Collector that is still being created is omitted. The account-scoped Collector quota currently permits at most one result, so no result ordering applies.
+        """<p>Lists the Collectors owned by the authenticated caller's account, including a Collector whose deletion is in progress. A Collector that is still being created is omitted. The account-scoped Collector quota currently permits at most one result, so no result ordering applies.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1912,12 +4417,12 @@ class ContinuumClient:
             "capo_continuum.types.environment_arn.EnvironmentArn"
         ] = None,
     ) -> "capo_continuum.types.get_collector_data_access_authorization_output.GetCollectorDataAccessAuthorizationOutput":
-        """Authorizes an Environment's access to a Collector's data. Continuum calls this operation with the Environment's Collector data-access role before it reads the Collector's inventory, so grant continuum:GetCollectorDataAccessAuthorization to that role and, for a Collector in another account, in the Collector's resource policy. The operation evaluates the action against the exact Collector ARN and the Collector's current resource policy using IAM and the caller's authenticated request context, with environmentArn as the continuum:EnvironmentArn condition key. A successful request returns HTTP 200 with no response members. If access is not granted, the operation returns AccessDeniedException without disclosing Collector existence, ownership, or the policy layer that denied access. The service does not reinterpret the policy using only an account ID.
+        """<p>Authorizes an Environment's access to a Collector's data. Continuum calls this operation with the Environment's Collector data-access role before it reads the Collector's inventory, so grant continuum:GetCollectorDataAccessAuthorization to that role and, for a Collector in another account, in the Collector's resource policy. The operation evaluates the action against the exact Collector ARN and the Collector's current resource policy using IAM and the caller's authenticated request context, with environmentArn as the continuum:EnvironmentArn condition key. A successful request returns HTTP 200 with no response members. If access is not granted, the operation returns AccessDeniedException without disclosing Collector existence, ownership, or the policy layer that denied access. The service does not reinterpret the policy using only an account ID.</p>
 
         Args:
-            account_id: The AWS account that owns the Collector.
-            collector_id: The unique identifier of the Collector.
-            environment_arn: The full ARN of the Environment requesting the Collector's data. The Environment must be in the caller's account. Continuum supplies this value as the continuum:EnvironmentArn condition key.
+            account_id: <p>The identifier of the account.</p>
+            collector_id: <p>The identifier of the collector.</p>
+            environment_arn: <p>The Amazon Resource Name (ARN) of the environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1967,10 +4472,10 @@ class ContinuumClient:
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
     ) -> "capo_continuum.types.list_associated_environments_output.ListAssociatedEnvironmentsOutput":
-        """Lists the Environments currently associated with one Collector in lexicographically ascending environmentArn order. The ARN identifies each Environment across accounts within the Collector's Region.
+        """<p>Lists the Environments currently associated with one Collector in lexicographically ascending environmentArn order. The ARN identifies each Environment across accounts within the Collector's Region.</p>
 
         Args:
-            collector_id: The unique identifier of the Collector whose associations to list.
+            collector_id: <p>The identifier of the collector.</p>
             max_results: Maximum number of Environment associations to return.
             next_token: Pagination token returned by a prior request.
 
@@ -2048,12 +4553,14 @@ class ContinuumClient:
         configuration: Optional[
             "capo_continuum.types.create_environment_configuration.CreateEnvironmentConfiguration"
         ] = None,
+        tags: Optional["capo_continuum.types.tag_map.TagMap"] = None,
     ) -> "capo_continuum.types.create_environment_output.CreateEnvironmentOutput":
-        """Creates an environment and starts its validation and any requested provisioning. Storage provisioning and dependency checks may continue after the initial 201 response; use GetEnvironment to observe completion.
+        """<p>Creates an environment and starts its validation and any requested provisioning. Storage provisioning and dependency checks may continue after the initial 201 response; use GetEnvironment to observe completion.</p>
 
         Args:
-            name: The customer-visible name of the environment.
-            configuration: Type-specific configuration. Omission creates a code environment with the default operating policy and no sources.
+            name: <p>The name of the resource.</p>
+            configuration: <p>The configuration.</p>
+            tags: Tags to add to the environment when it is created.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2088,6 +4595,8 @@ class ContinuumClient:
         }
         if configuration is not None:
             input_["configuration"] = configuration
+        if tags is not None:
+            input_["tags"] = tags
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -2103,10 +4612,10 @@ class ContinuumClient:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_environment_output.GetEnvironmentOutput":
-        """Retrieves the current state and configuration of an environment.
+        """<p>Retrieves the current state and configuration of an environment.</p>
 
         Args:
-            environment_id: The unique identifier of the environment to retrieve.
+            environment_id: <p>The identifier of the environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2156,12 +4665,12 @@ class ContinuumClient:
             "capo_continuum.types.update_environment_configuration.UpdateEnvironmentConfiguration"
         ] = None,
     ) -> "capo_continuum.types.update_environment_output.UpdateEnvironmentOutput":
-        """Updates the customer-controlled mutable properties of an environment. Only the name, the environment's S3 integration source and repository selections, its scan frequency, its network policy, its patch creation policy, its focus mode, and its pentest configuration can be changed.
+        """<p>Updates the customer-controlled mutable properties of an environment. Only the name, the environment's S3 integration source and repository selections, its scan frequency, its network policy, and its patch creation policy can be changed.</p>
 
         Args:
-            environment_id: The unique identifier of the environment to update.
-            name: The new customer-visible name.
-            configuration: Type-specific configuration changes. Omission preserves the configuration.
+            environment_id: <p>The identifier of the environment.</p>
+            name: <p>The name of the resource.</p>
+            configuration: <p>The configuration.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2212,10 +4721,10 @@ class ContinuumClient:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> None:
-        """Deletes an environment and its associated resources.
+        """<p>Deletes an environment and its associated resources.</p>
 
         Args:
-            environment_id: The unique identifier of the environment to delete.
+            environment_id: <p>The identifier of the environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2261,7 +4770,7 @@ class ContinuumClient:
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
     ) -> "capo_continuum.types.list_environments_output.ListEnvironmentsOutput":
-        """Lists all environments in your account in descending environmentId order. This complete-inventory operation intentionally has no response filters; see the input documentation for the API standards justification.
+        """<p>Lists all environments in your account in descending environmentId order.</p>
 
         Args:
             max_results: The maximum number of results to return in a single call.
@@ -2339,13 +4848,13 @@ class ContinuumClient:
             "capo_continuum.types.association_client_token.AssociationClientToken"
         ] = None,
     ) -> "capo_continuum.types.associate_collector_output.AssociateCollectorOutput":
-        """Associates one Collector with this Environment and configures the customer role Continuum uses to authorize access to associated Collector data. The caller must have permission on the Environment and permission to pass the role. Continuum assumes the supplied role and calls GetCollectorDataAccessAuthorization on the requested Collector; only a successful authorization response permits the association. The caller does not need Collector data-access permission. The Environment retains its other Collector associations. Calling again with an existing association is safe and does not create a duplicate.
+        """<p>Associates one Collector with this Environment and configures the customer role Continuum uses to authorize access to associated Collector data. The caller must have permission on the Environment and permission to pass the role. Continuum assumes the supplied role and calls GetCollectorDataAccessAuthorization on the requested Collector; only a successful authorization response permits the association. The caller does not need Collector data-access permission. The Environment retains its other Collector associations. Calling again with an existing association is safe and does not create a duplicate.</p>
 
         Args:
-            environment_id: The unique identifier of the Environment making the association.
-            client_token: Caller-provided token that makes retried association requests idempotent. The first successful request binds the token to the complete Collector ARN, supplied role, and result for at least 24 hours. During that retry window, reusing it with a different request fails with ConflictException. A matching replay still requires the supplied role to have current Collector access. Once authorized, a matching replay returns the stored result without changing association state. Revocation can deny a replay; it does not remove the stored association or its original result.
-            collector_arn: The ARN of the Collector to associate with this Environment.
-            collector_data_access_role_arn: IAM role in the Environment account that Continuum assumes before authorizing access to associated Collector inventory. Every association, including a same-account association, requires this role. The supplied ARN replaces the Environment's previously stored role. The customer is responsible for granting the role access to every Collector that should contribute data.
+            environment_id: <p>The identifier of the environment.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            collector_arn: <p>The Amazon Resource Name (ARN) of the collector.</p>
+            collector_data_access_role_arn: <p>The Amazon Resource Name (ARN) of the collector Data Access Role.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2398,11 +4907,11 @@ class ContinuumClient:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> None:
-        """Removes one Collector association from this Environment, preserving its other associations. The stored Collector data-access role is cleared when no Collector associations remain. The Environment owner must have permission to disassociate. A current Collector access grant is not required, and the Collector does not need to remain active or present, so stale or revoked associations can be cleaned up.
+        """<p>Removes one Collector association from this Environment, preserving its other associations. The stored Collector data-access role is cleared when no Collector associations remain. The Environment owner must have permission to disassociate. A current Collector access grant is not required, and the Collector does not need to remain active or present, so stale or revoked associations can be cleaned up.</p>
 
         Args:
-            environment_id: The unique identifier of the Environment whose associations are updated.
-            collector_arn: The ARN of the Collector to disassociate from this Environment.
+            environment_id: <p>The identifier of the environment.</p>
+            collector_arn: <p>The Amazon Resource Name (ARN) of the collector.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2449,10 +4958,10 @@ class ContinuumClient:
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
     ) -> "capo_continuum.types.list_associated_collectors_output.ListAssociatedCollectorsOutput":
-        """Lists the Collectors currently associated with one Environment in ascending collectorId order. Each entry carries the Collector ARN, so a listed association can be passed straight to DisassociateCollector, including when the Collector belongs to another account. An association recorded before Continuum persisted the ARN is omitted from the response, because without the ARN it cannot be acted on.
+        """<p>Lists the Collectors currently associated with one Environment in ascending collectorId order. Each entry carries the Collector ARN, so a listed association can be passed straight to DisassociateCollector, including when the Collector belongs to another account. An association recorded before Continuum persisted the ARN is omitted from the response, because without the ARN it cannot be acted on.</p>
 
         Args:
-            environment_id: The unique identifier of the Environment whose associations to list.
+            environment_id: <p>The identifier of the environment.</p>
             max_results: Maximum number of associated Collectors to return.
             next_token: Pagination token returned by a prior request.
 
@@ -2532,12 +5041,12 @@ class ContinuumClient:
             "capo_continuum.types.finding_client_token.FindingClientToken"
         ] = None,
     ) -> "capo_continuum.types.create_code_finding_output.CreateCodeFindingOutput":
-        """Ingests a customer-supplied security finding into an environment. Continuum validates the document synchronously against the required overlay fields for the declared format; invalid documents are rejected with a ValidationException. The maximum accepted document size is 256 KB. The environment must have a source configured, and the finding must identify a code location so Continuum can tie it to a repository in the environment's build. Continuum assigns a findingId and stores the verbatim document. When no successful build yet contains the finding's repository, the finding stays SUBMITTED until the next successful build; if that build does not contain it either, the finding is DISCARDED with discardReason SOURCE_REPO_NOT_FOUND.
+        """<p>Ingests a customer-supplied security finding into an environment. Continuum validates the document synchronously against the required overlay fields for the declared format; invalid documents are rejected with a ValidationException. The maximum accepted document size is 256 KB. The environment must have a source configured, and the finding must identify a code location so Continuum can tie it to a repository in the environment's build. Continuum assigns a findingId and stores the verbatim document. When no successful build yet contains the finding's repository, the finding stays SUBMITTED until the next successful build; if that build does not contain it either, the finding is DISCARDED with discardReason SOURCE_REPO_NOT_FOUND.</p>
 
         Args:
-            environment_id: The environment to ingest the finding into.
-            ocsf_document: The OCSF finding document to ingest, verbatim. Must declare a class_uid Continuum supports (2002 Vulnerability Finding, or 2007 Application Security Posture Finding) and validate against the vendored OCSF JSON Schema for that class, including the Continuum overlay requirements that finding_info.uid be present and that vulnerabilities[0].affected_code[0].file identify the code location. With several repositories in the environment, the file path must begin with the repository name. Maximum size 256 KB. Stored verbatim and normalized into the typed Finding members returned by GetCodeFinding. GetCodeFinding does not return the document itself.
-            client_token: Caller-provided idempotency token. A retry with the same token and an identical finding document replays the original result; the same token with different content is rejected.
+            environment_id: <p>The identifier of the environment.</p>
+            ocsf_document: <p>The ocsf Document.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2589,11 +5098,11 @@ class ContinuumClient:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_code_finding_output.GetCodeFindingOutput":
-        """Retrieves the current state and details of a finding.
+        """<p>Retrieves the current state and details of a finding.</p>
 
         Args:
-            environment_id: The environment that owns the finding.
-            finding_id: The unique identifier of the finding to retrieve.
+            environment_id: <p>The identifier of the environment.</p>
+            finding_id: <p>The identifier of the finding.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2642,10 +5151,10 @@ class ContinuumClient:
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
     ) -> "capo_continuum.types.list_code_findings_output.ListCodeFindingsOutput":
-        """Lists the findings in an environment in descending findingId order.
+        """<p>Lists the findings in an environment in descending findingId order.</p>
 
         Args:
-            environment_id: The environment whose findings to list.
+            environment_id: <p>The identifier of the environment.</p>
             max_results: The maximum number of results to return in a single call.
             next_token: A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
 
@@ -2722,11 +5231,11 @@ class ContinuumClient:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_code_issue_output.GetCodeIssueOutput":
-        """Retrieves the current state and details of an issue.
+        """<p>Retrieves the current state and details of an issue.</p>
 
         Args:
-            environment_id: The environment that owns the issue.
-            issue_id: The unique identifier of the issue to retrieve.
+            environment_id: <p>The identifier of the environment.</p>
+            issue_id: <p>The identifier of the issue.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2775,10 +5284,10 @@ class ContinuumClient:
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
     ) -> "capo_continuum.types.list_code_issues_output.ListCodeIssuesOutput":
-        """Lists the issues in an environment in descending issueId order.
+        """<p>Lists the issues in an environment in descending issueId order.</p>
 
         Args:
-            environment_id: The environment whose issues to list.
+            environment_id: <p>The identifier of the environment.</p>
             max_results: The maximum number of results to return in a single call.
             next_token: A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
 
@@ -2858,12 +5367,12 @@ class ContinuumClient:
     ) -> (
         "capo_continuum.types.get_code_issue_artifact_output.GetCodeIssueArtifactOutput"
     ):
-        """Retrieves one immutable artifact attached to an issue, including its content.
+        """<p>Retrieves one immutable artifact attached to an issue, including its content.</p>
 
         Args:
-            environment_id: The environment that owns the issue.
-            issue_id: The issue the artifact is attached to.
-            artifact_id: The unique identifier of the artifact to retrieve.
+            environment_id: <p>The identifier of the environment.</p>
+            issue_id: <p>The identifier of the issue.</p>
+            artifact_id: <p>The identifier of the artifact.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2917,12 +5426,12 @@ class ContinuumClient:
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
     ) -> "capo_continuum.types.list_code_issue_artifacts_output.ListCodeIssueArtifactsOutput":
-        """Lists the artifacts attached to an issue in descending artifactId order. Content is returned by GetCodeIssueArtifact.
+        """<p>Lists the artifacts attached to an issue in descending artifactId order. Content is returned by GetCodeIssueArtifact.</p>
 
         Args:
-            environment_id: The environment that owns the issue.
-            issue_id: The issue whose artifacts to list.
-            artifact_type: Optional filter for a semantic artifact category. Omit to list all artifacts attached to the issue.
+            environment_id: <p>The identifier of the environment.</p>
+            issue_id: <p>The identifier of the issue.</p>
+            artifact_type: <p>The artifact Type.</p>
             max_results: The maximum number of results to return in a single call.
             next_token: A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
 
@@ -3010,11 +5519,11 @@ class ContinuumClient:
             "capo_continuum.types.scan_client_token.ScanClientToken"
         ] = None,
     ) -> "capo_continuum.types.create_code_scan_output.CreateCodeScanOutput":
-        """Creates an explicit scan request for one environment. CP creates durable work before any queue delivery occurs. Retrying a request that succeeded, with the same clientToken on the same environment, returns the original scan instead of starting another one. Token handling is not yet atomic: requests with the same token that run at the same time, or a retry after a request that failed partway through, can leave an additional scan, which may end in the FAILED state with a message that it was superseded. Deleting the environment makes its tokens unusable; a later request with one of them returns ResourceNotFoundException. Each environment can have a limited number of scans in progress at the same time. Once that limit is enforced, a request that would exceed it returns ServiceQuotaExceededException; wait for a scan to finish (ListCodeScans shows each scan's status), then retry.
+        """<p>Creates an explicit scan request for one environment. CP creates durable work before any queue delivery occurs.</p> <p>Retrying a request that succeeded, with the same clientToken on the same environment, returns the original scan instead of starting another one. Token handling is not yet atomic: requests with the same token that run at the same time, or a retry after a request that failed partway through, can leave an additional scan, which may end in the FAILED state with a message that it was superseded. Deleting the environment makes its tokens unusable; a later request with one of them returns ResourceNotFoundException.</p> <p>Each environment can have a limited number of scans in progress at the same time. Once that limit is enforced, a request that would exceed it returns ServiceQuotaExceededException; wait for a scan to finish (ListCodeScans shows each scan's status), then retry.</p>
 
         Args:
-            environment_id: Environment to scan.
-            client_token: An optional token identifying one scan request for this environment. SDKs generate a token when omitted. If a request reaches the service without a token, the service generates one for that request, so each request without a token starts a new scan. To retry a request after a lost response, supply the same token on the same environment; once a request with that token has succeeded, a retry returns the original scan. Concurrent requests with the same token, or a retry after a request that failed partway through, can leave an additional scan, which may end FAILED as superseded. A token is bound to its scan for as long as the service retains the scan's build record, with no shorter expiry. Deleting the environment makes the binding inaccessible: a later request with the token returns ResourceNotFoundException.
+            environment_id: <p>The identifier of the environment.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3066,11 +5575,11 @@ class ContinuumClient:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_code_scan_output.GetCodeScanOutput":
-        """Retrieves one customer-visible environment scan.
+        """<p>Retrieves one customer-visible environment scan.</p>
 
         Args:
-            environment_id: Environment that owns the scan.
-            scan_run_id: Scan to retrieve.
+            environment_id: <p>The identifier of the environment.</p>
+            scan_run_id: <p>The identifier of the scan Run.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3124,8 +5633,8 @@ class ContinuumClient:
         """Waits until the scan reaches SUCCEEDED, at which point the scan has finished and its findings are available from ListCodeFindings (filter on scanRunId). Triage of those findings and creation of issues continue asynchronously after the scan succeeds. Fails if the scan reaches FAILED. Scans run a build followed by analysis and can take from minutes to several hours. SDKs that use exponential backoff wait at least 60 seconds between polls and back off to at most 8 hours between polls, until the caller's maximum wait time elapses. SDKs and the AWS CLI that use a fixed delay poll every 60 seconds for up to 480 attempts (8 hours).
 
         Args:
-            environment_id: Environment that owns the scan.
-            scan_run_id: Scan to retrieve.
+            environment_id: <p>The identifier of the environment.</p>
+            scan_run_id: <p>The identifier of the scan Run.</p>
             max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay: Minimum seconds between operation attempts (spec default 2).
             max_delay: Maximum seconds between operation attempts (spec default 120).
@@ -3175,10 +5684,10 @@ class ContinuumClient:
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
     ) -> "capo_continuum.types.list_code_scans_output.ListCodeScansOutput":
-        """Lists customer-visible scans for one environment in descending scanRunId order.
+        """<p>Lists customer-visible scans for one environment in descending scanRunId order.</p>
 
         Args:
-            environment_id: Environment whose scans to list.
+            environment_id: <p>The identifier of the environment.</p>
             max_results: Maximum number of scans to return.
             next_token: Pagination token returned by a prior request.
 
@@ -3260,14 +5769,14 @@ class ContinuumClient:
         kms_key_id: Optional["capo_continuum.types.kms_key_id.KmsKeyId"] = None,
         tags: Optional["capo_continuum.types.tag_map.TagMap"] = None,
     ) -> "capo_continuum.types.create_integration_output.CreateIntegrationOutput":
-        """Creates a Continuum Integration. The ContinuumControlPlane adapter Lambda forwards the API Gateway event (customer identity + FAS) to HoFES, which executes this operation.
+        """<p>Creates a new integration with an external source provider. Repeating an identical request with the same clientToken returns the original integrationId, integrationArn, and createdAt. Token records are retained for eight hours after success or terminal failure, including after the integration is deleted; replaying a deleted integration's token does not recreate it. An identical request with a retained terminal failure returns the recorded error.</p> <p>Reusing a token with different parameters returns ValidationException. A fresh token starts a new create attempt; if the name is already owned by another integration, ConflictException includes that integration's identifier. An attempt still in progress may return ThrottlingException with retryAfterSeconds set to 1; retry with the same token and identical parameters.</p> <p>GitHub authorization codes are single use. Retry an unresolved attempt with its original token and unchanged parameters first. If the service reports a terminal failure, an expired attempt, or a successful token exchange whose integration could not be saved, restart GitHub authorization with a fresh token and authorization code. The service does not checkpoint provider results for recovery by another request.</p>
 
         Args:
-            client_token: Optional idempotency token identifying one create attempt within the caller's account, Region, and operation. The service treats requests with the same token and identical input as replays of the first attempt.
-            name: Caller-provided name for the new integration. Unique per account.
-            provider_configuration: Provider-specific configuration. Exactly one union member is set.
-            kms_key_id: Optional customer managed KMS key ID. If present, Continuum provisions a Miyu CMK domain on this key and binds the integration's secrets to it.
-            tags: Tags to add to the integration when it's created.
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name: <p>The name of the resource.</p>
+            provider_configuration: <p>Provider-specific configuration. Exactly one union member is set.</p>
+            kms_key_id: <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
+            tags: <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3332,10 +5841,10 @@ class ContinuumClient:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_integration_output.GetIntegrationOutput":
-        """Reads a Continuum integration owned by the forwarded customer account.
+        """<p>Retrieves information about an integration.</p>
 
         Args:
-            integration_id: <p>The unique identifier of the integration to retrieve.</p>
+            integration_id: <p>The identifier of the integration.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3382,11 +5891,11 @@ class ContinuumClient:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.update_integration_output.UpdateIntegrationOutput":
-        """Updates a Continuum integration. Only S3 integrations can be updated today; GitHub integrations cannot be modified. The integration's name, provider type, and bucket remain fixed.
+        """<p>Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can be updated; GitHub integrations cannot be modified. The integration's name, provider type, and bucket remain fixed.</p> <p>The caller must have iam:PassRole permission for the supplied role, including when only the external ID changes. Continuum verifies that the role can be assumed with the requested external ID and can access the existing bucket before saving both credentials atomically. Omitting externalId preserves its current value. Repeating both current credentials leaves updatedAt unchanged, but still requires authorization and access validation.</p>
 
         Args:
-            integration_id: <p>The unique identifier of the S3 integration to update.</p>
-            provider_configuration: Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.
+            integration_id: <p>The identifier of the integration.</p>
+            provider_configuration: <p>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3444,10 +5953,10 @@ class ContinuumClient:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> None:
-        """Deletes a Continuum integration owned by the forwarded customer account.
+        """<p>Deletes an integration and releases its name and account quota. Its retained CreateIntegration token receipt can still replay the original result without recreating the integration. Shared provider registrations are retained: deleting one integration does not remove provider access used by another integration. A fresh GitHub CreateIntegration attempt requires a fresh OAuth authorization code and a new clientToken.</p>
 
         Args:
-            integration_id: <p>The unique identifier of the integration to delete.</p>
+            integration_id: <p>The identifier of the integration.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3493,11 +6002,11 @@ class ContinuumClient:
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
     ) -> "capo_continuum.types.list_integrations_output.ListIntegrationsOutput":
-        """Lists Continuum integrations owned by the forwarded customer account.
+        """<p>Lists the integrations in your account in descending integrationId order.</p>
 
         Args:
-            max_results: Maximum number of integrations to return per page.
-            next_token: Pagination token returned by a previous call. Omit for the first request.
+            max_results: <p>The maximum number of results to return in a single call. Must be between 1 and 100.</p>
+            next_token: <p>A pagination token returned by a previous call, used to retrieve the next page of results.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>

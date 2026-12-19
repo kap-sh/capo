@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Exact parent origin permitted to embed the Buyer Approval widget."""
+"""<p>The exact origin of the web page that is permitted to embed the buyer approval widget.</p>"""
 BuyerApprovalParentOrigin: TypeAlias = str

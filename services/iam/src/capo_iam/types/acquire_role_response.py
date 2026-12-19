@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 class AcquireRoleResponse(TypedDict, closed=True):
     role: "capo_iam.types.role.Role"
-    """<p>A structure that contains details about the IAM role that was created.</p>"""
+    """<p>A structure that contains details about the IAM role that <code>AcquireRole</code> created or returned.</p>"""
 
 
 # --- awsQuery ser/de ---

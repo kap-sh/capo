@@ -39,7 +39,11 @@ class KeySummary(TypedDict, closed=True):
 def serialize_aws_json_1_0(value: KeySummary) -> dict:
     out: dict = {}
     out["KeyArn"] = value["key_arn"]
-    out["KeyState"] = value["key_state"]
+    import capo_payment_cryptography.types.key_state
+
+    out["KeyState"] = capo_payment_cryptography.types.key_state.serialize_aws_json_1_0(
+        value["key_state"]
+    )
     import capo_payment_cryptography.types.key_attributes
 
     out["KeyAttributes"] = (
@@ -51,7 +55,13 @@ def serialize_aws_json_1_0(value: KeySummary) -> dict:
     out["Exportable"] = value["exportable"]
     out["Enabled"] = value["enabled"]
     if "multi_region_key_type" in value:
-        out["MultiRegionKeyType"] = value["multi_region_key_type"]
+        import capo_payment_cryptography.types.multi_region_key_type
+
+        out["MultiRegionKeyType"] = (
+            capo_payment_cryptography.types.multi_region_key_type.serialize_aws_json_1_0(
+                value["multi_region_key_type"]
+            )
+        )
     if "primary_region" in value:
         out["PrimaryRegion"] = value["primary_region"]
     return out
@@ -64,9 +74,19 @@ def deserialize_aws_json_1_0(data: dict) -> KeySummary:
     else:
         out["key_arn"] = ""
     if data.get("KeyState") is not None:
-        out["key_state"] = data["KeyState"]
+        import capo_payment_cryptography.types.key_state
+
+        out["key_state"] = (
+            capo_payment_cryptography.types.key_state.deserialize_aws_json_1_0(
+                data["KeyState"]
+            )
+        )
     else:
-        out["key_state"] = ""
+        import typing
+
+        out["key_state"] = typing.cast(
+            "capo_payment_cryptography.types.key_state.KeyState", ""
+        )
     if data.get("KeyAttributes") is not None:
         import capo_payment_cryptography.types.key_attributes
 
@@ -90,7 +110,13 @@ def deserialize_aws_json_1_0(data: dict) -> KeySummary:
     else:
         out["enabled"] = False
     if data.get("MultiRegionKeyType") is not None:
-        out["multi_region_key_type"] = data["MultiRegionKeyType"]
+        import capo_payment_cryptography.types.multi_region_key_type
+
+        out["multi_region_key_type"] = (
+            capo_payment_cryptography.types.multi_region_key_type.deserialize_aws_json_1_0(
+                data["MultiRegionKeyType"]
+            )
+        )
     if data.get("PrimaryRegion") is not None:
         out["primary_region"] = data["PrimaryRegion"]
     return out

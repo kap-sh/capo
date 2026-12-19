@@ -13,17 +13,17 @@ if TYPE_CHECKING:
 
 class CreateBuyerApprovalUrlResponse(TypedDict, closed=True):
     payment_intent_id: "capo_bedrock_agentcore.types.payment_intent_id.PaymentIntentId"
-    """The ID of the payment intent the buyer approval URL is for."""
+    """<p>The ID of the payment intent that the buyer approval URL is for.</p>"""
     payment_intent_version: (
         "capo_bedrock_agentcore.types.payment_intent_version.PaymentIntentVersion"
     )
-    """The version of the payment intent that the buyer approves through this URL."""
+    """<p>The version of the payment intent that the buyer approves through this URL.</p>"""
     buyer_approval_url: (
         "capo_bedrock_agentcore.types.buyer_approval_url.BuyerApprovalUrl"
     )
-    """The URL that opens buyer approval for the payment intent."""
+    """<p>The URL that opens buyer approval for the payment intent.</p>"""
     expires_at: "capo_bedrock_agentcore.types.date_timestamp.DateTimestamp"
-    """Deadline for the first redemption of this URL."""
+    """<p>The time by which the URL must first be opened.</p>"""
 
 
 # --- restJson1 ser/de ---

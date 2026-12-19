@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class ListIntegrationsInput(TypedDict, closed=True):
     max_results: NotRequired["capo_continuum.types.max_results.MaxResults"]
-    """Maximum number of integrations to return per page."""
+    """<p>The maximum number of results to return in a single call. Must be between 1 and 100.</p>"""
     next_token: NotRequired["capo_continuum.types.next_token.NextToken"]
-    """Pagination token returned by a previous call. Omit for the first request."""
+    """<p>A pagination token returned by a previous call, used to retrieve the next page of results.</p>"""
 
 
 # --- restJson1 ser/de ---

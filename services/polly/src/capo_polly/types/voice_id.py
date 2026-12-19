@@ -119,6 +119,14 @@ VoiceId: TypeAlias = Literal[
     "Leo",
     "Nate",
     "Tina",
+    "Gergely",
+    "Kieran",
+    "Lubomir",
+    "Maitane",
+    "Nick",
+    "Sadie",
+    "Spencer",
+    "Tereixa",
 ]
 
 

@@ -18,23 +18,23 @@ if TYPE_CHECKING:
 
 class GetIntegrationOutput(TypedDict, closed=True):
     integration_id: "capo_continuum.types.integration_id.IntegrationId"
-    """<p>The unique identifier of the integration.</p>"""
+    """<p>The identifier of the integration.</p>"""
     integration_arn: "capo_continuum.types.integration_arn.IntegrationArn"
-    """<p>The ARN of the integration.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the integration.</p>"""
     name: "capo_continuum.types.integration_name.IntegrationName"
-    """<p>The name of the integration.</p>"""
+    """<p>The name of the resource.</p>"""
     integration_type: "capo_continuum.types.integration_type.IntegrationType"
     """<p>The immutable provider type for the integration.</p>"""
     provider_details: "capo_continuum.types.provider_details.ProviderDetails"
-    """<p>Provider-specific details for the integration.</p>"""
+    """<p>Provider-specific details for an integration. Only one member will be present.</p>"""
     created_at: "datetime.datetime"
-    """<p>The timestamp when the integration was created.</p>"""
+    """<p>The timestamp when the resource was created.</p>"""
     updated_at: "datetime.datetime"
-    """<p>The timestamp when the integration was last updated.</p>"""
+    """<p>The timestamp when the resource was last updated.</p>"""
     kms_key_id: NotRequired["capo_continuum.types.kms_key_id.KmsKeyId"]
-    """Customer managed KMS key ID, if the integration was created with one."""
+    """<p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>"""
     tags: NotRequired["capo_continuum.types.tag_map.TagMap"]
-    """The tags on the integration."""
+    """<p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>"""
 
 
 # --- restJson1 ser/de ---

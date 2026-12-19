@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""How to interpret the checkout amount for a payment intent. EXACT charges the exact totalAmount (default, immediate buyer-present purchase). UPTO treats totalAmount as a ceiling: off-session charges accumulate up to it, and the service rejects any charge that would take the total above it. Used by the save-and-reuse standing-instruction flow."""
+"""<p>Specifies how the service interprets the total amount of a payment intent.</p>"""
 AmountMode: TypeAlias = Literal[
     "EXACT",
     "UPTO",

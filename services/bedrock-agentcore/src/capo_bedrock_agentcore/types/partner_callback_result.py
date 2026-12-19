@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Callback result returned by the payment partner after user selection. Content varies by partner (e.g., Amazon Pay checkoutSessionId)."""
+"""<p>The result that the payment provider returns after the buyer completes the provider's checkout. The content depends on the payment provider, for example the Amazon Pay checkout session ID.</p>"""
 PartnerCallbackResult: TypeAlias = str

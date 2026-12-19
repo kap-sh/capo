@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     import capo_marketplace_catalog.types.machine_learning_product_summary
     import capo_marketplace_catalog.types.offer_set_summary
     import capo_marketplace_catalog.types.offer_summary
+    import capo_marketplace_catalog.types.principal_offer_summary
     import capo_marketplace_catalog.types.resale_authorization_summary
     import capo_marketplace_catalog.types.resource_id
     import capo_marketplace_catalog.types.saa_s_product_summary
@@ -62,6 +63,10 @@ class EntitySummary(TypedDict, closed=True):
         "capo_marketplace_catalog.types.offer_summary.OfferSummary"
     ]
     """<p>An object that contains summary information about the offer.</p>"""
+    principal_offer_summary: NotRequired[
+        "capo_marketplace_catalog.types.principal_offer_summary.PrincipalOfferSummary"
+    ]
+    """<p>An object that contains summary information about the principal offer.</p>"""
     resale_authorization_summary: NotRequired[
         "capo_marketplace_catalog.types.resale_authorization_summary.ResaleAuthorizationSummary"
     ]
@@ -136,6 +141,14 @@ def serialize_json(value: EntitySummary) -> dict:
         out["OfferSummary"] = (
             capo_marketplace_catalog.types.offer_summary.serialize_json(
                 value["offer_summary"]
+            )
+        )
+    if "principal_offer_summary" in value:
+        import capo_marketplace_catalog.types.principal_offer_summary
+
+        out["PrincipalOfferSummary"] = (
+            capo_marketplace_catalog.types.principal_offer_summary.serialize_json(
+                value["principal_offer_summary"]
             )
         )
     if "resale_authorization_summary" in value:
@@ -233,6 +246,14 @@ def deserialize_json(data: dict) -> EntitySummary:
         out["offer_summary"] = (
             capo_marketplace_catalog.types.offer_summary.deserialize_json(
                 data["OfferSummary"]
+            )
+        )
+    if data.get("PrincipalOfferSummary") is not None:
+        import capo_marketplace_catalog.types.principal_offer_summary
+
+        out["principal_offer_summary"] = (
+            capo_marketplace_catalog.types.principal_offer_summary.deserialize_json(
+                data["PrincipalOfferSummary"]
             )
         )
     if data.get("ResaleAuthorizationSummary") is not None:

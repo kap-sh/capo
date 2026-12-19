@@ -39,7 +39,13 @@ def serialize_aws_json_1_0(value: KeyBlockHeaders) -> dict:
             )
         )
     if "key_exportability" in value:
-        out["KeyExportability"] = value["key_exportability"]
+        import capo_payment_cryptography.types.key_exportability
+
+        out["KeyExportability"] = (
+            capo_payment_cryptography.types.key_exportability.serialize_aws_json_1_0(
+                value["key_exportability"]
+            )
+        )
     if "key_version" in value:
         out["KeyVersion"] = value["key_version"]
     if "optional_blocks" in value:
@@ -64,7 +70,13 @@ def deserialize_aws_json_1_0(data: dict) -> KeyBlockHeaders:
             )
         )
     if data.get("KeyExportability") is not None:
-        out["key_exportability"] = data["KeyExportability"]
+        import capo_payment_cryptography.types.key_exportability
+
+        out["key_exportability"] = (
+            capo_payment_cryptography.types.key_exportability.deserialize_aws_json_1_0(
+                data["KeyExportability"]
+            )
+        )
     if data.get("KeyVersion") is not None:
         out["key_version"] = data["KeyVersion"]
     if data.get("OptionalBlocks") is not None:

@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""The merchant (payee) website URL. Shown so the buyer can confirm the payee."""
+"""<p>The website URL of a merchant (payee).</p>"""
 MerchantWebsite: TypeAlias = str

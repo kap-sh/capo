@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.stop_condition_list
     import capo_resiliencehubv2.types.test_id
     import capo_resiliencehubv2.types.test_parameters
+    import capo_resiliencehubv2.types.test_template_version_id
 
 
 class UpdateTestRequest(TypedDict, closed=True):
@@ -30,6 +31,10 @@ class UpdateTestRequest(TypedDict, closed=True):
     """<p>The updated IAM execution role name.</p>"""
     parameters: NotRequired["capo_resiliencehubv2.types.test_parameters.TestParameters"]
     """<p>The updated parameter values for the test.</p>"""
+    test_template_version: NotRequired[
+        "capo_resiliencehubv2.types.test_template_version_id.TestTemplateVersionId"
+    ]
+    """<p>The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you created from a recommended test template.</p> <p>AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with the message <code>Version N can't be used for this test</code>, followed by the reason.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -61,6 +66,8 @@ def serialize_json(value: UpdateTestRequest) -> dict:
         out["parameters"] = capo_resiliencehubv2.types.test_parameters.serialize_json(
             value["parameters"]
         )
+    if "test_template_version" in value:
+        out["testTemplateVersion"] = value["test_template_version"]
     return out
 
 
@@ -98,4 +105,6 @@ def deserialize_json(data: dict) -> UpdateTestRequest:
         out["parameters"] = capo_resiliencehubv2.types.test_parameters.deserialize_json(
             data["parameters"]
         )
+    if data.get("testTemplateVersion") is not None:
+        out["test_template_version"] = data["testTemplateVersion"]
     return out

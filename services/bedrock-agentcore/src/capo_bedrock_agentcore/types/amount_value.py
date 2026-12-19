@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""The numeric value of a monetary amount, as a plain decimal string. Bounded to what the service can persist: DynamoDB stores a Number with at most 38 significant digits and rejects anything longer, so an unbounded value fails at the write with a 400 rather than at the API boundary. At most 18 integer digits and 18 decimal places keeps every accepted value inside that limit. Scientific notation is not accepted. This shape is shared by request and response amounts, so it is deliberately no tighter than the storage limit — the per-operation decimal-place and maximum-value rules callers must satisfy are enforced by the service on the request path only."""
+"""<p>The numeric value of a monetary amount, as a decimal string with at most 18 digits before the decimal point and at most 18 digits after it. Scientific notation isn't supported. Operations can apply stricter limits on the number of decimal places and on the maximum value.</p>"""
 AmountValue: TypeAlias = str

@@ -12,7 +12,7 @@ class CollectorDetails(TypedDict, closed=True):
     collector_data_access_role_arn: NotRequired[
         "capo_continuum.types.environment_source_role_arn.EnvironmentSourceRoleArn"
     ]
-    """IAM role that Continuum assumes to authorize its access to associated Collector inventory. Required for nonempty Collector inventory resolution, in the same account or across accounts. This is independent from any S3 source role."""
+    """<p>The Amazon Resource Name (ARN) of the collector Data Access Role.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -11,13 +11,13 @@ if TYPE_CHECKING:
 
 class SignalPrecondition(TypedDict, closed=True):
     value: NotRequired["bool"]
-    """The producer's determination. A Boolean rather than an enum, against the Common Terms preference for enums on extensibility grounds. The question each precondition answers is closed — is the code reachable, is configuration required, must a user other than the attacker interact — and the only third state, "not determined", is already expressed by omitting this member, which the projection does whenever the stored value is not a bool. An enum would give two ways to say the same thing, while `basis` and `missingInfo` already qualify how firm the answer is."""
+    """<p>The value.</p>"""
     basis: NotRequired["capo_continuum.types.signal_basis.SignalBasis"]
-    """Where the producer's determination came from."""
+    """<p>The basis.</p>"""
     reason: NotRequired["capo_continuum.types.artifact_text.ArtifactText"]
-    """The producer's explanation."""
+    """<p>The reason.</p>"""
     missing_info: NotRequired["capo_continuum.types.artifact_text.ArtifactText"]
-    """What the producer could not determine, when anything was missing."""
+    """<p>The missing Info.</p>"""
 
 
 # --- restJson1 ser/de ---

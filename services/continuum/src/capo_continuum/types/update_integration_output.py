@@ -16,14 +16,19 @@ if TYPE_CHECKING:
 
 class UpdateIntegrationOutput(TypedDict, closed=True):
     integration_id: "capo_continuum.types.integration_id.IntegrationId"
+    """<p>Unique identifier of a Continuum integration.</p>"""
     integration_arn: "capo_continuum.types.integration_arn.IntegrationArn"
+    """<p>ARN of a Continuum integration, of the form <code>arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}</code>.</p>"""
     name: "capo_continuum.types.integration_name.IntegrationName"
+    """<p>The name of the resource.</p>"""
     integration_type: "capo_continuum.types.integration_type.IntegrationType"
+    """<p>The immutable provider type for the integration.</p>"""
     provider_details: "capo_continuum.types.provider_details.ProviderDetails"
+    """<p>Provider-specific details for an integration. Only one member will be present.</p>"""
     created_at: "datetime.datetime"
-    """<p>When the integration was created.</p>"""
+    """<p>The timestamp when the resource was created.</p>"""
     updated_at: "datetime.datetime"
-    """<p>When the integration was last updated.</p>"""
+    """<p>The timestamp when the resource was last updated.</p>"""
 
 
 # --- restJson1 ser/de ---

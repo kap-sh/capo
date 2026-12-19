@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     import capo_appstream.types.string_list
     import capo_appstream.types.timestamp
     import capo_appstream.types.visibility_type
+    import capo_appstream.types.volume_config
 
 
 class Image(TypedDict, closed=True):
@@ -66,6 +67,8 @@ class Image(TypedDict, closed=True):
         "capo_appstream.types.image_permissions.ImagePermissions"
     ]
     """<p>The permissions to provide to the destination AWS account for the specified image.</p>"""
+    root_volume_config: NotRequired["capo_appstream.types.volume_config.VolumeConfig"]
+    """<p>The configuration of the root volume for the image, including the storage size in GB.</p>"""
     image_errors: NotRequired["capo_appstream.types.resource_errors.ResourceErrors"]
     """<p>Describes the errors that are returned when a new image can't be created.</p>"""
     latest_appstream_agent_version: NotRequired[
@@ -84,14 +87,14 @@ class Image(TypedDict, closed=True):
         "capo_appstream.types.image_shared_with_others.ImageSharedWithOthers"
     ]
     """<p>Indicates whether the image is shared with another account ID.</p>"""
-    managed_software_included: NotRequired["capo_appstream.types.boolean.Boolean"]
-    """<p>Indicates whether the image includes license-included applications.</p>"""
     image_type: NotRequired["capo_appstream.types.image_type.ImageType"]
     """<p>The type of the image. Images created through AMI import have type "custom", while WorkSpaces Applications provided images have type "native". Custom images support additional instance types including GeneralPurpose, MemoryOptimized, ComputeOptimized, and Accelerated instance families.</p>"""
     image_software_metadata: NotRequired[
         "capo_appstream.types.image_software_metadata.ImageSoftwareMetadata"
     ]
     """<p>The software metadata associated with the image.</p>"""
+    managed_software_included: NotRequired["capo_appstream.types.boolean.Boolean"]
+    """<p>Indicates whether the image includes license-included applications.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -167,6 +170,14 @@ def serialize_aws_json_1_1(value: Image) -> dict:
                 value["image_permissions"]
             )
         )
+    if "root_volume_config" in value:
+        import capo_appstream.types.volume_config
+
+        out["RootVolumeConfig"] = (
+            capo_appstream.types.volume_config.serialize_aws_json_1_1(
+                value["root_volume_config"]
+            )
+        )
     if "image_errors" in value:
         import capo_appstream.types.resource_errors
 
@@ -207,8 +218,6 @@ def serialize_aws_json_1_1(value: Image) -> dict:
                 value["image_shared_with_others"]
             )
         )
-    if "managed_software_included" in value:
-        out["ManagedSoftwareIncluded"] = value["managed_software_included"]
     if "image_type" in value:
         import capo_appstream.types.image_type
 
@@ -223,6 +232,8 @@ def serialize_aws_json_1_1(value: Image) -> dict:
                 value["image_software_metadata"]
             )
         )
+    if "managed_software_included" in value:
+        out["ManagedSoftwareIncluded"] = value["managed_software_included"]
     return out
 
 
@@ -302,6 +313,14 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
                 data["ImagePermissions"]
             )
         )
+    if data.get("RootVolumeConfig") is not None:
+        import capo_appstream.types.volume_config
+
+        out["root_volume_config"] = (
+            capo_appstream.types.volume_config.deserialize_aws_json_1_1(
+                data["RootVolumeConfig"]
+            )
+        )
     if data.get("ImageErrors") is not None:
         import capo_appstream.types.resource_errors
 
@@ -342,8 +361,6 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
                 data["ImageSharedWithOthers"]
             )
         )
-    if data.get("ManagedSoftwareIncluded") is not None:
-        out["managed_software_included"] = data["ManagedSoftwareIncluded"]
     if data.get("ImageType") is not None:
         import capo_appstream.types.image_type
 
@@ -358,6 +375,8 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
                 data["ImageSoftwareMetadata"]
             )
         )
+    if data.get("ManagedSoftwareIncluded") is not None:
+        out["managed_software_included"] = data["ManagedSoftwareIncluded"]
     return out
 
 
@@ -430,6 +449,12 @@ def serialize_cbor(value: Image) -> dict:
         out["ImagePermissions"] = capo_appstream.types.image_permissions.serialize_cbor(
             value["image_permissions"]
         )
+    if "root_volume_config" in value:
+        import capo_appstream.types.volume_config
+
+        out["RootVolumeConfig"] = capo_appstream.types.volume_config.serialize_cbor(
+            value["root_volume_config"]
+        )
     if "image_errors" in value:
         import capo_appstream.types.resource_errors
 
@@ -468,8 +493,6 @@ def serialize_cbor(value: Image) -> dict:
                 value["image_shared_with_others"]
             )
         )
-    if "managed_software_included" in value:
-        out["ManagedSoftwareIncluded"] = value["managed_software_included"]
     if "image_type" in value:
         import capo_appstream.types.image_type
 
@@ -484,6 +507,8 @@ def serialize_cbor(value: Image) -> dict:
                 value["image_software_metadata"]
             )
         )
+    if "managed_software_included" in value:
+        out["ManagedSoftwareIncluded"] = value["managed_software_included"]
     return out
 
 
@@ -557,6 +582,12 @@ def deserialize_cbor(data: dict) -> Image:
                 data["ImagePermissions"]
             )
         )
+    if data.get("RootVolumeConfig") is not None:
+        import capo_appstream.types.volume_config
+
+        out["root_volume_config"] = capo_appstream.types.volume_config.deserialize_cbor(
+            data["RootVolumeConfig"]
+        )
     if data.get("ImageErrors") is not None:
         import capo_appstream.types.resource_errors
 
@@ -595,8 +626,6 @@ def deserialize_cbor(data: dict) -> Image:
                 data["ImageSharedWithOthers"]
             )
         )
-    if data.get("ManagedSoftwareIncluded") is not None:
-        out["managed_software_included"] = data["ManagedSoftwareIncluded"]
     if data.get("ImageType") is not None:
         import capo_appstream.types.image_type
 
@@ -611,4 +640,6 @@ def deserialize_cbor(data: dict) -> Image:
                 data["ImageSoftwareMetadata"]
             )
         )
+    if data.get("ManagedSoftwareIncluded") is not None:
+        out["managed_software_included"] = data["ManagedSoftwareIncluded"]
     return out

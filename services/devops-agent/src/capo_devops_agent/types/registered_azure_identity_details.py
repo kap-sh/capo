@@ -16,7 +16,7 @@ class RegisteredAzureIdentityDetails(TypedDict, closed=True):
     client_id: "capo_devops_agent.types.guid.Guid"
     """<p>The client ID of the service principal or managed identity used for authentication.</p>"""
     web_identity_role_arn: "capo_devops_agent.types.role_arn.RoleArn"
-    """<p>The role ARN to be assumed by DevOps Agent for requesting Web Identity Token.</p>"""
+    """<p>The role ARN to be assumed by AWS Ops Agent for requesting Web Identity Token.</p>"""
     web_identity_token_audiences: "capo_devops_agent.types.web_identity_token_audience_list.WebIdentityTokenAudienceList"
     """<p>The audiences for the Web Identity Token.</p>"""
 

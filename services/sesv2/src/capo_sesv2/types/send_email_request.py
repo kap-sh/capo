@@ -56,7 +56,7 @@ class SendEmailRequest(TypedDict, closed=True):
     list_management_options: NotRequired[
         "capo_sesv2.types.list_management_options.ListManagementOptions"
     ]
-    """<p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe.</p>"""
+    """<p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe. If the configuration set that the email uses specifies <code>ContactListOptions</code>, this value overrides it for this email.</p>"""
     configuration_overrides: NotRequired[
         "capo_sesv2.types.configuration_overrides.ConfigurationOverrides"
     ]

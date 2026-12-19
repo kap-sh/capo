@@ -2,7 +2,10 @@
 
 from typing import Literal, TypeAlias, cast
 
-PrevalidationType: TypeAlias = Literal["DNS_PREVALIDATION",]
+PrevalidationType: TypeAlias = Literal[
+    "DNS_PREVALIDATION",
+    "DNS",
+]
 
 
 # --- awsJson1_1 ser/de ---

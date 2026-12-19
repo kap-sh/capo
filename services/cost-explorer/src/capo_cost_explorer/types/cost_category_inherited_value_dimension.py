@@ -15,7 +15,7 @@ class CostCategoryInheritedValueDimension(TypedDict, closed=True):
     ]
     """<p>The name of the dimension that's used to group costs.</p> <p>If you specify <code>LINKED_ACCOUNT_NAME</code>, the cost category value is based on account name. If you specify <code>TAG</code>, the cost category value is based on the value of the specified tag key.</p>"""
     dimension_key: NotRequired["capo_cost_explorer.types.generic_string.GenericString"]
-    """<p>The key to extract cost category values.</p>"""
+    """<p>The key to extract cost category values. When <code>DimensionName</code> is <code>TAG</code>, you must specify <code>DimensionKey</code> as the tag key. The tag key can be up to 128 characters. Don't specify <code>DimensionKey</code> when <code>DimensionName</code> is <code>LINKED_ACCOUNT_NAME</code>.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

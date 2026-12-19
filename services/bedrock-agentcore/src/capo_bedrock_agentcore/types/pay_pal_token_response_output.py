@@ -14,17 +14,17 @@ class PayPalTokenResponseOutput(TypedDict, closed=True):
     bearer_token: (
         "capo_bedrock_agentcore.types.pay_pal_bearer_token_type.PayPalBearerTokenType"
     )
-    """Bearer credential for the Authorization header. A short-lived OAuth2 access token minted from the merchant's clientId/clientSecret. The caller applies it as `Authorization: Bearer <bearerToken>`."""
+    """<p>A short-lived PayPal OAuth 2.0 access token, created from the client ID and client secret that the payment credential provider stores. Send it in the <code>Authorization</code> header of PayPal API requests as a bearer token.</p>"""
     token_expiry: NotRequired["int"]
-    """Unix timestamp (seconds) when the bearer token expires."""
+    """<p>The time when the access token expires, as a Unix timestamp in seconds.</p>"""
     scope: NotRequired[
         "capo_bedrock_agentcore.types.pay_pal_scope_type.PayPalScopeType"
     ]
-    """Space-delimited OAuth2 scopes granted to the token, when PayPal returns them."""
+    """<p>The OAuth 2.0 scopes granted to the access token, separated by spaces. Returned when PayPal provides them.</p>"""
     environment: NotRequired[
         "capo_bedrock_agentcore.types.pay_pal_environment_type.PayPalEnvironmentType"
     ]
-    """The provider's PayPal environment. The bearer is valid only against this environment's API: https://api-m.paypal.com for LIVE, https://api-m.sandbox.paypal.com for SANDBOX."""
+    """<p>The PayPal environment that the access token is valid in. Use the token only with that environment's API. Valid values:</p> <ul> <li> <p> <code>LIVE</code> - The PayPal live environment (<code>https://api-m.paypal.com</code>).</p> </li> <li> <p> <code>SANDBOX</code> - The PayPal sandbox environment (<code>https://api-m.sandbox.paypal.com</code>).</p> </li> </ul>"""
 
 
 # --- restJson1 ser/de ---

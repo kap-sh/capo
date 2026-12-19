@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""The status of a payment intent"""
+"""<p>The status of a payment intent.</p>"""
 PaymentIntentStatus: TypeAlias = Literal[
     "CREATED",
     "INITIATED",

@@ -12,15 +12,15 @@ if TYPE_CHECKING:
 
 class PutResourcePolicyInput(TypedDict, closed=True):
     arn: "capo_continuum.types.resource_policy_target_arn.ResourcePolicyTargetArn"
-    """The ARN of a resource in the caller's account."""
+    """<p>The Amazon Resource Name (ARN) of the resource.</p>"""
     policy: NotRequired[
         "capo_continuum.types.resource_policy_input_document.ResourcePolicyInputDocument"
     ]
-    """Omit or supply an empty Statement array to clear resource-policy grants and store the canonical empty-statement policy. Cross-account access is denied; same-account access remains subject to identity policies. Use an explicit Deny statement to deny same-account principals too."""
+    """<p>The resource policy document to attach.</p> <p>The following example policy allows the specified AWS account (the environment account) to call <code>continuum:GetCollectorDataAccessAuthorization</code> on the collector identified by the resource ARN. This authorizes cross-account collector data access.</p>"""
     expected_revision_id: NotRequired[
         "capo_continuum.types.resource_policy_revision_id.ResourcePolicyRevisionId"
     ]
-    """Optional optimistic-concurrency token for the currently observed policy."""
+    """<p>The identifier of the expected Revision.</p>"""
 
 
 # --- restJson1 ser/de ---

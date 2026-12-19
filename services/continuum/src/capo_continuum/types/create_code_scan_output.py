@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 class CreateCodeScanOutput(TypedDict, closed=True):
     scan: "capo_continuum.types.code_scan_summary.CodeScanSummary"
-    """The scan run this request created, or the scan run a previous request with the same clientToken already accepted."""
+    """<p>The scan.</p>"""
 
 
 # --- restJson1 ser/de ---

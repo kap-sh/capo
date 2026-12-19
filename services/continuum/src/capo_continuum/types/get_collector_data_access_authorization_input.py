@@ -12,11 +12,11 @@ if TYPE_CHECKING:
 
 class GetCollectorDataAccessAuthorizationInput(TypedDict, closed=True):
     account_id: "capo_continuum.types.aws_account_id.AwsAccountId"
-    """The AWS account that owns the Collector."""
+    """<p>The identifier of the account.</p>"""
     collector_id: "capo_continuum.types.collector_id.CollectorId"
-    """The unique identifier of the Collector."""
+    """<p>The identifier of the collector.</p>"""
     environment_arn: NotRequired["capo_continuum.types.environment_arn.EnvironmentArn"]
-    """The full ARN of the Environment requesting the Collector's data. The Environment must be in the caller's account. Continuum supplies this value as the continuum:EnvironmentArn condition key."""
+    """<p>The Amazon Resource Name (ARN) of the environment.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -11,9 +11,13 @@ if TYPE_CHECKING:
 
 class FindingResource(TypedDict, closed=True):
     uid: NotRequired["capo_continuum.types.finding_resource_uid.FindingResourceUid"]
+    """<p>The identifier of the uid.</p>"""
     name: NotRequired["capo_continuum.types.finding_category.FindingCategory"]
+    """<p>The name of the resource.</p>"""
     type: NotRequired["capo_continuum.types.finding_category.FindingCategory"]
+    """<p>The type.</p>"""
     region: NotRequired["capo_continuum.types.finding_category.FindingCategory"]
+    """<p>The region.</p>"""
 
 
 # --- restJson1 ser/de ---

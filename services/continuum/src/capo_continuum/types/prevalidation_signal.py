@@ -20,43 +20,43 @@ if TYPE_CHECKING:
 
 class PrevalidationSignal(TypedDict, closed=True):
     subject_ref: NotRequired["capo_continuum.types.artifact_citation.ArtifactCitation"]
-    """What this signal is about, such as a finding or issue reference."""
+    """<p>The subject Ref.</p>"""
     dimension: NotRequired["capo_continuum.types.signal_dimension.SignalDimension"]
-    """The axis this signal speaks to. Absent when the producer reported a dimension with no mapping yet."""
+    """<p>The dimension.</p>"""
     signal_strength: NotRequired["capo_continuum.types.signal_strength.SignalStrength"]
-    """The signal's own rating. This is an input to scoring and is NOT the finding's severity."""
+    """<p>The signal Strength.</p>"""
     conclusion: NotRequired["capo_continuum.types.artifact_text.ArtifactText"]
-    """The producer's conclusion."""
+    """<p>The conclusion.</p>"""
     producer_id: NotRequired[
         "capo_continuum.types.issue_artifact_producer_name.IssueArtifactProducerName"
     ]
-    """Stable name of the producer that emitted this signal."""
+    """<p>The identifier of the producer.</p>"""
     producer_version: NotRequired[
         "capo_continuum.types.artifact_citation.ArtifactCitation"
     ]
-    """Version of that producer."""
+    """<p>The producer Version.</p>"""
     confidence: NotRequired[
         "capo_continuum.types.validation_confidence.ValidationConfidence"
     ]
-    """The producer's confidence in this conclusion, on its native 0-1 scale. Absent when the stored value falls outside 0-1."""
+    """<p>The confidence.</p>"""
     confidence_reasoning: NotRequired[
         "capo_continuum.types.signal_confidence_reasoning.SignalConfidenceReasoning"
     ]
-    """Why the producer is or is not sure, kept structured rather than prose."""
+    """<p>A producer's structured rationale for a signal's confidence.</p>"""
     computed: NotRequired["capo_continuum.types.signal_computation.SignalComputation"]
-    """The deterministic values the producer computed from its assessment."""
+    """<p>Deterministic values the producer computed from its assessment, as distinct from the assessment itself.</p>"""
     preconditions: NotRequired[
         "capo_continuum.types.signal_preconditions.SignalPreconditions"
     ]
-    """The four exploit preconditions a likelihood signal assessed, each with the basis the producer had for it."""
+    """<p>The four preconditions a likelihood signal assessed.</p>"""
     impact_dimensions: NotRequired[
         "capo_continuum.types.signal_impact_dimensions.SignalImpactDimensions"
     ]
-    """The three impact dimensions an impact signal assessed, each with the basis the producer had for it. These are what the computed impact band is derived from."""
+    """<p>The three impact dimensions an impact signal assessed. The computed impact band is derived from attackerGains and blastRadius, then shifted by targetValue.</p>"""
     exploitability: NotRequired[
         "capo_continuum.types.signal_exploitability.SignalExploitability"
     ]
-    """What validation established about exploitability, on an exploitability signal. This summarizes the verdict the signal was derived from; the proof itself is the VALIDATION_EVIDENCE artifact it cites."""
+    """<p>What validation established about exploitability, as summarized onto the scoring signal derived from it.</p>"""
 
 
 # --- restJson1 ser/de ---

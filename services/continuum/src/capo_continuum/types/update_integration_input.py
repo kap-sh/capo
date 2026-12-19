@@ -11,11 +11,11 @@ if TYPE_CHECKING:
 
 class UpdateIntegrationInput(TypedDict, closed=True):
     integration_id: "capo_continuum.types.integration_id.IntegrationId"
-    """<p>The unique identifier of the S3 integration to update.</p>"""
+    """<p>The identifier of the integration.</p>"""
     provider_configuration: (
         "capo_continuum.types.update_provider_configuration.UpdateProviderConfiguration"
     )
-    """Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated."""
+    """<p>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.</p>"""
 
 
 # --- restJson1 ser/de ---

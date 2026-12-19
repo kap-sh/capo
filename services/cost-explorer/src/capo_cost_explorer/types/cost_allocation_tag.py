@@ -15,7 +15,7 @@ class CostAllocationTag(TypedDict, closed=True):
     tag_key: "capo_cost_explorer.types.tag_key.TagKey"
     """<p>The key for the cost allocation tag. </p>"""
     type: "capo_cost_explorer.types.cost_allocation_tag_type.CostAllocationTagType"
-    """<p>The type of cost allocation tag. You can use <code>AWSGenerated</code> or <code>UserDefined</code> type tags. <code>AWSGenerated</code> type tags are tags that Amazon Web Services defines and applies to support Amazon Web Services resources for cost allocation purposes. <code>UserDefined</code> type tags are tags that you define, create, and apply to resources. </p>"""
+    """<p>The tag type depends on the key:</p> <dl> <dt>AWSGenerated</dt> <dd> <p>The key starts with <code>aws:</code>. Amazon Web Services defines and applies these tags to supported Amazon Web Services resources for cost allocation purposes.</p> </dd> <dt>UserDefined</dt> <dd> <p>The key doesn't start with <code>aws:</code>.</p> </dd> </dl>"""
     status: (
         "capo_cost_explorer.types.cost_allocation_tag_status.CostAllocationTagStatus"
     )
@@ -23,7 +23,7 @@ class CostAllocationTag(TypedDict, closed=True):
     last_updated_date: NotRequired[
         "capo_cost_explorer.types.zoned_date_time.ZonedDateTime"
     ]
-    """<p>The last date that the tag was either activated or deactivated.</p>"""
+    """<p>The tag status last changed on this date. This field is empty if the tag status has never changed.</p>"""
     last_used_date: NotRequired[
         "capo_cost_explorer.types.zoned_date_time.ZonedDateTime"
     ]

@@ -28,7 +28,13 @@ def serialize_json(value: WrappedWorkingKey) -> dict:
     out: dict = {}
     out["WrappedKeyMaterial"] = value["wrapped_key_material"]
     out["KeyCheckValue"] = value["key_check_value"]
-    out["WrappedKeyMaterialFormat"] = value["wrapped_key_material_format"]
+    import capo_payment_cryptography_data.types.wrapped_key_material_format
+
+    out["WrappedKeyMaterialFormat"] = (
+        capo_payment_cryptography_data.types.wrapped_key_material_format.serialize_json(
+            value["wrapped_key_material_format"]
+        )
+    )
     return out
 
 
@@ -43,9 +49,20 @@ def deserialize_json(data: dict) -> WrappedWorkingKey:
     else:
         out["key_check_value"] = ""
     if data.get("WrappedKeyMaterialFormat") is not None:
-        out["wrapped_key_material_format"] = data["WrappedKeyMaterialFormat"]
+        import capo_payment_cryptography_data.types.wrapped_key_material_format
+
+        out["wrapped_key_material_format"] = (
+            capo_payment_cryptography_data.types.wrapped_key_material_format.deserialize_json(
+                data["WrappedKeyMaterialFormat"]
+            )
+        )
     else:
-        out["wrapped_key_material_format"] = ""
+        import typing
+
+        out["wrapped_key_material_format"] = typing.cast(
+            "capo_payment_cryptography_data.types.wrapped_key_material_format.WrappedKeyMaterialFormat",
+            "",
+        )
     return out
 
 

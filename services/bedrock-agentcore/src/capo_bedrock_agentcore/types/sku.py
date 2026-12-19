@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""SKU identifier for a line item in a payment intent."""
+"""<p>The SKU of a line item in a payment intent.</p>"""
 Sku: TypeAlias = str

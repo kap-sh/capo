@@ -14,13 +14,13 @@ if TYPE_CHECKING:
 
 class AssociateCollectorOutput(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """The unique identifier of the Environment making the association."""
+    """<p>The identifier of the environment.</p>"""
     environment_arn: "capo_continuum.types.environment_arn.EnvironmentArn"
-    """The ARN of the Environment making the association."""
+    """<p>The Amazon Resource Name (ARN) of the environment.</p>"""
     associated_collector: (
         "capo_continuum.types.associated_collector.AssociatedCollector"
     )
-    """The Collector identifier and ARN validated by this operation."""
+    """<p>The associated Collector.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -16,21 +16,21 @@ if TYPE_CHECKING:
 
 class ValidationExecutedProof(TypedDict, closed=True):
     code: "capo_continuum.types.validation_proof_code.ValidationProofCode"
-    """The code that was run. Not a request payload: it imports the repository's own modules and drives the vulnerable code path directly."""
+    """<p>The code.</p>"""
     output: NotRequired[
         "capo_continuum.types.validation_proof_output.ValidationProofOutput"
     ]
-    """What the execution printed, including the agent's own PASS/FAIL assertions. Absent when the run printed nothing retained."""
+    """<p>The output.</p>"""
     observed_effect: NotRequired["capo_continuum.types.exploit_effect.ExploitEffect"]
-    """Effect the execution actually produced. `observedEffect` rather than `effect`: this one was witnessed, and the name has to stay distinguishable from `ValidationSourceAnalysis.inferredEffect`, which was not."""
+    """<p>The observed Effect.</p>"""
     setting: NotRequired[
         "capo_continuum.types.validation_proof_setting.ValidationProofSetting"
     ]
-    """Agent-declared real boundary, conditions and substitutions. Absent: not recorded."""
+    """<p>Agent-declared real boundary, conditions and substitutions. Absent: not recorded.</p>"""
     result_materials: NotRequired[
         "capo_continuum.types.validation_proof_result_materials.ValidationProofResultMaterials"
     ]
-    """Runtime before/after states of paths declared before the gate. Empty means none declared. Absent: result materials were not recorded."""
+    """<p>Runtime before/after states of paths declared before the gate. Empty means none declared. Absent: result materials were not recorded.</p>"""
 
 
 # --- restJson1 ser/de ---

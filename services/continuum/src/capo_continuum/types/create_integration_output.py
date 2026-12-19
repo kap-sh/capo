@@ -15,15 +15,15 @@ if TYPE_CHECKING:
 
 class CreateIntegrationOutput(TypedDict, closed=True):
     integration_id: "capo_continuum.types.integration_id.IntegrationId"
-    """Unique identifier of the created integration."""
+    """<p>Unique identifier of a Continuum integration.</p>"""
     integration_arn: "capo_continuum.types.integration_arn.IntegrationArn"
-    """ARN of the created integration."""
+    """<p>ARN of a Continuum integration, of the form <code>arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}</code>.</p>"""
     created_at: "datetime.datetime"
-    """Time at which the integration was created."""
+    """<p>The timestamp when the resource was created.</p>"""
     kms_key_id: NotRequired["capo_continuum.types.kms_key_id.KmsKeyId"]
-    """Identifier of the customer managed KMS key, in key ARN form, resolved from the request's kmsKeyId. As in KMS responses, the key ID is returned as the key ARN. Present only when the request supplied kmsKeyId."""
+    """<p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>"""
     tags: NotRequired["capo_continuum.types.tag_map.TagMap"]
-    """The tags on the integration."""
+    """<p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -12,17 +12,17 @@ if TYPE_CHECKING:
 
 class ValidationProofResultMaterial(TypedDict, closed=True):
     path: "capo_continuum.types.validation_proof_result_path.ValidationProofResultPath"
-    """Canonical workspace-relative path or sandbox /tmp/... path."""
+    """<p>Canonical workspace-relative path or sandbox /tmp/... path.</p>"""
     change: "capo_continuum.types.validation_proof_result_change.ValidationProofResultChange"
-    """Computed by comparing runtime reads, never selected by the agent."""
+    """<p>Computed by comparing runtime reads, never selected by the agent.</p>"""
     before: NotRequired[
         "capo_continuum.types.validation_proof_result_text.ValidationProofResultText"
     ]
-    """Present iff the result existed before the gate. Empty text is a real zero-byte file. MODIFIED and DELETED require it. UNCHANGED has both contents present and equal, or both absent."""
+    """<p>Present iff the result existed before the gate. Empty text is a real zero-byte file. MODIFIED and DELETED require it. UNCHANGED has both contents present and equal, or both absent.</p>"""
     after: NotRequired[
         "capo_continuum.types.validation_proof_result_text.ValidationProofResultText"
     ]
-    """Present iff the result existed after the gate. Empty text is a real zero-byte file. CREATED and MODIFIED require it. UNCHANGED has both contents present and equal, or both absent."""
+    """<p>Present iff the result existed after the gate. Empty text is a real zero-byte file. CREATED and MODIFIED require it. UNCHANGED has both contents present and equal, or both absent.</p>"""
 
 
 # --- restJson1 ser/de ---

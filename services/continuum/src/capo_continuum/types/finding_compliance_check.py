@@ -11,10 +11,13 @@ if TYPE_CHECKING:
 
 class FindingComplianceCheck(TypedDict, closed=True):
     uid: NotRequired["capo_continuum.types.finding_category.FindingCategory"]
+    """<p>The identifier of the uid.</p>"""
     name: NotRequired["capo_continuum.types.finding_category.FindingCategory"]
+    """<p>The name of the resource.</p>"""
     description: NotRequired[
         "capo_continuum.types.finding_description.FindingDescription"
     ]
+    """<p>The description.</p>"""
 
 
 # --- restJson1 ser/de ---

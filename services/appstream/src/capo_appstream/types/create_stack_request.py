@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     import capo_appstream.types.embed_host_domains
     import capo_appstream.types.feedback_url
     import capo_appstream.types.name
+    import capo_appstream.types.network_optimizer_configuration
     import capo_appstream.types.redirect_url
     import capo_appstream.types.storage_connector_authentication
     import capo_appstream.types.storage_connector_list
@@ -61,6 +62,7 @@ class CreateStackRequest(TypedDict, closed=True):
     content_redirection: NotRequired[
         "capo_appstream.types.content_redirection.ContentRedirection"
     ]
+    """<p>Configuration for bidirectional URL redirection between the streaming session and the local client. Use HostToClient to redirect URLs from the remote desktop to the local browser.</p>"""
     web_authn_redirection: NotRequired[
         "capo_appstream.types.web_authn_redirection.WebAuthnRedirection"
     ]
@@ -73,6 +75,10 @@ class CreateStackRequest(TypedDict, closed=True):
         "capo_appstream.types.storage_connector_authentication.StorageConnectorAuthentication"
     ]
     """<p>Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. The default is REUSE_CREDENTIALS.</p>"""
+    network_optimizer_configuration: NotRequired[
+        "capo_appstream.types.network_optimizer_configuration.NetworkOptimizerConfiguration"
+    ]
+    """<p>The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -170,6 +176,14 @@ def serialize_aws_json_1_1(value: CreateStackRequest) -> dict:
         out["StorageConnectorAuthentication"] = (
             capo_appstream.types.storage_connector_authentication.serialize_aws_json_1_1(
                 value["storage_connector_authentication"]
+            )
+        )
+    if "network_optimizer_configuration" in value:
+        import capo_appstream.types.network_optimizer_configuration
+
+        out["NetworkOptimizerConfiguration"] = (
+            capo_appstream.types.network_optimizer_configuration.serialize_aws_json_1_1(
+                value["network_optimizer_configuration"]
             )
         )
     return out
@@ -271,6 +285,14 @@ def deserialize_aws_json_1_1(data: dict) -> CreateStackRequest:
                 data["StorageConnectorAuthentication"]
             )
         )
+    if data.get("NetworkOptimizerConfiguration") is not None:
+        import capo_appstream.types.network_optimizer_configuration
+
+        out["network_optimizer_configuration"] = (
+            capo_appstream.types.network_optimizer_configuration.deserialize_aws_json_1_1(
+                data["NetworkOptimizerConfiguration"]
+            )
+        )
     return out
 
 
@@ -369,6 +391,14 @@ def serialize_cbor(value: CreateStackRequest) -> dict:
                 value["storage_connector_authentication"]
             )
         )
+    if "network_optimizer_configuration" in value:
+        import capo_appstream.types.network_optimizer_configuration
+
+        out["NetworkOptimizerConfiguration"] = (
+            capo_appstream.types.network_optimizer_configuration.serialize_cbor(
+                value["network_optimizer_configuration"]
+            )
+        )
     return out
 
 
@@ -464,6 +494,14 @@ def deserialize_cbor(data: dict) -> CreateStackRequest:
         out["storage_connector_authentication"] = (
             capo_appstream.types.storage_connector_authentication.deserialize_cbor(
                 data["StorageConnectorAuthentication"]
+            )
+        )
+    if data.get("NetworkOptimizerConfiguration") is not None:
+        import capo_appstream.types.network_optimizer_configuration
+
+        out["network_optimizer_configuration"] = (
+            capo_appstream.types.network_optimizer_configuration.deserialize_cbor(
+                data["NetworkOptimizerConfiguration"]
             )
         )
     return out

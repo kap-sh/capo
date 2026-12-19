@@ -25,6 +25,7 @@ UpdateType: TypeAlias = Literal[
     "VersionRollback",
     "ControlPlaneComponentConfigUpdate",
     "CertificateAuthorityUpdate",
+    "PlatformVersionUpdate",
 ]
 
 

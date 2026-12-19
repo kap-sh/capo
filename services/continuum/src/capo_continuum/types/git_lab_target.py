@@ -13,19 +13,19 @@ if TYPE_CHECKING:
 
 class GitLabTarget(TypedDict, closed=True):
     project_path: "capo_continuum.types.ccv_git_lab_target_path.CcvGitLabTargetPath"
-    """The project's full path (for example `group/subgroup/project`) as the Build recorded it."""
+    """<p>The project's full path (for example <code>group/subgroup/project</code>) as the Build recorded it.</p>"""
     merge_request_number: NotRequired[
         "capo_continuum.types.delivery_pull_request_number.DeliveryPullRequestNumber"
     ]
-    """Project-scoped merge request number assigned by GitLab (the `!N` it shows; its API calls it the IID)."""
+    """<p>Project-scoped merge request number assigned by GitLab (the <code>!N</code> it shows; its API calls it the IID).</p>"""
     merge_request_uri: NotRequired[
         "capo_continuum.types.git_lab_merge_request_uri.GitLabMergeRequestUri"
     ]
-    """Canonical HTTPS URL returned by GitLab for the opened merge request. Absent until publication has returned a merge request."""
+    """<p>Canonical HTTPS URL returned by GitLab for the opened merge request. Absent until publication has returned a merge request.</p>"""
     head_sha: NotRequired[
         "capo_continuum.types.delivery_git_commit_sha.DeliveryGitCommitSha"
     ]
-    """The head commit SHA of the merge request. Absent until the merge request is opened."""
+    """<p>The head commit SHA of the merge request. Absent until the merge request is opened.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -269,6 +269,10 @@ nav = [
       "sync-client/paginators/iter_download_db_log_file_portion.md",
     ] },
     { "Waiters" = [
+      "sync-client/waiters/wait_until_branch_available.md",
+      "sync-client/waiters/wait_until_branch_deleted.md",
+      "sync-client/waiters/wait_until_data_group_active.md",
+      "sync-client/waiters/wait_until_data_group_deleted.md",
       "sync-client/waiters/wait_until_db_cluster_available.md",
       "sync-client/waiters/wait_until_db_cluster_deleted.md",
       "sync-client/waiters/wait_until_db_cluster_snapshot_available.md",
@@ -533,6 +537,10 @@ nav = [
       "async-client/paginators/iter_download_db_log_file_portion.md",
     ] },
     { "Waiters" = [
+      "async-client/waiters/wait_until_branch_available.md",
+      "async-client/waiters/wait_until_branch_deleted.md",
+      "async-client/waiters/wait_until_data_group_active.md",
+      "async-client/waiters/wait_until_data_group_deleted.md",
       "async-client/waiters/wait_until_db_cluster_available.md",
       "async-client/waiters/wait_until_db_cluster_deleted.md",
       "async-client/waiters/wait_until_db_cluster_snapshot_available.md",

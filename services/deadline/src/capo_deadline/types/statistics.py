@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 from capo_deadline.errors import DeserializationError
 
 if TYPE_CHECKING:
+    import capo_deadline.types.aws_region
     import capo_deadline.types.fleet_id
     import capo_deadline.types.instance_type
     import capo_deadline.types.integer
@@ -47,6 +48,8 @@ class Statistics(TypedDict, closed=True):
     """The start time for the aggregation."""
     aggregation_end_time: NotRequired["capo_deadline.types.timestamp.Timestamp"]
     """The end time for the aggregation."""
+    region: NotRequired["capo_deadline.types.aws_region.AwsRegion"]
+    """The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the usage occurred."""
 
 
 # --- restJson1 ser/de ---
@@ -93,6 +96,8 @@ def serialize_json(value: Statistics) -> dict:
         out["aggregationEndTime"] = capo_deadline._protocol.serialize.fmt_date_time(
             value["aggregation_end_time"]
         )
+    if "region" in value:
+        out["region"] = value["region"]
     return out
 
 
@@ -150,4 +155,6 @@ def deserialize_json(data: dict) -> Statistics:
         out["aggregation_end_time"] = datetime.datetime.fromisoformat(
             data["aggregationEndTime"].replace("Z", "+00:00")
         )
+    if data.get("region") is not None:
+        out["region"] = data["region"]
     return out

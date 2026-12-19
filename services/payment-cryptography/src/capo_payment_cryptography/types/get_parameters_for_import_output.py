@@ -35,7 +35,13 @@ def serialize_aws_json_1_0(value: GetParametersForImportOutput) -> dict:
     out: dict = {}
     out["WrappingKeyCertificate"] = value["wrapping_key_certificate"]
     out["WrappingKeyCertificateChain"] = value["wrapping_key_certificate_chain"]
-    out["WrappingKeyAlgorithm"] = value["wrapping_key_algorithm"]
+    import capo_payment_cryptography.types.key_algorithm
+
+    out["WrappingKeyAlgorithm"] = (
+        capo_payment_cryptography.types.key_algorithm.serialize_aws_json_1_0(
+            value["wrapping_key_algorithm"]
+        )
+    )
     out["ImportToken"] = value["import_token"]
     import capo_payment_cryptography.types.timestamp
 
@@ -58,9 +64,19 @@ def deserialize_aws_json_1_0(data: dict) -> GetParametersForImportOutput:
     else:
         out["wrapping_key_certificate_chain"] = ""
     if data.get("WrappingKeyAlgorithm") is not None:
-        out["wrapping_key_algorithm"] = data["WrappingKeyAlgorithm"]
+        import capo_payment_cryptography.types.key_algorithm
+
+        out["wrapping_key_algorithm"] = (
+            capo_payment_cryptography.types.key_algorithm.deserialize_aws_json_1_0(
+                data["WrappingKeyAlgorithm"]
+            )
+        )
     else:
-        out["wrapping_key_algorithm"] = ""
+        import typing
+
+        out["wrapping_key_algorithm"] = typing.cast(
+            "capo_payment_cryptography.types.key_algorithm.KeyAlgorithm", ""
+        )
     if data.get("ImportToken") is not None:
         out["import_token"] = data["ImportToken"]
     else:

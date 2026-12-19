@@ -5,14 +5,14 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
-    import capo_appstream.types.arn
+    import capo_appstream.types.app_block_arn
     import capo_appstream.types.integer
     import capo_appstream.types.name
     import capo_appstream.types.string
 
 
 class DescribeAppBlockBuilderAppBlockAssociationsRequest(TypedDict, closed=True):
-    app_block_arn: NotRequired["capo_appstream.types.arn.Arn"]
+    app_block_arn: NotRequired["capo_appstream.types.app_block_arn.AppBlockArn"]
     """<p>The ARN of the app block.</p>"""
     app_block_builder_name: NotRequired["capo_appstream.types.name.Name"]
     """<p>The name of the app block builder.</p>"""

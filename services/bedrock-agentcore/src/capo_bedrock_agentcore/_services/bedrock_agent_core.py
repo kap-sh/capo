@@ -6049,16 +6049,16 @@ class BedrockAgentCoreClient:
             "capo_bedrock_agentcore.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_bedrock_agentcore.types.create_payment_intent_response.CreatePaymentIntentResponse":
-        """Create a new payment intent. A payment intent represents a customer's intention to make a payment. It captures the checkout details (line items, total amount, return URL) and serves as the entry point for the traditional payment flow before a specific connector is selected. Authentication: IAM or OAuth
+        """<p>Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create and manage payment intents, which represent a buyer's intention to pay a merchant. <code>CreatePaymentIntent</code> creates a payment intent that records the checkout details, such as the line items, the total amount, and the return URL, and the payment connector that processes the payment.</p> <p>Before the payment can proceed, the buyer approves the payment intent through the URL that <code>CreateBuyerApprovalUrl</code> returns.</p>
 
         Args:
-            user_id: The user ID associated with this payment intent.
-            agent_name: The agent name associated with this request, used for observability.
-            payment_manager_arn: The ARN of the payment manager that owns this payment intent.
-            payment_connector_id: The connector used for this payment intent.
-            checkout_details: The checkout details for this payment intent including line items and total amount.
-            capture_strategy: The capture timing strategy (INSTANT | FUTURE).
-            client_token: Idempotency token to ensure request uniqueness.
+            user_id: <p>The user ID associated with this payment intent.</p>
+            agent_name: <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn: <p>The ARN of the payment manager that owns this payment intent.</p>
+            payment_connector_id: <p>The ID of the payment connector that processes this payment intent.</p>
+            checkout_details: <p>The checkout details for this payment intent, including the line items and the total amount.</p>
+            capture_strategy: <p>When the funds are captured. Valid values:</p> <ul> <li> <p> <code>INSTANT</code> - Captures the funds when the payment intent is authorized.</p> </li> <li> <p> <code>FUTURE</code> - Holds the funds when the payment intent is authorized, so that you can capture them later with <code>CapturePaymentIntent</code>.</p> </li> <li> <p> <code>SETUP</code> - Saves a payment method without charging it. The service starts a Stripe-hosted Checkout Session in setup mode. Later <code>CapturePaymentIntent</code> calls charge the saved payment method off-session, one or more times, until the charges reach the total amount. Use it with the <code>UPTO</code> amount mode. Supported for Stripe payment connectors only.</p> </li> </ul>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -6121,13 +6121,13 @@ class BedrockAgentCoreClient:
             "capo_bedrock_agentcore.types.payment_agent_name.PaymentAgentName"
         ] = None,
     ) -> "capo_bedrock_agentcore.types.get_payment_intent_response.GetPaymentIntentResponse":
-        """Get a payment intent by ID. Returns the full payment intent record from the database. Authentication: IAM or OAuth
+        """<p>Gets a payment intent, including its checkout details, status, and captures.</p>
 
         Args:
-            user_id: The user ID associated with this payment intent.
-            agent_name: The agent name associated with this request, used for observability.
-            payment_manager_arn: The ARN of the payment manager that owns this payment intent.
-            payment_intent_id: The ID of the payment intent to retrieve.
+            user_id: <p>The user ID associated with this payment intent.</p>
+            agent_name: <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn: <p>The ARN of the payment manager that owns this payment intent.</p>
+            payment_intent_id: <p>The ID of the payment intent to get.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -6189,15 +6189,15 @@ class BedrockAgentCoreClient:
             "capo_bedrock_agentcore.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_bedrock_agentcore.types.authorize_payment_intent_response.AuthorizePaymentIntentResponse":
-        """Authorize a payment intent with its stored payment connector. Completes provider authorization and transitions the intent to AUTHORIZED (captureStrategy=FUTURE — funds held) or CAPTURED (captureStrategy=INSTANT — funds captured). For Stripe this is a server-side verify of the browser-confirmed authorization; for PayPal/Amazon Pay it is a mandatory server call that produces the authorization/charge-permission. The partnerCallbackResult varies by partner: - Stripe: not required (confirmed client-side) - PayPal: not required - Amazon Pay: amazonCheckoutSessionId (required) Authentication: IAM or OAuth
+        """<p>Authorizes a payment intent with its payment connector. For the <code>FUTURE</code> capture strategy, the funds are held and the payment intent moves to <code>AUTHORIZED</code>. For the <code>INSTANT</code> capture strategy, the funds are captured and the payment intent moves to <code>CAPTURED</code>.</p> <p>For Stripe, this operation verifies the authorization that the buyer confirmed in the browser. For PayPal and Amazon Pay, this operation creates the authorization with the payment provider.</p>
 
         Args:
-            user_id: The user ID associated with this payment intent.
-            agent_name: The agent name associated with this request, used for observability.
-            payment_manager_arn: The ARN of the payment manager that owns this payment intent.
-            payment_intent_id: The ID of the payment intent to authorize (must be in INITIATED status).
-            partner_callback_result: Optional callback result returned by the payment partner after browser interaction. Stripe and PayPal do not require it in the current flow; Amazon Pay uses it.
-            client_token: Idempotency token to ensure request uniqueness.
+            user_id: <p>The user ID associated with this payment intent.</p>
+            agent_name: <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn: <p>The ARN of the payment manager that owns this payment intent.</p>
+            payment_intent_id: <p>The ID of the payment intent to authorize. The payment intent must be in the <code>INITIATED</code> status.</p>
+            partner_callback_result: <p>The result that the payment provider returns after the buyer completes the provider's checkout. The content depends on the payment provider:</p> <ul> <li> <p>Amazon Pay - Required. The Amazon Pay checkout session ID.</p> </li> <li> <p>PayPal - Not required.</p> </li> <li> <p>Stripe - Not required. The buyer confirms the payment in the browser.</p> </li> </ul>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -6272,14 +6272,14 @@ class BedrockAgentCoreClient:
             "capo_bedrock_agentcore.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_bedrock_agentcore.types.cancel_payment_intent_response.CancelPaymentIntentResponse":
-        """Cancel a payment intent. Cancels an intent that has not been captured: a pre-authorization intent is abandoned (CANCELLED), and an authorized (held) intent has its authorization released / voided. Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be cancelled. Authentication: IAM or OAuth
+        """<p>Cancels a payment intent that hasn't been captured. You can cancel a payment intent in the <code>CREATED</code>, <code>INITIATED</code>, or <code>AUTHORIZED</code> status. A payment intent that the payment provider has authorized has its authorization released (voided). The payment intent moves to <code>CANCELLED</code>.</p> <p>Supported for Stripe, PayPal, and Amazon Pay payment connectors. For the <code>SETUP</code> capture strategy, cancellation is supported for Stripe only.</p>
 
         Args:
-            user_id: The user ID associated with this payment intent.
-            agent_name: The agent name associated with this request, used for observability.
-            payment_manager_arn: The ARN of the payment manager that owns this payment intent.
-            payment_intent_id: The ID of the payment intent to cancel.
-            client_token: Idempotency token to ensure request uniqueness.
+            user_id: <p>The user ID associated with this payment intent.</p>
+            agent_name: <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn: <p>The ARN of the payment manager that owns this payment intent.</p>
+            payment_intent_id: <p>The ID of the payment intent to cancel.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -6345,15 +6345,15 @@ class BedrockAgentCoreClient:
             "capo_bedrock_agentcore.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_bedrock_agentcore.types.capture_payment_intent_response.CapturePaymentIntentResponse":
-        """Capture previously-authorized funds for a payment intent (FUTURE capture strategy). Settles funds held at Authorize using the intent's partnerAuthorizationReference. Transitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not used for INSTANT intents (already captured at Authorize). Supported for Stripe and PayPal. If the provider accepts the capture but has not settled it yet (e.g. PayPal capture status PENDING), the capture is returned with status CAPTURE_PENDING, it is not counted in the intent's capturedAmount, and the intent status is unchanged. Do not retry with a new clientToken: the capture already exists at the provider. Any later CapturePaymentIntent call first refreshes pending captures, and GetPaymentIntent lists them. Authentication: IAM or OAuth
+        """<p>Captures funds for a payment intent. For the <code>FUTURE</code> capture strategy, this operation captures funds that were held at authorization. For the <code>SETUP</code> capture strategy, it charges the saved payment method off-session. You don't call this operation for the <code>INSTANT</code> capture strategy, which captures the funds at authorization.</p> <p>The payment intent moves to <code>CAPTURED</code> when the full amount is captured, or to <code>PARTIALLY_CAPTURED</code> when part of it is. Supported for Stripe, PayPal, and Amazon Pay payment connectors. Amazon Pay supports one capture per authorization.</p> <p>If the payment provider accepts the capture but hasn't settled it yet, for example a PayPal capture with the status <code>PENDING</code>, the capture is returned with the status <code>CAPTURE_PENDING</code>. A pending capture isn't counted in the payment intent's <code>capturedAmount</code>, and the payment intent status doesn't change. Don't retry with a new <code>clientToken</code>, because the capture already exists with the payment provider. Later <code>CapturePaymentIntent</code> calls refresh pending captures, and <code>GetPaymentIntent</code> lists them.</p>
 
         Args:
-            user_id: The user ID associated with this payment intent.
-            agent_name: The agent name associated with this request, used for observability.
-            payment_manager_arn: The ARN of the payment manager that owns this payment intent.
-            payment_intent_id: The ID of the payment intent to capture (must be in AUTHORIZED or PARTIALLY_CAPTURED status).
-            capture_amount: The amount to capture. Omit to capture the remaining authorized amount.
-            client_token: Idempotency token identifying this capture. AWS SDKs and the CLI generate one automatically. An intent can be captured more than once (partial captures), so the service cannot tell a retry from a new capture on its own: the token is what makes them distinguishable. Reuse the same clientToken when retrying the same capture (the original result is returned and the provider is not charged again); a new clientToken always requests a new capture.
+            user_id: <p>The user ID associated with this payment intent.</p>
+            agent_name: <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn: <p>The ARN of the payment manager that owns this payment intent.</p>
+            payment_intent_id: <p>The ID of the payment intent to capture. The payment intent must be in the <code>AUTHORIZED</code> or <code>PARTIALLY_CAPTURED</code> status, or, for the <code>SETUP</code> capture strategy, in the <code>SAVED</code> status.</p>
+            capture_amount: <p>The amount to capture. If you omit it, the service captures the remaining authorized amount, or, for the <code>SETUP</code> capture strategy, charges the rest of the total amount.</p>
+            client_token: <p>A unique, case-sensitive identifier for this capture. The Amazon Web Services SDKs and the Amazon Web Services CLI generate one automatically.</p> <p>Because you can capture a payment intent more than once, the token is what distinguishes a retry from a new capture. To retry a capture, use the same <code>clientToken</code>: the original result is returned, and the payment provider doesn't charge the buyer again. A new <code>clientToken</code> always requests a new capture.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -6419,15 +6419,15 @@ class BedrockAgentCoreClient:
             "capo_bedrock_agentcore.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_bedrock_agentcore.types.create_buyer_approval_url_response.CreateBuyerApprovalUrlResponse":
-        """Create an opaque URL for collecting buyer approval of the current PaymentIntent version. Authentication: IAM or OAuth
+        """<p>Creates a URL that the buyer opens to approve the current version of a payment intent. The URL is opaque, and it must first be opened before the time in <code>expiresAt</code>.</p>
 
         Args:
-            user_id: The user ID associated with this payment intent.
-            agent_name: The agent name associated with this request, used for observability.
-            payment_manager_arn: The ARN of the payment manager that owns this payment intent.
-            payment_intent_id: The ID of the payment intent whose current version requires approval.
-            parent_origin: The exact origin that is permitted to embed the Buyer Approval widget.
-            client_token: Idempotency token used to replay the original created URL response.
+            user_id: <p>The user ID associated with this payment intent.</p>
+            agent_name: <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn: <p>The ARN of the payment manager that owns this payment intent.</p>
+            payment_intent_id: <p>The ID of the payment intent whose current version the buyer approves.</p>
+            parent_origin: <p>The exact origin of the web page that is permitted to embed the buyer approval widget.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. A retry with the same token returns the original URL.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -6501,14 +6501,14 @@ class BedrockAgentCoreClient:
             "capo_bedrock_agentcore.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_bedrock_agentcore.types.initiate_payment_intent_response.InitiatePaymentIntentResponse":
-        """Initiate the approved payment intent with its stored payment connector. Creates a partner-side payment session only after Buyer Approval is confirmed for the current PaymentIntent version. The connector is selected at CreatePaymentIntent and loaded by the service. Authentication: IAM or OAuth
+        """<p>Initiates a payment intent with its payment connector after the buyer approves it. This operation creates a payment session with the payment provider, and it succeeds only after buyer approval is confirmed for the current version of the payment intent. The payment connector is the one that you specified when you created the payment intent.</p>
 
         Args:
-            user_id: The user ID associated with this payment intent.
-            agent_name: The agent name associated with this request, used for observability.
-            payment_manager_arn: The ARN of the payment manager that owns this payment intent.
-            payment_intent_id: The ID of the payment intent to initiate.
-            client_token: Idempotency token to ensure request uniqueness.
+            user_id: <p>The user ID associated with this payment intent.</p>
+            agent_name: <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn: <p>The ARN of the payment manager that owns this payment intent.</p>
+            payment_intent_id: <p>The ID of the payment intent to initiate.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>

@@ -119,6 +119,8 @@ def build_request(
     params: list[tuple[str, str]] = []
     if "test_template_arn" in input_:
         params.append(("testTemplateArn", input_["test_template_arn"]))
+    if "test_template_version" in input_:
+        params.append(("testTemplateVersion", input_["test_template_version"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = None
     signer = (

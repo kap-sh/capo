@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_codedeploy.types.deployment_config_name
     import capo_codedeploy.types.deployment_group_name
     import capo_codedeploy.types.deployment_mode
+    import capo_codedeploy.types.deployment_priority
     import capo_codedeploy.types.description
     import capo_codedeploy.types.ec2_deployment_options
     import capo_codedeploy.types.file_exists_behavior
@@ -61,6 +62,10 @@ class CreateDeploymentInput(TypedDict, closed=True):
     ec2_deployment_options: NotRequired[
         "capo_codedeploy.types.ec2_deployment_options.EC2DeploymentOptions"
     ]
+    priority: NotRequired[
+        "capo_codedeploy.types.deployment_priority.DeploymentPriority"
+    ]
+    """<p>The priority of the deployment. Valid values are <code>NORMAL</code> and <code>EXPEDITED</code>. Values are case-sensitive. If you don't specify a priority, <code>NORMAL</code> is used. Any other value is rejected with an <code>InvalidInputException</code>.</p> <p>To create an <code>EXPEDITED</code> deployment on any deployment group, you need permission for <code>codedeploy:StopDeployment</code> on that deployment group, because an expedited deployment can stop a waiting deployment. Without it, the request fails with an <code>AccessDeniedException</code>.</p> <p>On a deployment group that uses deployment queuing, an <code>EXPEDITED</code> deployment replaces the deployment that is waiting, regardless of who created it. The replaced deployment ends with status <code>Stopped</code> and error code <code>DEPLOYMENT_PREEMPTED</code>. Rollbacks are never replaced. On other deployment groups, the priority has no effect.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -131,6 +136,14 @@ def serialize_aws_json_1_1(value: CreateDeploymentInput) -> dict:
         out["ec2DeploymentOptions"] = (
             capo_codedeploy.types.ec2_deployment_options.serialize_aws_json_1_1(
                 value["ec2_deployment_options"]
+            )
+        )
+    if "priority" in value:
+        import capo_codedeploy.types.deployment_priority
+
+        out["priority"] = (
+            capo_codedeploy.types.deployment_priority.serialize_aws_json_1_1(
+                value["priority"]
             )
         )
     return out
@@ -208,6 +221,14 @@ def deserialize_aws_json_1_1(data: dict) -> CreateDeploymentInput:
                 data["ec2DeploymentOptions"]
             )
         )
+    if data.get("priority") is not None:
+        import capo_codedeploy.types.deployment_priority
+
+        out["priority"] = (
+            capo_codedeploy.types.deployment_priority.deserialize_aws_json_1_1(
+                data["priority"]
+            )
+        )
     return out
 
 
@@ -274,6 +295,12 @@ def serialize_cbor(value: CreateDeploymentInput) -> dict:
             capo_codedeploy.types.ec2_deployment_options.serialize_cbor(
                 value["ec2_deployment_options"]
             )
+        )
+    if "priority" in value:
+        import capo_codedeploy.types.deployment_priority
+
+        out["priority"] = capo_codedeploy.types.deployment_priority.serialize_cbor(
+            value["priority"]
         )
     return out
 
@@ -345,5 +372,11 @@ def deserialize_cbor(data: dict) -> CreateDeploymentInput:
             capo_codedeploy.types.ec2_deployment_options.deserialize_cbor(
                 data["ec2DeploymentOptions"]
             )
+        )
+    if data.get("priority") is not None:
+        import capo_codedeploy.types.deployment_priority
+
+        out["priority"] = capo_codedeploy.types.deployment_priority.deserialize_cbor(
+            data["priority"]
         )
     return out

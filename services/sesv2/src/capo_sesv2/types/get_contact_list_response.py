@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_sesv2.types.contact_attributes_schema_details_map
     import capo_sesv2.types.contact_list_name
     import capo_sesv2.types.description
     import capo_sesv2.types.tag_list
@@ -25,6 +26,10 @@ class GetContactListResponse(TypedDict, closed=True):
     """<p>A timestamp noting the last time the contact list was updated.</p>"""
     tags: NotRequired["capo_sesv2.types.tag_list.TagList"]
     """<p>The tags associated with a contact list.</p>"""
+    attributes_schema_details: NotRequired[
+        "capo_sesv2.types.contact_attributes_schema_details_map.ContactAttributesSchemaDetailsMap"
+    ]
+    """<p>The contact attributes schema of the contact list. The map contains the type and the status of each attribute, keyed by attribute name.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -54,6 +59,14 @@ def serialize_json(value: GetContactListResponse) -> dict:
         import capo_sesv2.types.tag_list
 
         out["Tags"] = capo_sesv2.types.tag_list.serialize_json(value["tags"])
+    if "attributes_schema_details" in value:
+        import capo_sesv2.types.contact_attributes_schema_details_map
+
+        out["AttributesSchemaDetails"] = (
+            capo_sesv2.types.contact_attributes_schema_details_map.serialize_json(
+                value["attributes_schema_details"]
+            )
+        )
     return out
 
 
@@ -83,4 +96,12 @@ def deserialize_json(data: dict) -> GetContactListResponse:
         import capo_sesv2.types.tag_list
 
         out["tags"] = capo_sesv2.types.tag_list.deserialize_json(data["Tags"])
+    if data.get("AttributesSchemaDetails") is not None:
+        import capo_sesv2.types.contact_attributes_schema_details_map
+
+        out["attributes_schema_details"] = (
+            capo_sesv2.types.contact_attributes_schema_details_map.deserialize_json(
+                data["AttributesSchemaDetails"]
+            )
+        )
     return out

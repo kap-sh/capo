@@ -6,6 +6,7 @@ UsageType: TypeAlias = Literal[
     "COMPUTE",
     "LICENSE",
     "PERSISTENT_VOLUME",
+    "COMPUTE_IDLE",
 ]
 
 

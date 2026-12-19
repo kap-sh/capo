@@ -12,13 +12,13 @@ if TYPE_CHECKING:
 
 class RecoveryDetails(TypedDict, closed=True):
     earliest_recoverable_time: NotRequired["datetime.datetime"]
-    """<p>The earliest point in time that you can recover the cluster to. Absent when <code>recoveryPeriodInDays</code> is 0.</p>"""
+    """<p>The earliest point in time that you can recover the cluster to. Absent when <code>recoveryPeriodInDays</code> is 0, and absent until the cluster first becomes <code>ACTIVE</code>.</p>"""
     recovery_period_in_days: (
         "capo_dsql.types.recovery_period_in_days.RecoveryPeriodInDays"
     )
     """<p>The number of days that you can recover the cluster to an earlier point in time. A value of 0 means that the cluster is opted out of point-in-time recovery.</p>"""
     recoverable_until: NotRequired["datetime.datetime"]
-    """<p>The time when the recovery window of a deleted cluster closes: its deletion time plus its recovery period. After this time, you can no longer recover the cluster. Present only when the status is <code>DELETED</code>.</p>"""
+    """<p>The time until which you can restore a deleted cluster: its deletion time plus its recovery period. After this time, Aurora DSQL permanently deletes the cluster. Present only when the status is <code>DELETING</code> or <code>DELETED</code> and the cluster can still be recovered.</p>"""
 
 
 # --- restJson1 ser/de ---

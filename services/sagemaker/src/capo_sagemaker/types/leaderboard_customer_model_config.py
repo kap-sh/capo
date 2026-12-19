@@ -20,7 +20,7 @@ class LeaderboardCustomerModelConfig(TypedDict, closed=True):
     dataset_arn: NotRequired[
         "capo_sagemaker.types.leaderboard_dataset_arn.LeaderboardDatasetArn"
     ]
-    """The dataset the candidate was evaluated on: the ARN of a SageMaker hub content DataSet, or the S3 URI of the dataset. Optional."""
+    """<p>The dataset that the candidate was evaluated on. Optional. Specify the ARN of a SageMaker hub content <code>DataSet</code>, or the Amazon S3 URI of the dataset.</p>"""
     eval_criteria_arn: NotRequired[
         "capo_sagemaker.types.leaderboard_eval_criteria_arn.LeaderboardEvalCriteriaArn"
     ]
@@ -32,7 +32,7 @@ class LeaderboardCustomerModelConfig(TypedDict, closed=True):
     dimensions: NotRequired[
         "capo_sagemaker.types.leaderboard_candidate_dimension_list.LeaderboardCandidateDimensionList"
     ]
-    """Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) Knowledge Base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once."""
+    """<p>Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) knowledge base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

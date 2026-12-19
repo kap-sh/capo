@@ -27,7 +27,7 @@ class PurchaseOptionSummary(TypedDict, closed=True):
     purchase_option_type: (
         "capo_marketplace_discovery.types.purchase_option_type.PurchaseOptionType"
     )
-    """<p>The type of purchase option. This field has one of the following values:</p> <dl> <dt>OFFER</dt> <dd> <p>An offer for a single product.</p> </dd> <dt>OFFERSET</dt> <dd> <p>An offer set that bundles offers for several products.</p> </dd> </dl>"""
+    """<p>The type of purchase option. This field has one of the following values:</p> <dl> <dt>OFFER</dt> <dd> <p>An offer for a single product.</p> </dd> <dt>OFFERSET</dt> <dd> <p>An offer set that bundles offers for several products.</p> </dd> <dt>PRINCIPAL_OFFER</dt> <dd> <p>An offer whose terms apply across multiple products.</p> </dd> </dl>"""
     purchase_option_name: NotRequired[
         "capo_marketplace_discovery.types.non_empty_string.NonEmptyString"
     ]
@@ -45,7 +45,7 @@ class PurchaseOptionSummary(TypedDict, closed=True):
     ]
     """<p>Badges indicating special attributes of the purchase option, such as private pricing or future-dated.</p>"""
     associated_entities: "capo_marketplace_discovery.types.purchase_option_associated_entity_list.PurchaseOptionAssociatedEntityList"
-    """<p>The products, offers, and offer sets associated with this purchase option.</p>"""
+    """<p>The products, offers, and offer sets associated with this purchase option. For <code>PRINCIPAL_OFFER</code> purchase options, this list is empty.</p>"""
 
 
 # --- restJson1 ser/de ---

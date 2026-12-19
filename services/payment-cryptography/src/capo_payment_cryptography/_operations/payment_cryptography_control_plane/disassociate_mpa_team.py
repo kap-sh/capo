@@ -21,6 +21,7 @@ import capo_payment_cryptography.errors.throttling_exception
 import capo_payment_cryptography.errors.validation_exception
 import capo_payment_cryptography.types.disassociate_mpa_team_input
 import capo_payment_cryptography.types.disassociate_mpa_team_output
+import capo_payment_cryptography.types.mpa_operation
 import capo_payment_cryptography.types.mpa_team_association
 from capo_payment_cryptography._protocol.errors import parse_error_metadata_json
 from capo_payment_cryptography._rule_engine._endpoint_rule_set import (

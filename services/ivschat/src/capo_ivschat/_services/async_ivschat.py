@@ -1007,7 +1007,7 @@ class AsyncivschatClient:
         Args:
             room_identifier: <p>Identifier of the room to which the event will be sent. Currently this must be an ARN.</p>
             event_name: <p>Application-defined name of the event to send to clients.</p>
-            attributes: <p>Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 1 KB total.</p>
+            attributes: <p>Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 4 KB total.</p>
 
         Raises:
             capo_ivschat.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1113,7 +1113,7 @@ class AsyncivschatClient:
 
         Args:
             resource_arn: <p>The ARN of the resource to be untagged. The ARN must be URL-encoded.</p>
-            tag_keys: <p>Array of tags to be removed. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging Amazon Web Services Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS Chat has no constraints beyond what is documented there.</p>
+            tag_keys: <p>Array of tag keys (strings) for the tags to be removed. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging Amazon Web Services Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS Chat has no constraints on tags beyond what is documented there.</p>
 
         Raises:
             capo_ivschat.errors.internal_server_exception.InternalServerException: <p/>

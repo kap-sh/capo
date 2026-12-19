@@ -12,6 +12,7 @@ import capo_appstream._auth._sigv4
 import capo_appstream._protocol.eventstream
 import capo_appstream.errors.concurrent_modification_exception
 import capo_appstream.errors.incompatible_image_exception
+import capo_appstream.errors.invalid_parameter_combination_exception
 import capo_appstream.errors.invalid_role_exception
 import capo_appstream.errors.operation_not_permitted_exception
 import capo_appstream.errors.resource_in_use_exception
@@ -41,6 +42,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "IncompatibleImageException":
             raise capo_appstream.errors.incompatible_image_exception.IncompatibleImageException.from_cbor(
+                data, message, response=response
+            )
+        case "InvalidParameterCombinationException":
+            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_cbor(
                 data, message, response=response
             )
         case "InvalidRoleException":

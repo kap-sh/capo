@@ -15,15 +15,15 @@ if TYPE_CHECKING:
 
 class CreateCodeFindingOutput(TypedDict, closed=True):
     finding_id: "capo_continuum.types.finding_id.FindingId"
-    """The unique identifier assigned to the finding."""
+    """<p>The identifier of the finding.</p>"""
     finding_arn: "capo_continuum.types.finding_arn.FindingArn"
-    """The ARN of the ingested finding."""
+    """<p>The Amazon Resource Name (ARN) of the finding.</p>"""
     title: "capo_continuum.types.finding_title.FindingTitle"
-    """The title extracted from the submitted document. Always populated at ingestion."""
+    """<p>The title.</p>"""
     status: "capo_continuum.types.finding_status.FindingStatus"
-    """The finding's current lifecycle status -- SUBMITTED for a newly ingested finding, or the finding's present status when an idempotent retry replays an already-processed finding."""
+    """<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>"""
     created_at: "datetime.datetime"
-    """The timestamp when the finding was ingested."""
+    """<p>The timestamp when the resource was created.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -139,6 +139,7 @@ if TYPE_CHECKING:
     import capo_connect.types.boxed_boolean
     import capo_connect.types.campaign_id
     import capo_connect.types.channel
+    import capo_connect.types.channels_config
     import capo_connect.types.chat_duration_in_minutes
     import capo_connect.types.chat_event
     import capo_connect.types.chat_message
@@ -29032,6 +29033,9 @@ class ConnectClient:
             "capo_connect.types.sign_in_config.SignInConfig"
         ] = None,
         agent_config: Optional["capo_connect.types.agent_config.AgentConfig"] = None,
+        channels_config: Optional[
+            "capo_connect.types.channels_config.ChannelsConfig"
+        ] = None,
     ) -> "capo_connect.types.update_traffic_distribution_response.UpdateTrafficDistributionResponse":
         """<p>Updates the traffic distribution for a given traffic distribution group. </p> <important> <p>When you shift telephony traffic, also shift agents and/or agent sign-ins to ensure they can handle the calls in the other Region. If you don't shift the agents, voice calls will go to the shifted Region but there won't be any agents available to receive the calls.</p> </important> <note> <p>The <code>SignInConfig</code> distribution is available only on a default <code>TrafficDistributionGroup</code> (see the <code>IsDefault</code> parameter in the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_TrafficDistributionGroup.html">TrafficDistributionGroup</a> data type). If you call <code>UpdateTrafficDistribution</code> with a modified <code>SignInConfig</code> and a non-default <code>TrafficDistributionGroup</code>, an <code>InvalidRequestException</code> is returned.</p> </note> <p>For more information about updating a traffic distribution group, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/update-telephony-traffic-distribution.html">Update telephony traffic distribution across Amazon Web Services Regions </a> in the <i>Connect Customer Administrator Guide</i>. </p> <p> <b>Important things to know</b> </p> <ul> <li> <p>Invoke the UpdateTrafficDistribution API in the region that should handle traffic.</p> </li> </ul>
 
@@ -29040,6 +29044,7 @@ class ConnectClient:
             telephony_config: <p>The distribution of traffic between the instance and its replica(s).</p>
             sign_in_config: <p>The distribution that determines which Amazon Web Services Regions should be used to sign in agents in to both the instance and its replica(s).</p>
             agent_config: <p>The distribution of agents between the instance and its replica(s).</p>
+            channels_config: <p>Specifies the distribution of every channel, including queued callbacks, in one request. If you also include <code>TelephonyConfig</code>, <code>AgentConfig</code>, or <code>SignInConfig</code>, Amazon Connect uses that distribution for its channel and applies <code>ChannelsConfig</code> to the remaining channels.</p> <p>Use <code>ChannelsConfig</code> to shift customer first callbacks between Regions. It doesn't affect agent first callbacks. You can use it only on a default <code>TrafficDistributionGroup</code>. If you call <code>UpdateTrafficDistribution</code> with <code>ChannelsConfig</code> on a non-default <code>TrafficDistributionGroup</code>, you get an <code>InvalidRequestException</code>.</p>
 
         Raises:
             capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -29077,6 +29082,8 @@ class ConnectClient:
             input_["sign_in_config"] = sign_in_config
         if agent_config is not None:
             input_["agent_config"] = agent_config
+        if channels_config is not None:
+            input_["channels_config"] = channels_config
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

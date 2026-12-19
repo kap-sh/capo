@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class CreateCodeScanInput(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """Environment to scan."""
+    """<p>The identifier of the environment.</p>"""
     client_token: NotRequired["capo_continuum.types.scan_client_token.ScanClientToken"]
-    """An optional token identifying one scan request for this environment. SDKs generate a token when omitted. If a request reaches the service without a token, the service generates one for that request, so each request without a token starts a new scan. To retry a request after a lost response, supply the same token on the same environment; once a request with that token has succeeded, a retry returns the original scan. Concurrent requests with the same token, or a retry after a request that failed partway through, can leave an additional scan, which may end FAILED as superseded. A token is bound to its scan for as long as the service retains the scan's build record, with no shorter expiry. Deleting the environment makes the binding inaccessible: a later request with the token returns ResourceNotFoundException."""
+    """<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>"""
 
 
 # --- restJson1 ser/de ---

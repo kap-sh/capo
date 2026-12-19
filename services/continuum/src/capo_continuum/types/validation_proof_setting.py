@@ -13,11 +13,11 @@ class ValidationProofSetting(TypedDict, closed=True):
     test_boundary: (
         "capo_continuum.types.validation_proof_setting_text.ValidationProofSettingText"
     )
-    """What was exercised for real. Plain text, including literal technical expressions."""
+    """<p>What was exercised for real. Plain text, including literal technical expressions.</p>"""
     conditions: "capo_continuum.types.validation_proof_setting_items.ValidationProofSettingItems"
-    """Preconditions the agent declared. Empty means none declared."""
+    """<p>Preconditions the agent declared. Empty means none declared.</p>"""
     substitutions: "capo_continuum.types.validation_proof_setting_items.ValidationProofSettingItems"
-    """Mocks or substitutes the agent declared. Empty means none declared."""
+    """<p>Mocks or substitutes the agent declared. Empty means none declared.</p>"""
 
 
 # --- restJson1 ser/de ---

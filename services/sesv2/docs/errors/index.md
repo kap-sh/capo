@@ -6,6 +6,7 @@
 - [ConcurrentModificationException](ConcurrentModificationException.md)
 - [ConflictException](ConflictException.md)
 - [DeserializationError](DeserializationError.md)
+- [DnsSetupNotSupportedException](DnsSetupNotSupportedException.md)
 - [InternalServiceErrorException](InternalServiceErrorException.md)
 - [InvalidNextTokenException](InvalidNextTokenException.md)
 - [LimitExceededException](LimitExceededException.md)

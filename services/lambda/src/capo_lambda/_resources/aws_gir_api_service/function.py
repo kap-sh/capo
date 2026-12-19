@@ -26,6 +26,8 @@ if TYPE_CHECKING:
     import capo_lambda.types.blob
     import capo_lambda.types.blob_stream
     import capo_lambda.types.boolean
+    import capo_lambda.types.cancel_durable_execution_job_request
+    import capo_lambda.types.cancel_durable_execution_job_response
     import capo_lambda.types.capacity_provider_config
     import capo_lambda.types.code_signing_config_arn
     import capo_lambda.types.concurrency
@@ -39,6 +41,10 @@ if TYPE_CHECKING:
     import capo_lambda.types.delete_function_url_config_request
     import capo_lambda.types.description
     import capo_lambda.types.durable_config
+    import capo_lambda.types.durable_execution_job
+    import capo_lambda.types.durable_execution_job_id
+    import capo_lambda.types.durable_execution_job_status_list
+    import capo_lambda.types.durable_execution_job_type
     import capo_lambda.types.durable_execution_name
     import capo_lambda.types.environment
     import capo_lambda.types.ephemeral_storage
@@ -57,6 +63,8 @@ if TYPE_CHECKING:
     import capo_lambda.types.function_url_qualifier
     import capo_lambda.types.function_version
     import capo_lambda.types.function_version_latest_published
+    import capo_lambda.types.get_durable_execution_job_request
+    import capo_lambda.types.get_durable_execution_job_response
     import capo_lambda.types.get_function_code_signing_config_request
     import capo_lambda.types.get_function_code_signing_config_response
     import capo_lambda.types.get_function_concurrency_request
@@ -85,8 +93,11 @@ if TYPE_CHECKING:
     import capo_lambda.types.invoke_with_response_stream_request
     import capo_lambda.types.invoke_with_response_stream_response
     import capo_lambda.types.item_count
+    import capo_lambda.types.job_list_max_items
     import capo_lambda.types.kms_key_arn
     import capo_lambda.types.layer_list
+    import capo_lambda.types.list_durable_execution_jobs_request
+    import capo_lambda.types.list_durable_execution_jobs_response
     import capo_lambda.types.list_durable_executions_by_function_request
     import capo_lambda.types.list_durable_executions_by_function_response
     import capo_lambda.types.list_function_url_configs_request
@@ -128,6 +139,10 @@ if TYPE_CHECKING:
     import capo_lambda.types.s3_object_storage_mode
     import capo_lambda.types.s3_object_version
     import capo_lambda.types.snap_start
+    import capo_lambda.types.stop_durable_executions_by_function_request
+    import capo_lambda.types.stop_durable_executions_by_function_response
+    import capo_lambda.types.stop_durable_executions_by_function_status_filter_list
+    import capo_lambda.types.stop_reason
     import capo_lambda.types.string
     import capo_lambda.types.tags
     import capo_lambda.types.tenancy_config
@@ -245,7 +260,7 @@ class Function:
             capacity_provider_config: <p>Configuration for the capacity provider that manages compute resources for Lambda functions.</p>
             durable_config: <p>Configuration settings for durable functions. Enables creating functions with durability that can remember their state and continue execution even after interruptions.</p>
             runtime_config: <p>The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.</p>
-            accelerator_config: <p>The accelerator resource settings for a Lambda execution environment.</p>
+            accelerator_config: <p>The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (<code>CapacityProviderConfig</code>) for Lambda Managed Instances.</p>
 
         Raises:
             capo_lambda.errors.code_signing_config_not_found_exception.CodeSigningConfigNotFoundException: <p>The specified code signing configuration does not exist.</p>
@@ -881,7 +896,7 @@ class Function:
             capacity_provider_config: <p>Configuration for the capacity provider that manages compute resources for Lambda functions.</p>
             durable_config: <p>Configuration settings for <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html">durable functions</a>, including execution timeout, retention period for execution history, and an optional ARN of the Key Management Service (KMS) customer managed key that is used to encrypt your durable execution's payload data, including input, output, and error payloads.</p>
             runtime_config: <p>The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.</p>
-            accelerator_config: <p>The accelerator resource settings for a Lambda execution environment.</p>
+            accelerator_config: <p>The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (<code>CapacityProviderConfig</code>) for Lambda Managed Instances.</p>
 
         Raises:
             capo_lambda.errors.code_signing_config_not_found_exception.CodeSigningConfigNotFoundException: <p>The specified code signing configuration does not exist.</p>
@@ -987,6 +1002,58 @@ class Function:
             input_["runtime_config"] = runtime_config
         if accelerator_config is not None:
             input_["accelerator_config"] = accelerator_config
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def cancel_durable_execution_job(
+        self,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
+        job_id: "capo_lambda.types.durable_execution_job_id.DurableExecutionJobId",
+        *,
+        config_overrides: Optional[LambdaClientConfig] = None,
+    ) -> "capo_lambda.types.cancel_durable_execution_job_response.CancelDurableExecutionJobResponse":
+        """<p>Cancels a job. The job status changes to <code>CANCELLING</code>, and then to <code>CANCELLED</code>. If the job finishes before Lambda processes the cancellation, its status changes to <code>COMPLETED</code>, <code>FAILED</code>, or <code>TIMED_OUT</code> instead. Executions that the job already stopped stay stopped.</p> <p>If the job status is already <code>CANCELLING</code> or <code>CANCELLED</code>, this operation returns a successful response with the current status. If the job already finished with the status <code>COMPLETED</code>, <code>FAILED</code>, or <code>TIMED_OUT</code>, this operation returns a <code>ResourceConflictException</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cancel">Cancelling a job</a>.</p>
+
+        Args:
+            function_name: <p>The name or ARN of the Lambda durable function. You can specify the function in one of the following formats:</p> <ul> <li> <p>Function name, such as <code>my-function</code> or <code>my-function:1</code> with a version.</p> </li> <li> <p>Function ARN, such as <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p>Partial ARN, such as <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or <code>$LATEST</code> to any of the formats. For a function that uses Lambda Managed Instances, you can also append <code>$LATEST.PUBLISHED</code>. You can't specify an alias. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p> <p>You don't need to specify a version. If you do, and the job wasn't started for that version or covers all versions, this operation returns a <code>ResourceNotFoundException</code>.</p>
+            job_id: <p>The ID of the job. <code>StopDurableExecutionsByFunction</code> returns this ID when it starts the job.</p>
+
+        Raises:
+            capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
+            capo_lambda.errors.resource_conflict_exception.ResourceConflictException: <p>The resource already exists, or another operation is in progress.</p>
+            capo_lambda.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource specified in the request does not exist.</p>
+            capo_lambda.errors.service_exception.ServiceException: <p>The Lambda service encountered an internal error.</p>
+            capo_lambda.errors.too_many_requests_exception.TooManyRequestsException: <p>The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda quotas</a>.</p>
+            capo_lambda.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_lambda.types.cancel_durable_execution_job_request.CancelDurableExecutionJobRequest]",
+        ) -> OperationResponse[
+            "capo_lambda.types.cancel_durable_execution_job_response.CancelDurableExecutionJobResponse"
+        ]:
+            import capo_lambda._operations.aws_gir_api_service.cancel_durable_execution_job
+
+            output, http_response = (
+                capo_lambda._operations.aws_gir_api_service.cancel_durable_execution_job.cancel_durable_execution_job(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides, OperationLogging("CancelDurableExecutionJob")
+        )
+        input_: capo_lambda.types.cancel_durable_execution_job_request.CancelDurableExecutionJobRequest = {
+            "function_name": function_name,
+            "job_id": job_id,
+        }
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1154,6 +1221,57 @@ class Function:
         }
         if qualifier is not None:
             input_["qualifier"] = qualifier
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_durable_execution_job(
+        self,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
+        job_id: "capo_lambda.types.durable_execution_job_id.DurableExecutionJobId",
+        *,
+        config_overrides: Optional[LambdaClientConfig] = None,
+    ) -> "capo_lambda.types.get_durable_execution_job_response.GetDurableExecutionJobResponse":
+        """<p>Returns details about a job, including its status. For a <code>StopDurableExecutionsByFunction</code> job, the response also includes the filters that you specified and how many executions the job has stopped. Lambda keeps a job for at least 90 days after it finishes.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking jobs</a>.</p>
+
+        Args:
+            function_name: <p>The name or ARN of the Lambda durable function. You can specify the function in one of the following formats:</p> <ul> <li> <p>Function name, such as <code>my-function</code> or <code>my-function:1</code> with a version.</p> </li> <li> <p>Function ARN, such as <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p>Partial ARN, such as <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or <code>$LATEST</code> to any of the formats. For a function that uses Lambda Managed Instances, you can also append <code>$LATEST.PUBLISHED</code>. You can't specify an alias. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p> <p>You don't need to specify a version. If you do, and the job wasn't started for that version or covers all versions, this operation returns a <code>ResourceNotFoundException</code>.</p>
+            job_id: <p>The ID of the job. <code>StopDurableExecutionsByFunction</code> returns this ID when it starts the job.</p>
+
+        Raises:
+            capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
+            capo_lambda.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource specified in the request does not exist.</p>
+            capo_lambda.errors.service_exception.ServiceException: <p>The Lambda service encountered an internal error.</p>
+            capo_lambda.errors.too_many_requests_exception.TooManyRequestsException: <p>The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda quotas</a>.</p>
+            capo_lambda.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_lambda.types.get_durable_execution_job_request.GetDurableExecutionJobRequest]",
+        ) -> OperationResponse[
+            "capo_lambda.types.get_durable_execution_job_response.GetDurableExecutionJobResponse"
+        ]:
+            import capo_lambda._operations.aws_gir_api_service.get_durable_execution_job
+
+            output, http_response = (
+                capo_lambda._operations.aws_gir_api_service.get_durable_execution_job.get_durable_execution_job(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides, OperationLogging("GetDurableExecutionJob")
+        )
+        input_: capo_lambda.types.get_durable_execution_job_request.GetDurableExecutionJobRequest = {
+            "function_name": function_name,
+            "job_id": job_id,
+        }
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -2001,6 +2119,86 @@ class Function:
         finally:
             response.response.close()
 
+    def list_durable_execution_jobs(
+        self,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
+        *,
+        config_overrides: Optional[LambdaClientConfig] = None,
+        qualifier: Optional[
+            "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
+        ] = None,
+        job_statuses: Optional[
+            "capo_lambda.types.durable_execution_job_status_list.DurableExecutionJobStatusList"
+        ] = None,
+        job_type: Optional[
+            "capo_lambda.types.durable_execution_job_type.DurableExecutionJobType"
+        ] = None,
+        dry_run: Optional["capo_lambda.types.boolean.Boolean"] = None,
+        marker: Optional["capo_lambda.types.string.String"] = None,
+        max_items: Optional[
+            "capo_lambda.types.job_list_max_items.JobListMaxItems"
+        ] = None,
+    ) -> "capo_lambda.types.list_durable_execution_jobs_response.ListDurableExecutionJobsResponse":
+        """<p>Returns the jobs for a Lambda durable function, newest first. You can filter the results by job status, job type, and whether the job is a dry run.</p> <p>If you specify a version in <code>FunctionName</code> or <code>Qualifier</code>, this operation returns only the jobs that you started for that version, not jobs that cover all versions. If you don't specify a version, this operation returns every job for the function. A job that you just started might not appear right away. To get a job by ID, call <code>GetDurableExecutionJob</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking jobs</a>.</p>
+
+        Args:
+            function_name: <p>The name or ARN of the Lambda durable function. You can specify the function in one of the following formats:</p> <ul> <li> <p>Function name, such as <code>my-function</code> or <code>my-function:1</code> with a version.</p> </li> <li> <p>Function ARN, such as <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p>Partial ARN, such as <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or <code>$LATEST</code> to any of the formats. For a function that uses Lambda Managed Instances, you can also append <code>$LATEST.PUBLISHED</code>. You can't specify an alias. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            qualifier: <p>Return only the jobs that you started for this function version. Specify a version number or <code>$LATEST</code>. For a function that uses Lambda Managed Instances, you can also specify <code>$LATEST.PUBLISHED</code>. You can't specify an alias. If you also specify a version in <code>FunctionName</code>, the two values must match.</p>
+            job_statuses: <p>Return only the jobs that have one of these statuses. Each status can appear only once. Specify any of the following values:</p> <ul> <li> <p> <code>IN_PROGRESS</code> – The job is running. A job is active while its status is <code>IN_PROGRESS</code> or <code>CANCELLING</code>.</p> </li> <li> <p> <code>CANCELLING</code> – A <code>CancelDurableExecutionJob</code> request is cancelling the job. The job then changes to <code>CANCELLED</code>, or to <code>COMPLETED</code>, <code>FAILED</code>, or <code>TIMED_OUT</code> if it finishes before Lambda processes the cancellation.</p> </li> <li> <p> <code>CANCELLED</code> – A <code>CancelDurableExecutionJob</code> request cancelled the job.</p> </li> <li> <p> <code>COMPLETED</code> – The job processed every matching execution that it found.</p> </li> <li> <p> <code>FAILED</code> – The job failed. For details, see <code>FailureReason</code> in the <code>GetDurableExecutionJob</code> response.</p> </li> <li> <p> <code>TIMED_OUT</code> – The job didn't finish within 12 hours.</p> </li> </ul>
+            job_type: <p>Return only the jobs of this type.</p>
+            dry_run: <p>Specifies whether to return only dry-run jobs (<code>true</code>) or only jobs that stop executions (<code>false</code>). If you don't specify this parameter, the response includes both.</p>
+            marker: <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results. Use the same <code>FunctionName</code>, <code>Qualifier</code>, and filters as the previous request. A pagination token expires after 24 hours.</p>
+            max_items: <p>The maximum number of jobs to return (1-1000). The default is 100.</p>
+
+        Raises:
+            capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
+            capo_lambda.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource specified in the request does not exist.</p>
+            capo_lambda.errors.service_exception.ServiceException: <p>The Lambda service encountered an internal error.</p>
+            capo_lambda.errors.too_many_requests_exception.TooManyRequestsException: <p>The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda quotas</a>.</p>
+            capo_lambda.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_lambda.types.list_durable_execution_jobs_request.ListDurableExecutionJobsRequest]",
+        ) -> OperationResponse[
+            "capo_lambda.types.list_durable_execution_jobs_response.ListDurableExecutionJobsResponse"
+        ]:
+            import capo_lambda._operations.aws_gir_api_service.list_durable_execution_jobs
+
+            output, http_response = (
+                capo_lambda._operations.aws_gir_api_service.list_durable_execution_jobs.list_durable_execution_jobs(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides, OperationLogging("ListDurableExecutionJobs")
+        )
+        input_: capo_lambda.types.list_durable_execution_jobs_request.ListDurableExecutionJobsRequest = {
+            "function_name": function_name
+        }
+        if qualifier is not None:
+            input_["qualifier"] = qualifier
+        if job_statuses is not None:
+            input_["job_statuses"] = job_statuses
+        if job_type is not None:
+            input_["job_type"] = job_type
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if marker is not None:
+            input_["marker"] = marker
+        if max_items is not None:
+            input_["max_items"] = max_items
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def list_durable_executions_by_function(
         self,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
@@ -2374,6 +2572,78 @@ class Function:
         response.response.close()
         return response.output
 
+    def stop_durable_executions_by_function(
+        self,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
+        execution_statuses: "capo_lambda.types.stop_durable_executions_by_function_status_filter_list.StopDurableExecutionsByFunctionStatusFilterList",
+        *,
+        config_overrides: Optional[LambdaClientConfig] = None,
+        qualifier: Optional[
+            "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
+        ] = None,
+        started_before: Optional[
+            "capo_lambda.types.execution_timestamp.ExecutionTimestamp"
+        ] = None,
+        stop_reason: Optional["capo_lambda.types.stop_reason.StopReason"] = None,
+        dry_run: Optional["capo_lambda.types.boolean.Boolean"] = None,
+    ) -> "capo_lambda.types.stop_durable_executions_by_function_response.StopDurableExecutionsByFunctionResponse":
+        """<p>Starts a <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html">durable execution job</a> that stops the durable executions of a Lambda durable function that match the filters. Stopped executions change to <code>STOPPED</code> and can't be resumed. You get a job ID back right away. To track the job, call <code>GetDurableExecutionJob</code>, and to stop it, call <code>CancelDurableExecutionJob</code>.</p> <p>To use this operation, you must also have permission for <code>lambda:StopDurableExecution</code> on the function's durable executions, because the job stops each execution by calling <code>StopDurableExecution</code> as you. If a stop request is denied or fails with an error that can't be retried, the job fails, and <code>FailureReason</code> says why. Executions that the job already stopped stay stopped. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-security.html#durable-bulk-job-permissions">Permissions for durable execution jobs</a>.</p> <p>The job can miss an execution that changes status while the job runs, or one that started shortly before the job and isn't listed yet. If matching executions remain after the job finishes, start another job.</p> <p>A function version can have one active job (status <code>IN_PROGRESS</code> or <code>CANCELLING</code>), and a job that covers all versions blocks every other job for the function. A conflicting request returns a <code>ResourceConflictException</code>. An account can have up to 5 active jobs in each Amazon Web Services Region. Beyond that, this operation returns a <code>TooManyRequestsException</code> with the reason <code>ConcurrentJobLimitExceeded</code>. Wait for a job to finish, or cancel one, before you start another. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-limits">Stop job limits</a>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html">Stopping executions in bulk</a>.</p>
+
+        Args:
+            function_name: <p>The name or ARN of the Lambda durable function. You can specify the function in one of the following formats:</p> <ul> <li> <p>Function name, such as <code>my-function</code> or <code>my-function:1</code> with a version.</p> </li> <li> <p>Function ARN, such as <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p>Partial ARN, such as <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or <code>$LATEST</code> to any of the formats. For a function that uses Lambda Managed Instances, you can also append <code>$LATEST.PUBLISHED</code>. You can't specify an alias. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            execution_statuses: <p>The statuses of the executions to stop. Specify <code>RUNNING</code>, <code>PAUSED</code>, or both. Each status can appear only once. The job doesn't stop executions in other statuses, including <code>PAUSING</code>.</p>
+            qualifier: <p>The function version whose executions to stop. Specify a version number or <code>$LATEST</code>. For a function that uses Lambda Managed Instances, you can also specify <code>$LATEST.PUBLISHED</code>. You can't specify an alias. If you also specify a version in <code>FunctionName</code>, the two values must match. If you don't specify a version, the job stops the executions of all versions.</p>
+            started_before: <p>Stop only executions that started before this time. The default is the time when Lambda receives the request, so the job doesn't stop executions that start after you call this operation. Specify the time in Unix timestamp format. To allow for clock differences, the value can be up to 15 minutes later than the current time.</p>
+            stop_reason: <p>A description of why you're stopping the executions. <code>GetDurableExecutionJob</code> returns this value. Lambda doesn't add it to the stopped executions. Don't include sensitive information.</p>
+            dry_run: <p>Specifies whether to count the executions that match the filters without stopping them. <code>GetDurableExecutionJob</code> returns the count in <code>ApproximateExecutionsToStopCount</code>. A dry-run job counts toward the same job limits as a job that stops executions. The default value is <code>false</code>. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-dry-run">Preview a stop job with a dry run</a>.</p>
+
+        Raises:
+            capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
+            capo_lambda.errors.resource_conflict_exception.ResourceConflictException: <p>The resource already exists, or another operation is in progress.</p>
+            capo_lambda.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource specified in the request does not exist.</p>
+            capo_lambda.errors.service_exception.ServiceException: <p>The Lambda service encountered an internal error.</p>
+            capo_lambda.errors.too_many_requests_exception.TooManyRequestsException: <p>The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda quotas</a>.</p>
+            capo_lambda.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_lambda.types.stop_durable_executions_by_function_request.StopDurableExecutionsByFunctionRequest]",
+        ) -> OperationResponse[
+            "capo_lambda.types.stop_durable_executions_by_function_response.StopDurableExecutionsByFunctionResponse"
+        ]:
+            import capo_lambda._operations.aws_gir_api_service.stop_durable_executions_by_function
+
+            output, http_response = (
+                capo_lambda._operations.aws_gir_api_service.stop_durable_executions_by_function.stop_durable_executions_by_function(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides, OperationLogging("StopDurableExecutionsByFunction")
+        )
+        input_: capo_lambda.types.stop_durable_executions_by_function_request.StopDurableExecutionsByFunctionRequest = {
+            "function_name": function_name,
+            "execution_statuses": execution_statuses,
+        }
+        if qualifier is not None:
+            input_["qualifier"] = qualifier
+        if started_before is not None:
+            input_["started_before"] = started_before
+        if stop_reason is not None:
+            input_["stop_reason"] = stop_reason
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def update_function_url_config(
         self,
         function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
@@ -2541,7 +2811,7 @@ class AsyncFunction:
             capacity_provider_config: <p>Configuration for the capacity provider that manages compute resources for Lambda functions.</p>
             durable_config: <p>Configuration settings for durable functions. Enables creating functions with durability that can remember their state and continue execution even after interruptions.</p>
             runtime_config: <p>The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.</p>
-            accelerator_config: <p>The accelerator resource settings for a Lambda execution environment.</p>
+            accelerator_config: <p>The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (<code>CapacityProviderConfig</code>) for Lambda Managed Instances.</p>
 
         Raises:
             capo_lambda.errors.code_signing_config_not_found_exception.CodeSigningConfigNotFoundException: <p>The specified code signing configuration does not exist.</p>
@@ -3184,7 +3454,7 @@ class AsyncFunction:
             capacity_provider_config: <p>Configuration for the capacity provider that manages compute resources for Lambda functions.</p>
             durable_config: <p>Configuration settings for <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html">durable functions</a>, including execution timeout, retention period for execution history, and an optional ARN of the Key Management Service (KMS) customer managed key that is used to encrypt your durable execution's payload data, including input, output, and error payloads.</p>
             runtime_config: <p>The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.</p>
-            accelerator_config: <p>The accelerator resource settings for a Lambda execution environment.</p>
+            accelerator_config: <p>The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (<code>CapacityProviderConfig</code>) for Lambda Managed Instances.</p>
 
         Raises:
             capo_lambda.errors.code_signing_config_not_found_exception.CodeSigningConfigNotFoundException: <p>The specified code signing configuration does not exist.</p>
@@ -3291,6 +3561,59 @@ class AsyncFunction:
             input_["runtime_config"] = runtime_config
         if accelerator_config is not None:
             input_["accelerator_config"] = accelerator_config
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def cancel_durable_execution_job(
+        self,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
+        job_id: "capo_lambda.types.durable_execution_job_id.DurableExecutionJobId",
+        *,
+        config_overrides: Optional[AsyncLambdaClientConfig] = None,
+    ) -> "capo_lambda.types.cancel_durable_execution_job_response.CancelDurableExecutionJobResponse":
+        """<p>Cancels a job. The job status changes to <code>CANCELLING</code>, and then to <code>CANCELLED</code>. If the job finishes before Lambda processes the cancellation, its status changes to <code>COMPLETED</code>, <code>FAILED</code>, or <code>TIMED_OUT</code> instead. Executions that the job already stopped stay stopped.</p> <p>If the job status is already <code>CANCELLING</code> or <code>CANCELLED</code>, this operation returns a successful response with the current status. If the job already finished with the status <code>COMPLETED</code>, <code>FAILED</code>, or <code>TIMED_OUT</code>, this operation returns a <code>ResourceConflictException</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cancel">Cancelling a job</a>.</p>
+
+        Args:
+            function_name: <p>The name or ARN of the Lambda durable function. You can specify the function in one of the following formats:</p> <ul> <li> <p>Function name, such as <code>my-function</code> or <code>my-function:1</code> with a version.</p> </li> <li> <p>Function ARN, such as <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p>Partial ARN, such as <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or <code>$LATEST</code> to any of the formats. For a function that uses Lambda Managed Instances, you can also append <code>$LATEST.PUBLISHED</code>. You can't specify an alias. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p> <p>You don't need to specify a version. If you do, and the job wasn't started for that version or covers all versions, this operation returns a <code>ResourceNotFoundException</code>.</p>
+            job_id: <p>The ID of the job. <code>StopDurableExecutionsByFunction</code> returns this ID when it starts the job.</p>
+
+        Raises:
+            capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
+            capo_lambda.errors.resource_conflict_exception.ResourceConflictException: <p>The resource already exists, or another operation is in progress.</p>
+            capo_lambda.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource specified in the request does not exist.</p>
+            capo_lambda.errors.service_exception.ServiceException: <p>The Lambda service encountered an internal error.</p>
+            capo_lambda.errors.too_many_requests_exception.TooManyRequestsException: <p>The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda quotas</a>.</p>
+            capo_lambda.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_lambda.types.cancel_durable_execution_job_request.CancelDurableExecutionJobRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_lambda.types.cancel_durable_execution_job_response.CancelDurableExecutionJobResponse"
+        ]:
+            import capo_lambda._operations.aws_gir_api_service.cancel_durable_execution_job
+
+            (
+                output,
+                http_response,
+            ) = await capo_lambda._operations.aws_gir_api_service.cancel_durable_execution_job.async_cancel_durable_execution_job(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides, OperationLogging("CancelDurableExecutionJob")
+        )
+        input_: capo_lambda.types.cancel_durable_execution_job_request.CancelDurableExecutionJobRequest = {
+            "function_name": function_name,
+            "job_id": job_id,
+        }
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -3461,6 +3784,58 @@ class AsyncFunction:
         }
         if qualifier is not None:
             input_["qualifier"] = qualifier
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_durable_execution_job(
+        self,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
+        job_id: "capo_lambda.types.durable_execution_job_id.DurableExecutionJobId",
+        *,
+        config_overrides: Optional[AsyncLambdaClientConfig] = None,
+    ) -> "capo_lambda.types.get_durable_execution_job_response.GetDurableExecutionJobResponse":
+        """<p>Returns details about a job, including its status. For a <code>StopDurableExecutionsByFunction</code> job, the response also includes the filters that you specified and how many executions the job has stopped. Lambda keeps a job for at least 90 days after it finishes.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking jobs</a>.</p>
+
+        Args:
+            function_name: <p>The name or ARN of the Lambda durable function. You can specify the function in one of the following formats:</p> <ul> <li> <p>Function name, such as <code>my-function</code> or <code>my-function:1</code> with a version.</p> </li> <li> <p>Function ARN, such as <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p>Partial ARN, such as <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or <code>$LATEST</code> to any of the formats. For a function that uses Lambda Managed Instances, you can also append <code>$LATEST.PUBLISHED</code>. You can't specify an alias. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p> <p>You don't need to specify a version. If you do, and the job wasn't started for that version or covers all versions, this operation returns a <code>ResourceNotFoundException</code>.</p>
+            job_id: <p>The ID of the job. <code>StopDurableExecutionsByFunction</code> returns this ID when it starts the job.</p>
+
+        Raises:
+            capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
+            capo_lambda.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource specified in the request does not exist.</p>
+            capo_lambda.errors.service_exception.ServiceException: <p>The Lambda service encountered an internal error.</p>
+            capo_lambda.errors.too_many_requests_exception.TooManyRequestsException: <p>The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda quotas</a>.</p>
+            capo_lambda.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_lambda.types.get_durable_execution_job_request.GetDurableExecutionJobRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_lambda.types.get_durable_execution_job_response.GetDurableExecutionJobResponse"
+        ]:
+            import capo_lambda._operations.aws_gir_api_service.get_durable_execution_job
+
+            (
+                output,
+                http_response,
+            ) = await capo_lambda._operations.aws_gir_api_service.get_durable_execution_job.async_get_durable_execution_job(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides, OperationLogging("GetDurableExecutionJob")
+        )
+        input_: capo_lambda.types.get_durable_execution_job_request.GetDurableExecutionJobRequest = {
+            "function_name": function_name,
+            "job_id": job_id,
+        }
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -4319,6 +4694,87 @@ class AsyncFunction:
         finally:
             await response.response.aclose()
 
+    async def list_durable_execution_jobs(
+        self,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
+        *,
+        config_overrides: Optional[AsyncLambdaClientConfig] = None,
+        qualifier: Optional[
+            "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
+        ] = None,
+        job_statuses: Optional[
+            "capo_lambda.types.durable_execution_job_status_list.DurableExecutionJobStatusList"
+        ] = None,
+        job_type: Optional[
+            "capo_lambda.types.durable_execution_job_type.DurableExecutionJobType"
+        ] = None,
+        dry_run: Optional["capo_lambda.types.boolean.Boolean"] = None,
+        marker: Optional["capo_lambda.types.string.String"] = None,
+        max_items: Optional[
+            "capo_lambda.types.job_list_max_items.JobListMaxItems"
+        ] = None,
+    ) -> "capo_lambda.types.list_durable_execution_jobs_response.ListDurableExecutionJobsResponse":
+        """<p>Returns the jobs for a Lambda durable function, newest first. You can filter the results by job status, job type, and whether the job is a dry run.</p> <p>If you specify a version in <code>FunctionName</code> or <code>Qualifier</code>, this operation returns only the jobs that you started for that version, not jobs that cover all versions. If you don't specify a version, this operation returns every job for the function. A job that you just started might not appear right away. To get a job by ID, call <code>GetDurableExecutionJob</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking jobs</a>.</p>
+
+        Args:
+            function_name: <p>The name or ARN of the Lambda durable function. You can specify the function in one of the following formats:</p> <ul> <li> <p>Function name, such as <code>my-function</code> or <code>my-function:1</code> with a version.</p> </li> <li> <p>Function ARN, such as <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p>Partial ARN, such as <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or <code>$LATEST</code> to any of the formats. For a function that uses Lambda Managed Instances, you can also append <code>$LATEST.PUBLISHED</code>. You can't specify an alias. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            qualifier: <p>Return only the jobs that you started for this function version. Specify a version number or <code>$LATEST</code>. For a function that uses Lambda Managed Instances, you can also specify <code>$LATEST.PUBLISHED</code>. You can't specify an alias. If you also specify a version in <code>FunctionName</code>, the two values must match.</p>
+            job_statuses: <p>Return only the jobs that have one of these statuses. Each status can appear only once. Specify any of the following values:</p> <ul> <li> <p> <code>IN_PROGRESS</code> – The job is running. A job is active while its status is <code>IN_PROGRESS</code> or <code>CANCELLING</code>.</p> </li> <li> <p> <code>CANCELLING</code> – A <code>CancelDurableExecutionJob</code> request is cancelling the job. The job then changes to <code>CANCELLED</code>, or to <code>COMPLETED</code>, <code>FAILED</code>, or <code>TIMED_OUT</code> if it finishes before Lambda processes the cancellation.</p> </li> <li> <p> <code>CANCELLED</code> – A <code>CancelDurableExecutionJob</code> request cancelled the job.</p> </li> <li> <p> <code>COMPLETED</code> – The job processed every matching execution that it found.</p> </li> <li> <p> <code>FAILED</code> – The job failed. For details, see <code>FailureReason</code> in the <code>GetDurableExecutionJob</code> response.</p> </li> <li> <p> <code>TIMED_OUT</code> – The job didn't finish within 12 hours.</p> </li> </ul>
+            job_type: <p>Return only the jobs of this type.</p>
+            dry_run: <p>Specifies whether to return only dry-run jobs (<code>true</code>) or only jobs that stop executions (<code>false</code>). If you don't specify this parameter, the response includes both.</p>
+            marker: <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results. Use the same <code>FunctionName</code>, <code>Qualifier</code>, and filters as the previous request. A pagination token expires after 24 hours.</p>
+            max_items: <p>The maximum number of jobs to return (1-1000). The default is 100.</p>
+
+        Raises:
+            capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
+            capo_lambda.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource specified in the request does not exist.</p>
+            capo_lambda.errors.service_exception.ServiceException: <p>The Lambda service encountered an internal error.</p>
+            capo_lambda.errors.too_many_requests_exception.TooManyRequestsException: <p>The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda quotas</a>.</p>
+            capo_lambda.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_lambda.types.list_durable_execution_jobs_request.ListDurableExecutionJobsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_lambda.types.list_durable_execution_jobs_response.ListDurableExecutionJobsResponse"
+        ]:
+            import capo_lambda._operations.aws_gir_api_service.list_durable_execution_jobs
+
+            (
+                output,
+                http_response,
+            ) = await capo_lambda._operations.aws_gir_api_service.list_durable_execution_jobs.async_list_durable_execution_jobs(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides, OperationLogging("ListDurableExecutionJobs")
+        )
+        input_: capo_lambda.types.list_durable_execution_jobs_request.ListDurableExecutionJobsRequest = {
+            "function_name": function_name
+        }
+        if qualifier is not None:
+            input_["qualifier"] = qualifier
+        if job_statuses is not None:
+            input_["job_statuses"] = job_statuses
+        if job_type is not None:
+            input_["job_type"] = job_type
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if marker is not None:
+            input_["marker"] = marker
+        if max_items is not None:
+            input_["max_items"] = max_items
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def list_durable_executions_by_function(
         self,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
@@ -4689,6 +5145,79 @@ class AsyncFunction:
             input_["qualifier"] = qualifier
         if runtime_version_arn is not None:
             input_["runtime_version_arn"] = runtime_version_arn
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def stop_durable_executions_by_function(
+        self,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
+        execution_statuses: "capo_lambda.types.stop_durable_executions_by_function_status_filter_list.StopDurableExecutionsByFunctionStatusFilterList",
+        *,
+        config_overrides: Optional[AsyncLambdaClientConfig] = None,
+        qualifier: Optional[
+            "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
+        ] = None,
+        started_before: Optional[
+            "capo_lambda.types.execution_timestamp.ExecutionTimestamp"
+        ] = None,
+        stop_reason: Optional["capo_lambda.types.stop_reason.StopReason"] = None,
+        dry_run: Optional["capo_lambda.types.boolean.Boolean"] = None,
+    ) -> "capo_lambda.types.stop_durable_executions_by_function_response.StopDurableExecutionsByFunctionResponse":
+        """<p>Starts a <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html">durable execution job</a> that stops the durable executions of a Lambda durable function that match the filters. Stopped executions change to <code>STOPPED</code> and can't be resumed. You get a job ID back right away. To track the job, call <code>GetDurableExecutionJob</code>, and to stop it, call <code>CancelDurableExecutionJob</code>.</p> <p>To use this operation, you must also have permission for <code>lambda:StopDurableExecution</code> on the function's durable executions, because the job stops each execution by calling <code>StopDurableExecution</code> as you. If a stop request is denied or fails with an error that can't be retried, the job fails, and <code>FailureReason</code> says why. Executions that the job already stopped stay stopped. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-security.html#durable-bulk-job-permissions">Permissions for durable execution jobs</a>.</p> <p>The job can miss an execution that changes status while the job runs, or one that started shortly before the job and isn't listed yet. If matching executions remain after the job finishes, start another job.</p> <p>A function version can have one active job (status <code>IN_PROGRESS</code> or <code>CANCELLING</code>), and a job that covers all versions blocks every other job for the function. A conflicting request returns a <code>ResourceConflictException</code>. An account can have up to 5 active jobs in each Amazon Web Services Region. Beyond that, this operation returns a <code>TooManyRequestsException</code> with the reason <code>ConcurrentJobLimitExceeded</code>. Wait for a job to finish, or cancel one, before you start another. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-limits">Stop job limits</a>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html">Stopping executions in bulk</a>.</p>
+
+        Args:
+            function_name: <p>The name or ARN of the Lambda durable function. You can specify the function in one of the following formats:</p> <ul> <li> <p>Function name, such as <code>my-function</code> or <code>my-function:1</code> with a version.</p> </li> <li> <p>Function ARN, such as <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p>Partial ARN, such as <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or <code>$LATEST</code> to any of the formats. For a function that uses Lambda Managed Instances, you can also append <code>$LATEST.PUBLISHED</code>. You can't specify an alias. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            execution_statuses: <p>The statuses of the executions to stop. Specify <code>RUNNING</code>, <code>PAUSED</code>, or both. Each status can appear only once. The job doesn't stop executions in other statuses, including <code>PAUSING</code>.</p>
+            qualifier: <p>The function version whose executions to stop. Specify a version number or <code>$LATEST</code>. For a function that uses Lambda Managed Instances, you can also specify <code>$LATEST.PUBLISHED</code>. You can't specify an alias. If you also specify a version in <code>FunctionName</code>, the two values must match. If you don't specify a version, the job stops the executions of all versions.</p>
+            started_before: <p>Stop only executions that started before this time. The default is the time when Lambda receives the request, so the job doesn't stop executions that start after you call this operation. Specify the time in Unix timestamp format. To allow for clock differences, the value can be up to 15 minutes later than the current time.</p>
+            stop_reason: <p>A description of why you're stopping the executions. <code>GetDurableExecutionJob</code> returns this value. Lambda doesn't add it to the stopped executions. Don't include sensitive information.</p>
+            dry_run: <p>Specifies whether to count the executions that match the filters without stopping them. <code>GetDurableExecutionJob</code> returns the count in <code>ApproximateExecutionsToStopCount</code>. A dry-run job counts toward the same job limits as a job that stops executions. The default value is <code>false</code>. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-dry-run">Preview a stop job with a dry run</a>.</p>
+
+        Raises:
+            capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
+            capo_lambda.errors.resource_conflict_exception.ResourceConflictException: <p>The resource already exists, or another operation is in progress.</p>
+            capo_lambda.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource specified in the request does not exist.</p>
+            capo_lambda.errors.service_exception.ServiceException: <p>The Lambda service encountered an internal error.</p>
+            capo_lambda.errors.too_many_requests_exception.TooManyRequestsException: <p>The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda quotas</a>.</p>
+            capo_lambda.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_lambda.types.stop_durable_executions_by_function_request.StopDurableExecutionsByFunctionRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_lambda.types.stop_durable_executions_by_function_response.StopDurableExecutionsByFunctionResponse"
+        ]:
+            import capo_lambda._operations.aws_gir_api_service.stop_durable_executions_by_function
+
+            (
+                output,
+                http_response,
+            ) = await capo_lambda._operations.aws_gir_api_service.stop_durable_executions_by_function.async_stop_durable_executions_by_function(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides, OperationLogging("StopDurableExecutionsByFunction")
+        )
+        input_: capo_lambda.types.stop_durable_executions_by_function_request.StopDurableExecutionsByFunctionRequest = {
+            "function_name": function_name,
+            "execution_statuses": execution_statuses,
+        }
+        if qualifier is not None:
+            input_["qualifier"] = qualifier
+        if started_before is not None:
+            input_["started_before"] = started_before
+        if stop_reason is not None:
+            input_["stop_reason"] = stop_reason
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

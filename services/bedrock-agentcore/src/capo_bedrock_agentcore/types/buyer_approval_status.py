@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Buyer Approval state for the current PaymentIntent version."""
+"""<p>The buyer approval status of the current version of a payment intent.</p>"""
 BuyerApprovalStatus: TypeAlias = Literal[
     "BUYER_APPROVAL_REQUIRED",
     "BUYER_APPROVAL_IN_PROGRESS",

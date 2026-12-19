@@ -13,7 +13,7 @@ class DescribeApplicationSnapshotRequest(TypedDict, closed=True):
     application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName"
     """<p>The name of an existing application.</p>"""
     snapshot_name: "capo_kinesis_analytics_v2.types.snapshot_name.SnapshotName"
-    """<p>The identifier of an application snapshot. You can retrieve this value using .</p>"""
+    """<p>The identifier of an application snapshot. You can retrieve this value using <a>ListApplicationSnapshots</a>.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

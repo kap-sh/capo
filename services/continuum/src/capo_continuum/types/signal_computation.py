@@ -10,11 +10,11 @@ if TYPE_CHECKING:
 
 class SignalComputation(TypedDict, closed=True):
     likelihood_band: NotRequired["capo_continuum.types.signal_band.SignalBand"]
-    """Computed likelihood band, on a likelihood signal."""
+    """<p>The likelihood Band.</p>"""
     impact_band: NotRequired["capo_continuum.types.signal_band.SignalBand"]
-    """Computed impact band, on an impact signal."""
+    """<p>The impact Band.</p>"""
     barriers: NotRequired["int"]
-    """How many of the four exploit preconditions act as barriers (0-4)."""
+    """<p>The barriers.</p>"""
 
 
 # --- restJson1 ser/de ---

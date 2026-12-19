@@ -2,11 +2,12 @@
 
 from typing import TYPE_CHECKING
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_connectcases.types.case_id
     import capo_connectcases.types.domain_id
+    import capo_connectcases.types.identifier_type
     import capo_connectcases.types.related_item_id
 
 
@@ -17,6 +18,10 @@ class DeleteRelatedItemRequest(TypedDict, closed=True):
     """<p>A unique identifier of the case.</p>"""
     related_item_id: "capo_connectcases.types.related_item_id.RelatedItemId"
     """<p>A unique identifier of a related item.</p>"""
+    identifier_type: NotRequired[
+        "capo_connectcases.types.identifier_type.IdentifierType"
+    ]
+    """<p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -39,4 +44,6 @@ def deserialize_json(data: dict) -> DeleteRelatedItemRequest:
         out["related_item_id"] = data["relatedItemId"]
     else:
         out["related_item_id"] = ""
+    if data.get("identifierType") is not None:
+        out["identifier_type"] = data["identifierType"]
     return out

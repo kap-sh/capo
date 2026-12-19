@@ -12,13 +12,13 @@ if TYPE_CHECKING:
 
 class UpdateCollectorInput(TypedDict, closed=True):
     collector_id: "capo_continuum.types.collector_id.CollectorId"
-    """The unique identifier of the Collector to update."""
+    """<p>The identifier of the collector.</p>"""
     name: NotRequired["capo_continuum.types.collector_name.CollectorName"]
-    """The new customer-visible name."""
+    """<p>The name of the resource.</p>"""
     kubernetes_cluster_role: NotRequired[
         "capo_continuum.types.kubernetes_cluster_role_update.KubernetesClusterRoleUpdate"
     ]
-    """Atomic update to the IAM role configuration used to collect Kubernetes cluster metadata. The set variant requires a complete configuration; the authenticated caller must be allowed to pass its exact roleArn to Continuum. The remove variant clears both the role and external ID."""
+    """<p>The kubernetes Cluster Role.</p>"""
 
 
 # --- restJson1 ser/de ---

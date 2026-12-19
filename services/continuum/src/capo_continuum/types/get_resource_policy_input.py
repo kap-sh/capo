@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class GetResourcePolicyInput(TypedDict, closed=True):
     arn: "capo_continuum.types.resource_policy_target_arn.ResourcePolicyTargetArn"
-    """The ARN of a resource in the caller's account."""
+    """<p>The Amazon Resource Name (ARN) of the resource.</p>"""
 
 
 # --- restJson1 ser/de ---

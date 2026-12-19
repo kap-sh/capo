@@ -56,8 +56,11 @@ if TYPE_CHECKING:
     import capo_sesv2.types.configuration_overrides
     import capo_sesv2.types.configuration_set_filter
     import capo_sesv2.types.configuration_set_name
+    import capo_sesv2.types.contact_attributes_schema
+    import capo_sesv2.types.contact_attributes_to_get
     import capo_sesv2.types.contact_language
     import capo_sesv2.types.contact_list_name
+    import capo_sesv2.types.contact_list_options
     import capo_sesv2.types.create_configuration_set_event_destination_request
     import capo_sesv2.types.create_configuration_set_event_destination_response
     import capo_sesv2.types.create_configuration_set_request
@@ -72,6 +75,8 @@ if TYPE_CHECKING:
     import capo_sesv2.types.create_dedicated_ip_pool_response
     import capo_sesv2.types.create_deliverability_test_report_request
     import capo_sesv2.types.create_deliverability_test_report_response
+    import capo_sesv2.types.create_dns_setup_url_request
+    import capo_sesv2.types.create_dns_setup_url_response
     import capo_sesv2.types.create_email_identity_policy_request
     import capo_sesv2.types.create_email_identity_policy_response
     import capo_sesv2.types.create_email_identity_request
@@ -89,6 +94,7 @@ if TYPE_CHECKING:
     import capo_sesv2.types.create_tenant_resource_association_response
     import capo_sesv2.types.create_tenant_response
     import capo_sesv2.types.custom_redirect_domain
+    import capo_sesv2.types.default_contact_subscription_status
     import capo_sesv2.types.delete_configuration_set_event_destination_request
     import capo_sesv2.types.delete_configuration_set_event_destination_response
     import capo_sesv2.types.delete_configuration_set_request
@@ -123,6 +129,11 @@ if TYPE_CHECKING:
     import capo_sesv2.types.disassociate_email_identity_certificate_response
     import capo_sesv2.types.dkim_signing_attributes
     import capo_sesv2.types.dkim_signing_attributes_origin
+    import capo_sesv2.types.dns_setup_bimi
+    import capo_sesv2.types.dns_setup_dkim
+    import capo_sesv2.types.dns_setup_dmarc
+    import capo_sesv2.types.dns_setup_mail_from
+    import capo_sesv2.types.dns_setup_tracking
     import capo_sesv2.types.domain
     import capo_sesv2.types.domain_deliverability_tracking_options
     import capo_sesv2.types.email_address
@@ -180,12 +191,16 @@ if TYPE_CHECKING:
     import capo_sesv2.types.get_email_template_response
     import capo_sesv2.types.get_export_job_request
     import capo_sesv2.types.get_export_job_response
+    import capo_sesv2.types.get_health_request
+    import capo_sesv2.types.get_health_response
     import capo_sesv2.types.get_import_job_request
     import capo_sesv2.types.get_import_job_response
     import capo_sesv2.types.get_message_insights_request
     import capo_sesv2.types.get_message_insights_response
     import capo_sesv2.types.get_multi_region_endpoint_request
     import capo_sesv2.types.get_multi_region_endpoint_response
+    import capo_sesv2.types.get_recommendation_request
+    import capo_sesv2.types.get_recommendation_response
     import capo_sesv2.types.get_reputation_entity_request
     import capo_sesv2.types.get_reputation_entity_response
     import capo_sesv2.types.get_suppressed_destination_request
@@ -230,6 +245,8 @@ if TYPE_CHECKING:
     import capo_sesv2.types.list_management_options
     import capo_sesv2.types.list_multi_region_endpoints_request
     import capo_sesv2.types.list_multi_region_endpoints_response
+    import capo_sesv2.types.list_recommendation_events_request
+    import capo_sesv2.types.list_recommendation_events_response
     import capo_sesv2.types.list_recommendations_filter
     import capo_sesv2.types.list_recommendations_request
     import capo_sesv2.types.list_recommendations_response
@@ -313,6 +330,10 @@ if TYPE_CHECKING:
     import capo_sesv2.types.put_suppressed_destination_response
     import capo_sesv2.types.put_tenant_suppression_attributes_request
     import capo_sesv2.types.put_tenant_suppression_attributes_response
+    import capo_sesv2.types.recommendation_decision
+    import capo_sesv2.types.recommendation_event
+    import capo_sesv2.types.recommendation_event_type
+    import capo_sesv2.types.recommendation_id
     import capo_sesv2.types.report_id
     import capo_sesv2.types.report_name
     import capo_sesv2.types.reputation_entity
@@ -332,6 +353,7 @@ if TYPE_CHECKING:
     import capo_sesv2.types.sending_pool_name
     import capo_sesv2.types.sending_status
     import capo_sesv2.types.shared_pool_delivery_mode
+    import capo_sesv2.types.sort_order
     import capo_sesv2.types.success_redirection_url
     import capo_sesv2.types.suppression_list_reason
     import capo_sesv2.types.suppression_list_reasons
@@ -372,6 +394,8 @@ if TYPE_CHECKING:
     import capo_sesv2.types.update_email_identity_policy_response
     import capo_sesv2.types.update_email_template_request
     import capo_sesv2.types.update_email_template_response
+    import capo_sesv2.types.update_recommendation_request
+    import capo_sesv2.types.update_recommendation_response
     import capo_sesv2.types.update_reputation_entity_customer_managed_status_request
     import capo_sesv2.types.update_reputation_entity_customer_managed_status_response
     import capo_sesv2.types.update_reputation_entity_policy_request
@@ -686,6 +710,9 @@ class AsyncSESv2Client:
         message_security_options: Optional[
             "capo_sesv2.types.message_security_options.MessageSecurityOptions"
         ] = None,
+        contact_list_options: Optional[
+            "capo_sesv2.types.contact_list_options.ContactListOptions"
+        ] = None,
     ) -> "capo_sesv2.types.create_configuration_set_response.CreateConfigurationSetResponse":
         """<p>Create a configuration set. <i>Configuration sets</i> are groups of rules that you can apply to the emails that you send. You apply a configuration set to an email by specifying the name of the configuration set when you call the Amazon SES API v2. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email. </p>
 
@@ -700,6 +727,7 @@ class AsyncSESv2Client:
             vdm_options: <p>An object that defines the VDM options for emails that you send using the configuration set.</p>
             archiving_options: <p>An object that defines the MailManager archiving options for emails that you send using the configuration set.</p>
             message_security_options: <p>The message security options to apply to the configuration set, such as the signing scheme used for messages that you send with the configuration set.</p>
+            contact_list_options: <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.</p> <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p> <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:CreateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -750,6 +778,8 @@ class AsyncSESv2Client:
             input_["archiving_options"] = archiving_options
         if message_security_options is not None:
             input_["message_security_options"] = message_security_options
+        if contact_list_options is not None:
+            input_["contact_list_options"] = contact_list_options
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -830,6 +860,9 @@ class AsyncSESv2Client:
         attributes_data: Optional[
             "capo_sesv2.types.attributes_data.AttributesData"
         ] = None,
+        default_subscription_status: Optional[
+            "capo_sesv2.types.default_contact_subscription_status.DefaultContactSubscriptionStatus"
+        ] = None,
     ) -> "capo_sesv2.types.create_contact_response.CreateContactResponse":
         """<p>Creates a contact, which is an end-user who is receiving the email, and adds them to a contact list.</p>
 
@@ -838,7 +871,8 @@ class AsyncSESv2Client:
             email_address: <p>The contact's email address.</p>
             topic_preferences: <p>The contact's preferences for being opted-in to or opted-out of topics.</p>
             unsubscribe_all: <p>A boolean value status noting if the contact is unsubscribed from all contact list topics.</p>
-            attributes_data: <p>The attribute data attached to a contact.</p>
+            attributes_data: <p>The attribute data attached to a contact. The value can have a maximum of 1,000 characters.</p> <p>If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a <code>BadRequestException</code> and doesn't create the contact in any of the following cases:</p> <ul> <li> <p>The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.</p> </li> <li> <p>The attribute data has a key, at any nesting level, that isn't in the schema.</p> </li> <li> <p>A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate attributes.</p> </li> <li> <p>A nested schema attribute is sent as one dotted key, such as <code>{"address.city": "Seattle"}</code> instead of <code>{"address": {"city": "Seattle"}}</code>.</p> </li> </ul> <p>Schema attributes are optional, and a null value counts as an absent attribute.</p>
+            default_subscription_status: <p>The default subscription status of the contact. If you don't specify a value, the contact uses <code>INHERIT</code>.</p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -863,8 +897,16 @@ class AsyncSESv2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
+        def _redact_input(
+            input_: "capo_sesv2.types.create_contact_request.CreateContactRequest",
+        ) -> dict[str, Any]:
+            import capo_sesv2.types.create_contact_request
+
+            return capo_sesv2.types.create_contact_request.redact_sensitive(input_)
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("CreateContact")
+            config_overrides,
+            OperationLogging("CreateContact", redact_input=_redact_input),
         )
         input_: capo_sesv2.types.create_contact_request.CreateContactRequest = {
             "contact_list_name": contact_list_name,
@@ -876,6 +918,8 @@ class AsyncSESv2Client:
             input_["unsubscribe_all"] = unsubscribe_all
         if attributes_data is not None:
             input_["attributes_data"] = attributes_data
+        if default_subscription_status is not None:
+            input_["default_subscription_status"] = default_subscription_status
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -893,14 +937,18 @@ class AsyncSESv2Client:
         topics: Optional["capo_sesv2.types.topics.Topics"] = None,
         description: Optional["capo_sesv2.types.description.Description"] = None,
         tags: Optional["capo_sesv2.types.tag_list.TagList"] = None,
+        attributes_schema: Optional[
+            "capo_sesv2.types.contact_attributes_schema.ContactAttributesSchema"
+        ] = None,
     ) -> "capo_sesv2.types.create_contact_list_response.CreateContactListResponse":
-        """<p>Creates a contact list.</p>
+        r"""<p>Creates a contact list.</p>
 
         Args:
             contact_list_name: <p>The name of the contact list.</p>
             topics: <p>An interest group, theme, or label within a list. A contact list can have multiple topics.</p>
             description: <p>A description of what the contact list is about.</p>
             tags: <p>The tags associated with a contact list.</p>
+            attributes_schema: <p>The contact attributes schema of the contact list. The schema maps each attribute name to its type. If you don't specify a schema, or you specify an empty map, the contact list has no schema. Each attribute that you declare is <code>ACTIVE</code> as soon as the contact list is created.</p> <p>The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with <code>ses:</code>. An attribute can't be named <code>*</code>, because <code>ListContacts</code> reserves that name in <code>AttributesToGet</code>. Each type must be <code>STRING</code>, <code>NUMBER</code>, <code>BOOLEAN</code>, or <code>DATE</code>. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a <code>BadRequestException</code>.</p> <p>In an attribute name, a period (.) separates nesting levels. For example, <code>address.city</code> names the <code>city</code> value inside <code>address</code>, written as <code>{"address": {"city": ...}}</code>. A name can have at most 5 levels, a level can't be empty or contain <code>[</code>, <code>]</code>, or <code>\</code>, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as <code>address</code> together with <code>address.city</code>.</p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -937,6 +985,8 @@ class AsyncSESv2Client:
             input_["description"] = description
         if tags is not None:
             input_["tags"] = tags
+        if attributes_schema is not None:
+            input_["attributes_schema"] = attributes_schema
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1129,6 +1179,90 @@ class AsyncSESv2Client:
             input_["report_name"] = report_name
         if tags is not None:
             input_["tags"] = tags
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def create_dns_setup_url(
+        self,
+        email_identity: "capo_sesv2.types.identity.Identity",
+        *,
+        config_overrides: Optional[AsyncSESv2ClientConfig] = None,
+        dkim: Optional["capo_sesv2.types.dns_setup_dkim.DnsSetupDkim"] = None,
+        mail_from: Optional[
+            "capo_sesv2.types.dns_setup_mail_from.DnsSetupMailFrom"
+        ] = None,
+        dmarc: Optional["capo_sesv2.types.dns_setup_dmarc.DnsSetupDmarc"] = None,
+        tracking: Optional[
+            "capo_sesv2.types.dns_setup_tracking.DnsSetupTracking"
+        ] = None,
+        bimi: Optional["capo_sesv2.types.dns_setup_bimi.DnsSetupBimi"] = None,
+    ) -> "capo_sesv2.types.create_dns_setup_url_response.CreateDnsSetupUrlResponse":
+        """<p>Returns a DNS setup URL that you open at the DNS provider of a domain identity to review and approve the DNS records that Amazon SES recommends. Amazon SES doesn't write any DNS records itself. Your DNS provider publishes them only after you approve them there.</p> <p>To choose which record sets to request, supply the matching block in the request. You can request the following record sets:</p> <ul> <li> <p> <code>Dkim</code> – Easy DKIM.</p> </li> <li> <p> <code>MailFrom</code> – A custom MAIL FROM domain.</p> </li> <li> <p> <code>Dmarc</code> – Domain-based Message Authentication, Reporting, and Conformance (DMARC).</p> </li> <li> <p> <code>Tracking</code> – Open and click tracking.</p> </li> <li> <p> <code>Bimi</code> – Brand Indicators for Message Identification (BIMI).</p> </li> </ul> <p>You must supply at least one of these blocks. If you don't, the request returns a <code>BadRequestException</code>.</p> <p>For each record set that you request, the <code>SetupRecords</code> field in the response reports whether that set was <code>INCLUDED</code> in the URL or <code>SKIPPED</code>. When a set is skipped, the field also reports the reason.</p> <p>Amazon SES skips a record set for one of the following reasons:</p> <ul> <li> <p>The records already exist, and Amazon SES keeps them.</p> </li> <li> <p>The records would conflict with records that Amazon SES manages, or Amazon SES can't resolve the DNS name.</p> </li> <li> <p>The identity has nothing to publish for the set.</p> </li> <li> <p>The identity doesn't use Easy DKIM for signing.</p> </li> </ul> <p>The response includes <code>SetupUrl</code> only when at least one requested record set is <code>INCLUDED</code>. When no record set is included, the response omits <code>SetupUrl</code> and reports the outcome for each requested set. For manual setup, get the DKIM tokens and MAIL FROM domain from <code>GetEmailIdentity</code>.</p> <p>The <code>EmailIdentity</code> that you specify must be a domain identity in your account. If you specify an email address identity, the request returns a <code>BadRequestException</code>. If the domain identity doesn't exist in your account, the request returns a <code>NotFoundException</code>.</p> <p>If the domain's DNS provider doesn't support automatic setup, the request returns a <code>DnsSetupNotSupportedException</code>.</p>
+
+        Args:
+            email_identity: <p>The domain identity that the DNS records apply to. This must be a domain identity in your account.</p>
+            dkim: <p>Include this block to request the Easy DKIM CNAME records for the identity.</p>
+            mail_from: <p>Include this block to request the MX and Sender Policy Framework (SPF) records for the identity's custom MAIL FROM domain.</p>
+            dmarc: <p>Include this block to request a Domain-based Message Authentication, Reporting, and Conformance (DMARC) record for the identity. Amazon SES leaves this record out when a DMARC record already exists at the identity, or at a parent domain whose DMARC policy a receiver would apply.</p>
+            tracking: <p>Include this block to request the open and click tracking CNAME record for the identity, at the subdomain that you specify.</p>
+            bimi: <p>Include this block to request a Brand Indicators for Message Identification (BIMI) record for the identity, at <code>default._bimi</code> below the domain identity. Amazon SES leaves this record out when a BIMI record already exists there, or is inherited from the identity's organizational domain.</p>
+
+        Raises:
+            capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
+            capo_sesv2.errors.dns_setup_not_supported_exception.DnsSetupNotSupportedException: <p>The DNS provider of the domain doesn't support automatic setup. This can happen because Amazon SES couldn't identify a provider that offers automatic setup for the domain, or the provider it found isn't one Amazon SES supports.</p>
+            capo_sesv2.errors.internal_service_error_exception.InternalServiceErrorException: <p>The request couldn't be processed because an error occurred with the Amazon SES API v2.</p>
+            capo_sesv2.errors.not_found_exception.NotFoundException: <p>The resource you attempted to access doesn't exist.</p>
+            capo_sesv2.errors.too_many_requests_exception.TooManyRequestsException: <p>Too many requests have been made to the operation.</p>
+            capo_sesv2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_sesv2.types.create_dns_setup_url_request.CreateDnsSetupUrlRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_sesv2.types.create_dns_setup_url_response.CreateDnsSetupUrlResponse"
+        ]:
+            import capo_sesv2._operations.simple_email_service_v2.create_dns_setup_url
+
+            (
+                output,
+                http_response,
+            ) = await capo_sesv2._operations.simple_email_service_v2.create_dns_setup_url.async_create_dns_setup_url(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_sesv2.types.create_dns_setup_url_response.CreateDnsSetupUrlResponse",
+        ) -> dict[str, Any]:
+            import capo_sesv2.types.create_dns_setup_url_response
+
+            return capo_sesv2.types.create_dns_setup_url_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreateDnsSetupUrl", redact_output=_redact_output),
+        )
+        input_: capo_sesv2.types.create_dns_setup_url_request.CreateDnsSetupUrlRequest = {
+            "email_identity": email_identity
+        }
+        if dkim is not None:
+            input_["dkim"] = dkim
+        if mail_from is not None:
+            input_["mail_from"] = mail_from
+        if dmarc is not None:
+            input_["dmarc"] = dmarc
+        if tracking is not None:
+            input_["tracking"] = tracking
+        if bimi is not None:
+            input_["bimi"] = bimi
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1772,7 +1906,7 @@ class AsyncSESv2Client:
         *,
         config_overrides: Optional[AsyncSESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.delete_contact_list_response.DeleteContactListResponse":
-        """<p>Deletes a contact list and all of the contacts on that list.</p>
+        """<p>Deletes a contact list and all of the contacts on that list.</p> <p>While a configuration set uses the contact list in its <code>ContactListOptions</code>, the request fails.</p>
 
         Args:
             contact_list_name: <p>The name of the contact list.</p>
@@ -2538,8 +2672,16 @@ class AsyncSESv2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_sesv2.types.get_contact_response.GetContactResponse",
+        ) -> dict[str, Any]:
+            import capo_sesv2.types.get_contact_response
+
+            return capo_sesv2.types.get_contact_response.redact_sensitive(output)
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("GetContact")
+            config_overrides,
+            OperationLogging("GetContact", redact_output=_redact_output),
         )
         input_: capo_sesv2.types.get_contact_request.GetContactRequest = {
             "contact_list_name": contact_list_name,
@@ -3267,6 +3409,47 @@ class AsyncSESv2Client:
         await response.response.aclose()
         return response.output
 
+    async def get_health(
+        self, *, config_overrides: Optional[AsyncSESv2ClientConfig] = None
+    ) -> "capo_sesv2.types.get_health_response.GetHealthResponse":
+        """<p>Retrieves the health of your Amazon SES account in the current Amazon Web Services Region: a score out of 100, its status, and the state of each vital. For each vital, the response lists the issues that lower its score and the recommendations that fix them.</p>
+
+        Raises:
+            capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
+            capo_sesv2.errors.internal_service_error_exception.InternalServiceErrorException: <p>The request couldn't be processed because an error occurred with the Amazon SES API v2.</p>
+            capo_sesv2.errors.not_found_exception.NotFoundException: <p>The resource you attempted to access doesn't exist.</p>
+            capo_sesv2.errors.too_many_requests_exception.TooManyRequestsException: <p>Too many requests have been made to the operation.</p>
+            capo_sesv2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_sesv2.types.get_health_request.GetHealthRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_sesv2.types.get_health_response.GetHealthResponse"
+        ]:
+            import capo_sesv2._operations.simple_email_service_v2.get_health
+
+            (
+                output,
+                http_response,
+            ) = await capo_sesv2._operations.simple_email_service_v2.get_health.async_get_health(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetHealth")
+        )
+        input_: capo_sesv2.types.get_health_request.GetHealthRequest = {}
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def get_import_job(
         self,
         job_id: "capo_sesv2.types.job_id.JobId",
@@ -3411,6 +3594,55 @@ class AsyncSESv2Client:
         )
         input_: capo_sesv2.types.get_multi_region_endpoint_request.GetMultiRegionEndpointRequest = {
             "endpoint_name": endpoint_name
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_recommendation(
+        self,
+        recommendation_id: "capo_sesv2.types.recommendation_id.RecommendationId",
+        *,
+        config_overrides: Optional[AsyncSESv2ClientConfig] = None,
+    ) -> "capo_sesv2.types.get_recommendation_response.GetRecommendationResponse":
+        """<p>Retrieves details about a recommendation for your Amazon SES account in the current Amazon Web Services Region.</p>
+
+        Args:
+            recommendation_id: <p>The ID of the recommendation to retrieve.</p>
+
+        Raises:
+            capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
+            capo_sesv2.errors.internal_service_error_exception.InternalServiceErrorException: <p>The request couldn't be processed because an error occurred with the Amazon SES API v2.</p>
+            capo_sesv2.errors.not_found_exception.NotFoundException: <p>The resource you attempted to access doesn't exist.</p>
+            capo_sesv2.errors.too_many_requests_exception.TooManyRequestsException: <p>Too many requests have been made to the operation.</p>
+            capo_sesv2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_sesv2.types.get_recommendation_request.GetRecommendationRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_sesv2.types.get_recommendation_response.GetRecommendationResponse"
+        ]:
+            import capo_sesv2._operations.simple_email_service_v2.get_recommendation
+
+            (
+                output,
+                http_response,
+            ) = await capo_sesv2._operations.simple_email_service_v2.get_recommendation.async_get_recommendation(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetRecommendation")
+        )
+        input_: capo_sesv2.types.get_recommendation_request.GetRecommendationRequest = {
+            "recommendation_id": recommendation_id
         }
 
         response = await aexecute_pipeline(
@@ -3734,14 +3966,18 @@ class AsyncSESv2Client:
         ] = None,
         page_size: Optional["capo_sesv2.types.max_items.MaxItems"] = None,
         next_token: Optional["capo_sesv2.types.next_token.NextToken"] = None,
+        attributes_to_get: Optional[
+            "capo_sesv2.types.contact_attributes_to_get.ContactAttributesToGet"
+        ] = None,
     ) -> "capo_sesv2.types.list_contacts_response.ListContactsResponse":
-        """<p>Lists the contacts present in a specific contact list.</p>
+        r"""<p>Lists the contacts present in a specific contact list.</p>
 
         Args:
             contact_list_name: <p>The name of the contact list.</p>
             filter: <p>A filter that can be applied to a list of contacts.</p>
             page_size: <p>The number of contacts that may be returned at once, which is dependent on if there are more or less contacts than the value of the PageSize. Use this parameter to paginate results. If additional contacts exist beyond the specified limit, the <code>NextToken</code> element is sent in the response. Use the <code>NextToken</code> value in subsequent requests to retrieve additional contacts.</p>
             next_token: <p>A string token indicating that there might be additional contacts available to be listed. Use the token provided in the Response to use in the subsequent call to ListContacts with the same parameters to retrieve the next page of contacts.</p>
+            attributes_to_get: <p>The names of the contact attributes to return in the <code>AttributesData</code> of each contact. You can specify up to 20 names. You can use this parameter with any filter, or with no filter. If you don't specify this parameter, or if you specify an empty list, <code>ListContacts</code> doesn't return attribute data.</p> <p>To return every attribute in the contact attributes schema of the contact list, specify <code>*</code> as the only name in the list. If the list contains <code>*</code> and any other name, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p> <p>If the contact list has a contact attributes schema, each name other than <code>*</code> must be an attribute in the schema. Otherwise, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p> <p>If the contact list has no schema, each name other than <code>*</code> must still be a valid attribute path, or Amazon SES API v2 rejects the request with a <code>BadRequestException</code>. A period (.) separates nesting levels, so <code>address.city</code> names the <code>city</code> value inside <code>address</code>, never a key that contains a period. A name can have at most 5 levels, and a level can't be empty, contain <code>[</code>, <code>]</code>, or <code>\</code>, or have whitespace at its start or end. Amazon SES API v2 returns the value at each listed path, nested the same way in <code>AttributesData</code>, and <code>*</code> returns every top-level key of each contact. A stored key that itself contains a period can be returned only with <code>*</code>.</p> <p>A request that specifies one or more names also requires permission for <code>ses:GetContact</code> on the contact list, in addition to <code>ses:ListContacts</code>. Without that permission, the request fails with an <code>AccessDeniedException</code>.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3765,8 +4001,25 @@ class AsyncSESv2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
+        def _redact_input(
+            input_: "capo_sesv2.types.list_contacts_request.ListContactsRequest",
+        ) -> dict[str, Any]:
+            import capo_sesv2.types.list_contacts_request
+
+            return capo_sesv2.types.list_contacts_request.redact_sensitive(input_)
+
+        def _redact_output(
+            output: "capo_sesv2.types.list_contacts_response.ListContactsResponse",
+        ) -> dict[str, Any]:
+            import capo_sesv2.types.list_contacts_response
+
+            return capo_sesv2.types.list_contacts_response.redact_sensitive(output)
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("ListContacts")
+            config_overrides,
+            OperationLogging(
+                "ListContacts", redact_input=_redact_input, redact_output=_redact_output
+            ),
         )
         input_: capo_sesv2.types.list_contacts_request.ListContactsRequest = {
             "contact_list_name": contact_list_name
@@ -3777,6 +4030,8 @@ class AsyncSESv2Client:
             input_["page_size"] = page_size
         if next_token is not None:
             input_["next_token"] = next_token
+        if attributes_to_get is not None:
+            input_["attributes_to_get"] = attributes_to_get
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -3796,6 +4051,9 @@ class AsyncSESv2Client:
         ] = None,
         page_size: Optional["capo_sesv2.types.max_items.MaxItems"] = None,
         next_token: Optional["capo_sesv2.types.next_token.NextToken"] = None,
+        attributes_to_get: Optional[
+            "capo_sesv2.types.contact_attributes_to_get.ContactAttributesToGet"
+        ] = None,
     ) -> "AsyncIterator[capo_sesv2.types.list_contacts_response.ListContactsResponse]":
         _token = next_token
         while True:
@@ -3805,6 +4063,7 @@ class AsyncSESv2Client:
                 filter=filter,
                 page_size=page_size,
                 next_token=_token,
+                attributes_to_get=attributes_to_get,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -4585,6 +4844,115 @@ class AsyncSESv2Client:
                 break
             _token = _next_token
 
+    async def list_recommendation_events(
+        self,
+        recommendation_id: "capo_sesv2.types.recommendation_id.RecommendationId",
+        *,
+        config_overrides: Optional[AsyncSESv2ClientConfig] = None,
+        type: Optional[
+            "capo_sesv2.types.recommendation_event_type.RecommendationEventType"
+        ] = None,
+        sort_order: Optional["capo_sesv2.types.sort_order.SortOrder"] = None,
+        next_token: Optional["capo_sesv2.types.next_token.NextToken"] = None,
+        page_size: Optional["capo_sesv2.types.max_items.MaxItems"] = None,
+    ) -> "capo_sesv2.types.list_recommendation_events_response.ListRecommendationEventsResponse":
+        """<p>Lists the history of a recommendation in your Amazon SES account in the current Amazon Web Services Region: what Amazon SES observed, each decision and change, and what Amazon SES observed after a change.</p>
+
+        Args:
+            recommendation_id: <p>The ID of the recommendation whose history you want to list.</p>
+            type: <p>Lists only the events of this type. Without it, the list has every type.</p>
+            sort_order: <p>The order of the events by <code>Timestamp</code>. The default is <code>DESCENDING</code>, which lists the newest event first.</p>
+            next_token: <p>A token returned from a previous call to <code>ListRecommendationEvents</code> to indicate the position in the list of events.</p>
+            page_size: <p>The maximum number of events to return in one call. Specify a value between 1 and 100. If the response includes a <code>NextToken</code>, use it to continue listing events.</p>
+
+        Raises:
+            capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
+            capo_sesv2.errors.internal_service_error_exception.InternalServiceErrorException: <p>The request couldn't be processed because an error occurred with the Amazon SES API v2.</p>
+            capo_sesv2.errors.not_found_exception.NotFoundException: <p>The resource you attempted to access doesn't exist.</p>
+            capo_sesv2.errors.too_many_requests_exception.TooManyRequestsException: <p>Too many requests have been made to the operation.</p>
+            capo_sesv2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_sesv2.types.list_recommendation_events_request.ListRecommendationEventsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_sesv2.types.list_recommendation_events_response.ListRecommendationEventsResponse"
+        ]:
+            import capo_sesv2._operations.simple_email_service_v2.list_recommendation_events
+
+            (
+                output,
+                http_response,
+            ) = await capo_sesv2._operations.simple_email_service_v2.list_recommendation_events.async_list_recommendation_events(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_sesv2.types.list_recommendation_events_response.ListRecommendationEventsResponse",
+        ) -> dict[str, Any]:
+            import capo_sesv2.types.list_recommendation_events_response
+
+            return (
+                capo_sesv2.types.list_recommendation_events_response.redact_sensitive(
+                    output
+                )
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ListRecommendationEvents", redact_output=_redact_output),
+        )
+        input_: capo_sesv2.types.list_recommendation_events_request.ListRecommendationEventsRequest = {
+            "recommendation_id": recommendation_id
+        }
+        if type is not None:
+            input_["type"] = type
+        if sort_order is not None:
+            input_["sort_order"] = sort_order
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if page_size is not None:
+            input_["page_size"] = page_size
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_recommendation_events(
+        self,
+        recommendation_id: "capo_sesv2.types.recommendation_id.RecommendationId",
+        *,
+        config_overrides: Optional[AsyncSESv2ClientConfig] = None,
+        type: Optional[
+            "capo_sesv2.types.recommendation_event_type.RecommendationEventType"
+        ] = None,
+        sort_order: Optional["capo_sesv2.types.sort_order.SortOrder"] = None,
+        next_token: Optional["capo_sesv2.types.next_token.NextToken"] = None,
+        page_size: Optional["capo_sesv2.types.max_items.MaxItems"] = None,
+    ) -> "AsyncIterator[capo_sesv2.types.recommendation_event.RecommendationEvent]":
+        _token = next_token
+        while True:
+            _response = await self.list_recommendation_events(
+                recommendation_id=recommendation_id,
+                config_overrides=config_overrides,
+                type=type,
+                sort_order=sort_order,
+                next_token=_token,
+                page_size=page_size,
+            )
+            _page = _resolve_path(_response, ("events",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
     async def list_recommendations(
         self,
         *,
@@ -4598,7 +4966,7 @@ class AsyncSESv2Client:
         """<p>Lists the recommendations present in your Amazon SES account in the current Amazon Web Services Region.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            filter: <p>Filters applied when retrieving recommendations. Can eiter be an individual filter, or combinations of <code>STATUS</code> and <code>IMPACT</code> or <code>STATUS</code> and <code>TYPE</code> </p>
+            filter: <p>Use a single filter, or combine <code>STATUS</code> with <code>IMPACT</code> or <code>TYPE</code>. See <code>ListRecommendationsFilterKey</code> for the filter keys and their values.</p> <p>Eligible accounts can combine the listed filter keys and use comma-separated <code>STATUS</code> values to match any of the specified statuses. The filter <code>{"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"}</code> matches delivery recommendations with either status.</p>
             next_token: <p>A token returned from a previous call to <code>ListRecommendations</code> to indicate the position in the list of recommendations.</p>
             page_size: <p>The number of results to show in a single call to <code>ListRecommendations</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p> <p>The value you specify has to be at least 1, and can be no more than 100.</p>
 
@@ -5602,10 +5970,10 @@ class AsyncSESv2Client:
             "capo_sesv2.types.shared_pool_delivery_mode.SharedPoolDeliveryMode"
         ] = None,
     ) -> "capo_sesv2.types.put_configuration_set_delivery_options_response.PutConfigurationSetDeliveryOptionsResponse":
-        """<p>Associate a configuration set with a dedicated IP pool. You can use dedicated IP pools to create groups of dedicated IP addresses for sending specific types of email.</p>
+        """<p>Specify the delivery options for a configuration set. You can associate the configuration set with a dedicated IP pool, and set its TLS policy, maximum delivery time, and shared pool delivery mode.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set to associate with a dedicated IP pool.</p>
+            configuration_set_name: <p>The name of the configuration set to change the delivery options for.</p>
             tls_policy: <p>Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is <code>REQUIRE</code>, messages are only delivered if a TLS connection can be established. If the value is <code>OPTIONAL</code>, messages can be delivered in plain text if a TLS connection can't be established.</p>
             sending_pool_name: <p>The name of the dedicated IP pool to associate with the configuration set.</p>
             max_delivery_seconds: <p>The maximum amount of time, in seconds, that Amazon SES API v2 will attempt delivery of email. If specified, the value must greater than or equal to 300 seconds (5 minutes) and less than or equal to 50400 seconds (840 minutes). </p>
@@ -6779,7 +7147,7 @@ class AsyncSESv2Client:
             configuration_set_name: <p>The name of the configuration set to use when sending the email.</p>
             endpoint_id: <p>The ID of the multi-region endpoint (global-endpoint).</p>
             tenant_name: <p>The name of the tenant through which this email will be sent.</p> <note> <p>The email sending operation will only succeed if all referenced resources (identities, configuration sets, and templates) are associated with this tenant. </p> </note>
-            list_management_options: <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe.</p>
+            list_management_options: <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe. If the configuration set that the email uses specifies <code>ContactListOptions</code>, this value overrides it for this email.</p>
             configuration_overrides: <p>An object that overrides, for this message only, settings that would otherwise apply to it. Each setting that you don't override keeps the value that already applies.</p>
 
         Raises:
@@ -7018,6 +7386,9 @@ class AsyncSESv2Client:
         tracking_options: Optional[
             "capo_sesv2.types.tracking_options.TrackingOptions"
         ] = None,
+        contact_list_options: Optional[
+            "capo_sesv2.types.contact_list_options.ContactListOptions"
+        ] = None,
     ) -> "capo_sesv2.types.update_configuration_set_response.UpdateConfigurationSetResponse":
         """<p>Updates an existing configuration set.</p> <p>This operation performs a partial update. Only the attributes that you include in the request are updated; any omitted attribute is left unchanged.</p>
 
@@ -7025,6 +7396,7 @@ class AsyncSESv2Client:
             configuration_set_name: <p>The name of the configuration set to update.</p>
             message_security_options: <p>The security options that apply to the MIME message itself for messages sent with the configuration set.</p>
             tracking_options: <p>The tracking options to update for the configuration set. Use the <code>MessageThreading</code> member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit.</p> <p>To change the custom tracking domain, use <code>PutConfigurationSetTrackingOptions</code>.</p>
+            contact_list_options: <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set. If you specify this value, it replaces the stored value. To stop applying a contact list or topic, specify <code>NoContactListOptions</code>.</p> <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p> <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:UpdateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7058,6 +7430,8 @@ class AsyncSESv2Client:
             input_["message_security_options"] = message_security_options
         if tracking_options is not None:
             input_["tracking_options"] = tracking_options
+        if contact_list_options is not None:
+            input_["contact_list_options"] = contact_list_options
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -7136,6 +7510,9 @@ class AsyncSESv2Client:
         attributes_data: Optional[
             "capo_sesv2.types.attributes_data.AttributesData"
         ] = None,
+        default_subscription_status: Optional[
+            "capo_sesv2.types.default_contact_subscription_status.DefaultContactSubscriptionStatus"
+        ] = None,
     ) -> "capo_sesv2.types.update_contact_response.UpdateContactResponse":
         """<p>Updates a contact's preferences for a list.</p> <note> <p>You must specify all existing topic preferences in the <code>TopicPreferences</code> object, not just the ones that need updating; otherwise, all your existing preferences will be removed.</p> </note>
 
@@ -7144,7 +7521,8 @@ class AsyncSESv2Client:
             email_address: <p>The contact's email address.</p>
             topic_preferences: <p>The contact's preference for being opted-in to or opted-out of a topic.</p>
             unsubscribe_all: <p>A boolean value status noting if the contact is unsubscribed from all contact list topics.</p>
-            attributes_data: <p>The attribute data attached to a contact.</p>
+            attributes_data: <p>The attribute data attached to a contact. The value can have a maximum of 1,000 characters.</p> <p>If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a <code>BadRequestException</code> and doesn't change the contact in any of the following cases:</p> <ul> <li> <p>The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.</p> </li> <li> <p>The attribute data has a key, at any nesting level, that isn't in the schema.</p> </li> <li> <p>A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate attributes.</p> </li> <li> <p>A nested schema attribute is sent as one dotted key, such as <code>{"address.city": "Seattle"}</code> instead of <code>{"address": {"city": "Seattle"}}</code>.</p> </li> </ul> <p>Schema attributes are optional, and a null value counts as an absent attribute.</p>
+            default_subscription_status: <p>The default subscription status of the contact. If you don't specify a value, the stored value doesn't change.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7169,8 +7547,16 @@ class AsyncSESv2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
+        def _redact_input(
+            input_: "capo_sesv2.types.update_contact_request.UpdateContactRequest",
+        ) -> dict[str, Any]:
+            import capo_sesv2.types.update_contact_request
+
+            return capo_sesv2.types.update_contact_request.redact_sensitive(input_)
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("UpdateContact")
+            config_overrides,
+            OperationLogging("UpdateContact", redact_input=_redact_input),
         )
         input_: capo_sesv2.types.update_contact_request.UpdateContactRequest = {
             "contact_list_name": contact_list_name,
@@ -7182,6 +7568,8 @@ class AsyncSESv2Client:
             input_["unsubscribe_all"] = unsubscribe_all
         if attributes_data is not None:
             input_["attributes_data"] = attributes_data
+        if default_subscription_status is not None:
+            input_["default_subscription_status"] = default_subscription_status
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -7198,13 +7586,17 @@ class AsyncSESv2Client:
         config_overrides: Optional[AsyncSESv2ClientConfig] = None,
         topics: Optional["capo_sesv2.types.topics.Topics"] = None,
         description: Optional["capo_sesv2.types.description.Description"] = None,
+        attributes_schema: Optional[
+            "capo_sesv2.types.contact_attributes_schema.ContactAttributesSchema"
+        ] = None,
     ) -> "capo_sesv2.types.update_contact_list_response.UpdateContactListResponse":
-        """<p>Updates contact list metadata. This operation does a complete replacement.</p>
+        r"""<p>Updates contact list metadata. The request replaces the description and the topics of the contact list. If you don't specify <code>Description</code> or <code>Topics</code>, Amazon SES API v2 removes it from the contact list. The contact attributes schema changes only if you specify <code>AttributesSchema</code>.</p> <p>The request fails if it removes a topic that a configuration set uses in its <code>ContactListOptions</code>, or if it specifies a different <code>SubscriptionManagement</code> value for an existing topic.</p>
 
         Args:
             contact_list_name: <p>The name of the contact list.</p>
             topics: <p>An interest group, theme, or label within a list. A contact list can have multiple topics.</p>
             description: <p>A description of what the contact list is about.</p>
+            attributes_schema: <p>The contact attributes schema of the contact list. The schema maps each attribute name to its type.</p> <ul> <li> <p>If you don't specify this value, Amazon SES API v2 doesn't change the schema.</p> </li> <li> <p>If you specify a map, it replaces the schema of the contact list. A map with the same names and types as the current schema doesn't change the schema.</p> </li> <li> <p>If you specify an empty map, Amazon SES API v2 removes the schema from the contact list.</p> </li> </ul> <p>An attribute that you add, or whose type you change, is <code>PENDING</code> until Amazon SES API v2 indexes the existing contacts of the contact list. You can't use a <code>PENDING</code> attribute in a <code>ListContacts</code> filter. While any attribute is <code>PENDING</code>, a request that changes the schema fails with a <code>ConcurrentModificationException</code>.</p> <p>Adding a schema to a contact list that already has contacts doesn't change those contacts.</p> <p>The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with <code>ses:</code>. An attribute can't be named <code>*</code>, because <code>ListContacts</code> reserves that name in <code>AttributesToGet</code>. Each type must be <code>STRING</code>, <code>NUMBER</code>, <code>BOOLEAN</code>, or <code>DATE</code>. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a <code>BadRequestException</code>.</p> <p>In an attribute name, a period (.) separates nesting levels. For example, <code>address.city</code> names the <code>city</code> value inside <code>address</code>, written as <code>{"address": {"city": ...}}</code>. A name can have at most 5 levels, a level can't be empty or contain <code>[</code>, <code>]</code>, or <code>\</code>, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as <code>address</code> together with <code>address.city</code>.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7239,6 +7631,8 @@ class AsyncSESv2Client:
             input_["topics"] = topics
         if description is not None:
             input_["description"] = description
+        if attributes_schema is not None:
+            input_["attributes_schema"] = attributes_schema
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -7407,6 +7801,62 @@ class AsyncSESv2Client:
             "template_name": template_name,
             "template_content": template_content,
         }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_recommendation(
+        self,
+        recommendation_id: "capo_sesv2.types.recommendation_id.RecommendationId",
+        *,
+        config_overrides: Optional[AsyncSESv2ClientConfig] = None,
+        status: Optional[
+            "capo_sesv2.types.recommendation_decision.RecommendationDecision"
+        ] = None,
+    ) -> "capo_sesv2.types.update_recommendation_response.UpdateRecommendationResponse":
+        """<p>Records your decision on a recommendation in your Amazon SES account in the current Amazon Web Services Region. <code>ACCEPTED</code> lets Amazon SES make the change that the recommendation's action describes. <code>REJECTED</code> declines the change.</p> <p>A successful response confirms that your decision is recorded. Action execution is asynchronous. Use <code>GetRecommendation</code> to check progress. An action status of <code>SUCCESS</code> means the action completed. A recommendation status of <code>FIXED</code> means the success condition has been met.</p> <p>Retry a failed request with the same decision. Repeating a recorded decision preserves it. Retrying <code>ACCEPTED</code> can resume action execution.</p> <p> <code>ConflictException</code> indicates that the decision conflicts with the recommendation's current state. <code>BadRequestException</code> indicates a request with no decision to record, because it omits the optional <code>Status</code>. <code>NotFoundException</code> indicates that the recommendation or action is unavailable.</p>
+
+        Args:
+            recommendation_id: <p>The ID of the recommendation that you decide on.</p>
+            status: <p>Your decision. Specify <code>ACCEPTED</code> or <code>REJECTED</code>. Omitting <code>Status</code> returns <code>BadRequestException</code>.</p> <p> <code>REVERTED</code> is reserved. Sending it for an existing action returns <code>ConflictException</code>.</p>
+
+        Raises:
+            capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
+            capo_sesv2.errors.conflict_exception.ConflictException: <p>If there is already an ongoing account details update under review.</p>
+            capo_sesv2.errors.internal_service_error_exception.InternalServiceErrorException: <p>The request couldn't be processed because an error occurred with the Amazon SES API v2.</p>
+            capo_sesv2.errors.not_found_exception.NotFoundException: <p>The resource you attempted to access doesn't exist.</p>
+            capo_sesv2.errors.too_many_requests_exception.TooManyRequestsException: <p>Too many requests have been made to the operation.</p>
+            capo_sesv2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_sesv2.types.update_recommendation_request.UpdateRecommendationRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_sesv2.types.update_recommendation_response.UpdateRecommendationResponse"
+        ]:
+            import capo_sesv2._operations.simple_email_service_v2.update_recommendation
+
+            (
+                output,
+                http_response,
+            ) = await capo_sesv2._operations.simple_email_service_v2.update_recommendation.async_update_recommendation(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateRecommendation")
+        )
+        input_: capo_sesv2.types.update_recommendation_request.UpdateRecommendationRequest = {
+            "recommendation_id": recommendation_id
+        }
+        if status is not None:
+            input_["status"] = status
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

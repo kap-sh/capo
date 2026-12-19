@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""How a GitLab integration's access token is rotated."""
+"""<p>How a GitLab integration's access token is rotated.</p>"""
 GitLabTokenRotation: TypeAlias = Literal[
     "AUTOMATIC",
     "NONE",

@@ -13,17 +13,17 @@ if TYPE_CHECKING:
 
 class ValidationSourceAnalysis(TypedDict, closed=True):
     summary: "capo_continuum.types.validation_proof_summary.ValidationProofSummary"
-    """The non-blank analysis as Markdown: the annotated entry-to-sink walk, its citations, and why the checked guards are absent or bypassed."""
+    """<p>The summary.</p>"""
     inferred_effect: NotRequired["capo_continuum.types.exploit_effect.ExploitEffect"]
-    """Effect the agent concluded WOULD occur. Deliberately not `effect`: nothing was executed, so this is reasoned from the source and must not be read as an observation. See `ValidationExecutedProof.observedEffect`."""
+    """<p>The inferred Effect.</p>"""
     diagram: NotRequired[
         "capo_continuum.types.validation_source_diagram.ValidationSourceDiagram"
     ]
-    """Mermaid flowchart of the entry-to-sink path. Absent: none produced."""
+    """<p>Mermaid flowchart of the entry-to-sink path. Absent: none produced.</p>"""
     references: NotRequired[
         "capo_continuum.types.validation_source_references.ValidationSourceReferences"
     ]
-    """Exact source lines cited by diagram nodes. Absent: none retained."""
+    """<p>Exact source lines cited by diagram nodes. Absent: none retained.</p>"""
 
 
 # --- restJson1 ser/de ---

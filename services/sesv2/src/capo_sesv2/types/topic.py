@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_sesv2.types.description
     import capo_sesv2.types.display_name
+    import capo_sesv2.types.feature_status
     import capo_sesv2.types.subscription_status
     import capo_sesv2.types.topic_name
 
@@ -22,6 +23,10 @@ class Topic(TypedDict, closed=True):
         "capo_sesv2.types.subscription_status.SubscriptionStatus"
     )
     """<p>The default subscription status to be applied to a contact if the contact has not noted their preference for subscribing to a topic.</p>"""
+    subscription_management: NotRequired[
+        "capo_sesv2.types.feature_status.FeatureStatus"
+    ]
+    """<p>Specifies whether Amazon SES manages subscriptions for the topic. If the value is <code>DISABLED</code>, Amazon SES doesn't add an unsubscribe link or unsubscribe headers for the topic to your emails, and doesn't check subscriptions to the topic before it sends. If you don't specify a value, the topic uses <code>ENABLED</code>.</p> <p>You set this value when you create the topic. An <code>UpdateContactList</code> request that specifies a different value for an existing topic fails. If you don't specify a value, or you specify the stored value, the stored value doesn't change.</p> <p>A topic whose value is <code>DISABLED</code> isn't in <code>TopicDefaultPreferences</code>, and isn't in the <code>TopicPreferences</code> of a <code>GetContact</code> or <code>ListContacts</code> response, even when the contact has an explicit preference for it. Amazon SES still stores that preference.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -38,6 +43,12 @@ def serialize_json(value: Topic) -> dict:
             value["default_subscription_status"]
         )
     )
+    if "subscription_management" in value:
+        import capo_sesv2.types.feature_status
+
+        out["SubscriptionManagement"] = capo_sesv2.types.feature_status.serialize_json(
+            value["subscription_management"]
+        )
     return out
 
 
@@ -66,5 +77,13 @@ def deserialize_json(data: dict) -> Topic:
 
         out["default_subscription_status"] = typing.cast(
             "capo_sesv2.types.subscription_status.SubscriptionStatus", ""
+        )
+    if data.get("SubscriptionManagement") is not None:
+        import capo_sesv2.types.feature_status
+
+        out["subscription_management"] = (
+            capo_sesv2.types.feature_status.deserialize_json(
+                data["SubscriptionManagement"]
+            )
         )
     return out

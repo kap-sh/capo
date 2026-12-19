@@ -15,23 +15,23 @@ if TYPE_CHECKING:
 
 class AuthorizePaymentIntentRequest(TypedDict, closed=True):
     user_id: NotRequired["capo_bedrock_agentcore.types.user_id.UserId"]
-    """The user ID associated with this payment intent."""
+    """<p>The user ID associated with this payment intent.</p>"""
     agent_name: NotRequired[
         "capo_bedrock_agentcore.types.payment_agent_name.PaymentAgentName"
     ]
-    """The agent name associated with this request, used for observability."""
+    """<p>The agent name associated with this request, used for observability.</p>"""
     payment_manager_arn: (
         "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn"
     )
-    """The ARN of the payment manager that owns this payment intent."""
+    """<p>The ARN of the payment manager that owns this payment intent.</p>"""
     payment_intent_id: "capo_bedrock_agentcore.types.payment_intent_id.PaymentIntentId"
-    """The ID of the payment intent to authorize (must be in INITIATED status)."""
+    """<p>The ID of the payment intent to authorize. The payment intent must be in the <code>INITIATED</code> status.</p>"""
     partner_callback_result: NotRequired[
         "capo_bedrock_agentcore.types.partner_callback_result.PartnerCallbackResult"
     ]
-    """Optional callback result returned by the payment partner after browser interaction. Stripe and PayPal do not require it in the current flow; Amazon Pay uses it."""
+    """<p>The result that the payment provider returns after the buyer completes the provider's checkout. The content depends on the payment provider:</p> <ul> <li> <p>Amazon Pay - Required. The Amazon Pay checkout session ID.</p> </li> <li> <p>PayPal - Not required.</p> </li> <li> <p>Stripe - Not required. The buyer confirms the payment in the browser.</p> </li> </ul>"""
     client_token: NotRequired["capo_bedrock_agentcore.types.client_token.ClientToken"]
-    """Idempotency token to ensure request uniqueness."""
+    """<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>"""
 
 
 # --- restJson1 ser/de ---

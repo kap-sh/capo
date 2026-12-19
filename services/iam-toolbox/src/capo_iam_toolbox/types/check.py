@@ -25,7 +25,7 @@ class Check(TypedDict, closed=True):
     matched_policies: NotRequired[
         "capo_iam_toolbox.types.matched_policy_list.MatchedPolicyList"
     ]
-    """<p>Policies in this list have statements that matched for this check. Each URI corresponds to an entry in the top-level <code>policies</code> list. Only policies in the top-level list are included. The check effect can reflect a matched policy omitted from this list, so this list can be empty even when the effect is <code>ALLOW</code>.</p>"""
+    """<p>The policies with statements that matched for this check. For <code>GetRequestAuthorizationDetails</code>, each URI corresponds to an entry in the top-level <code>policies</code> list. For <code>TestRequestAuthorizationPolicies</code>, each URI identifies a replacement or captured policy used for the test. The check's result accounts for every evaluated policy, but this list includes only policies with matching statements. It can be empty even when the result is <code>ALLOW</code>.</p>"""
 
 
 # --- restJson1 ser/de ---

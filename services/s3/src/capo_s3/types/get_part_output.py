@@ -79,7 +79,7 @@ class GetPartOutput(TypedDict, closed=True):
     bucket_key_enabled: NotRequired["capo_s3.types.bucket_key_enabled.BucketKeyEnabled"]
     """<p>Indicates whether the multipart upload uses an S3 Bucket Key for server-side encryption with Key Management Service (KMS) keys (SSE-KMS).</p>"""
     storage_class: NotRequired["capo_s3.types.storage_class.StorageClass"]
-    """<p>Provides storage class information about where this part is stored.</p> <p>For in-progress multipart uploads, this header can return any of the valid values listed for this header.</p> <note> <p>For completed multipart uploads, <code>GetPart</code> doesn't support the <code>GLACIER</code>, <code>DEEP_ARCHIVE</code>, or <code>INTELLIGENT_TIERING</code> storage classes.</p> </note>"""
+    """<p>Provides storage class information about where this part is stored.</p> <p>For in-progress multipart uploads, this header can return any of the valid values listed for this header.</p> <note> <p>For completed multipart uploads, <code>GetPart</code> doesn't support the <code>GLACIER</code>, <code>DEEP_ARCHIVE</code>, or objects in the Archive Access tier or Deep Archive Access tier of the <code>INTELLIGENT_TIERING</code> storage classes.</p> </note>"""
     request_charged: NotRequired["capo_s3.types.request_charged.RequestCharged"]
 
 

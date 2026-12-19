@@ -13,19 +13,19 @@ if TYPE_CHECKING:
 
 class AssociateCollectorInput(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """The unique identifier of the Environment making the association."""
+    """<p>The identifier of the environment.</p>"""
     client_token: NotRequired[
         "capo_continuum.types.association_client_token.AssociationClientToken"
     ]
-    """Caller-provided token that makes retried association requests idempotent. The first successful request binds the token to the complete Collector ARN, supplied role, and result for at least 24 hours. During that retry window, reusing it with a different request fails with ConflictException. A matching replay still requires the supplied role to have current Collector access. Once authorized, a matching replay returns the stored result without changing association state. Revocation can deny a replay; it does not remove the stored association or its original result."""
+    """<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>"""
     collector_arn: (
         "capo_continuum.types.association_collector_arn.AssociationCollectorArn"
     )
-    """The ARN of the Collector to associate with this Environment."""
+    """<p>The Amazon Resource Name (ARN) of the collector.</p>"""
     collector_data_access_role_arn: (
         "capo_continuum.types.environment_source_role_arn.EnvironmentSourceRoleArn"
     )
-    """IAM role in the Environment account that Continuum assumes before authorizing access to associated Collector inventory. Every association, including a same-account association, requires this role. The supplied ARN replaces the Environment's previously stored role. The customer is responsible for granting the role access to every Collector that should contribute data."""
+    """<p>The Amazon Resource Name (ARN) of the collector Data Access Role.</p>"""
 
 
 # --- restJson1 ser/de ---

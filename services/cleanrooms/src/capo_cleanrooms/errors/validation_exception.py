@@ -30,7 +30,13 @@ def serialize_json(value: ValidationException_) -> dict:
     if "message" in value:
         out["message"] = value["message"]
     if "reason" in value:
-        out["reason"] = value["reason"]
+        import capo_cleanrooms.types.validation_exception_reason
+
+        out["reason"] = (
+            capo_cleanrooms.types.validation_exception_reason.serialize_json(
+                value["reason"]
+            )
+        )
     if "field_list" in value:
         import capo_cleanrooms.types.validation_exception_field_list
 
@@ -47,7 +53,13 @@ def deserialize_json(data: dict) -> ValidationException_:
     if data.get("message") is not None:
         out["message"] = data["message"]
     if data.get("reason") is not None:
-        out["reason"] = data["reason"]
+        import capo_cleanrooms.types.validation_exception_reason
+
+        out["reason"] = (
+            capo_cleanrooms.types.validation_exception_reason.deserialize_json(
+                data["reason"]
+            )
+        )
     if data.get("fieldList") is not None:
         import capo_cleanrooms.types.validation_exception_field_list
 

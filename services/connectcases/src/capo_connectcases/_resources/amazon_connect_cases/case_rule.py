@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     import capo_connectcases.types.delete_case_rule_request
     import capo_connectcases.types.delete_case_rule_response
     import capo_connectcases.types.domain_id
+    import capo_connectcases.types.identifier_type
     import capo_connectcases.types.list_case_rules_request
     import capo_connectcases.types.list_case_rules_response
     import capo_connectcases.types.max_results
@@ -124,6 +125,9 @@ class CaseRule:
         rule: Optional[
             "capo_connectcases.types.case_rule_details.CaseRuleDetails"
         ] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.update_case_rule_response.UpdateCaseRuleResponse":
         """<p>Updates a case rule. In the Connect Customer admin website, case rules are known as <i>case field conditions</i>. For more information about case field conditions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">Add case field conditions to a case template</a>.</p>
 
@@ -133,6 +137,7 @@ class CaseRule:
             name: <p>Name of the case rule.</p>
             description: <p>Description of a case rule.</p>
             rule: <p>Represents what rule type should take place, under what conditions.</p>
+            identifier_type: <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -172,6 +177,8 @@ class CaseRule:
             input_["description"] = description
         if rule is not None:
             input_["rule"] = rule
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -187,12 +194,16 @@ class CaseRule:
         case_rule_id: "capo_connectcases.types.case_rule_id.CaseRuleId",
         *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.delete_case_rule_response.DeleteCaseRuleResponse":
         """<p>Deletes a case rule. In the Connect Customer admin website, case rules are known as <i>case field conditions</i>. For more information about case field conditions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">Add case field conditions to a case template</a>.</p>
 
         Args:
             domain_id: <p>Unique identifier of a Cases domain.</p>
             case_rule_id: <p>Unique identifier of a case rule.</p>
+            identifier_type: <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -224,6 +235,8 @@ class CaseRule:
             "domain_id": domain_id,
             "case_rule_id": case_rule_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -426,6 +439,9 @@ class AsyncCaseRule:
         rule: Optional[
             "capo_connectcases.types.case_rule_details.CaseRuleDetails"
         ] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.update_case_rule_response.UpdateCaseRuleResponse":
         """<p>Updates a case rule. In the Connect Customer admin website, case rules are known as <i>case field conditions</i>. For more information about case field conditions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">Add case field conditions to a case template</a>.</p>
 
@@ -435,6 +451,7 @@ class AsyncCaseRule:
             name: <p>Name of the case rule.</p>
             description: <p>Description of a case rule.</p>
             rule: <p>Represents what rule type should take place, under what conditions.</p>
+            identifier_type: <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -475,6 +492,8 @@ class AsyncCaseRule:
             input_["description"] = description
         if rule is not None:
             input_["rule"] = rule
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -490,12 +509,16 @@ class AsyncCaseRule:
         case_rule_id: "capo_connectcases.types.case_rule_id.CaseRuleId",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.delete_case_rule_response.DeleteCaseRuleResponse":
         """<p>Deletes a case rule. In the Connect Customer admin website, case rules are known as <i>case field conditions</i>. For more information about case field conditions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">Add case field conditions to a case template</a>.</p>
 
         Args:
             domain_id: <p>Unique identifier of a Cases domain.</p>
             case_rule_id: <p>Unique identifier of a case rule.</p>
+            identifier_type: <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -528,6 +551,8 @@ class AsyncCaseRule:
             "domain_id": domain_id,
             "case_rule_id": case_rule_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

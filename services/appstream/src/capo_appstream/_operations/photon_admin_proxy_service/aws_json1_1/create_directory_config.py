@@ -12,6 +12,7 @@ import capo_appstream._auth._signers
 import capo_appstream._auth._sigv4
 import capo_appstream._protocol.eventstream
 import capo_appstream.errors.invalid_account_status_exception
+import capo_appstream.errors.invalid_parameter_combination_exception
 import capo_appstream.errors.invalid_role_exception
 import capo_appstream.errors.limit_exceeded_exception
 import capo_appstream.errors.operation_not_permitted_exception
@@ -39,6 +40,10 @@ def handle_error(response: zapros.Response) -> Never:
     match code:
         case "InvalidAccountStatusException":
             raise capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException.from_aws_json_1_1(
+                data, message, response=response
+            )
+        case "InvalidParameterCombinationException":
+            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRoleException":

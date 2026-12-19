@@ -135,6 +135,8 @@ description: "Every service is a standalone package with its own documentation s
 | AWS Cloudwatch Events | `capo-cloudwatch-events` | [capo-sdk.dev/services/cloudwatch-events](https://capo-sdk.dev/services/cloudwatch-events/) |
 | AWS Cloudwatch Logs | `capo-cloudwatch-logs` | [capo-sdk.dev/services/cloudwatch-logs](https://capo-sdk.dev/services/cloudwatch-logs/) |
 | AWS Cloudwatchomni | `capo-cloudwatchomni` | [capo-sdk.dev/services/cloudwatchomni](https://capo-sdk.dev/services/cloudwatchomni/) |
+| AWS Coda | `capo-coda` | [capo-sdk.dev/services/coda](https://capo-sdk.dev/services/coda/) |
+| AWS Coda Access | `capo-coda-access` | [capo-sdk.dev/services/coda-access](https://capo-sdk.dev/services/coda-access/) |
 | AWS Codeartifact | `capo-codeartifact` | [capo-sdk.dev/services/codeartifact](https://capo-sdk.dev/services/codeartifact/) |
 | AWS Codebuild | `capo-codebuild` | [capo-sdk.dev/services/codebuild](https://capo-sdk.dev/services/codebuild/) |
 | AWS Codecatalyst | `capo-codecatalyst` | [capo-sdk.dev/services/codecatalyst](https://capo-sdk.dev/services/codecatalyst/) |

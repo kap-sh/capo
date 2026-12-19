@@ -51,6 +51,7 @@ CloudWatchRegion: TypeAlias = Literal[
     "ap-southeast-6",
     "us-isob-west-1",
     "eusc-de-east-1",
+    "sa-west-1",
 ]
 
 

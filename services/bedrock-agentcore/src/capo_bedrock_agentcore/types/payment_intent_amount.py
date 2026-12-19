@@ -11,11 +11,11 @@ if TYPE_CHECKING:
 
 class PaymentIntentAmount(TypedDict, closed=True):
     value: "capo_bedrock_agentcore.types.amount_value.AmountValue"
-    """The numeric value of the amount."""
+    """<p>The numeric value of the amount.</p>"""
     currency: (
         "capo_bedrock_agentcore.types.payment_intent_currency.PaymentIntentCurrency"
     )
-    """The currency code for this amount."""
+    """<p>The currency of the amount. Valid values:</p> <ul> <li> <p> <code>USD</code> - US dollar.</p> </li> <li> <p> <code>EUR</code> - Euro.</p> </li> </ul>"""
 
 
 # --- restJson1 ser/de ---

@@ -363,7 +363,7 @@ class AsyncSsmSapClient:
         Args:
             application_id: <p>The ID of the application.</p>
             application_arn: <p>The Amazon Resource Name (ARN) of the application. </p>
-            app_registry_arn: <p>The Amazon Resource Name (ARN) of the application registry.</p>
+            app_registry_arn: <p>The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application. This member is deprecated. Use ApplicationId or ApplicationArn instead.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>

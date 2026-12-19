@@ -12,7 +12,7 @@ class AIRecommendationPerformanceTarget(TypedDict, closed=True):
     constraints: NotRequired[
         "capo_sagemaker.types.ai_recommendation_constraint_list.AIRecommendationConstraintList"
     ]
-    """<p>An array of performance constraints that define the optimization objectives.</p>"""
+    """<p>An array with one performance constraint: the metric recommendations are ranked by or, where numeric performance targets are enabled, a <code>Target</code> they must meet. A job with a numeric performance target can use up to 3 instance types, including the instance types from your capacity reservations. With <code>AdapterSource</code>, a <code>Target</code> on <code>ttft-ms</code>, <code>throughput</code>, or <code>cost</code> isn't applied, and a <code>Target</code> on any other metric is rejected.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

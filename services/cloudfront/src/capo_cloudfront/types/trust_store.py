@@ -32,7 +32,7 @@ class TrustStore(TypedDict, closed=True):
     use_client_certificate_ocsp_endpoint: NotRequired[
         "capo_cloudfront.types.boolean.boolean"
     ]
-    """<p>A Boolean that determines whether the trust store uses the CA certificate's OCSP endpoint to check certificate revocation status.</p>"""
+    """<p>A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.</p>"""
 
 
 # --- restXml ser/de ---

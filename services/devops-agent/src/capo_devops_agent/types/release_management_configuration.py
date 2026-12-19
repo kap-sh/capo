@@ -13,7 +13,7 @@ class ReleaseManagementConfiguration(TypedDict, closed=True):
     name: "capo_devops_agent.types.display_name.DisplayName"
     """<p>The name for this release management environment.</p>"""
     network_access: "capo_devops_agent.types.network_access_configuration.NetworkAccessConfiguration"
-    """<p>Specifies how AWS DevOps Agent reaches your application using a Release Management Environment</p>"""
+    """<p>Specifies how AWS Ops Agent reaches your application using a Release Management Environment</p>"""
 
 
 # --- restJson1 ser/de ---

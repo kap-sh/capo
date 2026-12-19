@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_sso_admin.types.account_id
     import capo_sso_admin.types.date
+    import capo_sso_admin.types.delegated_administrator_list
     import capo_sso_admin.types.encryption_configuration_details
     import capo_sso_admin.types.id
     import capo_sso_admin.types.instance_arn
@@ -52,6 +53,10 @@ class DescribeInstanceResponse(TypedDict, closed=True):
     """<p>The network access controls configured for your Identity Center instance, including whether VPC endpoint access is required, and any VPC, IP address range, or application controls applied to instance traffic. Present only after a network configuration has been set on the instance.</p>"""
     permission_sets_enabled: NotRequired["bool"]
     """<p>Indicates whether permission sets are enabled for this Identity Center instance.</p>"""
+    delegated_administrators: NotRequired[
+        "capo_sso_admin.types.delegated_administrator_list.DelegatedAdministratorList"
+    ]
+    """<p>The Amazon Web Services account ID of the member account that is registered as the delegated administrator for the IAM Identity Center instance. Identity Center supports one delegated administrator at a time. This field is returned only for an organization instance that has a registered delegated administrator, and only when the caller is the management account or the delegated administrator account.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -109,6 +114,14 @@ def serialize_aws_json_1_1(value: DescribeInstanceResponse) -> dict:
         )
     if "permission_sets_enabled" in value:
         out["PermissionSetsEnabled"] = value["permission_sets_enabled"]
+    if "delegated_administrators" in value:
+        import capo_sso_admin.types.delegated_administrator_list
+
+        out["DelegatedAdministrators"] = (
+            capo_sso_admin.types.delegated_administrator_list.serialize_aws_json_1_1(
+                value["delegated_administrators"]
+            )
+        )
     return out
 
 
@@ -166,4 +179,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInstanceResponse:
         )
     if data.get("PermissionSetsEnabled") is not None:
         out["permission_sets_enabled"] = data["PermissionSetsEnabled"]
+    if data.get("DelegatedAdministrators") is not None:
+        import capo_sso_admin.types.delegated_administrator_list
+
+        out["delegated_administrators"] = (
+            capo_sso_admin.types.delegated_administrator_list.deserialize_aws_json_1_1(
+                data["DelegatedAdministrators"]
+            )
+        )
     return out

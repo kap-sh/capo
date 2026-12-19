@@ -24,6 +24,7 @@ import capo_devops_agent.errors.validation_exception
 import capo_devops_agent.types.association
 import capo_devops_agent.types.association_capabilities
 import capo_devops_agent.types.generic_webhook
+import capo_devops_agent.types.notification_policy
 import capo_devops_agent.types.service_configuration
 import capo_devops_agent.types.update_association_input
 import capo_devops_agent.types.update_association_output

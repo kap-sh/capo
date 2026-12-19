@@ -10,11 +10,11 @@ if TYPE_CHECKING:
 
 class FindingLocation(TypedDict, closed=True):
     file_path: NotRequired["capo_continuum.types.finding_file_path.FindingFilePath"]
-    """Repository-relative path."""
+    """<p>The file Path.</p>"""
     start_line: NotRequired["int"]
-    """1-indexed first line of the affected range."""
+    """<p>The start Line.</p>"""
     end_line: NotRequired["int"]
-    """1-indexed last line, when the producer reported a range."""
+    """<p>The end Line.</p>"""
 
 
 # --- restJson1 ser/de ---

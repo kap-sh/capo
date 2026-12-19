@@ -13,7 +13,7 @@ class ListPurchaseOptionsOutput(TypedDict, closed=True):
     purchase_options: NotRequired[
         "capo_marketplace_discovery.types.purchase_option_summary_list.PurchaseOptionSummaryList"
     ]
-    """<p>The purchase options available to you. Each option is either an offer for a single product or an offer set spanning multiple products.</p>"""
+    """<p>The purchase options available to you. Each option is an offer for a single product, an offer set spanning multiple products, or a principal offer whose terms apply across multiple products.</p>"""
     next_token: NotRequired["capo_marketplace_discovery.types.next_token.NextToken"]
     """<p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>"""
 

@@ -17,7 +17,7 @@ class StripeConfigurationInput(TypedDict, closed=True):
     restricted_key_source: NotRequired[
         "capo_bedrock_agentcore_control.types.secret_source_type.SecretSourceType"
     ]
-    """Who owns the Secrets Manager secret: MANAGED for AgentCore, EXTERNAL for the merchant. Optional — supply restrictedKey inline and MANAGED is implied, matching CoinbaseCDP and StripePrivy."""
+    """<p>Where the restricted key is stored. If you provide <code>restrictedKey</code> and omit this field, <code>MANAGED</code> is used.</p> <ul> <li> <p> <code>MANAGED</code> - AgentCore stores the restricted key that you provide in <code>restrictedKey</code>.</p> </li> <li> <p> <code>EXTERNAL</code> - The restricted key is in your own Amazon Web Services Secrets Manager secret, referenced by <code>restrictedKeyConfig</code>.</p> </li> </ul>"""
     restricted_key_config: NotRequired[
         "capo_bedrock_agentcore_control.types.secret_reference.SecretReference"
     ]
@@ -25,7 +25,7 @@ class StripeConfigurationInput(TypedDict, closed=True):
     publishable_key: NotRequired[
         "capo_bedrock_agentcore_control.types.stripe_publishable_key_type.StripePublishableKeyType"
     ]
-    """Stripe publishable key (pk_live_* or pk_test_*). Optional. Public by Stripe's design, so it is stored as a plain attribute on the provider record, never in Secrets Manager. Its mode must match the restricted key's (pk_test_ with rk_test_, pk_live_ with rk_live_)."""
+    """<p>The Stripe publishable key, which begins with <code>pk_live_</code> or <code>pk_test_</code>. Optional. Its mode must match the restricted key's: use <code>pk_test_</code> with <code>rk_test_</code> and <code>pk_live_</code> with <code>rk_live_</code>.</p>"""
 
 
 # --- restJson1 ser/de ---

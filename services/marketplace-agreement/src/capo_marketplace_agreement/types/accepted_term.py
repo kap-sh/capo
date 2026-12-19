@@ -9,7 +9,9 @@ from capo_marketplace_agreement.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
     import capo_marketplace_agreement.types.byol_pricing_term
+    import capo_marketplace_agreement.types.commitment_term
     import capo_marketplace_agreement.types.configurable_upfront_pricing_term
+    import capo_marketplace_agreement.types.discount_pricing_term
     import capo_marketplace_agreement.types.fixed_upfront_pricing_term
     import capo_marketplace_agreement.types.free_trial_pricing_term
     import capo_marketplace_agreement.types.legal_term
@@ -85,6 +87,16 @@ class AcceptedTermNetPaymentTermMember(TypedDict, closed=True):
     netPaymentTerm: "capo_marketplace_agreement.types.net_payment_term.NetPaymentTerm"
 
 
+class AcceptedTermDiscountPricingTermMember(TypedDict, closed=True):
+    discountPricingTerm: (
+        "capo_marketplace_agreement.types.discount_pricing_term.DiscountPricingTerm"
+    )
+
+
+class AcceptedTermCommitmentTermMember(TypedDict, closed=True):
+    commitmentTerm: "capo_marketplace_agreement.types.commitment_term.CommitmentTerm"
+
+
 AcceptedTerm: TypeAlias = (
     AcceptedTermLegalTermMember
     | AcceptedTermSupportTermMember
@@ -99,6 +111,8 @@ AcceptedTerm: TypeAlias = (
     | AcceptedTermFixedUpfrontPricingTermMember
     | AcceptedTermVariablePaymentTermMember
     | AcceptedTermNetPaymentTermMember
+    | AcceptedTermDiscountPricingTermMember
+    | AcceptedTermCommitmentTermMember
     | UnknownUnionMember
 )
 
@@ -213,6 +227,22 @@ def serialize_aws_json_1_0(value: AcceptedTerm) -> dict:
                 value["netPaymentTerm"]
             )
         }
+    elif "discountPricingTerm" in value:
+        import capo_marketplace_agreement.types.discount_pricing_term
+
+        return {
+            "discountPricingTerm": capo_marketplace_agreement.types.discount_pricing_term.serialize_aws_json_1_0(
+                value["discountPricingTerm"]
+            )
+        }
+    elif "commitmentTerm" in value:
+        import capo_marketplace_agreement.types.commitment_term
+
+        return {
+            "commitmentTerm": capo_marketplace_agreement.types.commitment_term.serialize_aws_json_1_0(
+                value["commitmentTerm"]
+            )
+        }
     else:
         raise SerializationError("AcceptedTerm: no variant present")
 
@@ -320,6 +350,22 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
         return {
             "netPaymentTerm": capo_marketplace_agreement.types.net_payment_term.deserialize_aws_json_1_0(
                 data["netPaymentTerm"]
+            )
+        }
+    elif data.get("discountPricingTerm") is not None:
+        import capo_marketplace_agreement.types.discount_pricing_term
+
+        return {
+            "discountPricingTerm": capo_marketplace_agreement.types.discount_pricing_term.deserialize_aws_json_1_0(
+                data["discountPricingTerm"]
+            )
+        }
+    elif data.get("commitmentTerm") is not None:
+        import capo_marketplace_agreement.types.commitment_term
+
+        return {
+            "commitmentTerm": capo_marketplace_agreement.types.commitment_term.deserialize_aws_json_1_0(
+                data["commitmentTerm"]
             )
         }
     else:
@@ -441,6 +487,22 @@ def serialize_cbor(value: AcceptedTerm) -> dict:
                 value["netPaymentTerm"]
             )
         }
+    elif "discountPricingTerm" in value:
+        import capo_marketplace_agreement.types.discount_pricing_term
+
+        return {
+            "discountPricingTerm": capo_marketplace_agreement.types.discount_pricing_term.serialize_cbor(
+                value["discountPricingTerm"]
+            )
+        }
+    elif "commitmentTerm" in value:
+        import capo_marketplace_agreement.types.commitment_term
+
+        return {
+            "commitmentTerm": capo_marketplace_agreement.types.commitment_term.serialize_cbor(
+                value["commitmentTerm"]
+            )
+        }
     else:
         raise SerializationError("AcceptedTerm: no variant present")
 
@@ -548,6 +610,22 @@ def deserialize_cbor(data: dict) -> AcceptedTerm:
         return {
             "netPaymentTerm": capo_marketplace_agreement.types.net_payment_term.deserialize_cbor(
                 data["netPaymentTerm"]
+            )
+        }
+    elif data.get("discountPricingTerm") is not None:
+        import capo_marketplace_agreement.types.discount_pricing_term
+
+        return {
+            "discountPricingTerm": capo_marketplace_agreement.types.discount_pricing_term.deserialize_cbor(
+                data["discountPricingTerm"]
+            )
+        }
+    elif data.get("commitmentTerm") is not None:
+        import capo_marketplace_agreement.types.commitment_term
+
+        return {
+            "commitmentTerm": capo_marketplace_agreement.types.commitment_term.deserialize_cbor(
+                data["commitmentTerm"]
             )
         }
     else:

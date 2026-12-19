@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Caller-provided name of a Continuum integration."""
+"""<p>Caller-provided name of a Continuum integration.</p>"""
 IntegrationName: TypeAlias = str

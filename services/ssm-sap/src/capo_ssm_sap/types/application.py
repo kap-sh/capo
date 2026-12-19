@@ -25,7 +25,7 @@ class Application(TypedDict, closed=True):
     arn: NotRequired["capo_ssm_sap.types.ssm_sap_arn.SsmSapArn"]
     """<p>The Amazon Resource Name (ARN) of the application.</p>"""
     app_registry_arn: NotRequired["capo_ssm_sap.types.app_registry_arn.AppRegistryArn"]
-    """<p>The Amazon Resource Name (ARN) of the Application Registry.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application. This member is deprecated. Use Id or Arn instead.</p>"""
     status: NotRequired["capo_ssm_sap.types.application_status.ApplicationStatus"]
     """<p>The status of the application.</p>"""
     discovery_status: NotRequired[

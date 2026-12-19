@@ -15,21 +15,21 @@ if TYPE_CHECKING:
 
 class CreateBuyerApprovalUrlRequest(TypedDict, closed=True):
     user_id: NotRequired["capo_bedrock_agentcore.types.user_id.UserId"]
-    """The user ID associated with this payment intent."""
+    """<p>The user ID associated with this payment intent.</p>"""
     agent_name: NotRequired[
         "capo_bedrock_agentcore.types.payment_agent_name.PaymentAgentName"
     ]
-    """The agent name associated with this request, used for observability."""
+    """<p>The agent name associated with this request, used for observability.</p>"""
     payment_manager_arn: (
         "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn"
     )
-    """The ARN of the payment manager that owns this payment intent."""
+    """<p>The ARN of the payment manager that owns this payment intent.</p>"""
     payment_intent_id: "capo_bedrock_agentcore.types.payment_intent_id.PaymentIntentId"
-    """The ID of the payment intent whose current version requires approval."""
+    """<p>The ID of the payment intent whose current version the buyer approves.</p>"""
     parent_origin: "capo_bedrock_agentcore.types.buyer_approval_parent_origin.BuyerApprovalParentOrigin"
-    """The exact origin that is permitted to embed the Buyer Approval widget."""
+    """<p>The exact origin of the web page that is permitted to embed the buyer approval widget.</p>"""
     client_token: NotRequired["capo_bedrock_agentcore.types.client_token.ClientToken"]
-    """Idempotency token used to replay the original created URL response."""
+    """<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. A retry with the same token returns the original URL.</p>"""
 
 
 # --- restJson1 ser/de ---

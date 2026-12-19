@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_devops_agent.types.agent_space_id
     import capo_devops_agent.types.association_capabilities
     import capo_devops_agent.types.association_id
+    import capo_devops_agent.types.notification_policy
     import capo_devops_agent.types.service_configuration
     import capo_devops_agent.types.service_id
     import capo_devops_agent.types.validation_status
@@ -34,6 +35,10 @@ class Association(TypedDict, closed=True):
         "capo_devops_agent.types.association_capabilities.AssociationCapabilities"
     ]
     """<p>Enabled capabilities for this association.</p>"""
+    notification_policy: NotRequired[
+        "capo_devops_agent.types.notification_policy.NotificationPolicy"
+    ]
+    """<p>The notification policy stored on the association, if it has one.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -69,6 +74,14 @@ def serialize_json(value: Association) -> dict:
         out["capabilities"] = (
             capo_devops_agent.types.association_capabilities.serialize_json(
                 value["capabilities"]
+            )
+        )
+    if "notification_policy" in value:
+        import capo_devops_agent.types.notification_policy
+
+        out["notificationPolicy"] = (
+            capo_devops_agent.types.notification_policy.serialize_json(
+                value["notification_policy"]
             )
         )
     return out
@@ -130,6 +143,14 @@ def deserialize_json(data: dict) -> Association:
         out["capabilities"] = (
             capo_devops_agent.types.association_capabilities.deserialize_json(
                 data["capabilities"]
+            )
+        )
+    if data.get("notificationPolicy") is not None:
+        import capo_devops_agent.types.notification_policy
+
+        out["notification_policy"] = (
+            capo_devops_agent.types.notification_policy.deserialize_json(
+                data["notificationPolicy"]
             )
         )
     return out

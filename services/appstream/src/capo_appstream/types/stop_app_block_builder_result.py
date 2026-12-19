@@ -12,6 +12,7 @@ class StopAppBlockBuilderResult(TypedDict, closed=True):
     app_block_builder: NotRequired[
         "capo_appstream.types.app_block_builder.AppBlockBuilder"
     ]
+    """<p>The app block builder.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

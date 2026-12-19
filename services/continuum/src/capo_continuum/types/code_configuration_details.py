@@ -15,17 +15,17 @@ class CodeConfigurationDetails(TypedDict, closed=True):
     collector_details: NotRequired[
         "capo_continuum.types.collector_details.CollectorDetails"
     ]
-    """Collector data access configuration. Omitted when no Collector data access role is configured."""
+    """<p>Collector data access configuration returned for an environment.</p>"""
     source_configuration: NotRequired[
         "capo_continuum.types.environment_source_configuration.EnvironmentSourceConfiguration"
     ]
-    """Sources in the shape accepted by CreateEnvironment and UpdateEnvironment."""
+    """<p>GA source configuration for code and customer-authored context.</p>"""
     environment_configuration: NotRequired[
         "capo_continuum.types.environment_configuration.EnvironmentConfiguration"
     ]
-    """Operating policy in the shape accepted by CreateEnvironment and UpdateEnvironment."""
+    """<p>Environment-level operating policy.</p>"""
     latest_scan: NotRequired["capo_continuum.types.code_scan_summary.CodeScanSummary"]
-    """The newest scan requested for this environment, if one exists."""
+    """<p>The latest Scan.</p>"""
 
 
 # --- restJson1 ser/de ---

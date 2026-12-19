@@ -50,7 +50,13 @@ def serialize_aws_json_1_0(value: ImportAs2805KeyCryptogram) -> dict:
             value["key_modes_of_use"]
         )
     )
-    out["KeyAlgorithm"] = value["key_algorithm"]
+    import capo_payment_cryptography.types.key_algorithm
+
+    out["KeyAlgorithm"] = (
+        capo_payment_cryptography.types.key_algorithm.serialize_aws_json_1_0(
+            value["key_algorithm"]
+        )
+    )
     out["Exportable"] = value["exportable"]
     out["WrappingKeyIdentifier"] = value["wrapping_key_identifier"]
     out["WrappedKeyCryptogram"] = value["wrapped_key_cryptogram"]
@@ -86,9 +92,19 @@ def deserialize_aws_json_1_0(data: dict) -> ImportAs2805KeyCryptogram:
             "ImportAs2805KeyCryptogram.key_modes_of_use required"
         )
     if data.get("KeyAlgorithm") is not None:
-        out["key_algorithm"] = data["KeyAlgorithm"]
+        import capo_payment_cryptography.types.key_algorithm
+
+        out["key_algorithm"] = (
+            capo_payment_cryptography.types.key_algorithm.deserialize_aws_json_1_0(
+                data["KeyAlgorithm"]
+            )
+        )
     else:
-        out["key_algorithm"] = ""
+        import typing
+
+        out["key_algorithm"] = typing.cast(
+            "capo_payment_cryptography.types.key_algorithm.KeyAlgorithm", ""
+        )
     if data.get("Exportable") is not None:
         out["exportable"] = data["Exportable"]
     else:

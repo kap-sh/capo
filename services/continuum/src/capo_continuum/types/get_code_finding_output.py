@@ -38,141 +38,143 @@ if TYPE_CHECKING:
 
 class GetCodeFindingOutput(TypedDict, closed=True):
     type: "capo_continuum.types.finding_type.FindingType"
-    """What kind of finding this is. Determines which of the type-specific members below are populated."""
+    """<p>What kind of finding this is, and who produced it.</p>"""
     title: "capo_continuum.types.finding_title.FindingTitle"
-    """The producer's title for the finding."""
+    """<p>The title.</p>"""
     severity: "capo_continuum.types.finding_severity_id.FindingSeverityId"
-    """The finding's severity."""
+    """<p>The severity.</p>"""
     summary: NotRequired["capo_continuum.types.finding_description.FindingDescription"]
-    """A one-paragraph description."""
+    """<p>The summary.</p>"""
     detailed_description: NotRequired[
         "capo_continuum.types.finding_description.FindingDescription"
     ]
-    """The full analysis."""
+    """<p>The detailed Description.</p>"""
     category: NotRequired["capo_continuum.types.finding_category.FindingCategory"]
-    """The producer's vulnerability category. Not a stable filter key across finding types -- see FindingCategory."""
+    """<p>The category.</p>"""
     sub_category: NotRequired["capo_continuum.types.finding_category.FindingCategory"]
-    """A more specific classification within `category`."""
+    """<p>The sub Category.</p>"""
     cwe_ids: NotRequired["capo_continuum.types.cwe_id_list.CweIdList"]
-    """CWE identifiers classifying the finding."""
+    """<p>The cwe Ids.</p>"""
     owasp_category: NotRequired["capo_continuum.types.finding_category.FindingCategory"]
-    """The OWASP Top 10 category, when the producer supplies one."""
+    """<p>The owasp Category.</p>"""
     mitigation: NotRequired[
         "capo_continuum.types.finding_description.FindingDescription"
     ]
-    """How to fix the finding."""
+    """<p>The mitigation.</p>"""
     file_path: NotRequired["capo_continuum.types.finding_file_path.FindingFilePath"]
-    """The file the finding is about."""
+    """<p>The file Path.</p>"""
     line_number: NotRequired["int"]
-    """The 1-indexed line the finding is about. Bounds are enforced server-side rather than by a constraint trait: a numeric constraint generates a distinct newtype per enclosing structure, so the same concept would not share a type across the create input and the read output."""
+    """<p>The line Number.</p>"""
     cve_id: NotRequired["capo_continuum.types.cve_id.CveId"]
-    """The CVE this finding reports, for software-composition findings. Both code types can carry one: a customer document supplies it under vulnerabilities[].cve, and Continuum's scanner reports CVEs for dependency-manifest findings."""
+    """<p>The identifier of the cve.</p>"""
     cvss_base_score: NotRequired["float"]
-    """The CVSS base score accompanying `cveId`, when the producer supplies one, from 0.0 to 10.0. Not computed by Continuum. The range is enforced server-side, not by a @range trait -- the smithy-rs server SDK does not support range constraints on double shapes (smithy-rs#2007)."""
+    """<p>The cvss Base Score.</p>"""
     affected_packages: NotRequired[
         "capo_continuum.types.affected_package_list.AffectedPackageList"
     ]
-    """Packages implicated by the finding."""
+    """<p>The affected Packages.</p>"""
     vulnerable_code: NotRequired[
         "capo_continuum.types.finding_code_snippet.FindingCodeSnippet"
     ]
-    """The vulnerable code fragment."""
+    """<p>The vulnerable Code.</p>"""
     relevant_inputs: NotRequired[
         "capo_continuum.types.finding_string_list.FindingStringList"
     ]
-    """User-controlled inputs that reach the vulnerability."""
+    """<p>The relevant Inputs.</p>"""
     steps_to_reproduce: NotRequired[
         "capo_continuum.types.finding_string_list.FindingStringList"
     ]
-    """Steps to reproduce or exploit the finding."""
+    """<p>The steps To Reproduce.</p>"""
     validation: NotRequired["capo_continuum.types.finding_validation.FindingValidation"]
     """The validator's assessment. Absent when no validation ran."""
     end_line: NotRequired["int"]
-    """The last line of the affected range, from the document's affected_code[].end_line."""
+    """<p>The end Line.</p>"""
     mitre_techniques: NotRequired[
         "capo_continuum.types.finding_string_list.FindingStringList"
     ]
-    """MITRE ATT&CK technique identifiers, from the document's finding_info.attacks[].technique.uid."""
+    """<p>The mitre Techniques.</p>"""
     remediation_references: NotRequired[
         "capo_continuum.types.finding_string_list.FindingStringList"
     ]
-    """Remediation references, from the document's vulnerabilities[].remediation.references."""
+    """<p>The remediation References.</p>"""
     ocsf_class: NotRequired["capo_continuum.types.finding_ocsf_class.FindingOcsfClass"]
-    """The OCSF class the document declared. Determines whether `posture` is populated."""
+    """<p>The ocsf Class.</p>"""
     ocsf_schema_version: NotRequired[
         "capo_continuum.types.finding_category.FindingCategory"
     ]
-    """The OCSF schema version the producer wrote against (metadata.version)."""
+    """<p>The ocsf Schema Version.</p>"""
     product_name: NotRequired["capo_continuum.types.finding_category.FindingCategory"]
-    """The producing product and vendor (metadata.product)."""
+    """<p>The product Name.</p>"""
     product_vendor_name: NotRequired[
         "capo_continuum.types.finding_category.FindingCategory"
     ]
+    """<p>The product Vendor Name.</p>"""
     product_version: NotRequired[
         "capo_continuum.types.finding_category.FindingCategory"
     ]
+    """<p>The product Version.</p>"""
     source_status: NotRequired["capo_continuum.types.finding_category.FindingCategory"]
-    """The producer's own status for the finding, and the enum value behind it. Distinct from `status`, which is Continuum's lifecycle state -- a producer may call a finding "New" while Continuum has it SUBMITTED."""
+    """<p>The source Status.</p>"""
     source_status_id: NotRequired["int"]
-    """The producer's numeric enum value for `sourceStatus`."""
+    """<p>The identifier of the source Status.</p>"""
     first_seen_at: NotRequired["datetime.datetime"]
-    """When the producer first observed the finding (finding_info.first_seen_time). The producer's own clock, not Continuum's."""
+    """<p>The first Seen At.</p>"""
     finding_types: NotRequired[
         "capo_continuum.types.finding_string_list.FindingStringList"
     ]
-    """The producer's own classification of the finding (finding_info.types)."""
+    """<p>The finding Types.</p>"""
     vulnerabilities: NotRequired[
         "capo_continuum.types.finding_vulnerability_list.FindingVulnerabilityList"
     ]
-    """Every vulnerability the document reported. A document may report several; the flat `cveId`/`cvssBaseScore`/`filePath`/`lineNumber` members above carry the first one's identity so a caller that only needs "what and where" does not have to walk this list."""
+    """<p>The vulnerabilities.</p>"""
     resources: NotRequired[
         "capo_continuum.types.finding_resource_list.FindingResourceList"
     ]
-    """Resources the document named (resources[])."""
+    """<p>The resources.</p>"""
     posture: NotRequired["capo_continuum.types.finding_posture.FindingPosture"]
     """The compliance posture, for an Application Security Posture Finding. Absent for a vulnerability finding."""
     finding_id: "capo_continuum.types.finding_id.FindingId"
-    """The unique identifier of the finding."""
+    """<p>The identifier of the finding.</p>"""
     finding_arn: "capo_continuum.types.finding_arn.FindingArn"
-    """The ARN of the finding."""
+    """<p>The Amazon Resource Name (ARN) of the finding.</p>"""
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """The environment that owns the finding."""
+    """<p>The identifier of the environment.</p>"""
     source: "capo_continuum.types.finding_source.FindingSource"
-    """The system that produced the finding."""
+    """<p>The source.</p>"""
     source_finding_id: "capo_continuum.types.source_finding_id.SourceFindingId"
-    """The producer's own identifier for the finding."""
+    """<p>The identifier of the source Finding.</p>"""
     reported_at: "datetime.datetime"
-    """When the producer reported the finding -- its own clock, which is not Continuum's ingestion time. `createdAt` is when Continuum accepted it; these are genuinely different instants and a reader usually wants this one. For CreateCodeFinding, this is the submitted OCSF document's own top-level `time`. For findings Continuum's scanner produces, it is the finding's own creation time. Continuum does not validate it for plausibility: a producer's value is echoed as given, so a `timestamp` here asserts the unit and format, not that the instant is genuine."""
+    """<p>The reported At.</p>"""
     status: "capo_continuum.types.finding_status.FindingStatus"
-    """The current lifecycle status of the finding."""
+    """<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>"""
     status_updated_at: "datetime.datetime"
-    """The timestamp when the status last transitioned."""
+    """<p>The status Updated At.</p>"""
     created_at: "datetime.datetime"
-    """The timestamp when the finding was ingested."""
+    """<p>The timestamp when the resource was created.</p>"""
     scan_run_id: NotRequired["capo_continuum.types.scan_run_id.ScanRunId"]
-    """The scan that produced the finding, when it came from one. For a finding Continuum's scanner produced, this is the Continuum scan run (see GetCodeScan). For a finding submitted with CreateCodeFinding, it is the OCSF document's `metadata.correlation_uid`, when that value is a valid ScanRunId. Absent when the finding did not come from a scan."""
+    """<p>The identifier of the scan Run.</p>"""
     status_message: NotRequired[
         "capo_continuum.types.finding_status_message.FindingStatusMessage"
     ]
-    """Human-readable context about the current status."""
+    """<p>The status Message.</p>"""
     discard_reason: NotRequired[
         "capo_continuum.types.finding_discard_reason.FindingDiscardReason"
     ]
-    """Why the finding was not escalated. Present only when status is DISCARDED."""
+    """<p>Why a finding was not escalated into an issue. Present only when status is DISCARDED.</p>"""
     discard_reasoning: NotRequired[
         "capo_continuum.types.finding_status_message.FindingStatusMessage"
     ]
-    """Customer-facing explanation accompanying `discardReason`."""
+    """<p>The discard Reasoning.</p>"""
     duplicate_of_issue_id: NotRequired["capo_continuum.types.issue_id.IssueId"]
-    """The existing issue this finding duplicates. Present only for the DUPLICATE_OF_* discard reasons."""
+    """<p>The identifier of the duplicate Of Issue.</p>"""
     created_issue_id: NotRequired["capo_continuum.types.issue_id.IssueId"]
-    """The issue Continuum created from this finding."""
+    """<p>The identifier of the created Issue.</p>"""
     completed_at: NotRequired["datetime.datetime"]
-    """When processing finished, whether by creating an issue or discarding. Absent while the finding is still in flight."""
+    """<p>The completed At.</p>"""
     not_pursued_reason: NotRequired[
         "capo_continuum.types.not_pursued_reason.NotPursuedReason"
     ]
-    """May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE."""
+    """<p>May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE.</p>"""
 
 
 # --- restJson1 ser/de ---

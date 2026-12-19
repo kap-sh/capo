@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore.types.o_auth_credential_provider_arn
     import capo_bedrock_agentcore.types.o_auth_custom_parameters
     import capo_bedrock_agentcore.types.o_auth_default_return_url
+    import capo_bedrock_agentcore.types.o_auth_enable_scope_discovery
     import capo_bedrock_agentcore.types.o_auth_grant_type
     import capo_bedrock_agentcore.types.o_auth_scopes
 
@@ -27,6 +28,10 @@ class OAuthCredentialProvider(TypedDict, closed=True):
         "capo_bedrock_agentcore.types.o_auth_default_return_url.OAuthDefaultReturnUrl"
     ]
     """<p>The default return URL for the OAuth 2.0 authorization flow.</p>"""
+    enable_scope_discovery: NotRequired[
+        "capo_bedrock_agentcore.types.o_auth_enable_scope_discovery.OAuthEnableScopeDiscovery"
+    ]
+    """<p>Scope discovery is not supported for outbound authentication from a harness to an AgentCore Gateway.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -53,6 +58,8 @@ def serialize_json(value: OAuthCredentialProvider) -> dict:
     )
     if "default_return_url" in value:
         out["defaultReturnUrl"] = value["default_return_url"]
+    if "enable_scope_discovery" in value:
+        out["enableScopeDiscovery"] = value["enable_scope_discovery"]
     return out
 
 
@@ -90,6 +97,8 @@ def deserialize_json(data: dict) -> OAuthCredentialProvider:
         out["grant_type"] = "CLIENT_CREDENTIALS"
     if data.get("defaultReturnUrl") is not None:
         out["default_return_url"] = data["defaultReturnUrl"]
+    if data.get("enableScopeDiscovery") is not None:
+        out["enable_scope_discovery"] = data["enableScopeDiscovery"]
     return out
 
 

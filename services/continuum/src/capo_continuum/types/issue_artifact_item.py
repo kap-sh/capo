@@ -17,17 +17,17 @@ if TYPE_CHECKING:
 
 class IssueArtifactItem(TypedDict, closed=True):
     artifact_id: "capo_continuum.types.issue_artifact_id.IssueArtifactId"
-    """The unique identifier of the artifact."""
+    """<p>The identifier of the artifact.</p>"""
     artifact_type: "capo_continuum.types.issue_artifact_type.IssueArtifactType"
-    """Semantic category of the artifact."""
+    """<p>The artifact Type.</p>"""
     media_type: "capo_continuum.types.issue_artifact_media_type.IssueArtifactMediaType"
-    """MIME type of the artifact content."""
+    """<p>The media Type.</p>"""
     producer: "capo_continuum.types.issue_artifact_producer_summary.IssueArtifactProducerSummary"
-    """The agent that produced the artifact."""
+    """<p>The producer.</p>"""
     content_size_bytes: "int"
-    """Size of the artifact content in bytes. The content itself is returned by GetCodeIssueArtifact."""
+    """<p>The content Size Bytes.</p>"""
     created_at: "datetime.datetime"
-    """The timestamp when the artifact was created."""
+    """<p>The timestamp when the resource was created.</p>"""
 
 
 # --- restJson1 ser/de ---

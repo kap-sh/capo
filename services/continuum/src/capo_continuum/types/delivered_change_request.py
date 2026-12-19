@@ -12,13 +12,13 @@ if TYPE_CHECKING:
 
 class DeliveredChangeRequest(TypedDict, closed=True):
     state: "capo_continuum.types.delivered_change_request_state.DeliveredChangeRequestState"
-    """Whether the pull or merge request is still open, was merged, or was closed without being merged."""
+    """<p>Whether the pull or merge request is still open, was merged, or was closed without being merged.</p>"""
     merged_at: NotRequired["datetime.datetime"]
-    """When it was merged. Present only when `state` is MERGED and the provider reported the time."""
+    """<p>When it was merged. Present only when <code>state</code> is MERGED and the provider reported the time.</p>"""
     closed_at: NotRequired["datetime.datetime"]
-    """When it was closed, merged or not. Absent while it is open."""
+    """<p>When it was closed, merged or not. Absent while it is open.</p>"""
     checked_at: "datetime.datetime"
-    """When Continuum last read it from the provider."""
+    """<p>When Continuum last read it from the provider.</p>"""
 
 
 # --- restJson1 ser/de ---

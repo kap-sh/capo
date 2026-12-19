@@ -16,17 +16,17 @@ class CreateIntegrationInput(TypedDict, closed=True):
     client_token: NotRequired[
         "capo_continuum.types.integration_client_token.IntegrationClientToken"
     ]
-    """Optional idempotency token identifying one create attempt within the caller's account, Region, and operation. The service treats requests with the same token and identical input as replays of the first attempt."""
+    """<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>"""
     name: "capo_continuum.types.integration_name.IntegrationName"
-    """Caller-provided name for the new integration. Unique per account."""
+    """<p>The name of the resource.</p>"""
     provider_configuration: (
         "capo_continuum.types.provider_configuration.ProviderConfiguration"
     )
-    """Provider-specific configuration. Exactly one union member is set."""
+    """<p>Provider-specific configuration. Exactly one union member is set.</p>"""
     kms_key_id: NotRequired["capo_continuum.types.kms_key_id.KmsKeyId"]
-    """Optional customer managed KMS key ID. If present, Continuum provisions a Miyu CMK domain on this key and binds the integration's secrets to it."""
+    """<p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>"""
     tags: NotRequired["capo_continuum.types.tag_map.TagMap"]
-    """Tags to add to the integration when it's created."""
+    """<p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>"""
 
 
 # --- restJson1 ser/de ---

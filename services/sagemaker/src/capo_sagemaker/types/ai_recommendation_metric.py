@@ -6,6 +6,9 @@ AIRecommendationMetric: TypeAlias = Literal[
     "ttft-ms",
     "throughput",
     "cost",
+    "request-latency-ms",
+    "requests-per-second",
+    "cost-per-million-tokens",
 ]
 
 

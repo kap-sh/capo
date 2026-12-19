@@ -15,15 +15,15 @@ if TYPE_CHECKING:
 
 class AssociatedEnvironment(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """The unique identifier of the associated Environment."""
+    """<p>The identifier of the environment.</p>"""
     environment_arn: "capo_continuum.types.environment_arn.EnvironmentArn"
-    """The ARN of the associated Environment. The account encoded in this ARN identifies cross-account associations; association mutations require its Region to match the Collector's Region."""
+    """<p>The Amazon Resource Name (ARN) of the environment.</p>"""
     name: "capo_continuum.types.environment_name.EnvironmentName"
-    """The customer-visible name of the associated Environment."""
+    """<p>The name of the resource.</p>"""
     status: "capo_continuum.types.environment_status.EnvironmentStatus"
-    """The current operational status of the associated Environment."""
+    """<p>The current status of the resource.</p>"""
     created_at: "datetime.datetime"
-    """The timestamp when the associated Environment was created."""
+    """<p>The timestamp when the resource was created.</p>"""
 
 
 # --- restJson1 ser/de ---

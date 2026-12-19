@@ -7,15 +7,18 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_continuum.types.create_environment_configuration
     import capo_continuum.types.environment_name
+    import capo_continuum.types.tag_map
 
 
 class CreateEnvironmentInput(TypedDict, closed=True):
     name: "capo_continuum.types.environment_name.EnvironmentName"
-    """The customer-visible name of the environment."""
+    """<p>The name of the resource.</p>"""
     configuration: NotRequired[
         "capo_continuum.types.create_environment_configuration.CreateEnvironmentConfiguration"
     ]
-    """Type-specific configuration. Omission creates a code environment with the default operating policy and no sources."""
+    """<p>The configuration.</p>"""
+    tags: NotRequired["capo_continuum.types.tag_map.TagMap"]
+    """Tags to add to the environment when it is created."""
 
 
 # --- restJson1 ser/de ---
@@ -30,6 +33,10 @@ def serialize_json(value: CreateEnvironmentInput) -> dict:
                 value["configuration"]
             )
         )
+    if "tags" in value:
+        import capo_continuum.types.tag_map
+
+        out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
     return out
 
 
@@ -47,4 +54,8 @@ def deserialize_json(data: dict) -> CreateEnvironmentInput:
                 data["configuration"]
             )
         )
+    if data.get("tags") is not None:
+        import capo_continuum.types.tag_map
+
+        out["tags"] = capo_continuum.types.tag_map.deserialize_json(data["tags"])
     return out

@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Immutable business version of a PaymentIntent."""
+"""<p>The version of a payment intent.</p>"""
 PaymentIntentVersion: TypeAlias = int

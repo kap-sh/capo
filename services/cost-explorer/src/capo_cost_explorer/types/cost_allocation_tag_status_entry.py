@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class CostAllocationTagStatusEntry(TypedDict, closed=True):
     tag_key: "capo_cost_explorer.types.tag_key.TagKey"
-    """<p>The key for the cost allocation tag. </p>"""
+    """<p>The key identifies the cost allocation tag. Use the key exactly as <code>ListCostAllocationTags</code> returns it. Tag keys are case sensitive, and some tag types have a prefix in the key.</p>"""
     status: (
         "capo_cost_explorer.types.cost_allocation_tag_status.CostAllocationTagStatus"
     )

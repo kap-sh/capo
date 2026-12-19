@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""<p>AWS DevOps Agent capability types representing the set of automated capabilities that can be enabled per association.</p>"""
+"""<p>AWS Ops Agent capability types representing the set of automated capabilities that can be enabled per association.</p>"""
 CapabilityType: TypeAlias = Literal[
     "RELEASE_READINESS_REVIEW",
     "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING",

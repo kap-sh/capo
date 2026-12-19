@@ -18,25 +18,25 @@ if TYPE_CHECKING:
 
 class AmazonPayConfigurationOutput(TypedDict, closed=True):
     merchant_id: "capo_bedrock_agentcore_control.types.amazon_pay_merchant_id_type.AmazonPayMerchantIdType"
-    """Amazon Pay merchant ID (Seller ID) of the merchant account."""
+    """<p>The Amazon Pay merchant ID (Seller ID) of the merchant account.</p>"""
     store_id: "capo_bedrock_agentcore_control.types.amazon_pay_store_id_type.AmazonPayStoreIdType"
-    """Amazon Pay client store ID of the merchant's store."""
+    """<p>The Amazon Pay client store ID of the merchant's store.</p>"""
     authorization_token_arn: "capo_bedrock_agentcore_control.types.secret.Secret"
     """ARN of the secret that holds the authorization token."""
     authorization_token_json_key: NotRequired[
         "capo_bedrock_agentcore_control.types.secret_json_key_type.SecretJsonKeyType"
     ]
-    """JSON key of the authorization token inside the secret value, for an EXTERNAL secret."""
+    """<p>The key in the secret's JSON value that holds the authorization token. Present only when the secret stores the authorization token under a named key.</p>"""
     authorization_token_source: NotRequired[
         "capo_bedrock_agentcore_control.types.secret_source_type.SecretSourceType"
     ]
-    """Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret."""
+    """<p>Where the authorization token is stored.</p> <ul> <li> <p> <code>MANAGED</code> - AgentCore stores the authorization token.</p> </li> <li> <p> <code>EXTERNAL</code> - The authorization token is in your own Amazon Web Services Secrets Manager secret.</p> </li> </ul>"""
     environment: "capo_bedrock_agentcore_control.types.amazon_pay_environment_type.AmazonPayEnvironmentType"
-    """Amazon Pay environment: LIVE or SANDBOX."""
+    """<p>The Amazon Pay environment of the merchant account.</p> <ul> <li> <p> <code>LIVE</code> - The Amazon Pay production environment.</p> </li> <li> <p> <code>SANDBOX</code> - The Amazon Pay sandbox environment, for testing.</p> </li> </ul>"""
     amazon_pay_region: NotRequired[
         "capo_bedrock_agentcore_control.types.amazon_pay_region_type.AmazonPayRegionType"
     ]
-    """The Amazon Pay region the merchant's authorization token belongs to (NA or EU)."""
+    """<p>The Amazon Pay region that the merchant's authorization token belongs to.</p> <ul> <li> <p> <code>NA</code> - North America.</p> </li> <li> <p> <code>EU</code> - Europe.</p> </li> </ul>"""
 
 
 # --- restJson1 ser/de ---

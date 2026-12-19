@@ -58,12 +58,12 @@ class CreateImageBuilderRequest(TypedDict, closed=True):
     """<p>The list of interface VPC endpoint (interface endpoint) objects. Administrators can connect to the image builder only through the specified endpoints.</p>"""
     root_volume_config: NotRequired["capo_appstream.types.volume_config.VolumeConfig"]
     """<p>The configuration for the root volume of the image builder. Use this to customize storage capacity from 200 GB up to 500 GB based on your application installation requirements.</p>"""
+    disable_imdsv1: NotRequired["capo_appstream.types.boolean_object.BooleanObject"]
+    """<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Starting July 8, 2026, resources created with compatible images default to IMDSv2 only when this parameter is not explicitly set. A compatible image uses a base image or managed image update released on or after January 16, 2024. To retain IMDSv1 access, explicitly set this parameter to false.</p> </note>"""
     softwares_to_install: NotRequired["capo_appstream.types.string_list.StringList"]
     """<p>The list of license included applications to install on the image builder during creation.</p> <p>Possible values include the following:</p> <ul> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_64Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_64Bit</p> </li> </ul>"""
     softwares_to_uninstall: NotRequired["capo_appstream.types.string_list.StringList"]
     """<p>The list of license included applications to uninstall from the image builder during creation.</p> <p>Possible values include the following:</p> <ul> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_64Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_64Bit</p> </li> </ul>"""
-    disable_imdsv1: NotRequired["capo_appstream.types.boolean_object.BooleanObject"]
-    """<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p> </note>"""
     agent_access_config: NotRequired[
         "capo_appstream.types.image_builder_agent_access_config.ImageBuilderAgentAccessConfig"
     ]
@@ -125,6 +125,8 @@ def serialize_aws_json_1_1(value: CreateImageBuilderRequest) -> dict:
                 value["root_volume_config"]
             )
         )
+    if "disable_imdsv1" in value:
+        out["DisableIMDSV1"] = value["disable_imdsv1"]
     if "softwares_to_install" in value:
         import capo_appstream.types.string_list
 
@@ -141,8 +143,6 @@ def serialize_aws_json_1_1(value: CreateImageBuilderRequest) -> dict:
                 value["softwares_to_uninstall"]
             )
         )
-    if "disable_imdsv1" in value:
-        out["DisableIMDSV1"] = value["disable_imdsv1"]
     if "agent_access_config" in value:
         import capo_appstream.types.image_builder_agent_access_config
 
@@ -208,6 +208,8 @@ def deserialize_aws_json_1_1(data: dict) -> CreateImageBuilderRequest:
                 data["RootVolumeConfig"]
             )
         )
+    if data.get("DisableIMDSV1") is not None:
+        out["disable_imdsv1"] = data["DisableIMDSV1"]
     if data.get("SoftwaresToInstall") is not None:
         import capo_appstream.types.string_list
 
@@ -224,8 +226,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateImageBuilderRequest:
                 data["SoftwaresToUninstall"]
             )
         )
-    if data.get("DisableIMDSV1") is not None:
-        out["disable_imdsv1"] = data["DisableIMDSV1"]
     if data.get("AgentAccessConfig") is not None:
         import capo_appstream.types.image_builder_agent_access_config
 
@@ -288,6 +288,8 @@ def serialize_cbor(value: CreateImageBuilderRequest) -> dict:
         out["RootVolumeConfig"] = capo_appstream.types.volume_config.serialize_cbor(
             value["root_volume_config"]
         )
+    if "disable_imdsv1" in value:
+        out["DisableIMDSV1"] = value["disable_imdsv1"]
     if "softwares_to_install" in value:
         import capo_appstream.types.string_list
 
@@ -300,8 +302,6 @@ def serialize_cbor(value: CreateImageBuilderRequest) -> dict:
         out["SoftwaresToUninstall"] = capo_appstream.types.string_list.serialize_cbor(
             value["softwares_to_uninstall"]
         )
-    if "disable_imdsv1" in value:
-        out["DisableIMDSV1"] = value["disable_imdsv1"]
     if "agent_access_config" in value:
         import capo_appstream.types.image_builder_agent_access_config
 
@@ -365,6 +365,8 @@ def deserialize_cbor(data: dict) -> CreateImageBuilderRequest:
         out["root_volume_config"] = capo_appstream.types.volume_config.deserialize_cbor(
             data["RootVolumeConfig"]
         )
+    if data.get("DisableIMDSV1") is not None:
+        out["disable_imdsv1"] = data["DisableIMDSV1"]
     if data.get("SoftwaresToInstall") is not None:
         import capo_appstream.types.string_list
 
@@ -379,8 +381,6 @@ def deserialize_cbor(data: dict) -> CreateImageBuilderRequest:
                 data["SoftwaresToUninstall"]
             )
         )
-    if data.get("DisableIMDSV1") is not None:
-        out["disable_imdsv1"] = data["DisableIMDSV1"]
     if data.get("AgentAccessConfig") is not None:
         import capo_appstream.types.image_builder_agent_access_config
 

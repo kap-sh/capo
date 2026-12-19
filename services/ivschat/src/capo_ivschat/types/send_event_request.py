@@ -16,7 +16,7 @@ class SendEventRequest(TypedDict, closed=True):
     event_name: "capo_ivschat.types.event_name.EventName"
     """<p>Application-defined name of the event to send to clients.</p>"""
     attributes: NotRequired["capo_ivschat.types.event_attributes.EventAttributes"]
-    """<p>Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 1 KB total.</p>"""
+    """<p>Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 4 KB total.</p>"""
 
 
 # --- restJson1 ser/de ---

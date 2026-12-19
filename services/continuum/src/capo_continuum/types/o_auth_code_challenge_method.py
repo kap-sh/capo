@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""PKCE code challenge method."""
+"""<p>PKCE code challenge method.</p>"""
 OAuthCodeChallengeMethod: TypeAlias = Literal["S256",]
 
 

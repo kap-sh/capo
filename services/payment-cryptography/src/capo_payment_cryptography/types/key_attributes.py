@@ -27,9 +27,23 @@ class KeyAttributes(TypedDict, closed=True):
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: KeyAttributes) -> dict:
     out: dict = {}
-    out["KeyUsage"] = value["key_usage"]
-    out["KeyClass"] = value["key_class"]
-    out["KeyAlgorithm"] = value["key_algorithm"]
+    import capo_payment_cryptography.types.key_usage
+
+    out["KeyUsage"] = capo_payment_cryptography.types.key_usage.serialize_aws_json_1_0(
+        value["key_usage"]
+    )
+    import capo_payment_cryptography.types.key_class
+
+    out["KeyClass"] = capo_payment_cryptography.types.key_class.serialize_aws_json_1_0(
+        value["key_class"]
+    )
+    import capo_payment_cryptography.types.key_algorithm
+
+    out["KeyAlgorithm"] = (
+        capo_payment_cryptography.types.key_algorithm.serialize_aws_json_1_0(
+            value["key_algorithm"]
+        )
+    )
     import capo_payment_cryptography.types.key_modes_of_use
 
     out["KeyModesOfUse"] = (
@@ -43,17 +57,47 @@ def serialize_aws_json_1_0(value: KeyAttributes) -> dict:
 def deserialize_aws_json_1_0(data: dict) -> KeyAttributes:
     out: KeyAttributes = {}  # type: ignore[typeddict-item]
     if data.get("KeyUsage") is not None:
-        out["key_usage"] = data["KeyUsage"]
+        import capo_payment_cryptography.types.key_usage
+
+        out["key_usage"] = (
+            capo_payment_cryptography.types.key_usage.deserialize_aws_json_1_0(
+                data["KeyUsage"]
+            )
+        )
     else:
-        out["key_usage"] = ""
+        import typing
+
+        out["key_usage"] = typing.cast(
+            "capo_payment_cryptography.types.key_usage.KeyUsage", ""
+        )
     if data.get("KeyClass") is not None:
-        out["key_class"] = data["KeyClass"]
+        import capo_payment_cryptography.types.key_class
+
+        out["key_class"] = (
+            capo_payment_cryptography.types.key_class.deserialize_aws_json_1_0(
+                data["KeyClass"]
+            )
+        )
     else:
-        out["key_class"] = ""
+        import typing
+
+        out["key_class"] = typing.cast(
+            "capo_payment_cryptography.types.key_class.KeyClass", ""
+        )
     if data.get("KeyAlgorithm") is not None:
-        out["key_algorithm"] = data["KeyAlgorithm"]
+        import capo_payment_cryptography.types.key_algorithm
+
+        out["key_algorithm"] = (
+            capo_payment_cryptography.types.key_algorithm.deserialize_aws_json_1_0(
+                data["KeyAlgorithm"]
+            )
+        )
     else:
-        out["key_algorithm"] = ""
+        import typing
+
+        out["key_algorithm"] = typing.cast(
+            "capo_payment_cryptography.types.key_algorithm.KeyAlgorithm", ""
+        )
     if data.get("KeyModesOfUse") is not None:
         import capo_payment_cryptography.types.key_modes_of_use
 

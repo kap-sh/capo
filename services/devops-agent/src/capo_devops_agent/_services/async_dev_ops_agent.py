@@ -188,6 +188,7 @@ if TYPE_CHECKING:
     import capo_devops_agent.types.locale
     import capo_devops_agent.types.message_content
     import capo_devops_agent.types.next_token
+    import capo_devops_agent.types.notification_policy
     import capo_devops_agent.types.order_type
     import capo_devops_agent.types.post_register_service_supported_service
     import capo_devops_agent.types.priority
@@ -2359,7 +2360,7 @@ class AsyncDevOpsAgentClient:
         *,
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.list_tags_for_resource_response.ListTagsForResourceResponse":
-        """<p>Lists tags for the specified AWS DevOps Agent resource.</p>
+        """<p>Lists tags for the specified AWS Ops Agent resource.</p>
 
         Args:
             resource_arn: <p>The ARN of the resource.</p>
@@ -2598,7 +2599,7 @@ class AsyncDevOpsAgentClient:
         *,
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.tag_resource_response.TagResourceResponse":
-        """<p>Adds or overwrites tags for the specified AWS DevOps Agent resource.</p>
+        """<p>Adds or overwrites tags for the specified AWS Ops Agent resource.</p>
 
         Args:
             resource_arn: <p>The ARN of the resource to tag.</p>
@@ -2655,7 +2656,7 @@ class AsyncDevOpsAgentClient:
         *,
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.untag_resource_response.UntagResourceResponse":
-        """<p>Removes tags from the specified AWS DevOps Agent resource.</p>
+        """<p>Removes tags from the specified AWS Ops Agent resource.</p>
 
         Args:
             resource_arn: <p>The ARN of the resource to untag.</p>
@@ -3999,6 +4000,9 @@ class AsyncDevOpsAgentClient:
         capabilities: Optional[
             "capo_devops_agent.types.association_capabilities.AssociationCapabilities"
         ] = None,
+        notification_policy: Optional[
+            "capo_devops_agent.types.notification_policy.NotificationPolicy"
+        ] = None,
     ) -> "capo_devops_agent.types.associate_service_output.AssociateServiceOutput":
         """<p>Adds a specific service association to an AgentSpace. It overwrites the existing association of the same service. Returns 201 Created on success.</p>
 
@@ -4007,6 +4011,7 @@ class AsyncDevOpsAgentClient:
             service_id: <p>The unique identifier of the service.</p>
             configuration: <p>The configuration that directs how AgentSpace interacts with the given service.</p>
             capabilities: <p>Enabled capabilities for this association.</p>
+            notification_policy: <p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -4069,6 +4074,8 @@ class AsyncDevOpsAgentClient:
         }
         if capabilities is not None:
             input_["capabilities"] = capabilities
+        if notification_policy is not None:
+            input_["notification_policy"] = notification_policy
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -4155,6 +4162,9 @@ class AsyncDevOpsAgentClient:
         capabilities: Optional[
             "capo_devops_agent.types.association_capabilities.AssociationCapabilities"
         ] = None,
+        notification_policy: Optional[
+            "capo_devops_agent.types.notification_policy.NotificationPolicy"
+        ] = None,
     ) -> "capo_devops_agent.types.update_association_output.UpdateAssociationOutput":
         """<p>Partially updates the configuration of an existing service association for an AgentSpace. Present fields are fully replaced; absent fields are left unchanged. Returns 200 OK on success.</p>
 
@@ -4163,6 +4173,7 @@ class AsyncDevOpsAgentClient:
             association_id: <p>The unique identifier of the given association.</p>
             configuration: <p>The configuration that directs how AgentSpace interacts with the given service. The entire configuration is replaced on update.</p>
             capabilities: <p>Enabled capabilities for this association.</p>
+            notification_policy: <p>The notification policy to set on the association. It replaces the stored policy: a policy without <code>delivery</code> turns notifications on, and one without <code>filter</code> removes the filter. If you omit this field, the stored policy doesn't change.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -4225,6 +4236,8 @@ class AsyncDevOpsAgentClient:
         }
         if capabilities is not None:
             input_["capabilities"] = capabilities
+        if notification_policy is not None:
+            input_["notification_policy"] = notification_policy
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

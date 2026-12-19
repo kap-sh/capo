@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import datetime
@@ -10,17 +10,20 @@ if TYPE_CHECKING:
     import capo_continuum.types.environment_arn
     import capo_continuum.types.environment_id
     import capo_continuum.types.environment_status
+    import capo_continuum.types.tag_map
 
 
 class CreateEnvironmentOutput(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """The unique identifier assigned to the environment."""
+    """<p>The identifier of the environment.</p>"""
     environment_arn: "capo_continuum.types.environment_arn.EnvironmentArn"
-    """The ARN of the created environment."""
+    """<p>The Amazon Resource Name (ARN) of the environment.</p>"""
     status: "capo_continuum.types.environment_status.EnvironmentStatus"
-    """The initial status of the environment. Always ACTIVE on successful creation."""
+    """<p>The current status of the resource.</p>"""
     created_at: "datetime.datetime"
-    """The timestamp when the environment was created."""
+    """<p>The timestamp when the resource was created.</p>"""
+    tags: NotRequired["capo_continuum.types.tag_map.TagMap"]
+    """The tags on the environment."""
 
 
 # --- restJson1 ser/de ---
@@ -38,6 +41,10 @@ def serialize_json(value: CreateEnvironmentOutput) -> dict:
     out["createdAt"] = capo_continuum._protocol.serialize.fmt_date_time(
         value["created_at"]
     )
+    if "tags" in value:
+        import capo_continuum.types.tag_map
+
+        out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
     return out
 
 
@@ -73,4 +80,8 @@ def deserialize_json(data: dict) -> CreateEnvironmentOutput:
         import datetime
 
         out["created_at"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("tags") is not None:
+        import capo_continuum.types.tag_map
+
+        out["tags"] = capo_continuum.types.tag_map.deserialize_json(data["tags"])
     return out

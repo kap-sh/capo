@@ -38,6 +38,7 @@ if TYPE_CHECKING:
     import capo_continuum.types.list_environments_output
     import capo_continuum.types.max_results
     import capo_continuum.types.next_token
+    import capo_continuum.types.tag_map
     import capo_continuum.types.update_environment_configuration
     import capo_continuum.types.update_environment_input
     import capo_continuum.types.update_environment_output
@@ -63,12 +64,14 @@ class Environment:
         configuration: Optional[
             "capo_continuum.types.create_environment_configuration.CreateEnvironmentConfiguration"
         ] = None,
+        tags: Optional["capo_continuum.types.tag_map.TagMap"] = None,
     ) -> "capo_continuum.types.create_environment_output.CreateEnvironmentOutput":
-        """Creates an environment and starts its validation and any requested provisioning. Storage provisioning and dependency checks may continue after the initial 201 response; use GetEnvironment to observe completion.
+        """<p>Creates an environment and starts its validation and any requested provisioning. Storage provisioning and dependency checks may continue after the initial 201 response; use GetEnvironment to observe completion.</p>
 
         Args:
-            name: The customer-visible name of the environment.
-            configuration: Type-specific configuration. Omission creates a code environment with the default operating policy and no sources.
+            name: <p>The name of the resource.</p>
+            configuration: <p>The configuration.</p>
+            tags: Tags to add to the environment when it is created.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -103,6 +106,8 @@ class Environment:
         }
         if configuration is not None:
             input_["configuration"] = configuration
+        if tags is not None:
+            input_["tags"] = tags
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -118,10 +123,10 @@ class Environment:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_environment_output.GetEnvironmentOutput":
-        """Retrieves the current state and configuration of an environment.
+        """<p>Retrieves the current state and configuration of an environment.</p>
 
         Args:
-            environment_id: The unique identifier of the environment to retrieve.
+            environment_id: <p>The identifier of the environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -171,12 +176,12 @@ class Environment:
             "capo_continuum.types.update_environment_configuration.UpdateEnvironmentConfiguration"
         ] = None,
     ) -> "capo_continuum.types.update_environment_output.UpdateEnvironmentOutput":
-        """Updates the customer-controlled mutable properties of an environment. Only the name, the environment's S3 integration source and repository selections, its scan frequency, its network policy, its patch creation policy, its focus mode, and its pentest configuration can be changed.
+        """<p>Updates the customer-controlled mutable properties of an environment. Only the name, the environment's S3 integration source and repository selections, its scan frequency, its network policy, and its patch creation policy can be changed.</p>
 
         Args:
-            environment_id: The unique identifier of the environment to update.
-            name: The new customer-visible name.
-            configuration: Type-specific configuration changes. Omission preserves the configuration.
+            environment_id: <p>The identifier of the environment.</p>
+            name: <p>The name of the resource.</p>
+            configuration: <p>The configuration.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -227,10 +232,10 @@ class Environment:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> None:
-        """Deletes an environment and its associated resources.
+        """<p>Deletes an environment and its associated resources.</p>
 
         Args:
-            environment_id: The unique identifier of the environment to delete.
+            environment_id: <p>The identifier of the environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -276,7 +281,7 @@ class Environment:
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
     ) -> "capo_continuum.types.list_environments_output.ListEnvironmentsOutput":
-        """Lists all environments in your account in descending environmentId order. This complete-inventory operation intentionally has no response filters; see the input documentation for the API standards justification.
+        """<p>Lists all environments in your account in descending environmentId order.</p>
 
         Args:
             max_results: The maximum number of results to return in a single call.
@@ -332,13 +337,13 @@ class Environment:
             "capo_continuum.types.association_client_token.AssociationClientToken"
         ] = None,
     ) -> "capo_continuum.types.associate_collector_output.AssociateCollectorOutput":
-        """Associates one Collector with this Environment and configures the customer role Continuum uses to authorize access to associated Collector data. The caller must have permission on the Environment and permission to pass the role. Continuum assumes the supplied role and calls GetCollectorDataAccessAuthorization on the requested Collector; only a successful authorization response permits the association. The caller does not need Collector data-access permission. The Environment retains its other Collector associations. Calling again with an existing association is safe and does not create a duplicate.
+        """<p>Associates one Collector with this Environment and configures the customer role Continuum uses to authorize access to associated Collector data. The caller must have permission on the Environment and permission to pass the role. Continuum assumes the supplied role and calls GetCollectorDataAccessAuthorization on the requested Collector; only a successful authorization response permits the association. The caller does not need Collector data-access permission. The Environment retains its other Collector associations. Calling again with an existing association is safe and does not create a duplicate.</p>
 
         Args:
-            environment_id: The unique identifier of the Environment making the association.
-            client_token: Caller-provided token that makes retried association requests idempotent. The first successful request binds the token to the complete Collector ARN, supplied role, and result for at least 24 hours. During that retry window, reusing it with a different request fails with ConflictException. A matching replay still requires the supplied role to have current Collector access. Once authorized, a matching replay returns the stored result without changing association state. Revocation can deny a replay; it does not remove the stored association or its original result.
-            collector_arn: The ARN of the Collector to associate with this Environment.
-            collector_data_access_role_arn: IAM role in the Environment account that Continuum assumes before authorizing access to associated Collector inventory. Every association, including a same-account association, requires this role. The supplied ARN replaces the Environment's previously stored role. The customer is responsible for granting the role access to every Collector that should contribute data.
+            environment_id: <p>The identifier of the environment.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            collector_arn: <p>The Amazon Resource Name (ARN) of the collector.</p>
+            collector_data_access_role_arn: <p>The Amazon Resource Name (ARN) of the collector Data Access Role.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -391,11 +396,11 @@ class Environment:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> None:
-        """Removes one Collector association from this Environment, preserving its other associations. The stored Collector data-access role is cleared when no Collector associations remain. The Environment owner must have permission to disassociate. A current Collector access grant is not required, and the Collector does not need to remain active or present, so stale or revoked associations can be cleaned up.
+        """<p>Removes one Collector association from this Environment, preserving its other associations. The stored Collector data-access role is cleared when no Collector associations remain. The Environment owner must have permission to disassociate. A current Collector access grant is not required, and the Collector does not need to remain active or present, so stale or revoked associations can be cleaned up.</p>
 
         Args:
-            environment_id: The unique identifier of the Environment whose associations are updated.
-            collector_arn: The ARN of the Collector to disassociate from this Environment.
+            environment_id: <p>The identifier of the environment.</p>
+            collector_arn: <p>The Amazon Resource Name (ARN) of the collector.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -442,10 +447,10 @@ class Environment:
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
     ) -> "capo_continuum.types.list_associated_collectors_output.ListAssociatedCollectorsOutput":
-        """Lists the Collectors currently associated with one Environment in ascending collectorId order. Each entry carries the Collector ARN, so a listed association can be passed straight to DisassociateCollector, including when the Collector belongs to another account. An association recorded before Continuum persisted the ARN is omitted from the response, because without the ARN it cannot be acted on.
+        """<p>Lists the Collectors currently associated with one Environment in ascending collectorId order. Each entry carries the Collector ARN, so a listed association can be passed straight to DisassociateCollector, including when the Collector belongs to another account. An association recorded before Continuum persisted the ARN is omitted from the response, because without the ARN it cannot be acted on.</p>
 
         Args:
-            environment_id: The unique identifier of the Environment whose associations to list.
+            environment_id: <p>The identifier of the environment.</p>
             max_results: Maximum number of associated Collectors to return.
             next_token: Pagination token returned by a prior request.
 
@@ -504,12 +509,14 @@ class AsyncEnvironment:
         configuration: Optional[
             "capo_continuum.types.create_environment_configuration.CreateEnvironmentConfiguration"
         ] = None,
+        tags: Optional["capo_continuum.types.tag_map.TagMap"] = None,
     ) -> "capo_continuum.types.create_environment_output.CreateEnvironmentOutput":
-        """Creates an environment and starts its validation and any requested provisioning. Storage provisioning and dependency checks may continue after the initial 201 response; use GetEnvironment to observe completion.
+        """<p>Creates an environment and starts its validation and any requested provisioning. Storage provisioning and dependency checks may continue after the initial 201 response; use GetEnvironment to observe completion.</p>
 
         Args:
-            name: The customer-visible name of the environment.
-            configuration: Type-specific configuration. Omission creates a code environment with the default operating policy and no sources.
+            name: <p>The name of the resource.</p>
+            configuration: <p>The configuration.</p>
+            tags: Tags to add to the environment when it is created.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -545,6 +552,8 @@ class AsyncEnvironment:
         }
         if configuration is not None:
             input_["configuration"] = configuration
+        if tags is not None:
+            input_["tags"] = tags
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -560,10 +569,10 @@ class AsyncEnvironment:
         *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_environment_output.GetEnvironmentOutput":
-        """Retrieves the current state and configuration of an environment.
+        """<p>Retrieves the current state and configuration of an environment.</p>
 
         Args:
-            environment_id: The unique identifier of the environment to retrieve.
+            environment_id: <p>The identifier of the environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -614,12 +623,12 @@ class AsyncEnvironment:
             "capo_continuum.types.update_environment_configuration.UpdateEnvironmentConfiguration"
         ] = None,
     ) -> "capo_continuum.types.update_environment_output.UpdateEnvironmentOutput":
-        """Updates the customer-controlled mutable properties of an environment. Only the name, the environment's S3 integration source and repository selections, its scan frequency, its network policy, its patch creation policy, its focus mode, and its pentest configuration can be changed.
+        """<p>Updates the customer-controlled mutable properties of an environment. Only the name, the environment's S3 integration source and repository selections, its scan frequency, its network policy, and its patch creation policy can be changed.</p>
 
         Args:
-            environment_id: The unique identifier of the environment to update.
-            name: The new customer-visible name.
-            configuration: Type-specific configuration changes. Omission preserves the configuration.
+            environment_id: <p>The identifier of the environment.</p>
+            name: <p>The name of the resource.</p>
+            configuration: <p>The configuration.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -671,10 +680,10 @@ class AsyncEnvironment:
         *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> None:
-        """Deletes an environment and its associated resources.
+        """<p>Deletes an environment and its associated resources.</p>
 
         Args:
-            environment_id: The unique identifier of the environment to delete.
+            environment_id: <p>The identifier of the environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -721,7 +730,7 @@ class AsyncEnvironment:
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
     ) -> "capo_continuum.types.list_environments_output.ListEnvironmentsOutput":
-        """Lists all environments in your account in descending environmentId order. This complete-inventory operation intentionally has no response filters; see the input documentation for the API standards justification.
+        """<p>Lists all environments in your account in descending environmentId order.</p>
 
         Args:
             max_results: The maximum number of results to return in a single call.
@@ -778,13 +787,13 @@ class AsyncEnvironment:
             "capo_continuum.types.association_client_token.AssociationClientToken"
         ] = None,
     ) -> "capo_continuum.types.associate_collector_output.AssociateCollectorOutput":
-        """Associates one Collector with this Environment and configures the customer role Continuum uses to authorize access to associated Collector data. The caller must have permission on the Environment and permission to pass the role. Continuum assumes the supplied role and calls GetCollectorDataAccessAuthorization on the requested Collector; only a successful authorization response permits the association. The caller does not need Collector data-access permission. The Environment retains its other Collector associations. Calling again with an existing association is safe and does not create a duplicate.
+        """<p>Associates one Collector with this Environment and configures the customer role Continuum uses to authorize access to associated Collector data. The caller must have permission on the Environment and permission to pass the role. Continuum assumes the supplied role and calls GetCollectorDataAccessAuthorization on the requested Collector; only a successful authorization response permits the association. The caller does not need Collector data-access permission. The Environment retains its other Collector associations. Calling again with an existing association is safe and does not create a duplicate.</p>
 
         Args:
-            environment_id: The unique identifier of the Environment making the association.
-            client_token: Caller-provided token that makes retried association requests idempotent. The first successful request binds the token to the complete Collector ARN, supplied role, and result for at least 24 hours. During that retry window, reusing it with a different request fails with ConflictException. A matching replay still requires the supplied role to have current Collector access. Once authorized, a matching replay returns the stored result without changing association state. Revocation can deny a replay; it does not remove the stored association or its original result.
-            collector_arn: The ARN of the Collector to associate with this Environment.
-            collector_data_access_role_arn: IAM role in the Environment account that Continuum assumes before authorizing access to associated Collector inventory. Every association, including a same-account association, requires this role. The supplied ARN replaces the Environment's previously stored role. The customer is responsible for granting the role access to every Collector that should contribute data.
+            environment_id: <p>The identifier of the environment.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            collector_arn: <p>The Amazon Resource Name (ARN) of the collector.</p>
+            collector_data_access_role_arn: <p>The Amazon Resource Name (ARN) of the collector Data Access Role.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -838,11 +847,11 @@ class AsyncEnvironment:
         *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> None:
-        """Removes one Collector association from this Environment, preserving its other associations. The stored Collector data-access role is cleared when no Collector associations remain. The Environment owner must have permission to disassociate. A current Collector access grant is not required, and the Collector does not need to remain active or present, so stale or revoked associations can be cleaned up.
+        """<p>Removes one Collector association from this Environment, preserving its other associations. The stored Collector data-access role is cleared when no Collector associations remain. The Environment owner must have permission to disassociate. A current Collector access grant is not required, and the Collector does not need to remain active or present, so stale or revoked associations can be cleaned up.</p>
 
         Args:
-            environment_id: The unique identifier of the Environment whose associations are updated.
-            collector_arn: The ARN of the Collector to disassociate from this Environment.
+            environment_id: <p>The identifier of the environment.</p>
+            collector_arn: <p>The Amazon Resource Name (ARN) of the collector.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -890,10 +899,10 @@ class AsyncEnvironment:
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
     ) -> "capo_continuum.types.list_associated_collectors_output.ListAssociatedCollectorsOutput":
-        """Lists the Collectors currently associated with one Environment in ascending collectorId order. Each entry carries the Collector ARN, so a listed association can be passed straight to DisassociateCollector, including when the Collector belongs to another account. An association recorded before Continuum persisted the ARN is omitted from the response, because without the ARN it cannot be acted on.
+        """<p>Lists the Collectors currently associated with one Environment in ascending collectorId order. Each entry carries the Collector ARN, so a listed association can be passed straight to DisassociateCollector, including when the Collector belongs to another account. An association recorded before Continuum persisted the ARN is omitted from the response, because without the ARN it cannot be acted on.</p>
 
         Args:
-            environment_id: The unique identifier of the Environment whose associations to list.
+            environment_id: <p>The identifier of the environment.</p>
             max_results: Maximum number of associated Collectors to return.
             next_token: Pagination token returned by a prior request.
 

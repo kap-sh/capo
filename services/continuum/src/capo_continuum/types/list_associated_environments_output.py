@@ -13,7 +13,7 @@ class ListAssociatedEnvironmentsOutput(TypedDict, closed=True):
     associated_environments: (
         "capo_continuum.types.associated_environments.AssociatedEnvironments"
     )
-    """Summaries of the Environments associated with this Collector, ordered by environmentArn lexicographically ascending. Each summary has the same fields as a ListEnvironments item but uses an independent model shape. Empty when the Collector has no associations."""
+    """<p>The associated Environments.</p>"""
     next_token: NotRequired["capo_continuum.types.next_token.NextToken"]
     """Pagination token for the next page, if present."""
 

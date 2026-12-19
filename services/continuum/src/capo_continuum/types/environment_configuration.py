@@ -16,17 +16,17 @@ class EnvironmentConfiguration(TypedDict, closed=True):
     network: NotRequired[
         "capo_continuum.types.environment_network_configuration.EnvironmentNetworkConfiguration"
     ]
-    """Network policy for agent execution."""
+    """<p>Network policy for agent execution.</p>"""
     scan_frequency: NotRequired["capo_continuum.types.scan_frequency.ScanFrequency"]
-    """Recurring scan interval: P1D (1 day), P2D (2 days), or P7D (7 days). PT0H disables recurring scans. Defaults to P1D when creating an environment."""
+    """<p>The scan Frequency.</p>"""
     patch_creation_policy: NotRequired[
         "capo_continuum.types.patch_creation_policy.PatchCreationPolicy"
     ]
-    """Whether Continuum creates a patch for a proposed remediation. Defaults to DISABLED."""
+    """<p>The patch Creation Policy.</p>"""
     focus_mode: NotRequired["capo_continuum.types.focus_mode.FocusMode"]
-    """Which findings Continuum pursues, by the severity reported when the finding is created. Defaults to COMPREHENSIVE."""
+    """<p>Which findings Continuum pursues, by the severity reported when the finding is created. Defaults to COMPREHENSIVE.</p>"""
     issue_budget: NotRequired["capo_continuum.types.issue_budget.IssueBudget"]
-    """Caps the new issues each scan may start. Absent, or maxIssuesPerScan 0, means no cap. A change takes effect at the next scan."""
+    """<p>Caps the new issues each scan may start. Absent, or maxIssuesPerScan 0, means no cap. A change takes effect at the next scan.</p>"""
 
 
 # --- restJson1 ser/de ---

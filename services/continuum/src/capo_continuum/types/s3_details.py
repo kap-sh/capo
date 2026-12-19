@@ -11,7 +11,9 @@ if TYPE_CHECKING:
 
 class S3Details(TypedDict, closed=True):
     bucket: "capo_continuum.types.integration_s3_bucket_name.IntegrationS3BucketName"
+    """<p>The bucket.</p>"""
     role_arn: "capo_continuum.types.integration_s3_role_arn.IntegrationS3RoleArn"
+    """<p>The Amazon Resource Name (ARN) of the role.</p>"""
 
 
 # --- restJson1 ser/de ---

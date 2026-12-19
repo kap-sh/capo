@@ -19,7 +19,7 @@ class ListCostCategoryDefinitionsRequest(TypedDict, closed=True):
     max_results: NotRequired[
         "capo_cost_explorer.types.cost_category_max_results.CostCategoryMaxResults"
     ]
-    """<p>The number of entries a paginated response contains. </p>"""
+    """<p>The number of entries a paginated response contains. The default is 100. To get the next page of results, use <code>NextToken</code>.</p>"""
     supported_resource_types: NotRequired[
         "capo_cost_explorer.types.resource_types_filter_input.ResourceTypesFilterInput"
     ]

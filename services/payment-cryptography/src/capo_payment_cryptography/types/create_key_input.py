@@ -45,7 +45,13 @@ def serialize_aws_json_1_0(value: CreateKeyInput) -> dict:
         )
     )
     if "key_check_value_algorithm" in value:
-        out["KeyCheckValueAlgorithm"] = value["key_check_value_algorithm"]
+        import capo_payment_cryptography.types.key_check_value_algorithm
+
+        out["KeyCheckValueAlgorithm"] = (
+            capo_payment_cryptography.types.key_check_value_algorithm.serialize_aws_json_1_0(
+                value["key_check_value_algorithm"]
+            )
+        )
     out["Exportable"] = value["exportable"]
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -56,7 +62,13 @@ def serialize_aws_json_1_0(value: CreateKeyInput) -> dict:
             value["tags"]
         )
     if "derive_key_usage" in value:
-        out["DeriveKeyUsage"] = value["derive_key_usage"]
+        import capo_payment_cryptography.types.derive_key_usage
+
+        out["DeriveKeyUsage"] = (
+            capo_payment_cryptography.types.derive_key_usage.serialize_aws_json_1_0(
+                value["derive_key_usage"]
+            )
+        )
     if "replication_regions" in value:
         import capo_payment_cryptography.types.regions
 
@@ -81,7 +93,13 @@ def deserialize_aws_json_1_0(data: dict) -> CreateKeyInput:
     else:
         raise DeserializationError("CreateKeyInput.key_attributes required")
     if data.get("KeyCheckValueAlgorithm") is not None:
-        out["key_check_value_algorithm"] = data["KeyCheckValueAlgorithm"]
+        import capo_payment_cryptography.types.key_check_value_algorithm
+
+        out["key_check_value_algorithm"] = (
+            capo_payment_cryptography.types.key_check_value_algorithm.deserialize_aws_json_1_0(
+                data["KeyCheckValueAlgorithm"]
+            )
+        )
     if data.get("Exportable") is not None:
         out["exportable"] = data["Exportable"]
     else:
@@ -95,7 +113,13 @@ def deserialize_aws_json_1_0(data: dict) -> CreateKeyInput:
             data["Tags"]
         )
     if data.get("DeriveKeyUsage") is not None:
-        out["derive_key_usage"] = data["DeriveKeyUsage"]
+        import capo_payment_cryptography.types.derive_key_usage
+
+        out["derive_key_usage"] = (
+            capo_payment_cryptography.types.derive_key_usage.deserialize_aws_json_1_0(
+                data["DeriveKeyUsage"]
+            )
+        )
     if data.get("ReplicationRegions") is not None:
         import capo_payment_cryptography.types.regions
 

@@ -17,6 +17,7 @@ SearchFilterType: TypeAlias = Literal[
     "SPECIALIZATION",
     "SPECIALIZATION_CATEGORY",
     "SELLER_ENGAGEMENT",
+    "PAYMENT_PROTOCOL",
     "TRUST_CENTER",
 ]
 

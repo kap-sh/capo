@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.resiliencehubv2#GetTestTemplateResponse``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
@@ -38,4 +38,17 @@ def deserialize_json(data: dict) -> GetTestTemplateResponse:
         )
     else:
         raise DeserializationError("GetTestTemplateResponse.test_template required")
+    return out
+
+
+def redact_sensitive(value: GetTestTemplateResponse) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "test_template" in value:
+        import capo_resiliencehubv2.types.test_template
+
+        out["test_template"] = (
+            capo_resiliencehubv2.types.test_template.redact_sensitive(
+                value["test_template"]
+            )
+        )
     return out

@@ -23,7 +23,13 @@ class ListKeysInput(TypedDict, closed=True):
 def serialize_aws_json_1_0(value: ListKeysInput) -> dict:
     out: dict = {}
     if "key_state" in value:
-        out["KeyState"] = value["key_state"]
+        import capo_payment_cryptography.types.key_state
+
+        out["KeyState"] = (
+            capo_payment_cryptography.types.key_state.serialize_aws_json_1_0(
+                value["key_state"]
+            )
+        )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
@@ -34,7 +40,13 @@ def serialize_aws_json_1_0(value: ListKeysInput) -> dict:
 def deserialize_aws_json_1_0(data: dict) -> ListKeysInput:
     out: ListKeysInput = {}  # type: ignore[typeddict-item]
     if data.get("KeyState") is not None:
-        out["key_state"] = data["KeyState"]
+        import capo_payment_cryptography.types.key_state
+
+        out["key_state"] = (
+            capo_payment_cryptography.types.key_state.deserialize_aws_json_1_0(
+                data["KeyState"]
+            )
+        )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("MaxResults") is not None:

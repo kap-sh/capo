@@ -1487,7 +1487,7 @@ class BillingClient:
 
         Args:
             time_range: <p> The billing period to query. If you don't provide a time range, the current billing period, which is the calendar month in UTC, is used. </p>
-            arn: <p> The Amazon Resource Name (ARN) that uniquely identifies the billing view to query. If you don't provide an ARN, the caller's <code>PRIMARY</code> billing view is used. The ARN must reference a primary billing view. Custom billing views aren't supported. </p>
+            arn: <p>The Amazon Resource Name (ARN) of the billing view to query. If you don't provide an ARN, the request uses your <code>PRIMARY</code> billing view. The billing view must be one of the following valid types:</p> <ul> <li> <p> <code>PRIMARY</code> - The billing view that contains all cost management data associated with an account.</p> </li> <li> <p> <code>BILLING_GROUP</code> - The billing view for an Billing Conductor billing group.</p> </li> <li> <p> <code>BILLING_TRANSFER</code> - The billing view for the billing data that a bill transfer account is financially responsible for.</p> </li> <li> <p> <code>BILLING_TRANSFER_SHOWBACK</code> - The billing view for billing data configured for showback or chargeback purposes.</p> </li> </ul> <p> <code>CUSTOM</code> billing views aren't supported.</p> <p>In a billing transfer, the bill transfer account pays the bill of another organization, the bill source. The bill transfer account reads the bill source's segments from its own <code>BILLING_TRANSFER</code> and <code>BILLING_TRANSFER_SHOWBACK</code> views. It can't read the bill source's <code>PRIMARY</code> view.</p>
             max_results: <p> The number of entries a paginated response contains. Valid values range from 1 to 100. The default is 100. </p>
             next_token: <p> The pagination token that is used on subsequent calls to list billing view segments. </p>
 
@@ -2478,6 +2478,7 @@ class BillingClient:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
             capo_billing.errors.internal_server_exception.InternalServerException: <p>The request processing failed because of an unknown error, exception, or failure. </p>
             capo_billing.errors.resource_not_found_exception.ResourceNotFoundException: <p> The specified ARN in the request doesn't exist. </p>
+            capo_billing.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p> You've reached the limit of resources you can create, or exceeded the size of an individual resource. </p>
             capo_billing.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. </p>
             capo_billing.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service. </p>
             capo_billing.errors.UnknownServiceError: The service returned an error code this client does not model.

@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     import capo_vpc_lattice.types.idle_timeout_seconds
     import capo_vpc_lattice.types.list_services_request
     import capo_vpc_lattice.types.list_services_response
+    import capo_vpc_lattice.types.max_request_duration_seconds
     import capo_vpc_lattice.types.max_results
     import capo_vpc_lattice.types.next_token
     import capo_vpc_lattice.types.service_custom_domain_name
@@ -70,6 +71,9 @@ class Service:
         idle_timeout_seconds: Optional[
             "capo_vpc_lattice.types.idle_timeout_seconds.IdleTimeoutSeconds"
         ] = None,
+        max_request_duration_seconds: Optional[
+            "capo_vpc_lattice.types.max_request_duration_seconds.MaxRequestDurationSeconds"
+        ] = None,
     ) -> "capo_vpc_lattice.types.create_service_response.CreateServiceResponse":
         """<p>Creates a service. A service is any software application that can run on instances containers, or serverless functions within an account or virtual private cloud (VPC).</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/services.html">Services</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
@@ -81,6 +85,7 @@ class Service:
             certificate_arn: <p>The Amazon Resource Name (ARN) of the certificate.</p>
             auth_type: <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
             idle_timeout_seconds: <p>The amount of time, in seconds, that a connection can remain idle (no data sent) before VPC Lattice closes it. The valid range is 60 to 600 seconds. If you don't specify a value, the default is 60 seconds. This setting does not change the maximum connection duration of 10 minutes; connections are still closed when they reach that limit.</p>
+            max_request_duration_seconds: <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -126,6 +131,8 @@ class Service:
             input_["auth_type"] = auth_type
         if idle_timeout_seconds is not None:
             input_["idle_timeout_seconds"] = idle_timeout_seconds
+        if max_request_duration_seconds is not None:
+            input_["max_request_duration_seconds"] = max_request_duration_seconds
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -196,6 +203,9 @@ class Service:
         idle_timeout_seconds: Optional[
             "capo_vpc_lattice.types.idle_timeout_seconds.IdleTimeoutSeconds"
         ] = None,
+        max_request_duration_seconds: Optional[
+            "capo_vpc_lattice.types.max_request_duration_seconds.MaxRequestDurationSeconds"
+        ] = None,
     ) -> "capo_vpc_lattice.types.update_service_response.UpdateServiceResponse":
         """<p>Updates the specified service.</p>
 
@@ -204,6 +214,7 @@ class Service:
             certificate_arn: <p>The Amazon Resource Name (ARN) of the certificate.</p>
             auth_type: <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
             idle_timeout_seconds: <p>The amount of time, in seconds, that a connection can remain idle (no data sent) before VPC Lattice closes it. The valid range is 60 to 600 seconds. If you don't specify a value, the default is 60 seconds. This setting does not change the maximum connection duration of 10 minutes; connections are still closed when they reach that limit.</p>
+            max_request_duration_seconds: <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -242,6 +253,8 @@ class Service:
             input_["auth_type"] = auth_type
         if idle_timeout_seconds is not None:
             input_["idle_timeout_seconds"] = idle_timeout_seconds
+        if max_request_duration_seconds is not None:
+            input_["max_request_duration_seconds"] = max_request_duration_seconds
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -377,6 +390,9 @@ class AsyncService:
         idle_timeout_seconds: Optional[
             "capo_vpc_lattice.types.idle_timeout_seconds.IdleTimeoutSeconds"
         ] = None,
+        max_request_duration_seconds: Optional[
+            "capo_vpc_lattice.types.max_request_duration_seconds.MaxRequestDurationSeconds"
+        ] = None,
     ) -> "capo_vpc_lattice.types.create_service_response.CreateServiceResponse":
         """<p>Creates a service. A service is any software application that can run on instances containers, or serverless functions within an account or virtual private cloud (VPC).</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/services.html">Services</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
@@ -388,6 +404,7 @@ class AsyncService:
             certificate_arn: <p>The Amazon Resource Name (ARN) of the certificate.</p>
             auth_type: <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
             idle_timeout_seconds: <p>The amount of time, in seconds, that a connection can remain idle (no data sent) before VPC Lattice closes it. The valid range is 60 to 600 seconds. If you don't specify a value, the default is 60 seconds. This setting does not change the maximum connection duration of 10 minutes; connections are still closed when they reach that limit.</p>
+            max_request_duration_seconds: <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -434,6 +451,8 @@ class AsyncService:
             input_["auth_type"] = auth_type
         if idle_timeout_seconds is not None:
             input_["idle_timeout_seconds"] = idle_timeout_seconds
+        if max_request_duration_seconds is not None:
+            input_["max_request_duration_seconds"] = max_request_duration_seconds
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -505,6 +524,9 @@ class AsyncService:
         idle_timeout_seconds: Optional[
             "capo_vpc_lattice.types.idle_timeout_seconds.IdleTimeoutSeconds"
         ] = None,
+        max_request_duration_seconds: Optional[
+            "capo_vpc_lattice.types.max_request_duration_seconds.MaxRequestDurationSeconds"
+        ] = None,
     ) -> "capo_vpc_lattice.types.update_service_response.UpdateServiceResponse":
         """<p>Updates the specified service.</p>
 
@@ -513,6 +535,7 @@ class AsyncService:
             certificate_arn: <p>The Amazon Resource Name (ARN) of the certificate.</p>
             auth_type: <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
             idle_timeout_seconds: <p>The amount of time, in seconds, that a connection can remain idle (no data sent) before VPC Lattice closes it. The valid range is 60 to 600 seconds. If you don't specify a value, the default is 60 seconds. This setting does not change the maximum connection duration of 10 minutes; connections are still closed when they reach that limit.</p>
+            max_request_duration_seconds: <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -552,6 +575,8 @@ class AsyncService:
             input_["auth_type"] = auth_type
         if idle_timeout_seconds is not None:
             input_["idle_timeout_seconds"] = idle_timeout_seconds
+        if max_request_duration_seconds is not None:
+            input_["max_request_duration_seconds"] = max_request_duration_seconds
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

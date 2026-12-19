@@ -2114,6 +2114,12 @@ class AsyncRDSClient:
             capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault: <p>The requested operation can't be performed while the cluster is in this state.</p>
             capo_rds.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault: <p>An error occurred accessing an Amazon Web Services KMS key.</p>
             capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To create a data group in a DB cluster
+            The following AWS CLI example creates a data group named tenanta in the Aurora PostgreSQL DB cluster my-cluster. The data group is encrypted with its own AWS KMS key and has an endpoint named tenantaep.
+
+            >>> await client.create_data_group(db_cluster_identifier='my-cluster', data_group_name='tenanta', kms_key_id='arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111', additional_encryption_context={'team': 'dev'}, enable_endpoint=True, data_group_endpoint_name='tenantaep', tags=[{'Key': 'tenant', 'Value': 'a'}])
         """
 
         async def _handler(
@@ -5055,6 +5061,12 @@ class AsyncRDSClient:
             capo_rds.errors.invalid_data_group_state_fault.InvalidDataGroupStateFault: <p>The data group isn't in a valid state for the requested operation. Wait until the data group is in a valid state and try again.</p>
             capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault: <p>The requested operation can't be performed while the cluster is in this state.</p>
             capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete a data group
+            The following AWS CLI example deletes the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab.
+
+            >>> await client.delete_data_group(data_group_identifier='dg-a1b2c3d4-5678-90ab-cdef-0123456789ab')
         """
 
         async def _handler(
@@ -6648,6 +6660,172 @@ class AsyncRDSClient:
                 break
             _token = _next_token
 
+    async def wait_until_branch_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 1,
+        max_delay: float = 60,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        branch_name: Optional[
+            "capo_rds.types.branch_source_identifier.BranchSourceIdentifier"
+        ] = None,
+        db_cluster_identifier: Optional[
+            "capo_rds.types.branch_source_identifier.BranchSourceIdentifier"
+        ] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        marker: Optional["capo_rds.types.marker.Marker"] = None,
+        max_records: Optional["capo_rds.types.max_records.MaxRecords"] = None,
+    ) -> "capo_rds.types.describe_branches_response.DescribeBranchesResponse":
+        """Wait for branch_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            branch_name: <p>The branch to describe. If you specify it, the response includes only that branch.</p> <p>Specify either the Amazon Resource Name (ARN) of the branch, or the name of the branch together with <code>DBClusterIdentifier</code>.</p> <p>The following constraints apply to this parameter:</p> <ul> <li> <p>A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.</p> </li> <li> <p>A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.</p> </li> </ul>
+            db_cluster_identifier: <p>The name or Amazon Resource Name (ARN) of a root DB cluster. If you specify it, the response includes only branches of that DB cluster.</p> <p>Constraints: A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web Services account and Amazon Web Services Region.</p>
+            filters: <p>A filter that specifies one or more branches to describe.</p> <p>Supported Filters:</p> <ul> <li> <p> <code>root-db-cluster-identifier</code> – Accepts DB cluster names and DB cluster Amazon Resource Names (ARNs). The results list only includes branches of these DB clusters.</p> </li> <li> <p> <code>source-branch</code> – Accepts branch names and branch ARNs. The results list only includes branches created from these branches.</p> </li> <li> <p> <code>status</code> – Accepts branch statuses. The results list only includes branches with these statuses. For the valid values, see <code>Status</code> in <code>Branch</code>.</p> </li> </ul> <p>Each filter accepts up to 100 values.</p>
+            marker: <p>An optional pagination token from a previous <code>DescribeBranches</code> response. If you specify it, the response includes only records beyond the marker, up to the value that you specify in <code>MaxRecords</code>.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the <code>MaxRecords</code> value that you specify, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rds.types.describe_branches_response.DescribeBranchesResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_branches(  # noqa: F841
+                    config_overrides=config_overrides,
+                    branch_name=branch_name,
+                    db_cluster_identifier=db_cluster_identifier,
+                    filters=filters,
+                    marker=marker,
+                    max_records=max_records,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("branches[].status", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("branches[].status", op_output),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "branch_available",
+                    "output Branches[].Status anyStringEquals deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("branches[].status", op_output),
+                "anyStringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "branch_available",
+                    "output Branches[].Status anyStringEquals failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("branches[].status", op_output),
+                "anyStringEquals",
+                "insufficient-capacity",
+            ):
+                raise WaiterFailedError(
+                    "branch_available",
+                    "output Branches[].Status anyStringEquals insufficient-capacity (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("branches[].status", op_output),
+                "anyStringEquals",
+                "incompatible-network",
+            ):
+                raise WaiterFailedError(
+                    "branch_available",
+                    "output Branches[].Status anyStringEquals incompatible-network (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("branch_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_branch_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 1,
+        max_delay: float = 60,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        branch_name: Optional[
+            "capo_rds.types.branch_source_identifier.BranchSourceIdentifier"
+        ] = None,
+        db_cluster_identifier: Optional[
+            "capo_rds.types.branch_source_identifier.BranchSourceIdentifier"
+        ] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        marker: Optional["capo_rds.types.marker.Marker"] = None,
+        max_records: Optional["capo_rds.types.max_records.MaxRecords"] = None,
+    ) -> "capo_rds.types.describe_branches_response.DescribeBranchesResponse | ServiceError":
+        """Wait for branch_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            branch_name: <p>The branch to describe. If you specify it, the response includes only that branch.</p> <p>Specify either the Amazon Resource Name (ARN) of the branch, or the name of the branch together with <code>DBClusterIdentifier</code>.</p> <p>The following constraints apply to this parameter:</p> <ul> <li> <p>A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.</p> </li> <li> <p>A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.</p> </li> </ul>
+            db_cluster_identifier: <p>The name or Amazon Resource Name (ARN) of a root DB cluster. If you specify it, the response includes only branches of that DB cluster.</p> <p>Constraints: A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web Services account and Amazon Web Services Region.</p>
+            filters: <p>A filter that specifies one or more branches to describe.</p> <p>Supported Filters:</p> <ul> <li> <p> <code>root-db-cluster-identifier</code> – Accepts DB cluster names and DB cluster Amazon Resource Names (ARNs). The results list only includes branches of these DB clusters.</p> </li> <li> <p> <code>source-branch</code> – Accepts branch names and branch ARNs. The results list only includes branches created from these branches.</p> </li> <li> <p> <code>status</code> – Accepts branch statuses. The results list only includes branches with these statuses. For the valid values, see <code>Status</code> in <code>Branch</code>.</p> </li> </ul> <p>Each filter accepts up to 100 values.</p>
+            marker: <p>An optional pagination token from a previous <code>DescribeBranches</code> response. If you specify it, the response includes only records beyond the marker, up to the value that you specify in <code>MaxRecords</code>.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the <code>MaxRecords</code> value that you specify, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rds.types.describe_branches_response.DescribeBranchesResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_branches(  # noqa: F841
+                    config_overrides=config_overrides,
+                    branch_name=branch_name,
+                    db_cluster_identifier=db_cluster_identifier,
+                    filters=filters,
+                    marker=marker,
+                    max_records=max_records,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(branches) == `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "BranchNotFoundFault":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("branch_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_certificates(
         self,
         *,
@@ -6765,6 +6943,12 @@ class AsyncRDSClient:
             capo_rds.errors.data_group_restore_window_not_found_fault.DataGroupRestoreWindowNotFoundFault: <p>Amazon RDS didn't find a restore window for the specified data group or automated backup. If you specified <code>RestoreToTime</code>, no restore window contains that time.</p>
             capo_rds.errors.db_cluster_automated_backup_not_found_fault.DBClusterAutomatedBackupNotFoundFault: <p>No automated backup for this DB cluster was found.</p>
             capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe the restore window of a data group
+            The following AWS CLI example describes the times that the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab can be restored to.
+
+            >>> await client.describe_data_group_restore_windows(data_group_identifier='dg-a1b2c3d4-5678-90ab-cdef-0123456789ab')
         """
 
         async def _handler(
@@ -6868,6 +7052,12 @@ class AsyncRDSClient:
             capo_rds.errors.data_group_not_found_fault.DataGroupNotFoundFault: <p>Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.</p>
             capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault: <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
             capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe a data group
+            The following AWS CLI example describes the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab.
+
+            >>> await client.describe_data_groups(data_group_identifier='dg-a1b2c3d4-5678-90ab-cdef-0123456789ab')
         """
 
         async def _handler(
@@ -6939,6 +7129,163 @@ class AsyncRDSClient:
             if not _next_token or _next_token == _token:
                 break
             _token = _next_token
+
+    async def wait_until_data_group_active(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 1800,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        data_group_identifier: Optional[
+            "capo_rds.types.data_group_identifier.DataGroupIdentifier"
+        ] = None,
+        db_cluster_identifier: Optional[
+            "capo_rds.types.db_cluster_identifier.DBClusterIdentifier"
+        ] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.marker.Marker"] = None,
+    ) -> "capo_rds.types.describe_data_groups_response.DescribeDataGroupsResponse":
+        """Wait for data_group_active.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            data_group_identifier: <p>The data group to describe. If you specify this parameter, Amazon RDS returns only information about that data group. You can specify:</p> <ul> <li> <p>The data group identifier.</p> </li> <li> <p>The data group ARN.</p> </li> </ul>
+            db_cluster_identifier: <p>The identifier of a DB cluster. If you specify this parameter, Amazon RDS returns only the data groups in that DB cluster.</p>
+            filters: <p>A filter that specifies one or more data groups to describe.</p> <p>Supported Filters:</p> <ul> <li> <p> <code>datagroup-id</code> – Accepts data group identifiers. The results list only includes information about the data groups identified by these identifiers.</p> </li> <li> <p> <code>datagroup-name</code> – Accepts data group names. The results list only includes information about the data groups with these names.</p> </li> <li> <p> <code>db-cluster-id</code> – Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs). The results list only includes information about the data groups in the DB clusters identified by these ARNs or identifiers.</p> </li> <li> <p> <code>target-db-cluster-id</code> – Accepts DB cluster identifiers and DB cluster ARNs. The results list only includes information about the data groups that are being moved to the DB clusters identified by these ARNs or identifiers.</p> </li> <li> <p> <code>datagroup-status</code> – Accepts data group statuses. The results list only includes information about the data groups with these statuses.</p> </li> </ul>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDataGroups</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rds.types.describe_data_groups_response.DescribeDataGroupsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_data_groups(  # noqa: F841
+                    config_overrides=config_overrides,
+                    data_group_identifier=data_group_identifier,
+                    db_cluster_identifier=db_cluster_identifier,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("data_groups[].status", op_output),
+                "allStringEquals",
+                "active",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("data_groups[].status", op_output),
+                "anyStringEquals",
+                "create-failed",
+            ):
+                raise WaiterFailedError(
+                    "data_group_active",
+                    "output DataGroups[].Status anyStringEquals create-failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("data_groups[].status", op_output),
+                "anyStringEquals",
+                "inaccessible-encryption-credentials",
+            ):
+                raise WaiterFailedError(
+                    "data_group_active",
+                    "output DataGroups[].Status anyStringEquals inaccessible-encryption-credentials (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("data_groups[].status", op_output),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "data_group_active",
+                    "output DataGroups[].Status anyStringEquals deleting (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("data_group_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_data_group_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 1800,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        data_group_identifier: Optional[
+            "capo_rds.types.data_group_identifier.DataGroupIdentifier"
+        ] = None,
+        db_cluster_identifier: Optional[
+            "capo_rds.types.db_cluster_identifier.DBClusterIdentifier"
+        ] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.marker.Marker"] = None,
+    ) -> "capo_rds.types.describe_data_groups_response.DescribeDataGroupsResponse | ServiceError":
+        """Wait for data_group_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            data_group_identifier: <p>The data group to describe. If you specify this parameter, Amazon RDS returns only information about that data group. You can specify:</p> <ul> <li> <p>The data group identifier.</p> </li> <li> <p>The data group ARN.</p> </li> </ul>
+            db_cluster_identifier: <p>The identifier of a DB cluster. If you specify this parameter, Amazon RDS returns only the data groups in that DB cluster.</p>
+            filters: <p>A filter that specifies one or more data groups to describe.</p> <p>Supported Filters:</p> <ul> <li> <p> <code>datagroup-id</code> – Accepts data group identifiers. The results list only includes information about the data groups identified by these identifiers.</p> </li> <li> <p> <code>datagroup-name</code> – Accepts data group names. The results list only includes information about the data groups with these names.</p> </li> <li> <p> <code>db-cluster-id</code> – Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs). The results list only includes information about the data groups in the DB clusters identified by these ARNs or identifiers.</p> </li> <li> <p> <code>target-db-cluster-id</code> – Accepts DB cluster identifiers and DB cluster ARNs. The results list only includes information about the data groups that are being moved to the DB clusters identified by these ARNs or identifiers.</p> </li> <li> <p> <code>datagroup-status</code> – Accepts data group statuses. The results list only includes information about the data groups with these statuses.</p> </li> </ul>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDataGroups</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rds.types.describe_data_groups_response.DescribeDataGroupsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_data_groups(  # noqa: F841
+                    config_overrides=config_overrides,
+                    data_group_identifier=data_group_identifier,
+                    db_cluster_identifier=db_cluster_identifier,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(data_groups) == `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "DataGroupNotFoundFault":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("data_group_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_db_capacity_reservations(
         self,
@@ -8360,6 +8707,12 @@ class AsyncRDSClient:
             capo_rds.errors.db_cluster_snapshot_data_group_not_found_fault.DBClusterSnapshotDataGroupNotFoundFault: <p>Amazon RDS couldn't find the specified data group in the DB cluster snapshot.</p>
             capo_rds.errors.db_cluster_snapshot_not_found_fault.DBClusterSnapshotNotFoundFault: <p> <code>DBClusterSnapshotIdentifier</code> doesn't refer to an existing DB cluster snapshot.</p>
             capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe the data groups in a DB cluster snapshot
+            The following AWS CLI example describes the data groups in the DB cluster snapshot my-cluster-snapshot.
+
+            >>> await client.describe_db_cluster_snapshot_data_groups(db_cluster_snapshot_identifier='my-cluster-snapshot')
         """
 
         async def _handler(
@@ -13509,6 +13862,12 @@ class AsyncRDSClient:
             capo_rds.errors.invalid_data_group_state_fault.InvalidDataGroupStateFault: <p>The data group isn't in a valid state for the requested operation. Wait until the data group is in a valid state and try again.</p>
             capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault: <p>The requested operation can't be performed while the cluster is in this state.</p>
             capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To enable the endpoint of a data group
+            The following AWS CLI example enables an endpoint named tenantaep for the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab.
+
+            >>> await client.modify_data_group(data_group_identifier='dg-a1b2c3d4-5678-90ab-cdef-0123456789ab', enable_endpoint=True, data_group_endpoint_name='tenantaep')
         """
 
         async def _handler(
@@ -15819,6 +16178,12 @@ class AsyncRDSClient:
             capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault: <p>The requested operation can't be performed while the cluster is in this state.</p>
             capo_rds.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault: <p>An error occurred accessing an Amazon Web Services KMS key.</p>
             capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To prepare to move a data group to another DB cluster
+            The following AWS CLI example prepares to move the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab from the DB cluster my-cluster to the DB cluster my-target-cluster. Preparing the move typically takes a few minutes. When the data group status is ready-to-move, run the command again with the execute-move operation to complete the move.
+
+            >>> await client.move_data_group(data_group_identifier='dg-a1b2c3d4-5678-90ab-cdef-0123456789ab', move_operation='prepare-move', target_db_cluster_identifier='my-target-cluster')
         """
 
         async def _handler(
@@ -18100,6 +18465,7 @@ class AsyncRDSClient:
         tag_specifications: Optional[
             "capo_rds.types.tag_specification_list.TagSpecificationList"
         ] = None,
+        kms_key_id: Optional["capo_rds.types.string.String"] = None,
         manage_master_user_password: Optional[
             "capo_rds.types.boolean_optional.BooleanOptional"
         ] = None,
@@ -18154,6 +18520,7 @@ class AsyncRDSClient:
             engine_lifecycle_support: <p>The lifecycle type for this DB instance.</p> <note> <p>By default, this value is set to <code>open-source-rds-extended-support</code>, which enrolls your DB instance into Amazon RDS Extended Support. At the end of standard support, you can avoid charges for Extended Support by setting the value to <code>open-source-rds-extended-support-disabled</code>. In this case, RDS automatically upgrades your restored DB instance to a higher engine version, if the major engine version is past its end of standard support date.</p> </note> <p>You can use this setting to enroll your DB instance into Amazon RDS Extended Support. With RDS Extended Support, you can run the selected major engine version on your DB instance past the end of standard support for that engine version. For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html">Amazon RDS Extended Support with Amazon RDS</a> in the <i>Amazon RDS User Guide</i>.</p> <p>This setting applies only to RDS for MySQL and RDS for PostgreSQL. For Amazon Aurora DB instances, the engine lifecycle support is managed by the DB cluster.</p> <p>Valid Values: <code>open-source-rds-extended-support | open-source-rds-extended-support-disabled</code> </p> <p>Default: <code>open-source-rds-extended-support</code> </p>
             additional_storage_volumes: <p>A list of additional storage volumes to create for the DB instance. You can create up to three additional storage volumes using the names <code>rdsdbdata2</code>, <code>rdsdbdata3</code>, and <code>rdsdbdata4</code>. Additional storage volumes are supported for RDS for Oracle and RDS for SQL Server DB instances only.</p>
             tag_specifications: <p>Tags to assign to resources associated with the DB instance.</p> <p>Valid Values: </p> <ul> <li> <p> <code>auto-backup</code> - The DB instance's automated backup.</p> </li> </ul>
+            kms_key_id: <p>The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.</p> <p>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN.</p> <p>If you specify a value for the <code>KmsKeyId</code> parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:</p> <ul> <li> <p>Encrypt a DB instance that you restore from an unencrypted DB snapshot.</p> </li> <li> <p>Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the DB snapshot.</p> </li> </ul> <p>If you don't specify a value for the <code>KmsKeyId</code> parameter, the following occurs:</p> <ul> <li> <p>If the DB snapshot in <code>DBSnapshotIdentifier</code> is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the DB snapshot.</p> </li> <li> <p>If the DB snapshot in <code>DBSnapshotIdentifier</code> isn't encrypted, then the restored DB instance isn't encrypted.</p> </li> </ul> <note> <p>If you restore from an encrypted DB snapshot that's shared from another Amazon Web Services account, then you must specify a value for this parameter.</p> </note>
             manage_master_user_password: <p>Specifies whether to manage the master user password with Amazon Web Services Secrets Manager in the restored DB instance.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html">Password management with Amazon Web Services Secrets Manager</a> in the <i>Amazon RDS User Guide</i>.</p> <p>Constraints:</p> <ul> <li> <p>Applies to RDS for Oracle only.</p> </li> </ul>
             master_user_secret_kms_key_id: <p>The Amazon Web Services KMS key identifier to encrypt a secret that is automatically generated and managed in Amazon Web Services Secrets Manager.</p> <p>This setting is valid only if the master user password is managed by RDS in Amazon Web Services Secrets Manager for the DB instance.</p> <p>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN.</p> <p>If you don't specify <code>MasterUserSecretKmsKeyId</code>, then the <code>aws/secretsmanager</code> KMS key is used to encrypt the secret. If the secret is in a different Amazon Web Services account, then you can't use the <code>aws/secretsmanager</code> KMS key to encrypt the secret, and you must use a customer managed KMS key.</p> <p>There is a default KMS key for your Amazon Web Services account. Your Amazon Web Services account has a different default KMS key for each Amazon Web Services Region.</p>
 
@@ -18334,6 +18701,8 @@ class AsyncRDSClient:
             input_["additional_storage_volumes"] = additional_storage_volumes
         if tag_specifications is not None:
             input_["tag_specifications"] = tag_specifications
+        if kms_key_id is not None:
+            input_["kms_key_id"] = kms_key_id
         if manage_master_user_password is not None:
             input_["manage_master_user_password"] = manage_master_user_password
         if master_user_secret_kms_key_id is not None:
@@ -18806,6 +19175,7 @@ class AsyncRDSClient:
         tag_specifications: Optional[
             "capo_rds.types.tag_specification_list.TagSpecificationList"
         ] = None,
+        kms_key_id: Optional["capo_rds.types.string.String"] = None,
         manage_master_user_password: Optional[
             "capo_rds.types.boolean_optional.BooleanOptional"
         ] = None,
@@ -18864,6 +19234,7 @@ class AsyncRDSClient:
             engine_lifecycle_support: <p>The lifecycle type for this DB instance.</p> <note> <p>By default, this value is set to <code>open-source-rds-extended-support</code>, which enrolls your DB instance into Amazon RDS Extended Support. At the end of standard support, you can avoid charges for Extended Support by setting the value to <code>open-source-rds-extended-support-disabled</code>. In this case, RDS automatically upgrades your restored DB instance to a higher engine version, if the major engine version is past its end of standard support date.</p> </note> <p>You can use this setting to enroll your DB instance into Amazon RDS Extended Support. With RDS Extended Support, you can run the selected major engine version on your DB instance past the end of standard support for that engine version. For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html">Amazon RDS Extended Support with Amazon RDS</a> in the <i>Amazon RDS User Guide</i>.</p> <p>This setting applies only to RDS for MySQL and RDS for PostgreSQL. For Amazon Aurora DB instances, the engine lifecycle support is managed by the DB cluster.</p> <p>Valid Values: <code>open-source-rds-extended-support | open-source-rds-extended-support-disabled</code> </p> <p>Default: <code>open-source-rds-extended-support</code> </p>
             additional_storage_volumes: <p>A list of additional storage volumes to restore to the DB instance. You can restore up to three additional storage volumes using the names <code>rdsdbdata2</code>, <code>rdsdbdata3</code>, and <code>rdsdbdata4</code>. Additional storage volumes are supported for RDS for Oracle and RDS for SQL Server DB instances only.</p>
             tag_specifications: <p>Tags to assign to resources associated with the DB instance.</p> <p>Valid Values: </p> <ul> <li> <p> <code>auto-backup</code> - The DB instance's automated backup.</p> </li> </ul>
+            kms_key_id: <p>The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.</p> <p>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key.</p> <p>If you specify a value for the <code>KmsKeyId</code> parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:</p> <ul> <li> <p>Encrypt a DB instance that you restore from an unencrypted source DB instance or automated backup.</p> </li> <li> <p>Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the source DB instance or automated backup.</p> </li> </ul> <p>If you don't specify a value for the <code>KmsKeyId</code> parameter, the following occurs:</p> <ul> <li> <p>If the source DB instance in <code>SourceDBInstanceIdentifier</code> is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the source DB instance.</p> </li> <li> <p>If the source DB instance in <code>SourceDBInstanceIdentifier</code> isn't encrypted, then the restored DB instance isn't encrypted.</p> </li> </ul>
             manage_master_user_password: <p>Specifies whether to manage the master user password with Amazon Web Services Secrets Manager in the restored DB instance.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html">Password management with Amazon Web Services Secrets Manager</a> in the <i>Amazon RDS User Guide</i>.</p> <p>Constraints:</p> <ul> <li> <p>Applies to RDS for Oracle only.</p> </li> </ul>
             master_user_secret_kms_key_id: <p>The Amazon Web Services KMS key identifier to encrypt a secret that is automatically generated and managed in Amazon Web Services Secrets Manager.</p> <p>This setting is valid only if the master user password is managed by RDS in Amazon Web Services Secrets Manager for the DB instance.</p> <p>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN.</p> <p>If you don't specify <code>MasterUserSecretKmsKeyId</code>, then the <code>aws/secretsmanager</code> KMS key is used to encrypt the secret. If the secret is in a different Amazon Web Services account, then you can't use the <code>aws/secretsmanager</code> KMS key to encrypt the secret, and you must use a customer managed KMS key.</p> <p>There is a default KMS key for your Amazon Web Services account. Your Amazon Web Services account has a different default KMS key for each Amazon Web Services Region.</p>
 
@@ -19055,6 +19426,8 @@ class AsyncRDSClient:
             input_["additional_storage_volumes"] = additional_storage_volumes
         if tag_specifications is not None:
             input_["tag_specifications"] = tag_specifications
+        if kms_key_id is not None:
+            input_["kms_key_id"] = kms_key_id
         if manage_master_user_password is not None:
             input_["manage_master_user_password"] = manage_master_user_password
         if master_user_secret_kms_key_id is not None:

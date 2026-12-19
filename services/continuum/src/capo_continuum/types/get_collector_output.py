@@ -13,29 +13,32 @@ if TYPE_CHECKING:
     import capo_continuum.types.collector_type
     import capo_continuum.types.config_recorder_arn
     import capo_continuum.types.kubernetes_cluster_role_arn
+    import capo_continuum.types.tag_map
 
 
 class GetCollectorOutput(TypedDict, closed=True):
     collector_id: "capo_continuum.types.collector_id.CollectorId"
-    """The unique identifier of the Collector."""
+    """<p>The identifier of the collector.</p>"""
     collector_arn: "capo_continuum.types.collector_arn.CollectorArn"
-    """The ARN of the Collector."""
+    """<p>The Amazon Resource Name (ARN) of the collector.</p>"""
     type: "capo_continuum.types.collector_type.CollectorType"
-    """The source collected by this Collector."""
+    """<p>The type.</p>"""
     status: "capo_continuum.types.collector_status.CollectorStatus"
-    """The current lifecycle status."""
+    """<p>The current status of the resource.</p>"""
     config_recorder_arn: NotRequired[
         "capo_continuum.types.config_recorder_arn.ConfigRecorderArn"
     ]
-    """The ARN of the provisioned AWS Config Recorder."""
+    """<p>The Amazon Resource Name (ARN) of the config Recorder.</p>"""
     kubernetes_cluster_role_arn: NotRequired[
         "capo_continuum.types.kubernetes_cluster_role_arn.KubernetesClusterRoleArn"
     ]
-    """IAM role used to collect Kubernetes cluster metadata."""
+    """<p>The Amazon Resource Name (ARN) of the kubernetes Cluster Role.</p>"""
     created_at: "datetime.datetime"
-    """The timestamp when the Collector was created."""
+    """<p>The timestamp when the resource was created.</p>"""
     updated_at: "datetime.datetime"
-    """The time of the last successful UpdateCollector call, returned at whole-second precision in the same date-time format as createdAt."""
+    """<p>The timestamp when the resource was last updated.</p>"""
+    tags: NotRequired["capo_continuum.types.tag_map.TagMap"]
+    """The tags on the Collector."""
 
 
 # --- restJson1 ser/de ---
@@ -65,6 +68,10 @@ def serialize_json(value: GetCollectorOutput) -> dict:
     out["updatedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
         value["updated_at"]
     )
+    if "tags" in value:
+        import capo_continuum.types.tag_map
+
+        out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
     return out
 
 
@@ -124,4 +131,8 @@ def deserialize_json(data: dict) -> GetCollectorOutput:
         import datetime
 
         out["updated_at"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("tags") is not None:
+        import capo_continuum.types.tag_map
+
+        out["tags"] = capo_continuum.types.tag_map.deserialize_json(data["tags"])
     return out

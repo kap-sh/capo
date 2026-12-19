@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     import capo_marketplace_catalog.types.machine_learning_product_sort
     import capo_marketplace_catalog.types.offer_set_sort
     import capo_marketplace_catalog.types.offer_sort
+    import capo_marketplace_catalog.types.principal_offer_sort
     import capo_marketplace_catalog.types.resale_authorization_sort
     import capo_marketplace_catalog.types.saa_s_product_sort
     import capo_marketplace_catalog.types.subsidiary_authorization_sort
@@ -34,6 +35,12 @@ class EntityTypeSortAmiProductSortMember(TypedDict, closed=True):
 
 class EntityTypeSortOfferSortMember(TypedDict, closed=True):
     OfferSort: "capo_marketplace_catalog.types.offer_sort.OfferSort"
+
+
+class EntityTypeSortPrincipalOfferSortMember(TypedDict, closed=True):
+    PrincipalOfferSort: (
+        "capo_marketplace_catalog.types.principal_offer_sort.PrincipalOfferSort"
+    )
 
 
 class EntityTypeSortContainerProductSortMember(TypedDict, closed=True):
@@ -67,6 +74,7 @@ EntityTypeSort: TypeAlias = (
     | EntityTypeSortSaaSProductSortMember
     | EntityTypeSortAmiProductSortMember
     | EntityTypeSortOfferSortMember
+    | EntityTypeSortPrincipalOfferSortMember
     | EntityTypeSortContainerProductSortMember
     | EntityTypeSortResaleAuthorizationSortMember
     | EntityTypeSortMachineLearningProductSortMember
@@ -113,6 +121,14 @@ def serialize_json(value: EntityTypeSort) -> dict:
         return {
             "OfferSort": capo_marketplace_catalog.types.offer_sort.serialize_json(
                 value["OfferSort"]
+            )
+        }
+    elif "PrincipalOfferSort" in value:
+        import capo_marketplace_catalog.types.principal_offer_sort
+
+        return {
+            "PrincipalOfferSort": capo_marketplace_catalog.types.principal_offer_sort.serialize_json(
+                value["PrincipalOfferSort"]
             )
         }
     elif "ContainerProductSort" in value:
@@ -198,6 +214,14 @@ def deserialize_json(data: dict) -> EntityTypeSort:
         return {
             "OfferSort": capo_marketplace_catalog.types.offer_sort.deserialize_json(
                 data["OfferSort"]
+            )
+        }
+    elif data.get("PrincipalOfferSort") is not None:
+        import capo_marketplace_catalog.types.principal_offer_sort
+
+        return {
+            "PrincipalOfferSort": capo_marketplace_catalog.types.principal_offer_sort.deserialize_json(
+                data["PrincipalOfferSort"]
             )
         }
     elif data.get("ContainerProductSort") is not None:

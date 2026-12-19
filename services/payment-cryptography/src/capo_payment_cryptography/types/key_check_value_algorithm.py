@@ -1,5 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.paymentcryptography#KeyCheckValueAlgorithm``."""
 
-from typing import TypeAlias
+from typing import Literal, TypeAlias, cast
 
-KeyCheckValueAlgorithm: TypeAlias = str
+KeyCheckValueAlgorithm: TypeAlias = Literal[
+    "CMAC",
+    "ANSI_X9_24",
+    "HMAC",
+    "SHA_1",
+]
+
+
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: KeyCheckValueAlgorithm) -> str:
+    return value
+
+
+def deserialize_aws_json_1_0(data: str) -> KeyCheckValueAlgorithm:
+    return cast(KeyCheckValueAlgorithm, data)

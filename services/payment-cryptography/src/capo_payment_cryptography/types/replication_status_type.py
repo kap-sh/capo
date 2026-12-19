@@ -18,7 +18,13 @@ class ReplicationStatusType(TypedDict, closed=True):
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: ReplicationStatusType) -> dict:
     out: dict = {}
-    out["Status"] = value["status"]
+    import capo_payment_cryptography.types.key_replication_state
+
+    out["Status"] = (
+        capo_payment_cryptography.types.key_replication_state.serialize_aws_json_1_0(
+            value["status"]
+        )
+    )
     if "status_message" in value:
         out["StatusMessage"] = value["status_message"]
     return out
@@ -27,9 +33,20 @@ def serialize_aws_json_1_0(value: ReplicationStatusType) -> dict:
 def deserialize_aws_json_1_0(data: dict) -> ReplicationStatusType:
     out: ReplicationStatusType = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
-        out["status"] = data["Status"]
+        import capo_payment_cryptography.types.key_replication_state
+
+        out["status"] = (
+            capo_payment_cryptography.types.key_replication_state.deserialize_aws_json_1_0(
+                data["Status"]
+            )
+        )
     else:
-        out["status"] = ""
+        import typing
+
+        out["status"] = typing.cast(
+            "capo_payment_cryptography.types.key_replication_state.KeyReplicationState",
+            "",
+        )
     if data.get("StatusMessage") is not None:
         out["status_message"] = data["StatusMessage"]
     return out

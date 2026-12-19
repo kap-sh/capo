@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 class CancelPaymentIntentResponse(TypedDict, closed=True):
     payment_intent: "capo_bedrock_agentcore.types.payment_intent.PaymentIntent"
-    """The updated payment intent (status CANCELLED)."""
+    """<p>The updated payment intent, with the status <code>CANCELLED</code>.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -22,6 +22,7 @@ nav = [
     { "Operations" = [
       "sync-client/operations/get_request_authorization_details.md",
       "sync-client/operations/get_request_authorization_policy.md",
+      "sync-client/operations/test_request_authorization_policies.md",
     ] },
     { "Paginators" = [
       "sync-client/paginators/iter_get_request_authorization_details.md",
@@ -32,6 +33,7 @@ nav = [
     { "Operations" = [
       "async-client/operations/get_request_authorization_details.md",
       "async-client/operations/get_request_authorization_policy.md",
+      "async-client/operations/test_request_authorization_policies.md",
     ] },
     { "Paginators" = [
       "async-client/paginators/iter_get_request_authorization_details.md",

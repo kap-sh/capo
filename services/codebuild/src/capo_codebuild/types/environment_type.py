@@ -15,6 +15,7 @@ EnvironmentType: TypeAlias = Literal[
     "ARM_EC2",
     "WINDOWS_EC2",
     "MAC_ARM",
+    "ARM_LAMBDA_MICROVM",
 ]
 
 

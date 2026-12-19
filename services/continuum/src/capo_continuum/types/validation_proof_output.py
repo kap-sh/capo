@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class ValidationProofOutput(TypedDict, closed=True):
     console_output: "capo_continuum.types.validation_proof_console_output.ValidationProofConsoleOutput"
-    """What the run printed: standard output and standard error merged, as retained. The text may be empty."""
+    """<p>The console Output.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class AssociatedCollector(TypedDict, closed=True):
     collector_id: "capo_continuum.types.collector_id.CollectorId"
-    """The unique identifier of the associated Collector."""
+    """<p>The identifier of the collector.</p>"""
     collector_arn: "capo_continuum.types.collector_arn.CollectorArn"
-    """The ARN of the associated Collector. The account and Region encoded in this ARN identify cross-account and cross-Region associations."""
+    """<p>The Amazon Resource Name (ARN) of the collector.</p>"""
 
 
 # --- restJson1 ser/de ---

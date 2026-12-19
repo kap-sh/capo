@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class PointInTimeSource(TypedDict, closed=True):
     source_cluster_identifier: "capo_dsql.types.cluster_identifier.ClusterIdentifier"
-    """<p>The source cluster's ID or ARN. You can specify the source cluster as either of the following:</p> <ul> <li> <p>The source cluster ID.</p> </li> <li> <p>The source cluster ARN.</p> </li> </ul> <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster whose recovery window hasn't closed.</p>"""
+    """<p>The source cluster's ID or ARN. You can specify the source cluster as either of the following:</p> <ul> <li> <p>The source cluster ID.</p> </li> <li> <p>The source cluster ARN.</p> </li> </ul> <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster until its <code>recoverableUntil</code> time.</p>"""
     target: "capo_dsql.types.point_in_time_target.PointInTimeTarget"
     """<p>The point in the source cluster's history to create the cluster from.</p>"""
 

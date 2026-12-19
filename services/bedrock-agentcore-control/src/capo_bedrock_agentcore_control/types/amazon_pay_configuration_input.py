@@ -16,23 +16,23 @@ if TYPE_CHECKING:
 
 class AmazonPayConfigurationInput(TypedDict, closed=True):
     merchant_id: "capo_bedrock_agentcore_control.types.amazon_pay_merchant_id_type.AmazonPayMerchantIdType"
-    """Amazon Pay merchant ID (Seller ID) of the merchant account."""
+    """<p>The Amazon Pay merchant ID (Seller ID) of the merchant account.</p>"""
     store_id: "capo_bedrock_agentcore_control.types.amazon_pay_store_id_type.AmazonPayStoreIdType"
-    """Amazon Pay client store ID of the merchant's store."""
+    """<p>The Amazon Pay client store ID of the merchant's store.</p>"""
     authorization_token: "capo_bedrock_agentcore_control.types.default_amazon_pay_authorization_token_type.DefaultAmazonPayAuthorizationTokenType"
-    """Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually exclusive with authorizationTokenConfig. AgentCore stores it as given and exchanges an MWSAuthToken at vend."""
+    """<p>The authorization token, provided inline: either the MWS authorization token from the Seller Central grant or a delegated authorization token. AgentCore stores it for you. Mutually exclusive with <code>authorizationTokenConfig</code>.</p>"""
     authorization_token_source: NotRequired[
         "capo_bedrock_agentcore_control.types.secret_source_type.SecretSourceType"
     ]
-    """Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret."""
+    """<p>Where the authorization token is stored. If you provide <code>authorizationToken</code> and omit this field, <code>MANAGED</code> is used.</p> <ul> <li> <p> <code>MANAGED</code> - AgentCore stores the authorization token that you provide in <code>authorizationToken</code>.</p> </li> <li> <p> <code>EXTERNAL</code> - The authorization token is in your own Amazon Web Services Secrets Manager secret, referenced by <code>authorizationTokenConfig</code>.</p> </li> </ul>"""
     authorization_token_config: NotRequired[
         "capo_bedrock_agentcore_control.types.secret_reference.SecretReference"
     ]
     """Reference to your Secrets Manager secret that holds the authorization token (EXTERNAL). Mutually exclusive with authorizationToken."""
     environment: "capo_bedrock_agentcore_control.types.amazon_pay_environment_type.AmazonPayEnvironmentType"
-    """Amazon Pay environment: LIVE or SANDBOX."""
+    """<p>The Amazon Pay environment of the merchant account.</p> <ul> <li> <p> <code>LIVE</code> - The Amazon Pay production environment.</p> </li> <li> <p> <code>SANDBOX</code> - The Amazon Pay sandbox environment, for testing.</p> </li> </ul>"""
     amazon_pay_region: "capo_bedrock_agentcore_control.types.amazon_pay_region_type.AmazonPayRegionType"
-    """The Amazon Pay region the merchant's authorization token belongs to (NA or EU). AgentCore uses it to pick the Amazon Pay API host and the x-amz-pay-region value."""
+    """<p>The Amazon Pay region that the merchant's authorization token belongs to. AgentCore uses it to select the Amazon Pay API endpoint.</p> <ul> <li> <p> <code>NA</code> - North America.</p> </li> <li> <p> <code>EU</code> - Europe.</p> </li> </ul>"""
 
 
 # --- restJson1 ser/de ---

@@ -27,9 +27,21 @@ class MpaTeamAssociation(TypedDict, closed=True):
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: MpaTeamAssociation) -> dict:
     out: dict = {}
-    out["Action"] = value["action"]
+    import capo_payment_cryptography.types.mpa_operation
+
+    out["Action"] = (
+        capo_payment_cryptography.types.mpa_operation.serialize_aws_json_1_0(
+            value["action"]
+        )
+    )
     out["MpaTeamArn"] = value["mpa_team_arn"]
-    out["AssociationState"] = value["association_state"]
+    import capo_payment_cryptography.types.association_state
+
+    out["AssociationState"] = (
+        capo_payment_cryptography.types.association_state.serialize_aws_json_1_0(
+            value["association_state"]
+        )
+    )
     if "mpa_status" in value:
         import capo_payment_cryptography.types.mpa_status
 
@@ -44,17 +56,37 @@ def serialize_aws_json_1_0(value: MpaTeamAssociation) -> dict:
 def deserialize_aws_json_1_0(data: dict) -> MpaTeamAssociation:
     out: MpaTeamAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
-        out["action"] = data["Action"]
+        import capo_payment_cryptography.types.mpa_operation
+
+        out["action"] = (
+            capo_payment_cryptography.types.mpa_operation.deserialize_aws_json_1_0(
+                data["Action"]
+            )
+        )
     else:
-        out["action"] = ""
+        import typing
+
+        out["action"] = typing.cast(
+            "capo_payment_cryptography.types.mpa_operation.MpaOperation", ""
+        )
     if data.get("MpaTeamArn") is not None:
         out["mpa_team_arn"] = data["MpaTeamArn"]
     else:
         out["mpa_team_arn"] = ""
     if data.get("AssociationState") is not None:
-        out["association_state"] = data["AssociationState"]
+        import capo_payment_cryptography.types.association_state
+
+        out["association_state"] = (
+            capo_payment_cryptography.types.association_state.deserialize_aws_json_1_0(
+                data["AssociationState"]
+            )
+        )
     else:
-        out["association_state"] = ""
+        import typing
+
+        out["association_state"] = typing.cast(
+            "capo_payment_cryptography.types.association_state.AssociationState", ""
+        )
     if data.get("MpaStatus") is not None:
         import capo_payment_cryptography.types.mpa_status
 

@@ -14,15 +14,15 @@ class SignalImpactDimensions(TypedDict, closed=True):
     attacker_gains: NotRequired[
         "capo_continuum.types.signal_attacker_gains_dimension.SignalAttackerGainsDimension"
     ]
-    """What the attacker gains from exploitation."""
+    """<p>The assessed attacker-gains dimension with the basis behind it.</p>"""
     blast_radius: NotRequired[
         "capo_continuum.types.signal_blast_radius_dimension.SignalBlastRadiusDimension"
     ]
-    """How far the consequences reach."""
+    """<p>The assessed blast-radius dimension with the basis behind it.</p>"""
     target_value: NotRequired[
         "capo_continuum.types.signal_target_value_dimension.SignalTargetValueDimension"
     ]
-    """How valuable the target is, which can shift the band off its base value."""
+    """<p>The assessed target-value dimension with the basis behind it.</p>"""
 
 
 # --- restJson1 ser/de ---

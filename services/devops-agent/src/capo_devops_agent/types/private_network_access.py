@@ -15,7 +15,7 @@ class PrivateNetworkAccess(TypedDict, closed=True):
     )
     """<p>Name of the private connection that supplies the VPC configuration for this release management environment.</p>"""
     runtime_role_arn: "capo_devops_agent.types.role_arn.RoleArn"
-    """<p>Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.</p>"""
+    """<p>Role ARN that AWS Ops Agent assumes at runtime to connect to your VPC.</p>"""
 
 
 # --- restJson1 ser/de ---

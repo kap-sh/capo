@@ -33,7 +33,7 @@ class CreateClusterInput(TypedDict, closed=True):
     multi_region_properties: NotRequired[
         "capo_dsql.types.multi_region_properties.MultiRegionProperties"
     ]
-    """<p>The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.</p>"""
+    """<p>Specifies the multi-Region cluster configuration for the new cluster, such as the <code>multiRegionEnabled</code> setting, a witness Region, or a set of linked clusters. The members you provide depend on the cluster's topology.</p>"""
     policy: NotRequired["capo_dsql.types.policy_document.PolicyDocument"]
     """<p>An optional resource-based policy document in JSON format that defines access permissions for the cluster.</p>"""
     recovery_period_in_days: NotRequired[

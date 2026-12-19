@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class GetCodeFindingInput(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """The environment that owns the finding."""
+    """<p>The identifier of the environment.</p>"""
     finding_id: "capo_continuum.types.finding_id.FindingId"
-    """The unique identifier of the finding to retrieve."""
+    """<p>The identifier of the finding.</p>"""
 
 
 # --- restJson1 ser/de ---

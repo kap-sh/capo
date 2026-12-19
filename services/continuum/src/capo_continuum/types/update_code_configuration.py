@@ -13,11 +13,11 @@ class UpdateCodeConfiguration(TypedDict, closed=True):
     source_configuration: NotRequired[
         "capo_continuum.types.environment_source_configuration.EnvironmentSourceConfiguration"
     ]
-    """Source changes. s3Sources replaces the environment's S3 source, and repositorySources replaces its repository selections."""
+    """<p>GA source configuration for code and customer-authored context.</p>"""
     environment_configuration: NotRequired[
         "capo_continuum.types.environment_configuration.EnvironmentConfiguration"
     ]
-    """Operating-policy changes. network replaces the environment's network policy; a network without allowedDomains allows no domains. Builds accepted before the change keep the domains they were accepted with. patchCreationPolicy replaces the patch creation policy. scanFrequency updates scan cadence. focusMode replaces the focus mode and applies only to findings created after the change; findings created before it are unaffected. Omitted members preserve their stored values."""
+    """<p>Environment-level operating policy.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 class GetCodeScanOutput(TypedDict, closed=True):
     scan: "capo_continuum.types.code_scan_data.CodeScanData"
-    """Complete customer-visible scan data."""
+    """<p>The scan.</p>"""
 
 
 # --- restJson1 ser/de ---

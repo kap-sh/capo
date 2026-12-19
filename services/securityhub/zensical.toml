@@ -145,6 +145,7 @@ nav = [
       "sync-client/operations/update_organization_configuration.md",
       "sync-client/operations/update_security_control.md",
       "sync-client/operations/update_security_hub_configuration.md",
+      "sync-client/operations/update_security_hub_v2.md",
       "sync-client/operations/update_standards_control.md",
     ] },
     { "Paginators" = [
@@ -308,6 +309,7 @@ nav = [
       "async-client/operations/update_organization_configuration.md",
       "async-client/operations/update_security_control.md",
       "async-client/operations/update_security_hub_configuration.md",
+      "async-client/operations/update_security_hub_v2.md",
       "async-client/operations/update_standards_control.md",
     ] },
     { "Paginators" = [

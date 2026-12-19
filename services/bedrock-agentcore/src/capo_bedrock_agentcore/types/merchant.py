@@ -11,11 +11,11 @@ if TYPE_CHECKING:
 
 class Merchant(TypedDict, closed=True):
     name: "capo_bedrock_agentcore.types.merchant_name.MerchantName"
-    """The merchant name. The widget shows it to the buyer on the Trusted Surface."""
+    """<p>The name of the merchant. The buyer approval widget shows it to the buyer.</p>"""
     website: NotRequired[
         "capo_bedrock_agentcore.types.merchant_website.MerchantWebsite"
     ]
-    """The optional website URL. The widget shows it so the buyer can confirm the payee."""
+    """<p>The website URL of the merchant. The buyer approval widget shows it so that the buyer can confirm who they are paying.</p>"""
 
 
 # --- restJson1 ser/de ---

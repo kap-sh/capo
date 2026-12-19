@@ -16,6 +16,7 @@ import capo_sesv2._protocol.eventstream
 import capo_sesv2.errors.bad_request_exception
 import capo_sesv2.errors.not_found_exception
 import capo_sesv2.errors.too_many_requests_exception
+import capo_sesv2.types.default_contact_subscription_status
 import capo_sesv2.types.get_contact_request
 import capo_sesv2.types.get_contact_response
 import capo_sesv2.types.timestamp

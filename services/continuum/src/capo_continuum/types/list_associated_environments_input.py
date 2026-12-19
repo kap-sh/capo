@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 class ListAssociatedEnvironmentsInput(TypedDict, closed=True):
     collector_id: "capo_continuum.types.collector_id.CollectorId"
-    """The unique identifier of the Collector whose associations to list."""
+    """<p>The identifier of the collector.</p>"""
     max_results: NotRequired["capo_continuum.types.max_results.MaxResults"]
     """Maximum number of Environment associations to return."""
     next_token: NotRequired["capo_continuum.types.next_token.NextToken"]

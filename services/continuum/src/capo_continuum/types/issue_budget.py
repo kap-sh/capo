@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class IssueBudget(TypedDict, closed=True):
     max_issues_per_scan: "capo_continuum.types.max_issues_per_scan.MaxIssuesPerScan"
-    """Maximum new issues per scan, 1 to 1000. 0 removes the cap."""
+    """<p>Maximum new issues per scan, 1 to 1000. 0 removes the cap.</p>"""
 
 
 # --- restJson1 ser/de ---

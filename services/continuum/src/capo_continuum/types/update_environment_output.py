@@ -19,23 +19,23 @@ if TYPE_CHECKING:
 
 class UpdateEnvironmentOutput(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """The unique identifier of the updated environment."""
+    """<p>The identifier of the environment.</p>"""
     environment_arn: "capo_continuum.types.environment_arn.EnvironmentArn"
-    """The ARN of the updated environment."""
+    """<p>The Amazon Resource Name (ARN) of the environment.</p>"""
     name: "capo_continuum.types.environment_name.EnvironmentName"
-    """The current customer-visible name of the environment."""
+    """<p>The name of the resource.</p>"""
     status: "capo_continuum.types.environment_status.EnvironmentStatus"
-    """The current operational status of the environment."""
+    """<p>The current status of the resource.</p>"""
     status_message: NotRequired[
         "capo_continuum.types.environment_status_message.EnvironmentStatusMessage"
     ]
-    """Human-readable details about the current status."""
+    """<p>The status Message.</p>"""
     status_updated_at: "datetime.datetime"
-    """The timestamp when the status last transitioned. Uses the existing GetEnvironment/ListEnvironments ISO-8601 wire format for this field."""
+    """<p>The status Updated At.</p>"""
     created_at: "datetime.datetime"
-    """The timestamp when the environment was created. Uses the existing GetEnvironment/ListEnvironments ISO-8601 wire format for this field."""
+    """<p>The timestamp when the resource was created.</p>"""
     configuration: "capo_continuum.types.environment_configuration_details.EnvironmentConfigurationDetails"
-    """Type-specific state, including Collector details, the latest scan, and the pentest configuration. Read source and operating-policy settings through GetEnvironment."""
+    """<p>The configuration.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -5,6 +5,7 @@ from typing import Literal, TypeAlias, cast
 PurchaseOptionType: TypeAlias = Literal[
     "OFFER",
     "OFFERSET",
+    "PRINCIPAL_OFFER",
 ]
 
 

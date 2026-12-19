@@ -15,11 +15,11 @@ class EnvironmentS3IntegrationSource(TypedDict, closed=True):
     code_prefix: NotRequired[
         "capo_continuum.types.environment_source_prefix.EnvironmentSourcePrefix"
     ]
-    """Prefix containing source code. Defaults to code/ when omitted."""
+    """<p>The code Prefix.</p>"""
     context_prefix: NotRequired[
         "capo_continuum.types.environment_source_prefix.EnvironmentSourcePrefix"
     ]
-    """Prefix containing customer-authored context. Defaults to context/ when omitted."""
+    """<p>The context Prefix.</p>"""
 
 
 # --- restJson1 ser/de ---

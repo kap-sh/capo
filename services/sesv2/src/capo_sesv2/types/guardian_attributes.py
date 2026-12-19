@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_sesv2.types.feature_status
+    import capo_sesv2.types.recommendation_action_mode
 
 
 class GuardianAttributes(TypedDict, closed=True):
@@ -13,6 +14,10 @@ class GuardianAttributes(TypedDict, closed=True):
         "capo_sesv2.types.feature_status.FeatureStatus"
     ]
     """<p>Specifies the status of your VDM optimized shared delivery. Can be one of the following:</p> <ul> <li> <p> <code>ENABLED</code> – Amazon SES enables optimized shared delivery for your account.</p> </li> <li> <p> <code>DISABLED</code> – Amazon SES disables optimized shared delivery for your account.</p> </li> </ul>"""
+    action_mode: NotRequired[
+        "capo_sesv2.types.recommendation_action_mode.RecommendationActionMode"
+    ]
+    """<p>Eligible accounts can set the action mode for recommendations.</p> <ul> <li> <p> <code>MANUAL</code> – Every change waits for you to accept it.</p> </li> <li> <p> <code>AUTO</code> – Amazon SES applies eligible changes itself.</p> </li> </ul> <p>The default for eligible accounts is <code>MANUAL</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -23,6 +28,12 @@ def serialize_json(value: GuardianAttributes) -> dict:
 
         out["OptimizedSharedDelivery"] = capo_sesv2.types.feature_status.serialize_json(
             value["optimized_shared_delivery"]
+        )
+    if "action_mode" in value:
+        import capo_sesv2.types.recommendation_action_mode
+
+        out["ActionMode"] = capo_sesv2.types.recommendation_action_mode.serialize_json(
+            value["action_mode"]
         )
     return out
 
@@ -35,6 +46,14 @@ def deserialize_json(data: dict) -> GuardianAttributes:
         out["optimized_shared_delivery"] = (
             capo_sesv2.types.feature_status.deserialize_json(
                 data["OptimizedSharedDelivery"]
+            )
+        )
+    if data.get("ActionMode") is not None:
+        import capo_sesv2.types.recommendation_action_mode
+
+        out["action_mode"] = (
+            capo_sesv2.types.recommendation_action_mode.deserialize_json(
+                data["ActionMode"]
             )
         )
     return out

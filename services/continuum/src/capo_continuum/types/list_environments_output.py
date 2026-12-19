@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class ListEnvironmentsOutput(TypedDict, closed=True):
     items: "capo_continuum.types.environment_list_entries.EnvironmentListEntries"
-    """Common metadata for the environments in the account, ordered by environmentId descending."""
+    """<p>The items.</p>"""
     next_token: NotRequired["capo_continuum.types.next_token.NextToken"]
     """A pagination token to retrieve the next page of results. Absent when there are no more results."""
 

@@ -13,17 +13,17 @@ if TYPE_CHECKING:
 
 class GetPaymentIntentRequest(TypedDict, closed=True):
     user_id: NotRequired["capo_bedrock_agentcore.types.user_id.UserId"]
-    """The user ID associated with this payment intent."""
+    """<p>The user ID associated with this payment intent.</p>"""
     agent_name: NotRequired[
         "capo_bedrock_agentcore.types.payment_agent_name.PaymentAgentName"
     ]
-    """The agent name associated with this request, used for observability."""
+    """<p>The agent name associated with this request, used for observability.</p>"""
     payment_manager_arn: (
         "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn"
     )
-    """The ARN of the payment manager that owns this payment intent."""
+    """<p>The ARN of the payment manager that owns this payment intent.</p>"""
     payment_intent_id: "capo_bedrock_agentcore.types.payment_intent_id.PaymentIntentId"
-    """The ID of the payment intent to retrieve."""
+    """<p>The ID of the payment intent to get.</p>"""
 
 
 # --- restJson1 ser/de ---

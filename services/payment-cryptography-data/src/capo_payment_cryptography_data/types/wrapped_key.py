@@ -31,7 +31,13 @@ def serialize_json(value: WrappedKey) -> dict:
         )
     )
     if "key_check_value_algorithm" in value:
-        out["KeyCheckValueAlgorithm"] = value["key_check_value_algorithm"]
+        import capo_payment_cryptography_data.types.key_check_value_algorithm
+
+        out["KeyCheckValueAlgorithm"] = (
+            capo_payment_cryptography_data.types.key_check_value_algorithm.serialize_json(
+                value["key_check_value_algorithm"]
+            )
+        )
     return out
 
 
@@ -48,7 +54,13 @@ def deserialize_json(data: dict) -> WrappedKey:
     else:
         out["wrapped_key_material"] = {"$unknown": {"name": ""}}
     if data.get("KeyCheckValueAlgorithm") is not None:
-        out["key_check_value_algorithm"] = data["KeyCheckValueAlgorithm"]
+        import capo_payment_cryptography_data.types.key_check_value_algorithm
+
+        out["key_check_value_algorithm"] = (
+            capo_payment_cryptography_data.types.key_check_value_algorithm.deserialize_json(
+                data["KeyCheckValueAlgorithm"]
+            )
+        )
     return out
 
 

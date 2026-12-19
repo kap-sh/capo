@@ -286,17 +286,17 @@ def test_acm_acme_standard_endpoint_for_us_gov_ea():
     result = resolve(params)
     assert result.url == 'https://acm-acme.us-gov-east-1.api.aws'
 
-def test_acm_acme_in_cn_north_1_returns_partition():
-    """ACM-ACME in cn-north-1 returns partition error"""
+def test_acm_acme_standard_endpoint_for_cn_north_():
+    """ACM-ACME standard endpoint for cn-north-1"""
     params = EndpointParams(Region='cn-north-1', UseFIPS=False, UseDualStack=False, ServiceType='ACM-ACME')
-    with pytest.raises(EndpointError, match=re.escape('ACME operations are only available in the aws and aws-us-gov partitions')):
-        resolve(params)
+    result = resolve(params)
+    assert result.url == 'https://acm-acme.cn-north-1.api.amazonwebservices.com.cn'
 
-def test_acm_acme_in_cn_northwest_1_returns_parti():
-    """ACM-ACME in cn-northwest-1 returns partition error"""
+def test_acm_acme_standard_endpoint_for_cn_northw():
+    """ACM-ACME standard endpoint for cn-northwest-1"""
     params = EndpointParams(Region='cn-northwest-1', UseFIPS=False, UseDualStack=False, ServiceType='ACM-ACME')
-    with pytest.raises(EndpointError, match=re.escape('ACME operations are only available in the aws and aws-us-gov partitions')):
-        resolve(params)
+    result = resolve(params)
+    assert result.url == 'https://acm-acme.cn-northwest-1.api.amazonwebservices.com.cn'
 
 def test_acm_acme_with_dualstack_enabled_for_us_g():
     """ACM-ACME with DualStack enabled for us-gov-west-1"""
@@ -358,6 +358,18 @@ def test_acm_inventory_standard_endpoint_for_cn_n():
     result = resolve(params)
     assert result.url == 'https://acm-inventory.cn-north-1.api.amazonwebservices.com.cn'
 
+def test_acm_acme_fips_in_cn_north_1_returns_erro():
+    """ACM-ACME FIPS in cn-north-1 returns error"""
+    params = EndpointParams(Region='cn-north-1', UseFIPS=True, UseDualStack=False, ServiceType='ACM-ACME')
+    with pytest.raises(EndpointError, match=re.escape('FIPS endpoints are not available for ACME operations')):
+        resolve(params)
+
+def test_acm_acme_with_dualstack_enabled_for_cn_n():
+    """ACM-ACME with DualStack enabled for cn-north-1"""
+    params = EndpointParams(Region='cn-north-1', UseFIPS=False, UseDualStack=True, ServiceType='ACM-ACME')
+    result = resolve(params)
+    assert result.url == 'https://acm-acme.cn-north-1.api.amazonwebservices.com.cn'
+
 def test_acm_inventory_fips_endpoint_for_us_gov_w():
     """ACM-INVENTORY FIPS endpoint for us-gov-west-1"""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=True, UseDualStack=False, ServiceType='ACM-INVENTORY')
@@ -369,3 +381,15 @@ def test_acm_inventory_standard_endpoint_for_us_i():
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=False, UseDualStack=False, ServiceType='ACM-INVENTORY')
     result = resolve(params)
     assert result.url == 'https://acm-inventory.us-iso-east-1.api.aws.ic.gov'
+
+def test_acm_acme_standard_endpoint_for_eusc_de_e():
+    """ACM-ACME standard endpoint for eusc-de-east-1"""
+    params = EndpointParams(Region='eusc-de-east-1', UseFIPS=False, UseDualStack=False, ServiceType='ACM-ACME')
+    result = resolve(params)
+    assert result.url == 'https://acm-acme.eusc-de-east-1.api.amazonwebservices.eu'
+
+def test_acm_acme_standard_endpoint_for_us_iso_ea():
+    """ACM-ACME standard endpoint for us-iso-east-1"""
+    params = EndpointParams(Region='us-iso-east-1', UseFIPS=False, UseDualStack=False, ServiceType='ACM-ACME')
+    result = resolve(params)
+    assert result.url == 'https://acm-acme.us-iso-east-1.api.aws.ic.gov'

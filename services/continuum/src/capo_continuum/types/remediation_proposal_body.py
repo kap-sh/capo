@@ -13,13 +13,13 @@ if TYPE_CHECKING:
 
 class RemediationProposalBody(TypedDict, closed=True):
     patch: "capo_continuum.types.issue_artifact_content.IssueArtifactContent"
-    """The patch exactly as the remediation agent produced it, unmodified."""
+    """<p>The patch.</p>"""
     format: NotRequired["capo_continuum.types.patch_format.PatchFormat"]
-    """The patch's wire format, which determines how to apply it. Absent when the producer recorded a format with no mapping yet."""
+    """<p>The format.</p>"""
     filename: NotRequired["capo_continuum.types.artifact_citation.ArtifactCitation"]
-    """Filename the producer suggests for the patch, when it named one."""
+    """<p>The filename.</p>"""
     patch_sha256: NotRequired["capo_continuum.types.artifact_sha256.ArtifactSha256"]
-    """SHA-256 of the patch bytes in lowercase hex, as recorded by the producer. Lets a caller confirm the patch it applies is byte-for-byte the one that was reviewed. Computed over the patch bytes, so it is verifiable against `patch` without trusting this value."""
+    """<p>The patch Sha256.</p>"""
 
 
 # --- restJson1 ser/de ---

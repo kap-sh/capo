@@ -13,11 +13,11 @@ if TYPE_CHECKING:
 
 class PaymentLineItem(TypedDict, closed=True):
     sku: "capo_bedrock_agentcore.types.sku.Sku"
-    """The SKU identifier for this line item."""
+    """<p>The SKU of this line item.</p>"""
     quantity: "int"
-    """The quantity of this line item. Defaults to 1 if not specified."""
+    """<p>The quantity of this line item. Must be at least 1.</p>"""
     amount: "capo_bedrock_agentcore.types.payment_intent_amount.PaymentIntentAmount"
-    """The unit price of one item. The line total is `amount` × `quantity`."""
+    """<p>The unit price of one item. The line total is <code>amount</code> × <code>quantity</code>.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -12,17 +12,17 @@ if TYPE_CHECKING:
 
 class GitHubTarget(TypedDict, closed=True):
     owner: "capo_continuum.types.delivery_git_hub_name.DeliveryGitHubName"
-    """The GitHub user or organization that owns the repository."""
+    """<p>The owner.</p>"""
     repository: "capo_continuum.types.delivery_git_hub_name.DeliveryGitHubName"
-    """The repository name."""
+    """<p>The repository.</p>"""
     pull_request_number: NotRequired[
         "capo_continuum.types.delivery_pull_request_number.DeliveryPullRequestNumber"
     ]
-    """Repository-scoped pull request number assigned by GitHub."""
+    """<p>The pull Request Number.</p>"""
     head_sha: NotRequired[
         "capo_continuum.types.delivery_git_commit_sha.DeliveryGitCommitSha"
     ]
-    """The head commit SHA of the pull request. Absent until the pull request is opened."""
+    """<p>The head Sha.</p>"""
 
 
 # --- restJson1 ser/de ---

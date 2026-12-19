@@ -35,7 +35,13 @@ def serialize_aws_json_1_0(value: GetParametersForExportOutput) -> dict:
     out: dict = {}
     out["SigningKeyCertificate"] = value["signing_key_certificate"]
     out["SigningKeyCertificateChain"] = value["signing_key_certificate_chain"]
-    out["SigningKeyAlgorithm"] = value["signing_key_algorithm"]
+    import capo_payment_cryptography.types.key_algorithm
+
+    out["SigningKeyAlgorithm"] = (
+        capo_payment_cryptography.types.key_algorithm.serialize_aws_json_1_0(
+            value["signing_key_algorithm"]
+        )
+    )
     out["ExportToken"] = value["export_token"]
     import capo_payment_cryptography.types.timestamp
 
@@ -58,9 +64,19 @@ def deserialize_aws_json_1_0(data: dict) -> GetParametersForExportOutput:
     else:
         out["signing_key_certificate_chain"] = ""
     if data.get("SigningKeyAlgorithm") is not None:
-        out["signing_key_algorithm"] = data["SigningKeyAlgorithm"]
+        import capo_payment_cryptography.types.key_algorithm
+
+        out["signing_key_algorithm"] = (
+            capo_payment_cryptography.types.key_algorithm.deserialize_aws_json_1_0(
+                data["SigningKeyAlgorithm"]
+            )
+        )
     else:
-        out["signing_key_algorithm"] = ""
+        import typing
+
+        out["signing_key_algorithm"] = typing.cast(
+            "capo_payment_cryptography.types.key_algorithm.KeyAlgorithm", ""
+        )
     if data.get("ExportToken") is not None:
         out["export_token"] = data["ExportToken"]
     else:

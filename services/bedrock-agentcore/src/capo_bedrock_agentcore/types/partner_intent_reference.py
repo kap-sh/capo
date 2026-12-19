@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""The partner's reference identifier for the intent, needed for frontend rendering."""
+"""<p>The payment provider's reference for a payment session, which your checkout page uses to show the provider's payment experience.</p>"""
 PartnerIntentReference: TypeAlias = str

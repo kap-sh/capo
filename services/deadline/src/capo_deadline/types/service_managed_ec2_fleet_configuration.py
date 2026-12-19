@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 from capo_deadline.errors import DeserializationError
 
 if TYPE_CHECKING:
+    import capo_deadline.types.multi_region_configuration
     import capo_deadline.types.persistent_volume_configuration
     import capo_deadline.types.service_managed_ec2_auto_scaling_configuration
     import capo_deadline.types.service_managed_ec2_instance_capabilities
@@ -36,6 +37,10 @@ class ServiceManagedEc2FleetConfiguration(TypedDict, closed=True):
         "capo_deadline.types.service_managed_ec2_auto_scaling_configuration.ServiceManagedEc2AutoScalingConfiguration"
     ]
     """The auto scaling configuration settings for the service managed EC2 fleet."""
+    multi_region_configuration: NotRequired[
+        "capo_deadline.types.multi_region_configuration.MultiRegionConfiguration"
+    ]
+    """The multi-Region configuration for the service managed Amazon EC2 fleet, which controls the Amazon Web Services Regions in which the fleet can launch workers."""
 
 
 # --- restJson1 ser/de ---
@@ -77,6 +82,14 @@ def serialize_json(value: ServiceManagedEc2FleetConfiguration) -> dict:
         out["autoScalingConfiguration"] = (
             capo_deadline.types.service_managed_ec2_auto_scaling_configuration.serialize_json(
                 value["auto_scaling_configuration"]
+            )
+        )
+    if "multi_region_configuration" in value:
+        import capo_deadline.types.multi_region_configuration
+
+        out["multiRegionConfiguration"] = (
+            capo_deadline.types.multi_region_configuration.serialize_json(
+                value["multi_region_configuration"]
             )
         )
     return out
@@ -132,6 +145,14 @@ def deserialize_json(data: dict) -> ServiceManagedEc2FleetConfiguration:
         out["auto_scaling_configuration"] = (
             capo_deadline.types.service_managed_ec2_auto_scaling_configuration.deserialize_json(
                 data["autoScalingConfiguration"]
+            )
+        )
+    if data.get("multiRegionConfiguration") is not None:
+        import capo_deadline.types.multi_region_configuration
+
+        out["multi_region_configuration"] = (
+            capo_deadline.types.multi_region_configuration.deserialize_json(
+                data["multiRegionConfiguration"]
             )
         )
     return out

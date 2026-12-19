@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Partner intent data needed for frontend rendering. Structured JSON document from the partner. Sensitive: may carry a buyer-facing secret such as a Stripe PaymentIntent client secret."""
+"""<p>Data from the payment provider, as a JSON document, that your checkout page uses to show the provider's payment experience. It can contain a secret for the buyer's browser, such as a Stripe PaymentIntent client secret, so don't log it.</p>"""
 PartnerIntentData: TypeAlias = object

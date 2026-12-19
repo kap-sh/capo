@@ -16,7 +16,7 @@ class PutConfigurationSetDeliveryOptionsRequest(TypedDict, closed=True):
     configuration_set_name: (
         "capo_sesv2.types.configuration_set_name.ConfigurationSetName"
     )
-    """<p>The name of the configuration set to associate with a dedicated IP pool.</p>"""
+    """<p>The name of the configuration set to change the delivery options for.</p>"""
     tls_policy: NotRequired["capo_sesv2.types.tls_policy.TlsPolicy"]
     """<p>Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is <code>REQUIRE</code>, messages are only delivered if a TLS connection can be established. If the value is <code>OPTIONAL</code>, messages can be delivered in plain text if a TLS connection can't be established.</p>"""
     sending_pool_name: NotRequired["capo_sesv2.types.sending_pool_name.SendingPoolName"]

@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_connectcases.types.case_rule_id
     import capo_connectcases.types.case_rule_name
     import capo_connectcases.types.domain_id
+    import capo_connectcases.types.identifier_type
 
 
 class UpdateCaseRuleRequest(TypedDict, closed=True):
@@ -25,6 +26,10 @@ class UpdateCaseRuleRequest(TypedDict, closed=True):
     """<p>Description of a case rule.</p>"""
     rule: NotRequired["capo_connectcases.types.case_rule_details.CaseRuleDetails"]
     """<p>Represents what rule type should take place, under what conditions.</p>"""
+    identifier_type: NotRequired[
+        "capo_connectcases.types.identifier_type.IdentifierType"
+    ]
+    """<p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -63,4 +68,6 @@ def deserialize_json(data: dict) -> UpdateCaseRuleRequest:
         out["rule"] = capo_connectcases.types.case_rule_details.deserialize_json(
             data["rule"]
         )
+    if data.get("identifierType") is not None:
+        out["identifier_type"] = data["identifierType"]
     return out

@@ -13,13 +13,13 @@ if TYPE_CHECKING:
 
 class GitLabConfiguration(TypedDict, closed=True):
     instance_url: "capo_continuum.types.git_lab_instance_url.GitLabInstanceUrl"
-    """HTTPS base URL of the GitLab instance (gitlab.com or self-managed)."""
+    """<p>HTTPS base URL of the GitLab instance (gitlab.com or self-managed).</p>"""
     target_type: "capo_continuum.types.git_lab_target_type.GitLabTargetType"
-    """Whether the integration targets a group or a single project."""
+    """<p>Whether the integration targets a group or a single project.</p>"""
     target_path: "capo_continuum.types.git_lab_target_path.GitLabTargetPath"
-    """Group or project path the integration targets."""
+    """<p>Group or project path the integration targets.</p>"""
     access_token: "capo_continuum.types.git_lab_access_token.GitLabAccessToken"
-    """GitLab access token. Write-only; not stored or returned after creation."""
+    """<p>GitLab access token. Write-only; not stored or returned after creation.</p>"""
 
 
 # --- restJson1 ser/de ---

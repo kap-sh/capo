@@ -5,6 +5,7 @@ from typing import Literal, TypeAlias, cast
 ProtectedJobWorkerComputeType: TypeAlias = Literal[
     "CR.1X",
     "CR.4X",
+    "CR.8X",
 ]
 
 

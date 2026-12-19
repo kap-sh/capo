@@ -20,33 +20,33 @@ if TYPE_CHECKING:
 
 class IssueSummary(TypedDict, closed=True):
     issue_id: "capo_continuum.types.issue_id.IssueId"
-    """The unique identifier of the issue."""
+    """<p>The identifier of the issue.</p>"""
     issue_arn: "capo_continuum.types.issue_arn.IssueArn"
-    """The ARN of the issue."""
+    """<p>The Amazon Resource Name (ARN) of the issue.</p>"""
     name: "capo_continuum.types.issue_name.IssueName"
-    """The name of the issue."""
+    """<p>The name of the resource.</p>"""
     severity: NotRequired["capo_continuum.types.issue_severity.IssueSeverity"]
-    """Scanner-derived severity assigned to the issue."""
+    """<p>The severity.</p>"""
     confidence: NotRequired["capo_continuum.types.issue_confidence.IssueConfidence"]
-    """The likelihood that this issue is a true positive, expressed as a percentage (0-100)."""
+    """<p>The confidence.</p>"""
     status: "capo_continuum.types.issue_status.IssueStatus"
-    """The current lifecycle status of the issue."""
+    """<p>The current status of the resource.</p>"""
     phase: NotRequired["capo_continuum.types.issue_phase.IssuePhase"]
-    """The part of the workflow the issue is in. Present when status is IN_PROGRESS, and when status is FAILED and the failing phase is known."""
+    """<p>The phase.</p>"""
     status_reason: NotRequired[
         "capo_continuum.types.issue_status_reason.IssueStatusReason"
     ]
-    """Why the issue failed. Present only when status is FAILED."""
+    """<p>The status Reason.</p>"""
     status_message: NotRequired[
         "capo_continuum.types.issue_status_message.IssueStatusMessage"
     ]
-    """Customer-facing explanation of statusReason. Present only when status is FAILED."""
+    """<p>The status Message.</p>"""
     status_updated_at: "datetime.datetime"
-    """The timestamp when the status or phase last changed."""
+    """<p>The status Updated At.</p>"""
     created_at: "datetime.datetime"
-    """The timestamp when the issue was created."""
+    """<p>The timestamp when the resource was created.</p>"""
     updated_at: NotRequired["datetime.datetime"]
-    """The timestamp when any field of the issue last changed. Advances on every mutation (including score-only updates that do not transition status), so it is greater than or equal to statusUpdatedAt."""
+    """<p>The timestamp when the resource was last updated.</p>"""
 
 
 # --- restJson1 ser/de ---

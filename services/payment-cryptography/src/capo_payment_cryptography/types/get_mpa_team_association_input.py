@@ -16,14 +16,30 @@ class GetMpaTeamAssociationInput(TypedDict, closed=True):
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: GetMpaTeamAssociationInput) -> dict:
     out: dict = {}
-    out["Action"] = value["action"]
+    import capo_payment_cryptography.types.mpa_operation
+
+    out["Action"] = (
+        capo_payment_cryptography.types.mpa_operation.serialize_aws_json_1_0(
+            value["action"]
+        )
+    )
     return out
 
 
 def deserialize_aws_json_1_0(data: dict) -> GetMpaTeamAssociationInput:
     out: GetMpaTeamAssociationInput = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
-        out["action"] = data["Action"]
+        import capo_payment_cryptography.types.mpa_operation
+
+        out["action"] = (
+            capo_payment_cryptography.types.mpa_operation.deserialize_aws_json_1_0(
+                data["Action"]
+            )
+        )
     else:
-        out["action"] = ""
+        import typing
+
+        out["action"] = typing.cast(
+            "capo_payment_cryptography.types.mpa_operation.MpaOperation", ""
+        )
     return out

@@ -13,6 +13,7 @@ import capo_vpc_lattice._auth._signers
 import capo_vpc_lattice._auth._sigv4
 import capo_vpc_lattice._protocol.eventstream
 import capo_vpc_lattice.errors.access_denied_exception
+import capo_vpc_lattice.errors.conflict_exception
 import capo_vpc_lattice.errors.internal_server_exception
 import capo_vpc_lattice.errors.resource_not_found_exception
 import capo_vpc_lattice.errors.service_quota_exceeded_exception
@@ -40,6 +41,10 @@ def handle_error(response: zapros.Response) -> Never:
     match code:
         case "AccessDeniedException":
             raise capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException.from_json(
+                data, message, response=response
+            )
+        case "ConflictException":
+            raise capo_vpc_lattice.errors.conflict_exception.ConflictException.from_json(
                 data, message, response=response
             )
         case "InternalServerException":

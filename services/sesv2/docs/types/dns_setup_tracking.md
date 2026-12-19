@@ -1,0 +1,8 @@
+---
+title: DnsSetupTracking
+---
+
+::: capo_sesv2.types.dns_setup_tracking.DnsSetupTracking
+    options:
+      show_source: true
+      merge_init_into_class: false

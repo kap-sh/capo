@@ -23,8 +23,20 @@ class GetParametersForImportInput(TypedDict, closed=True):
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: GetParametersForImportInput) -> dict:
     out: dict = {}
-    out["KeyMaterialType"] = value["key_material_type"]
-    out["WrappingKeyAlgorithm"] = value["wrapping_key_algorithm"]
+    import capo_payment_cryptography.types.key_material_type
+
+    out["KeyMaterialType"] = (
+        capo_payment_cryptography.types.key_material_type.serialize_aws_json_1_0(
+            value["key_material_type"]
+        )
+    )
+    import capo_payment_cryptography.types.key_algorithm
+
+    out["WrappingKeyAlgorithm"] = (
+        capo_payment_cryptography.types.key_algorithm.serialize_aws_json_1_0(
+            value["wrapping_key_algorithm"]
+        )
+    )
     if "reuse_last_generated_token" in value:
         out["ReuseLastGeneratedToken"] = value["reuse_last_generated_token"]
     return out
@@ -33,13 +45,33 @@ def serialize_aws_json_1_0(value: GetParametersForImportInput) -> dict:
 def deserialize_aws_json_1_0(data: dict) -> GetParametersForImportInput:
     out: GetParametersForImportInput = {}  # type: ignore[typeddict-item]
     if data.get("KeyMaterialType") is not None:
-        out["key_material_type"] = data["KeyMaterialType"]
+        import capo_payment_cryptography.types.key_material_type
+
+        out["key_material_type"] = (
+            capo_payment_cryptography.types.key_material_type.deserialize_aws_json_1_0(
+                data["KeyMaterialType"]
+            )
+        )
     else:
-        out["key_material_type"] = ""
+        import typing
+
+        out["key_material_type"] = typing.cast(
+            "capo_payment_cryptography.types.key_material_type.KeyMaterialType", ""
+        )
     if data.get("WrappingKeyAlgorithm") is not None:
-        out["wrapping_key_algorithm"] = data["WrappingKeyAlgorithm"]
+        import capo_payment_cryptography.types.key_algorithm
+
+        out["wrapping_key_algorithm"] = (
+            capo_payment_cryptography.types.key_algorithm.deserialize_aws_json_1_0(
+                data["WrappingKeyAlgorithm"]
+            )
+        )
     else:
-        out["wrapping_key_algorithm"] = ""
+        import typing
+
+        out["wrapping_key_algorithm"] = typing.cast(
+            "capo_payment_cryptography.types.key_algorithm.KeyAlgorithm", ""
+        )
     if data.get("ReuseLastGeneratedToken") is not None:
         out["reuse_last_generated_token"] = data["ReuseLastGeneratedToken"]
     return out

@@ -11,11 +11,11 @@ if TYPE_CHECKING:
 
 class DisassociateCollectorInput(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """The unique identifier of the Environment whose associations are updated."""
+    """<p>The identifier of the environment.</p>"""
     collector_arn: (
         "capo_continuum.types.association_collector_arn.AssociationCollectorArn"
     )
-    """The ARN of the Collector to disassociate from this Environment."""
+    """<p>The Amazon Resource Name (ARN) of the collector.</p>"""
 
 
 # --- restJson1 ser/de ---

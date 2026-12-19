@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""The status of a capture."""
+"""<p>The status of a capture.</p>"""
 CaptureStatus: TypeAlias = Literal[
     "CAPTURE_PENDING",
     "CAPTURED",

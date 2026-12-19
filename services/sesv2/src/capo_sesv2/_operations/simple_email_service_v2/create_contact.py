@@ -19,6 +19,7 @@ import capo_sesv2.errors.not_found_exception
 import capo_sesv2.errors.too_many_requests_exception
 import capo_sesv2.types.create_contact_request
 import capo_sesv2.types.create_contact_response
+import capo_sesv2.types.default_contact_subscription_status
 import capo_sesv2.types.topic_preference_list
 from capo_sesv2._protocol.errors import parse_error_metadata_json
 from capo_sesv2._rule_engine._endpoint_rule_set import EndpointParams, resolve

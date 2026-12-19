@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 
 class CreateImportedImageResult(TypedDict, closed=True):
     image: NotRequired["capo_appstream.types.image.Image"]
+    """<p>Information about the image.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

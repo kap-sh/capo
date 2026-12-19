@@ -1284,6 +1284,12 @@ class AsyncCloudFrontClient:
             capo_cloudfront.errors.trusted_key_group_does_not_exist.TrustedKeyGroupDoesNotExist: <p>The specified key group does not exist.</p>
             capo_cloudfront.errors.trusted_signer_does_not_exist.TrustedSignerDoesNotExist: <p>One or more of your trusted signers don't exist.</p>
             capo_cloudfront.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To create a distribution with cache tag invalidation support
+            The following command creates a CloudFront distribution with CacheTagConfig, which enables cache tag extraction from origin responses for tag-based invalidation.
+
+            >>> await client.create_distribution(distribution_config={'CallerReference': 'my-distribution-2025', 'Comment': 'Distribution with tag invalidation enabled', 'CacheTagConfig': {'HeaderName': 'x-amz-meta-cache-tag'}, 'Origins': {'Quantity': 1, 'Items': [{'Id': 'myOrigin', 'DomainName': 'example.com', 'CustomOriginConfig': {'HTTPPort': 80, 'HTTPSPort': 443, 'OriginProtocolPolicy': 'https-only', 'OriginSslProtocols': {'Quantity': 1, 'Items': ['TLSv1.2']}}}]}, 'DefaultCacheBehavior': {'TargetOriginId': 'myOrigin', 'ViewerProtocolPolicy': 'redirect-to-https', 'CachePolicyId': '658327ea-f89d-4fab-a63d-7e88639e58f6'}, 'Enabled': True})
         """
 
         async def _handler(
@@ -1769,6 +1775,16 @@ class AsyncCloudFrontClient:
             capo_cloudfront.errors.no_such_distribution.NoSuchDistribution: <p>The specified distribution does not exist.</p>
             capo_cloudfront.errors.too_many_invalidations_in_progress.TooManyInvalidationsInProgress: <p>You have exceeded the maximum number of allowable InProgress invalidation batch requests, or invalidation objects.</p>
             capo_cloudfront.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To create a mixed path and tag invalidation
+            The following command creates an invalidation that includes both path items and tag items in the same batch. Path items start with / and tag items start with #.
+
+            >>> await client.create_invalidation(distribution_id='E1A2SI6ABUP8J5', invalidation_batch={'Paths': {'Quantity': 4, 'Items': ['/index.html', '#user1', '/images/*', '#product-category:electronics']}, 'CallerReference': 'my-mixed-invalidation-2025'})
+            To create a tag invalidation
+            The following command creates an invalidation using cache tags. Tag items are prefixed with # to distinguish them from path items.
+
+            >>> await client.create_invalidation(distribution_id='E1A2SI6ABUP8J5', invalidation_batch={'Paths': {'Quantity': 3, 'Items': ['#user1', '#product-category:electronics', '#image-version:v2']}, 'CallerReference': 'my-tag-invalidation-2025'})
         """
 
         async def _handler(
@@ -2425,7 +2441,7 @@ class AsyncCloudFrontClient:
         Args:
             name: <p>A name for the trust store.</p>
             ca_certificates_bundle_source: <p>The CA certificates bundle source for the trust store.</p>
-            use_client_certificate_ocsp_endpoint: <p>A Boolean that determines whether to use the CA certificate's OCSP endpoint to check certificate revocation status.</p>
+            use_client_certificate_ocsp_endpoint: <p>A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>

@@ -29,7 +29,13 @@ class GetCertificateSigningRequestInput(TypedDict, closed=True):
 def serialize_aws_json_1_0(value: GetCertificateSigningRequestInput) -> dict:
     out: dict = {}
     out["KeyIdentifier"] = value["key_identifier"]
-    out["SigningAlgorithm"] = value["signing_algorithm"]
+    import capo_payment_cryptography.types.signing_algorithm_type
+
+    out["SigningAlgorithm"] = (
+        capo_payment_cryptography.types.signing_algorithm_type.serialize_aws_json_1_0(
+            value["signing_algorithm"]
+        )
+    )
     import capo_payment_cryptography.types.certificate_subject_type
 
     out["CertificateSubject"] = (
@@ -47,9 +53,20 @@ def deserialize_aws_json_1_0(data: dict) -> GetCertificateSigningRequestInput:
     else:
         out["key_identifier"] = ""
     if data.get("SigningAlgorithm") is not None:
-        out["signing_algorithm"] = data["SigningAlgorithm"]
+        import capo_payment_cryptography.types.signing_algorithm_type
+
+        out["signing_algorithm"] = (
+            capo_payment_cryptography.types.signing_algorithm_type.deserialize_aws_json_1_0(
+                data["SigningAlgorithm"]
+            )
+        )
     else:
-        out["signing_algorithm"] = ""
+        import typing
+
+        out["signing_algorithm"] = typing.cast(
+            "capo_payment_cryptography.types.signing_algorithm_type.SigningAlgorithmType",
+            "",
+        )
     if data.get("CertificateSubject") is not None:
         import capo_payment_cryptography.types.certificate_subject_type
 

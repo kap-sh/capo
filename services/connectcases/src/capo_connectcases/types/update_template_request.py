@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_connectcases.types.domain_id
+    import capo_connectcases.types.identifier_type
     import capo_connectcases.types.layout_configuration
     import capo_connectcases.types.required_field_list
     import capo_connectcases.types.tag_propagation_configuration_list
@@ -45,6 +46,10 @@ class UpdateTemplateRequest(TypedDict, closed=True):
         "capo_connectcases.types.tag_propagation_configuration_list.TagPropagationConfigurationList"
     ]
     """<p>Defines tag propagation configuration for resources created within a domain. Tags specified here will be automatically applied to resources being created for the specified resource type.</p>"""
+    identifier_type: NotRequired[
+        "capo_connectcases.types.identifier_type.IdentifierType"
+    ]
+    """<p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -135,4 +140,6 @@ def deserialize_json(data: dict) -> UpdateTemplateRequest:
                 data["tagPropagationConfigurations"]
             )
         )
+    if data.get("identifierType") is not None:
+        out["identifier_type"] = data["identifierType"]
     return out

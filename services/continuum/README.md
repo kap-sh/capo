@@ -18,9 +18,9 @@ from capo_continuum import AsyncContinuumClient
 
 async def main():
     async with AsyncContinuumClient() as continuum:
-        # Example: call the create_package_decision operation
-        response = await continuum.create_package_decision()
-        print(response["decision_id"])
+        # Example: call the batch_delete_pentests operation
+        response = await continuum.batch_delete_pentests()
+        print(response["deleted"])
 ```
 
 ## Pagination
@@ -64,7 +64,7 @@ from capo_continuum.error import AccessDeniedException
 async def main():
     async with AsyncContinuumClient() as continuum:
         try:
-            await continuum.create_package_decision()
+            await continuum.batch_delete_pentests()
         except AccessDeniedException as e:
             print(f"Error: {e}")
             print(e.data)  # additional error data
@@ -85,11 +85,11 @@ from capo_continuum import AsyncContinuumClient
 async def main():
     async with AsyncContinuumClient() as continuum:
         # Default: 3 attempts for every operation
-        response = await continuum.create_package_decision()
+        response = await continuum.batch_delete_pentests()
 
         # Override per operation
-        response = await continuum.create_package_decision(config_overrides={"retry_max_attempts": 5})
+        response = await continuum.batch_delete_pentests(config_overrides={"retry_max_attempts": 5})
 
         # Disable retries for this call
-        response = await continuum.create_package_decision(config_overrides={"retry_max_attempts": 1})
+        response = await continuum.batch_delete_pentests(config_overrides={"retry_max_attempts": 1})
 ```

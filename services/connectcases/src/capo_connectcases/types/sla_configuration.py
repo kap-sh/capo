@@ -26,7 +26,7 @@ class SlaConfiguration(TypedDict, closed=True):
     target_field_values: NotRequired[
         "capo_connectcases.types.sla_field_value_union_list.SlaFieldValueUnionList"
     ]
-    """<p>Represents a list of target field values for the fieldId specified in SlaConfiguration.</p>"""
+    """<p>The target field values of the SLA, in the order they were provided. The SLA is met when the field reaches any one of these values.</p>"""
     target_time: "capo_connectcases.types.sla_target_time.SlaTargetTime"
     """<p>Target time by which an SLA should be completed.</p>"""
     completion_time: NotRequired[

@@ -44,6 +44,7 @@ ResourceRecordSetRegion: TypeAlias = Literal[
     "ap-east-2",
     "ap-southeast-6",
     "eusc-de-east-1",
+    "sa-west-1",
 ]
 
 

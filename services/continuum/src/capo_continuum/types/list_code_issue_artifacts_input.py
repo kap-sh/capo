@@ -14,13 +14,13 @@ if TYPE_CHECKING:
 
 class ListCodeIssueArtifactsInput(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """The environment that owns the issue."""
+    """<p>The identifier of the environment.</p>"""
     issue_id: "capo_continuum.types.issue_id.IssueId"
-    """The issue whose artifacts to list."""
+    """<p>The identifier of the issue.</p>"""
     artifact_type: NotRequired[
         "capo_continuum.types.issue_artifact_type.IssueArtifactType"
     ]
-    """Optional filter for a semantic artifact category. Omit to list all artifacts attached to the issue."""
+    """<p>The artifact Type.</p>"""
     max_results: NotRequired["capo_continuum.types.max_results.MaxResults"]
     """The maximum number of results to return in a single call."""
     next_token: NotRequired["capo_continuum.types.next_token.NextToken"]

@@ -16,6 +16,7 @@ import capo_sesv2.errors.already_exists_exception
 import capo_sesv2.errors.bad_request_exception
 import capo_sesv2.errors.limit_exceeded_exception
 import capo_sesv2.errors.too_many_requests_exception
+import capo_sesv2.types.contact_attributes_schema
 import capo_sesv2.types.create_contact_list_request
 import capo_sesv2.types.create_contact_list_response
 import capo_sesv2.types.tag_list

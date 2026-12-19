@@ -29,7 +29,7 @@ class DBClusterGroup(TypedDict, closed=True):
     db_cluster_group_arn: NotRequired["capo_rds.types.string.String"]
     """<p>The Amazon Resource Name (ARN) for the DB cluster group.</p>"""
     status: NotRequired["capo_rds.types.db_cluster_group_status.DBClusterGroupStatus"]
-    """<p>The status of the DB cluster group.</p> <p>Valid Values:</p> <ul> <li> <p> <code>creating</code> - Amazon RDS is creating the DB cluster group.</p> </li> <li> <p> <code>available</code> - The DB cluster group is ready to use.</p> </li> <li> <p> <code>modifying</code> - Amazon RDS is applying a change to the DB cluster group.</p> </li> <li> <p> <code>deleting</code> - Amazon RDS is deleting the DB cluster group.</p> </li> <li> <p> <code>incompatible-restore</code> - Amazon RDS couldn't restore the DB cluster group.</p> </li> </ul>"""
+    """<p>The status of the DB cluster group.</p> <p>Valid Values:</p> <ul> <li> <p> <code>creating</code> - Amazon RDS is creating the DB cluster group.</p> </li> <li> <p> <code>available</code> - The DB cluster group is ready to use.</p> </li> <li> <p> <code>modifying</code> - Amazon RDS is applying a change to the DB cluster group.</p> </li> <li> <p> <code>upgrading</code> - Amazon RDS is upgrading the DB cluster group.</p> </li> <li> <p> <code>deleting</code> - Amazon RDS is deleting the DB cluster group.</p> </li> <li> <p> <code>incompatible-restore</code> - Amazon RDS couldn't restore the DB cluster group.</p> </li> </ul>"""
     engine: NotRequired["capo_rds.types.string.String"]
     """<p>The database engine used by the DB cluster group.</p>"""
     min_engine_version: NotRequired["capo_rds.types.string.String"]

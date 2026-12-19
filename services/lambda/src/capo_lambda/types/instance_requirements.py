@@ -15,11 +15,11 @@ class InstanceRequirements(TypedDict, closed=True):
     allowed_instance_types: NotRequired[
         "capo_lambda.types.instance_type_set.InstanceTypeSet"
     ]
-    """<p>A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.</p>"""
+    """<p>A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example <code>g6.*</code>. If not specified, all compatible instance types are allowed.</p>"""
     excluded_instance_types: NotRequired[
         "capo_lambda.types.instance_type_set.InstanceTypeSet"
     ]
-    """<p>A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.</p>"""
+    """<p>A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example <code>g6.*</code>.</p>"""
 
 
 # --- restJson1 ser/de ---

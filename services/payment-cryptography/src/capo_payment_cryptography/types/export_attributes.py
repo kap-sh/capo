@@ -32,7 +32,13 @@ def serialize_aws_json_1_0(value: ExportAttributes) -> dict:
             )
         )
     if "key_check_value_algorithm" in value:
-        out["KeyCheckValueAlgorithm"] = value["key_check_value_algorithm"]
+        import capo_payment_cryptography.types.key_check_value_algorithm
+
+        out["KeyCheckValueAlgorithm"] = (
+            capo_payment_cryptography.types.key_check_value_algorithm.serialize_aws_json_1_0(
+                value["key_check_value_algorithm"]
+            )
+        )
     return out
 
 
@@ -47,5 +53,11 @@ def deserialize_aws_json_1_0(data: dict) -> ExportAttributes:
             )
         )
     if data.get("KeyCheckValueAlgorithm") is not None:
-        out["key_check_value_algorithm"] = data["KeyCheckValueAlgorithm"]
+        import capo_payment_cryptography.types.key_check_value_algorithm
+
+        out["key_check_value_algorithm"] = (
+            capo_payment_cryptography.types.key_check_value_algorithm.deserialize_aws_json_1_0(
+                data["KeyCheckValueAlgorithm"]
+            )
+        )
     return out

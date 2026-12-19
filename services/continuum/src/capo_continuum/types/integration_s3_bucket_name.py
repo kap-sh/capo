@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Customer-managed S3 bucket name."""
+"""<p>Customer-managed S3 bucket name.</p>"""
 IntegrationS3BucketName: TypeAlias = str

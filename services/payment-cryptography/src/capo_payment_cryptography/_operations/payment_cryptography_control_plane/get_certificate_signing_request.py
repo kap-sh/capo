@@ -20,6 +20,7 @@ import capo_payment_cryptography.errors.validation_exception
 import capo_payment_cryptography.types.certificate_subject_type
 import capo_payment_cryptography.types.get_certificate_signing_request_input
 import capo_payment_cryptography.types.get_certificate_signing_request_output
+import capo_payment_cryptography.types.signing_algorithm_type
 from capo_payment_cryptography._protocol.errors import parse_error_metadata_json
 from capo_payment_cryptography._rule_engine._endpoint_rule_set import (
     EndpointParams,

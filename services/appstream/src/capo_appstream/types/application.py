@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_appstream.types.app_block_arn
     import capo_appstream.types.arn
     import capo_appstream.types.boolean
     import capo_appstream.types.metadata
@@ -36,7 +37,7 @@ class Application(TypedDict, closed=True):
     """<p>The description of the application.</p>"""
     arn: NotRequired["capo_appstream.types.arn.Arn"]
     """<p>The ARN of the application.</p>"""
-    app_block_arn: NotRequired["capo_appstream.types.arn.Arn"]
+    app_block_arn: NotRequired["capo_appstream.types.app_block_arn.AppBlockArn"]
     """<p>The app block ARN of the application.</p>"""
     icon_s3_location: NotRequired["capo_appstream.types.s3_location.S3Location"]
     """<p>The S3 location of the application icon.</p>"""

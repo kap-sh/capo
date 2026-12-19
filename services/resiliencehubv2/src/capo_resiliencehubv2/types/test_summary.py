@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import datetime
@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.arn
     import capo_resiliencehubv2.types.service_owned_arn
     import capo_resiliencehubv2.types.test_id
+    import capo_resiliencehubv2.types.test_template_version_id
 
 
 class TestSummary(TypedDict, closed=True):
@@ -17,6 +18,10 @@ class TestSummary(TypedDict, closed=True):
     """<p>The unique identifier of the test.</p>"""
     test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn"
     """<p>The ARN of the test template the test was created from.</p>"""
+    test_template_version: NotRequired[
+        "capo_resiliencehubv2.types.test_template_version_id.TestTemplateVersionId"
+    ]
+    """<p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>"""
     service_arn: "capo_resiliencehubv2.types.arn.Arn"
     """<p>The ARN of the service the test belongs to.</p>"""
     total_test_runs: "int"
@@ -32,6 +37,8 @@ def serialize_json(value: TestSummary) -> dict:
     out: dict = {}
     out["testId"] = value["test_id"]
     out["testTemplateArn"] = value["test_template_arn"]
+    if "test_template_version" in value:
+        out["testTemplateVersion"] = value["test_template_version"]
     out["serviceArn"] = value["service_arn"]
     out["totalTestRuns"] = value["total_test_runs"]
     out["successfulTestRuns"] = value["successful_test_runs"]
@@ -53,6 +60,8 @@ def deserialize_json(data: dict) -> TestSummary:
         out["test_template_arn"] = data["testTemplateArn"]
     else:
         out["test_template_arn"] = ""
+    if data.get("testTemplateVersion") is not None:
+        out["test_template_version"] = data["testTemplateVersion"]
     if data.get("serviceArn") is not None:
         out["service_arn"] = data["serviceArn"]
     else:

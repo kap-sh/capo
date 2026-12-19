@@ -349,6 +349,7 @@ if TYPE_CHECKING:
     import capo_securityhub.types.security_control_definition
     import capo_securityhub.types.security_controls_providers
     import capo_securityhub.types.security_hub_feature
+    import capo_securityhub.types.security_hub_plan
     import capo_securityhub.types.severity_update
     import capo_securityhub.types.software_filters
     import capo_securityhub.types.software_group_by_rules
@@ -409,6 +410,8 @@ if TYPE_CHECKING:
     import capo_securityhub.types.update_security_control_response
     import capo_securityhub.types.update_security_hub_configuration_request
     import capo_securityhub.types.update_security_hub_configuration_response
+    import capo_securityhub.types.update_security_hub_v2_request
+    import capo_securityhub.types.update_security_hub_v2_response
     import capo_securityhub.types.update_standards_control_request
     import capo_securityhub.types.update_standards_control_response
     import capo_securityhub.types.verification_state
@@ -1965,7 +1968,7 @@ class AsyncSecurityHubClient:
     ) -> (
         "capo_securityhub.types.create_connector_v2_response.CreateConnectorV2Response"
     ):
-        """<p>Grants permission to create a connectorV2 based on input parameters.</p>
+        """<p>Grants permission to create a connectorV2 based on input parameters.</p> <p>To create an Azure connector, the Security Hub Essentials plan must be enabled for your account. Otherwise, this operation returns an <code>AccessDeniedException</code>.</p>
 
         Args:
             name: <p>The unique name of the connectorV2.</p>
@@ -4136,14 +4139,19 @@ class AsyncSecurityHubClient:
         *,
         config_overrides: Optional[AsyncSecurityHubClientConfig] = None,
         tags: Optional["capo_securityhub.types.tag_map.TagMap"] = None,
+        security_hub_plan: Optional[
+            "capo_securityhub.types.security_hub_plan.SecurityHubPlan"
+        ] = None,
     ) -> "capo_securityhub.types.enable_security_hub_v2_response.EnableSecurityHubV2Response":
         """<p>Enables the service in account for the current Amazon Web Services Region or specified Amazon Web Services Region.</p>
 
         Args:
             tags: <p>The tags to add to the hub V2 resource when you enable Security Hub.</p>
+            security_hub_plan: <p>The Security Hub plan to enable for the account in the current Amazon Web Services Region. Valid values are the following:</p> <ul> <li> <p> <code>SECURITYHUB</code> - The standard Security Hub plan.</p> </li> <li> <p> <code>SECURITYHUB_ESSENTIALS</code> - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (<code>NETWORK_SCANNING</code>), that aren't available with the <code>SECURITYHUB</code> plan.</p> </li> </ul> <p>If you omit this parameter, the default is <code>SECURITYHUB_ESSENTIALS</code>.</p> <p>If Security Hub is already enabled with a different plan, the request fails with a <code>ConflictException</code>. To change the plan of an enabled account, use <code>UpdateSecurityHubV2</code>. If an organization policy sets a plan for the account in the current Amazon Web Services Region, the plan that you specify must match it.</p>
 
         Raises:
             capo_securityhub.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform the action specified in the request.</p>
+            capo_securityhub.errors.conflict_exception.ConflictException: <p>The request causes conflict with the current state of the service resource.</p>
             capo_securityhub.errors.internal_server_exception.InternalServerException: <p> The request has failed due to an internal failure of the service. </p>
             capo_securityhub.errors.throttling_exception.ThrottlingException: <p> The limit on the number of requests per second was exceeded. </p>
             capo_securityhub.errors.validation_exception.ValidationException: <p>The request has failed validation because it's missing required fields or has invalid inputs.</p>
@@ -4171,6 +4179,8 @@ class AsyncSecurityHubClient:
         input_: capo_securityhub.types.enable_security_hub_v2_request.EnableSecurityHubV2Request = {}
         if tags is not None:
             input_["tags"] = tags
+        if security_hub_plan is not None:
+            input_["security_hub_plan"] = security_hub_plan
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -4186,7 +4196,7 @@ class AsyncSecurityHubClient:
         *,
         config_overrides: Optional[AsyncSecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.generate_recommended_policy_v2_response.GenerateRecommendedPolicyV2Response":
-        """<p>Begins the recommended policy generation to remediate a Security Hub finding. <code>GenerateRecommendedPolicyV2</code> only supports findings for unused permissions.</p>
+        """<p>Begins the recommended policy generation to remediate a Security Hub finding. <code>GenerateRecommendedPolicyV2</code> only supports findings for unused permissions.</p> <p>If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the finding, this operation returns an <code>AccessDeniedException</code>.</p>
 
         Args:
             metadata_uid: <p>The unique identifier (ID) of Security Hub OCSF findings found under the <code>metadata.uid</code> field of the finding.</p>
@@ -5583,7 +5593,7 @@ class AsyncSecurityHubClient:
         next_token: Optional["capo_securityhub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_securityhub.types.max_results.MaxResults"] = None,
     ) -> "capo_securityhub.types.get_recommended_policy_v2_response.GetRecommendedPolicyV2Response":
-        """<p>Retrieves the recommended policy to remediate a Security Hub finding. <code>GetRecommendedPolicyV2</code> only supports findings for unused permissions.</p>
+        """<p>Retrieves the recommended policy to remediate a Security Hub finding. <code>GetRecommendedPolicyV2</code> only supports findings for unused permissions.</p> <p>If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the finding, this operation returns an <code>AccessDeniedException</code>.</p>
 
         Args:
             metadata_uid: <p>The unique identifier (ID) of Security Hub OCSF findings found under the <code>metadata.uid</code> field of the finding.</p>
@@ -5680,7 +5690,7 @@ class AsyncSecurityHubClient:
     ) -> (
         "capo_securityhub.types.get_remediations_v2_response.GetRemediationsV2Response"
     ):
-        """<p>Retrieves remediation targets for the account, or for all member accounts if the caller is the delegated administrator. Results are sorted by priority, highest first, and are paginated. Use <code>TargetUid</code> or <code>MetadataUid</code> to scope the request to a single target or finding.</p>
+        """<p>Retrieves remediation targets for the account, or for all member accounts if the caller is the delegated administrator. Results are sorted by priority, highest first, and are paginated. Use <code>TargetUid</code> or <code>MetadataUid</code> to scope the request to a single target or finding.</p> <p>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an <code>AccessDeniedException</code>. It also returns an <code>AccessDeniedException</code> if you specify a <code>TargetUid</code> that belongs to an account without the Essentials plan. If you're the delegated administrator, the results don't include member accounts that don't have the Essentials plan enabled.</p>
 
         Args:
             target_uid: <p>The unique identifier (ID) of an existing remediation target to return. Returns the single matching target. You can't use <code>TargetUid</code> together with <code>MetadataUid</code> or <code>Filters</code>.</p>
@@ -5797,7 +5807,7 @@ class AsyncSecurityHubClient:
             "capo_securityhub.types.max_statistic_results.MaxStatisticResults"
         ] = None,
     ) -> "capo_securityhub.types.get_resources_statistics_v2_response.GetResourcesStatisticsV2Response":
-        """<p>Retrieves statistical information about Amazon Web Services resources and their associated security findings.</p> <p>You can use the <code>Scopes</code> parameter to define the data boundary for the query. Currently, <code>Scopes</code> supports <code>AwsOrganizations</code>, which lets you aggregate resources from your entire organization or from specific organizational units. Only the delegated administrator account can use <code>Scopes</code>.</p> <p>If you set <code>GroupByField</code> to <code>ResourceSubCategory</code>, <code>ResourceInfo.AIDetails.HostResourceType</code>, or <code>ResourceInfo.AIDetails.CanonicalId</code>, you must include a <code>ResourceCategory</code> string filter with comparison set to <code>EQUALS</code> and value <code>AI/ML</code> in the corresponding <code>ResourceGroupByRule</code>.</p>
+        """<p>Retrieves statistical information about Amazon Web Services resources and their associated security findings.</p> <p>You can use the <code>Scopes</code> parameter to define the data boundary for the query. Currently, <code>Scopes</code> supports <code>AwsOrganizations</code>, which lets you aggregate resources from your entire organization or from specific organizational units. Only the delegated administrator account can use <code>Scopes</code>.</p> <p>If you set <code>GroupByField</code> to <code>ResourceSubCategory</code>, <code>ResourceInfo.AIDetails.HostResourceType</code>, or <code>ResourceInfo.AIDetails.CanonicalId</code>, you must include a <code>ResourceCategory</code> string filter with comparison set to <code>EQUALS</code> and value <code>AI/ML</code> in the corresponding <code>ResourceGroupByRule</code>.</p> <p>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an <code>AccessDeniedException</code>.</p>
 
         Args:
             group_by_rules: <p>How resource statistics should be aggregated and organized in the response.</p>
@@ -5865,7 +5875,7 @@ class AsyncSecurityHubClient:
         next_token: Optional["capo_securityhub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_securityhub.types.max_results.MaxResults"] = None,
     ) -> "capo_securityhub.types.get_resources_trends_v2_response.GetResourcesTrendsV2Response":
-        """<p>Returns resource trend data based on the specified criteria. This operation helps you analyze patterns and changes in resource compliance over time.</p>
+        """<p>Returns resource trend data based on the specified criteria. This operation helps you analyze patterns and changes in resource compliance over time.</p> <p>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an <code>AccessDeniedException</code>.</p>
 
         Args:
             filters: <p>The filters to apply to the resources trend data.</p>
@@ -5966,7 +5976,7 @@ class AsyncSecurityHubClient:
         next_token: Optional["capo_securityhub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_securityhub.types.max_results.MaxResults"] = None,
     ) -> "capo_securityhub.types.get_resources_v2_response.GetResourcesV2Response":
-        """<p>Returns a list of resources.</p> <p>You can use the <code>Scopes</code> parameter to define the data boundary for the query. Currently, <code>Scopes</code> supports <code>AwsOrganizations</code>, which lets you retrieve resources from your entire organization or from specific organizational units. Only the delegated administrator account can use <code>Scopes</code>.</p> <p>You can use the <code>Filters</code> parameter to refine results based on resource attributes. You can use <code>Scopes</code> and <code>Filters</code> independently or together. When both are provided, <code>Scopes</code> narrows the data set first, and then <code>Filters</code> refines results within that scoped data set.</p> <p>For AI/ML resources, the response includes the <code>ResourceSubCategory</code> field. For self-hosted AI resources and their host resources, the response also includes <code>ResourceInfo</code> with AI-specific details. Self-hosted AI resources use a <code>ResourceType</code> with the <code>SelfHosted::AI::</code> prefix, such as <code>SelfHosted::AI::Model</code>, <code>SelfHosted::AI::Agent</code>, <code>SelfHosted::AI::InferenceEndpoint</code>, and <code>SelfHosted::AI::ExternalEndpoint</code>.</p> <p>If you filter by <code>ResourceSubCategory</code>, you must also include a <code>ResourceCategory</code> string filter with comparison set to <code>EQUALS</code> and value <code>AI/ML</code> in the same request.</p>
+        """<p>Returns a list of resources.</p> <p>You can use the <code>Scopes</code> parameter to define the data boundary for the query. Currently, <code>Scopes</code> supports <code>AwsOrganizations</code>, which lets you retrieve resources from your entire organization or from specific organizational units. Only the delegated administrator account can use <code>Scopes</code>.</p> <p>You can use the <code>Filters</code> parameter to refine results based on resource attributes. You can use <code>Scopes</code> and <code>Filters</code> independently or together. When both are provided, <code>Scopes</code> narrows the data set first, and then <code>Filters</code> refines results within that scoped data set.</p> <p>For AI/ML resources, the response includes the <code>ResourceSubCategory</code> field. For self-hosted AI resources and their host resources, the response also includes <code>ResourceInfo</code> with AI-specific details. Self-hosted AI resources use a <code>ResourceType</code> with the <code>SelfHosted::AI::</code> prefix, such as <code>SelfHosted::AI::Model</code>, <code>SelfHosted::AI::Agent</code>, <code>SelfHosted::AI::InferenceEndpoint</code>, and <code>SelfHosted::AI::ExternalEndpoint</code>.</p> <p>If you filter by <code>ResourceSubCategory</code>, you must also include a <code>ResourceCategory</code> string filter with comparison set to <code>EQUALS</code> and value <code>AI/ML</code> in the same request.</p> <p>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an <code>AccessDeniedException</code>.</p>
 
         Args:
             filters: <p>Filters resources based on a set of criteria.</p>
@@ -6142,7 +6152,7 @@ class AsyncSecurityHubClient:
         next_token: Optional["capo_securityhub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_securityhub.types.max_results.MaxResults"] = None,
     ) -> "capo_securityhub.types.get_software_resources_v2_response.GetSoftwareResourcesV2Response":
-        """<p>Returns a list of resources that contain a specific software package. You identify the package with <code>PackageName</code> and <code>PackageType</code>. To narrow the results to one version of the package, include <code>PackageVersion</code>.</p> <p>You can use the <code>Scopes</code> parameter to define the data boundary for the query. Currently, <code>Scopes</code> supports <code>AwsOrganizations</code>. With <code>AwsOrganizations</code>, you can retrieve resources from your entire organization or from specific organizational units. Only the delegated administrator account can use <code>Scopes</code>.</p> <p>You can use the <code>Filters</code> parameter to further refine results based on resource attributes, such as <code>ResourceType</code> or <code>Region</code>.</p> <p>This operation returns paginated results. To retrieve additional results, use the <code>NextToken</code> value from the previous response.</p>
+        """<p>Returns a list of resources that contain a specific software package. You identify the package with <code>PackageName</code> and <code>PackageType</code>. To narrow the results to one version of the package, include <code>PackageVersion</code>.</p> <p>You can use the <code>Scopes</code> parameter to define the data boundary for the query. Currently, <code>Scopes</code> supports <code>AwsOrganizations</code>. With <code>AwsOrganizations</code>, you can retrieve resources from your entire organization or from specific organizational units. Only the delegated administrator account can use <code>Scopes</code>.</p> <p>You can use the <code>Filters</code> parameter to further refine results based on resource attributes, such as <code>ResourceType</code> or <code>Region</code>.</p> <p>This operation returns paginated results. To retrieve additional results, use the <code>NextToken</code> value from the previous response.</p> <p>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an <code>AccessDeniedException</code>.</p>
 
         Args:
             package_name: <p>The name of the software package, for example <code>openssl</code>. This value must match the <code>PackageName</code> returned by <code>GetSoftwareV2</code>.</p>
@@ -6271,7 +6281,7 @@ class AsyncSecurityHubClient:
             "capo_securityhub.types.max_statistic_results.MaxStatisticResults"
         ] = None,
     ) -> "capo_securityhub.types.get_software_statistics_v2_response.GetSoftwareStatisticsV2Response":
-        """<p>Retrieves aggregated counts of software packages installed on your resources, grouped by a field that you specify. For example, you can return the most common package types or the accounts with the most installed packages.</p> <p>Each count is the number of package-to-resource pairs that match the grouping value. A package installed on three resources contributes three to the count.</p> <p>You can use the <code>Scopes</code> parameter to define the data boundary for the query. Currently, <code>Scopes</code> supports <code>AwsOrganizations</code>. With <code>AwsOrganizations</code>, you can aggregate software from your entire organization or from specific organizational units. Only the delegated administrator account can use <code>Scopes</code>.</p> <p>This operation doesn't paginate. Use <code>MaxStatisticResults</code> to control how many grouping values are returned.</p>
+        """<p>Retrieves aggregated counts of software packages installed on your resources, grouped by a field that you specify. For example, you can return the most common package types or the accounts with the most installed packages.</p> <p>Each count is the number of package-to-resource pairs that match the grouping value. A package installed on three resources contributes three to the count.</p> <p>You can use the <code>Scopes</code> parameter to define the data boundary for the query. Currently, <code>Scopes</code> supports <code>AwsOrganizations</code>. With <code>AwsOrganizations</code>, you can aggregate software from your entire organization or from specific organizational units. Only the delegated administrator account can use <code>Scopes</code>.</p> <p>This operation doesn't paginate. Use <code>MaxStatisticResults</code> to control how many grouping values are returned.</p> <p>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an <code>AccessDeniedException</code>.</p>
 
         Args:
             group_by_rules: <p>How software statistics should be aggregated and organized in the response.</p>
@@ -6343,7 +6353,7 @@ class AsyncSecurityHubClient:
         next_token: Optional["capo_securityhub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_securityhub.types.max_results.MaxResults"] = None,
     ) -> "capo_securityhub.types.get_software_v2_response.GetSoftwareV2Response":
-        """<p>Returns a list of software packages installed on your resources. Each result identifies a package by name, version, and type, and includes the number of resources that contain that package.</p> <p>You can use the <code>Scopes</code> parameter to define the data boundary for the query. Currently, <code>Scopes</code> supports <code>AwsOrganizations</code>. With <code>AwsOrganizations</code>, you can retrieve software from your entire organization or from specific organizational units. Only the delegated administrator account can use <code>Scopes</code>.</p> <p>You can use the <code>Filters</code> parameter to refine results based on package and resource attributes. You can use <code>Scopes</code> and <code>Filters</code> independently or together. When both are provided, <code>Scopes</code> narrows the data set first, and then <code>Filters</code> refines results within that scoped data set.</p> <p>To list the resources that contain a specific package, use <code>GetSoftwareResourcesV2</code>. To get counts of software grouped by a field, use <code>GetSoftwareStatisticsV2</code>.</p> <p>This operation returns paginated results. To retrieve additional results, use the <code>NextToken</code> value from the previous response.</p>
+        """<p>Returns a list of software packages installed on your resources. Each result identifies a package by name, version, and type, and includes the number of resources that contain that package.</p> <p>You can use the <code>Scopes</code> parameter to define the data boundary for the query. Currently, <code>Scopes</code> supports <code>AwsOrganizations</code>. With <code>AwsOrganizations</code>, you can retrieve software from your entire organization or from specific organizational units. Only the delegated administrator account can use <code>Scopes</code>.</p> <p>You can use the <code>Filters</code> parameter to refine results based on package and resource attributes. You can use <code>Scopes</code> and <code>Filters</code> independently or together. When both are provided, <code>Scopes</code> narrows the data set first, and then <code>Filters</code> refines results within that scoped data set.</p> <p>To list the resources that contain a specific package, use <code>GetSoftwareResourcesV2</code>. To get counts of software grouped by a field, use <code>GetSoftwareStatisticsV2</code>.</p> <p>This operation returns paginated results. To retrieve additional results, use the <code>NextToken</code> value from the previous response.</p> <p>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an <code>AccessDeniedException</code>.</p>
 
         Args:
             filters: <p>Filters software packages based on a set of criteria. You can nest composite filters up to three levels deep.</p>
@@ -7207,7 +7217,7 @@ class AsyncSecurityHubClient:
         max_results: Optional["capo_securityhub.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityhub.types.next_token.NextToken"] = None,
     ) -> "capo_securityhub.types.list_exposures_by_remediation_v2_response.ListExposuresByRemediationV2Response":
-        """<p>Retrieves the exposure findings tied to a specific remediation target. Results are sorted by previous severity, highest first, and are paginated.</p>
+        """<p>Retrieves the exposure findings tied to a specific remediation target. Results are sorted by previous severity, highest first, and are paginated.</p> <p>If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the remediation target, this operation returns an <code>AccessDeniedException</code>.</p>
 
         Args:
             target_uid: <p>The unique identifier (ID) of an existing remediation target to list exposure findings for.</p>
@@ -8732,7 +8742,7 @@ class AsyncSecurityHubClient:
     ) -> (
         "capo_securityhub.types.update_connector_v2_response.UpdateConnectorV2Response"
     ):
-        """<p>Grants permission to update a connectorV2 based on its id and input parameters.</p>
+        """<p>Grants permission to update a connectorV2 based on its id and input parameters.</p> <p>To update an Azure connector, the Security Hub Essentials plan must be enabled for your account. Otherwise, this operation returns an <code>AccessDeniedException</code>.</p>
 
         Args:
             connector_id: <p>The UUID of the connectorV2 to identify connectorV2 resource.</p>
@@ -9179,6 +9189,59 @@ class AsyncSecurityHubClient:
             input_["auto_enable_controls"] = auto_enable_controls
         if control_finding_generator is not None:
             input_["control_finding_generator"] = control_finding_generator
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_security_hub_v2(
+        self,
+        *,
+        config_overrides: Optional[AsyncSecurityHubClientConfig] = None,
+        security_hub_plan: Optional[
+            "capo_securityhub.types.security_hub_plan.SecurityHubPlan"
+        ] = None,
+    ) -> "capo_securityhub.types.update_security_hub_v2_response.UpdateSecurityHubV2Response":
+        """<p>Changes the Security Hub plan for your account in the current Amazon Web Services Region. To change the plan, you must first enable Security Hub by calling <code>EnableSecurityHubV2</code>.</p> <p>The operation is idempotent: if the account already uses the plan that you specify, no change is made. If another request changes the plan at the same time, the request fails with a <code>ConflictException</code>, and you can retry it. After a successful request, <code>DescribeSecurityHubV2</code> can take a short time to return the new plan.</p> <p>If an organization policy sets a plan for your account in the current Amazon Web Services Region, you must specify that same plan. To use a different plan, update the organization policy.</p> <p>Some opt-in features, such as <code>NETWORK_SCANNING</code>, are available only with the <code>SECURITYHUB_ESSENTIALS</code> plan. When you change the plan to <code>SECURITYHUB</code>, Security Hub disables these features first, which requires permission to call the <code>DisableSecurityHubFeatureV2</code> operation; if a feature can't be disabled, for example because an organization policy manages it, the request fails with a <code>ConflictException</code> and the plan doesn't change.</p>
+
+        Args:
+            security_hub_plan: <p>The Security Hub plan to use for the account in the current Amazon Web Services Region. Valid values are the following:</p> <ul> <li> <p> <code>SECURITYHUB</code> - The standard Security Hub plan.</p> </li> <li> <p> <code>SECURITYHUB_ESSENTIALS</code> - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (<code>NETWORK_SCANNING</code>), that aren't available with the <code>SECURITYHUB</code> plan.</p> </li> </ul>
+
+        Raises:
+            capo_securityhub.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform the action specified in the request.</p>
+            capo_securityhub.errors.conflict_exception.ConflictException: <p>The request causes conflict with the current state of the service resource.</p>
+            capo_securityhub.errors.internal_server_exception.InternalServerException: <p> The request has failed due to an internal failure of the service. </p>
+            capo_securityhub.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request was rejected because we can't find the specified resource.</p>
+            capo_securityhub.errors.throttling_exception.ThrottlingException: <p> The limit on the number of requests per second was exceeded. </p>
+            capo_securityhub.errors.validation_exception.ValidationException: <p>The request has failed validation because it's missing required fields or has invalid inputs.</p>
+            capo_securityhub.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_securityhub.types.update_security_hub_v2_request.UpdateSecurityHubV2Request]",
+        ) -> AsyncOperationResponse[
+            "capo_securityhub.types.update_security_hub_v2_response.UpdateSecurityHubV2Response"
+        ]:
+            import capo_securityhub._operations.security_hub_api_service.update_security_hub_v2
+
+            (
+                output,
+                http_response,
+            ) = await capo_securityhub._operations.security_hub_api_service.update_security_hub_v2.async_update_security_hub_v2(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateSecurityHubV2")
+        )
+        input_: capo_securityhub.types.update_security_hub_v2_request.UpdateSecurityHubV2Request = {}
+        if security_hub_plan is not None:
+            input_["security_hub_plan"] = security_hub_plan
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

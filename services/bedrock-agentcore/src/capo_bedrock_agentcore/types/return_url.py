@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""URL for redirecting the end user after payment selection."""
+"""<p>The URL to redirect the buyer to after they select a payment method.</p>"""
 ReturnUrl: TypeAlias = str

@@ -12,13 +12,13 @@ if TYPE_CHECKING:
 
 class S3Configuration(TypedDict, closed=True):
     bucket: "capo_continuum.types.integration_s3_bucket_name.IntegrationS3BucketName"
-    """Customer-managed source bucket name."""
+    """<p>The bucket.</p>"""
     role_arn: "capo_continuum.types.integration_s3_role_arn.IntegrationS3RoleArn"
-    """IAM role Continuum assumes to read from the source bucket."""
+    """<p>The Amazon Resource Name (ARN) of the role.</p>"""
     external_id: (
         "capo_continuum.types.integration_s3_external_id.IntegrationS3ExternalId"
     )
-    """Caller-provided external ID required by the role's trust policy. Sensitive; never returned on read operations."""
+    """<p>The identifier of the external.</p>"""
 
 
 # --- restJson1 ser/de ---

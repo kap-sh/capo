@@ -11,11 +11,11 @@ if TYPE_CHECKING:
 
 class UpdateS3Configuration(TypedDict, closed=True):
     role_arn: "capo_continuum.types.integration_s3_role_arn.IntegrationS3RoleArn"
-    """Role to use. Supply the current role when rotating only the external ID."""
+    """<p>The Amazon Resource Name (ARN) of the role.</p>"""
     external_id: NotRequired[
         "capo_continuum.types.integration_s3_external_id.IntegrationS3ExternalId"
     ]
-    """If omitted, the existing external ID is preserved. Sensitive; never included on read."""
+    """<p>The identifier of the external.</p>"""
 
 
 # --- restJson1 ser/de ---

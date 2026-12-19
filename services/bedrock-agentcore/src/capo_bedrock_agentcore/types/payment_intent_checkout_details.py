@@ -20,23 +20,23 @@ class PaymentIntentCheckoutDetails(TypedDict, closed=True):
     line_items: NotRequired[
         "capo_bedrock_agentcore.types.payment_line_items.PaymentLineItems"
     ]
-    """The line items included in this payment intent. When present, the service requires the sum of `amount` × `quantity` across them, plus `amountBreakdown.shipping` and `amountBreakdown.tax`, minus `amountBreakdown.discount`, to equal `totalAmount`, or, for a SETUP intent whose `totalAmount` is an UPTO ceiling, not to exceed it."""
+    """<p>The line items in this payment intent. When you provide line items, the sum of <code>amount</code> × <code>quantity</code> across them, plus <code>amountBreakdown.shipping</code> and <code>amountBreakdown.tax</code>, minus <code>amountBreakdown.discount</code>, must equal <code>totalAmount</code>. For a payment intent that uses the <code>UPTO</code> amount mode, where <code>totalAmount</code> is a maximum, the sum must not exceed it.</p>"""
     total_amount: (
         "capo_bedrock_agentcore.types.payment_intent_amount.PaymentIntentAmount"
     )
-    """The total amount for this payment intent."""
+    """<p>The total amount of this payment intent.</p>"""
     amount_breakdown: NotRequired[
         "capo_bedrock_agentcore.types.payment_intent_amount_breakdown.PaymentIntentAmountBreakdown"
     ]
-    """The shipping, tax and discount that make up `totalAmount` alongside the line items. Optional; absent means none of them apply."""
+    """<p>The shipping, tax, and discount that make up <code>totalAmount</code> together with the line items. If you omit it, none of them apply.</p>"""
     amount_mode: NotRequired["capo_bedrock_agentcore.types.amount_mode.AmountMode"]
-    """How to interpret totalAmount. EXACT (default) charges totalAmount exactly. UPTO treats totalAmount as a ceiling for the save-and-reuse flow: off-session charges accumulate up to it, and the service rejects any charge that would take the total above it. Optional; absent means EXACT, so existing callers are unaffected."""
+    """<p>How the service interprets <code>totalAmount</code>. If you omit it, the default is <code>EXACT</code>. Valid values:</p> <ul> <li> <p> <code>EXACT</code> - Charges exactly the total amount. This is the default, for a purchase that the buyer completes now.</p> </li> <li> <p> <code>UPTO</code> - Treats the total amount as a maximum. Off-session charges can add up to this amount, and the service rejects any charge that would take the total above it. Use it with the <code>SETUP</code> capture strategy.</p> </li> </ul>"""
     return_url: NotRequired["capo_bedrock_agentcore.types.return_url.ReturnUrl"]
-    """The URL to redirect to after payment selection."""
+    """<p>The URL to redirect the buyer to after they select a payment method.</p>"""
     reference_id: NotRequired["capo_bedrock_agentcore.types.reference_id.ReferenceId"]
-    """The merchant's reference identifier. The service sends it to the payment provider. Optional."""
+    """<p>Your reference for this payment intent, such as an order number. The service sends it to the payment provider.</p>"""
     merchant: "capo_bedrock_agentcore.types.merchant.Merchant"
-    """The merchant (payee) that receives this payment. The service copies it into the Payment Mandate `payee` when the buyer confirms, so the payee is trusted server state — the agent does not supply it at authorization."""
+    """<p>The merchant (payee) that receives this payment. The service records the merchant when the buyer approves the payment intent, so the agent doesn't provide it at authorization.</p>"""
 
 
 # --- restJson1 ser/de ---

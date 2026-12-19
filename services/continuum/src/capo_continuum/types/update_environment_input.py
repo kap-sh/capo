@@ -12,13 +12,13 @@ if TYPE_CHECKING:
 
 class UpdateEnvironmentInput(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """The unique identifier of the environment to update."""
+    """<p>The identifier of the environment.</p>"""
     name: NotRequired["capo_continuum.types.environment_name.EnvironmentName"]
-    """The new customer-visible name."""
+    """<p>The name of the resource.</p>"""
     configuration: NotRequired[
         "capo_continuum.types.update_environment_configuration.UpdateEnvironmentConfiguration"
     ]
-    """Type-specific configuration changes. Omission preserves the configuration."""
+    """<p>The configuration.</p>"""
 
 
 # --- restJson1 ser/de ---

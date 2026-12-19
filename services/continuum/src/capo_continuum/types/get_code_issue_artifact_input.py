@@ -12,11 +12,11 @@ if TYPE_CHECKING:
 
 class GetCodeIssueArtifactInput(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """The environment that owns the issue."""
+    """<p>The identifier of the environment.</p>"""
     issue_id: "capo_continuum.types.issue_id.IssueId"
-    """The issue the artifact is attached to."""
+    """<p>The identifier of the issue.</p>"""
     artifact_id: "capo_continuum.types.issue_artifact_id.IssueArtifactId"
-    """The unique identifier of the artifact to retrieve."""
+    """<p>The identifier of the artifact.</p>"""
 
 
 # --- restJson1 ser/de ---

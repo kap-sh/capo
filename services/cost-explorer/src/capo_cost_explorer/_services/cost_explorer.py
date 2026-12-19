@@ -2847,7 +2847,7 @@ class CostExplorerClient:
             "capo_cost_explorer.types.cost_allocation_tags_max_results.CostAllocationTagsMaxResults"
         ] = None,
     ) -> "capo_cost_explorer.types.list_cost_allocation_tag_backfill_history_response.ListCostAllocationTagBackfillHistoryResponse":
-        """<p> Retrieves a list of your historical cost allocation tag backfill requests. </p>
+        """<p> Retrieves a list of your historical cost allocation tag backfill requests, starting with the most recent request. </p>
 
         Args:
             next_token: <p> The token to retrieve the next set of results. Amazon Web Services provides the token when the response from a previous call has more results than the maximum page size. </p>
@@ -2936,12 +2936,12 @@ class CostExplorerClient:
             "capo_cost_explorer.types.cost_allocation_tags_max_results.CostAllocationTagsMaxResults"
         ] = None,
     ) -> "capo_cost_explorer.types.list_cost_allocation_tags_response.ListCostAllocationTagsResponse":
-        """<p>Get a list of cost allocation tags. All inputs in the API are optional and serve as filters. By default, all cost allocation tags are returned. </p>
+        """<p>Lists cost allocation tags. All inputs in the API are optional and serve as filters. By default, the operation returns all cost allocation tags.</p>
 
         Args:
             status: <p>The status of cost allocation tag keys that are returned for this request. </p>
-            tag_keys: <p>The list of cost allocation tag keys that are returned for this request. </p>
-            type: <p>The type of <code>CostAllocationTag</code> object that are returned for this request. The <code>AWSGenerated</code> type tags are tags that Amazon Web Services defines and applies to support Amazon Web Services resources for cost allocation purposes. The <code>UserDefined</code> type tags are tags that you define, create, and apply to resources. </p>
+            tag_keys: <p>The request returns only the cost allocation tag keys in this list. Each key must match exactly, including case and any prefix. List each key only once. Otherwise, the request fails with a <code>ValidationException</code>.</p>
+            type: <p>The request returns only <code>CostAllocationTag</code> objects of this type. The tag type depends on the key:</p> <dl> <dt>AWSGenerated</dt> <dd> <p>The key starts with <code>aws:</code>. Amazon Web Services defines and applies these tags to supported Amazon Web Services resources for cost allocation purposes.</p> </dd> <dt>UserDefined</dt> <dd> <p>The key doesn't start with <code>aws:</code>.</p> </dd> </dl>
             next_token: <p>The token to retrieve the next set of results. Amazon Web Services provides the token when the response from a previous call has more results than the maximum page size. </p>
             max_results: <p>The maximum number of objects that are returned for this request. By default, the request returns 100 results. </p>
 
@@ -3048,7 +3048,7 @@ class CostExplorerClient:
         Args:
             effective_on: <p>The date when the cost category was effective. </p>
             next_token: <p>The token to retrieve the next set of results. Amazon Web Services provides the token when the response from a previous call has more results than the maximum page size. </p>
-            max_results: <p>The number of entries a paginated response contains. </p>
+            max_results: <p>The number of entries a paginated response contains. The default is 100. To get the next page of results, use <code>NextToken</code>.</p>
             supported_resource_types: <p> Filter cost category definitions that are supported by given resource types based on the latest version. If the filter is present, the result only includes Cost Categories that supports input resource type. If the filter isn't provided, no filtering is applied. The valid values are <code>billing:rispgroupsharing</code>, <code>billing:billingview</code>, <code>billing:creditsharing</code>, <code>billing:benefitlevelsharing</code>, and <code>billing:benefitgroupsharing</code>. </p>
 
         Raises:
@@ -3142,7 +3142,7 @@ class CostExplorerClient:
         Args:
             cost_category_arn: <p>The unique identifier for your cost category.</p>
             next_token: <p> The token to retrieve the next set of results. Amazon Web Services provides the token when the response from a previous call has more results than the maximum page size. </p>
-            max_results: <p> The number of entries a paginated response contains. </p>
+            max_results: <p> The number of entries a paginated response contains. The default is 100. To get the next page of results, use <code>NextToken</code>. </p>
 
         Raises:
             capo_cost_explorer.errors.limit_exceeded_exception.LimitExceededException: <p>You made too many calls in a short period of time. Try again later.</p>
@@ -3461,13 +3461,13 @@ class CostExplorerClient:
         *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
     ) -> "capo_cost_explorer.types.start_cost_allocation_tag_backfill_response.StartCostAllocationTagBackfillResponse":
-        """<p> Request a cost allocation tag backfill. This will backfill the activation status (either <code>active</code> or <code>inactive</code>) for all tag keys from <code>para:BackfillFrom</code> up to the time this request is made.</p> <p>You can request a backfill once every 24 hours. </p>
+        """<p> Backfills the activation status (either <code>active</code> or <code>inactive</code>) of all tag keys from <code>BackfillFrom</code> up to the time that you make this request, so that cost data for those months uses each tag key's current status. You can request a backfill once every 24 hours, and only when no other backfill is in progress. Otherwise, the request fails with a <code>BackfillLimitExceededException</code>. </p>
 
         Args:
-            backfill_from: <p> The date you want the backfill to start from. The date can only be a first day of the month (a billing start date). Dates can't precede the previous twelve months, or in the future.</p>
+            backfill_from: <p> The date you want the backfill to start from. The date must be the first day of a month at 00:00:00 UTC, for example <code>2024-02-01T00:00:00Z</code>. You can choose the current month or any of the previous 12 months. You can't choose a future month.</p>
 
         Raises:
-            capo_cost_explorer.errors.backfill_limit_exceeded_exception.BackfillLimitExceededException: <p> A request to backfill is already in progress. Once the previous request is complete, you can create another request. </p>
+            capo_cost_explorer.errors.backfill_limit_exceeded_exception.BackfillLimitExceededException: <p> The error that's returned when a backfill request is already in progress or was made less than 24 hours ago. Wait until the current request finishes and 24 hours have passed since your last request, then try again. </p>
             capo_cost_explorer.errors.limit_exceeded_exception.LimitExceededException: <p>You made too many calls in a short period of time. Try again later.</p>
             capo_cost_explorer.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
@@ -3782,7 +3782,7 @@ class CostExplorerClient:
         *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
     ) -> "capo_cost_explorer.types.update_cost_allocation_tags_status_response.UpdateCostAllocationTagsStatusResponse":
-        """<p>Updates status for cost allocation tags in bulk, with maximum batch size of 20. If the tag status that's updated is the same as the existing tag status, the request doesn't fail. Instead, it doesn't have any effect on the tag status (for example, activating the active tag). </p>
+        """<p>Updates status for cost allocation tags in bulk, with maximum batch size of 20. If the tag status that's updated is the same as the existing tag status, the request doesn't fail. Instead, it doesn't change the tag status (for example, activating the active tag). If some tag keys in the request don't exist, the operation updates the other tag keys and returns an entry in <code>Errors</code> for each missing key.</p> <p>If none of the tag keys exist, the request fails with a <code>ValidationException</code>. Check that the tag keys exist, then try again. If the update would take your account over its quota of active cost allocation tag keys, the request fails with a <code>ValidationException</code>. In that case, the request doesn't change the status of any tag key. You can't include the same tag key more than once in a request.</p>
 
         Args:
             cost_allocation_tags_status: <p>The list of <code>CostAllocationTagStatusEntry</code> objects that are used to update cost allocation tags status for this request. </p>
@@ -3838,7 +3838,7 @@ class CostExplorerClient:
             "capo_cost_explorer.types.cost_category_split_charge_rules_list.CostCategorySplitChargeRulesList"
         ] = None,
     ) -> "capo_cost_explorer.types.update_cost_category_definition_response.UpdateCostCategoryDefinitionResponse":
-        """<p>Updates an existing cost category. Changes made to the cost category rules will be used to categorize the current month’s expenses and future expenses. This won’t change categorization for the previous months.</p>
+        """<p>Updates an existing cost category. Changes apply from <code>EffectiveStart</code>, or from the first day of the current month if you don't specify it. To apply changes to earlier months, set <code>EffectiveStart</code> to the first day of a month in the previous 12 months.</p>
 
         Args:
             cost_category_arn: <p>The unique identifier for your cost category.</p>

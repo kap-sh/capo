@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class DeleteCollectorInput(TypedDict, closed=True):
     collector_id: "capo_continuum.types.collector_id.CollectorId"
-    """The unique identifier of the Collector to delete."""
+    """<p>The identifier of the collector.</p>"""
 
 
 # --- restJson1 ser/de ---

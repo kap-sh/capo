@@ -14,6 +14,9 @@ import capo_appstream._protocol.eventstream
 import capo_appstream.errors.concurrent_modification_exception
 import capo_appstream.errors.incompatible_image_exception
 import capo_appstream.errors.invalid_account_status_exception
+import capo_appstream.errors.limit_exceeded_exception
+import capo_appstream.errors.operation_not_permitted_exception
+import capo_appstream.errors.request_limit_exceeded_exception
 import capo_appstream.errors.resource_not_available_exception
 import capo_appstream.errors.resource_not_found_exception
 import capo_appstream.types.image_builder
@@ -43,6 +46,18 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "InvalidAccountStatusException":
             raise capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException.from_aws_json_1_1(
+                data, message, response=response
+            )
+        case "LimitExceededException":
+            raise capo_appstream.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+                data, message, response=response
+            )
+        case "OperationNotPermittedException":
+            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException.from_aws_json_1_1(
+                data, message, response=response
+            )
+        case "RequestLimitExceededException":
+            raise capo_appstream.errors.request_limit_exceeded_exception.RequestLimitExceededException.from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotAvailableException":

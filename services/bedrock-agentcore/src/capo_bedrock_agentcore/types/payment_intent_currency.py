@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Currency codes supported for payment intents. The charge currency must be one the merchant's payment partner account accepts."""
+"""<p>The currencies that payment intents support. The currency must be one that the merchant's payment provider account accepts.</p>"""
 PaymentIntentCurrency: TypeAlias = Literal[
     "USD",
     "EUR",

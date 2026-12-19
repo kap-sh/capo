@@ -18,9 +18,11 @@ if TYPE_CHECKING:
     import capo_codedeploy.types.deployment_id
     import capo_codedeploy.types.deployment_mode
     import capo_codedeploy.types.deployment_overview
+    import capo_codedeploy.types.deployment_priority
     import capo_codedeploy.types.deployment_status
     import capo_codedeploy.types.deployment_status_message_list
     import capo_codedeploy.types.deployment_style
+    import capo_codedeploy.types.deployment_wait_info
     import capo_codedeploy.types.description
     import capo_codedeploy.types.ec2_deployment_options
     import capo_codedeploy.types.error_information
@@ -132,6 +134,14 @@ class DeploymentInfo(TypedDict, closed=True):
     ec2_deployment_options: NotRequired[
         "capo_codedeploy.types.ec2_deployment_options.EC2DeploymentOptions"
     ]
+    wait_info: NotRequired[
+        "capo_codedeploy.types.deployment_wait_info.DeploymentWaitInfo"
+    ]
+    """<p>Information about why the deployment has not started yet and which deployment it is waiting behind. Present only while the deployment's status is <code>Queued</code> and it is waiting to start. It can also be absent for a waiting deployment, when its wait details could not be read.</p>"""
+    priority: NotRequired[
+        "capo_codedeploy.types.deployment_priority.DeploymentPriority"
+    ]
+    """<p>The priority from the <code>CreateDeployment</code> request. Valid values are <code>NORMAL</code> and <code>EXPEDITED</code>. If the request didn't specify a priority, the value is <code>NORMAL</code>. This value isn't set for rollbacks, for 'auto-update outdated instances' deployments, for deployments that Amazon EC2 Auto Scaling creates, or for blue/green deployments that CloudFormation creates. It also isn't set for deployments that were created before CodeDeploy started recording the priority.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -328,6 +338,22 @@ def serialize_aws_json_1_1(value: DeploymentInfo) -> dict:
         out["ec2DeploymentOptions"] = (
             capo_codedeploy.types.ec2_deployment_options.serialize_aws_json_1_1(
                 value["ec2_deployment_options"]
+            )
+        )
+    if "wait_info" in value:
+        import capo_codedeploy.types.deployment_wait_info
+
+        out["waitInfo"] = (
+            capo_codedeploy.types.deployment_wait_info.serialize_aws_json_1_1(
+                value["wait_info"]
+            )
+        )
+    if "priority" in value:
+        import capo_codedeploy.types.deployment_priority
+
+        out["priority"] = (
+            capo_codedeploy.types.deployment_priority.serialize_aws_json_1_1(
+                value["priority"]
             )
         )
     return out
@@ -535,6 +561,22 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentInfo:
                 data["ec2DeploymentOptions"]
             )
         )
+    if data.get("waitInfo") is not None:
+        import capo_codedeploy.types.deployment_wait_info
+
+        out["wait_info"] = (
+            capo_codedeploy.types.deployment_wait_info.deserialize_aws_json_1_1(
+                data["waitInfo"]
+            )
+        )
+    if data.get("priority") is not None:
+        import capo_codedeploy.types.deployment_priority
+
+        out["priority"] = (
+            capo_codedeploy.types.deployment_priority.deserialize_aws_json_1_1(
+                data["priority"]
+            )
+        )
     return out
 
 
@@ -719,6 +761,18 @@ def serialize_cbor(value: DeploymentInfo) -> dict:
             capo_codedeploy.types.ec2_deployment_options.serialize_cbor(
                 value["ec2_deployment_options"]
             )
+        )
+    if "wait_info" in value:
+        import capo_codedeploy.types.deployment_wait_info
+
+        out["waitInfo"] = capo_codedeploy.types.deployment_wait_info.serialize_cbor(
+            value["wait_info"]
+        )
+    if "priority" in value:
+        import capo_codedeploy.types.deployment_priority
+
+        out["priority"] = capo_codedeploy.types.deployment_priority.serialize_cbor(
+            value["priority"]
         )
     return out
 
@@ -914,5 +968,17 @@ def deserialize_cbor(data: dict) -> DeploymentInfo:
             capo_codedeploy.types.ec2_deployment_options.deserialize_cbor(
                 data["ec2DeploymentOptions"]
             )
+        )
+    if data.get("waitInfo") is not None:
+        import capo_codedeploy.types.deployment_wait_info
+
+        out["wait_info"] = capo_codedeploy.types.deployment_wait_info.deserialize_cbor(
+            data["waitInfo"]
+        )
+    if data.get("priority") is not None:
+        import capo_codedeploy.types.deployment_priority
+
+        out["priority"] = capo_codedeploy.types.deployment_priority.deserialize_cbor(
+            data["priority"]
         )
     return out

@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""HTTPS base URL of the GitLab instance (gitlab.com or a self-managed instance)."""
+"""<p>HTTPS base URL of the GitLab instance (gitlab.com or a self-managed instance).</p>"""
 GitLabInstanceUrl: TypeAlias = str

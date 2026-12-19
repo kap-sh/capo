@@ -13,37 +13,43 @@ if TYPE_CHECKING:
 
 class FindingPosture(TypedDict, closed=True):
     application: NotRequired["capo_continuum.types.finding_category.FindingCategory"]
-    """The application the posture was assessed against."""
+    """<p>The application.</p>"""
     application_uid: NotRequired[
         "capo_continuum.types.finding_category.FindingCategory"
     ]
+    """<p>The identifier of the application Uid.</p>"""
     application_version: NotRequired[
         "capo_continuum.types.finding_category.FindingCategory"
     ]
+    """<p>The application Version.</p>"""
     control: NotRequired["capo_continuum.types.finding_category.FindingCategory"]
-    """The control assessed, and the producer's description of it."""
+    """<p>The control.</p>"""
     description: NotRequired[
         "capo_continuum.types.finding_description.FindingDescription"
     ]
+    """<p>The description.</p>"""
     standards: NotRequired["capo_continuum.types.finding_string_list.FindingStringList"]
-    """Standards and requirements the control maps to."""
+    """<p>The standards.</p>"""
     requirements: NotRequired[
         "capo_continuum.types.finding_string_list.FindingStringList"
     ]
+    """<p>The requirements.</p>"""
     checks: NotRequired[
         "capo_continuum.types.finding_compliance_check_list.FindingComplianceCheckList"
     ]
-    """The individual checks performed."""
+    """<p>The checks.</p>"""
     status: NotRequired["capo_continuum.types.finding_category.FindingCategory"]
-    """The producer's compliance status, and the enum value behind it."""
+    """<p>The current status of the resource.</p>"""
     status_id: NotRequired["int"]
-    """The producer's numeric enum value for `status`."""
+    """<p>The identifier of the status.</p>"""
     remediation: NotRequired[
         "capo_continuum.types.finding_description.FindingDescription"
     ]
+    """<p>The remediation.</p>"""
     remediation_references: NotRequired[
         "capo_continuum.types.finding_string_list.FindingStringList"
     ]
+    """<p>The remediation References.</p>"""
 
 
 # --- restJson1 ser/de ---

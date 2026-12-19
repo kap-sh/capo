@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class ListIntegrationsOutput(TypedDict, closed=True):
     items: "capo_continuum.types.integration_summaries.IntegrationSummaries"
-    """<p>The integrations in the account, ordered by integrationId descending.</p>"""
+    """<p>The items.</p>"""
     next_token: NotRequired["capo_continuum.types.next_token.NextToken"]
-    """Pagination token for the next page. Absent when there are no more results."""
+    """<p>A pagination token returned by a previous call, used to retrieve the next page of results.</p>"""
 
 
 # --- restJson1 ser/de ---

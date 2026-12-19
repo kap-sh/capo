@@ -12,11 +12,13 @@ import capo_securityhub._auth._signers
 import capo_securityhub._auth._sigv4
 import capo_securityhub._protocol.eventstream
 import capo_securityhub.errors.access_denied_exception
+import capo_securityhub.errors.conflict_exception
 import capo_securityhub.errors.internal_server_exception
 import capo_securityhub.errors.throttling_exception
 import capo_securityhub.errors.validation_exception
 import capo_securityhub.types.enable_security_hub_v2_request
 import capo_securityhub.types.enable_security_hub_v2_response
+import capo_securityhub.types.security_hub_plan
 import capo_securityhub.types.tag_map
 from capo_securityhub._protocol.errors import parse_error_metadata_json
 from capo_securityhub._rule_engine._endpoint_rule_set import EndpointParams, resolve
@@ -34,6 +36,10 @@ def handle_error(response: zapros.Response) -> Never:
     match code:
         case "AccessDeniedException":
             raise capo_securityhub.errors.access_denied_exception.AccessDeniedException.from_json(
+                data, message, response=response
+            )
+        case "ConflictException":
+            raise capo_securityhub.errors.conflict_exception.ConflictException.from_json(
                 data, message, response=response
             )
         case "InternalServerException":

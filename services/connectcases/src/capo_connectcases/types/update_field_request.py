@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_connectcases.types.field_description
     import capo_connectcases.types.field_id
     import capo_connectcases.types.field_name
+    import capo_connectcases.types.identifier_type
 
 
 class UpdateFieldRequest(TypedDict, closed=True):
@@ -25,6 +26,10 @@ class UpdateFieldRequest(TypedDict, closed=True):
     """<p>The description of a field.</p>"""
     attributes: NotRequired["capo_connectcases.types.field_attributes.FieldAttributes"]
     """<p>Union of field attributes.</p>"""
+    identifier_type: NotRequired[
+        "capo_connectcases.types.identifier_type.IdentifierType"
+    ]
+    """<p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -63,4 +68,6 @@ def deserialize_json(data: dict) -> UpdateFieldRequest:
         out["attributes"] = capo_connectcases.types.field_attributes.deserialize_json(
             data["attributes"]
         )
+    if data.get("identifierType") is not None:
+        out["identifier_type"] = data["identifierType"]
     return out

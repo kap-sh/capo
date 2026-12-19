@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_cloudwatch_logs.types.filter_name
     import capo_cloudwatch_logs.types.filter_pattern
     import capo_cloudwatch_logs.types.log_group_name
+    import capo_cloudwatch_logs.types.otlp_destination_configuration
     import capo_cloudwatch_logs.types.role_arn
     import capo_cloudwatch_logs.types.timestamp
 
@@ -30,7 +31,7 @@ class SubscriptionFilter(TypedDict, closed=True):
     destination_arn: NotRequired[
         "capo_cloudwatch_logs.types.destination_arn.DestinationArn"
     ]
-    """<p>The Amazon Resource Name (ARN) of the destination.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the destination. This is absent for subscription filters that deliver to an OTLP endpoint. For those, see <code>otlpDestination</code>.</p>"""
     role_arn: NotRequired["capo_cloudwatch_logs.types.role_arn.RoleArn"]
     """<p></p>"""
     distribution: NotRequired["capo_cloudwatch_logs.types.distribution.Distribution"]
@@ -48,6 +49,10 @@ class SubscriptionFilter(TypedDict, closed=True):
         "capo_cloudwatch_logs.types.emit_system_fields.EmitSystemFields"
     ]
     """<p>The list of system fields that are included in the log events sent to the subscription destination. Returns the <code>emitSystemFields</code> value if it was specified when the subscription filter was created.</p>"""
+    otlp_destination: NotRequired[
+        "capo_cloudwatch_logs.types.otlp_destination_configuration.OtlpDestinationConfiguration"
+    ]
+    """<p>The configuration of the OTLP endpoint that this subscription filter delivers log events to. This is present only for subscription filters created with <code>otlpDestination</code>. For these filters, <code>destinationArn</code>, <code>roleArn</code>, and <code>distribution</code> are absent. Secret values are never returned, only the ARNs of the secrets.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -82,6 +87,14 @@ def serialize_aws_json_1_1(value: SubscriptionFilter) -> dict:
         out["emitSystemFields"] = (
             capo_cloudwatch_logs.types.emit_system_fields.serialize_aws_json_1_1(
                 value["emit_system_fields"]
+            )
+        )
+    if "otlp_destination" in value:
+        import capo_cloudwatch_logs.types.otlp_destination_configuration
+
+        out["otlpDestination"] = (
+            capo_cloudwatch_logs.types.otlp_destination_configuration.serialize_aws_json_1_1(
+                value["otlp_destination"]
             )
         )
     return out
@@ -121,6 +134,14 @@ def deserialize_aws_json_1_1(data: dict) -> SubscriptionFilter:
         out["emit_system_fields"] = (
             capo_cloudwatch_logs.types.emit_system_fields.deserialize_aws_json_1_1(
                 data["emitSystemFields"]
+            )
+        )
+    if data.get("otlpDestination") is not None:
+        import capo_cloudwatch_logs.types.otlp_destination_configuration
+
+        out["otlp_destination"] = (
+            capo_cloudwatch_logs.types.otlp_destination_configuration.deserialize_aws_json_1_1(
+                data["otlpDestination"]
             )
         )
     return out

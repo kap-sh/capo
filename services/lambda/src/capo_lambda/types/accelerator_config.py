@@ -12,7 +12,7 @@ class AcceleratorConfig(TypedDict, closed=True):
     accelerator_memory_size: (
         "capo_lambda.types.accelerator_memory_gb.AcceleratorMemoryGB"
     )
-    """<p>The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available.</p>"""
+    """<p>The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available. Valid values: 3, 6, 12, 16, 24, 48.</p>"""
 
 
 # --- restJson1 ser/de ---

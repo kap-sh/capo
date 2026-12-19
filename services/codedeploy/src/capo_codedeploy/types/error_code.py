@@ -37,6 +37,7 @@ ErrorCode: TypeAlias = Literal[
     "THROTTLED",
     "TIMEOUT",
     "CLOUDFORMATION_STACK_FAILURE",
+    "DEPLOYMENT_PREEMPTED",
 ]
 
 

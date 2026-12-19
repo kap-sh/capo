@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.o_auth_credential_provider_arn
     import capo_bedrock_agentcore_control.types.o_auth_custom_parameters
     import capo_bedrock_agentcore_control.types.o_auth_default_return_url
+    import capo_bedrock_agentcore_control.types.o_auth_enable_scope_discovery
     import capo_bedrock_agentcore_control.types.o_auth_grant_type
     import capo_bedrock_agentcore_control.types.o_auth_scopes
 
@@ -27,6 +28,10 @@ class OAuthCredentialProvider(TypedDict, closed=True):
         "capo_bedrock_agentcore_control.types.o_auth_default_return_url.OAuthDefaultReturnUrl"
     ]
     """<p>The URL where the end user's browser is redirected after obtaining the authorization code. Generally points to the customer's application.</p>"""
+    enable_scope_discovery: NotRequired[
+        "capo_bedrock_agentcore_control.types.o_auth_enable_scope_discovery.OAuthEnableScopeDiscovery"
+    ]
+    """<p>Specifies whether the gateway discovers the OAuth scopes that an MCP server target requires. When set to <code>true</code>, the gateway sends unauthenticated requests to the MCP server before it requests an access token. It adds the scopes from the <code>WWW-Authenticate</code> header of each <code>401</code> response to the scopes in <code>scopes</code>. When set to <code>false</code> or omitted, the gateway uses only the scopes in <code>scopes</code>. This setting has no effect on other target types.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -55,6 +60,8 @@ def serialize_json(value: OAuthCredentialProvider) -> dict:
     )
     if "default_return_url" in value:
         out["defaultReturnUrl"] = value["default_return_url"]
+    if "enable_scope_discovery" in value:
+        out["enableScopeDiscovery"] = value["enable_scope_discovery"]
     return out
 
 
@@ -94,6 +101,8 @@ def deserialize_json(data: dict) -> OAuthCredentialProvider:
         out["grant_type"] = "CLIENT_CREDENTIALS"
     if data.get("defaultReturnUrl") is not None:
         out["default_return_url"] = data["defaultReturnUrl"]
+    if data.get("enableScopeDiscovery") is not None:
+        out["enable_scope_discovery"] = data["enableScopeDiscovery"]
     return out
 
 

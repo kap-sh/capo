@@ -14,19 +14,19 @@ if TYPE_CHECKING:
 
 class PatchBody(TypedDict, closed=True):
     patch: "capo_continuum.types.issue_artifact_content.IssueArtifactContent"
-    """The patch exactly as stored, unmodified. Control Plane accepted it only as a text unified diff, so `git apply` applies it."""
+    """<p>The patch.</p>"""
     format: NotRequired["capo_continuum.types.patch_format.PatchFormat"]
-    """The patch's wire format, read from the patch itself, which determines how to apply it. Absent when the patch starts with neither a git mailbox header nor a `diff --git` header."""
+    """<p>The format.</p>"""
     repository_name: NotRequired[
         "capo_continuum.types.build_repository_name.BuildRepositoryName"
     ]
-    """The repository the patch applies to, as named in the source snapshot it was generated against."""
+    """<p>The repository Name.</p>"""
     patch_sha256: "capo_continuum.types.artifact_sha256.ArtifactSha256"
-    """SHA-256 of the patch's UTF-8 bytes in lowercase hex, computed by Control Plane when it stored the patch. Lets a caller confirm the patch it applies is byte-for-byte the one that was reviewed. Computed over the patch bytes, so it is verifiable against `patch` without trusting this value."""
+    """<p>The patch Sha256.</p>"""
     size_bytes: "int"
-    """Size of the patch in UTF-8 bytes, the unit the digest is computed over."""
+    """<p>The size Bytes.</p>"""
     delivery: NotRequired["capo_continuum.types.patch_delivery.PatchDelivery"]
-    """Delivery of the patch to the customer's bucket or repository. Absent when the artifact has no delivery destination."""
+    """<p>Delivery of a patch to a destination the customer owns: an object in the environment's source bucket or a pull request in the source repository.</p>"""
 
 
 # --- restJson1 ser/de ---

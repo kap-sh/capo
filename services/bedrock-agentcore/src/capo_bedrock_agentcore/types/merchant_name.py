@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""The merchant (payee) name. Shown to the buyer on the Trusted Surface."""
+"""<p>The name of a merchant (payee).</p>"""
 MerchantName: TypeAlias = str

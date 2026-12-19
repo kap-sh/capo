@@ -1,5 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.paymentcryptography#KeyClass``."""
 
-from typing import TypeAlias
+from typing import Literal, TypeAlias, cast
 
-KeyClass: TypeAlias = str
+KeyClass: TypeAlias = Literal[
+    "SYMMETRIC_KEY",
+    "ASYMMETRIC_KEY_PAIR",
+    "PRIVATE_KEY",
+    "PUBLIC_KEY",
+]
+
+
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: KeyClass) -> str:
+    return value
+
+
+def deserialize_aws_json_1_0(data: str) -> KeyClass:
+    return cast(KeyClass, data)

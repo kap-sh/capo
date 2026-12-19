@@ -16,21 +16,21 @@ if TYPE_CHECKING:
 
 class Capture(TypedDict, closed=True):
     capture_id: "capo_bedrock_agentcore.types.capture_id.CaptureId"
-    """The AgentCore identifier for this capture."""
+    """<p>The ID of the capture.</p>"""
     capture_amount: (
         "capo_bedrock_agentcore.types.payment_intent_amount.PaymentIntentAmount"
     )
-    """The amount captured."""
+    """<p>The amount captured.</p>"""
     status: "capo_bedrock_agentcore.types.capture_status.CaptureStatus"
-    """The status of this capture."""
+    """<p>The status of the capture. Valid values:</p> <ul> <li> <p> <code>CAPTURE_PENDING</code> - The payment provider accepted the capture but hasn't confirmed it yet, for example a PayPal capture with the status <code>PENDING</code> or an Amazon Pay capture with the status <code>Pending</code>. A pending capture isn't counted in the payment intent's <code>capturedAmount</code> until it settles.</p> </li> <li> <p> <code>CAPTURED</code> - The funds were captured.</p> </li> <li> <p> <code>FAILED</code> - The capture failed.</p> </li> </ul>"""
     partner_capture_reference: NotRequired[
         "capo_bedrock_agentcore.types.partner_capture_reference.PartnerCaptureReference"
     ]
-    """The provider capture reference (Stripe the pi/charge, PayPal/Amazon Pay capture id)."""
+    """<p>The payment provider's reference for the capture, such as the Stripe PaymentIntent or charge ID, or the PayPal or Amazon Pay capture ID.</p>"""
     created_at: "capo_bedrock_agentcore.types.date_timestamp.DateTimestamp"
-    """The timestamp when this capture was created."""
+    """<p>The time when the capture was created.</p>"""
     updated_at: "capo_bedrock_agentcore.types.date_timestamp.DateTimestamp"
-    """The timestamp when this capture was last updated."""
+    """<p>The time when the capture was last updated.</p>"""
 
 
 # --- restJson1 ser/de ---

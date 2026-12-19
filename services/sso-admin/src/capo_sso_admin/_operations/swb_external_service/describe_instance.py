@@ -16,6 +16,7 @@ import capo_sso_admin.errors.internal_server_exception
 import capo_sso_admin.errors.throttling_exception
 import capo_sso_admin.errors.validation_exception
 import capo_sso_admin.types.date
+import capo_sso_admin.types.delegated_administrator_list
 import capo_sso_admin.types.describe_instance_request
 import capo_sso_admin.types.describe_instance_response
 import capo_sso_admin.types.encryption_configuration_details

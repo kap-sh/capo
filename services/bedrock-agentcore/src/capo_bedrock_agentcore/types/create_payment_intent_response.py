@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 class CreatePaymentIntentResponse(TypedDict, closed=True):
     payment_intent: "capo_bedrock_agentcore.types.payment_intent.PaymentIntent"
-    """The payment intent that you created."""
+    """<p>The payment intent that you created.</p>"""
 
 
 # --- restJson1 ser/de ---

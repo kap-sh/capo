@@ -187,6 +187,7 @@ if TYPE_CHECKING:
     import capo_route_53.types.hosted_zone
     import capo_route_53.types.hosted_zone_config
     import capo_route_53.types.hosted_zone_limit_type
+    import capo_route_53.types.hosted_zone_summary
     import capo_route_53.types.hosted_zone_tier
     import capo_route_53.types.hosted_zone_type
     import capo_route_53.types.insufficient_data_health_status
@@ -4249,6 +4250,34 @@ class AsyncRoute53Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_list_hosted_zones_by_vpc(
+        self,
+        vpc_id: "capo_route_53.types.vpc_id.VPCId",
+        vpc_region: "capo_route_53.types.vpc_region.VPCRegion",
+        *,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+        max_items: Optional[int] = None,
+        next_token: Optional[
+            "capo_route_53.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "AsyncIterator[capo_route_53.types.hosted_zone_summary.HostedZoneSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_hosted_zones_by_vpc(
+                vpc_id=vpc_id,
+                vpc_region=vpc_region,
+                config_overrides=config_overrides,
+                max_items=max_items,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("hosted_zone_summaries",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
 
     async def list_query_logging_configs(
         self,

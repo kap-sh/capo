@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class IssueArtifactProducerSummary(TypedDict, closed=True):
     agent: "capo_continuum.types.issue_artifact_producer_name.IssueArtifactProducerName"
-    """Stable producer name, such as ContinuumValidation."""
+    """<p>The agent.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -45,6 +45,7 @@ import capo_codedeploy.types.auto_rollback_configuration
 import capo_codedeploy.types.create_deployment_input
 import capo_codedeploy.types.create_deployment_output
 import capo_codedeploy.types.deployment_mode
+import capo_codedeploy.types.deployment_priority
 import capo_codedeploy.types.ec2_deployment_options
 import capo_codedeploy.types.file_exists_behavior
 import capo_codedeploy.types.revision_location

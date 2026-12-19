@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class GetCodeIssueInput(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """The environment that owns the issue."""
+    """<p>The identifier of the environment.</p>"""
     issue_id: "capo_continuum.types.issue_id.IssueId"
-    """The unique identifier of the issue to retrieve."""
+    """<p>The identifier of the issue.</p>"""
 
 
 # --- restJson1 ser/de ---

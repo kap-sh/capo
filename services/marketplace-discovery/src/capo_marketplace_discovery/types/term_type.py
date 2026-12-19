@@ -16,6 +16,8 @@ TermType: TypeAlias = Literal[
     "ValidityTerm",
     "VariablePaymentTerm",
     "NetPaymentTerm",
+    "DiscountPricingTerm",
+    "CommitmentTerm",
 ]
 
 

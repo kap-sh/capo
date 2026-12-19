@@ -13,11 +13,11 @@ class PrevalidationSignalsBody(TypedDict, closed=True):
     produced_by: NotRequired[
         "capo_continuum.types.issue_artifact_producer_name.IssueArtifactProducerName"
     ]
-    """The agent that produced this signal set."""
+    """<p>The produced By.</p>"""
     signals: NotRequired[
         "capo_continuum.types.prevalidation_signals.PrevalidationSignals"
     ]
-    """The signals backing the Issue's proposed severity."""
+    """<p>The signals.</p>"""
 
 
 # --- restJson1 ser/de ---

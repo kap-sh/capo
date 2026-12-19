@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class UpdateParam(TypedDict, closed=True):
     type: NotRequired["capo_eks.types.update_param_type.UpdateParamType"]
-    """<p>The keys associated with an update request.</p>"""
+    """<p>The keys associated with an update request.</p> <p>For a <code>PlatformVersionUpdate</code>, <code>PreviousPlatformVersion</code> is the platform version of the cluster before the update.</p>"""
     value: NotRequired["capo_eks.types.string.String"]
     """<p>The value of the keys submitted as part of an update request.</p>"""
 

@@ -17,11 +17,11 @@ class CostCategorySplitChargeRule(TypedDict, closed=True):
     targets: "capo_cost_explorer.types.cost_category_split_charge_rule_targets_list.CostCategorySplitChargeRuleTargetsList"
     """<p>The cost category values that you want to split costs across. These values can't be used as a source in other split charge rules. </p>"""
     method: "capo_cost_explorer.types.cost_category_split_charge_method.CostCategorySplitChargeMethod"
-    """<p>The method that's used to define how to split your source costs across your targets. </p> <p> <code>Proportional</code> - Allocates charges across your targets based on the proportional weighted cost of each target.</p> <p> <code>Fixed</code> - Allocates charges across your targets based on your defined allocation percentage.</p> <p>><code>Even</code> - Allocates costs evenly across all targets.</p>"""
+    """<p>The method that's used to define how to split your source costs across your targets. </p> <p> <code>Proportional</code> – Allocates charges across your targets based on the proportional weighted cost of each target.</p> <p> <code>Fixed</code> – Allocates charges across your targets based on your defined allocation percentage.</p> <p> <code>Even</code> – Allocates costs evenly across all targets.</p>"""
     parameters: NotRequired[
         "capo_cost_explorer.types.cost_category_split_charge_rule_parameters_list.CostCategorySplitChargeRuleParametersList"
     ]
-    """<p>The parameters for a split charge method. This is only required for the <code>FIXED</code> method. </p>"""
+    """<p>The parameters for a split charge method. This is only required for the <code>FIXED</code> method. </p> <p>For the <code>FIXED</code> method, specify one <code>ALLOCATION_PERCENTAGES</code> parameter with one value for each target, in the same order as <code>Targets</code>. Each value must be a positive number, and the values must add up to 100. Use <code>ALLOCATION_PERCENTAGES</code> only with the <code>FIXED</code> method.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

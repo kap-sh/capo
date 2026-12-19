@@ -33,7 +33,7 @@ class DescribeAgreementOutput(TypedDict, closed=True):
     agreement_type: NotRequired[
         "capo_marketplace_agreement.types.agreement_type.AgreementType"
     ]
-    """<p>The type of agreement. Values are <code>PurchaseAgreement</code> or <code>VendorInsightsAgreement</code>.</p>"""
+    """<p>The type of agreement. Values are <code>PurchaseAgreement</code> or <code>PrincipalPurchaseAgreement</code>.</p>"""
     estimated_charges: NotRequired[
         "capo_marketplace_agreement.types.estimated_charges.EstimatedCharges"
     ]

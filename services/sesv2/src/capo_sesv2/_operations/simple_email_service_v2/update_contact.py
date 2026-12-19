@@ -17,6 +17,7 @@ import capo_sesv2.errors.bad_request_exception
 import capo_sesv2.errors.concurrent_modification_exception
 import capo_sesv2.errors.not_found_exception
 import capo_sesv2.errors.too_many_requests_exception
+import capo_sesv2.types.default_contact_subscription_status
 import capo_sesv2.types.topic_preference_list
 import capo_sesv2.types.update_contact_request
 import capo_sesv2.types.update_contact_response

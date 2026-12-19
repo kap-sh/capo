@@ -14,15 +14,15 @@ class ValidationProofCode(TypedDict, closed=True):
     proof_code: (
         "capo_continuum.types.validation_proof_materials.ValidationProofMaterials"
     )
-    """Runtime pre-gate text of declared program files, helpers, payloads, fixtures and configuration, in declaration order with the main file first when retained. Zero-byte helpers are skipped; whitespace-only nonempty files are retained. Legacy content has one unnamed payload entry. Command present and no entry having a path means command-only: one actual command entry."""
+    """<p>The proof Code.</p>"""
     command: NotRequired[
         "capo_continuum.types.validation_proof_command.ValidationProofCommand"
     ]
-    """Exact command the existing gate ran. Absent: invocation was not recorded."""
+    """<p>Exact command the existing gate ran. Absent: invocation was not recorded.</p>"""
     working_directory: NotRequired[
         "capo_continuum.types.validation_proof_working_directory.ValidationProofWorkingDirectory"
     ]
-    """Repository-relative gate directory; a single dot means root. Absent: not recorded."""
+    """<p>Repository-relative gate directory; a single dot means root. Absent: not recorded.</p>"""
 
 
 # --- restJson1 ser/de ---

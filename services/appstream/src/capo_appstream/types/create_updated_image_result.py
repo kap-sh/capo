@@ -11,6 +11,7 @@ if TYPE_CHECKING:
 
 class CreateUpdatedImageResult(TypedDict, closed=True):
     image: NotRequired["capo_appstream.types.image.Image"]
+    """<p>Information about the image.</p>"""
     can_update_image: NotRequired["capo_appstream.types.boolean.Boolean"]
     """<p>Indicates whether a new image can be created.</p>"""
 

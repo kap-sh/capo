@@ -43,7 +43,13 @@ def serialize_aws_json_1_0(value: ImportKeyInput) -> dict:
         )
     )
     if "key_check_value_algorithm" in value:
-        out["KeyCheckValueAlgorithm"] = value["key_check_value_algorithm"]
+        import capo_payment_cryptography.types.key_check_value_algorithm
+
+        out["KeyCheckValueAlgorithm"] = (
+            capo_payment_cryptography.types.key_check_value_algorithm.serialize_aws_json_1_0(
+                value["key_check_value_algorithm"]
+            )
+        )
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
     if "tags" in value:
@@ -78,7 +84,13 @@ def deserialize_aws_json_1_0(data: dict) -> ImportKeyInput:
     else:
         out["key_material"] = {"$unknown": {"name": ""}}
     if data.get("KeyCheckValueAlgorithm") is not None:
-        out["key_check_value_algorithm"] = data["KeyCheckValueAlgorithm"]
+        import capo_payment_cryptography.types.key_check_value_algorithm
+
+        out["key_check_value_algorithm"] = (
+            capo_payment_cryptography.types.key_check_value_algorithm.deserialize_aws_json_1_0(
+                data["KeyCheckValueAlgorithm"]
+            )
+        )
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
     if data.get("Tags") is not None:

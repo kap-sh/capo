@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Capture timing strategy for a payment intent. INSTANT captures funds at authorization FUTURE holds funds for a later CapturePaymentIntent. SETUP saves a payment method with no charge (save-and-reuse). The service starts a Stripe-hosted Checkout Session in setup mode; later CapturePaymentIntent calls charge the saved method off-session, one or more times, until the charges total the UPTO ceiling. SETUP is supported for Stripe connectors only."""
+"""<p>Specifies when the funds for a payment intent are captured.</p>"""
 CaptureStrategy: TypeAlias = Literal[
     "INSTANT",
     "FUTURE",

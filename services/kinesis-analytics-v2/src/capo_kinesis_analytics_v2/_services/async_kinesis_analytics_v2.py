@@ -1223,7 +1223,7 @@ class AsyncKinesisAnalyticsV2Client:
         Args:
             application_name: <p>The name of an existing application.</p>
             snapshot_name: <p>The identifier for the snapshot delete.</p>
-            snapshot_creation_timestamp: <p>The creation timestamp of the application snapshot to delete. You can retrieve this value using or .</p>
+            snapshot_creation_timestamp: <p>The creation timestamp of the application snapshot to delete. You can retrieve this value using <a>DescribeApplicationSnapshot</a> or <a>ListApplicationSnapshots</a>.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -1497,7 +1497,7 @@ class AsyncKinesisAnalyticsV2Client:
 
         Args:
             application_name: <p>The name of an existing application.</p>
-            snapshot_name: <p>The identifier of an application snapshot. You can retrieve this value using .</p>
+            snapshot_name: <p>The identifier of an application snapshot. You can retrieve this value using <a>ListApplicationSnapshots</a>.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.invalid_argument_exception.InvalidArgumentException: <p>The specified input parameter value is not valid.</p>

@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_connect.types.acgr_traffic_distribution_group_arn
     import capo_connect.types.acgr_traffic_distribution_group_id
     import capo_connect.types.agent_config
+    import capo_connect.types.channels_config
     import capo_connect.types.sign_in_config
     import capo_connect.types.telephony_config
     import capo_connect.types.timestamp
@@ -28,6 +29,8 @@ class GetTrafficDistributionResponse(TypedDict, closed=True):
     """<p>The distribution that determines which Amazon Web Services Regions should be used to sign in agents in to both the instance and its replica(s).</p>"""
     agent_config: NotRequired["capo_connect.types.agent_config.AgentConfig"]
     """<p>The distribution of agents between the instance and its replica(s).</p>"""
+    channels_config: NotRequired["capo_connect.types.channels_config.ChannelsConfig"]
+    """<p>The Amazon Web Services Regions that are enabled for all channels, including queued callbacks.</p>"""
     last_failover_time: NotRequired["capo_connect.types.timestamp.Timestamp"]
     """<p>The timestamp of the most recent failover for the traffic distribution group. This value is updated each time <code>UpdateTrafficDistribution</code> is called to change the traffic distribution.</p>"""
 
@@ -56,6 +59,12 @@ def serialize_json(value: GetTrafficDistributionResponse) -> dict:
 
         out["AgentConfig"] = capo_connect.types.agent_config.serialize_json(
             value["agent_config"]
+        )
+    if "channels_config" in value:
+        import capo_connect.types.channels_config
+
+        out["ChannelsConfig"] = capo_connect.types.channels_config.serialize_json(
+            value["channels_config"]
         )
     if "last_failover_time" in value:
         import capo_connect.types.timestamp
@@ -89,6 +98,12 @@ def deserialize_json(data: dict) -> GetTrafficDistributionResponse:
 
         out["agent_config"] = capo_connect.types.agent_config.deserialize_json(
             data["AgentConfig"]
+        )
+    if data.get("ChannelsConfig") is not None:
+        import capo_connect.types.channels_config
+
+        out["channels_config"] = capo_connect.types.channels_config.deserialize_json(
+            data["ChannelsConfig"]
         )
     if data.get("LastFailoverTime") is not None:
         import capo_connect.types.timestamp

@@ -84,3 +84,15 @@ title: AcceptedTerm
       show_source: true
       merge_init_into_class: false
       heading_level: 2
+
+::: capo_marketplace_agreement.types.accepted_term.AcceptedTermDiscountPricingTermMember
+    options:
+      show_source: true
+      merge_init_into_class: false
+      heading_level: 2
+
+::: capo_marketplace_agreement.types.accepted_term.AcceptedTermCommitmentTermMember
+    options:
+      show_source: true
+      merge_init_into_class: false
+      heading_level: 2

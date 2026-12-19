@@ -13,7 +13,7 @@ class CostCategorySplitChargeRuleParameter(TypedDict, closed=True):
     type: "capo_cost_explorer.types.cost_category_split_charge_rule_parameter_type.CostCategorySplitChargeRuleParameterType"
     """<p>The parameter type. </p>"""
     values: "capo_cost_explorer.types.cost_category_split_charge_rule_parameter_values_list.CostCategorySplitChargeRuleParameterValuesList"
-    """<p>The parameter values. </p>"""
+    """<p>The parameter values. For <code>ALLOCATION_PERCENTAGES</code>, specify one percentage for each target, in the same order as <code>Targets</code>. The percentages must add up to 100.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

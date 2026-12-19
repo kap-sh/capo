@@ -15,15 +15,15 @@ if TYPE_CHECKING:
 
 class CollectorSummary(TypedDict, closed=True):
     collector_id: "capo_continuum.types.collector_id.CollectorId"
-    """The unique identifier of the Collector."""
+    """<p>The identifier of the collector.</p>"""
     collector_arn: "capo_continuum.types.collector_arn.CollectorArn"
-    """The ARN of the Collector."""
+    """<p>The Amazon Resource Name (ARN) of the collector.</p>"""
     type: "capo_continuum.types.collector_type.CollectorType"
-    """The source collected by this Collector."""
+    """<p>The type.</p>"""
     status: "capo_continuum.types.collector_status.CollectorStatus"
-    """The current lifecycle status."""
+    """<p>The current status of the resource.</p>"""
     created_at: "datetime.datetime"
-    """The timestamp when the Collector was created."""
+    """<p>The timestamp when the resource was created.</p>"""
 
 
 # --- restJson1 ser/de ---

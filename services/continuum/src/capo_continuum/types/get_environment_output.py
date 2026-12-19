@@ -15,29 +15,32 @@ if TYPE_CHECKING:
     import capo_continuum.types.environment_name
     import capo_continuum.types.environment_status
     import capo_continuum.types.environment_status_message
+    import capo_continuum.types.tag_map
 
 
 class GetEnvironmentOutput(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """The unique identifier of the environment."""
+    """<p>The identifier of the environment.</p>"""
     environment_arn: "capo_continuum.types.environment_arn.EnvironmentArn"
-    """The ARN of the environment."""
+    """<p>The Amazon Resource Name (ARN) of the environment.</p>"""
     name: "capo_continuum.types.environment_name.EnvironmentName"
-    """The customer-visible name of the environment."""
+    """<p>The name of the resource.</p>"""
     status: "capo_continuum.types.environment_status.EnvironmentStatus"
-    """The current operational status of the environment."""
+    """<p>The current status of the resource.</p>"""
     status_message: NotRequired[
         "capo_continuum.types.environment_status_message.EnvironmentStatusMessage"
     ]
-    """Human-readable details about the current status. Present when the status requires additional context (e.g., failure reason)."""
+    """<p>The status Message.</p>"""
     status_updated_at: "datetime.datetime"
-    """The timestamp when the status last transitioned."""
+    """<p>The status Updated At.</p>"""
     created_at: "datetime.datetime"
-    """The timestamp when the environment was created."""
+    """<p>The timestamp when the resource was created.</p>"""
     updated_at: "datetime.datetime"
-    """The timestamp when the environment's properties were last updated."""
+    """<p>The timestamp when the resource was last updated.</p>"""
     configuration: "capo_continuum.types.environment_configuration_details.EnvironmentConfigurationDetails"
-    """Type-specific configuration and state, including code sources, operating policy, Collector details, and the latest scan."""
+    """<p>The configuration.</p>"""
+    tags: NotRequired["capo_continuum.types.tag_map.TagMap"]
+    """The tags on the environment."""
 
 
 # --- restJson1 ser/de ---
@@ -75,6 +78,10 @@ def serialize_json(value: GetEnvironmentOutput) -> dict:
             value["configuration"]
         )
     )
+    if "tags" in value:
+        import capo_continuum.types.tag_map
+
+        out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
     return out
 
 
@@ -148,4 +155,8 @@ def deserialize_json(data: dict) -> GetEnvironmentOutput:
         )
     else:
         raise DeserializationError("GetEnvironmentOutput.configuration required")
+    if data.get("tags") is not None:
+        import capo_continuum.types.tag_map
+
+        out["tags"] = capo_continuum.types.tag_map.deserialize_json(data["tags"])
     return out

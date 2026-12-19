@@ -27,57 +27,57 @@ if TYPE_CHECKING:
 
 class FindingSummary(TypedDict, closed=True):
     finding_id: "capo_continuum.types.finding_id.FindingId"
-    """The unique identifier of the finding."""
+    """<p>The identifier of the finding.</p>"""
     finding_arn: "capo_continuum.types.finding_arn.FindingArn"
-    """The ARN of the finding."""
+    """<p>The Amazon Resource Name (ARN) of the finding.</p>"""
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """The environment that owns the finding."""
+    """<p>The identifier of the environment.</p>"""
     source: "capo_continuum.types.finding_source.FindingSource"
-    """The system that produced the finding."""
+    """<p>The source.</p>"""
     source_finding_id: "capo_continuum.types.source_finding_id.SourceFindingId"
-    """The producer's own identifier for the finding."""
+    """<p>The identifier of the source Finding.</p>"""
     reported_at: "datetime.datetime"
-    """When the producer reported the finding -- its own clock, which is not Continuum's ingestion time. `createdAt` is when Continuum accepted it; these are genuinely different instants and a reader usually wants this one. For CreateCodeFinding, this is the submitted OCSF document's own top-level `time`. For findings Continuum's scanner produces, it is the finding's own creation time. Continuum does not validate it for plausibility: a producer's value is echoed as given, so a `timestamp` here asserts the unit and format, not that the instant is genuine."""
+    """<p>The reported At.</p>"""
     status: "capo_continuum.types.finding_status.FindingStatus"
-    """The current lifecycle status of the finding."""
+    """<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>"""
     status_updated_at: "datetime.datetime"
-    """The timestamp when the status last transitioned."""
+    """<p>The status Updated At.</p>"""
     created_at: "datetime.datetime"
-    """The timestamp when the finding was ingested."""
+    """<p>The timestamp when the resource was created.</p>"""
     scan_run_id: NotRequired["capo_continuum.types.scan_run_id.ScanRunId"]
-    """The scan that produced the finding, when it came from one. For a finding Continuum's scanner produced, this is the Continuum scan run (see GetCodeScan). For a finding submitted with CreateCodeFinding, it is the OCSF document's `metadata.correlation_uid`, when that value is a valid ScanRunId. Absent when the finding did not come from a scan."""
+    """<p>The identifier of the scan Run.</p>"""
     status_message: NotRequired[
         "capo_continuum.types.finding_status_message.FindingStatusMessage"
     ]
-    """Human-readable context about the current status."""
+    """<p>The status Message.</p>"""
     discard_reason: NotRequired[
         "capo_continuum.types.finding_discard_reason.FindingDiscardReason"
     ]
-    """Why the finding was not escalated. Present only when status is DISCARDED."""
+    """<p>Why a finding was not escalated into an issue. Present only when status is DISCARDED.</p>"""
     discard_reasoning: NotRequired[
         "capo_continuum.types.finding_status_message.FindingStatusMessage"
     ]
-    """Customer-facing explanation accompanying `discardReason`."""
+    """<p>The discard Reasoning.</p>"""
     duplicate_of_issue_id: NotRequired["capo_continuum.types.issue_id.IssueId"]
-    """The existing issue this finding duplicates. Present only for the DUPLICATE_OF_* discard reasons."""
+    """<p>The identifier of the duplicate Of Issue.</p>"""
     created_issue_id: NotRequired["capo_continuum.types.issue_id.IssueId"]
-    """The issue Continuum created from this finding."""
+    """<p>The identifier of the created Issue.</p>"""
     completed_at: NotRequired["datetime.datetime"]
-    """When processing finished, whether by creating an issue or discarding. Absent while the finding is still in flight."""
+    """<p>The completed At.</p>"""
     type: "capo_continuum.types.finding_type.FindingType"
-    """What kind of finding this is."""
+    """<p>What kind of finding this is, and who produced it.</p>"""
     title: "capo_continuum.types.finding_title.FindingTitle"
-    """The producer's title for the finding."""
+    """<p>The title.</p>"""
     severity: "capo_continuum.types.finding_severity_id.FindingSeverityId"
-    """The finding's severity."""
+    """<p>The severity.</p>"""
     category: NotRequired["capo_continuum.types.finding_category.FindingCategory"]
-    """The producer's vulnerability category."""
+    """<p>The category.</p>"""
     file_path: NotRequired["capo_continuum.types.finding_file_path.FindingFilePath"]
-    """The file the finding is about, when it has a code location."""
+    """<p>The file Path.</p>"""
     not_pursued_reason: NotRequired[
         "capo_continuum.types.not_pursued_reason.NotPursuedReason"
     ]
-    """May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are listed when not pursued, so in practice FOCUS_MODE."""
+    """<p>May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are listed when not pursued, so in practice FOCUS_MODE.</p>"""
 
 
 # --- restJson1 ser/de ---

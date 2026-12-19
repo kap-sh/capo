@@ -18,7 +18,7 @@ class AffectedPackage(TypedDict, closed=True):
     fixed_in_version: NotRequired["capo_continuum.types.package_version.PackageVersion"]
     """The earliest version that resolves the issue, when one is known."""
     package_manager: NotRequired["capo_continuum.types.package_manager.PackageManager"]
-    """The ecosystem supplying the package."""
+    """<p>The package Manager.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -12,6 +12,7 @@ import capo_appstream._auth._signers
 import capo_appstream._auth._sigv4
 import capo_appstream._protocol.eventstream
 import capo_appstream.errors.operation_not_permitted_exception
+import capo_appstream.errors.resource_not_available_exception
 import capo_appstream.errors.resource_not_found_exception
 import capo_appstream.types.create_image_builder_streaming_url_request
 import capo_appstream.types.create_image_builder_streaming_url_result
@@ -32,6 +33,10 @@ def handle_error(response: zapros.Response) -> Never:
     match code:
         case "OperationNotPermittedException":
             raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException.from_aws_json_1_1(
+                data, message, response=response
+            )
+        case "ResourceNotAvailableException":
+            raise capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException.from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":

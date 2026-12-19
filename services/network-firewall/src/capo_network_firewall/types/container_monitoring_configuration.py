@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_network_firewall.types.container_attribute_filter_groups
     import capo_network_firewall.types.container_attributes
     import capo_network_firewall.types.resource_arn
 
@@ -15,7 +16,11 @@ class ContainerMonitoringConfiguration(TypedDict, closed=True):
     attribute_filters: NotRequired[
         "capo_network_firewall.types.container_attributes.ContainerAttributes"
     ]
-    """<p>Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).</p> <p>Attribute values can contain wildcard patterns, for example <code>payments-*</code>. Attribute keys must match exactly.</p>"""
+    """<p>Specifies key-value pairs that filter which containers Network Firewall tracks. Network Firewall tracks a container only if it matches every filter in the list. You can specify either <code>AttributeFilters</code> or <code>AttributeFilterGroups</code>, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).</p> <p>Attribute values can contain wildcard patterns, for example <code>payments-*</code>. Attribute keys must match exactly.</p>"""
+    attribute_filter_groups: NotRequired[
+        "capo_network_firewall.types.container_attribute_filter_groups.ContainerAttributeFilterGroups"
+    ]
+    """<p>Specifies groups of key-value filters that select which containers Network Firewall tracks. Network Firewall tracks a container if it matches every filter in at least one group. You can specify up to 10 groups. You can specify either <code>AttributeFilters</code> or <code>AttributeFilterGroups</code>, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).</p> <p>Attribute values can contain wildcard patterns, for example <code>payments-*</code>. Attribute keys must match exactly.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -28,6 +33,14 @@ def serialize_aws_json_1_0(value: ContainerMonitoringConfiguration) -> dict:
         out["AttributeFilters"] = (
             capo_network_firewall.types.container_attributes.serialize_aws_json_1_0(
                 value["attribute_filters"]
+            )
+        )
+    if "attribute_filter_groups" in value:
+        import capo_network_firewall.types.container_attribute_filter_groups
+
+        out["AttributeFilterGroups"] = (
+            capo_network_firewall.types.container_attribute_filter_groups.serialize_aws_json_1_0(
+                value["attribute_filter_groups"]
             )
         )
     return out
@@ -47,6 +60,14 @@ def deserialize_aws_json_1_0(data: dict) -> ContainerMonitoringConfiguration:
                 data["AttributeFilters"]
             )
         )
+    if data.get("AttributeFilterGroups") is not None:
+        import capo_network_firewall.types.container_attribute_filter_groups
+
+        out["attribute_filter_groups"] = (
+            capo_network_firewall.types.container_attribute_filter_groups.deserialize_aws_json_1_0(
+                data["AttributeFilterGroups"]
+            )
+        )
     return out
 
 
@@ -60,6 +81,14 @@ def serialize_cbor(value: ContainerMonitoringConfiguration) -> dict:
         out["AttributeFilters"] = (
             capo_network_firewall.types.container_attributes.serialize_cbor(
                 value["attribute_filters"]
+            )
+        )
+    if "attribute_filter_groups" in value:
+        import capo_network_firewall.types.container_attribute_filter_groups
+
+        out["AttributeFilterGroups"] = (
+            capo_network_firewall.types.container_attribute_filter_groups.serialize_cbor(
+                value["attribute_filter_groups"]
             )
         )
     return out
@@ -77,6 +106,14 @@ def deserialize_cbor(data: dict) -> ContainerMonitoringConfiguration:
         out["attribute_filters"] = (
             capo_network_firewall.types.container_attributes.deserialize_cbor(
                 data["AttributeFilters"]
+            )
+        )
+    if data.get("AttributeFilterGroups") is not None:
+        import capo_network_firewall.types.container_attribute_filter_groups
+
+        out["attribute_filter_groups"] = (
+            capo_network_firewall.types.container_attribute_filter_groups.deserialize_cbor(
+                data["AttributeFilterGroups"]
             )
         )
     return out

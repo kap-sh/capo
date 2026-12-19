@@ -13,9 +13,9 @@ if TYPE_CHECKING:
 
 class CapturePaymentIntentResponse(TypedDict, closed=True):
     payment_intent: "capo_bedrock_agentcore.types.payment_intent.PaymentIntent"
-    """The updated payment intent (status CAPTURED or PARTIALLY_CAPTURED; capturedAmount rolled up)."""
+    """<p>The updated payment intent, with the status <code>CAPTURED</code> or <code>PARTIALLY_CAPTURED</code> and the updated <code>capturedAmount</code>.</p>"""
     capture: "capo_bedrock_agentcore.types.capture.Capture"
-    """The capture that was created."""
+    """<p>The capture that was created.</p>"""
 
 
 # --- restJson1 ser/de ---

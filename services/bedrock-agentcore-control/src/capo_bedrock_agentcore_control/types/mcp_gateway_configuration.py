@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_bedrock_agentcore_control.types.listing_failure_mode
     import capo_bedrock_agentcore_control.types.mcp_instructions
     import capo_bedrock_agentcore_control.types.mcp_supported_versions
     import capo_bedrock_agentcore_control.types.search_type
@@ -35,6 +36,10 @@ class MCPGatewayConfiguration(TypedDict, closed=True):
     """<p>The streaming configuration for the MCP gateway. This configuration controls whether response streaming is enabled for the gateway.</p>"""
     disable_mcp_list_tools_pagination: NotRequired["bool"]
     """<p>Specifies whether the gateway disables pagination for the Model Context Protocol (MCP) <code>tools/list</code> operation. When set to <code>true</code>, the gateway returns the complete list of tools in a single response without a pagination cursor. When set to <code>false</code> or omitted, the gateway returns tools in paginated responses. For information about changing this value on an existing gateway, see <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html">UpdateGateway</a>.</p>"""
+    listing_failure_mode: NotRequired[
+        "capo_bedrock_agentcore_control.types.listing_failure_mode.ListingFailureMode"
+    ]
+    """<p>Specifies what the gateway does when an MCP server target that lists its capabilities dynamically fails during a Model Context Protocol (MCP) list operation (<code>tools/list</code>, <code>prompts/list</code>, <code>resources/list</code>, or <code>resources/templates/list</code>). The setting applies to all such targets on the gateway. If you don't specify a value, the gateway uses <code>FAIL_FAST</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -78,6 +83,14 @@ def serialize_json(value: MCPGatewayConfiguration) -> dict:
         out["disableMcpListToolsPagination"] = value[
             "disable_mcp_list_tools_pagination"
         ]
+    if "listing_failure_mode" in value:
+        import capo_bedrock_agentcore_control.types.listing_failure_mode
+
+        out["listingFailureMode"] = (
+            capo_bedrock_agentcore_control.types.listing_failure_mode.serialize_json(
+                value["listing_failure_mode"]
+            )
+        )
     return out
 
 
@@ -119,6 +132,14 @@ def deserialize_json(data: dict) -> MCPGatewayConfiguration:
         )
     if data.get("disableMcpListToolsPagination") is not None:
         out["disable_mcp_list_tools_pagination"] = data["disableMcpListToolsPagination"]
+    if data.get("listingFailureMode") is not None:
+        import capo_bedrock_agentcore_control.types.listing_failure_mode
+
+        out["listing_failure_mode"] = (
+            capo_bedrock_agentcore_control.types.listing_failure_mode.deserialize_json(
+                data["listingFailureMode"]
+            )
+        )
     return out
 
 

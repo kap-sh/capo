@@ -13,11 +13,11 @@ class StripeTokenResponseOutput(TypedDict, closed=True):
     bearer_token: (
         "capo_bedrock_agentcore.types.stripe_bearer_token_type.StripeBearerTokenType"
     )
-    """Bearer credential for the Authorization header. A merchant-created restricted key (rk_live_* or rk_test_*) for a MANUAL connector. The caller applies it as `Authorization: Bearer <bearerToken>`."""
+    """<p>The Stripe restricted key that the payment credential provider stores, with the <code>rk_live_</code> or <code>rk_test_</code> prefix. Send it in the <code>Authorization</code> header of Stripe API requests as a bearer token.</p>"""
     publishable_key: NotRequired[
         "capo_bedrock_agentcore.types.stripe_publishable_key_type.StripePublishableKeyType"
     ]
-    """Stripe publishable key (pk_live_* or pk_test_*). Present only when one is stored on the provider. Public by design, so the caller returns it to the browser for the Payment Element."""
+    """<p>The Stripe publishable key, with the <code>pk_live_</code> or <code>pk_test_</code> prefix. Returned only when the payment credential provider stores one. A publishable key is meant for browser code, such as the Stripe Payment Element.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -13,17 +13,17 @@ if TYPE_CHECKING:
 
 class ValidationSourceReference(TypedDict, closed=True):
     node_id: "capo_continuum.types.validation_diagram_node_id.ValidationDiagramNodeId"
-    """The diagram node supported by these lines."""
+    """<p>The diagram node supported by these lines.</p>"""
     path: "capo_continuum.types.validation_source_path.ValidationSourcePath"
-    """File relative to the validation workspace root."""
+    """<p>File relative to the validation workspace root.</p>"""
     start_line: "capo_continuum.types.validation_line_number.ValidationLineNumber"
-    """First line, one-based and inclusive."""
+    """<p>First line, one-based and inclusive.</p>"""
     end_line: NotRequired[
         "capo_continuum.types.validation_line_number.ValidationLineNumber"
     ]
-    """Last line, inclusive. Absent means one line."""
+    """<p>Last line, inclusive. Absent means one line.</p>"""
     excerpt: "capo_continuum.types.validation_source_excerpt.ValidationSourceExcerpt"
-    """Exact source text read by the runtime, apart from secret redaction."""
+    """<p>Exact source text read by the runtime, apart from secret redaction.</p>"""
 
 
 # --- restJson1 ser/de ---

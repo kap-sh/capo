@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class ListCollectorsOutput(TypedDict, closed=True):
     items: "capo_continuum.types.collector_summaries.CollectorSummaries"
-    """The Collectors owned by the authenticated caller's account. At most one result is currently returned, so no result ordering applies."""
+    """<p>The items.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -13,11 +13,11 @@ class LeaderboardCandidateDimension(TypedDict, closed=True):
     key: NotRequired[
         "capo_sagemaker.types.leaderboard_candidate_dimension_key.LeaderboardCandidateDimensionKey"
     ]
-    """The dimension key."""
+    """<p>The dimension key.</p>"""
     value: NotRequired[
         "capo_sagemaker.types.leaderboard_candidate_dimension_value.LeaderboardCandidateDimensionValue"
     ]
-    """The dimension value. The required format depends on the key."""
+    """<p>The dimension value. The required format depends on the key.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

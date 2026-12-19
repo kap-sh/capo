@@ -123,6 +123,7 @@ if TYPE_CHECKING:
     import capo_connectcases.types.get_merge_cases_status_response
     import capo_connectcases.types.get_template_request
     import capo_connectcases.types.get_template_response
+    import capo_connectcases.types.identifier_type
     import capo_connectcases.types.layout_configuration
     import capo_connectcases.types.layout_content
     import capo_connectcases.types.layout_id
@@ -475,22 +476,36 @@ class AsyncConnectCasesClient:
     async def create_case(
         self,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
-        template_id: "capo_connectcases.types.template_id.TemplateId",
-        fields: "capo_connectcases.types.field_value_list.FieldValueList",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        template_id: Optional["capo_connectcases.types.template_id.TemplateId"] = None,
+        fields: Optional[
+            "capo_connectcases.types.field_value_list.FieldValueList"
+        ] = None,
         client_token: Optional[str] = None,
         performed_by: Optional["capo_connectcases.types.user_union.UserUnion"] = None,
         tags: Optional["capo_connectcases.types.mutable_tags.MutableTags"] = None,
+        customer_id: Optional[
+            "capo_connectcases.types.customer_profile_arn.CustomerProfileArn"
+        ] = None,
+        title: Optional["capo_connectcases.types.case_title.CaseTitle"] = None,
+        status: Optional["capo_connectcases.types.case_status.CaseStatus"] = None,
+        template_name: Optional[
+            "capo_connectcases.types.template_name.TemplateName"
+        ] = None,
     ) -> "capo_connectcases.types.create_case_response.CreateCaseResponse":
-        """<note> <p>If you provide a value for <code>PerformedBy.UserArn</code>, you must also have the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">connect:DescribeUser</a> permission on the user ARN that you provide.</p> </note> <p>Creates a case in the specified Cases domain. Case system and custom fields are taken as an array id/value pairs with a declared data types.</p> <p>When creating a case from a template that has tag propagation configurations, the specified tags are automatically applied to the case.</p> <p>The following field is always required when creating a case:</p> <ul> <li> <p> <code>title</code> </p> </li> </ul> <p>The following field may be required depending on the template configuration:</p> <ul> <li> <p> <code>customer_id</code> - Required only if the template's <code>requiredFields</code> list includes <code>customer_id</code>. When required, provide the full customer profile ARN in this format: <code>arn:aws:profile:your_AWS_Region:your_AWS_account_ID:domains/your_profiles_domain_name/profiles/profile_ID</code>. When not required, the field is optional and can be omitted, added, changed, or removed after case creation.</p> </li> </ul>
+        """<note> <p>If you provide a value for <code>PerformedBy.UserArn</code>, you must also have the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">connect:DescribeUser</a> permission on the user ARN that you provide.</p> </note> <p>Creates a case in the specified Cases domain. Case system and custom fields are taken as an array id/value pairs with a declared data types.</p> <p>You can also set the title, status, and customer profile of the case through the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters. Don't set the same value both at the top level and in <code>fields</code>.</p> <p>When creating a case from a template that has tag propagation configurations, the specified tags are automatically applied to the case.</p> <p>The following field is always required when creating a case:</p> <ul> <li> <p> <code>title</code> - Provide it in <code>fields</code> or through the top-level <code>title</code> parameter.</p> </li> </ul> <p>The following field may be required depending on the template configuration:</p> <ul> <li> <p> <code>customer_id</code> - Required only if the template's <code>requiredFields</code> list includes <code>customer_id</code>. When required, provide the full customer profile ARN in this format: <code>arn:aws:profile:your_AWS_Region:your_AWS_account_ID:domains/your_profiles_domain_name/profiles/profile_ID</code>. When not required, the field is optional and can be omitted, added, changed, or removed after case creation.</p> </li> </ul>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain. </p>
-            template_id: <p>A unique identifier of a template.</p>
-            fields: <p>An array of objects with field ID (matching ListFields/DescribeField) and value union data.</p>
+            template_id: <p>A unique identifier of a template. Provide <code>templateId</code> or <code>templateName</code>, not both.</p>
+            fields: <p>An array of objects with field ID (matching ListFields/DescribeField) and value union data. You can identify a field by its name instead of its ID. You can omit this list when the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters provide all the values that you set.</p>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
             tags: <p>A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.</p>
+            customer_id: <p>The ARN of the customer profile to associate with the case. You can set it here or as the <code>customer_id</code> field in <code>fields</code>, but not both.</p>
+            title: <p>The title of the case. You can set the title here or as the <code>title</code> field in <code>fields</code>, but not both.</p>
+            status: <p>The status of the case. You can set the status here or as the <code>status</code> field in <code>fields</code>, but not both.</p>
+            template_name: <p>The name of the template. You can provide <code>templateName</code> instead of <code>templateId</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -528,10 +543,12 @@ class AsyncConnectCasesClient:
             config_overrides, OperationLogging("CreateCase", redact_input=_redact_input)
         )
         input_: capo_connectcases.types.create_case_request.CreateCaseRequest = {
-            "domain_id": domain_id,
-            "template_id": template_id,
-            "fields": fields,
+            "domain_id": domain_id
         }
+        if template_id is not None:
+            input_["template_id"] = template_id
+        if fields is not None:
+            input_["fields"] = fields
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
@@ -539,6 +556,14 @@ class AsyncConnectCasesClient:
             input_["performed_by"] = performed_by
         if tags is not None:
             input_["tags"] = tags
+        if customer_id is not None:
+            input_["customer_id"] = customer_id
+        if title is not None:
+            input_["title"] = title
+        if status is not None:
+            input_["status"] = status
+        if template_name is not None:
+            input_["template_name"] = template_name
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -552,18 +577,24 @@ class AsyncConnectCasesClient:
         self,
         case_id: "capo_connectcases.types.case_id.CaseId",
         domain_id: "capo_connectcases.types.domain_id.DomainId",
-        fields: "capo_connectcases.types.field_identifier_list.FieldIdentifierList",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        fields: Optional[
+            "capo_connectcases.types.field_identifier_list.FieldIdentifierList"
+        ] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.get_case_response.GetCaseResponse":
-        """<p>Returns information about a specific case if it exists. </p>
+        """<p>Returns information about a specific case if it exists. </p> <p>To return all fields on the case, omit <code>fields</code> or provide an empty list. For a case with many fields, the response can be large. If you need only some fields, list them in <code>fields</code>.</p>
 
         Args:
             case_id: <p>A unique identifier of the case.</p>
             domain_id: <p>The unique identifier of the Cases domain. </p>
-            fields: <p>A list of unique field identifiers. </p>
+            fields: <p>A list of unique field identifiers. To return all fields on the case, omit this list or provide an empty list. To return all fields, you must have permission to access every field on the case.</p>
             next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            identifier_type: <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -595,10 +626,13 @@ class AsyncConnectCasesClient:
         input_: capo_connectcases.types.get_case_request.GetCaseRequest = {
             "case_id": case_id,
             "domain_id": domain_id,
-            "fields": fields,
         }
+        if fields is not None:
+            input_["fields"] = fields
         if next_token is not None:
             input_["next_token"] = next_token
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -612,19 +646,25 @@ class AsyncConnectCasesClient:
         self,
         case_id: "capo_connectcases.types.case_id.CaseId",
         domain_id: "capo_connectcases.types.domain_id.DomainId",
-        fields: "capo_connectcases.types.field_identifier_list.FieldIdentifierList",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        fields: Optional[
+            "capo_connectcases.types.field_identifier_list.FieldIdentifierList"
+        ] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "AsyncIterator[capo_connectcases.types.get_case_response.GetCaseResponse]":
         _token = next_token
         while True:
             _response = await self.get_case(
                 case_id=case_id,
                 domain_id=domain_id,
-                fields=fields,
                 config_overrides=config_overrides,
+                fields=fields,
                 next_token=_token,
+                identifier_type=identifier_type,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -636,17 +676,31 @@ class AsyncConnectCasesClient:
         self,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_id: "capo_connectcases.types.case_id.CaseId",
-        fields: "capo_connectcases.types.field_value_list.FieldValueList",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        fields: Optional[
+            "capo_connectcases.types.field_value_list.FieldValueList"
+        ] = None,
         performed_by: Optional["capo_connectcases.types.user_union.UserUnion"] = None,
+        customer_id: Optional[
+            "capo_connectcases.types.customer_profile_arn.CustomerProfileArn"
+        ] = None,
+        title: Optional["capo_connectcases.types.case_title.CaseTitle"] = None,
+        status: Optional["capo_connectcases.types.case_status.CaseStatus"] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.update_case_response.UpdateCaseResponse":
-        """<note> <p>If you provide a value for <code>PerformedBy.UserArn</code>, you must also have the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">connect:DescribeUser</a> permission on the user ARN that you provide.</p> </note> <p>Updates the values of fields on a case. Fields to be updated are received as an array of id/value pairs identical to the <code>CreateCase</code> input.</p> <p>If the case is the secondary case of a merge that is running, the request fails with a <code>ConflictException</code>. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>.</p> <p>If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.</p>
+        """<note> <p>If you provide a value for <code>PerformedBy.UserArn</code>, you must also have the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">connect:DescribeUser</a> permission on the user ARN that you provide.</p> </note> <p>Updates the values of fields on a case. Fields to be updated are received as an array of id/value pairs identical to the <code>CreateCase</code> input.</p> <p>You can also update the title, status, and customer profile of the case through the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters. Don't set the same value both at the top level and in <code>fields</code>.</p> <p>If the case is the secondary case of a merge that is running, the request fails with a <code>ConflictException</code>. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>.</p> <p>If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.</p>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain. </p>
             case_id: <p>A unique identifier of the case.</p>
-            fields: <p>An array of objects with <code>fieldId</code> (matching ListFields/DescribeField) and value union data, structured identical to <code>CreateCase</code>.</p>
+            fields: <p>An array of objects with <code>fieldId</code> (matching ListFields/DescribeField) and value union data, structured identical to <code>CreateCase</code>. You can omit this list when you update only the top-level <code>title</code>, <code>status</code>, or <code>customerId</code> parameters.</p>
+            customer_id: <p>The ARN of the customer profile to associate with the case. You can set it here or as the <code>customer_id</code> field in <code>fields</code>, but not both.</p>
+            title: <p>The new title of the case. You can set the title here or as the <code>title</code> field in <code>fields</code>, but not both.</p>
+            status: <p>The new status of the case. You can set the status here or as the <code>status</code> field in <code>fields</code>, but not both.</p>
+            identifier_type: <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -686,10 +740,19 @@ class AsyncConnectCasesClient:
         input_: capo_connectcases.types.update_case_request.UpdateCaseRequest = {
             "domain_id": domain_id,
             "case_id": case_id,
-            "fields": fields,
         }
+        if fields is not None:
+            input_["fields"] = fields
         if performed_by is not None:
             input_["performed_by"] = performed_by
+        if customer_id is not None:
+            input_["customer_id"] = customer_id
+        if title is not None:
+            input_["title"] = title
+        if status is not None:
+            input_["status"] = status
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -705,12 +768,16 @@ class AsyncConnectCasesClient:
         case_id: "capo_connectcases.types.case_id.CaseId",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.delete_case_response.DeleteCaseResponse":
         """<p> The DeleteCase API permanently deletes a case and all its associated resources from the cases data store. After a successful deletion, you cannot:</p> <ul> <li> <p>Retrieve related items</p> </li> <li> <p>Access audit history</p> </li> <li> <p>Perform any operations that require the CaseID</p> </li> </ul> <p>You can't delete a case while it's part of a merge that is running, as either the primary or the secondary case. The request fails with a <code>ConflictException</code>. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>.</p> <important> <p>This action is irreversible. After you delete a case, you cannot recover its data.</p> </important>
 
         Args:
             domain_id: <p>A unique identifier of the Cases domain.</p>
             case_id: <p>A unique identifier of the case.</p>
+            identifier_type: <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -744,6 +811,8 @@ class AsyncConnectCasesClient:
             "domain_id": domain_id,
             "case_id": case_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1084,7 +1153,7 @@ class AsyncConnectCasesClient:
         Args:
             domain_id: <p>The unique identifier of the Cases domain. </p>
             cases: <p>The list of cases to update. All cases must belong to the same domain.</p>
-            fields: <p>An array of objects, each with a <code>fieldIdentifier</code> and a <code>value</code>. You can identify each field by its ID or by its name; identifying a field by name is supported only in <code>BatchUpdateCase</code>. The same field values are applied to every case in the request. This field must be present, but can be an empty list when you provide the top-level <code>title</code>, <code>status</code>, or <code>customerId</code> parameters. Do not include <code>title</code>, <code>status</code>, or <code>customerId</code> in this list; set those values only through their top-level parameters. Duplicating them in <code>fields</code> results in a validation error.</p>
+            fields: <p>An array of objects, each with a <code>fieldIdentifier</code> and a <code>value</code>. You can identify each field by its ID or by its name. The same field values are applied to every case in the request. This field must be present, but can be an empty list when you provide the top-level <code>title</code>, <code>status</code>, or <code>customerId</code> parameters. Do not include <code>title</code>, <code>status</code>, or <code>customerId</code> in this list; set those values only through their top-level parameters. Duplicating them in <code>fields</code> results in a validation error.</p>
             performed_by: <p>The entity that performed the action.</p>
             title: <p>The title to apply to all cases in the request.</p>
             status: <p>The status to apply to all cases in the request.</p>
@@ -1358,10 +1427,13 @@ class AsyncConnectCasesClient:
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         performed_by: Optional["capo_connectcases.types.user_union.UserUnion"] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> (
         "capo_connectcases.types.create_related_item_response.CreateRelatedItemResponse"
     ):
-        """<p>Creates a related item (comments, tasks, and contacts) and associates it with a case.</p> <p>There's a quota for the number of fields allowed in a Custom type related item. See <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect Customer Cases quotas</a>.</p> <p>There's a quota for the number of SLAs that can be attached to a case. See <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect Customer Cases quotas</a>.</p> <p> <b>Use cases</b> </p> <p>Following are examples of related items that you may want to associate with a case:</p> <ul> <li> <p>Related contacts, such as calls, chats, emails tasks</p> </li> <li> <p>Comments, for agent notes</p> </li> <li> <p>SLAs, to capture target resolution goals</p> </li> <li> <p>Cases, to capture related Connect Customer Cases</p> </li> <li> <p>Files, such as policy documentation or customer-provided attachments</p> </li> <li> <p>Custom related items, which provide flexibility for you to define related items that such as bookings, orders, products, notices, and more</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>If you are associating a contact to a case by passing in <code>Contact</code> for a <code>type</code>, you must have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeContact.html">DescribeContact</a> permission on the ARN of the contact that you provide in <code>content.contact.contactArn</code>.</p> </li> <li> <p>A Related Item is a resource that is associated with a case. It may or may not have an external identifier linking it to an external resource (for example, a <code>contactArn</code>). All Related Items have their own internal identifier, the <code>relatedItemArn</code>. Examples of related items include <code>comments</code> and <code>contacts</code>.</p> </li> <li> <p>If you provide a value for <code>performedBy.userArn</code>, you must also have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">DescribeUser</a> permission on the ARN of the user that you provide.</p> </li> <li> <p>If the case is the secondary case of a merge that is running, the request fails with a <code>ConflictException</code>. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
+        """<p>Creates a related item (comments, tasks, and contacts) and associates it with a case.</p> <p>There are quotas for the number of fields that you can add to a Custom type related item and for the number of service level agreements (SLAs) that you can attach to a case. See <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect Customer Cases quotas</a>.</p> <p> <b>Use cases</b> </p> <p>Following are examples of related items that you may want to associate with a case:</p> <ul> <li> <p>Related contacts, such as calls, chats, emails tasks</p> </li> <li> <p>Comments, for agent notes</p> </li> <li> <p>SLAs, to capture target resolution goals</p> </li> <li> <p>Cases, to capture related Connect Customer Cases</p> </li> <li> <p>Files, such as policy documentation or customer-provided attachments</p> </li> <li> <p>Custom related items, which provide flexibility for you to define related items that such as bookings, orders, products, notices, and more</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>If you are associating a contact to a case by passing in <code>Contact</code> for a <code>type</code>, you must have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeContact.html">DescribeContact</a> permission on the ARN of the contact that you provide in <code>content.contact.contactArn</code>.</p> </li> <li> <p>A Related Item is a resource that is associated with a case. It may or may not have an external identifier linking it to an external resource (for example, a <code>contactArn</code>). All Related Items have their own internal identifier, the <code>relatedItemArn</code>. Examples of related items include <code>comments</code> and <code>contacts</code>.</p> </li> <li> <p>If you provide a value for <code>performedBy.userArn</code>, you must also have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">DescribeUser</a> permission on the ARN of the user that you provide.</p> </li> <li> <p>If the case is the secondary case of a merge that is running, the request fails with a <code>ConflictException</code>. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain. </p>
@@ -1369,6 +1441,7 @@ class AsyncConnectCasesClient:
             type: <p>The type of a related item.</p>
             content: <p>The content of a related item to be created.</p>
             performed_by: <p>Represents the creator of the related item.</p>
+            identifier_type: <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1417,6 +1490,8 @@ class AsyncConnectCasesClient:
         }
         if performed_by is not None:
             input_["performed_by"] = performed_by
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1435,10 +1510,13 @@ class AsyncConnectCasesClient:
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         performed_by: Optional["capo_connectcases.types.user_union.UserUnion"] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> (
         "capo_connectcases.types.update_related_item_response.UpdateRelatedItemResponse"
     ):
-        """<p>Updates the content of a related item associated with a case. The following related item types are supported:</p> <ul> <li> <p> <b>Comment</b> - Update the text content of an existing comment</p> </li> <li> <p> <b>Custom</b> - Update the fields of a custom related item. You can add, modify, and remove fields from a custom related item. There's a quota for the number of fields allowed in a Custom type related item. See <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect Customer Cases quotas</a>.</p> </li> <li> <p> <b>Sla</b> - Update the target duration (<code>targetSlaMinutes</code>) of an SLA. The new deadline is counted from when the SLA was created. The SLA status is recalculated against the new deadline: an open SLA becomes Active or Overdue, and a completed SLA becomes Met or NotMet.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>When updating a Custom related item, all existing and new fields, and their associated values should be included in the request. Fields not included as part of this request will be removed.</p> </li> <li> <p>If you provide a value for <code>performedBy.userArn</code>, you must also have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">DescribeUser</a> permission on the ARN of the user that you provide.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-fields.html#system-case-fields">System case fields</a> cannot be used in a custom related item.</p> </li> <li> <p>If the case is the secondary case of a merge that is running, the request fails with a <code>ConflictException</code>. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
+        """<p>Updates the content of a related item associated with a case. The following related item types are supported:</p> <ul> <li> <p> <b>Comment</b> - Update the text content of an existing comment</p> </li> <li> <p> <b>Custom</b> - Update the fields of a custom related item. You can add, modify, and remove fields from a custom related item. There's a quota for the number of fields allowed in a Custom type related item. See <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect Customer Cases quotas</a>.</p> </li> <li> <p> <b>Sla</b> - Update the target duration (<code>targetSlaMinutes</code>) of an SLA. The new deadline counts from the SLA's creation time, not from when you make the update. When you update the SLA, Cases recalculates its status against the new deadline: an open SLA becomes Active or Overdue, and a completed SLA becomes Met or NotMet.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>When updating a Custom related item, all existing and new fields, and their associated values should be included in the request. Fields not included as part of this request will be removed.</p> </li> <li> <p>If you provide a value for <code>performedBy.userArn</code>, you must also have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">DescribeUser</a> permission on the ARN of the user that you provide.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-fields.html#system-case-fields">System case fields</a> cannot be used in a custom related item.</p> </li> <li> <p>If the case is the secondary case of a merge that is running, the request fails with a <code>ConflictException</code>. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain. </p>
@@ -1446,6 +1524,7 @@ class AsyncConnectCasesClient:
             related_item_id: <p>Unique identifier of a related item.</p>
             content: <p>The content of a related item to be updated.</p>
             performed_by: <p>Represents the user who performed the update of the related item.</p>
+            identifier_type: <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1509,6 +1588,8 @@ class AsyncConnectCasesClient:
         }
         if performed_by is not None:
             input_["performed_by"] = performed_by
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1525,6 +1606,9 @@ class AsyncConnectCasesClient:
         related_item_id: "capo_connectcases.types.related_item_id.RelatedItemId",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> (
         "capo_connectcases.types.delete_related_item_response.DeleteRelatedItemResponse"
     ):
@@ -1534,6 +1618,7 @@ class AsyncConnectCasesClient:
             domain_id: <p>A unique identifier of the Cases domain.</p>
             case_id: <p>A unique identifier of the case.</p>
             related_item_id: <p>A unique identifier of a related item.</p>
+            identifier_type: <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1568,6 +1653,8 @@ class AsyncConnectCasesClient:
             "case_id": case_id,
             "related_item_id": related_item_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1588,6 +1675,9 @@ class AsyncConnectCasesClient:
         filters: Optional[
             "capo_connectcases.types.related_item_filter_list.RelatedItemFilterList"
         ] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.search_related_items_response.SearchRelatedItemsResponse":
         """<p>Searches for related items that are associated with a case.</p> <note> <p>If no filters are provided, this returns all related items associated with a case.</p> </note>
 
@@ -1597,6 +1687,7 @@ class AsyncConnectCasesClient:
             max_results: <p>The maximum number of results to return per page.</p>
             next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
             filters: <p>The list of types of related items and their parameters to use for filtering.</p>
+            identifier_type: <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1662,6 +1753,8 @@ class AsyncConnectCasesClient:
             input_["next_token"] = next_token
         if filters is not None:
             input_["filters"] = filters
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1682,6 +1775,9 @@ class AsyncConnectCasesClient:
         filters: Optional[
             "capo_connectcases.types.related_item_filter_list.RelatedItemFilterList"
         ] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "AsyncIterator[capo_connectcases.types.search_related_items_response_item.SearchRelatedItemsResponseItem]":
         _token = next_token
         while True:
@@ -1692,6 +1788,7 @@ class AsyncConnectCasesClient:
                 max_results=max_results,
                 next_token=_token,
                 filters=filters,
+                identifier_type=identifier_type,
             )
             _page = _resolve_path(_response, ("related_items",))
             for _item in _page or []:
@@ -1778,6 +1875,9 @@ class AsyncConnectCasesClient:
         rule: Optional[
             "capo_connectcases.types.case_rule_details.CaseRuleDetails"
         ] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.update_case_rule_response.UpdateCaseRuleResponse":
         """<p>Updates a case rule. In the Connect Customer admin website, case rules are known as <i>case field conditions</i>. For more information about case field conditions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">Add case field conditions to a case template</a>.</p>
 
@@ -1787,6 +1887,7 @@ class AsyncConnectCasesClient:
             name: <p>Name of the case rule.</p>
             description: <p>Description of a case rule.</p>
             rule: <p>Represents what rule type should take place, under what conditions.</p>
+            identifier_type: <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1827,6 +1928,8 @@ class AsyncConnectCasesClient:
             input_["description"] = description
         if rule is not None:
             input_["rule"] = rule
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1842,12 +1945,16 @@ class AsyncConnectCasesClient:
         case_rule_id: "capo_connectcases.types.case_rule_id.CaseRuleId",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.delete_case_rule_response.DeleteCaseRuleResponse":
         """<p>Deletes a case rule. In the Connect Customer admin website, case rules are known as <i>case field conditions</i>. For more information about case field conditions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">Add case field conditions to a case template</a>.</p>
 
         Args:
             domain_id: <p>Unique identifier of a Cases domain.</p>
             case_rule_id: <p>Unique identifier of a case rule.</p>
+            identifier_type: <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1880,6 +1987,8 @@ class AsyncConnectCasesClient:
             "domain_id": domain_id,
             "case_rule_id": case_rule_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -2563,6 +2672,9 @@ class AsyncConnectCasesClient:
         attributes: Optional[
             "capo_connectcases.types.field_attributes.FieldAttributes"
         ] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.update_field_response.UpdateFieldResponse":
         """<p>Updates the properties of an existing field. </p>
 
@@ -2572,6 +2684,7 @@ class AsyncConnectCasesClient:
             name: <p>The name of the field.</p>
             description: <p>The description of a field.</p>
             attributes: <p>Union of field attributes.</p>
+            identifier_type: <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2611,6 +2724,8 @@ class AsyncConnectCasesClient:
             input_["description"] = description
         if attributes is not None:
             input_["attributes"] = attributes
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -2626,12 +2741,16 @@ class AsyncConnectCasesClient:
         field_id: "capo_connectcases.types.field_id.FieldId",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.delete_field_response.DeleteFieldResponse":
         """<p>Deletes a field from a Cases template.</p> <p>After a field is deleted:</p> <ul> <li> <p>You can still retrieve the field by calling <code>BatchGetField</code>.</p> </li> <li> <p>You cannot update a deleted field by calling <code>UpdateField</code>; it throws a <code>ValidationException</code>.</p> </li> <li> <p>Deleted fields are not included in the <code>ListFields</code> response.</p> </li> <li> <p>Calling <code>CreateCase</code> with a deleted field throws a <code>ValidationException</code> denoting which field identifiers in the request have been deleted.</p> </li> <li> <p>Calling <code>GetCase</code> with a deleted field identifier returns the deleted field's value if one exists.</p> </li> <li> <p>Calling <code>UpdateCase</code> with a deleted field ID throws a <code>ValidationException</code> if the case does not already contain a value for the deleted field. Otherwise it succeeds, allowing you to update or remove (using <code>emptyValue: {}</code>) the field's value from the case.</p> </li> <li> <p> <code>GetTemplate</code> does not return field IDs for deleted fields.</p> </li> <li> <p> <code>GetLayout</code> does not return field IDs for deleted fields.</p> </li> <li> <p>Calling <code>SearchCases</code> with the deleted field ID as a filter returns any cases that have a value for the deleted field that matches the filter criteria.</p> </li> <li> <p>Calling <code>SearchCases</code> with a <code>searchTerm</code> value that matches a deleted field's value on a case returns the case in the response.</p> </li> <li> <p>Calling <code>BatchPutFieldOptions</code> with a deleted field ID throw a <code>ValidationException</code>.</p> </li> <li> <p>Calling <code>GetCaseEventConfiguration</code> does not return field IDs for deleted fields.</p> </li> </ul>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain.</p>
             field_id: <p>Unique identifier of the field.</p>
+            identifier_type: <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2666,6 +2785,8 @@ class AsyncConnectCasesClient:
             "domain_id": domain_id,
             "field_id": field_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -3022,12 +3143,16 @@ class AsyncConnectCasesClient:
         layout_id: "capo_connectcases.types.layout_id.LayoutId",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.get_layout_response.GetLayoutResponse":
         """<p>Returns the details for the requested layout.</p>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain. </p>
             layout_id: <p>The unique identifier of the layout.</p>
+            identifier_type: <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3060,6 +3185,8 @@ class AsyncConnectCasesClient:
             "domain_id": domain_id,
             "layout_id": layout_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -3079,6 +3206,9 @@ class AsyncConnectCasesClient:
         content: Optional[
             "capo_connectcases.types.layout_content.LayoutContent"
         ] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.update_layout_response.UpdateLayoutResponse":
         """<p>Updates the attributes of an existing layout.</p> <p>If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.</p> <p>A <code>ValidationException</code> is returned when you add non-existent <code>fieldIds</code> to a layout.</p> <note> <p>Title and Status fields cannot be part of layouts because they are not configurable.</p> </note>
 
@@ -3087,6 +3217,7 @@ class AsyncConnectCasesClient:
             layout_id: <p>The unique identifier of the layout.</p>
             name: <p>The name of the layout. It must be unique per domain.</p>
             content: <p>Information about which fields will be present in the layout, the order of the fields.</p>
+            identifier_type: <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3125,6 +3256,8 @@ class AsyncConnectCasesClient:
             input_["name"] = name
         if content is not None:
             input_["content"] = content
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -3140,12 +3273,16 @@ class AsyncConnectCasesClient:
         layout_id: "capo_connectcases.types.layout_id.LayoutId",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.delete_layout_response.DeleteLayoutResponse":
         """<p>Deletes a layout from a Cases template. You can delete up to 100 layouts per domain.</p> <p>After a layout is deleted:</p> <ul> <li> <p>You can still retrieve the layout by calling <code>GetLayout</code>.</p> </li> <li> <p>You cannot update a deleted layout by calling <code>UpdateLayout</code>; it throws a <code>ValidationException</code>.</p> </li> <li> <p>Deleted layouts are not included in the <code>ListLayouts</code> response.</p> </li> </ul>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain.</p>
             layout_id: <p>The unique identifier of the layout.</p>
+            identifier_type: <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3179,6 +3316,8 @@ class AsyncConnectCasesClient:
             "domain_id": domain_id,
             "layout_id": layout_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -3365,12 +3504,16 @@ class AsyncConnectCasesClient:
         template_id: "capo_connectcases.types.template_id.TemplateId",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.get_template_response.GetTemplateResponse":
         """<p>Returns the details for the requested template. Other template APIs are: </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_CreateTemplate.html">CreateTemplate</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_DeleteTemplate.html">DeleteTemplate</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_ListTemplates.html">ListTemplates</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_UpdateTemplate.html">UpdateTemplate</a> </p> </li> </ul>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain. </p>
             template_id: <p>A unique identifier of a template.</p>
+            identifier_type: <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3403,6 +3546,8 @@ class AsyncConnectCasesClient:
             "domain_id": domain_id,
             "template_id": template_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -3437,6 +3582,9 @@ class AsyncConnectCasesClient:
         tag_propagation_configurations: Optional[
             "capo_connectcases.types.tag_propagation_configuration_list.TagPropagationConfigurationList"
         ] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.update_template_response.UpdateTemplateResponse":
         """<p>Updates the attributes of an existing template. The template attributes that can be modified include <code>name</code>, <code>description</code>, <code>layoutConfiguration</code>, <code>requiredFields</code>, and <code>status</code>. At least one of these attributes must not be null. If a null value is provided for a given attribute, that attribute is ignored and its current value is preserved.</p> <p>Other template APIs are:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_CreateTemplate.html">CreateTemplate</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_DeleteTemplate.html">DeleteTemplate</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_GetTemplate.html">GetTemplate</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_ListTemplates.html">ListTemplates</a> </p> </li> </ul>
 
@@ -3450,6 +3598,7 @@ class AsyncConnectCasesClient:
             status: <p>The status of the template.</p>
             rules: <p>A list of case rules (also known as <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">case field conditions</a>) on a template.</p>
             tag_propagation_configurations: <p>Defines tag propagation configuration for resources created within a domain. Tags specified here will be automatically applied to resources being created for the specified resource type.</p>
+            identifier_type: <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3498,6 +3647,8 @@ class AsyncConnectCasesClient:
             input_["rules"] = rules
         if tag_propagation_configurations is not None:
             input_["tag_propagation_configurations"] = tag_propagation_configurations
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -3513,12 +3664,16 @@ class AsyncConnectCasesClient:
         template_id: "capo_connectcases.types.template_id.TemplateId",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.delete_template_response.DeleteTemplateResponse":
         """<p>Deletes a Cases template. You can delete up to 100 templates per domain.</p> <p>After a Cases template is deleted:</p> <ul> <li> <p>You can still retrieve the template by calling <code>GetTemplate</code>.</p> </li> <li> <p>You cannot update the template. </p> </li> <li> <p>You cannot create a case by using the deleted template.</p> </li> <li> <p>Deleted templates are not included in the <code>ListTemplates</code> response.</p> </li> </ul>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain.</p>
             template_id: <p>A unique identifier of a template.</p>
+            identifier_type: <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3552,6 +3707,8 @@ class AsyncConnectCasesClient:
             "domain_id": domain_id,
             "template_id": template_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

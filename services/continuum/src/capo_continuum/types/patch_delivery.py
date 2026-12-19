@@ -14,15 +14,15 @@ if TYPE_CHECKING:
 
 class PatchDelivery(TypedDict, closed=True):
     status: "capo_continuum.types.delivery_status.DeliveryStatus"
-    """How far delivery to the destination has progressed."""
+    """<p>The current status of the resource.</p>"""
     target: NotRequired["capo_continuum.types.destination_target.DestinationTarget"]
-    """Where the patch was or will be delivered. Absent while the destination is still being resolved, or when delivery was skipped before a destination was known."""
+    """<p>The target.</p>"""
     updated_at: "datetime.datetime"
-    """When the delivery status last changed."""
+    """<p>The timestamp when the resource was last updated.</p>"""
     change_request: NotRequired[
         "capo_continuum.types.delivered_change_request.DeliveredChangeRequest"
     ]
-    """The pull request (GitHub) or merge request (GitLab) this patch was delivered as, as Continuum last read it from the provider. Absent until Continuum first reads it, and for deliveries that are not a pull or merge request."""
+    """<p>The pull request (GitHub) or merge request (GitLab) this patch was delivered as, as Continuum last read it from the provider. Absent until Continuum first reads it, and for deliveries that are not a pull or merge request.</p>"""
 
 
 # --- restJson1 ser/de ---

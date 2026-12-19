@@ -20,11 +20,11 @@ class StripeConfigurationOutput(TypedDict, closed=True):
     restricted_key_json_key: NotRequired[
         "capo_bedrock_agentcore_control.types.secret_json_key_type.SecretJsonKeyType"
     ]
-    """The key within the Secrets Manager secret's JSON payload that holds the restricted key. Present only when the secret stores the value under a named key rather than as the whole payload."""
+    """<p>The key in the secret's JSON value that holds the restricted key. Present only when the secret stores the restricted key under a named key.</p>"""
     restricted_key_source: NotRequired[
         "capo_bedrock_agentcore_control.types.secret_source_type.SecretSourceType"
     ]
-    """Where the restricted key is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference)."""
+    """<p>Where the restricted key is stored.</p> <ul> <li> <p> <code>MANAGED</code> - AgentCore stores the restricted key.</p> </li> <li> <p> <code>EXTERNAL</code> - The restricted key is in your own Amazon Web Services Secrets Manager secret.</p> </li> </ul>"""
     connected_account_id: NotRequired[
         "capo_bedrock_agentcore_control.types.stripe_connected_account_id_type.StripeConnectedAccountIdType"
     ]
@@ -32,7 +32,7 @@ class StripeConfigurationOutput(TypedDict, closed=True):
     publishable_key: NotRequired[
         "capo_bedrock_agentcore_control.types.stripe_publishable_key_type.StripePublishableKeyType"
     ]
-    """Stripe publishable key stored on the provider record. Present only when the merchant supplied one at create/update. Public by design, so it is echoed in plaintext, not as a secret ARN."""
+    """<p>The Stripe publishable key. Present only if you provided one.</p>"""
 
 
 # --- restJson1 ser/de ---

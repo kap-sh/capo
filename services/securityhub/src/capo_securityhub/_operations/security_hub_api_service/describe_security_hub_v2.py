@@ -18,6 +18,7 @@ import capo_securityhub.errors.validation_exception
 import capo_securityhub.types.describe_security_hub_v2_request
 import capo_securityhub.types.describe_security_hub_v2_response
 import capo_securityhub.types.features
+import capo_securityhub.types.security_hub_plan
 from capo_securityhub._protocol.errors import parse_error_metadata_json
 from capo_securityhub._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_securityhub._services._pipeline import (

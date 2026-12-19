@@ -20,6 +20,7 @@ import capo_sagemaker.types.create_training_job_request
 import capo_sagemaker.types.create_training_job_response
 import capo_sagemaker.types.debug_hook_config
 import capo_sagemaker.types.debug_rule_configurations
+import capo_sagemaker.types.detailed_observability_config
 import capo_sagemaker.types.experiment_config
 import capo_sagemaker.types.hyper_parameters
 import capo_sagemaker.types.infra_check_config

@@ -21,7 +21,13 @@ class DisassociateMpaTeamInput(TypedDict, closed=True):
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: DisassociateMpaTeamInput) -> dict:
     out: dict = {}
-    out["Action"] = value["action"]
+    import capo_payment_cryptography.types.mpa_operation
+
+    out["Action"] = (
+        capo_payment_cryptography.types.mpa_operation.serialize_aws_json_1_0(
+            value["action"]
+        )
+    )
     if "requester_comment" in value:
         out["RequesterComment"] = value["requester_comment"]
     return out
@@ -30,9 +36,19 @@ def serialize_aws_json_1_0(value: DisassociateMpaTeamInput) -> dict:
 def deserialize_aws_json_1_0(data: dict) -> DisassociateMpaTeamInput:
     out: DisassociateMpaTeamInput = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
-        out["action"] = data["Action"]
+        import capo_payment_cryptography.types.mpa_operation
+
+        out["action"] = (
+            capo_payment_cryptography.types.mpa_operation.deserialize_aws_json_1_0(
+                data["Action"]
+            )
+        )
     else:
-        out["action"] = ""
+        import typing
+
+        out["action"] = typing.cast(
+            "capo_payment_cryptography.types.mpa_operation.MpaOperation", ""
+        )
     if data.get("RequesterComment") is not None:
         out["requester_comment"] = data["RequesterComment"]
     return out

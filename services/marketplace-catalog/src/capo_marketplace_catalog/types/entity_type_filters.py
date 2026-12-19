@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     import capo_marketplace_catalog.types.machine_learning_product_filters
     import capo_marketplace_catalog.types.offer_filters
     import capo_marketplace_catalog.types.offer_set_filters
+    import capo_marketplace_catalog.types.principal_offer_filters
     import capo_marketplace_catalog.types.resale_authorization_filters
     import capo_marketplace_catalog.types.saa_s_product_filters
     import capo_marketplace_catalog.types.subsidiary_authorization_filters
@@ -40,6 +41,12 @@ class EntityTypeFiltersAmiProductFiltersMember(TypedDict, closed=True):
 
 class EntityTypeFiltersOfferFiltersMember(TypedDict, closed=True):
     OfferFilters: "capo_marketplace_catalog.types.offer_filters.OfferFilters"
+
+
+class EntityTypeFiltersPrincipalOfferFiltersMember(TypedDict, closed=True):
+    PrincipalOfferFilters: (
+        "capo_marketplace_catalog.types.principal_offer_filters.PrincipalOfferFilters"
+    )
 
 
 class EntityTypeFiltersContainerProductFiltersMember(TypedDict, closed=True):
@@ -73,6 +80,7 @@ EntityTypeFilters: TypeAlias = (
     | EntityTypeFiltersSaaSProductFiltersMember
     | EntityTypeFiltersAmiProductFiltersMember
     | EntityTypeFiltersOfferFiltersMember
+    | EntityTypeFiltersPrincipalOfferFiltersMember
     | EntityTypeFiltersContainerProductFiltersMember
     | EntityTypeFiltersResaleAuthorizationFiltersMember
     | EntityTypeFiltersMachineLearningProductFiltersMember
@@ -119,6 +127,14 @@ def serialize_json(value: EntityTypeFilters) -> dict:
         return {
             "OfferFilters": capo_marketplace_catalog.types.offer_filters.serialize_json(
                 value["OfferFilters"]
+            )
+        }
+    elif "PrincipalOfferFilters" in value:
+        import capo_marketplace_catalog.types.principal_offer_filters
+
+        return {
+            "PrincipalOfferFilters": capo_marketplace_catalog.types.principal_offer_filters.serialize_json(
+                value["PrincipalOfferFilters"]
             )
         }
     elif "ContainerProductFilters" in value:
@@ -204,6 +220,14 @@ def deserialize_json(data: dict) -> EntityTypeFilters:
         return {
             "OfferFilters": capo_marketplace_catalog.types.offer_filters.deserialize_json(
                 data["OfferFilters"]
+            )
+        }
+    elif data.get("PrincipalOfferFilters") is not None:
+        import capo_marketplace_catalog.types.principal_offer_filters
+
+        return {
+            "PrincipalOfferFilters": capo_marketplace_catalog.types.principal_offer_filters.deserialize_json(
+                data["PrincipalOfferFilters"]
             )
         }
     elif data.get("ContainerProductFilters") is not None:

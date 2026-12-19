@@ -88,7 +88,7 @@ class UpdateFunctionConfigurationRequest(TypedDict, closed=True):
     accelerator_config: NotRequired[
         "capo_lambda.types.accelerator_config.AcceleratorConfig"
     ]
-    """<p>The accelerator resource settings for a Lambda execution environment.</p>"""
+    """<p>The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (<code>CapacityProviderConfig</code>) for Lambda Managed Instances.</p>"""
 
 
 # --- restJson1 ser/de ---

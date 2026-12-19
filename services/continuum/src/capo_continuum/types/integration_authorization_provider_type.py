@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Provider accepted by StartIntegrationAuthorization. The authorization code the provider returns is redeemed by CreateIntegration's matching arm."""
+"""<p>Provider accepted by StartIntegrationAuthorization. The authorization code the provider returns is redeemed by CreateIntegration's matching arm.</p>"""
 IntegrationAuthorizationProviderType: TypeAlias = Literal["GITHUB",]
 
 

@@ -23,8 +23,20 @@ class GetParametersForExportInput(TypedDict, closed=True):
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: GetParametersForExportInput) -> dict:
     out: dict = {}
-    out["KeyMaterialType"] = value["key_material_type"]
-    out["SigningKeyAlgorithm"] = value["signing_key_algorithm"]
+    import capo_payment_cryptography.types.key_material_type
+
+    out["KeyMaterialType"] = (
+        capo_payment_cryptography.types.key_material_type.serialize_aws_json_1_0(
+            value["key_material_type"]
+        )
+    )
+    import capo_payment_cryptography.types.key_algorithm
+
+    out["SigningKeyAlgorithm"] = (
+        capo_payment_cryptography.types.key_algorithm.serialize_aws_json_1_0(
+            value["signing_key_algorithm"]
+        )
+    )
     if "reuse_last_generated_token" in value:
         out["ReuseLastGeneratedToken"] = value["reuse_last_generated_token"]
     return out
@@ -33,13 +45,33 @@ def serialize_aws_json_1_0(value: GetParametersForExportInput) -> dict:
 def deserialize_aws_json_1_0(data: dict) -> GetParametersForExportInput:
     out: GetParametersForExportInput = {}  # type: ignore[typeddict-item]
     if data.get("KeyMaterialType") is not None:
-        out["key_material_type"] = data["KeyMaterialType"]
+        import capo_payment_cryptography.types.key_material_type
+
+        out["key_material_type"] = (
+            capo_payment_cryptography.types.key_material_type.deserialize_aws_json_1_0(
+                data["KeyMaterialType"]
+            )
+        )
     else:
-        out["key_material_type"] = ""
+        import typing
+
+        out["key_material_type"] = typing.cast(
+            "capo_payment_cryptography.types.key_material_type.KeyMaterialType", ""
+        )
     if data.get("SigningKeyAlgorithm") is not None:
-        out["signing_key_algorithm"] = data["SigningKeyAlgorithm"]
+        import capo_payment_cryptography.types.key_algorithm
+
+        out["signing_key_algorithm"] = (
+            capo_payment_cryptography.types.key_algorithm.deserialize_aws_json_1_0(
+                data["SigningKeyAlgorithm"]
+            )
+        )
     else:
-        out["signing_key_algorithm"] = ""
+        import typing
+
+        out["signing_key_algorithm"] = typing.cast(
+            "capo_payment_cryptography.types.key_algorithm.KeyAlgorithm", ""
+        )
     if data.get("ReuseLastGeneratedToken") is not None:
         out["reuse_last_generated_token"] = data["ReuseLastGeneratedToken"]
     return out

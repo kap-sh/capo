@@ -13,27 +13,27 @@ if TYPE_CHECKING:
 
 class IssuePatchDelivery(TypedDict, closed=True):
     status: "capo_continuum.types.issue_patch_delivery_status.IssuePatchDeliveryStatus"
-    """The overall result, in priority order: FAILED when any patch's destination delivery failed or exhausted its retries; otherwise PENDING while any is still in progress; otherwise SUCCEEDED when at least one was delivered; otherwise SKIPPED."""
+    """<p>The current status of the resource.</p>"""
     patch_count: (
         "capo_continuum.types.issue_patch_delivery_count.IssuePatchDeliveryCount"
     )
-    """Number of the issue's patches that have a destination delivery."""
+    """<p>The patch Count.</p>"""
     succeeded_count: (
         "capo_continuum.types.issue_patch_delivery_count.IssuePatchDeliveryCount"
     )
-    """Number of those patches delivered to their destination."""
+    """<p>The succeeded Count.</p>"""
     failed_count: (
         "capo_continuum.types.issue_patch_delivery_count.IssuePatchDeliveryCount"
     )
-    """Number of those patches whose delivery failed or exhausted its retries."""
+    """<p>The failed Count.</p>"""
     failure_reasons: NotRequired[
         "capo_continuum.types.issue_patch_delivery_failure_reasons.IssuePatchDeliveryFailureReasons"
     ]
-    """Distinct reasons of the failed deliveries, in ascending order. Present only when failedCount is greater than zero."""
+    """<p>The failure Reasons.</p>"""
     skipped_reasons: NotRequired[
         "capo_continuum.types.issue_patch_delivery_skipped_reasons.IssuePatchDeliverySkippedReasons"
     ]
-    """Distinct modeled reasons of the skipped deliveries, in ascending order. Absent when no skipped delivery has a reason."""
+    """<p>Distinct modeled reasons of the skipped deliveries, in ascending order. Absent when no skipped delivery has a reason.</p>"""
 
 
 # --- restJson1 ser/de ---

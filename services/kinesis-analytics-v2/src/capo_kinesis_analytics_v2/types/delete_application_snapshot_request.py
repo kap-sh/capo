@@ -16,7 +16,7 @@ class DeleteApplicationSnapshotRequest(TypedDict, closed=True):
     snapshot_name: "capo_kinesis_analytics_v2.types.snapshot_name.SnapshotName"
     """<p>The identifier for the snapshot delete.</p>"""
     snapshot_creation_timestamp: "capo_kinesis_analytics_v2.types.timestamp.Timestamp"
-    """<p>The creation timestamp of the application snapshot to delete. You can retrieve this value using or .</p>"""
+    """<p>The creation timestamp of the application snapshot to delete. You can retrieve this value using <a>DescribeApplicationSnapshot</a> or <a>ListApplicationSnapshots</a>.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

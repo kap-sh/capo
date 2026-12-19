@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_connectcases.types.case_id
     import capo_connectcases.types.domain_id
+    import capo_connectcases.types.identifier_type
     import capo_connectcases.types.related_item_input_content
     import capo_connectcases.types.related_item_type
     import capo_connectcases.types.user_union
@@ -25,6 +26,10 @@ class CreateRelatedItemRequest(TypedDict, closed=True):
     """<p>The content of a related item to be created.</p>"""
     performed_by: NotRequired["capo_connectcases.types.user_union.UserUnion"]
     """<p>Represents the creator of the related item.</p>"""
+    identifier_type: NotRequired[
+        "capo_connectcases.types.identifier_type.IdentifierType"
+    ]
+    """<p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -75,6 +80,8 @@ def deserialize_json(data: dict) -> CreateRelatedItemRequest:
         out["performed_by"] = capo_connectcases.types.user_union.deserialize_json(
             data["performedBy"]
         )
+    if data.get("identifierType") is not None:
+        out["identifier_type"] = data["identifierType"]
     return out
 
 

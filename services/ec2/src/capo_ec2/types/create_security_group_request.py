@@ -8,6 +8,7 @@ from capo_ec2._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
+    import capo_ec2.types.boxed_integer
     import capo_ec2.types.string
     import capo_ec2.types.tag_specification_list
     import capo_ec2.types.vpc_id
@@ -24,6 +25,8 @@ class CreateSecurityGroupRequest(TypedDict, closed=True):
         "capo_ec2.types.tag_specification_list.TagSpecificationList"
     ]
     """<p>The tags to assign to the security group.</p>"""
+    max_rules: NotRequired["capo_ec2.types.boxed_integer.BoxedInteger"]
+    """<p>The maximum number of inbound or outbound rules for the security group. Use this parameter to set a limit that differs from your quota for inbound or outbound rules per security group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules. The value must be at least 1 and can't exceed your quota for security group rules per network interface.</p>"""
     dry_run: NotRequired["capo_ec2.types.boolean.Boolean"]
     """<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>"""
 
@@ -45,6 +48,8 @@ def serialize_ec2_query(
         capo_ec2.types.tag_specification_list.serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
+    if "max_rules" in value:
+        pairs.append((f"{key_prefix}MaxRules", str(value["max_rules"])))
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
 
@@ -69,6 +74,9 @@ def deserialize_ec2_query(el: Element) -> CreateSecurityGroupRequest:
                 child_tag_specifications
             )
         )
+    child_max_rules = el.find("MaxRules")
+    if child_max_rules is not None:
+        out["max_rules"] = int(child_max_rules.text or "")
     child_dry_run = el.find("dryRun")
     if child_dry_run is not None:
         out["dry_run"] = (child_dry_run.text or "").lower() == "true"

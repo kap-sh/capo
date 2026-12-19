@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_connectcases.types.case_id
     import capo_connectcases.types.domain_id
+    import capo_connectcases.types.identifier_type
     import capo_connectcases.types.next_token
     import capo_connectcases.types.related_item_filter_list
 
@@ -24,6 +25,10 @@ class SearchRelatedItemsRequest(TypedDict, closed=True):
         "capo_connectcases.types.related_item_filter_list.RelatedItemFilterList"
     ]
     """<p>The list of types of related items and their parameters to use for filtering.</p>"""
+    identifier_type: NotRequired[
+        "capo_connectcases.types.identifier_type.IdentifierType"
+    ]
+    """<p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -66,6 +71,8 @@ def deserialize_json(data: dict) -> SearchRelatedItemsRequest:
                 data["filters"]
             )
         )
+    if data.get("identifierType") is not None:
+        out["identifier_type"] = data["identifierType"]
     return out
 
 

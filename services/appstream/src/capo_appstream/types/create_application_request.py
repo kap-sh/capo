@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
-    import capo_appstream.types.arn
+    import capo_appstream.types.app_block_arn
     import capo_appstream.types.description
     import capo_appstream.types.display_name
     import capo_appstream.types.name
@@ -35,7 +35,7 @@ class CreateApplicationRequest(TypedDict, closed=True):
     """<p>The platforms the application supports. WINDOWS_SERVER_2019, AMAZON_LINUX2 and UBUNTU_PRO_2404 are supported for Elastic fleets.</p>"""
     instance_families: NotRequired["capo_appstream.types.string_list.StringList"]
     """<p>The instance families the application supports. Valid values are GENERAL_PURPOSE and GRAPHICS_G4.</p>"""
-    app_block_arn: NotRequired["capo_appstream.types.arn.Arn"]
+    app_block_arn: NotRequired["capo_appstream.types.app_block_arn.AppBlockArn"]
     """<p>The app block ARN to which the application should be associated</p>"""
     tags: NotRequired["capo_appstream.types.tags.Tags"]
     """<p>The tags assigned to the application.</p>"""

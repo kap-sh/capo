@@ -61,6 +61,7 @@ class ImageBuilder(TypedDict, closed=True):
     network_access_configuration: NotRequired[
         "capo_appstream.types.network_access_configuration.NetworkAccessConfiguration"
     ]
+    """<p>The network details for the image builder.</p>"""
     image_builder_errors: NotRequired[
         "capo_appstream.types.resource_errors.ResourceErrors"
     ]
@@ -75,12 +76,12 @@ class ImageBuilder(TypedDict, closed=True):
     """<p>The list of virtual private cloud (VPC) interface endpoint objects. Administrators can connect to the image builder only through the specified endpoints.</p>"""
     root_volume_config: NotRequired["capo_appstream.types.volume_config.VolumeConfig"]
     """<p>The current configuration of the root volume for the image builder, including the storage size in GB.</p>"""
+    disable_imdsv1: NotRequired["capo_appstream.types.boolean_object.BooleanObject"]
+    """<p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the image builder.</p>"""
     latest_appstream_agent_version: NotRequired[
         "capo_appstream.types.latest_appstream_agent_version.LatestAppstreamAgentVersion"
     ]
     """<p>Indicates whether the image builder is using the latest WorkSpaces Applications agent version or not.</p>"""
-    disable_imdsv1: NotRequired["capo_appstream.types.boolean_object.BooleanObject"]
-    """<p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the image builder.</p>"""
     agent_access_config: NotRequired[
         "capo_appstream.types.image_builder_agent_access_config.ImageBuilderAgentAccessConfig"
     ]
@@ -180,6 +181,8 @@ def serialize_aws_json_1_1(value: ImageBuilder) -> dict:
                 value["root_volume_config"]
             )
         )
+    if "disable_imdsv1" in value:
+        out["DisableIMDSV1"] = value["disable_imdsv1"]
     if "latest_appstream_agent_version" in value:
         import capo_appstream.types.latest_appstream_agent_version
 
@@ -188,8 +191,6 @@ def serialize_aws_json_1_1(value: ImageBuilder) -> dict:
                 value["latest_appstream_agent_version"]
             )
         )
-    if "disable_imdsv1" in value:
-        out["DisableIMDSV1"] = value["disable_imdsv1"]
     if "agent_access_config" in value:
         import capo_appstream.types.image_builder_agent_access_config
 
@@ -295,6 +296,8 @@ def deserialize_aws_json_1_1(data: dict) -> ImageBuilder:
                 data["RootVolumeConfig"]
             )
         )
+    if data.get("DisableIMDSV1") is not None:
+        out["disable_imdsv1"] = data["DisableIMDSV1"]
     if data.get("LatestAppstreamAgentVersion") is not None:
         import capo_appstream.types.latest_appstream_agent_version
 
@@ -303,8 +306,6 @@ def deserialize_aws_json_1_1(data: dict) -> ImageBuilder:
                 data["LatestAppstreamAgentVersion"]
             )
         )
-    if data.get("DisableIMDSV1") is not None:
-        out["disable_imdsv1"] = data["DisableIMDSV1"]
     if data.get("AgentAccessConfig") is not None:
         import capo_appstream.types.image_builder_agent_access_config
 
@@ -403,6 +404,8 @@ def serialize_cbor(value: ImageBuilder) -> dict:
         out["RootVolumeConfig"] = capo_appstream.types.volume_config.serialize_cbor(
             value["root_volume_config"]
         )
+    if "disable_imdsv1" in value:
+        out["DisableIMDSV1"] = value["disable_imdsv1"]
     if "latest_appstream_agent_version" in value:
         import capo_appstream.types.latest_appstream_agent_version
 
@@ -411,8 +414,6 @@ def serialize_cbor(value: ImageBuilder) -> dict:
                 value["latest_appstream_agent_version"]
             )
         )
-    if "disable_imdsv1" in value:
-        out["DisableIMDSV1"] = value["disable_imdsv1"]
     if "agent_access_config" in value:
         import capo_appstream.types.image_builder_agent_access_config
 
@@ -514,6 +515,8 @@ def deserialize_cbor(data: dict) -> ImageBuilder:
         out["root_volume_config"] = capo_appstream.types.volume_config.deserialize_cbor(
             data["RootVolumeConfig"]
         )
+    if data.get("DisableIMDSV1") is not None:
+        out["disable_imdsv1"] = data["DisableIMDSV1"]
     if data.get("LatestAppstreamAgentVersion") is not None:
         import capo_appstream.types.latest_appstream_agent_version
 
@@ -522,8 +525,6 @@ def deserialize_cbor(data: dict) -> ImageBuilder:
                 data["LatestAppstreamAgentVersion"]
             )
         )
-    if data.get("DisableIMDSV1") is not None:
-        out["disable_imdsv1"] = data["DisableIMDSV1"]
     if data.get("AgentAccessConfig") is not None:
         import capo_appstream.types.image_builder_agent_access_config
 

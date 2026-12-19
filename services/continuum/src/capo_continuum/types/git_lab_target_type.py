@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Whether a GitLab integration targets an entire group or a single project."""
+"""<p>Whether a GitLab integration targets an entire group or a single project.</p>"""
 GitLabTargetType: TypeAlias = Literal[
     "GROUP",
     "PROJECT",

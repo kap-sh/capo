@@ -155,6 +155,8 @@ class RestoreDBInstanceToPointInTimeMessage(TypedDict, closed=True):
         "capo_rds.types.tag_specification_list.TagSpecificationList"
     ]
     """<p>Tags to assign to resources associated with the DB instance.</p> <p>Valid Values: </p> <ul> <li> <p> <code>auto-backup</code> - The DB instance's automated backup.</p> </li> </ul>"""
+    kms_key_id: NotRequired["capo_rds.types.string.String"]
+    """<p>The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.</p> <p>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key.</p> <p>If you specify a value for the <code>KmsKeyId</code> parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:</p> <ul> <li> <p>Encrypt a DB instance that you restore from an unencrypted source DB instance or automated backup.</p> </li> <li> <p>Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the source DB instance or automated backup.</p> </li> </ul> <p>If you don't specify a value for the <code>KmsKeyId</code> parameter, the following occurs:</p> <ul> <li> <p>If the source DB instance in <code>SourceDBInstanceIdentifier</code> is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the source DB instance.</p> </li> <li> <p>If the source DB instance in <code>SourceDBInstanceIdentifier</code> isn't encrypted, then the restored DB instance isn't encrypted.</p> </li> </ul>"""
     manage_master_user_password: NotRequired[
         "capo_rds.types.boolean_optional.BooleanOptional"
     ]
@@ -419,6 +421,8 @@ def serialize_query(
         capo_rds.types.tag_specification_list.serialize_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecifications"
         )
+    if "kms_key_id" in value:
+        pairs.append((f"{key_prefix}KmsKeyId", str(value["kms_key_id"])))
     if "manage_master_user_password" in value:
         pairs.append(
             (
@@ -666,6 +670,9 @@ def deserialize_query(el: Element) -> RestoreDBInstanceToPointInTimeMessage:
                 child_tag_specifications
             )
         )
+    child_kms_key_id = el.find("KmsKeyId")
+    if child_kms_key_id is not None:
+        out["kms_key_id"] = str(child_kms_key_id.text or "")
     child_manage_master_user_password = el.find("ManageMasterUserPassword")
     if child_manage_master_user_password is not None:
         out["manage_master_user_password"] = (

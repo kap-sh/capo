@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class ListCodeScansOutput(TypedDict, closed=True):
     scans: "capo_continuum.types.code_scan_summaries.CodeScanSummaries"
-    """Customer-visible scans ordered by scanRunId descending."""
+    """<p>The scans.</p>"""
     next_token: NotRequired["capo_continuum.types.next_token.NextToken"]
     """Pagination token for the next page, if present."""
 

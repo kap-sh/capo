@@ -9,6 +9,7 @@ ThrottleReason: TypeAlias = Literal[
     "ReservedFunctionInvocationRateLimitExceeded",
     "CallerRateLimitExceeded",
     "ConcurrentSnapshotCreateLimitExceeded",
+    "ConcurrentJobLimitExceeded",
 ]
 
 

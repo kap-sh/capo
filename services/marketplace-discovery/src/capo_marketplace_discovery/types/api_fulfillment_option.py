@@ -5,6 +5,12 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import datetime
+
+    import capo_marketplace_discovery.types.api_access_configuration_list
+    import capo_marketplace_discovery.types.api_endpoint_list
+    import capo_marketplace_discovery.types.api_quick_launch_status
+    import capo_marketplace_discovery.types.api_type
     import capo_marketplace_discovery.types.aws_supported_service_list
     import capo_marketplace_discovery.types.fulfillment_option_type
 
@@ -22,6 +28,18 @@ class ApiFulfillmentOption(TypedDict, closed=True):
     """<p>Instructions on how to integrate with and use this API.</p>"""
     aws_supported_services: "capo_marketplace_discovery.types.aws_supported_service_list.AwsSupportedServiceList"
     """<p>The AWS services supported by this API integration.</p>"""
+    available_from_time: NotRequired["datetime.datetime"]
+    """<p>The date and time when the fulfillment option became available.</p>"""
+    api_type: NotRequired["capo_marketplace_discovery.types.api_type.ApiType"]
+    """<p>The type of API, such as an agent, an MCP server, or a knowledge base.</p>"""
+    quick_launch: NotRequired[
+        "capo_marketplace_discovery.types.api_quick_launch_status.ApiQuickLaunchStatus"
+    ]
+    """<p>Specifies whether the fulfillment option supports Quick Launch.</p>"""
+    endpoints: "capo_marketplace_discovery.types.api_endpoint_list.ApiEndpointList"
+    """<p>The endpoints for this API fulfillment option.</p>"""
+    access_models: "capo_marketplace_discovery.types.api_access_configuration_list.ApiAccessConfigurationList"
+    """<p>The ways that you can access this fulfillment option.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -43,6 +61,42 @@ def serialize_json(value: ApiFulfillmentOption) -> dict:
     out["awsSupportedServices"] = (
         capo_marketplace_discovery.types.aws_supported_service_list.serialize_json(
             value["aws_supported_services"]
+        )
+    )
+    if "available_from_time" in value:
+        import capo_marketplace_discovery.types._prelude.timestamp
+
+        out["availableFromTime"] = (
+            capo_marketplace_discovery.types._prelude.timestamp.serialize_json(
+                value["available_from_time"]
+            )
+        )
+    if "api_type" in value:
+        import capo_marketplace_discovery.types.api_type
+
+        out["apiType"] = capo_marketplace_discovery.types.api_type.serialize_json(
+            value["api_type"]
+        )
+    if "quick_launch" in value:
+        import capo_marketplace_discovery.types.api_quick_launch_status
+
+        out["quickLaunch"] = (
+            capo_marketplace_discovery.types.api_quick_launch_status.serialize_json(
+                value["quick_launch"]
+            )
+        )
+    import capo_marketplace_discovery.types.api_endpoint_list
+
+    out["endpoints"] = (
+        capo_marketplace_discovery.types.api_endpoint_list.serialize_json(
+            value.get("endpoints", [])
+        )
+    )
+    import capo_marketplace_discovery.types.api_access_configuration_list
+
+    out["accessModels"] = (
+        capo_marketplace_discovery.types.api_access_configuration_list.serialize_json(
+            value.get("access_models", [])
         )
     )
     return out
@@ -85,4 +139,46 @@ def deserialize_json(data: dict) -> ApiFulfillmentOption:
         )
     else:
         out["aws_supported_services"] = []
+    if data.get("availableFromTime") is not None:
+        import capo_marketplace_discovery.types._prelude.timestamp
+
+        out["available_from_time"] = (
+            capo_marketplace_discovery.types._prelude.timestamp.deserialize_json(
+                data["availableFromTime"]
+            )
+        )
+    if data.get("apiType") is not None:
+        import capo_marketplace_discovery.types.api_type
+
+        out["api_type"] = capo_marketplace_discovery.types.api_type.deserialize_json(
+            data["apiType"]
+        )
+    if data.get("quickLaunch") is not None:
+        import capo_marketplace_discovery.types.api_quick_launch_status
+
+        out["quick_launch"] = (
+            capo_marketplace_discovery.types.api_quick_launch_status.deserialize_json(
+                data["quickLaunch"]
+            )
+        )
+    if data.get("endpoints") is not None:
+        import capo_marketplace_discovery.types.api_endpoint_list
+
+        out["endpoints"] = (
+            capo_marketplace_discovery.types.api_endpoint_list.deserialize_json(
+                data["endpoints"]
+            )
+        )
+    else:
+        out["endpoints"] = []
+    if data.get("accessModels") is not None:
+        import capo_marketplace_discovery.types.api_access_configuration_list
+
+        out["access_models"] = (
+            capo_marketplace_discovery.types.api_access_configuration_list.deserialize_json(
+                data["accessModels"]
+            )
+        )
+    else:
+        out["access_models"] = []
     return out

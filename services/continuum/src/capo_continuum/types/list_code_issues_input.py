@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 class ListCodeIssuesInput(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """The environment whose issues to list."""
+    """<p>The identifier of the environment.</p>"""
     max_results: NotRequired["capo_continuum.types.max_results.MaxResults"]
     """The maximum number of results to return in a single call."""
     next_token: NotRequired["capo_continuum.types.next_token.NextToken"]

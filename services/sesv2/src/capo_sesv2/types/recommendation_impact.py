@@ -5,6 +5,9 @@ from typing import Literal, TypeAlias, cast
 RecommendationImpact: TypeAlias = Literal[
     "LOW",
     "HIGH",
+    "NONE",
+    "MEDIUM",
+    "CRITICAL",
 ]
 
 

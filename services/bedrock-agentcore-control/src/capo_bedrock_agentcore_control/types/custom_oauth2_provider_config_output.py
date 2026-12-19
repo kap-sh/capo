@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.private_endpoint
     import capo_bedrock_agentcore_control.types.private_endpoint_overrides
     import capo_bedrock_agentcore_control.types.private_key_jwt_config
+    import capo_bedrock_agentcore_control.types.token_refresh_config_type
 
 
 class CustomOauth2ProviderConfigOutput(TypedDict, closed=True):
@@ -28,6 +29,10 @@ class CustomOauth2ProviderConfigOutput(TypedDict, closed=True):
         "capo_bedrock_agentcore_control.types.on_behalf_of_token_exchange_config_type.OnBehalfOfTokenExchangeConfigType"
     ]
     """<p>The configuration for on-behalf-of token exchange.</p>"""
+    token_refresh_config: NotRequired[
+        "capo_bedrock_agentcore_control.types.token_refresh_config_type.TokenRefreshConfigType"
+    ]
+    """<p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>"""
     client_authentication_method: NotRequired[
         "capo_bedrock_agentcore_control.types.client_authentication_method_type.ClientAuthenticationMethodType"
     ]
@@ -68,6 +73,14 @@ def serialize_json(value: CustomOauth2ProviderConfigOutput) -> dict:
         out["onBehalfOfTokenExchangeConfig"] = (
             capo_bedrock_agentcore_control.types.on_behalf_of_token_exchange_config_type.serialize_json(
                 value["on_behalf_of_token_exchange_config"]
+            )
+        )
+    if "token_refresh_config" in value:
+        import capo_bedrock_agentcore_control.types.token_refresh_config_type
+
+        out["tokenRefreshConfig"] = (
+            capo_bedrock_agentcore_control.types.token_refresh_config_type.serialize_json(
+                value["token_refresh_config"]
             )
         )
     if "client_authentication_method" in value:
@@ -133,6 +146,14 @@ def deserialize_json(data: dict) -> CustomOauth2ProviderConfigOutput:
         out["on_behalf_of_token_exchange_config"] = (
             capo_bedrock_agentcore_control.types.on_behalf_of_token_exchange_config_type.deserialize_json(
                 data["onBehalfOfTokenExchangeConfig"]
+            )
+        )
+    if data.get("tokenRefreshConfig") is not None:
+        import capo_bedrock_agentcore_control.types.token_refresh_config_type
+
+        out["token_refresh_config"] = (
+            capo_bedrock_agentcore_control.types.token_refresh_config_type.deserialize_json(
+                data["tokenRefreshConfig"]
             )
         )
     if data.get("clientAuthenticationMethod") is not None:

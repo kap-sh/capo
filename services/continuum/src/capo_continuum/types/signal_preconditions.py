@@ -13,19 +13,19 @@ class SignalPreconditions(TypedDict, closed=True):
     reachable_from_attacker: NotRequired[
         "capo_continuum.types.signal_precondition.SignalPrecondition"
     ]
-    """Whether the vulnerable code path is reachable by an attacker."""
+    """<p>One assessed precondition with the basis behind it.</p>"""
     configuration_needed: NotRequired[
         "capo_continuum.types.signal_precondition.SignalPrecondition"
     ]
-    """Whether exploitation depends on a non-default configuration."""
+    """<p>One assessed precondition with the basis behind it.</p>"""
     access_level: NotRequired[
         "capo_continuum.types.signal_access_precondition.SignalAccessPrecondition"
     ]
-    """What level of access exploitation requires."""
+    """<p>The assessed access-level precondition with the basis behind it.</p>"""
     user_interaction_required: NotRequired[
         "capo_continuum.types.signal_precondition.SignalPrecondition"
     ]
-    """Whether exploitation requires a user other than the attacker to take part, for example by opening a link or a file (CVSS User Interaction)."""
+    """<p>One assessed precondition with the basis behind it.</p>"""
 
 
 # --- restJson1 ser/de ---

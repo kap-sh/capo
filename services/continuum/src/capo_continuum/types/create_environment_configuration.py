@@ -6,13 +6,18 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_continuum.types.create_code_configuration
+    import capo_continuum.types.pentest_configuration_input
 
 
 class CreateEnvironmentConfiguration(TypedDict, closed=True):
     code_configuration: NotRequired[
         "capo_continuum.types.create_code_configuration.CreateCodeConfiguration"
     ]
-    """Configuration for a code-scanning environment."""
+    """<p>The code Configuration.</p>"""
+    pentest_configuration: NotRequired[
+        "capo_continuum.types.pentest_configuration_input.PentestConfigurationInput"
+    ]
+    """<p>Configuration for pentesting. An empty object is rejected.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -26,6 +31,14 @@ def serialize_json(value: CreateEnvironmentConfiguration) -> dict:
                 value["code_configuration"]
             )
         )
+    if "pentest_configuration" in value:
+        import capo_continuum.types.pentest_configuration_input
+
+        out["pentestConfiguration"] = (
+            capo_continuum.types.pentest_configuration_input.serialize_json(
+                value["pentest_configuration"]
+            )
+        )
     return out
 
 
@@ -37,6 +50,14 @@ def deserialize_json(data: dict) -> CreateEnvironmentConfiguration:
         out["code_configuration"] = (
             capo_continuum.types.create_code_configuration.deserialize_json(
                 data["codeConfiguration"]
+            )
+        )
+    if data.get("pentestConfiguration") is not None:
+        import capo_continuum.types.pentest_configuration_input
+
+        out["pentest_configuration"] = (
+            capo_continuum.types.pentest_configuration_input.deserialize_json(
+                data["pentestConfiguration"]
             )
         )
     return out

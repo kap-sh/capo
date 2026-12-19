@@ -18,6 +18,7 @@ import capo_connect.errors.invalid_request_exception
 import capo_connect.errors.resource_not_found_exception
 import capo_connect.errors.throttling_exception
 import capo_connect.types.agent_config
+import capo_connect.types.channels_config
 import capo_connect.types.get_traffic_distribution_request
 import capo_connect.types.get_traffic_distribution_response
 import capo_connect.types.sign_in_config

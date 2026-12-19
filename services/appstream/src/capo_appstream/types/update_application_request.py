@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_appstream.types.app_block_arn
     import capo_appstream.types.application_attributes
-    import capo_appstream.types.arn
     import capo_appstream.types.description
     import capo_appstream.types.display_name
     import capo_appstream.types.name
@@ -29,7 +29,7 @@ class UpdateApplicationRequest(TypedDict, closed=True):
     """<p>The working directory of the application.</p>"""
     launch_parameters: NotRequired["capo_appstream.types.string.String"]
     """<p>The launch parameters of the application.</p>"""
-    app_block_arn: NotRequired["capo_appstream.types.arn.Arn"]
+    app_block_arn: NotRequired["capo_appstream.types.app_block_arn.AppBlockArn"]
     """<p>The ARN of the app block.</p>"""
     attributes_to_delete: NotRequired[
         "capo_appstream.types.application_attributes.ApplicationAttributes"

@@ -27,6 +27,7 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.test_run_reason_code
     import capo_resiliencehubv2.types.test_run_report_configuration
     import capo_resiliencehubv2.types.test_run_status
+    import capo_resiliencehubv2.types.test_template_version_id
 
 
 class TestRun(TypedDict, closed=True):
@@ -50,6 +51,8 @@ class TestRun(TypedDict, closed=True):
     """<p>The number of events recorded for the test run. Use ListTestRunEvents to retrieve the details.</p>"""
     parameters: NotRequired["capo_resiliencehubv2.types.test_parameters.TestParameters"]
     """<p>The parameter values used for the test run.</p>"""
+    max_duration_in_minutes: NotRequired["int"]
+    """<p>The maximum duration of the test run, in minutes, when the run started. Present for test runs of tests created from custom test templates only.</p>"""
     error_message: NotRequired["str"]
     """<p>A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.</p>"""
     reason_code: NotRequired[
@@ -68,6 +71,10 @@ class TestRun(TypedDict, closed=True):
     """<p>The IAM execution role name snapshotted from the test when the run was started.</p>"""
     test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn"
     """<p>The ARN of the test template snapshotted from the test when the run was started.</p>"""
+    test_template_version: NotRequired[
+        "capo_resiliencehubv2.types.test_template_version_id.TestTemplateVersionId"
+    ]
+    """<p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>"""
     report_configuration: NotRequired[
         "capo_resiliencehubv2.types.test_run_report_configuration.TestRunReportConfiguration"
     ]
@@ -145,6 +152,8 @@ def serialize_json(value: TestRun) -> dict:
         out["parameters"] = capo_resiliencehubv2.types.test_parameters.serialize_json(
             value["parameters"]
         )
+    if "max_duration_in_minutes" in value:
+        out["maxDurationInMinutes"] = value["max_duration_in_minutes"]
     if "error_message" in value:
         out["errorMessage"] = value["error_message"]
     if "reason_code" in value:
@@ -174,6 +183,8 @@ def serialize_json(value: TestRun) -> dict:
     if "role_name" in value:
         out["roleName"] = value["role_name"]
     out["testTemplateArn"] = value["test_template_arn"]
+    if "test_template_version" in value:
+        out["testTemplateVersion"] = value["test_template_version"]
     if "report_configuration" in value:
         import capo_resiliencehubv2.types.test_run_report_configuration
 
@@ -303,6 +314,8 @@ def deserialize_json(data: dict) -> TestRun:
         out["parameters"] = capo_resiliencehubv2.types.test_parameters.deserialize_json(
             data["parameters"]
         )
+    if data.get("maxDurationInMinutes") is not None:
+        out["max_duration_in_minutes"] = data["maxDurationInMinutes"]
     if data.get("errorMessage") is not None:
         out["error_message"] = data["errorMessage"]
     if data.get("reasonCode") is not None:
@@ -335,6 +348,8 @@ def deserialize_json(data: dict) -> TestRun:
         out["test_template_arn"] = data["testTemplateArn"]
     else:
         out["test_template_arn"] = ""
+    if data.get("testTemplateVersion") is not None:
+        out["test_template_version"] = data["testTemplateVersion"]
     if data.get("reportConfiguration") is not None:
         import capo_resiliencehubv2.types.test_run_report_configuration
 

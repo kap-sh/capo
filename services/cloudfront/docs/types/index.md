@@ -577,6 +577,7 @@
 - [StagingDistributionDnsNames](staging_distribution_dns_names.md)
 - [StatusCodeList](status_code_list.md)
 - [StatusCodes](status_codes.md)
+- [StatusReasonCode](status_reason_code.md)
 - [StreamingDistribution](streaming_distribution.md)
 - [StreamingDistributionConfig](streaming_distribution_config.md)
 - [StreamingDistributionConfigWithTags](streaming_distribution_config_with_tags.md)

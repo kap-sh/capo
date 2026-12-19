@@ -3,7 +3,7 @@
 import datetime
 from typing import TypeAlias
 
-"""<p>The time when you deleted the cluster.</p>"""
+"""<p>The last point in time that Aurora DSQL keeps data for a deleted cluster. It's close to the time when you deleted the cluster.</p>"""
 ClusterDeletionTime: TypeAlias = datetime.datetime
 
 

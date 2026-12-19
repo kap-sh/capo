@@ -19,6 +19,7 @@ import capo_connect.errors.resource_conflict_exception
 import capo_connect.errors.resource_not_found_exception
 import capo_connect.errors.throttling_exception
 import capo_connect.types.agent_config
+import capo_connect.types.channels_config
 import capo_connect.types.sign_in_config
 import capo_connect.types.telephony_config
 import capo_connect.types.update_traffic_distribution_request

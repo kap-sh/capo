@@ -12,6 +12,7 @@ from capo_payment_cryptography_data.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
     import capo_payment_cryptography_data.types.ibm3624_pin_verification
+    import capo_payment_cryptography_data.types.stored_pin_block_verification
     import capo_payment_cryptography_data.types.visa_pin_verification
 
 
@@ -25,9 +26,14 @@ class PinVerificationAttributesIbm3624PinMember(TypedDict, closed=True):
     Ibm3624Pin: "capo_payment_cryptography_data.types.ibm3624_pin_verification.Ibm3624PinVerification"
 
 
+class PinVerificationAttributesStoredPinBlockMember(TypedDict, closed=True):
+    StoredPinBlock: "capo_payment_cryptography_data.types.stored_pin_block_verification.StoredPinBlockVerification"
+
+
 PinVerificationAttributes: TypeAlias = (
     PinVerificationAttributesVisaPinMember
     | PinVerificationAttributesIbm3624PinMember
+    | PinVerificationAttributesStoredPinBlockMember
     | UnknownUnionMember
 )
 
@@ -54,6 +60,14 @@ def serialize_json(value: PinVerificationAttributes) -> dict:
                 value["Ibm3624Pin"]
             )
         }
+    elif "StoredPinBlock" in value:
+        import capo_payment_cryptography_data.types.stored_pin_block_verification
+
+        return {
+            "StoredPinBlock": capo_payment_cryptography_data.types.stored_pin_block_verification.serialize_json(
+                value["StoredPinBlock"]
+            )
+        }
     else:
         raise SerializationError("PinVerificationAttributes: no variant present")
 
@@ -73,6 +87,14 @@ def deserialize_json(data: dict) -> PinVerificationAttributes:
         return {
             "Ibm3624Pin": capo_payment_cryptography_data.types.ibm3624_pin_verification.deserialize_json(
                 data["Ibm3624Pin"]
+            )
+        }
+    elif data.get("StoredPinBlock") is not None:
+        import capo_payment_cryptography_data.types.stored_pin_block_verification
+
+        return {
+            "StoredPinBlock": capo_payment_cryptography_data.types.stored_pin_block_verification.deserialize_json(
+                data["StoredPinBlock"]
             )
         }
     else:
@@ -102,6 +124,14 @@ def redact_sensitive(value: PinVerificationAttributes) -> dict[str, Any]:
         out["Ibm3624Pin"] = (
             capo_payment_cryptography_data.types.ibm3624_pin_verification.redact_sensitive(
                 value["Ibm3624Pin"]
+            )
+        )
+    if "StoredPinBlock" in value:
+        import capo_payment_cryptography_data.types.stored_pin_block_verification
+
+        out["StoredPinBlock"] = (
+            capo_payment_cryptography_data.types.stored_pin_block_verification.redact_sensitive(
+                value["StoredPinBlock"]
             )
         )
     return out

@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 
 class UpdateApplicationResult(TypedDict, closed=True):
     application: NotRequired["capo_appstream.types.application.Application"]
+    """<p>The application.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

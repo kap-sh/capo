@@ -30,6 +30,9 @@ from .concurrent_modification_exception import (
     ConcurrentModificationException as ConcurrentModificationException,
 )
 from .conflict_exception import ConflictException as ConflictException
+from .dns_setup_not_supported_exception import (
+    DnsSetupNotSupportedException as DnsSetupNotSupportedException,
+)
 from .internal_service_error_exception import (
     InternalServiceErrorException as InternalServiceErrorException,
 )

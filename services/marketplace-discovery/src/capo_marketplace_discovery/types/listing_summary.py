@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     import capo_marketplace_discovery.types.listing_id
     import capo_marketplace_discovery.types.listing_summary_associated_entity_list
     import capo_marketplace_discovery.types.non_empty_string
+    import capo_marketplace_discovery.types.payment_protocol_list
     import capo_marketplace_discovery.types.pricing_model_list
     import capo_marketplace_discovery.types.pricing_unit_list
     import capo_marketplace_discovery.types.review_summary
@@ -72,6 +73,10 @@ class ListingSummary(TypedDict, closed=True):
         "capo_marketplace_discovery.types.seller_engagement_list.SellerEngagementList"
     ]
     """<p>The seller engagement options available for this listing, such as buying now, requesting a private offer, or requesting a demo.</p>"""
+    payment_protocols: NotRequired[
+        "capo_marketplace_discovery.types.payment_protocol_list.PaymentProtocolList"
+    ]
+    """<p>The payment protocols that the listing supports.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -164,6 +169,14 @@ def serialize_json(value: ListingSummary) -> dict:
         out["sellerEngagements"] = (
             capo_marketplace_discovery.types.seller_engagement_list.serialize_json(
                 value["seller_engagements"]
+            )
+        )
+    if "payment_protocols" in value:
+        import capo_marketplace_discovery.types.payment_protocol_list
+
+        out["paymentProtocols"] = (
+            capo_marketplace_discovery.types.payment_protocol_list.serialize_json(
+                value["payment_protocols"]
             )
         )
     return out
@@ -301,6 +314,14 @@ def deserialize_json(data: dict) -> ListingSummary:
         out["seller_engagements"] = (
             capo_marketplace_discovery.types.seller_engagement_list.deserialize_json(
                 data["sellerEngagements"]
+            )
+        )
+    if data.get("paymentProtocols") is not None:
+        import capo_marketplace_discovery.types.payment_protocol_list
+
+        out["payment_protocols"] = (
+            capo_marketplace_discovery.types.payment_protocol_list.deserialize_json(
+                data["paymentProtocols"]
             )
         )
     return out

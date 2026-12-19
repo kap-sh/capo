@@ -33,12 +33,24 @@ class WrappedKey(TypedDict, closed=True):
 def serialize_aws_json_1_0(value: WrappedKey) -> dict:
     out: dict = {}
     out["WrappingKeyArn"] = value["wrapping_key_arn"]
-    out["WrappedKeyMaterialFormat"] = value["wrapped_key_material_format"]
+    import capo_payment_cryptography.types.wrapped_key_material_format
+
+    out["WrappedKeyMaterialFormat"] = (
+        capo_payment_cryptography.types.wrapped_key_material_format.serialize_aws_json_1_0(
+            value["wrapped_key_material_format"]
+        )
+    )
     out["KeyMaterial"] = value["key_material"]
     if "key_check_value" in value:
         out["KeyCheckValue"] = value["key_check_value"]
     if "key_check_value_algorithm" in value:
-        out["KeyCheckValueAlgorithm"] = value["key_check_value_algorithm"]
+        import capo_payment_cryptography.types.key_check_value_algorithm
+
+        out["KeyCheckValueAlgorithm"] = (
+            capo_payment_cryptography.types.key_check_value_algorithm.serialize_aws_json_1_0(
+                value["key_check_value_algorithm"]
+            )
+        )
     return out
 
 
@@ -49,9 +61,20 @@ def deserialize_aws_json_1_0(data: dict) -> WrappedKey:
     else:
         out["wrapping_key_arn"] = ""
     if data.get("WrappedKeyMaterialFormat") is not None:
-        out["wrapped_key_material_format"] = data["WrappedKeyMaterialFormat"]
+        import capo_payment_cryptography.types.wrapped_key_material_format
+
+        out["wrapped_key_material_format"] = (
+            capo_payment_cryptography.types.wrapped_key_material_format.deserialize_aws_json_1_0(
+                data["WrappedKeyMaterialFormat"]
+            )
+        )
     else:
-        out["wrapped_key_material_format"] = ""
+        import typing
+
+        out["wrapped_key_material_format"] = typing.cast(
+            "capo_payment_cryptography.types.wrapped_key_material_format.WrappedKeyMaterialFormat",
+            "",
+        )
     if data.get("KeyMaterial") is not None:
         out["key_material"] = data["KeyMaterial"]
     else:
@@ -59,7 +82,13 @@ def deserialize_aws_json_1_0(data: dict) -> WrappedKey:
     if data.get("KeyCheckValue") is not None:
         out["key_check_value"] = data["KeyCheckValue"]
     if data.get("KeyCheckValueAlgorithm") is not None:
-        out["key_check_value_algorithm"] = data["KeyCheckValueAlgorithm"]
+        import capo_payment_cryptography.types.key_check_value_algorithm
+
+        out["key_check_value_algorithm"] = (
+            capo_payment_cryptography.types.key_check_value_algorithm.deserialize_aws_json_1_0(
+                data["KeyCheckValueAlgorithm"]
+            )
+        )
     return out
 
 

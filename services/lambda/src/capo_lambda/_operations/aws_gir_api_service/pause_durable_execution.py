@@ -20,6 +20,7 @@ import capo_lambda.errors.kms_not_found_exception
 import capo_lambda.errors.resource_conflict_exception
 import capo_lambda.errors.resource_not_found_exception
 import capo_lambda.errors.service_exception
+import capo_lambda.errors.service_quota_exceeded_exception
 import capo_lambda.errors.too_many_requests_exception
 import capo_lambda.types.pause_durable_execution_request
 import capo_lambda.types.pause_durable_execution_response
@@ -67,6 +68,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "ServiceException":
             raise capo_lambda.errors.service_exception.ServiceException.from_json(
+                data, message, response=response
+            )
+        case "ServiceQuotaExceededException":
+            raise capo_lambda.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":

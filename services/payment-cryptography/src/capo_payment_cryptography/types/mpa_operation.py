@@ -1,5 +1,14 @@
 """Generated from Smithy shape ``com.amazonaws.paymentcryptography#MpaOperation``."""
 
-from typing import TypeAlias
+from typing import Literal, TypeAlias, cast
 
-MpaOperation: TypeAlias = str
+MpaOperation: TypeAlias = Literal["IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE",]
+
+
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: MpaOperation) -> str:
+    return value
+
+
+def deserialize_aws_json_1_0(data: str) -> MpaOperation:
+    return cast(MpaOperation, data)

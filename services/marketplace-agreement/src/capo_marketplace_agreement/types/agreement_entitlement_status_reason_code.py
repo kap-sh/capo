@@ -12,6 +12,7 @@ AgreementEntitlementStatusReasonCode: TypeAlias = Literal[
     "AGREEMENT_INACTIVE",
     "AGREEMENT_ACTIVE",
     "PRODUCT_RESTRICTED",
+    "DEPROVISIONING_IN_PROGRESS",
 ]
 
 

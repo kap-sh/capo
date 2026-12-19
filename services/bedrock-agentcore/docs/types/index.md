@@ -610,6 +610,7 @@
 - [OAuthCustomParametersKey](o_auth_custom_parameters_key.md)
 - [OAuthCustomParametersValue](o_auth_custom_parameters_value.md)
 - [OAuthDefaultReturnUrl](o_auth_default_return_url.md)
+- [OAuthEnableScopeDiscovery](o_auth_enable_scope_discovery.md)
 - [OAuthGrantType](o_auth_grant_type.md)
 - [OAuthScope](o_auth_scope.md)
 - [OAuthScopes](o_auth_scopes.md)

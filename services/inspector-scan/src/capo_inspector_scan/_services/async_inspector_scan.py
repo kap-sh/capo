@@ -34,8 +34,11 @@ from capo_inspector_scan._services._pipeline import (
 if TYPE_CHECKING:
     import capo_inspector_scan.types.output_format
     import capo_inspector_scan.types.sbom
+    import capo_inspector_scan.types.scan_duplicates
     import capo_inspector_scan.types.scan_sbom_request
     import capo_inspector_scan.types.scan_sbom_response
+    import capo_inspector_scan.types.truncated
+    import capo_inspector_scan.types.use_vendor_advisories
 
 
 class AsyncInspectorScanClientConfig(TypedDict, total=False, closed=True):
@@ -163,12 +166,22 @@ class AsyncInspectorScanClient:
         output_format: Optional[
             "capo_inspector_scan.types.output_format.OutputFormat"
         ] = None,
+        truncated: Optional["capo_inspector_scan.types.truncated.Truncated"] = None,
+        scan_duplicates: Optional[
+            "capo_inspector_scan.types.scan_duplicates.ScanDuplicates"
+        ] = None,
+        use_vendor_advisories: Optional[
+            "capo_inspector_scan.types.use_vendor_advisories.UseVendorAdvisories"
+        ] = None,
     ) -> "capo_inspector_scan.types.scan_sbom_response.ScanSbomResponse":
-        """<p>Scans a provided CycloneDX 1.5 SBOM and reports on any vulnerabilities discovered in that SBOM. You can generate compatible SBOMs for your resources using the <a href="https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html">Amazon Inspector SBOM generator</a>.</p> <note> <p> The output of this action reports NVD and CVSS scores when NVD and CVSS scores are available. Because the output reports both scores, you might notice a discrepency between them. However, you can triage the severity of either score depending on the vendor of your choosing. </p> </note>
+        """<p> Scans a provided CycloneDX 1.5 SBOM and reports on any discovered vulnerabilities. You can generate compatible SBOMs for resources using the <a href="https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html">Amazon Inspector SBOM generator</a>. </p> <p> The output of this action reports NVD and CVSS scores when NVD and CVSS scores are available. Because the output reports both scores, you might notice a discrepency between them. However, you can triage the severity of either score depending on your chosen vendor. </p> <note> <p> This action supports a maximum of 5,000 components per request and supports a maximum response size of 10MB (compressed or uncompressed). </p> </note> <p> For information about the operating systems this API supports, see <a href="https://docs.aws.amazon.com/inspector/latest/user/supported.html#supported-os">Supported operating systems: Amazon Inspector Scans</a> in the <i>Amazon Inspector User Guide</i>. </p>
 
         Args:
-            sbom: <p>The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 2000 components before throwing a <code>ValidException</code> error.</p>
+            sbom: <p>The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 5000 components before throwing a <code>ValidException</code> error.</p>
             output_format: <p>The output format for the vulnerability report.</p>
+            truncated: <p>Specifies whether to return only the ID and affected components for each vulnerability. The default is <code>false</code>.</p>
+            scan_duplicates: <p>Specifies whether to scan components that the SBOM identifies as duplicates. If <code>true</code>, the scan includes them. If <code>false</code> or not set, the scan skips them.</p>
+            use_vendor_advisories: <p>Specifies whether to return vendor advisory IDs as vulnerabilities when available. Currently supported for Amazon Linux 2023 only. The default is <code>false</code>.</p>
 
         Raises:
             capo_inspector_scan.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -206,6 +219,12 @@ class AsyncInspectorScanClient:
         }
         if output_format is not None:
             input_["output_format"] = output_format
+        if truncated is not None:
+            input_["truncated"] = truncated
+        if scan_duplicates is not None:
+            input_["scan_duplicates"] = scan_duplicates
+        if use_vendor_advisories is not None:
+            input_["use_vendor_advisories"] = use_vendor_advisories
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

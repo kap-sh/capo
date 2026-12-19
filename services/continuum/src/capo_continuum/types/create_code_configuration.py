@@ -13,11 +13,11 @@ class CreateCodeConfiguration(TypedDict, closed=True):
     source_configuration: NotRequired[
         "capo_continuum.types.environment_source_configuration.EnvironmentSourceConfiguration"
     ]
-    """Source configuration for the environment."""
+    """<p>GA source configuration for code and customer-authored context.</p>"""
     environment_configuration: NotRequired[
         "capo_continuum.types.environment_configuration.EnvironmentConfiguration"
     ]
-    """Environment-level operating policy."""
+    """<p>Environment-level operating policy.</p>"""
 
 
 # --- restJson1 ser/de ---

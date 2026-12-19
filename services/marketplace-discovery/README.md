@@ -18,9 +18,9 @@ from capo_marketplace_discovery import AsyncMarketplaceDiscoveryClient
 
 async def main():
     async with AsyncMarketplaceDiscoveryClient() as marketplace_discovery:
-        # Example: call the get_listing operation
-        response = await marketplace_discovery.get_listing()
-        print(response["locale"])
+        # Example: call the batch_get_offer operation
+        response = await marketplace_discovery.batch_get_offer()
+        print(response["offers"])
 ```
 
 ## Pagination
@@ -50,7 +50,7 @@ from capo_marketplace_discovery.error import AccessDeniedException
 async def main():
     async with AsyncMarketplaceDiscoveryClient() as marketplace_discovery:
         try:
-            await marketplace_discovery.get_listing()
+            await marketplace_discovery.batch_get_offer()
         except AccessDeniedException as e:
             print(f"Error: {e}")
             print(e.data)  # additional error data
@@ -71,11 +71,11 @@ from capo_marketplace_discovery import AsyncMarketplaceDiscoveryClient
 async def main():
     async with AsyncMarketplaceDiscoveryClient() as marketplace_discovery:
         # Default: 3 attempts for every operation
-        response = await marketplace_discovery.get_listing()
+        response = await marketplace_discovery.batch_get_offer()
 
         # Override per operation
-        response = await marketplace_discovery.get_listing(config_overrides={"retry_max_attempts": 5})
+        response = await marketplace_discovery.batch_get_offer(config_overrides={"retry_max_attempts": 5})
 
         # Disable retries for this call
-        response = await marketplace_discovery.get_listing(config_overrides={"retry_max_attempts": 1})
+        response = await marketplace_discovery.batch_get_offer(config_overrides={"retry_max_attempts": 1})
 ```

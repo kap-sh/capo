@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_codedeploy.types.blue_green_deployment_configuration
     import capo_codedeploy.types.deployment_config_name
     import capo_codedeploy.types.deployment_group_name
+    import capo_codedeploy.types.deployment_queue
     import capo_codedeploy.types.deployment_style
     import capo_codedeploy.types.ec2_deployment_options
     import capo_codedeploy.types.ec2_tag_filter_list
@@ -94,6 +95,10 @@ class UpdateDeploymentGroupInput(TypedDict, closed=True):
     ec2_deployment_options: NotRequired[
         "capo_codedeploy.types.ec2_deployment_options.EC2DeploymentOptions"
     ]
+    deployment_queue: NotRequired[
+        "capo_codedeploy.types.deployment_queue.DeploymentQueue"
+    ]
+    """<p>Information about deployment queuing for the deployment group.</p>"""
     termination_hook_enabled: NotRequired[
         "capo_codedeploy.types.nullable_boolean.NullableBoolean"
     ]
@@ -219,6 +224,14 @@ def serialize_aws_json_1_1(value: UpdateDeploymentGroupInput) -> dict:
         out["ec2DeploymentOptions"] = (
             capo_codedeploy.types.ec2_deployment_options.serialize_aws_json_1_1(
                 value["ec2_deployment_options"]
+            )
+        )
+    if "deployment_queue" in value:
+        import capo_codedeploy.types.deployment_queue
+
+        out["deploymentQueue"] = (
+            capo_codedeploy.types.deployment_queue.serialize_aws_json_1_1(
+                value["deployment_queue"]
             )
         )
     if "termination_hook_enabled" in value:
@@ -352,6 +365,14 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateDeploymentGroupInput:
                 data["ec2DeploymentOptions"]
             )
         )
+    if data.get("deploymentQueue") is not None:
+        import capo_codedeploy.types.deployment_queue
+
+        out["deployment_queue"] = (
+            capo_codedeploy.types.deployment_queue.deserialize_aws_json_1_1(
+                data["deploymentQueue"]
+            )
+        )
     if data.get("terminationHookEnabled") is not None:
         out["termination_hook_enabled"] = data["terminationHookEnabled"]
     return out
@@ -471,6 +492,12 @@ def serialize_cbor(value: UpdateDeploymentGroupInput) -> dict:
             capo_codedeploy.types.ec2_deployment_options.serialize_cbor(
                 value["ec2_deployment_options"]
             )
+        )
+    if "deployment_queue" in value:
+        import capo_codedeploy.types.deployment_queue
+
+        out["deploymentQueue"] = capo_codedeploy.types.deployment_queue.serialize_cbor(
+            value["deployment_queue"]
         )
     if "termination_hook_enabled" in value:
         out["terminationHookEnabled"] = value["termination_hook_enabled"]
@@ -599,6 +626,14 @@ def deserialize_cbor(data: dict) -> UpdateDeploymentGroupInput:
         out["ec2_deployment_options"] = (
             capo_codedeploy.types.ec2_deployment_options.deserialize_cbor(
                 data["ec2DeploymentOptions"]
+            )
+        )
+    if data.get("deploymentQueue") is not None:
+        import capo_codedeploy.types.deployment_queue
+
+        out["deployment_queue"] = (
+            capo_codedeploy.types.deployment_queue.deserialize_cbor(
+                data["deploymentQueue"]
             )
         )
     if data.get("terminationHookEnabled") is not None:

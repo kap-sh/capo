@@ -26,53 +26,53 @@ if TYPE_CHECKING:
 
 class GetCodeIssueOutput(TypedDict, closed=True):
     issue_id: "capo_continuum.types.issue_id.IssueId"
-    """The unique identifier of the issue."""
+    """<p>The identifier of the issue.</p>"""
     issue_arn: "capo_continuum.types.issue_arn.IssueArn"
-    """The ARN of the issue."""
+    """<p>The Amazon Resource Name (ARN) of the issue.</p>"""
     name: "capo_continuum.types.issue_name.IssueName"
-    """The name of the issue."""
+    """<p>The name of the resource.</p>"""
     synopsis: "capo_continuum.types.issue_synopsis.IssueSynopsis"
-    """A free-form synopsis of the issue."""
+    """<p>The synopsis.</p>"""
     severity: NotRequired["capo_continuum.types.issue_severity.IssueSeverity"]
-    """Current severity: the FindingSeverity seed at create, overwritten by the authoritative severity that prioritization assigns after validation."""
+    """<p>The severity.</p>"""
     confidence: NotRequired["capo_continuum.types.issue_confidence.IssueConfidence"]
-    """The likelihood that this issue is a true positive, expressed as a percentage (0-100)."""
+    """<p>The confidence.</p>"""
     severity_reasoning: NotRequired[
         "capo_continuum.types.issue_severity_reasoning.IssueSeverityReasoning"
     ]
-    """The justification for the current severity. Always leads with a customer-facing basis clause synthesized from how the severity was determined (e.g. "Severity from finding.", "Severity from Continuum system."); when prioritization has run, its own reasoning follows. Issues created before the basis clause was introduced return their original reasoning without it."""
+    """<p>The severity Reasoning.</p>"""
     summary: NotRequired[
         "capo_continuum.types.issue_remediation_summary.IssueRemediationSummary"
     ]
-    """The remediation completion summary, when the green stage has run."""
+    """<p>The summary.</p>"""
     finding_ids: "capo_continuum.types.issue_finding_ids.IssueFindingIds"
-    """The findings that motivated this issue. Bare identifiers only -- a caller authorized for GetCodeIssue is not necessarily authorized to read finding detail; call GetCodeFinding for that. Every referenced finding is included regardless of origin (both CustomerUploaded and ContinuumScanner)."""
+    """<p>The finding Ids.</p>"""
     status: "capo_continuum.types.issue_status.IssueStatus"
-    """The current lifecycle status of the issue."""
+    """<p>The current status of the resource.</p>"""
     phase: NotRequired["capo_continuum.types.issue_phase.IssuePhase"]
-    """The part of the workflow the issue is in. Present when status is IN_PROGRESS, and when status is FAILED and the failing phase is known."""
+    """<p>The phase.</p>"""
     status_reason: NotRequired[
         "capo_continuum.types.issue_status_reason.IssueStatusReason"
     ]
-    """Why the issue failed. Present only when status is FAILED."""
+    """<p>The status Reason.</p>"""
     status_message: NotRequired[
         "capo_continuum.types.issue_status_message.IssueStatusMessage"
     ]
-    """Customer-facing explanation of statusReason. Present only when status is FAILED."""
+    """<p>The status Message.</p>"""
     status_updated_at: "datetime.datetime"
-    """The timestamp when the status or phase last changed."""
+    """<p>The status Updated At.</p>"""
     created_at: "datetime.datetime"
-    """The timestamp when the issue was created."""
+    """<p>The timestamp when the resource was created.</p>"""
     updated_at: NotRequired["datetime.datetime"]
-    """The timestamp when any field of the issue last changed. Advances on every mutation (including score-only updates that do not transition status), so it is greater than or equal to statusUpdatedAt."""
+    """<p>The timestamp when the resource was last updated.</p>"""
     evidence_availability: NotRequired[
         "capo_continuum.types.issue_evidence_availability.IssueEvidenceAvailability"
     ]
-    """Whether the issue has any attached evidence (formerly 'artifacts': tool output, remediation proposals, patches). NONE = no evidence; AVAILABLE = at least one evidence item exists. Computed at read time."""
+    """<p>The evidence Availability.</p>"""
     patch_delivery: NotRequired[
         "capo_continuum.types.issue_patch_delivery.IssuePatchDelivery"
     ]
-    """Customer delivery of the issue's patches, summarized from its PATCH artifacts at read time. Absent when no patch has a destination delivery."""
+    """<p>The patch Delivery.</p>"""
 
 
 # --- restJson1 ser/de ---

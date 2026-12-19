@@ -12,13 +12,13 @@ if TYPE_CHECKING:
 
 class LeaderboardSummary(TypedDict, closed=True):
     arn: NotRequired["capo_sagemaker.types.leaderboard_arn.LeaderboardArn"]
-    """The ARN of the leaderboard."""
+    """<p>The Amazon Resource Name (ARN) of the leaderboard.</p>"""
     name: NotRequired["capo_sagemaker.types.leaderboard_name.LeaderboardName"]
-    """The name of the leaderboard."""
+    """<p>The name of the leaderboard.</p>"""
     creation_time: NotRequired["capo_sagemaker.types.timestamp.Timestamp"]
-    """When the leaderboard was created."""
+    """<p>The time when the leaderboard was created.</p>"""
     last_modified_time: NotRequired["capo_sagemaker.types.timestamp.Timestamp"]
-    """When the leaderboard was last modified."""
+    """<p>The time when the leaderboard was last modified.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

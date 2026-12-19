@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class StartIntegrationAuthorizationInput(TypedDict, closed=True):
     provider_type: "capo_continuum.types.integration_authorization_provider_type.IntegrationAuthorizationProviderType"
-    """Provider to authorize."""
+    """<p>Provider to authorize.</p>"""
     name: NotRequired["capo_continuum.types.integration_name.IntegrationName"]
-    """Optional name the resulting integration will be created with. When set, the service pre-reserves the name against the forwarded customer account."""
+    """<p>The name of the resource.</p>"""
 
 
 # --- restJson1 ser/de ---

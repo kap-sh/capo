@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sesv2#ListContactsResponse``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
@@ -40,4 +40,15 @@ def deserialize_json(data: dict) -> ListContactsResponse:
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
+    return out
+
+
+def redact_sensitive(value: ListContactsResponse) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "contacts" in value:
+        import capo_sesv2.types.list_of_contacts
+
+        out["contacts"] = capo_sesv2.types.list_of_contacts.redact_sensitive(
+            value["contacts"]
+        )
     return out

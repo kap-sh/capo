@@ -17,6 +17,7 @@ import capo_resiliencehubv2.errors.throttling_exception
 import capo_resiliencehubv2.errors.validation_exception
 import capo_resiliencehubv2.types.list_test_templates_request
 import capo_resiliencehubv2.types.list_test_templates_response
+import capo_resiliencehubv2.types.test_template_source
 import capo_resiliencehubv2.types.test_template_summary_list
 from capo_resiliencehubv2._protocol.errors import parse_error_metadata_json
 from capo_resiliencehubv2._rule_engine._endpoint_rule_set import EndpointParams, resolve
@@ -110,8 +111,19 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
+    import capo_resiliencehubv2.types.test_template_source
+
     url = endpoint.url.rstrip("/") + "/v2/list-test-templates"
     params: list[tuple[str, str]] = []
+    if "source" in input_:
+        params.append(
+            (
+                "source",
+                capo_resiliencehubv2.types.test_template_source.serialize_json(
+                    input_["source"]
+                ),
+            )
+        )
     if "max_results" in input_:
         params.append(("maxResults", str(input_["max_results"])))
     if "next_token" in input_:

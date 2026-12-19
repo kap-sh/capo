@@ -31,6 +31,7 @@ if TYPE_CHECKING:
     import capo_connectcases.types.field_name
     import capo_connectcases.types.field_options_list
     import capo_connectcases.types.field_type
+    import capo_connectcases.types.identifier_type
     import capo_connectcases.types.list_field_options_request
     import capo_connectcases.types.list_field_options_response
     import capo_connectcases.types.list_fields_request
@@ -136,6 +137,9 @@ class Field:
         attributes: Optional[
             "capo_connectcases.types.field_attributes.FieldAttributes"
         ] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.update_field_response.UpdateFieldResponse":
         """<p>Updates the properties of an existing field. </p>
 
@@ -145,6 +149,7 @@ class Field:
             name: <p>The name of the field.</p>
             description: <p>The description of a field.</p>
             attributes: <p>Union of field attributes.</p>
+            identifier_type: <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -183,6 +188,8 @@ class Field:
             input_["description"] = description
         if attributes is not None:
             input_["attributes"] = attributes
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -198,12 +205,16 @@ class Field:
         field_id: "capo_connectcases.types.field_id.FieldId",
         *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.delete_field_response.DeleteFieldResponse":
         """<p>Deletes a field from a Cases template.</p> <p>After a field is deleted:</p> <ul> <li> <p>You can still retrieve the field by calling <code>BatchGetField</code>.</p> </li> <li> <p>You cannot update a deleted field by calling <code>UpdateField</code>; it throws a <code>ValidationException</code>.</p> </li> <li> <p>Deleted fields are not included in the <code>ListFields</code> response.</p> </li> <li> <p>Calling <code>CreateCase</code> with a deleted field throws a <code>ValidationException</code> denoting which field identifiers in the request have been deleted.</p> </li> <li> <p>Calling <code>GetCase</code> with a deleted field identifier returns the deleted field's value if one exists.</p> </li> <li> <p>Calling <code>UpdateCase</code> with a deleted field ID throws a <code>ValidationException</code> if the case does not already contain a value for the deleted field. Otherwise it succeeds, allowing you to update or remove (using <code>emptyValue: {}</code>) the field's value from the case.</p> </li> <li> <p> <code>GetTemplate</code> does not return field IDs for deleted fields.</p> </li> <li> <p> <code>GetLayout</code> does not return field IDs for deleted fields.</p> </li> <li> <p>Calling <code>SearchCases</code> with the deleted field ID as a filter returns any cases that have a value for the deleted field that matches the filter criteria.</p> </li> <li> <p>Calling <code>SearchCases</code> with a <code>searchTerm</code> value that matches a deleted field's value on a case returns the case in the response.</p> </li> <li> <p>Calling <code>BatchPutFieldOptions</code> with a deleted field ID throw a <code>ValidationException</code>.</p> </li> <li> <p>Calling <code>GetCaseEventConfiguration</code> does not return field IDs for deleted fields.</p> </li> </ul>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain.</p>
             field_id: <p>Unique identifier of the field.</p>
+            identifier_type: <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -237,6 +248,8 @@ class Field:
             "domain_id": domain_id,
             "field_id": field_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -563,6 +576,9 @@ class AsyncField:
         attributes: Optional[
             "capo_connectcases.types.field_attributes.FieldAttributes"
         ] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.update_field_response.UpdateFieldResponse":
         """<p>Updates the properties of an existing field. </p>
 
@@ -572,6 +588,7 @@ class AsyncField:
             name: <p>The name of the field.</p>
             description: <p>The description of a field.</p>
             attributes: <p>Union of field attributes.</p>
+            identifier_type: <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -611,6 +628,8 @@ class AsyncField:
             input_["description"] = description
         if attributes is not None:
             input_["attributes"] = attributes
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -626,12 +645,16 @@ class AsyncField:
         field_id: "capo_connectcases.types.field_id.FieldId",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.delete_field_response.DeleteFieldResponse":
         """<p>Deletes a field from a Cases template.</p> <p>After a field is deleted:</p> <ul> <li> <p>You can still retrieve the field by calling <code>BatchGetField</code>.</p> </li> <li> <p>You cannot update a deleted field by calling <code>UpdateField</code>; it throws a <code>ValidationException</code>.</p> </li> <li> <p>Deleted fields are not included in the <code>ListFields</code> response.</p> </li> <li> <p>Calling <code>CreateCase</code> with a deleted field throws a <code>ValidationException</code> denoting which field identifiers in the request have been deleted.</p> </li> <li> <p>Calling <code>GetCase</code> with a deleted field identifier returns the deleted field's value if one exists.</p> </li> <li> <p>Calling <code>UpdateCase</code> with a deleted field ID throws a <code>ValidationException</code> if the case does not already contain a value for the deleted field. Otherwise it succeeds, allowing you to update or remove (using <code>emptyValue: {}</code>) the field's value from the case.</p> </li> <li> <p> <code>GetTemplate</code> does not return field IDs for deleted fields.</p> </li> <li> <p> <code>GetLayout</code> does not return field IDs for deleted fields.</p> </li> <li> <p>Calling <code>SearchCases</code> with the deleted field ID as a filter returns any cases that have a value for the deleted field that matches the filter criteria.</p> </li> <li> <p>Calling <code>SearchCases</code> with a <code>searchTerm</code> value that matches a deleted field's value on a case returns the case in the response.</p> </li> <li> <p>Calling <code>BatchPutFieldOptions</code> with a deleted field ID throw a <code>ValidationException</code>.</p> </li> <li> <p>Calling <code>GetCaseEventConfiguration</code> does not return field IDs for deleted fields.</p> </li> </ul>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain.</p>
             field_id: <p>Unique identifier of the field.</p>
+            identifier_type: <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -666,6 +689,8 @@ class AsyncField:
             "domain_id": domain_id,
             "field_id": field_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

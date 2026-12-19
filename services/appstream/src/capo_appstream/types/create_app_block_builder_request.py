@@ -45,7 +45,7 @@ class CreateAppBlockBuilderRequest(TypedDict, closed=True):
     ]
     """<p>The list of interface VPC endpoint (interface endpoint) objects. Administrators can connect to the app block builder only through the specified endpoints.</p>"""
     disable_imdsv1: NotRequired["capo_appstream.types.boolean_object.BooleanObject"]
-    """<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>"""
+    """<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Starting July 8, 2026, app block builders default to IMDSv2 only when this parameter is not explicitly set. To retain IMDSv1 access, explicitly set this parameter to false.</p> </note>"""
 
 
 # --- awsJson1_1 ser/de ---

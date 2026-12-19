@@ -10,6 +10,7 @@ UsageGroupByField: TypeAlias = Literal[
     "USAGE_TYPE",
     "INSTANCE_TYPE",
     "LICENSE_PRODUCT",
+    "REGION",
 ]
 
 

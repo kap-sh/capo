@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.debug_hook_config
     import capo_sagemaker.types.debug_rule_configurations
     import capo_sagemaker.types.debug_rule_evaluation_statuses
+    import capo_sagemaker.types.detailed_observability_config
     import capo_sagemaker.types.experiment_config
     import capo_sagemaker.types.failure_reason
     import capo_sagemaker.types.final_metric_data_list
@@ -216,6 +217,10 @@ class DescribeTrainingJobResponse(TypedDict, closed=True):
         "capo_sagemaker.types.model_package_arn.ModelPackageArn"
     ]
     """<p> The Amazon Resource Name (ARN) of the output model package containing model weights or checkpoints. </p>"""
+    detailed_observability_config: NotRequired[
+        "capo_sagemaker.types.detailed_observability_config.DetailedObservabilityConfig"
+    ]
+    """<p>The detailed metrics configuration of the training job.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -529,6 +534,14 @@ def serialize_aws_json_1_1(value: DescribeTrainingJobResponse) -> dict:
         )
     if "output_model_package_arn" in value:
         out["OutputModelPackageArn"] = value["output_model_package_arn"]
+    if "detailed_observability_config" in value:
+        import capo_sagemaker.types.detailed_observability_config
+
+        out["DetailedObservabilityConfig"] = (
+            capo_sagemaker.types.detailed_observability_config.serialize_aws_json_1_1(
+                value["detailed_observability_config"]
+            )
+        )
     return out
 
 
@@ -848,4 +861,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTrainingJobResponse:
         )
     if data.get("OutputModelPackageArn") is not None:
         out["output_model_package_arn"] = data["OutputModelPackageArn"]
+    if data.get("DetailedObservabilityConfig") is not None:
+        import capo_sagemaker.types.detailed_observability_config
+
+        out["detailed_observability_config"] = (
+            capo_sagemaker.types.detailed_observability_config.deserialize_aws_json_1_1(
+                data["DetailedObservabilityConfig"]
+            )
+        )
     return out

@@ -15,6 +15,8 @@ if TYPE_CHECKING:
     import capo_payment_cryptography_data.types.dukpt_encryption_attributes
     import capo_payment_cryptography_data.types.emv_encryption_attributes
     import capo_payment_cryptography_data.types.symmetric_encryption_attributes
+    import capo_payment_cryptography_data.types.zka_decrypt_attributes
+    import capo_payment_cryptography_data.types.zka_encrypt_attributes
 
 
 class EncryptionDecryptionAttributesSymmetricMember(TypedDict, closed=True):
@@ -33,11 +35,21 @@ class EncryptionDecryptionAttributesEmvMember(TypedDict, closed=True):
     Emv: "capo_payment_cryptography_data.types.emv_encryption_attributes.EmvEncryptionAttributes"
 
 
+class EncryptionDecryptionAttributesZkaEncryptMember(TypedDict, closed=True):
+    ZkaEncrypt: "capo_payment_cryptography_data.types.zka_encrypt_attributes.ZkaEncryptAttributes"
+
+
+class EncryptionDecryptionAttributesZkaDecryptMember(TypedDict, closed=True):
+    ZkaDecrypt: "capo_payment_cryptography_data.types.zka_decrypt_attributes.ZkaDecryptAttributes"
+
+
 EncryptionDecryptionAttributes: TypeAlias = (
     EncryptionDecryptionAttributesSymmetricMember
     | EncryptionDecryptionAttributesAsymmetricMember
     | EncryptionDecryptionAttributesDukptMember
     | EncryptionDecryptionAttributesEmvMember
+    | EncryptionDecryptionAttributesZkaEncryptMember
+    | EncryptionDecryptionAttributesZkaDecryptMember
     | UnknownUnionMember
 )
 
@@ -80,6 +92,22 @@ def serialize_json(value: EncryptionDecryptionAttributes) -> dict:
                 value["Emv"]
             )
         }
+    elif "ZkaEncrypt" in value:
+        import capo_payment_cryptography_data.types.zka_encrypt_attributes
+
+        return {
+            "ZkaEncrypt": capo_payment_cryptography_data.types.zka_encrypt_attributes.serialize_json(
+                value["ZkaEncrypt"]
+            )
+        }
+    elif "ZkaDecrypt" in value:
+        import capo_payment_cryptography_data.types.zka_decrypt_attributes
+
+        return {
+            "ZkaDecrypt": capo_payment_cryptography_data.types.zka_decrypt_attributes.serialize_json(
+                value["ZkaDecrypt"]
+            )
+        }
     else:
         raise SerializationError("EncryptionDecryptionAttributes: no variant present")
 
@@ -117,6 +145,22 @@ def deserialize_json(data: dict) -> EncryptionDecryptionAttributes:
                 data["Emv"]
             )
         }
+    elif data.get("ZkaEncrypt") is not None:
+        import capo_payment_cryptography_data.types.zka_encrypt_attributes
+
+        return {
+            "ZkaEncrypt": capo_payment_cryptography_data.types.zka_encrypt_attributes.deserialize_json(
+                data["ZkaEncrypt"]
+            )
+        }
+    elif data.get("ZkaDecrypt") is not None:
+        import capo_payment_cryptography_data.types.zka_decrypt_attributes
+
+        return {
+            "ZkaDecrypt": capo_payment_cryptography_data.types.zka_decrypt_attributes.deserialize_json(
+                data["ZkaDecrypt"]
+            )
+        }
     else:
         name = next(
             (k for k, v in data.items() if v is not None and k != "__type"), None
@@ -152,6 +196,22 @@ def redact_sensitive(value: EncryptionDecryptionAttributes) -> dict[str, Any]:
         out["Emv"] = (
             capo_payment_cryptography_data.types.emv_encryption_attributes.redact_sensitive(
                 value["Emv"]
+            )
+        )
+    if "ZkaEncrypt" in value:
+        import capo_payment_cryptography_data.types.zka_encrypt_attributes
+
+        out["ZkaEncrypt"] = (
+            capo_payment_cryptography_data.types.zka_encrypt_attributes.redact_sensitive(
+                value["ZkaEncrypt"]
+            )
+        )
+    if "ZkaDecrypt" in value:
+        import capo_payment_cryptography_data.types.zka_decrypt_attributes
+
+        out["ZkaDecrypt"] = (
+            capo_payment_cryptography_data.types.zka_decrypt_attributes.redact_sensitive(
+                value["ZkaDecrypt"]
             )
         )
     return out

@@ -15,7 +15,7 @@ class Paths(TypedDict, closed=True):
     quantity: "capo_cloudfront.types.integer.integer"
     """<p>The number of invalidation paths specified for the objects that you want to invalidate.</p>"""
     items: NotRequired["capo_cloudfront.types.path_list.PathList"]
-    """<p>A complex type that contains a list of the paths that you want to invalidate.</p>"""
+    """<p>A complex type that contains a list of the paths and tags that you want to invalidate.</p>"""
 
 
 # --- restXml ser/de ---

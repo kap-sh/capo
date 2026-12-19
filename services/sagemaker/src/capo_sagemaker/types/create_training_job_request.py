@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.checkpoint_config
     import capo_sagemaker.types.debug_hook_config
     import capo_sagemaker.types.debug_rule_configurations
+    import capo_sagemaker.types.detailed_observability_config
     import capo_sagemaker.types.experiment_config
     import capo_sagemaker.types.hyper_parameters
     import capo_sagemaker.types.infra_check_config
@@ -124,6 +125,10 @@ class CreateTrainingJobRequest(TypedDict, closed=True):
         "capo_sagemaker.types.model_package_config.ModelPackageConfig"
     ]
     """<p> The configuration for the model package. </p>"""
+    detailed_observability_config: NotRequired[
+        "capo_sagemaker.types.detailed_observability_config.DetailedObservabilityConfig"
+    ]
+    """<p>The configuration for detailed metrics that SageMaker collects from the instances of the training job and publishes to Amazon CloudWatch as OpenTelemetry metrics. SageMaker collects only the metric groups that you specify.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -317,6 +322,14 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         out["ModelPackageConfig"] = (
             capo_sagemaker.types.model_package_config.serialize_aws_json_1_1(
                 value["model_package_config"]
+            )
+        )
+    if "detailed_observability_config" in value:
+        import capo_sagemaker.types.detailed_observability_config
+
+        out["DetailedObservabilityConfig"] = (
+            capo_sagemaker.types.detailed_observability_config.serialize_aws_json_1_1(
+                value["detailed_observability_config"]
             )
         )
     return out
@@ -514,6 +527,14 @@ def deserialize_aws_json_1_1(data: dict) -> CreateTrainingJobRequest:
         out["model_package_config"] = (
             capo_sagemaker.types.model_package_config.deserialize_aws_json_1_1(
                 data["ModelPackageConfig"]
+            )
+        )
+    if data.get("DetailedObservabilityConfig") is not None:
+        import capo_sagemaker.types.detailed_observability_config
+
+        out["detailed_observability_config"] = (
+            capo_sagemaker.types.detailed_observability_config.deserialize_aws_json_1_1(
+                data["DetailedObservabilityConfig"]
             )
         )
     return out

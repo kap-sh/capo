@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class GetCodeScanInput(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
-    """Environment that owns the scan."""
+    """<p>The identifier of the environment.</p>"""
     scan_run_id: "capo_continuum.types.scan_run_id.ScanRunId"
-    """Scan to retrieve."""
+    """<p>The identifier of the scan Run.</p>"""
 
 
 # --- restJson1 ser/de ---

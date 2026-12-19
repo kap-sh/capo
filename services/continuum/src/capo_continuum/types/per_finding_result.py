@@ -15,21 +15,21 @@ if TYPE_CHECKING:
 
 class PerFindingResult(TypedDict, closed=True):
     finding_id: "capo_continuum.types.finding_id.FindingId"
-    """The finding assessed."""
+    """<p>The identifier of the finding.</p>"""
     exploitable: "capo_continuum.types.exploitability_verdict.ExploitabilityVerdict"
-    """Exploitability verdict for this finding."""
+    """<p>The exploitable.</p>"""
     confidence: NotRequired[
         "capo_continuum.types.validation_confidence.ValidationConfidence"
     ]
-    """Confidence in this finding's verdict. Absent when out of range."""
+    """<p>The confidence.</p>"""
     flow_verdicts: NotRequired["capo_continuum.types.flow_verdicts.FlowVerdicts"]
-    """Per-flow verdicts recorded for this finding."""
+    """<p>The flow Verdicts.</p>"""
     reasoning_chain: NotRequired["capo_continuum.types.reasoning_steps.ReasoningSteps"]
-    """Reasoning chain recorded for this finding."""
+    """<p>The reasoning Chain.</p>"""
     exploit_artifact: NotRequired[
         "capo_continuum.types.validation_exploit_artifact.ValidationExploitArtifact"
     ]
-    """Exploit artifact produced for this finding, when there was one."""
+    """<p>A concrete exploit payload and the effect validation observed from it.</p>"""
 
 
 # --- restJson1 ser/de ---

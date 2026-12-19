@@ -16,6 +16,7 @@ import capo_sesv2._protocol.eventstream
 import capo_sesv2.errors.bad_request_exception
 import capo_sesv2.errors.not_found_exception
 import capo_sesv2.errors.too_many_requests_exception
+import capo_sesv2.types.contact_attributes_schema_details_map
 import capo_sesv2.types.get_contact_list_request
 import capo_sesv2.types.get_contact_list_response
 import capo_sesv2.types.tag_list

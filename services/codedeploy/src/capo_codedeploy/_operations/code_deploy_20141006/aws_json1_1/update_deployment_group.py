@@ -48,6 +48,7 @@ import capo_codedeploy.types.auto_rollback_configuration
 import capo_codedeploy.types.auto_scaling_group_list
 import capo_codedeploy.types.auto_scaling_group_name_list
 import capo_codedeploy.types.blue_green_deployment_configuration
+import capo_codedeploy.types.deployment_queue
 import capo_codedeploy.types.deployment_style
 import capo_codedeploy.types.ec2_deployment_options
 import capo_codedeploy.types.ec2_tag_filter_list

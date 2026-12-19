@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     import capo_payment_cryptography_data.types.mac_algorithm
     import capo_payment_cryptography_data.types.mac_algorithm_dukpt
     import capo_payment_cryptography_data.types.mac_algorithm_emv
+    import capo_payment_cryptography_data.types.mac_algorithm_zka_generate
+    import capo_payment_cryptography_data.types.mac_algorithm_zka_verify
 
 
 class MacAttributesAlgorithmMember(TypedDict, closed=True):
@@ -42,12 +44,22 @@ class MacAttributesDukptCmacMember(TypedDict, closed=True):
     )
 
 
+class MacAttributesZkaGenerateMember(TypedDict, closed=True):
+    ZkaGenerate: "capo_payment_cryptography_data.types.mac_algorithm_zka_generate.MacAlgorithmZkaGenerate"
+
+
+class MacAttributesZkaVerifyMember(TypedDict, closed=True):
+    ZkaVerify: "capo_payment_cryptography_data.types.mac_algorithm_zka_verify.MacAlgorithmZkaVerify"
+
+
 MacAttributes: TypeAlias = (
     MacAttributesAlgorithmMember
     | MacAttributesEmvMacMember
     | MacAttributesDukptIso9797Algorithm1Member
     | MacAttributesDukptIso9797Algorithm3Member
     | MacAttributesDukptCmacMember
+    | MacAttributesZkaGenerateMember
+    | MacAttributesZkaVerifyMember
     | UnknownUnionMember
 )
 
@@ -98,6 +110,22 @@ def serialize_json(value: MacAttributes) -> dict:
                 value["DukptCmac"]
             )
         }
+    elif "ZkaGenerate" in value:
+        import capo_payment_cryptography_data.types.mac_algorithm_zka_generate
+
+        return {
+            "ZkaGenerate": capo_payment_cryptography_data.types.mac_algorithm_zka_generate.serialize_json(
+                value["ZkaGenerate"]
+            )
+        }
+    elif "ZkaVerify" in value:
+        import capo_payment_cryptography_data.types.mac_algorithm_zka_verify
+
+        return {
+            "ZkaVerify": capo_payment_cryptography_data.types.mac_algorithm_zka_verify.serialize_json(
+                value["ZkaVerify"]
+            )
+        }
     else:
         raise SerializationError("MacAttributes: no variant present")
 
@@ -143,6 +171,22 @@ def deserialize_json(data: dict) -> MacAttributes:
                 data["DukptCmac"]
             )
         }
+    elif data.get("ZkaGenerate") is not None:
+        import capo_payment_cryptography_data.types.mac_algorithm_zka_generate
+
+        return {
+            "ZkaGenerate": capo_payment_cryptography_data.types.mac_algorithm_zka_generate.deserialize_json(
+                data["ZkaGenerate"]
+            )
+        }
+    elif data.get("ZkaVerify") is not None:
+        import capo_payment_cryptography_data.types.mac_algorithm_zka_verify
+
+        return {
+            "ZkaVerify": capo_payment_cryptography_data.types.mac_algorithm_zka_verify.deserialize_json(
+                data["ZkaVerify"]
+            )
+        }
     else:
         name = next(
             (k for k, v in data.items() if v is not None and k != "__type"), None
@@ -160,6 +204,22 @@ def redact_sensitive(value: MacAttributes) -> dict[str, Any]:
         out["EmvMac"] = (
             capo_payment_cryptography_data.types.mac_algorithm_emv.redact_sensitive(
                 value["EmvMac"]
+            )
+        )
+    if "ZkaGenerate" in value:
+        import capo_payment_cryptography_data.types.mac_algorithm_zka_generate
+
+        out["ZkaGenerate"] = (
+            capo_payment_cryptography_data.types.mac_algorithm_zka_generate.redact_sensitive(
+                value["ZkaGenerate"]
+            )
+        )
+    if "ZkaVerify" in value:
+        import capo_payment_cryptography_data.types.mac_algorithm_zka_verify
+
+        out["ZkaVerify"] = (
+            capo_payment_cryptography_data.types.mac_algorithm_zka_verify.redact_sensitive(
+                value["ZkaVerify"]
             )
         )
     return out

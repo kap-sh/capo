@@ -1,0 +1,197 @@
+"""Generated from Smithy shape ``com.amazonaws.coda#DelegationTransition``."""
+
+from typing import TYPE_CHECKING
+
+from typing_extensions import NotRequired, TypedDict
+
+if TYPE_CHECKING:
+    import capo_coda.types.account_id
+    import capo_coda.types.delegation_acknowledgment_list
+    import capo_coda.types.delegation_arn
+    import capo_coda.types.delegation_status
+    import capo_coda.types.delegation_target
+    import capo_coda.types.package_arn
+    import capo_coda.types.renewal_status
+    import capo_coda.types.timestamp
+
+
+class DelegationTransition(TypedDict, closed=True):
+    delegation_arn: "capo_coda.types.delegation_arn.DelegationArn"
+    """<p>The ARN of the delegation.</p>"""
+    package_arn: "capo_coda.types.package_arn.PackageArn"
+    """<p>The ARN of the delegated package.</p>"""
+    target_account_id: "capo_coda.types.account_id.AccountId"
+    """<p>The account that the delegation is offered to and that accepts it: the target account, or the organization's management account for an organization or organizational unit (OU) target. An OU target does not cover this account. For the full scope, see the delegation's <code>Target</code>.</p>"""
+    status: "capo_coda.types.delegation_status.DelegationStatus"
+    """<p>The status of the delegation.</p>"""
+    expires_at: "capo_coda.types.timestamp.Timestamp"
+    """<p>The date and time when the delegation and its grants expire.</p>"""
+    accepted_at: NotRequired["capo_coda.types.timestamp.Timestamp"]
+    """<p>The date and time when the delegation was accepted.</p>"""
+    revoked_at: NotRequired["capo_coda.types.timestamp.Timestamp"]
+    """<p>The date and time when the delegation was revoked.</p>"""
+    created_at: "capo_coda.types.timestamp.Timestamp"
+    """<p>The date and time when the delegation was created.</p>"""
+    updated_at: "capo_coda.types.timestamp.Timestamp"
+    """<p>The date and time when the delegation was last updated.</p>"""
+    renewal_status: NotRequired["capo_coda.types.renewal_status.RenewalStatus"]
+    """<p>The status of the delegation's most recent renewal. <code>Status</code> remains <code>ACCEPTED</code> throughout a renewal.</p>"""
+    target: "capo_coda.types.delegation_target.DelegationTarget"
+    """<p>The target as the delegation was created: a single account, an entire organization, or specific organizational units (OUs).</p>"""
+    acceptance_acknowledgments: NotRequired[
+        "capo_coda.types.delegation_acknowledgment_list.DelegationAcknowledgmentList"
+    ]
+    """<p>The acknowledgments that the customer made when accepting the delegation.</p>"""
+
+
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: DelegationTransition) -> dict:
+    out: dict = {}
+    out["DelegationArn"] = value["delegation_arn"]
+    out["PackageArn"] = value["package_arn"]
+    out["TargetAccountId"] = value["target_account_id"]
+    import capo_coda.types.delegation_status
+
+    out["Status"] = capo_coda.types.delegation_status.serialize_aws_json_1_0(
+        value["status"]
+    )
+    import capo_coda.types.timestamp
+
+    out["ExpiresAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
+        value["expires_at"]
+    )
+    if "accepted_at" in value:
+        import capo_coda.types.timestamp
+
+        out["AcceptedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
+            value["accepted_at"]
+        )
+    if "revoked_at" in value:
+        import capo_coda.types.timestamp
+
+        out["RevokedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
+            value["revoked_at"]
+        )
+    import capo_coda.types.timestamp
+
+    out["CreatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
+        value["created_at"]
+    )
+    import capo_coda.types.timestamp
+
+    out["UpdatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
+        value["updated_at"]
+    )
+    if "renewal_status" in value:
+        import capo_coda.types.renewal_status
+
+        out["RenewalStatus"] = capo_coda.types.renewal_status.serialize_aws_json_1_0(
+            value["renewal_status"]
+        )
+    import capo_coda.types.delegation_target
+
+    out["Target"] = capo_coda.types.delegation_target.serialize_aws_json_1_0(
+        value["target"]
+    )
+    if "acceptance_acknowledgments" in value:
+        import capo_coda.types.delegation_acknowledgment_list
+
+        out["AcceptanceAcknowledgments"] = (
+            capo_coda.types.delegation_acknowledgment_list.serialize_aws_json_1_0(
+                value["acceptance_acknowledgments"]
+            )
+        )
+    return out
+
+
+def deserialize_aws_json_1_0(data: dict) -> DelegationTransition:
+    out: DelegationTransition = {}  # type: ignore[typeddict-item]
+    if data.get("DelegationArn") is not None:
+        out["delegation_arn"] = data["DelegationArn"]
+    else:
+        out["delegation_arn"] = ""
+    if data.get("PackageArn") is not None:
+        out["package_arn"] = data["PackageArn"]
+    else:
+        out["package_arn"] = ""
+    if data.get("TargetAccountId") is not None:
+        out["target_account_id"] = data["TargetAccountId"]
+    else:
+        out["target_account_id"] = ""
+    if data.get("Status") is not None:
+        import capo_coda.types.delegation_status
+
+        out["status"] = capo_coda.types.delegation_status.deserialize_aws_json_1_0(
+            data["Status"]
+        )
+    else:
+        import typing
+
+        out["status"] = typing.cast(
+            "capo_coda.types.delegation_status.DelegationStatus", ""
+        )
+    if data.get("ExpiresAt") is not None:
+        import capo_coda.types.timestamp
+
+        out["expires_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+            data["ExpiresAt"]
+        )
+    else:
+        import datetime
+
+        out["expires_at"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("AcceptedAt") is not None:
+        import capo_coda.types.timestamp
+
+        out["accepted_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+            data["AcceptedAt"]
+        )
+    if data.get("RevokedAt") is not None:
+        import capo_coda.types.timestamp
+
+        out["revoked_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+            data["RevokedAt"]
+        )
+    if data.get("CreatedAt") is not None:
+        import capo_coda.types.timestamp
+
+        out["created_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+            data["CreatedAt"]
+        )
+    else:
+        import datetime
+
+        out["created_at"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("UpdatedAt") is not None:
+        import capo_coda.types.timestamp
+
+        out["updated_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+            data["UpdatedAt"]
+        )
+    else:
+        import datetime
+
+        out["updated_at"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("RenewalStatus") is not None:
+        import capo_coda.types.renewal_status
+
+        out["renewal_status"] = capo_coda.types.renewal_status.deserialize_aws_json_1_0(
+            data["RenewalStatus"]
+        )
+    if data.get("Target") is not None:
+        import capo_coda.types.delegation_target
+
+        out["target"] = capo_coda.types.delegation_target.deserialize_aws_json_1_0(
+            data["Target"]
+        )
+    else:
+        out["target"] = {"$unknown": {"name": ""}}
+    if data.get("AcceptanceAcknowledgments") is not None:
+        import capo_coda.types.delegation_acknowledgment_list
+
+        out["acceptance_acknowledgments"] = (
+            capo_coda.types.delegation_acknowledgment_list.deserialize_aws_json_1_0(
+                data["AcceptanceAcknowledgments"]
+            )
+        )
+    return out

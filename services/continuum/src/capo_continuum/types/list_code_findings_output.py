@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class ListCodeFindingsOutput(TypedDict, closed=True):
     items: "capo_continuum.types.code_finding_summaries.CodeFindingSummaries"
-    """The findings in the environment, ordered by findingId descending."""
+    """<p>The items.</p>"""
     next_token: NotRequired["capo_continuum.types.next_token.NextToken"]
     """A pagination token to retrieve the next page of results. Absent when there are no more results."""
 

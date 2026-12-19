@@ -9,6 +9,7 @@ from capo_marketplace_discovery.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
     import capo_marketplace_discovery.types.byol_pricing_term
+    import capo_marketplace_discovery.types.commitment_term
     import capo_marketplace_discovery.types.configurable_upfront_pricing_term
     import capo_marketplace_discovery.types.fixed_upfront_pricing_term
     import capo_marketplace_discovery.types.free_trial_pricing_term
@@ -85,6 +86,10 @@ class OfferTermNetPaymentTermMember(TypedDict, closed=True):
     netPaymentTerm: "capo_marketplace_discovery.types.net_payment_term.NetPaymentTerm"
 
 
+class OfferTermCommitmentTermMember(TypedDict, closed=True):
+    commitmentTerm: "capo_marketplace_discovery.types.commitment_term.CommitmentTerm"
+
+
 OfferTerm: TypeAlias = (
     OfferTermByolPricingTermMember
     | OfferTermConfigurableUpfrontPricingTermMember
@@ -99,6 +104,7 @@ OfferTerm: TypeAlias = (
     | OfferTermValidityTermMember
     | OfferTermVariablePaymentTermMember
     | OfferTermNetPaymentTermMember
+    | OfferTermCommitmentTermMember
     | UnknownUnionMember
 )
 
@@ -213,6 +219,14 @@ def serialize_json(value: OfferTerm) -> dict:
                 value["netPaymentTerm"]
             )
         }
+    elif "commitmentTerm" in value:
+        import capo_marketplace_discovery.types.commitment_term
+
+        return {
+            "commitmentTerm": capo_marketplace_discovery.types.commitment_term.serialize_json(
+                value["commitmentTerm"]
+            )
+        }
     else:
         raise SerializationError("OfferTerm: no variant present")
 
@@ -320,6 +334,14 @@ def deserialize_json(data: dict) -> OfferTerm:
         return {
             "netPaymentTerm": capo_marketplace_discovery.types.net_payment_term.deserialize_json(
                 data["netPaymentTerm"]
+            )
+        }
+    elif data.get("commitmentTerm") is not None:
+        import capo_marketplace_discovery.types.commitment_term
+
+        return {
+            "commitmentTerm": capo_marketplace_discovery.types.commitment_term.deserialize_json(
+                data["commitmentTerm"]
             )
         }
     else:

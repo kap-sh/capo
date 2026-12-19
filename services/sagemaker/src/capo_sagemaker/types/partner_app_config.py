@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.assigned_group_patterns_list
     import capo_sagemaker.types.partner_app_admin_user_list
     import capo_sagemaker.types.partner_app_arguments
+    import capo_sagemaker.types.partner_app_event_bridge_configuration
     import capo_sagemaker.types.role_group_assignments_list
 
 
@@ -28,6 +29,10 @@ class PartnerAppConfig(TypedDict, closed=True):
         "capo_sagemaker.types.role_group_assignments_list.RoleGroupAssignmentsList"
     ]
     """<p>A map of in-app roles to Amazon Web Services IAM Identity Center group patterns. Groups assigned to specific roles receive those permissions, while groups in <code>AssignedGroupPatterns</code> but not in this map receive default in-app role depending on app type. Group patterns support wildcard matching using <code>*</code>. Currently supported by Fiddler version 1.3 and later with roles: <code>ORG_MEMBER</code> (default) and <code>ORG_ADMIN</code>.</p>"""
+    event_bridge_configuration: NotRequired[
+        "capo_sagemaker.types.partner_app_event_bridge_configuration.PartnerAppEventBridgeConfiguration"
+    ]
+    """<p>The Amazon EventBridge event bus that the SageMaker Partner AI App publishes alert events to. Supported only for Comet apps. If you don't specify this parameter, the app publishes to the default event bus in your account.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -65,6 +70,14 @@ def serialize_aws_json_1_1(value: PartnerAppConfig) -> dict:
                 value["role_group_assignments"]
             )
         )
+    if "event_bridge_configuration" in value:
+        import capo_sagemaker.types.partner_app_event_bridge_configuration
+
+        out["EventBridgeConfiguration"] = (
+            capo_sagemaker.types.partner_app_event_bridge_configuration.serialize_aws_json_1_1(
+                value["event_bridge_configuration"]
+            )
+        )
     return out
 
 
@@ -100,6 +113,14 @@ def deserialize_aws_json_1_1(data: dict) -> PartnerAppConfig:
         out["role_group_assignments"] = (
             capo_sagemaker.types.role_group_assignments_list.deserialize_aws_json_1_1(
                 data["RoleGroupAssignments"]
+            )
+        )
+    if data.get("EventBridgeConfiguration") is not None:
+        import capo_sagemaker.types.partner_app_event_bridge_configuration
+
+        out["event_bridge_configuration"] = (
+            capo_sagemaker.types.partner_app_event_bridge_configuration.deserialize_aws_json_1_1(
+                data["EventBridgeConfiguration"]
             )
         )
     return out

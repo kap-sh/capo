@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Caller-provided external ID used when Continuum assumes the S3 integration role."""
+"""<p>Caller-provided external ID used when Continuum assumes the S3 integration role.</p>"""
 IntegrationS3ExternalId: TypeAlias = str

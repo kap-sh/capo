@@ -12,10 +12,13 @@ if TYPE_CHECKING:
 
 class GetResourcePolicyOutput(TypedDict, closed=True):
     arn: "capo_continuum.types.resource_policy_target_arn.ResourcePolicyTargetArn"
+    """<p>The Amazon Resource Name (ARN) of the resource.</p>"""
     policy: "capo_continuum.types.resource_policy_document.ResourcePolicyDocument"
+    """<p>The policy.</p>"""
     revision_id: (
         "capo_continuum.types.resource_policy_revision_id.ResourcePolicyRevisionId"
     )
+    """<p>The identifier of the revision.</p>"""
 
 
 # --- restJson1 ser/de ---

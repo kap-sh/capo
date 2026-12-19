@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     import capo_connectcases.types.domain_id
     import capo_connectcases.types.get_template_request
     import capo_connectcases.types.get_template_response
+    import capo_connectcases.types.identifier_type
     import capo_connectcases.types.layout_configuration
     import capo_connectcases.types.list_templates_request
     import capo_connectcases.types.list_templates_response
@@ -147,12 +148,16 @@ class Template:
         template_id: "capo_connectcases.types.template_id.TemplateId",
         *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.get_template_response.GetTemplateResponse":
         """<p>Returns the details for the requested template. Other template APIs are: </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_CreateTemplate.html">CreateTemplate</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_DeleteTemplate.html">DeleteTemplate</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_ListTemplates.html">ListTemplates</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_UpdateTemplate.html">UpdateTemplate</a> </p> </li> </ul>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain. </p>
             template_id: <p>A unique identifier of a template.</p>
+            identifier_type: <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -184,6 +189,8 @@ class Template:
             "domain_id": domain_id,
             "template_id": template_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -218,6 +225,9 @@ class Template:
         tag_propagation_configurations: Optional[
             "capo_connectcases.types.tag_propagation_configuration_list.TagPropagationConfigurationList"
         ] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.update_template_response.UpdateTemplateResponse":
         """<p>Updates the attributes of an existing template. The template attributes that can be modified include <code>name</code>, <code>description</code>, <code>layoutConfiguration</code>, <code>requiredFields</code>, and <code>status</code>. At least one of these attributes must not be null. If a null value is provided for a given attribute, that attribute is ignored and its current value is preserved.</p> <p>Other template APIs are:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_CreateTemplate.html">CreateTemplate</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_DeleteTemplate.html">DeleteTemplate</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_GetTemplate.html">GetTemplate</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_ListTemplates.html">ListTemplates</a> </p> </li> </ul>
 
@@ -231,6 +241,7 @@ class Template:
             status: <p>The status of the template.</p>
             rules: <p>A list of case rules (also known as <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">case field conditions</a>) on a template.</p>
             tag_propagation_configurations: <p>Defines tag propagation configuration for resources created within a domain. Tags specified here will be automatically applied to resources being created for the specified resource type.</p>
+            identifier_type: <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -278,6 +289,8 @@ class Template:
             input_["rules"] = rules
         if tag_propagation_configurations is not None:
             input_["tag_propagation_configurations"] = tag_propagation_configurations
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -293,12 +306,16 @@ class Template:
         template_id: "capo_connectcases.types.template_id.TemplateId",
         *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.delete_template_response.DeleteTemplateResponse":
         """<p>Deletes a Cases template. You can delete up to 100 templates per domain.</p> <p>After a Cases template is deleted:</p> <ul> <li> <p>You can still retrieve the template by calling <code>GetTemplate</code>.</p> </li> <li> <p>You cannot update the template. </p> </li> <li> <p>You cannot create a case by using the deleted template.</p> </li> <li> <p>Deleted templates are not included in the <code>ListTemplates</code> response.</p> </li> </ul>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain.</p>
             template_id: <p>A unique identifier of a template.</p>
+            identifier_type: <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -331,6 +348,8 @@ class Template:
             "domain_id": domain_id,
             "template_id": template_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -505,12 +524,16 @@ class AsyncTemplate:
         template_id: "capo_connectcases.types.template_id.TemplateId",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.get_template_response.GetTemplateResponse":
         """<p>Returns the details for the requested template. Other template APIs are: </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_CreateTemplate.html">CreateTemplate</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_DeleteTemplate.html">DeleteTemplate</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_ListTemplates.html">ListTemplates</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_UpdateTemplate.html">UpdateTemplate</a> </p> </li> </ul>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain. </p>
             template_id: <p>A unique identifier of a template.</p>
+            identifier_type: <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -543,6 +566,8 @@ class AsyncTemplate:
             "domain_id": domain_id,
             "template_id": template_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -577,6 +602,9 @@ class AsyncTemplate:
         tag_propagation_configurations: Optional[
             "capo_connectcases.types.tag_propagation_configuration_list.TagPropagationConfigurationList"
         ] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.update_template_response.UpdateTemplateResponse":
         """<p>Updates the attributes of an existing template. The template attributes that can be modified include <code>name</code>, <code>description</code>, <code>layoutConfiguration</code>, <code>requiredFields</code>, and <code>status</code>. At least one of these attributes must not be null. If a null value is provided for a given attribute, that attribute is ignored and its current value is preserved.</p> <p>Other template APIs are:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_CreateTemplate.html">CreateTemplate</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_DeleteTemplate.html">DeleteTemplate</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_GetTemplate.html">GetTemplate</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_ListTemplates.html">ListTemplates</a> </p> </li> </ul>
 
@@ -590,6 +618,7 @@ class AsyncTemplate:
             status: <p>The status of the template.</p>
             rules: <p>A list of case rules (also known as <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">case field conditions</a>) on a template.</p>
             tag_propagation_configurations: <p>Defines tag propagation configuration for resources created within a domain. Tags specified here will be automatically applied to resources being created for the specified resource type.</p>
+            identifier_type: <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -638,6 +667,8 @@ class AsyncTemplate:
             input_["rules"] = rules
         if tag_propagation_configurations is not None:
             input_["tag_propagation_configurations"] = tag_propagation_configurations
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -653,12 +684,16 @@ class AsyncTemplate:
         template_id: "capo_connectcases.types.template_id.TemplateId",
         *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
+        identifier_type: Optional[
+            "capo_connectcases.types.identifier_type.IdentifierType"
+        ] = None,
     ) -> "capo_connectcases.types.delete_template_response.DeleteTemplateResponse":
         """<p>Deletes a Cases template. You can delete up to 100 templates per domain.</p> <p>After a Cases template is deleted:</p> <ul> <li> <p>You can still retrieve the template by calling <code>GetTemplate</code>.</p> </li> <li> <p>You cannot update the template. </p> </li> <li> <p>You cannot create a case by using the deleted template.</p> </li> <li> <p>Deleted templates are not included in the <code>ListTemplates</code> response.</p> </li> </ul>
 
         Args:
             domain_id: <p>The unique identifier of the Cases domain.</p>
             template_id: <p>A unique identifier of a template.</p>
+            identifier_type: <p>Specifies how to read <code>templateId</code>. To identify the template by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -692,6 +727,8 @@ class AsyncTemplate:
             "domain_id": domain_id,
             "template_id": template_id,
         }
+        if identifier_type is not None:
+            input_["identifier_type"] = identifier_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

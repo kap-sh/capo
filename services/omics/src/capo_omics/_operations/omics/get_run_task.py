@@ -20,6 +20,7 @@ import capo_omics.errors.resource_not_found_exception
 import capo_omics.errors.service_quota_exceeded_exception
 import capo_omics.errors.throttling_exception
 import capo_omics.errors.validation_exception
+import capo_omics.types.configuration_details
 import capo_omics.types.get_run_task_request
 import capo_omics.types.get_run_task_response
 import capo_omics.types.image_details

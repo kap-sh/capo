@@ -13,15 +13,15 @@ if TYPE_CHECKING:
 
 class FlowVerdict(TypedDict, closed=True):
     flow_id: "capo_continuum.types.attack_flow_id.AttackFlowId"
-    """Identifier of the attack flow assessed."""
+    """<p>The identifier of the flow.</p>"""
     verdict: "capo_continuum.types.flow_verdict_value.FlowVerdictValue"
-    """Outcome for this flow."""
+    """<p>The verdict.</p>"""
     confidence: NotRequired[
         "capo_continuum.types.validation_confidence.ValidationConfidence"
     ]
-    """Confidence in this flow's verdict. Absent when out of range."""
+    """<p>The confidence.</p>"""
     evidence: NotRequired["capo_continuum.types.artifact_citations.ArtifactCitations"]
-    """Citations supporting the verdict."""
+    """<p>The evidence.</p>"""
 
 
 # --- restJson1 ser/de ---

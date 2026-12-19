@@ -12,15 +12,15 @@ if TYPE_CHECKING:
 
 class ReasoningStep(TypedDict, closed=True):
     step: "int"
-    """Position of this step in the chain."""
+    """<p>The step.</p>"""
     claim: "capo_continuum.types.artifact_text.ArtifactText"
-    """The claim or conclusion reached at this step."""
+    """<p>The claim.</p>"""
     source: "capo_continuum.types.artifact_citation.ArtifactCitation"
-    """Citation supporting the claim."""
+    """<p>The source.</p>"""
     confidence: NotRequired[
         "capo_continuum.types.validation_confidence.ValidationConfidence"
     ]
-    """Confidence in this individual claim, on the producer's native 0-1 scale."""
+    """<p>The confidence.</p>"""
 
 
 # --- restJson1 ser/de ---

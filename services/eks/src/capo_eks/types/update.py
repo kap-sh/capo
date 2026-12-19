@@ -20,7 +20,7 @@ class Update(TypedDict, closed=True):
     status: NotRequired["capo_eks.types.update_status.UpdateStatus"]
     """<p>The current status of the update.</p>"""
     type: NotRequired["capo_eks.types.update_type.UpdateType"]
-    """<p>The type of the update.</p>"""
+    """<p>The type of the update.</p> <p>A <code>PlatformVersionUpdate</code> is an update that Amazon EKS applies to the platform version of your cluster. Amazon EKS starts these updates; you don't request them. The update parameters contain the Kubernetes version of the cluster (<code>Version</code>), the new platform version (<code>PlatformVersion</code>), and the platform version before the update (<code>PreviousPlatformVersion</code>).</p>"""
     params: NotRequired["capo_eks.types.update_params.UpdateParams"]
     """<p>A key-value map that contains the parameters associated with the update.</p>"""
     created_at: NotRequired["capo_eks.types.timestamp.Timestamp"]

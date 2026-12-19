@@ -14,7 +14,7 @@ class ListRecommendationsRequest(TypedDict, closed=True):
     filter: NotRequired[
         "capo_sesv2.types.list_recommendations_filter.ListRecommendationsFilter"
     ]
-    """<p>Filters applied when retrieving recommendations. Can eiter be an individual filter, or combinations of <code>STATUS</code> and <code>IMPACT</code> or <code>STATUS</code> and <code>TYPE</code> </p>"""
+    """<p>Use a single filter, or combine <code>STATUS</code> with <code>IMPACT</code> or <code>TYPE</code>. See <code>ListRecommendationsFilterKey</code> for the filter keys and their values.</p> <p>Eligible accounts can combine the listed filter keys and use comma-separated <code>STATUS</code> values to match any of the specified statuses. The filter <code>{"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"}</code> matches delivery recommendations with either status.</p>"""
     next_token: NotRequired["capo_sesv2.types.next_token.NextToken"]
     """<p>A token returned from a previous call to <code>ListRecommendations</code> to indicate the position in the list of recommendations.</p>"""
     page_size: NotRequired["capo_sesv2.types.max_items.MaxItems"]

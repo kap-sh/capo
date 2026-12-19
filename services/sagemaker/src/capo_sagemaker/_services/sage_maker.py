@@ -651,6 +651,7 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.desired_weight_and_capacity_list
     import capo_sagemaker.types.detach_cluster_node_volume_request
     import capo_sagemaker.types.detach_cluster_node_volume_response
+    import capo_sagemaker.types.detailed_observability_config
     import capo_sagemaker.types.device_deployment_summary
     import capo_sagemaker.types.device_fleet_description
     import capo_sagemaker.types.device_fleet_summary
@@ -2676,12 +2677,12 @@ class SageMakerClient:
             model_source: <p>The source of the model to optimize. Specify the Amazon S3 location of the model artifacts.</p>
             output_config: <p>The output configuration for the recommendation job, including the Amazon S3 location for results and an optional model package group where the optimized model is registered.</p>
             ai_workload_config_identifier: <p>The name or Amazon Resource Name (ARN) of the AI workload configuration to use for this recommendation job.</p>
-            performance_target: <p>The performance targets for the recommendation job. Specify constraints on metrics such as time to first token (<code>ttft-ms</code>), <code>throughput</code>, or <code>cost</code>.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker AI to perform tasks on your behalf.</p>
+            performance_target: <p>The performance targets for the recommendation job. Specify a constraint on a metric such as time to first token (<code>ttft-ms</code>), <code>throughput</code>, or <code>cost</code>. Where numeric performance targets are enabled, you can also set a <code>Target</code> on the constraint, such as a p90 <code>ttft-ms</code> of at most 300 milliseconds, and the service lists the recommendations that meet it first.</p>
+            role_arn: <p>The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker AI to perform tasks on your behalf. You must use a role in your account.</p>
             inference_specification: <p>The inference framework configuration. Specify the framework (such as LMI or vLLM) for the recommendation job.</p>
-            optimize_model: <p>Whether to allow model optimization techniques such as quantization, speculative decoding, and kernel tuning. The default is <code>true</code>.</p>
-            compute_spec: <p>The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally provide capacity reservation configuration.</p>
-            adapter_source: <p>The LoRA adapter source for the recommendation job. Specify either a list of model package ARNs or Amazon S3 URIs for your LoRA adapters. When this parameter is absent, the recommendation job runs without LoRA adapter support.</p>
+            optimize_model: <p>Whether to allow model optimization techniques such as quantization, speculative decoding, and kernel tuning. The default is <code>true</code>. For a numeric performance target on <code>requests-per-second</code>, model optimization can use your dataset to train a speculative-decoding draft model. Before you set <code>OptimizeModel</code> to <code>true</code> with such a target, create the AIWorkloadConfig with a <code>DatasetConfig</code>. Otherwise, the service rejects the request or the job fails. To run without a dataset, set <code>OptimizeModel</code> to <code>false</code>.</p>
+            compute_spec: <p>The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally provide capacity reservation configuration. Use <code>ResourceLimits</code> to cap the accelerator devices that a recommended deployment can use on each instance type. To run the job on a SageMaker HyperPod cluster, use <code>ClusterConfig</code>.</p>
+            adapter_source: <p>The LoRA adapter source for the recommendation job. Specify either a list of model package ARNs or Amazon S3 URIs for your LoRA adapters. When this parameter is absent, the recommendation job runs without LoRA adapter support. With LoRA adapters, a <code>Target</code> on <code>ttft-ms</code>, <code>throughput</code>, or <code>cost</code> isn't applied, and a <code>Target</code> on any other metric is rejected.</p>
             tags: <p>The metadata that you apply to Amazon Web Services resources to help you categorize and organize them.</p>
 
         Raises:
@@ -6580,7 +6581,7 @@ class SageMakerClient:
             "capo_sagemaker.types.model_monitor_client_token.ModelMonitorClientToken"
         ] = None,
     ) -> "capo_sagemaker.types.create_model_monitor_config_response.CreateModelMonitorConfigResponse":
-        """<p>Creates a model monitor configuration.</p> <p>The operation runs synchronously and is idempotent. If you retry the request with the same <code>ClientToken</code>, you get the result of the original request.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+        """<p>Creates a model monitor configuration.</p> <p>The operation runs synchronously and is idempotent. If you retry the request with the same <code>ClientToken</code>, you get the result of the original request.</p>
 
         Args:
             model_monitor_config_name: <p>The name of the model monitor configuration.</p>
@@ -8285,6 +8286,9 @@ class SageMakerClient:
         model_package_config: Optional[
             "capo_sagemaker.types.model_package_config.ModelPackageConfig"
         ] = None,
+        detailed_observability_config: Optional[
+            "capo_sagemaker.types.detailed_observability_config.DetailedObservabilityConfig"
+        ] = None,
     ) -> "capo_sagemaker.types.create_training_job_response.CreateTrainingJobResponse":
         """<p>Starts a model training job. After training completes, SageMaker saves the resulting model artifacts to an Amazon S3 location that you specify. </p> <p>If you choose to host your model using SageMaker hosting services, you can use the resulting model artifacts as part of the model. You can also use the artifacts in a machine learning service other than SageMaker, provided that you know how to use them for inference. </p> <p>In the request body, you provide the following: </p> <ul> <li> <p> <code>AlgorithmSpecification</code> - Identifies the training algorithm to use. </p> </li> <li> <p> <code>HyperParameters</code> - Specify these algorithm-specific parameters to enable the estimation of model parameters during training. Hyperparameters can be tuned to optimize this learning process. For a list of hyperparameters for each training algorithm provided by SageMaker, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html">Algorithms</a>. </p> <important> <p>Do not include any security-sensitive information including account access IDs, secrets, or tokens in any hyperparameter fields. As part of the shared responsibility model, you are responsible for any potential exposure, unauthorized access, or compromise of your sensitive data if caused by security-sensitive information included in the request hyperparameter variable or plain text fields.</p> </important> </li> <li> <p> <code>InputDataConfig</code> - Describes the input required by the training job and the Amazon S3, EFS, or FSx location where it is stored.</p> </li> <li> <p> <code>OutputDataConfig</code> - Identifies the Amazon S3 bucket where you want SageMaker to save the results of model training. </p> </li> <li> <p> <code>ResourceConfig</code> - Identifies the resources, ML compute instances, and ML storage volumes to deploy for model training. In distributed training, you specify more than one instance. </p> </li> <li> <p> <code>EnableManagedSpotTraining</code> - Optimize the cost of training machine learning models by up to 80% by using Amazon EC2 Spot instances. For more information, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html">Managed Spot Training</a>. </p> </li> <li> <p> <code>RoleArn</code> - The Amazon Resource Name (ARN) that SageMaker assumes to perform tasks on your behalf during model training. You must grant this role the necessary permissions so that SageMaker can successfully complete model training. </p> </li> <li> <p> <code>StoppingCondition</code> - To help cap training costs, use <code>MaxRuntimeInSeconds</code> to set a time limit for training. Use <code>MaxWaitTimeInSeconds</code> to specify how long a managed spot training job has to complete. </p> </li> <li> <p> <code>Environment</code> - The environment variables to set in the Docker container.</p> <important> <p>Do not include any security-sensitive information including account access IDs, secrets, or tokens in any environment fields. As part of the shared responsibility model, you are responsible for any potential exposure, unauthorized access, or compromise of your sensitive data if caused by security-sensitive information included in the request environment variable or plain text fields.</p> </important> </li> <li> <p> <code>RetryStrategy</code> - The number of times to retry the job when the job fails due to an <code>InternalServerError</code>.</p> </li> </ul> <p> For more information about SageMaker, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works.html">How It Works</a>. </p>
 
@@ -8313,6 +8317,7 @@ class SageMakerClient:
             serverless_job_config: <p> The configuration for serverless training jobs. </p>
             mlflow_config: <p> The MLflow configuration using SageMaker managed MLflow. </p>
             model_package_config: <p> The configuration for the model package. </p>
+            detailed_observability_config: <p>The configuration for detailed metrics that SageMaker collects from the instances of the training job and publishes to Amazon CloudWatch as OpenTelemetry metrics. SageMaker collects only the metric groups that you specify.</p>
 
         Raises:
             capo_sagemaker.errors.resource_in_use.ResourceInUse: <p>Resource being accessed is in use.</p>
@@ -8397,6 +8402,8 @@ class SageMakerClient:
             input_["mlflow_config"] = mlflow_config
         if model_package_config is not None:
             input_["model_package_config"] = model_package_config
+        if detailed_observability_config is not None:
+            input_["detailed_observability_config"] = detailed_observability_config
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -11329,7 +11336,7 @@ class SageMakerClient:
             "capo_sagemaker.types.model_monitor_config_name_or_arn.ModelMonitorConfigNameOrArn"
         ] = None,
     ) -> "capo_sagemaker.types.delete_model_monitor_config_response.DeleteModelMonitorConfigResponse":
-        """<p>Deletes a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration changes to <code>Deleting</code>, and SageMaker AI removes the configuration when deletion completes. The response is empty.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+        """<p>Deletes a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration changes to <code>Deleting</code>, and SageMaker AI removes the configuration when deletion completes. The response is empty.</p>
 
         Args:
             model_monitor_config_name_or_arn: <p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>
@@ -17936,7 +17943,7 @@ class SageMakerClient:
             "capo_sagemaker.types.model_monitor_config_name_or_arn.ModelMonitorConfigNameOrArn"
         ] = None,
     ) -> "capo_sagemaker.types.get_model_monitor_config_response.GetModelMonitorConfigResponse":
-        """<p>Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+        """<p>Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).</p>
 
         Args:
             model_monitor_config_name_or_arn: <p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>
@@ -17986,7 +17993,7 @@ class SageMakerClient:
         ] = None,
         scheduled_at: Optional["capo_sagemaker.types.timestamp.Timestamp"] = None,
     ) -> "capo_sagemaker.types.get_model_monitor_execution_response.GetModelMonitorExecutionResponse":
-        """<p>Returns information about one execution of a model monitor configuration. You identify the execution by the name or Amazon Resource Name (ARN) of the configuration and the time that the execution was scheduled to run.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+        """<p>Returns information about one execution of a model monitor configuration. You identify the execution by the name or Amazon Resource Name (ARN) of the configuration and the time that the execution was scheduled to run.</p>
 
         Args:
             model_monitor_config_name_or_arn: <p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>
@@ -24856,7 +24863,7 @@ class SageMakerClient:
         ] = None,
         next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
     ) -> "capo_sagemaker.types.list_leaderboards_response.ListLeaderboardsResponse":
-        """Lists the leaderboards in the caller's account and Region.
+        """<p>Lists the leaderboards in your account in the current Region.</p>
 
         Args:
             max_results: <p>The maximum number of leaderboards to return in the response. The default is 20.</p>
@@ -26017,7 +26024,7 @@ class SageMakerClient:
         next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
         max_results: Optional["capo_sagemaker.types.max_results.MaxResults"] = None,
     ) -> "capo_sagemaker.types.list_model_monitor_configs_response.ListModelMonitorConfigsResponse":
-        """<p>Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations newest first. Results are paginated. To get the next page, use <code>NextToken</code>. A target can have more than one configuration, so the response includes every configuration that is attached to the target that you specify.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+        """<p>Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations newest first. Results are paginated. To get the next page, use <code>NextToken</code>. A target can have more than one configuration, so the response includes every configuration that is attached to the target that you specify.</p>
 
         Args:
             target_type: <p>The type of the target whose model monitor configurations you want to list.</p>
@@ -26109,7 +26116,7 @@ class SageMakerClient:
         next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
         max_results: Optional["capo_sagemaker.types.max_results.MaxResults"] = None,
     ) -> "capo_sagemaker.types.list_model_monitor_executions_response.ListModelMonitorExecutionsResponse":
-        """<p>Lists the executions of a model monitor configuration, newest first. Results are paginated. To get the next page, use <code>NextToken</code>.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+        """<p>Lists the executions of a model monitor configuration, newest first. Results are paginated. To get the next page, use <code>NextToken</code>.</p>
 
         Args:
             model_monitor_config_name_or_arn: <p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>
@@ -34988,7 +34995,7 @@ class SageMakerClient:
             "capo_sagemaker.types.model_monitor_client_token.ModelMonitorClientToken"
         ] = None,
     ) -> "capo_sagemaker.types.update_model_monitor_config_response.UpdateModelMonitorConfigResponse":
-        """<p>Updates a model monitor configuration. Parameters that you don't specify keep their current values. If another request modifies the configuration at the same time, you get a <code>ConflictException</code>.</p> <p>The operation runs synchronously and is idempotent. If you retry the request with the same <code>ClientToken</code>, you get the result of the original request.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+        """<p>Updates a model monitor configuration. Parameters that you don't specify keep their current values. If another request modifies the configuration at the same time, you get a <code>ConflictException</code>.</p> <p>The operation runs synchronously and is idempotent. If you retry the request with the same <code>ClientToken</code>, you get the result of the original request.</p>
 
         Args:
             model_monitor_config_name_or_arn: <p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>

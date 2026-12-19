@@ -12,15 +12,15 @@ class PaymentIntentAmountBreakdown(TypedDict, closed=True):
     shipping: NotRequired[
         "capo_bedrock_agentcore.types.payment_intent_amount.PaymentIntentAmount"
     ]
-    """The shipping charge for the order."""
+    """<p>The shipping charge for the order.</p>"""
     tax: NotRequired[
         "capo_bedrock_agentcore.types.payment_intent_amount.PaymentIntentAmount"
     ]
-    """The tax charged on the order."""
+    """<p>The tax charged on the order.</p>"""
     discount: NotRequired[
         "capo_bedrock_agentcore.types.payment_intent_amount.PaymentIntentAmount"
     ]
-    """The discount applied to the order, as a positive amount that is subtracted from the total."""
+    """<p>The discount applied to the order, as a positive amount that is subtracted from the total.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -25,7 +25,7 @@ class ProjectConfigDetails(TypedDict, closed=True):
     status_message: NotRequired[
         "capo_sagemaker.types.project_status_message.ProjectStatusMessage"
     ]
-    """Why creating the project failed. Set only when creation fails."""
+    """<p>The reason that the project failed to be created. SageMaker returns this only when project creation fails.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

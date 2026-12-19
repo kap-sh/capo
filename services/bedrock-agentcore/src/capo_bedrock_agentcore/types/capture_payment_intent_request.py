@@ -15,23 +15,23 @@ if TYPE_CHECKING:
 
 class CapturePaymentIntentRequest(TypedDict, closed=True):
     user_id: NotRequired["capo_bedrock_agentcore.types.user_id.UserId"]
-    """The user ID associated with this payment intent."""
+    """<p>The user ID associated with this payment intent.</p>"""
     agent_name: NotRequired[
         "capo_bedrock_agentcore.types.payment_agent_name.PaymentAgentName"
     ]
-    """The agent name associated with this request, used for observability."""
+    """<p>The agent name associated with this request, used for observability.</p>"""
     payment_manager_arn: (
         "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn"
     )
-    """The ARN of the payment manager that owns this payment intent."""
+    """<p>The ARN of the payment manager that owns this payment intent.</p>"""
     payment_intent_id: "capo_bedrock_agentcore.types.payment_intent_id.PaymentIntentId"
-    """The ID of the payment intent to capture (must be in AUTHORIZED or PARTIALLY_CAPTURED status)."""
+    """<p>The ID of the payment intent to capture. The payment intent must be in the <code>AUTHORIZED</code> or <code>PARTIALLY_CAPTURED</code> status, or, for the <code>SETUP</code> capture strategy, in the <code>SAVED</code> status.</p>"""
     capture_amount: NotRequired[
         "capo_bedrock_agentcore.types.payment_intent_amount.PaymentIntentAmount"
     ]
-    """The amount to capture. Omit to capture the remaining authorized amount."""
+    """<p>The amount to capture. If you omit it, the service captures the remaining authorized amount, or, for the <code>SETUP</code> capture strategy, charges the rest of the total amount.</p>"""
     client_token: NotRequired["capo_bedrock_agentcore.types.client_token.ClientToken"]
-    """Idempotency token identifying this capture. AWS SDKs and the CLI generate one automatically. An intent can be captured more than once (partial captures), so the service cannot tell a retry from a new capture on its own: the token is what makes them distinguishable. Reuse the same clientToken when retrying the same capture (the original result is returned and the provider is not charged again); a new clientToken always requests a new capture."""
+    """<p>A unique, case-sensitive identifier for this capture. The Amazon Web Services SDKs and the Amazon Web Services CLI generate one automatically.</p> <p>Because you can capture a payment intent more than once, the token is what distinguishes a retry from a new capture. To retry a capture, use the same <code>clientToken</code>: the original result is returned, and the payment provider doesn't charge the buyer again. A new <code>clientToken</code> always requests a new capture.</p>"""
 
 
 # --- restJson1 ser/de ---

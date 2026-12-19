@@ -19,6 +19,7 @@ import capo_sesv2.errors.limit_exceeded_exception
 import capo_sesv2.errors.not_found_exception
 import capo_sesv2.errors.too_many_requests_exception
 import capo_sesv2.types.archiving_options
+import capo_sesv2.types.contact_list_options
 import capo_sesv2.types.create_configuration_set_request
 import capo_sesv2.types.create_configuration_set_response
 import capo_sesv2.types.delivery_options

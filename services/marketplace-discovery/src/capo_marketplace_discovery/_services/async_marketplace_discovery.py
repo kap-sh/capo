@@ -34,6 +34,12 @@ from capo_marketplace_discovery._services._pipeline import (
 )
 
 if TYPE_CHECKING:
+    import capo_marketplace_discovery.types.batch_get_offer_input
+    import capo_marketplace_discovery.types.batch_get_offer_output
+    import capo_marketplace_discovery.types.batch_get_offer_request_entry_list
+    import capo_marketplace_discovery.types.batch_get_product_input
+    import capo_marketplace_discovery.types.batch_get_product_output
+    import capo_marketplace_discovery.types.batch_get_product_request_entry_list
     import capo_marketplace_discovery.types.facet_type_list
     import capo_marketplace_discovery.types.fulfillment_option
     import capo_marketplace_discovery.types.get_listing_input
@@ -44,6 +50,10 @@ if TYPE_CHECKING:
     import capo_marketplace_discovery.types.get_offer_set_output
     import capo_marketplace_discovery.types.get_offer_terms_input
     import capo_marketplace_discovery.types.get_offer_terms_output
+    import capo_marketplace_discovery.types.get_principal_offer_input
+    import capo_marketplace_discovery.types.get_principal_offer_output
+    import capo_marketplace_discovery.types.get_principal_offer_terms_input
+    import capo_marketplace_discovery.types.get_principal_offer_terms_output
     import capo_marketplace_discovery.types.get_product_input
     import capo_marketplace_discovery.types.get_product_output
     import capo_marketplace_discovery.types.list_fulfillment_options_input
@@ -63,6 +73,8 @@ if TYPE_CHECKING:
     import capo_marketplace_discovery.types.offer_id
     import capo_marketplace_discovery.types.offer_set_id
     import capo_marketplace_discovery.types.offer_term
+    import capo_marketplace_discovery.types.principal_offer_id
+    import capo_marketplace_discovery.types.principal_offer_term
     import capo_marketplace_discovery.types.product_id
     import capo_marketplace_discovery.types.purchase_option_filter_list
     import capo_marketplace_discovery.types.purchase_option_summary
@@ -186,6 +198,114 @@ class AsyncMarketplaceDiscoveryClient:
             anonymous=overrides.get("anonymous", self._config.get("anonymous")),
         )
         return interceptors_, options_
+
+    async def batch_get_offer(
+        self,
+        requests: "capo_marketplace_discovery.types.batch_get_offer_request_entry_list.BatchGetOfferRequestEntryList",
+        *,
+        config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
+    ) -> "capo_marketplace_discovery.types.batch_get_offer_output.BatchGetOfferOutput":
+        """<p>Retrieves multiple offers in one call. The operation returns partial results: the offers that were found are in <code>offers</code>, and failures for individual offer IDs are in <code>errors</code>. An empty <code>errors</code> list means that every requested offer was returned.</p>
+
+        Args:
+            requests: <p>The offers to retrieve. Each entry contains an offer ID and its own locale. Offer IDs must be unique within a request.</p>
+
+        Raises:
+            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation. For the permissions that each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>
+            capo_marketplace_discovery.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of the request.</p>
+            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
+            capo_marketplace_discovery.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Retrieve multiple offers with partial success (one id not found)
+
+            >>> await client.batch_get_offer(requests=[{'locale': 'en-US', 'offerId': 'offer-sampleContractId'}, {'locale': 'en-US', 'offerId': 'offer-doesNotExist'}])
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_marketplace_discovery.types.batch_get_offer_input.BatchGetOfferInput]",
+        ) -> AsyncOperationResponse[
+            "capo_marketplace_discovery.types.batch_get_offer_output.BatchGetOfferOutput"
+        ]:
+            import capo_marketplace_discovery._operations.aws_marketplace_discovery.batch_get_offer
+
+            (
+                output,
+                http_response,
+            ) = await capo_marketplace_discovery._operations.aws_marketplace_discovery.batch_get_offer.async_batch_get_offer(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("BatchGetOffer")
+        )
+        input_: capo_marketplace_discovery.types.batch_get_offer_input.BatchGetOfferInput = {
+            "requests": requests
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def batch_get_product(
+        self,
+        requests: "capo_marketplace_discovery.types.batch_get_product_request_entry_list.BatchGetProductRequestEntryList",
+        *,
+        config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
+    ) -> "capo_marketplace_discovery.types.batch_get_product_output.BatchGetProductOutput":
+        """<p>Retrieves multiple products in one call. The operation returns partial results: the products that were found are in <code>products</code>, and failures for individual product IDs are in <code>errors</code>. An empty <code>errors</code> list means that every requested product was returned.</p>
+
+        Args:
+            requests: <p>The products to retrieve. Each entry contains a product ID and its own locale. Product IDs must be unique within a request.</p>
+
+        Raises:
+            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation. For the permissions that each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>
+            capo_marketplace_discovery.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of the request.</p>
+            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
+            capo_marketplace_discovery.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Retrieve multiple products with partial success (one id not found)
+
+            >>> await client.batch_get_product(requests=[{'locale': 'en-US', 'productId': 'prod-sampleSaasId'}, {'locale': 'en-US', 'productId': 'prod-doesNotExist'}])
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_marketplace_discovery.types.batch_get_product_input.BatchGetProductInput]",
+        ) -> AsyncOperationResponse[
+            "capo_marketplace_discovery.types.batch_get_product_output.BatchGetProductOutput"
+        ]:
+            import capo_marketplace_discovery._operations.aws_marketplace_discovery.batch_get_product
+
+            (
+                output,
+                http_response,
+            ) = await capo_marketplace_discovery._operations.aws_marketplace_discovery.batch_get_product.async_batch_get_product(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("BatchGetProduct")
+        )
+        input_: capo_marketplace_discovery.types.batch_get_product_input.BatchGetProductInput = {
+            "requests": requests
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
 
     async def get_listing(
         self,
@@ -464,6 +584,9 @@ class AsyncMarketplaceDiscoveryClient:
             GetOfferTerms for net payment term
 
             >>> await client.get_offer_terms(locale='en-US', offer_id='offer-sampleNetPaymentId')
+            GetOfferTerms for commitment term with usage-based and configurable upfront pricing
+
+            >>> await client.get_offer_terms(locale='en-US', offer_id='offer-sampleCommitmentId')
         """
 
         async def _handler(
@@ -523,6 +646,160 @@ class AsyncMarketplaceDiscoveryClient:
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("offer_terms",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
+    async def get_principal_offer(
+        self,
+        principal_offer_id: "capo_marketplace_discovery.types.principal_offer_id.PrincipalOfferId",
+        *,
+        config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
+        locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
+    ) -> "capo_marketplace_discovery.types.get_principal_offer_output.GetPrincipalOfferOutput":
+        """<p>Provides details about a principal offer, such as the seller of record, availability dates, and badges.</p>
+
+        Args:
+            principal_offer_id: <p>The unique identifier of the principal offer to retrieve.</p>
+
+        Raises:
+            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation. For the permissions that each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>
+            capo_marketplace_discovery.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of the request.</p>
+            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
+            capo_marketplace_discovery.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
+            capo_marketplace_discovery.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Invoke GetPrincipalOffer for a principal offer
+
+            >>> await client.get_principal_offer(locale='en-US', principal_offer_id='po-samplePrincipalOfferId')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_marketplace_discovery.types.get_principal_offer_input.GetPrincipalOfferInput]",
+        ) -> AsyncOperationResponse[
+            "capo_marketplace_discovery.types.get_principal_offer_output.GetPrincipalOfferOutput"
+        ]:
+            import capo_marketplace_discovery._operations.aws_marketplace_discovery.get_principal_offer
+
+            (
+                output,
+                http_response,
+            ) = await capo_marketplace_discovery._operations.aws_marketplace_discovery.get_principal_offer.async_get_principal_offer(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetPrincipalOffer")
+        )
+        input_: capo_marketplace_discovery.types.get_principal_offer_input.GetPrincipalOfferInput = {
+            "principal_offer_id": principal_offer_id
+        }
+        if locale is not None:
+            input_["locale"] = locale
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_principal_offer_terms(
+        self,
+        principal_offer_id: "capo_marketplace_discovery.types.principal_offer_id.PrincipalOfferId",
+        *,
+        config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
+        locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_marketplace_discovery.types.next_token.NextToken"
+        ] = None,
+    ) -> "capo_marketplace_discovery.types.get_principal_offer_terms_output.GetPrincipalOfferTermsOutput":
+        """<p>Retrieves the terms attached to a principal offer, such as discount pricing terms, validity terms, and legal terms. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>
+
+        Args:
+            principal_offer_id: <p>The unique identifier of the principal offer whose terms to retrieve.</p>
+            max_results: <p>The maximum number of terms to return in each call. If you omit this field, the default is 10. Use <code>nextToken</code> to retrieve the next page.</p>
+            next_token: <p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>
+
+        Raises:
+            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation. For the permissions that each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>
+            capo_marketplace_discovery.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of the request.</p>
+            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
+            capo_marketplace_discovery.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
+            capo_marketplace_discovery.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            GetPrincipalOfferTerms for a principal offer with discount, validity, and legal terms
+
+            >>> await client.get_principal_offer_terms(locale='en-US', principal_offer_id='po-samplePrincipalOfferId')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_marketplace_discovery.types.get_principal_offer_terms_input.GetPrincipalOfferTermsInput]",
+        ) -> AsyncOperationResponse[
+            "capo_marketplace_discovery.types.get_principal_offer_terms_output.GetPrincipalOfferTermsOutput"
+        ]:
+            import capo_marketplace_discovery._operations.aws_marketplace_discovery.get_principal_offer_terms
+
+            (
+                output,
+                http_response,
+            ) = await capo_marketplace_discovery._operations.aws_marketplace_discovery.get_principal_offer_terms.async_get_principal_offer_terms(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetPrincipalOfferTerms")
+        )
+        input_: capo_marketplace_discovery.types.get_principal_offer_terms_input.GetPrincipalOfferTermsInput = {
+            "principal_offer_id": principal_offer_id
+        }
+        if locale is not None:
+            input_["locale"] = locale
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_get_principal_offer_terms(
+        self,
+        principal_offer_id: "capo_marketplace_discovery.types.principal_offer_id.PrincipalOfferId",
+        *,
+        config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
+        locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_marketplace_discovery.types.next_token.NextToken"
+        ] = None,
+    ) -> "AsyncIterator[capo_marketplace_discovery.types.principal_offer_term.PrincipalOfferTerm]":
+        _token = next_token
+        while True:
+            _response = await self.get_principal_offer_terms(
+                principal_offer_id=principal_offer_id,
+                config_overrides=config_overrides,
+                locale=locale,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("terms",))
             for _item in _page or []:
                 yield _item
             _next_token = _resolve_path(_response, ("next_token",))
@@ -635,6 +912,12 @@ class AsyncMarketplaceDiscoveryClient:
             List API Fulfillment Options
 
             >>> await client.list_fulfillment_options(locale='en-US', product_id='prod-sampleApiId')
+            List API Fulfillment Options with Agentic Commerce
+
+            >>> await client.list_fulfillment_options(locale='en-US', product_id='prod-sampleApiAgenticCommerceId')
+            List API Fulfillment Options with Agentic Commerce using an AWS KMS key
+
+            >>> await client.list_fulfillment_options(locale='en-US', product_id='prod-sampleApiAgenticCommerceKmsId')
             List CloudFormation Template Fulfillment Options
 
             >>> await client.list_fulfillment_options(locale='en-US', product_id='prod-sampleCftId')
@@ -888,7 +1171,7 @@ class AsyncMarketplaceDiscoveryClient:
             "capo_marketplace_discovery.types.next_token.NextToken"
         ] = None,
     ) -> "capo_marketplace_discovery.types.list_purchase_options_output.ListPurchaseOptionsOutput":
-        """<p>Retrieves the purchase options (offers and offer sets) available to you. You can filter results by product, seller, purchase option type, visibility scope, and availability status. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p> <note> <p>You must include at least one of the following filters in the request: a <code>PRODUCT_ID</code> filter to specify the product for which to retrieve purchase options, or a <code>VISIBILITY_SCOPE</code> filter to retrieve purchase options by visibility.</p> </note>
+        """<p>Retrieves the purchase options (offers, offer sets, and principal offers) available to you. You can filter results by product, seller, purchase option type, visibility scope, and availability status. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p> <note> <p>You must include at least one of the following filters in the request: a <code>PRODUCT_ID</code> filter to specify the product for which to retrieve purchase options, or a <code>VISIBILITY_SCOPE</code> filter to retrieve purchase options by visibility.</p> </note>
 
         Args:
             locale: <p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>
@@ -910,6 +1193,9 @@ class AsyncMarketplaceDiscoveryClient:
             Filter by Seller with Private Offerset
 
             >>> await client.list_purchase_options(locale='en-US', filters=[{'filterType': 'SELLER_OF_RECORD_PROFILE_ID', 'filterValues': ['seller-sampleResellerId']}, {'filterType': 'PURCHASE_OPTION_TYPE', 'filterValues': ['OFFERSET']}, {'filterType': 'VISIBILITY_SCOPE', 'filterValues': ['PRIVATE']}])
+            Filter by Seller with Principal Offer
+
+            >>> await client.list_purchase_options(locale='en-US', filters=[{'filterType': 'SELLER_OF_RECORD_PROFILE_ID', 'filterValues': ['seller-sampleSellerId']}, {'filterType': 'PURCHASE_OPTION_TYPE', 'filterValues': ['PRINCIPAL_OFFER']}])
         """
 
         async def _handler(
@@ -1004,7 +1290,7 @@ class AsyncMarketplaceDiscoveryClient:
             locale: <p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>
             search_text: <p>The search query text to filter listings before retrieving facets.</p>
             filters: <p>Filters to apply before retrieving facets. A result must match every filter. Within one filter, a result matches if it has any of the values.</p>
-            facet_types: <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:</p> <dl> <dt>AVERAGE_CUSTOMER_RATING</dt> <dd> <p>Average customer ratings. To filter by rating, use <code>MIN_AVERAGE_CUSTOMER_RATING</code> and <code>MAX_AVERAGE_CUSTOMER_RATING</code>.</p> </dd> <dt>CATEGORY</dt> <dd> <p>Category identifiers.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>Certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>, for listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>Fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>Pricing models, such as <code>BYOL</code> or <code>USAGE</code>.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>Pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>Publisher identifiers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p> <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>Specialization identifiers.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>Specialization category identifiers.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>, for listings that have a trust center.</p> </dd> </dl>
+            facet_types: <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:</p> <dl> <dt>AVERAGE_CUSTOMER_RATING</dt> <dd> <p>Average customer ratings. To filter by rating, use <code>MIN_AVERAGE_CUSTOMER_RATING</code> and <code>MAX_AVERAGE_CUSTOMER_RATING</code>.</p> </dd> <dt>CATEGORY</dt> <dd> <p>Category identifiers.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>Certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>, for listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>Fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p> </dd> <dt>PAYMENT_PROTOCOL</dt> <dd> <p> <code>PaymentProtocolType</code> values, such as <code>X402</code>.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>Pricing models, such as <code>BYOL</code> or <code>USAGE</code>.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>Pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>Publisher identifiers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p> <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>Specialization identifiers.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>Specialization category identifiers.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>, for listings that have a trust center.</p> </dd> </dl>
             next_token: <p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>
 
         Raises:

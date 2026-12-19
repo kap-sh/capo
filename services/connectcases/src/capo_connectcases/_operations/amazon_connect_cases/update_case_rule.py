@@ -126,6 +126,8 @@ def build_request(
     url = url.replace("{domainId}", quote(input_["domain_id"], safe=""))
     url = url.replace("{caseRuleId}", quote(input_["case_rule_id"], safe=""))
     params: list[tuple[str, str]] = []
+    if "identifier_type" in input_:
+        params.append(("identifierType", input_["identifier_type"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
         capo_connectcases.types.update_case_rule_request.serialize_json(input_),

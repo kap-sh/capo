@@ -18,19 +18,19 @@ if TYPE_CHECKING:
 
 class GetCodeIssueArtifactOutput(TypedDict, closed=True):
     artifact_id: "capo_continuum.types.issue_artifact_id.IssueArtifactId"
-    """The unique identifier of the artifact."""
+    """<p>The identifier of the artifact.</p>"""
     artifact_type: "capo_continuum.types.issue_artifact_type.IssueArtifactType"
-    """Semantic category of the artifact."""
+    """<p>The artifact Type.</p>"""
     media_type: "capo_continuum.types.issue_artifact_media_type.IssueArtifactMediaType"
-    """MIME type the producer declared for its content."""
+    """<p>The media Type.</p>"""
     body: "capo_continuum.types.issue_artifact_body.IssueArtifactBody"
-    """The artifact body, projected against the shape defined for its artifactType. A type with a defined shape is returned as that structure, and anything else through `IssueArtifactBody.raw`."""
+    """<p>The projected body of an artifact. The active member is selected by the artifact's artifactType, and for a type that carries more than one payload kind by the stored content's own discriminator; <code>raw</code> carries content for types with no defined shape yet and for content that did not match its shape.</p>"""
     metadata: NotRequired["object"]
-    """Producer-defined structured metadata, when the producer supplied any. Returned only for an artifactType whose content has no defined shape, so that the artifact stays inspectable. For an artifactType with a defined shape, `body` carries the content and this member is omitted."""
+    """<p>The metadata.</p>"""
     producer: "capo_continuum.types.issue_artifact_producer_summary.IssueArtifactProducerSummary"
-    """The agent that produced the artifact."""
+    """<p>The producer.</p>"""
     created_at: "datetime.datetime"
-    """The timestamp when the artifact was created."""
+    """<p>The timestamp when the resource was created.</p>"""
 
 
 # --- restJson1 ser/de ---

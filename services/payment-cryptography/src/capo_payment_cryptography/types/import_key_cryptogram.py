@@ -43,7 +43,13 @@ def serialize_aws_json_1_0(value: ImportKeyCryptogram) -> dict:
     out["WrappedKeyCryptogram"] = value["wrapped_key_cryptogram"]
     out["ImportToken"] = value["import_token"]
     if "wrapping_spec" in value:
-        out["WrappingSpec"] = value["wrapping_spec"]
+        import capo_payment_cryptography.types.wrapping_key_spec
+
+        out["WrappingSpec"] = (
+            capo_payment_cryptography.types.wrapping_key_spec.serialize_aws_json_1_0(
+                value["wrapping_spec"]
+            )
+        )
     return out
 
 
@@ -72,7 +78,13 @@ def deserialize_aws_json_1_0(data: dict) -> ImportKeyCryptogram:
     else:
         out["import_token"] = ""
     if data.get("WrappingSpec") is not None:
-        out["wrapping_spec"] = data["WrappingSpec"]
+        import capo_payment_cryptography.types.wrapping_key_spec
+
+        out["wrapping_spec"] = (
+            capo_payment_cryptography.types.wrapping_key_spec.deserialize_aws_json_1_0(
+                data["WrappingSpec"]
+            )
+        )
     return out
 
 

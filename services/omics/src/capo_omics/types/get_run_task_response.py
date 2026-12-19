@@ -5,7 +5,9 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_omics.types.configuration_details
     import capo_omics.types.image_details
+    import capo_omics.types.networking_mode
     import capo_omics.types.s3_uri_for_bucket_or_object
     import capo_omics.types.task_failure_reason
     import capo_omics.types.task_id
@@ -59,6 +61,12 @@ class GetRunTaskResponse(TypedDict, closed=True):
     """<p>Details about the container image that this task uses.</p>"""
     uuid: NotRequired["capo_omics.types.task_uuid.TaskUuid"]
     """<p>The universally unique identifier (UUID) for the workflow task.</p>"""
+    networking_mode: NotRequired["capo_omics.types.networking_mode.NetworkingMode"]
+    """<p>Configuration for task networking behavior.</p>"""
+    configuration: NotRequired[
+        "capo_omics.types.configuration_details.ConfigurationDetails"
+    ]
+    """<p>Configuration details for the task. Present only for tasks of runs that use VPC networking.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -114,6 +122,14 @@ def serialize_json(value: GetRunTaskResponse) -> dict:
         )
     if "uuid" in value:
         out["uuid"] = value["uuid"]
+    if "networking_mode" in value:
+        out["networkingMode"] = value["networking_mode"]
+    if "configuration" in value:
+        import capo_omics.types.configuration_details
+
+        out["configuration"] = capo_omics.types.configuration_details.serialize_json(
+            value["configuration"]
+        )
     return out
 
 
@@ -169,4 +185,12 @@ def deserialize_json(data: dict) -> GetRunTaskResponse:
         )
     if data.get("uuid") is not None:
         out["uuid"] = data["uuid"]
+    if data.get("networkingMode") is not None:
+        out["networking_mode"] = data["networkingMode"]
+    if data.get("configuration") is not None:
+        import capo_omics.types.configuration_details
+
+        out["configuration"] = capo_omics.types.configuration_details.deserialize_json(
+            data["configuration"]
+        )
     return out

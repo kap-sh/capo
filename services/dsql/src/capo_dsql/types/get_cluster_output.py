@@ -38,11 +38,11 @@ class GetClusterOutput(TypedDict, closed=True):
     deletion_time: NotRequired[
         "capo_dsql.types.cluster_deletion_time.ClusterDeletionTime"
     ]
-    """<p>The time when you deleted the cluster. Present only when the status is <code>DELETED</code>.</p>"""
+    """<p>The last point in time that Aurora DSQL keeps data for the cluster. It's close to the time when you deleted the cluster. Present only when the status is <code>DELETING</code> or <code>DELETED</code>.</p>"""
     multi_region_properties: NotRequired[
         "capo_dsql.types.multi_region_properties.MultiRegionProperties"
     ]
-    """<p>Returns the current multi-Region cluster configuration, including witness region and linked cluster information.</p>"""
+    """<p>The current multi-Region cluster configuration, which includes the linked clusters and, for a cluster that has a witness Region, the witness Region.</p>"""
     tags: NotRequired["capo_dsql.types.tag_map.TagMap"]
     encryption_details: NotRequired[
         "capo_dsql.types.encryption_details.EncryptionDetails"

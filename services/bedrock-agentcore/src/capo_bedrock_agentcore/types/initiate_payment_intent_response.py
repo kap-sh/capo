@@ -16,21 +16,21 @@ class InitiatePaymentIntentResponse(TypedDict, closed=True):
     payment_manager_arn: (
         "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn"
     )
-    """The ARN of the payment manager."""
+    """<p>The ARN of the payment manager.</p>"""
     payment_connector_id: (
         "capo_bedrock_agentcore.types.payment_connector_id.PaymentConnectorId"
     )
-    """The ID of the payment connector that was initiated."""
+    """<p>The ID of the payment connector that the payment intent was initiated with.</p>"""
     payment_intent_id: "capo_bedrock_agentcore.types.payment_intent_id.PaymentIntentId"
-    """The ID of the payment intent that was initiated."""
+    """<p>The ID of the payment intent that was initiated.</p>"""
     partner_intent_reference: (
         "capo_bedrock_agentcore.types.partner_intent_reference.PartnerIntentReference"
     )
-    """The partner reference identifier needed for frontend rendering."""
+    """<p>The payment provider's reference for the payment session, which your checkout page uses to show the provider's payment experience.</p>"""
     partner_intent_data: (
         "capo_bedrock_agentcore.types.partner_intent_data.PartnerIntentData"
     )
-    """Partner intent data needed for frontend rendering (stringified JSON or encrypted string). For the SETUP capture strategy (save-and-reuse), this carries the Stripe-hosted Checkout Session URL the buyer opens to save a payment method with no charge — the setup Checkout Session is created here, during InitiatePaymentIntent, not at CreatePaymentIntent."""
+    """<p>The data that your checkout page needs to show the payment provider's payment experience.</p> <p>For the <code>SETUP</code> capture strategy, this contains the URL of the Stripe-hosted Checkout Session where the buyer saves a payment method without being charged. <code>InitiatePaymentIntent</code> creates this Checkout Session; <code>CreatePaymentIntent</code> doesn't.</p>"""
 
 
 # --- restJson1 ser/de ---

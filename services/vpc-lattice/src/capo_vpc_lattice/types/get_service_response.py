@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_vpc_lattice.types.failure_code
     import capo_vpc_lattice.types.failure_message
     import capo_vpc_lattice.types.idle_timeout_seconds
+    import capo_vpc_lattice.types.max_request_duration_seconds
     import capo_vpc_lattice.types.service_arn
     import capo_vpc_lattice.types.service_custom_domain_name
     import capo_vpc_lattice.types.service_id
@@ -48,6 +49,10 @@ class GetServiceResponse(TypedDict, closed=True):
         "capo_vpc_lattice.types.idle_timeout_seconds.IdleTimeoutSeconds"
     ]
     """<p>The amount of time, in seconds, that a connection can remain idle before VPC Lattice closes it.</p>"""
+    max_request_duration_seconds: NotRequired[
+        "capo_vpc_lattice.types.max_request_duration_seconds.MaxRequestDurationSeconds"
+    ]
+    """<p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>"""
     failure_code: NotRequired["capo_vpc_lattice.types.failure_code.FailureCode"]
     """<p>The failure code.</p>"""
     failure_message: NotRequired[
@@ -93,6 +98,8 @@ def serialize_json(value: GetServiceResponse) -> dict:
         out["authType"] = value["auth_type"]
     if "idle_timeout_seconds" in value:
         out["idleTimeoutSeconds"] = value["idle_timeout_seconds"]
+    if "max_request_duration_seconds" in value:
+        out["maxRequestDurationSeconds"] = value["max_request_duration_seconds"]
     if "failure_code" in value:
         out["failureCode"] = value["failure_code"]
     if "failure_message" in value:
@@ -136,6 +143,8 @@ def deserialize_json(data: dict) -> GetServiceResponse:
         out["auth_type"] = data["authType"]
     if data.get("idleTimeoutSeconds") is not None:
         out["idle_timeout_seconds"] = data["idleTimeoutSeconds"]
+    if data.get("maxRequestDurationSeconds") is not None:
+        out["max_request_duration_seconds"] = data["maxRequestDurationSeconds"]
     if data.get("failureCode") is not None:
         out["failure_code"] = data["failureCode"]
     if data.get("failureMessage") is not None:

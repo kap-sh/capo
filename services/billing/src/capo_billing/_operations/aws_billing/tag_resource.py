@@ -14,6 +14,7 @@ import capo_billing._protocol.eventstream
 import capo_billing.errors.access_denied_exception
 import capo_billing.errors.internal_server_exception
 import capo_billing.errors.resource_not_found_exception
+import capo_billing.errors.service_quota_exceeded_exception
 import capo_billing.errors.throttling_exception
 import capo_billing.errors.validation_exception
 import capo_billing.types.resource_tag_list
@@ -43,6 +44,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "ResourceNotFoundException":
             raise capo_billing.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+                data, message, response=response
+            )
+        case "ServiceQuotaExceededException":
+            raise capo_billing.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_aws_json_1_0(
                 data, message, response=response
             )
         case "ThrottlingException":

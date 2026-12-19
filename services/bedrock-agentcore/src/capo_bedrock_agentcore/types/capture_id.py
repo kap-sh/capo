@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""AgentCore identifier for a capture (child of a payment intent)."""
+"""<p>The ID of a capture of a payment intent. It begins with <code>capture-</code>.</p>"""
 CaptureId: TypeAlias = str

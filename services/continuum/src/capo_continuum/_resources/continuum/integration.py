@@ -61,14 +61,14 @@ class Integration:
         kms_key_id: Optional["capo_continuum.types.kms_key_id.KmsKeyId"] = None,
         tags: Optional["capo_continuum.types.tag_map.TagMap"] = None,
     ) -> "capo_continuum.types.create_integration_output.CreateIntegrationOutput":
-        """Creates a Continuum Integration. The ContinuumControlPlane adapter Lambda forwards the API Gateway event (customer identity + FAS) to HoFES, which executes this operation.
+        """<p>Creates a new integration with an external source provider. Repeating an identical request with the same clientToken returns the original integrationId, integrationArn, and createdAt. Token records are retained for eight hours after success or terminal failure, including after the integration is deleted; replaying a deleted integration's token does not recreate it. An identical request with a retained terminal failure returns the recorded error.</p> <p>Reusing a token with different parameters returns ValidationException. A fresh token starts a new create attempt; if the name is already owned by another integration, ConflictException includes that integration's identifier. An attempt still in progress may return ThrottlingException with retryAfterSeconds set to 1; retry with the same token and identical parameters.</p> <p>GitHub authorization codes are single use. Retry an unresolved attempt with its original token and unchanged parameters first. If the service reports a terminal failure, an expired attempt, or a successful token exchange whose integration could not be saved, restart GitHub authorization with a fresh token and authorization code. The service does not checkpoint provider results for recovery by another request.</p>
 
         Args:
-            client_token: Optional idempotency token identifying one create attempt within the caller's account, Region, and operation. The service treats requests with the same token and identical input as replays of the first attempt.
-            name: Caller-provided name for the new integration. Unique per account.
-            provider_configuration: Provider-specific configuration. Exactly one union member is set.
-            kms_key_id: Optional customer managed KMS key ID. If present, Continuum provisions a Miyu CMK domain on this key and binds the integration's secrets to it.
-            tags: Tags to add to the integration when it's created.
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name: <p>The name of the resource.</p>
+            provider_configuration: <p>Provider-specific configuration. Exactly one union member is set.</p>
+            kms_key_id: <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
+            tags: <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -133,10 +133,10 @@ class Integration:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_integration_output.GetIntegrationOutput":
-        """Reads a Continuum integration owned by the forwarded customer account.
+        """<p>Retrieves information about an integration.</p>
 
         Args:
-            integration_id: <p>The unique identifier of the integration to retrieve.</p>
+            integration_id: <p>The identifier of the integration.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -183,11 +183,11 @@ class Integration:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.update_integration_output.UpdateIntegrationOutput":
-        """Updates a Continuum integration. Only S3 integrations can be updated today; GitHub integrations cannot be modified. The integration's name, provider type, and bucket remain fixed.
+        """<p>Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can be updated; GitHub integrations cannot be modified. The integration's name, provider type, and bucket remain fixed.</p> <p>The caller must have iam:PassRole permission for the supplied role, including when only the external ID changes. Continuum verifies that the role can be assumed with the requested external ID and can access the existing bucket before saving both credentials atomically. Omitting externalId preserves its current value. Repeating both current credentials leaves updatedAt unchanged, but still requires authorization and access validation.</p>
 
         Args:
-            integration_id: <p>The unique identifier of the S3 integration to update.</p>
-            provider_configuration: Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.
+            integration_id: <p>The identifier of the integration.</p>
+            provider_configuration: <p>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -245,10 +245,10 @@ class Integration:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> None:
-        """Deletes a Continuum integration owned by the forwarded customer account.
+        """<p>Deletes an integration and releases its name and account quota. Its retained CreateIntegration token receipt can still replay the original result without recreating the integration. Shared provider registrations are retained: deleting one integration does not remove provider access used by another integration. A fresh GitHub CreateIntegration attempt requires a fresh OAuth authorization code and a new clientToken.</p>
 
         Args:
-            integration_id: <p>The unique identifier of the integration to delete.</p>
+            integration_id: <p>The identifier of the integration.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -294,11 +294,11 @@ class Integration:
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
     ) -> "capo_continuum.types.list_integrations_output.ListIntegrationsOutput":
-        """Lists Continuum integrations owned by the forwarded customer account.
+        """<p>Lists the integrations in your account in descending integrationId order.</p>
 
         Args:
-            max_results: Maximum number of integrations to return per page.
-            next_token: Pagination token returned by a previous call. Omit for the first request.
+            max_results: <p>The maximum number of results to return in a single call. Must be between 1 and 100.</p>
+            next_token: <p>A pagination token returned by a previous call, used to retrieve the next page of results.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -356,14 +356,14 @@ class AsyncIntegration:
         kms_key_id: Optional["capo_continuum.types.kms_key_id.KmsKeyId"] = None,
         tags: Optional["capo_continuum.types.tag_map.TagMap"] = None,
     ) -> "capo_continuum.types.create_integration_output.CreateIntegrationOutput":
-        """Creates a Continuum Integration. The ContinuumControlPlane adapter Lambda forwards the API Gateway event (customer identity + FAS) to HoFES, which executes this operation.
+        """<p>Creates a new integration with an external source provider. Repeating an identical request with the same clientToken returns the original integrationId, integrationArn, and createdAt. Token records are retained for eight hours after success or terminal failure, including after the integration is deleted; replaying a deleted integration's token does not recreate it. An identical request with a retained terminal failure returns the recorded error.</p> <p>Reusing a token with different parameters returns ValidationException. A fresh token starts a new create attempt; if the name is already owned by another integration, ConflictException includes that integration's identifier. An attempt still in progress may return ThrottlingException with retryAfterSeconds set to 1; retry with the same token and identical parameters.</p> <p>GitHub authorization codes are single use. Retry an unresolved attempt with its original token and unchanged parameters first. If the service reports a terminal failure, an expired attempt, or a successful token exchange whose integration could not be saved, restart GitHub authorization with a fresh token and authorization code. The service does not checkpoint provider results for recovery by another request.</p>
 
         Args:
-            client_token: Optional idempotency token identifying one create attempt within the caller's account, Region, and operation. The service treats requests with the same token and identical input as replays of the first attempt.
-            name: Caller-provided name for the new integration. Unique per account.
-            provider_configuration: Provider-specific configuration. Exactly one union member is set.
-            kms_key_id: Optional customer managed KMS key ID. If present, Continuum provisions a Miyu CMK domain on this key and binds the integration's secrets to it.
-            tags: Tags to add to the integration when it's created.
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name: <p>The name of the resource.</p>
+            provider_configuration: <p>Provider-specific configuration. Exactly one union member is set.</p>
+            kms_key_id: <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
+            tags: <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -429,10 +429,10 @@ class AsyncIntegration:
         *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_integration_output.GetIntegrationOutput":
-        """Reads a Continuum integration owned by the forwarded customer account.
+        """<p>Retrieves information about an integration.</p>
 
         Args:
-            integration_id: <p>The unique identifier of the integration to retrieve.</p>
+            integration_id: <p>The identifier of the integration.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -480,11 +480,11 @@ class AsyncIntegration:
         *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.update_integration_output.UpdateIntegrationOutput":
-        """Updates a Continuum integration. Only S3 integrations can be updated today; GitHub integrations cannot be modified. The integration's name, provider type, and bucket remain fixed.
+        """<p>Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can be updated; GitHub integrations cannot be modified. The integration's name, provider type, and bucket remain fixed.</p> <p>The caller must have iam:PassRole permission for the supplied role, including when only the external ID changes. Continuum verifies that the role can be assumed with the requested external ID and can access the existing bucket before saving both credentials atomically. Omitting externalId preserves its current value. Repeating both current credentials leaves updatedAt unchanged, but still requires authorization and access validation.</p>
 
         Args:
-            integration_id: <p>The unique identifier of the S3 integration to update.</p>
-            provider_configuration: Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.
+            integration_id: <p>The identifier of the integration.</p>
+            provider_configuration: <p>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -543,10 +543,10 @@ class AsyncIntegration:
         *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> None:
-        """Deletes a Continuum integration owned by the forwarded customer account.
+        """<p>Deletes an integration and releases its name and account quota. Its retained CreateIntegration token receipt can still replay the original result without recreating the integration. Shared provider registrations are retained: deleting one integration does not remove provider access used by another integration. A fresh GitHub CreateIntegration attempt requires a fresh OAuth authorization code and a new clientToken.</p>
 
         Args:
-            integration_id: <p>The unique identifier of the integration to delete.</p>
+            integration_id: <p>The identifier of the integration.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -593,11 +593,11 @@ class AsyncIntegration:
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
     ) -> "capo_continuum.types.list_integrations_output.ListIntegrationsOutput":
-        """Lists Continuum integrations owned by the forwarded customer account.
+        """<p>Lists the integrations in your account in descending integrationId order.</p>
 
         Args:
-            max_results: Maximum number of integrations to return per page.
-            next_token: Pagination token returned by a previous call. Omit for the first request.
+            max_results: <p>The maximum number of results to return in a single call. Must be between 1 and 100.</p>
+            next_token: <p>A pagination token returned by a previous call, used to retrieve the next page of results.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>

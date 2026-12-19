@@ -28,7 +28,13 @@ class MpaStatus(TypedDict, closed=True):
 def serialize_aws_json_1_0(value: MpaStatus) -> dict:
     out: dict = {}
     out["MpaSessionArn"] = value["mpa_session_arn"]
-    out["Status"] = value["status"]
+    import capo_payment_cryptography.types.session_status
+
+    out["Status"] = (
+        capo_payment_cryptography.types.session_status.serialize_aws_json_1_0(
+            value["status"]
+        )
+    )
     import capo_payment_cryptography.types.timestamp
 
     out["InitiationDate"] = (
@@ -48,9 +54,19 @@ def deserialize_aws_json_1_0(data: dict) -> MpaStatus:
     else:
         out["mpa_session_arn"] = ""
     if data.get("Status") is not None:
-        out["status"] = data["Status"]
+        import capo_payment_cryptography.types.session_status
+
+        out["status"] = (
+            capo_payment_cryptography.types.session_status.deserialize_aws_json_1_0(
+                data["Status"]
+            )
+        )
     else:
-        out["status"] = ""
+        import typing
+
+        out["status"] = typing.cast(
+            "capo_payment_cryptography.types.session_status.SessionStatus", ""
+        )
     if data.get("InitiationDate") is not None:
         import capo_payment_cryptography.types.timestamp
 

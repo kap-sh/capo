@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_connect.types.agent_config
+    import capo_connect.types.channels_config
     import capo_connect.types.sign_in_config
     import capo_connect.types.telephony_config
     import capo_connect.types.traffic_distribution_group_id_or_arn
@@ -20,6 +21,8 @@ class UpdateTrafficDistributionRequest(TypedDict, closed=True):
     """<p>The distribution that determines which Amazon Web Services Regions should be used to sign in agents in to both the instance and its replica(s).</p>"""
     agent_config: NotRequired["capo_connect.types.agent_config.AgentConfig"]
     """<p>The distribution of agents between the instance and its replica(s).</p>"""
+    channels_config: NotRequired["capo_connect.types.channels_config.ChannelsConfig"]
+    """<p>Specifies the distribution of every channel, including queued callbacks, in one request. If you also include <code>TelephonyConfig</code>, <code>AgentConfig</code>, or <code>SignInConfig</code>, Amazon Connect uses that distribution for its channel and applies <code>ChannelsConfig</code> to the remaining channels.</p> <p>Use <code>ChannelsConfig</code> to shift customer first callbacks between Regions. It doesn't affect agent first callbacks. You can use it only on a default <code>TrafficDistributionGroup</code>. If you call <code>UpdateTrafficDistribution</code> with <code>ChannelsConfig</code> on a non-default <code>TrafficDistributionGroup</code>, you get an <code>InvalidRequestException</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -42,6 +45,12 @@ def serialize_json(value: UpdateTrafficDistributionRequest) -> dict:
 
         out["AgentConfig"] = capo_connect.types.agent_config.serialize_json(
             value["agent_config"]
+        )
+    if "channels_config" in value:
+        import capo_connect.types.channels_config
+
+        out["ChannelsConfig"] = capo_connect.types.channels_config.serialize_json(
+            value["channels_config"]
         )
     return out
 
@@ -69,5 +78,11 @@ def deserialize_json(data: dict) -> UpdateTrafficDistributionRequest:
 
         out["agent_config"] = capo_connect.types.agent_config.deserialize_json(
             data["AgentConfig"]
+        )
+    if data.get("ChannelsConfig") is not None:
+        import capo_connect.types.channels_config
+
+        out["channels_config"] = capo_connect.types.channels_config.deserialize_json(
+            data["ChannelsConfig"]
         )
     return out

@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.test_run_id
     import capo_resiliencehubv2.types.test_run_reason_code
     import capo_resiliencehubv2.types.test_run_status
+    import capo_resiliencehubv2.types.test_template_version_id
 
 
 class TestRunSummary(TypedDict, closed=True):
@@ -26,6 +27,10 @@ class TestRunSummary(TypedDict, closed=True):
     """<p>The timestamp when the test run ended.</p>"""
     test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn"
     """<p>The ARN of the test template the test run was based on.</p>"""
+    test_template_version: NotRequired[
+        "capo_resiliencehubv2.types.test_template_version_id.TestTemplateVersionId"
+    ]
+    """<p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>"""
     service_arn: NotRequired["capo_resiliencehubv2.types.arn.Arn"]
     """<p>The ARN of the service the test run belongs to.</p>"""
     error_message: NotRequired["str"]
@@ -61,6 +66,8 @@ def serialize_json(value: TestRunSummary) -> dict:
             value["ended_at"]
         )
     out["testTemplateArn"] = value["test_template_arn"]
+    if "test_template_version" in value:
+        out["testTemplateVersion"] = value["test_template_version"]
     if "service_arn" in value:
         out["serviceArn"] = value["service_arn"]
     if "error_message" in value:
@@ -126,6 +133,8 @@ def deserialize_json(data: dict) -> TestRunSummary:
         out["test_template_arn"] = data["testTemplateArn"]
     else:
         out["test_template_arn"] = ""
+    if data.get("testTemplateVersion") is not None:
+        out["test_template_version"] = data["testTemplateVersion"]
     if data.get("serviceArn") is not None:
         out["service_arn"] = data["serviceArn"]
     if data.get("errorMessage") is not None:
