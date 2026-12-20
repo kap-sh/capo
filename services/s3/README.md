@@ -201,12 +201,45 @@ async def main():
             async for event in upload:
                 print(f"{event.transferred_bytes} of {event.total_bytes} bytes sent")
 
+        # Copy with progress, the same way
+        async with manager.copy_iter("my-bucket", "video.mp4", "other-bucket", "video.mp4") as copy:
+            async for event in copy:
+                print(f"{event.transferred_bytes} of {event.total_bytes} bytes copied")
+
         # Download into memory, with progress: each event has its data
         # and the offset it belongs at
         data = bytearray()
         async for event in manager.download_iter("my-bucket", "video.mp4"):
             data[event.offset : event.offset + len(event.data)] = event.data
             print(f"{event.transferred_bytes} of {event.total_bytes} bytes received")
+```
+
+```python
+from capo_s3 import AsyncS3Client, AsyncTransferManager
+
+
+async def main():
+    async with AsyncS3Client() as s3:
+        manager = AsyncTransferManager(
+            s3,
+            target_part_size_bytes=8 * 1024 * 1024,
+            multipart_upload_threshold_bytes=16 * 1024 * 1024,
+            multipart_download_type="part",
+        )
+
+        # Copy an object inside S3, also one over the 5 GiB that copy_object stops at:
+        # a large object is copied in parts
+        await manager.copy("my-bucket", "video.mp4", "other-bucket", "video.mp4")
+
+        # copy takes the keywords of copy_object. S3 copies the tags of a small object by
+        # itself; for one copied in parts, ask for them
+        await manager.copy(
+            "my-bucket",
+            "video.mp4",
+            "other-bucket",
+            "video.mp4",
+            tagging_directive="COPY",
+        )
 ```
 
 ```python

@@ -1,4 +1,4 @@
-"""Multipart upload and download. Generated from Smithy shape ``com.amazonaws.s3#AmazonS3``."""
+"""Multipart upload, download and copy. Generated from Smithy shape ``com.amazonaws.s3#AmazonS3``."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ from collections.abc import AsyncIterator, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal, Optional
+from urllib.parse import quote, urlencode
 
 import anyio
 from typing_extensions import TypedDict
@@ -24,6 +25,14 @@ if TYPE_CHECKING:
     import capo_s3.types.content_encoding
     import capo_s3.types.content_language
     import capo_s3.types.content_type
+    import capo_s3.types.copy_object_output
+    import capo_s3.types.copy_source_if_match
+    import capo_s3.types.copy_source_if_modified_since
+    import capo_s3.types.copy_source_if_none_match
+    import capo_s3.types.copy_source_if_unmodified_since
+    import capo_s3.types.copy_source_sse_customer_algorithm
+    import capo_s3.types.copy_source_sse_customer_key
+    import capo_s3.types.copy_source_sse_customer_key_md5
     import capo_s3.types.expires
     import capo_s3.types.grant_full_control
     import capo_s3.types.grant_read
@@ -34,6 +43,7 @@ if TYPE_CHECKING:
     import capo_s3.types.if_none_match
     import capo_s3.types.if_unmodified_since
     import capo_s3.types.metadata
+    import capo_s3.types.metadata_directive
     import capo_s3.types.object_canned_acl
     import capo_s3.types.object_key
     import capo_s3.types.object_lock_event_hold
@@ -58,6 +68,7 @@ if TYPE_CHECKING:
     import capo_s3.types.ssekms_encryption_context
     import capo_s3.types.ssekms_key_id
     import capo_s3.types.storage_class
+    import capo_s3.types.tagging_directive
     import capo_s3.types.tagging_header
     import capo_s3.types.website_redirect_location
     from capo_s3._services.async_s3 import AsyncS3Client, AsyncS3ClientConfig
@@ -87,6 +98,17 @@ class TransferConfig(TypedDict, total=False, closed=True):
     target_part_size_bytes: int
     multipart_upload_threshold_bytes: int
     multipart_download_type: Literal["part", "range"]
+
+
+_MAX_PARTS = 10_000
+_MAX_COPY_OBJECT_BYTES = 5 * 1024**3  # a larger object only copies in parts
+
+
+def _copy_source(bucket: str, key: str, version_id: str | None) -> str:
+    # through an access point, the source is the ARN of the object
+    separator = "/object/" if bucket.startswith("arn:") else "/"
+    source = quote(f"{bucket}{separator}{key}")
+    return source if version_id is None else f"{source}?versionId={quote(version_id)}"
 
 
 class Upload:
@@ -365,6 +387,428 @@ class Upload:
                 self._parts.append(part)
                 transferred += len(chunk)
                 yield Transferred(len(chunk), transferred, self.total_bytes)
+        self._all_parts_sent = True
+
+    def __exit__(self, exc_type: type[BaseException] | None, *_: object) -> None:
+        if self.upload_id is None:
+            return
+        completed = False
+        try:
+            if exc_type is None and self._all_parts_sent:
+                self.output = self._client.complete_multipart_upload(
+                    bucket=self._bucket,
+                    key=self._key,
+                    upload_id=self.upload_id,
+                    multipart_upload={"parts": self._parts},
+                    config_overrides=self._config_overrides,
+                    if_match=self._if_match,
+                    if_none_match=self._if_none_match,
+                    sse_customer_algorithm=self._sse_customer_algorithm,
+                    sse_customer_key=self._sse_customer_key,
+                    sse_customer_key_md5=self._sse_customer_key_md5,
+                    request_payer=self._request_payer,
+                    expected_bucket_owner=self._expected_bucket_owner,
+                )
+                completed = True
+        finally:
+            if not completed:
+                self._client.abort_multipart_upload(
+                    bucket=self._bucket,
+                    key=self._key,
+                    upload_id=self.upload_id,
+                    config_overrides=self._config_overrides,
+                    request_payer=self._request_payer,
+                    expected_bucket_owner=self._expected_bucket_owner,
+                )
+
+
+class Copy:
+    """Entering reads the source and creates the upload, iterating copies the bytes, exiting
+    completes or aborts it.
+
+    The metadata is copied too, unless ``metadata_directive`` is ``REPLACE``. The tags of an
+    object copied in parts are copied only when ``tagging_directive`` is ``COPY``, and its
+    annotations are not copied.
+    """
+
+    def __init__(
+        self,
+        client: S3Client,
+        *,
+        source_bucket: capo_s3.types.bucket_name.BucketName,
+        source_key: capo_s3.types.object_key.ObjectKey,
+        bucket: capo_s3.types.bucket_name.BucketName,
+        key: capo_s3.types.object_key.ObjectKey,
+        part_size: int,
+        multipart_threshold: int,
+        source_version_id: Optional[
+            capo_s3.types.object_version_id.ObjectVersionId
+        ] = None,
+        config_overrides: Optional[S3ClientConfig] = None,
+        acl: Optional[capo_s3.types.object_canned_acl.ObjectCannedACL] = None,
+        cache_control: Optional[capo_s3.types.cache_control.CacheControl] = None,
+        checksum_algorithm: Optional[
+            capo_s3.types.checksum_algorithm.ChecksumAlgorithm
+        ] = None,
+        content_disposition: Optional[
+            capo_s3.types.content_disposition.ContentDisposition
+        ] = None,
+        content_encoding: Optional[
+            capo_s3.types.content_encoding.ContentEncoding
+        ] = None,
+        content_language: Optional[
+            capo_s3.types.content_language.ContentLanguage
+        ] = None,
+        content_type: Optional[capo_s3.types.content_type.ContentType] = None,
+        copy_source_if_match: Optional[
+            capo_s3.types.copy_source_if_match.CopySourceIfMatch
+        ] = None,
+        copy_source_if_modified_since: Optional[
+            capo_s3.types.copy_source_if_modified_since.CopySourceIfModifiedSince
+        ] = None,
+        copy_source_if_none_match: Optional[
+            capo_s3.types.copy_source_if_none_match.CopySourceIfNoneMatch
+        ] = None,
+        copy_source_if_unmodified_since: Optional[
+            capo_s3.types.copy_source_if_unmodified_since.CopySourceIfUnmodifiedSince
+        ] = None,
+        expires: Optional[capo_s3.types.expires.Expires] = None,
+        grant_full_control: Optional[
+            capo_s3.types.grant_full_control.GrantFullControl
+        ] = None,
+        grant_read: Optional[capo_s3.types.grant_read.GrantRead] = None,
+        grant_read_acp: Optional[capo_s3.types.grant_read_acp.GrantReadACP] = None,
+        grant_write_acp: Optional[capo_s3.types.grant_write_acp.GrantWriteACP] = None,
+        if_match: Optional[capo_s3.types.if_match.IfMatch] = None,
+        if_none_match: Optional[capo_s3.types.if_none_match.IfNoneMatch] = None,
+        metadata: Optional[capo_s3.types.metadata.Metadata] = None,
+        metadata_directive: Optional[
+            capo_s3.types.metadata_directive.MetadataDirective
+        ] = None,
+        tagging_directive: Optional[
+            capo_s3.types.tagging_directive.TaggingDirective
+        ] = None,
+        server_side_encryption: Optional[
+            capo_s3.types.server_side_encryption.ServerSideEncryption
+        ] = None,
+        storage_class: Optional[capo_s3.types.storage_class.StorageClass] = None,
+        website_redirect_location: Optional[
+            capo_s3.types.website_redirect_location.WebsiteRedirectLocation
+        ] = None,
+        sse_customer_algorithm: Optional[
+            capo_s3.types.sse_customer_algorithm.SSECustomerAlgorithm
+        ] = None,
+        sse_customer_key: Optional[
+            capo_s3.types.sse_customer_key.SSECustomerKey
+        ] = None,
+        sse_customer_key_md5: Optional[
+            capo_s3.types.sse_customer_key_md5.SSECustomerKeyMD5
+        ] = None,
+        ssekms_key_id: Optional[capo_s3.types.ssekms_key_id.SSEKMSKeyId] = None,
+        ssekms_encryption_context: Optional[
+            capo_s3.types.ssekms_encryption_context.SSEKMSEncryptionContext
+        ] = None,
+        bucket_key_enabled: Optional[
+            capo_s3.types.bucket_key_enabled.BucketKeyEnabled
+        ] = None,
+        copy_source_sse_customer_algorithm: Optional[
+            capo_s3.types.copy_source_sse_customer_algorithm.CopySourceSSECustomerAlgorithm
+        ] = None,
+        copy_source_sse_customer_key: Optional[
+            capo_s3.types.copy_source_sse_customer_key.CopySourceSSECustomerKey
+        ] = None,
+        copy_source_sse_customer_key_md5: Optional[
+            capo_s3.types.copy_source_sse_customer_key_md5.CopySourceSSECustomerKeyMD5
+        ] = None,
+        request_payer: Optional[capo_s3.types.request_payer.RequestPayer] = None,
+        tagging: Optional[capo_s3.types.tagging_header.TaggingHeader] = None,
+        object_lock_mode: Optional[
+            capo_s3.types.object_lock_mode.ObjectLockMode
+        ] = None,
+        object_lock_retain_until_date: Optional[
+            capo_s3.types.object_lock_retain_until_date.ObjectLockRetainUntilDate
+        ] = None,
+        object_lock_legal_hold_status: Optional[
+            capo_s3.types.object_lock_legal_hold_status.ObjectLockLegalHoldStatus
+        ] = None,
+        object_lock_event_hold: Optional[
+            capo_s3.types.object_lock_event_hold.ObjectLockEventHold
+        ] = None,
+        object_lock_event_hold_duration_days: Optional[
+            capo_s3.types.object_lock_event_hold_duration_days.ObjectLockEventHoldDurationDays
+        ] = None,
+        object_lock_event_hold_duration_years: Optional[
+            capo_s3.types.object_lock_event_hold_duration_years.ObjectLockEventHoldDurationYears
+        ] = None,
+        expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
+        expected_source_bucket_owner: Optional[
+            capo_s3.types.account_id.AccountId
+        ] = None,
+    ):
+        self._client = client
+        self._source_bucket = source_bucket
+        self._source_key = source_key
+        self._bucket = bucket
+        self._key = key
+        self._part_size = part_size
+        self._multipart_threshold = multipart_threshold
+        self._source_version_id = source_version_id
+        self._config_overrides = config_overrides
+        self._acl = acl
+        self._cache_control = cache_control
+        self._checksum_algorithm = checksum_algorithm
+        self._content_disposition = content_disposition
+        self._content_encoding = content_encoding
+        self._content_language = content_language
+        self._content_type = content_type
+        self._copy_source_if_match = copy_source_if_match
+        self._copy_source_if_modified_since = copy_source_if_modified_since
+        self._copy_source_if_none_match = copy_source_if_none_match
+        self._copy_source_if_unmodified_since = copy_source_if_unmodified_since
+        self._expires = expires
+        self._grant_full_control = grant_full_control
+        self._grant_read = grant_read
+        self._grant_read_acp = grant_read_acp
+        self._grant_write_acp = grant_write_acp
+        self._if_match = if_match
+        self._if_none_match = if_none_match
+        self._metadata = metadata
+        self._metadata_directive = metadata_directive
+        self._tagging_directive = tagging_directive
+        self._server_side_encryption = server_side_encryption
+        self._storage_class = storage_class
+        self._website_redirect_location = website_redirect_location
+        self._sse_customer_algorithm = sse_customer_algorithm
+        self._sse_customer_key = sse_customer_key
+        self._sse_customer_key_md5 = sse_customer_key_md5
+        self._ssekms_key_id = ssekms_key_id
+        self._ssekms_encryption_context = ssekms_encryption_context
+        self._bucket_key_enabled = bucket_key_enabled
+        self._copy_source_sse_customer_algorithm = copy_source_sse_customer_algorithm
+        self._copy_source_sse_customer_key = copy_source_sse_customer_key
+        self._copy_source_sse_customer_key_md5 = copy_source_sse_customer_key_md5
+        self._request_payer = request_payer
+        self._tagging = tagging
+        self._object_lock_mode = object_lock_mode
+        self._object_lock_retain_until_date = object_lock_retain_until_date
+        self._object_lock_legal_hold_status = object_lock_legal_hold_status
+        self._object_lock_event_hold = object_lock_event_hold
+        self._object_lock_event_hold_duration_days = (
+            object_lock_event_hold_duration_days
+        )
+        self._object_lock_event_hold_duration_years = (
+            object_lock_event_hold_duration_years
+        )
+        self._expected_bucket_owner = expected_bucket_owner
+        self._expected_source_bucket_owner = expected_source_bucket_owner
+        self._copy_source = _copy_source(source_bucket, source_key, source_version_id)
+        self._e_tag: str | None = None
+        self.total_bytes: int  # set on enter
+        self._parts: list[capo_s3.types.completed_part.CompletedPart] = []
+        self._all_parts_sent = False
+        self.upload_id: str | None = None  # stays None for a single copy_object
+        # set once the copy is complete
+        self.output: (
+            capo_s3.types.copy_object_output.CopyObjectOutput
+            | capo_s3.types.complete_multipart_upload_output.CompleteMultipartUploadOutput
+            | None
+        ) = None
+
+    def __enter__(self) -> Copy:
+        head = self._client.head_object(
+            bucket=self._source_bucket,
+            key=self._source_key,
+            version_id=self._source_version_id,
+            config_overrides=self._config_overrides,
+            if_match=self._copy_source_if_match,
+            if_modified_since=self._copy_source_if_modified_since,
+            if_none_match=self._copy_source_if_none_match,
+            if_unmodified_since=self._copy_source_if_unmodified_since,
+            sse_customer_algorithm=self._copy_source_sse_customer_algorithm,
+            sse_customer_key=self._copy_source_sse_customer_key,
+            sse_customer_key_md5=self._copy_source_sse_customer_key_md5,
+            request_payer=self._request_payer,
+            expected_bucket_owner=self._expected_source_bucket_owner,
+        )
+        assert "content_length" in head
+        self.total_bytes = head["content_length"]
+        self._e_tag = head.get("e_tag")
+        if self.total_bytes == 0 or (
+            self.total_bytes < self._multipart_threshold
+            and self.total_bytes <= _MAX_COPY_OBJECT_BYTES
+        ):
+            return self
+
+        # CopyObject copies these by itself, a multipart upload starts without them
+        if self._metadata_directive != "REPLACE":
+            self._cache_control = head.get("cache_control")
+            self._content_disposition = head.get("content_disposition")
+            self._content_encoding = head.get("content_encoding")
+            self._content_language = head.get("content_language")
+            self._content_type = head.get("content_type")
+            self._expires = head.get("expires")
+            self._metadata = head.get("metadata")
+        if self._tagging_directive == "COPY":
+            tags = self._client.get_object_tagging(
+                bucket=self._source_bucket,
+                key=self._source_key,
+                version_id=self._source_version_id,
+                config_overrides=self._config_overrides,
+                request_payer=self._request_payer,
+                expected_bucket_owner=self._expected_source_bucket_owner,
+            )
+            pairs = [(tag["key"], tag["value"]) for tag in tags["tag_set"]]
+            self._tagging = urlencode(pairs, quote_via=quote) or None
+        self._part_size = max(self._part_size, -(-self.total_bytes // _MAX_PARTS))
+        created = self._client.create_multipart_upload(
+            bucket=self._bucket,
+            key=self._key,
+            config_overrides=self._config_overrides,
+            acl=self._acl,
+            cache_control=self._cache_control,
+            checksum_algorithm=self._checksum_algorithm,
+            content_disposition=self._content_disposition,
+            content_encoding=self._content_encoding,
+            content_language=self._content_language,
+            content_type=self._content_type,
+            expires=self._expires,
+            grant_full_control=self._grant_full_control,
+            grant_read=self._grant_read,
+            grant_read_acp=self._grant_read_acp,
+            grant_write_acp=self._grant_write_acp,
+            metadata=self._metadata,
+            server_side_encryption=self._server_side_encryption,
+            storage_class=self._storage_class,
+            website_redirect_location=self._website_redirect_location,
+            sse_customer_algorithm=self._sse_customer_algorithm,
+            sse_customer_key=self._sse_customer_key,
+            sse_customer_key_md5=self._sse_customer_key_md5,
+            ssekms_key_id=self._ssekms_key_id,
+            ssekms_encryption_context=self._ssekms_encryption_context,
+            bucket_key_enabled=self._bucket_key_enabled,
+            request_payer=self._request_payer,
+            tagging=self._tagging,
+            object_lock_mode=self._object_lock_mode,
+            object_lock_retain_until_date=self._object_lock_retain_until_date,
+            object_lock_legal_hold_status=self._object_lock_legal_hold_status,
+            object_lock_event_hold=self._object_lock_event_hold,
+            object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
+            object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
+            expected_bucket_owner=self._expected_bucket_owner,
+        )
+        assert "upload_id" in created
+        self.upload_id = created["upload_id"]
+        return self
+
+    def __iter__(self) -> Iterator[Transferred]:
+        if self.upload_id is None:
+            self.output = self._client.copy_object(
+                bucket=self._bucket,
+                copy_source=self._copy_source,
+                key=self._key,
+                config_overrides=self._config_overrides,
+                acl=self._acl,
+                cache_control=self._cache_control,
+                checksum_algorithm=self._checksum_algorithm,
+                content_disposition=self._content_disposition,
+                content_encoding=self._content_encoding,
+                content_language=self._content_language,
+                content_type=self._content_type,
+                copy_source_if_match=self._copy_source_if_match,
+                copy_source_if_modified_since=self._copy_source_if_modified_since,
+                copy_source_if_none_match=self._copy_source_if_none_match,
+                copy_source_if_unmodified_since=self._copy_source_if_unmodified_since,
+                expires=self._expires,
+                grant_full_control=self._grant_full_control,
+                grant_read=self._grant_read,
+                grant_read_acp=self._grant_read_acp,
+                grant_write_acp=self._grant_write_acp,
+                if_match=self._if_match,
+                if_none_match=self._if_none_match,
+                metadata=self._metadata,
+                metadata_directive=self._metadata_directive,
+                tagging_directive=self._tagging_directive,
+                server_side_encryption=self._server_side_encryption,
+                storage_class=self._storage_class,
+                website_redirect_location=self._website_redirect_location,
+                sse_customer_algorithm=self._sse_customer_algorithm,
+                sse_customer_key=self._sse_customer_key,
+                sse_customer_key_md5=self._sse_customer_key_md5,
+                ssekms_key_id=self._ssekms_key_id,
+                ssekms_encryption_context=self._ssekms_encryption_context,
+                bucket_key_enabled=self._bucket_key_enabled,
+                copy_source_sse_customer_algorithm=self._copy_source_sse_customer_algorithm,
+                copy_source_sse_customer_key=self._copy_source_sse_customer_key,
+                copy_source_sse_customer_key_md5=self._copy_source_sse_customer_key_md5,
+                request_payer=self._request_payer,
+                tagging=self._tagging,
+                object_lock_mode=self._object_lock_mode,
+                object_lock_retain_until_date=self._object_lock_retain_until_date,
+                object_lock_legal_hold_status=self._object_lock_legal_hold_status,
+                object_lock_event_hold=self._object_lock_event_hold,
+                object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
+                object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
+                expected_bucket_owner=self._expected_bucket_owner,
+                expected_source_bucket_owner=self._expected_source_bucket_owner,
+            )
+            yield Transferred(self.total_bytes, self.total_bytes, self.total_bytes)
+            return
+
+        transferred = 0
+        for number in range(1, -(-self.total_bytes // self._part_size) + 1):
+            start = transferred
+            end = min(start + self._part_size, self.total_bytes) - 1
+            out = self._client.upload_part_copy(
+                bucket=self._bucket,
+                copy_source=self._copy_source,
+                key=self._key,
+                part_number=number,
+                upload_id=self.upload_id,
+                copy_source_if_match=self._e_tag,
+                copy_source_range=f"bytes={start}-{end}",
+                config_overrides=self._config_overrides,
+                sse_customer_algorithm=self._sse_customer_algorithm,
+                sse_customer_key=self._sse_customer_key,
+                sse_customer_key_md5=self._sse_customer_key_md5,
+                copy_source_sse_customer_algorithm=self._copy_source_sse_customer_algorithm,
+                copy_source_sse_customer_key=self._copy_source_sse_customer_key,
+                copy_source_sse_customer_key_md5=self._copy_source_sse_customer_key_md5,
+                request_payer=self._request_payer,
+                expected_bucket_owner=self._expected_bucket_owner,
+                expected_source_bucket_owner=self._expected_source_bucket_owner,
+            )
+            assert "copy_part_result" in out
+            copied = out["copy_part_result"]
+            assert "e_tag" in copied
+            part: capo_s3.types.completed_part.CompletedPart = {
+                "part_number": number,
+                "e_tag": copied["e_tag"],
+            }
+            if self._checksum_algorithm is not None:
+                # the upload declared this algorithm, so S3 wants each part's checksum back
+                if "checksum_crc32" in copied:
+                    part["checksum_crc32"] = copied["checksum_crc32"]
+                if "checksum_crc32_c" in copied:
+                    part["checksum_crc32_c"] = copied["checksum_crc32_c"]
+                if "checksum_crc64_nvme" in copied:
+                    part["checksum_crc64_nvme"] = copied["checksum_crc64_nvme"]
+                if "checksum_sha1" in copied:
+                    part["checksum_sha1"] = copied["checksum_sha1"]
+                if "checksum_sha256" in copied:
+                    part["checksum_sha256"] = copied["checksum_sha256"]
+                if "checksum_sha512" in copied:
+                    part["checksum_sha512"] = copied["checksum_sha512"]
+                if "checksum_md5" in copied:
+                    part["checksum_md5"] = copied["checksum_md5"]
+                if "checksum_xxhash64" in copied:
+                    part["checksum_xxhash64"] = copied["checksum_xxhash64"]
+                if "checksum_xxhash3" in copied:
+                    part["checksum_xxhash3"] = copied["checksum_xxhash3"]
+                if "checksum_xxhash128" in copied:
+                    part["checksum_xxhash128"] = copied["checksum_xxhash128"]
+            self._parts.append(part)
+            transferred = end + 1
+            yield Transferred(end + 1 - start, transferred, self.total_bytes)
         self._all_parts_sent = True
 
     def __exit__(self, exc_type: type[BaseException] | None, *_: object) -> None:
@@ -863,6 +1307,363 @@ class TransferManager:
                 f.seek(event.offset)
                 f.write(event.data)
 
+    def copy_iter(
+        self,
+        source_bucket: capo_s3.types.bucket_name.BucketName,
+        source_key: capo_s3.types.object_key.ObjectKey,
+        bucket: capo_s3.types.bucket_name.BucketName,
+        key: capo_s3.types.object_key.ObjectKey,
+        *,
+        source_version_id: Optional[
+            capo_s3.types.object_version_id.ObjectVersionId
+        ] = None,
+        config_overrides: Optional[S3ClientConfig] = None,
+        transfer_config_overrides: Optional[TransferConfig] = None,
+        acl: Optional[capo_s3.types.object_canned_acl.ObjectCannedACL] = None,
+        cache_control: Optional[capo_s3.types.cache_control.CacheControl] = None,
+        checksum_algorithm: Optional[
+            capo_s3.types.checksum_algorithm.ChecksumAlgorithm
+        ] = None,
+        content_disposition: Optional[
+            capo_s3.types.content_disposition.ContentDisposition
+        ] = None,
+        content_encoding: Optional[
+            capo_s3.types.content_encoding.ContentEncoding
+        ] = None,
+        content_language: Optional[
+            capo_s3.types.content_language.ContentLanguage
+        ] = None,
+        content_type: Optional[capo_s3.types.content_type.ContentType] = None,
+        copy_source_if_match: Optional[
+            capo_s3.types.copy_source_if_match.CopySourceIfMatch
+        ] = None,
+        copy_source_if_modified_since: Optional[
+            capo_s3.types.copy_source_if_modified_since.CopySourceIfModifiedSince
+        ] = None,
+        copy_source_if_none_match: Optional[
+            capo_s3.types.copy_source_if_none_match.CopySourceIfNoneMatch
+        ] = None,
+        copy_source_if_unmodified_since: Optional[
+            capo_s3.types.copy_source_if_unmodified_since.CopySourceIfUnmodifiedSince
+        ] = None,
+        expires: Optional[capo_s3.types.expires.Expires] = None,
+        grant_full_control: Optional[
+            capo_s3.types.grant_full_control.GrantFullControl
+        ] = None,
+        grant_read: Optional[capo_s3.types.grant_read.GrantRead] = None,
+        grant_read_acp: Optional[capo_s3.types.grant_read_acp.GrantReadACP] = None,
+        grant_write_acp: Optional[capo_s3.types.grant_write_acp.GrantWriteACP] = None,
+        if_match: Optional[capo_s3.types.if_match.IfMatch] = None,
+        if_none_match: Optional[capo_s3.types.if_none_match.IfNoneMatch] = None,
+        metadata: Optional[capo_s3.types.metadata.Metadata] = None,
+        metadata_directive: Optional[
+            capo_s3.types.metadata_directive.MetadataDirective
+        ] = None,
+        tagging_directive: Optional[
+            capo_s3.types.tagging_directive.TaggingDirective
+        ] = None,
+        server_side_encryption: Optional[
+            capo_s3.types.server_side_encryption.ServerSideEncryption
+        ] = None,
+        storage_class: Optional[capo_s3.types.storage_class.StorageClass] = None,
+        website_redirect_location: Optional[
+            capo_s3.types.website_redirect_location.WebsiteRedirectLocation
+        ] = None,
+        sse_customer_algorithm: Optional[
+            capo_s3.types.sse_customer_algorithm.SSECustomerAlgorithm
+        ] = None,
+        sse_customer_key: Optional[
+            capo_s3.types.sse_customer_key.SSECustomerKey
+        ] = None,
+        sse_customer_key_md5: Optional[
+            capo_s3.types.sse_customer_key_md5.SSECustomerKeyMD5
+        ] = None,
+        ssekms_key_id: Optional[capo_s3.types.ssekms_key_id.SSEKMSKeyId] = None,
+        ssekms_encryption_context: Optional[
+            capo_s3.types.ssekms_encryption_context.SSEKMSEncryptionContext
+        ] = None,
+        bucket_key_enabled: Optional[
+            capo_s3.types.bucket_key_enabled.BucketKeyEnabled
+        ] = None,
+        copy_source_sse_customer_algorithm: Optional[
+            capo_s3.types.copy_source_sse_customer_algorithm.CopySourceSSECustomerAlgorithm
+        ] = None,
+        copy_source_sse_customer_key: Optional[
+            capo_s3.types.copy_source_sse_customer_key.CopySourceSSECustomerKey
+        ] = None,
+        copy_source_sse_customer_key_md5: Optional[
+            capo_s3.types.copy_source_sse_customer_key_md5.CopySourceSSECustomerKeyMD5
+        ] = None,
+        request_payer: Optional[capo_s3.types.request_payer.RequestPayer] = None,
+        tagging: Optional[capo_s3.types.tagging_header.TaggingHeader] = None,
+        object_lock_mode: Optional[
+            capo_s3.types.object_lock_mode.ObjectLockMode
+        ] = None,
+        object_lock_retain_until_date: Optional[
+            capo_s3.types.object_lock_retain_until_date.ObjectLockRetainUntilDate
+        ] = None,
+        object_lock_legal_hold_status: Optional[
+            capo_s3.types.object_lock_legal_hold_status.ObjectLockLegalHoldStatus
+        ] = None,
+        object_lock_event_hold: Optional[
+            capo_s3.types.object_lock_event_hold.ObjectLockEventHold
+        ] = None,
+        object_lock_event_hold_duration_days: Optional[
+            capo_s3.types.object_lock_event_hold_duration_days.ObjectLockEventHoldDurationDays
+        ] = None,
+        object_lock_event_hold_duration_years: Optional[
+            capo_s3.types.object_lock_event_hold_duration_years.ObjectLockEventHoldDurationYears
+        ] = None,
+        expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
+        expected_source_bucket_owner: Optional[
+            capo_s3.types.account_id.AccountId
+        ] = None,
+    ) -> Copy:
+        """Copy an object within S3, in parts when it is large.
+
+        The metadata is copied too, unless ``metadata_directive`` is ``REPLACE``. The tags of an
+        object copied in parts are copied only when ``tagging_directive`` is ``COPY``, and its
+        annotations are not copied.
+        """
+        overrides: TransferConfig = transfer_config_overrides or {}
+        return Copy(
+            self.client,
+            source_bucket=source_bucket,
+            source_key=source_key,
+            bucket=bucket,
+            key=key,
+            part_size=overrides.get(
+                "target_part_size_bytes", self.target_part_size_bytes
+            ),
+            multipart_threshold=overrides.get(
+                "multipart_upload_threshold_bytes",
+                self.multipart_upload_threshold_bytes,
+            ),
+            source_version_id=source_version_id,
+            config_overrides=config_overrides,
+            acl=acl,
+            cache_control=cache_control,
+            checksum_algorithm=checksum_algorithm,
+            content_disposition=content_disposition,
+            content_encoding=content_encoding,
+            content_language=content_language,
+            content_type=content_type,
+            copy_source_if_match=copy_source_if_match,
+            copy_source_if_modified_since=copy_source_if_modified_since,
+            copy_source_if_none_match=copy_source_if_none_match,
+            copy_source_if_unmodified_since=copy_source_if_unmodified_since,
+            expires=expires,
+            grant_full_control=grant_full_control,
+            grant_read=grant_read,
+            grant_read_acp=grant_read_acp,
+            grant_write_acp=grant_write_acp,
+            if_match=if_match,
+            if_none_match=if_none_match,
+            metadata=metadata,
+            metadata_directive=metadata_directive,
+            tagging_directive=tagging_directive,
+            server_side_encryption=server_side_encryption,
+            storage_class=storage_class,
+            website_redirect_location=website_redirect_location,
+            sse_customer_algorithm=sse_customer_algorithm,
+            sse_customer_key=sse_customer_key,
+            sse_customer_key_md5=sse_customer_key_md5,
+            ssekms_key_id=ssekms_key_id,
+            ssekms_encryption_context=ssekms_encryption_context,
+            bucket_key_enabled=bucket_key_enabled,
+            copy_source_sse_customer_algorithm=copy_source_sse_customer_algorithm,
+            copy_source_sse_customer_key=copy_source_sse_customer_key,
+            copy_source_sse_customer_key_md5=copy_source_sse_customer_key_md5,
+            request_payer=request_payer,
+            tagging=tagging,
+            object_lock_mode=object_lock_mode,
+            object_lock_retain_until_date=object_lock_retain_until_date,
+            object_lock_legal_hold_status=object_lock_legal_hold_status,
+            object_lock_event_hold=object_lock_event_hold,
+            object_lock_event_hold_duration_days=object_lock_event_hold_duration_days,
+            object_lock_event_hold_duration_years=object_lock_event_hold_duration_years,
+            expected_bucket_owner=expected_bucket_owner,
+            expected_source_bucket_owner=expected_source_bucket_owner,
+        )
+
+    def copy(
+        self,
+        source_bucket: capo_s3.types.bucket_name.BucketName,
+        source_key: capo_s3.types.object_key.ObjectKey,
+        bucket: capo_s3.types.bucket_name.BucketName,
+        key: capo_s3.types.object_key.ObjectKey,
+        *,
+        source_version_id: Optional[
+            capo_s3.types.object_version_id.ObjectVersionId
+        ] = None,
+        config_overrides: Optional[S3ClientConfig] = None,
+        transfer_config_overrides: Optional[TransferConfig] = None,
+        acl: Optional[capo_s3.types.object_canned_acl.ObjectCannedACL] = None,
+        cache_control: Optional[capo_s3.types.cache_control.CacheControl] = None,
+        checksum_algorithm: Optional[
+            capo_s3.types.checksum_algorithm.ChecksumAlgorithm
+        ] = None,
+        content_disposition: Optional[
+            capo_s3.types.content_disposition.ContentDisposition
+        ] = None,
+        content_encoding: Optional[
+            capo_s3.types.content_encoding.ContentEncoding
+        ] = None,
+        content_language: Optional[
+            capo_s3.types.content_language.ContentLanguage
+        ] = None,
+        content_type: Optional[capo_s3.types.content_type.ContentType] = None,
+        copy_source_if_match: Optional[
+            capo_s3.types.copy_source_if_match.CopySourceIfMatch
+        ] = None,
+        copy_source_if_modified_since: Optional[
+            capo_s3.types.copy_source_if_modified_since.CopySourceIfModifiedSince
+        ] = None,
+        copy_source_if_none_match: Optional[
+            capo_s3.types.copy_source_if_none_match.CopySourceIfNoneMatch
+        ] = None,
+        copy_source_if_unmodified_since: Optional[
+            capo_s3.types.copy_source_if_unmodified_since.CopySourceIfUnmodifiedSince
+        ] = None,
+        expires: Optional[capo_s3.types.expires.Expires] = None,
+        grant_full_control: Optional[
+            capo_s3.types.grant_full_control.GrantFullControl
+        ] = None,
+        grant_read: Optional[capo_s3.types.grant_read.GrantRead] = None,
+        grant_read_acp: Optional[capo_s3.types.grant_read_acp.GrantReadACP] = None,
+        grant_write_acp: Optional[capo_s3.types.grant_write_acp.GrantWriteACP] = None,
+        if_match: Optional[capo_s3.types.if_match.IfMatch] = None,
+        if_none_match: Optional[capo_s3.types.if_none_match.IfNoneMatch] = None,
+        metadata: Optional[capo_s3.types.metadata.Metadata] = None,
+        metadata_directive: Optional[
+            capo_s3.types.metadata_directive.MetadataDirective
+        ] = None,
+        tagging_directive: Optional[
+            capo_s3.types.tagging_directive.TaggingDirective
+        ] = None,
+        server_side_encryption: Optional[
+            capo_s3.types.server_side_encryption.ServerSideEncryption
+        ] = None,
+        storage_class: Optional[capo_s3.types.storage_class.StorageClass] = None,
+        website_redirect_location: Optional[
+            capo_s3.types.website_redirect_location.WebsiteRedirectLocation
+        ] = None,
+        sse_customer_algorithm: Optional[
+            capo_s3.types.sse_customer_algorithm.SSECustomerAlgorithm
+        ] = None,
+        sse_customer_key: Optional[
+            capo_s3.types.sse_customer_key.SSECustomerKey
+        ] = None,
+        sse_customer_key_md5: Optional[
+            capo_s3.types.sse_customer_key_md5.SSECustomerKeyMD5
+        ] = None,
+        ssekms_key_id: Optional[capo_s3.types.ssekms_key_id.SSEKMSKeyId] = None,
+        ssekms_encryption_context: Optional[
+            capo_s3.types.ssekms_encryption_context.SSEKMSEncryptionContext
+        ] = None,
+        bucket_key_enabled: Optional[
+            capo_s3.types.bucket_key_enabled.BucketKeyEnabled
+        ] = None,
+        copy_source_sse_customer_algorithm: Optional[
+            capo_s3.types.copy_source_sse_customer_algorithm.CopySourceSSECustomerAlgorithm
+        ] = None,
+        copy_source_sse_customer_key: Optional[
+            capo_s3.types.copy_source_sse_customer_key.CopySourceSSECustomerKey
+        ] = None,
+        copy_source_sse_customer_key_md5: Optional[
+            capo_s3.types.copy_source_sse_customer_key_md5.CopySourceSSECustomerKeyMD5
+        ] = None,
+        request_payer: Optional[capo_s3.types.request_payer.RequestPayer] = None,
+        tagging: Optional[capo_s3.types.tagging_header.TaggingHeader] = None,
+        object_lock_mode: Optional[
+            capo_s3.types.object_lock_mode.ObjectLockMode
+        ] = None,
+        object_lock_retain_until_date: Optional[
+            capo_s3.types.object_lock_retain_until_date.ObjectLockRetainUntilDate
+        ] = None,
+        object_lock_legal_hold_status: Optional[
+            capo_s3.types.object_lock_legal_hold_status.ObjectLockLegalHoldStatus
+        ] = None,
+        object_lock_event_hold: Optional[
+            capo_s3.types.object_lock_event_hold.ObjectLockEventHold
+        ] = None,
+        object_lock_event_hold_duration_days: Optional[
+            capo_s3.types.object_lock_event_hold_duration_days.ObjectLockEventHoldDurationDays
+        ] = None,
+        object_lock_event_hold_duration_years: Optional[
+            capo_s3.types.object_lock_event_hold_duration_years.ObjectLockEventHoldDurationYears
+        ] = None,
+        expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
+        expected_source_bucket_owner: Optional[
+            capo_s3.types.account_id.AccountId
+        ] = None,
+    ) -> (
+        capo_s3.types.copy_object_output.CopyObjectOutput
+        | capo_s3.types.complete_multipart_upload_output.CompleteMultipartUploadOutput
+    ):
+        """Copy an object within S3, in parts when it is large.
+
+        The metadata is copied too, unless ``metadata_directive`` is ``REPLACE``. The tags of an
+        object copied in parts are copied only when ``tagging_directive`` is ``COPY``, and its
+        annotations are not copied.
+        """
+        with self.copy_iter(
+            source_bucket,
+            source_key,
+            bucket,
+            key,
+            source_version_id=source_version_id,
+            config_overrides=config_overrides,
+            transfer_config_overrides=transfer_config_overrides,
+            acl=acl,
+            cache_control=cache_control,
+            checksum_algorithm=checksum_algorithm,
+            content_disposition=content_disposition,
+            content_encoding=content_encoding,
+            content_language=content_language,
+            content_type=content_type,
+            copy_source_if_match=copy_source_if_match,
+            copy_source_if_modified_since=copy_source_if_modified_since,
+            copy_source_if_none_match=copy_source_if_none_match,
+            copy_source_if_unmodified_since=copy_source_if_unmodified_since,
+            expires=expires,
+            grant_full_control=grant_full_control,
+            grant_read=grant_read,
+            grant_read_acp=grant_read_acp,
+            grant_write_acp=grant_write_acp,
+            if_match=if_match,
+            if_none_match=if_none_match,
+            metadata=metadata,
+            metadata_directive=metadata_directive,
+            tagging_directive=tagging_directive,
+            server_side_encryption=server_side_encryption,
+            storage_class=storage_class,
+            website_redirect_location=website_redirect_location,
+            sse_customer_algorithm=sse_customer_algorithm,
+            sse_customer_key=sse_customer_key,
+            sse_customer_key_md5=sse_customer_key_md5,
+            ssekms_key_id=ssekms_key_id,
+            ssekms_encryption_context=ssekms_encryption_context,
+            bucket_key_enabled=bucket_key_enabled,
+            copy_source_sse_customer_algorithm=copy_source_sse_customer_algorithm,
+            copy_source_sse_customer_key=copy_source_sse_customer_key,
+            copy_source_sse_customer_key_md5=copy_source_sse_customer_key_md5,
+            request_payer=request_payer,
+            tagging=tagging,
+            object_lock_mode=object_lock_mode,
+            object_lock_retain_until_date=object_lock_retain_until_date,
+            object_lock_legal_hold_status=object_lock_legal_hold_status,
+            object_lock_event_hold=object_lock_event_hold,
+            object_lock_event_hold_duration_days=object_lock_event_hold_duration_days,
+            object_lock_event_hold_duration_years=object_lock_event_hold_duration_years,
+            expected_bucket_owner=expected_bucket_owner,
+            expected_source_bucket_owner=expected_source_bucket_owner,
+        ) as copy:
+            for _ in copy:
+                pass
+        assert copy.output is not None
+        return copy.output
+
 
 class AsyncUpload:
     """Entering creates the upload, iterating sends the bytes, exiting completes or aborts it."""
@@ -1173,6 +1974,429 @@ class AsyncUpload:
                     request_payer=self._request_payer,
                     expected_bucket_owner=self._expected_bucket_owner,
                 )
+
+
+class AsyncCopy:
+    """Entering reads the source and creates the upload, iterating copies the bytes, exiting
+    completes or aborts it.
+
+    The metadata is copied too, unless ``metadata_directive`` is ``REPLACE``. The tags of an
+    object copied in parts are copied only when ``tagging_directive`` is ``COPY``, and its
+    annotations are not copied.
+    """
+
+    def __init__(
+        self,
+        client: AsyncS3Client,
+        *,
+        source_bucket: capo_s3.types.bucket_name.BucketName,
+        source_key: capo_s3.types.object_key.ObjectKey,
+        bucket: capo_s3.types.bucket_name.BucketName,
+        key: capo_s3.types.object_key.ObjectKey,
+        part_size: int,
+        multipart_threshold: int,
+        source_version_id: Optional[
+            capo_s3.types.object_version_id.ObjectVersionId
+        ] = None,
+        config_overrides: Optional[AsyncS3ClientConfig] = None,
+        acl: Optional[capo_s3.types.object_canned_acl.ObjectCannedACL] = None,
+        cache_control: Optional[capo_s3.types.cache_control.CacheControl] = None,
+        checksum_algorithm: Optional[
+            capo_s3.types.checksum_algorithm.ChecksumAlgorithm
+        ] = None,
+        content_disposition: Optional[
+            capo_s3.types.content_disposition.ContentDisposition
+        ] = None,
+        content_encoding: Optional[
+            capo_s3.types.content_encoding.ContentEncoding
+        ] = None,
+        content_language: Optional[
+            capo_s3.types.content_language.ContentLanguage
+        ] = None,
+        content_type: Optional[capo_s3.types.content_type.ContentType] = None,
+        copy_source_if_match: Optional[
+            capo_s3.types.copy_source_if_match.CopySourceIfMatch
+        ] = None,
+        copy_source_if_modified_since: Optional[
+            capo_s3.types.copy_source_if_modified_since.CopySourceIfModifiedSince
+        ] = None,
+        copy_source_if_none_match: Optional[
+            capo_s3.types.copy_source_if_none_match.CopySourceIfNoneMatch
+        ] = None,
+        copy_source_if_unmodified_since: Optional[
+            capo_s3.types.copy_source_if_unmodified_since.CopySourceIfUnmodifiedSince
+        ] = None,
+        expires: Optional[capo_s3.types.expires.Expires] = None,
+        grant_full_control: Optional[
+            capo_s3.types.grant_full_control.GrantFullControl
+        ] = None,
+        grant_read: Optional[capo_s3.types.grant_read.GrantRead] = None,
+        grant_read_acp: Optional[capo_s3.types.grant_read_acp.GrantReadACP] = None,
+        grant_write_acp: Optional[capo_s3.types.grant_write_acp.GrantWriteACP] = None,
+        if_match: Optional[capo_s3.types.if_match.IfMatch] = None,
+        if_none_match: Optional[capo_s3.types.if_none_match.IfNoneMatch] = None,
+        metadata: Optional[capo_s3.types.metadata.Metadata] = None,
+        metadata_directive: Optional[
+            capo_s3.types.metadata_directive.MetadataDirective
+        ] = None,
+        tagging_directive: Optional[
+            capo_s3.types.tagging_directive.TaggingDirective
+        ] = None,
+        server_side_encryption: Optional[
+            capo_s3.types.server_side_encryption.ServerSideEncryption
+        ] = None,
+        storage_class: Optional[capo_s3.types.storage_class.StorageClass] = None,
+        website_redirect_location: Optional[
+            capo_s3.types.website_redirect_location.WebsiteRedirectLocation
+        ] = None,
+        sse_customer_algorithm: Optional[
+            capo_s3.types.sse_customer_algorithm.SSECustomerAlgorithm
+        ] = None,
+        sse_customer_key: Optional[
+            capo_s3.types.sse_customer_key.SSECustomerKey
+        ] = None,
+        sse_customer_key_md5: Optional[
+            capo_s3.types.sse_customer_key_md5.SSECustomerKeyMD5
+        ] = None,
+        ssekms_key_id: Optional[capo_s3.types.ssekms_key_id.SSEKMSKeyId] = None,
+        ssekms_encryption_context: Optional[
+            capo_s3.types.ssekms_encryption_context.SSEKMSEncryptionContext
+        ] = None,
+        bucket_key_enabled: Optional[
+            capo_s3.types.bucket_key_enabled.BucketKeyEnabled
+        ] = None,
+        copy_source_sse_customer_algorithm: Optional[
+            capo_s3.types.copy_source_sse_customer_algorithm.CopySourceSSECustomerAlgorithm
+        ] = None,
+        copy_source_sse_customer_key: Optional[
+            capo_s3.types.copy_source_sse_customer_key.CopySourceSSECustomerKey
+        ] = None,
+        copy_source_sse_customer_key_md5: Optional[
+            capo_s3.types.copy_source_sse_customer_key_md5.CopySourceSSECustomerKeyMD5
+        ] = None,
+        request_payer: Optional[capo_s3.types.request_payer.RequestPayer] = None,
+        tagging: Optional[capo_s3.types.tagging_header.TaggingHeader] = None,
+        object_lock_mode: Optional[
+            capo_s3.types.object_lock_mode.ObjectLockMode
+        ] = None,
+        object_lock_retain_until_date: Optional[
+            capo_s3.types.object_lock_retain_until_date.ObjectLockRetainUntilDate
+        ] = None,
+        object_lock_legal_hold_status: Optional[
+            capo_s3.types.object_lock_legal_hold_status.ObjectLockLegalHoldStatus
+        ] = None,
+        object_lock_event_hold: Optional[
+            capo_s3.types.object_lock_event_hold.ObjectLockEventHold
+        ] = None,
+        object_lock_event_hold_duration_days: Optional[
+            capo_s3.types.object_lock_event_hold_duration_days.ObjectLockEventHoldDurationDays
+        ] = None,
+        object_lock_event_hold_duration_years: Optional[
+            capo_s3.types.object_lock_event_hold_duration_years.ObjectLockEventHoldDurationYears
+        ] = None,
+        expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
+        expected_source_bucket_owner: Optional[
+            capo_s3.types.account_id.AccountId
+        ] = None,
+    ):
+        self._client = client
+        self._source_bucket = source_bucket
+        self._source_key = source_key
+        self._bucket = bucket
+        self._key = key
+        self._part_size = part_size
+        self._multipart_threshold = multipart_threshold
+        self._source_version_id = source_version_id
+        self._config_overrides = config_overrides
+        self._acl = acl
+        self._cache_control = cache_control
+        self._checksum_algorithm = checksum_algorithm
+        self._content_disposition = content_disposition
+        self._content_encoding = content_encoding
+        self._content_language = content_language
+        self._content_type = content_type
+        self._copy_source_if_match = copy_source_if_match
+        self._copy_source_if_modified_since = copy_source_if_modified_since
+        self._copy_source_if_none_match = copy_source_if_none_match
+        self._copy_source_if_unmodified_since = copy_source_if_unmodified_since
+        self._expires = expires
+        self._grant_full_control = grant_full_control
+        self._grant_read = grant_read
+        self._grant_read_acp = grant_read_acp
+        self._grant_write_acp = grant_write_acp
+        self._if_match = if_match
+        self._if_none_match = if_none_match
+        self._metadata = metadata
+        self._metadata_directive = metadata_directive
+        self._tagging_directive = tagging_directive
+        self._server_side_encryption = server_side_encryption
+        self._storage_class = storage_class
+        self._website_redirect_location = website_redirect_location
+        self._sse_customer_algorithm = sse_customer_algorithm
+        self._sse_customer_key = sse_customer_key
+        self._sse_customer_key_md5 = sse_customer_key_md5
+        self._ssekms_key_id = ssekms_key_id
+        self._ssekms_encryption_context = ssekms_encryption_context
+        self._bucket_key_enabled = bucket_key_enabled
+        self._copy_source_sse_customer_algorithm = copy_source_sse_customer_algorithm
+        self._copy_source_sse_customer_key = copy_source_sse_customer_key
+        self._copy_source_sse_customer_key_md5 = copy_source_sse_customer_key_md5
+        self._request_payer = request_payer
+        self._tagging = tagging
+        self._object_lock_mode = object_lock_mode
+        self._object_lock_retain_until_date = object_lock_retain_until_date
+        self._object_lock_legal_hold_status = object_lock_legal_hold_status
+        self._object_lock_event_hold = object_lock_event_hold
+        self._object_lock_event_hold_duration_days = (
+            object_lock_event_hold_duration_days
+        )
+        self._object_lock_event_hold_duration_years = (
+            object_lock_event_hold_duration_years
+        )
+        self._expected_bucket_owner = expected_bucket_owner
+        self._expected_source_bucket_owner = expected_source_bucket_owner
+        self._copy_source = _copy_source(source_bucket, source_key, source_version_id)
+        self._e_tag: str | None = None
+        self.total_bytes: int  # set on enter
+        self._parts: list[capo_s3.types.completed_part.CompletedPart] = []
+        self._all_parts_sent = False
+        self.upload_id: str | None = None  # stays None for a single copy_object
+        # set once the copy is complete
+        self.output: (
+            capo_s3.types.copy_object_output.CopyObjectOutput
+            | capo_s3.types.complete_multipart_upload_output.CompleteMultipartUploadOutput
+            | None
+        ) = None
+
+    async def __aenter__(self) -> AsyncCopy:
+        head = await self._client.head_object(
+            bucket=self._source_bucket,
+            key=self._source_key,
+            version_id=self._source_version_id,
+            config_overrides=self._config_overrides,
+            if_match=self._copy_source_if_match,
+            if_modified_since=self._copy_source_if_modified_since,
+            if_none_match=self._copy_source_if_none_match,
+            if_unmodified_since=self._copy_source_if_unmodified_since,
+            sse_customer_algorithm=self._copy_source_sse_customer_algorithm,
+            sse_customer_key=self._copy_source_sse_customer_key,
+            sse_customer_key_md5=self._copy_source_sse_customer_key_md5,
+            request_payer=self._request_payer,
+            expected_bucket_owner=self._expected_source_bucket_owner,
+        )
+        assert "content_length" in head
+        self.total_bytes = head["content_length"]
+        self._e_tag = head.get("e_tag")
+        if self.total_bytes == 0 or (
+            self.total_bytes < self._multipart_threshold
+            and self.total_bytes <= _MAX_COPY_OBJECT_BYTES
+        ):
+            return self
+
+        # CopyObject copies these by itself, a multipart upload starts without them
+        if self._metadata_directive != "REPLACE":
+            self._cache_control = head.get("cache_control")
+            self._content_disposition = head.get("content_disposition")
+            self._content_encoding = head.get("content_encoding")
+            self._content_language = head.get("content_language")
+            self._content_type = head.get("content_type")
+            self._expires = head.get("expires")
+            self._metadata = head.get("metadata")
+        if self._tagging_directive == "COPY":
+            tags = await self._client.get_object_tagging(
+                bucket=self._source_bucket,
+                key=self._source_key,
+                version_id=self._source_version_id,
+                config_overrides=self._config_overrides,
+                request_payer=self._request_payer,
+                expected_bucket_owner=self._expected_source_bucket_owner,
+            )
+            pairs = [(tag["key"], tag["value"]) for tag in tags["tag_set"]]
+            self._tagging = urlencode(pairs, quote_via=quote) or None
+        self._part_size = max(self._part_size, -(-self.total_bytes // _MAX_PARTS))
+        created = await self._client.create_multipart_upload(
+            bucket=self._bucket,
+            key=self._key,
+            config_overrides=self._config_overrides,
+            acl=self._acl,
+            cache_control=self._cache_control,
+            checksum_algorithm=self._checksum_algorithm,
+            content_disposition=self._content_disposition,
+            content_encoding=self._content_encoding,
+            content_language=self._content_language,
+            content_type=self._content_type,
+            expires=self._expires,
+            grant_full_control=self._grant_full_control,
+            grant_read=self._grant_read,
+            grant_read_acp=self._grant_read_acp,
+            grant_write_acp=self._grant_write_acp,
+            metadata=self._metadata,
+            server_side_encryption=self._server_side_encryption,
+            storage_class=self._storage_class,
+            website_redirect_location=self._website_redirect_location,
+            sse_customer_algorithm=self._sse_customer_algorithm,
+            sse_customer_key=self._sse_customer_key,
+            sse_customer_key_md5=self._sse_customer_key_md5,
+            ssekms_key_id=self._ssekms_key_id,
+            ssekms_encryption_context=self._ssekms_encryption_context,
+            bucket_key_enabled=self._bucket_key_enabled,
+            request_payer=self._request_payer,
+            tagging=self._tagging,
+            object_lock_mode=self._object_lock_mode,
+            object_lock_retain_until_date=self._object_lock_retain_until_date,
+            object_lock_legal_hold_status=self._object_lock_legal_hold_status,
+            object_lock_event_hold=self._object_lock_event_hold,
+            object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
+            object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
+            expected_bucket_owner=self._expected_bucket_owner,
+        )
+        assert "upload_id" in created
+        self.upload_id = created["upload_id"]
+        return self
+
+    async def __aiter__(self) -> AsyncIterator[Transferred]:
+        if self.upload_id is None:
+            self.output = await self._client.copy_object(
+                bucket=self._bucket,
+                copy_source=self._copy_source,
+                key=self._key,
+                config_overrides=self._config_overrides,
+                acl=self._acl,
+                cache_control=self._cache_control,
+                checksum_algorithm=self._checksum_algorithm,
+                content_disposition=self._content_disposition,
+                content_encoding=self._content_encoding,
+                content_language=self._content_language,
+                content_type=self._content_type,
+                copy_source_if_match=self._copy_source_if_match,
+                copy_source_if_modified_since=self._copy_source_if_modified_since,
+                copy_source_if_none_match=self._copy_source_if_none_match,
+                copy_source_if_unmodified_since=self._copy_source_if_unmodified_since,
+                expires=self._expires,
+                grant_full_control=self._grant_full_control,
+                grant_read=self._grant_read,
+                grant_read_acp=self._grant_read_acp,
+                grant_write_acp=self._grant_write_acp,
+                if_match=self._if_match,
+                if_none_match=self._if_none_match,
+                metadata=self._metadata,
+                metadata_directive=self._metadata_directive,
+                tagging_directive=self._tagging_directive,
+                server_side_encryption=self._server_side_encryption,
+                storage_class=self._storage_class,
+                website_redirect_location=self._website_redirect_location,
+                sse_customer_algorithm=self._sse_customer_algorithm,
+                sse_customer_key=self._sse_customer_key,
+                sse_customer_key_md5=self._sse_customer_key_md5,
+                ssekms_key_id=self._ssekms_key_id,
+                ssekms_encryption_context=self._ssekms_encryption_context,
+                bucket_key_enabled=self._bucket_key_enabled,
+                copy_source_sse_customer_algorithm=self._copy_source_sse_customer_algorithm,
+                copy_source_sse_customer_key=self._copy_source_sse_customer_key,
+                copy_source_sse_customer_key_md5=self._copy_source_sse_customer_key_md5,
+                request_payer=self._request_payer,
+                tagging=self._tagging,
+                object_lock_mode=self._object_lock_mode,
+                object_lock_retain_until_date=self._object_lock_retain_until_date,
+                object_lock_legal_hold_status=self._object_lock_legal_hold_status,
+                object_lock_event_hold=self._object_lock_event_hold,
+                object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
+                object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
+                expected_bucket_owner=self._expected_bucket_owner,
+                expected_source_bucket_owner=self._expected_source_bucket_owner,
+            )
+            yield Transferred(self.total_bytes, self.total_bytes, self.total_bytes)
+            return
+
+        transferred = 0
+        for number in range(1, -(-self.total_bytes // self._part_size) + 1):
+            start = transferred
+            end = min(start + self._part_size, self.total_bytes) - 1
+            out = await self._client.upload_part_copy(
+                bucket=self._bucket,
+                copy_source=self._copy_source,
+                key=self._key,
+                part_number=number,
+                upload_id=self.upload_id,
+                copy_source_if_match=self._e_tag,
+                copy_source_range=f"bytes={start}-{end}",
+                config_overrides=self._config_overrides,
+                sse_customer_algorithm=self._sse_customer_algorithm,
+                sse_customer_key=self._sse_customer_key,
+                sse_customer_key_md5=self._sse_customer_key_md5,
+                copy_source_sse_customer_algorithm=self._copy_source_sse_customer_algorithm,
+                copy_source_sse_customer_key=self._copy_source_sse_customer_key,
+                copy_source_sse_customer_key_md5=self._copy_source_sse_customer_key_md5,
+                request_payer=self._request_payer,
+                expected_bucket_owner=self._expected_bucket_owner,
+                expected_source_bucket_owner=self._expected_source_bucket_owner,
+            )
+            assert "copy_part_result" in out
+            copied = out["copy_part_result"]
+            assert "e_tag" in copied
+            part: capo_s3.types.completed_part.CompletedPart = {
+                "part_number": number,
+                "e_tag": copied["e_tag"],
+            }
+            if self._checksum_algorithm is not None:
+                # the upload declared this algorithm, so S3 wants each part's checksum back
+                if "checksum_crc32" in copied:
+                    part["checksum_crc32"] = copied["checksum_crc32"]
+                if "checksum_crc32_c" in copied:
+                    part["checksum_crc32_c"] = copied["checksum_crc32_c"]
+                if "checksum_crc64_nvme" in copied:
+                    part["checksum_crc64_nvme"] = copied["checksum_crc64_nvme"]
+                if "checksum_sha1" in copied:
+                    part["checksum_sha1"] = copied["checksum_sha1"]
+                if "checksum_sha256" in copied:
+                    part["checksum_sha256"] = copied["checksum_sha256"]
+                if "checksum_sha512" in copied:
+                    part["checksum_sha512"] = copied["checksum_sha512"]
+                if "checksum_md5" in copied:
+                    part["checksum_md5"] = copied["checksum_md5"]
+                if "checksum_xxhash64" in copied:
+                    part["checksum_xxhash64"] = copied["checksum_xxhash64"]
+                if "checksum_xxhash3" in copied:
+                    part["checksum_xxhash3"] = copied["checksum_xxhash3"]
+                if "checksum_xxhash128" in copied:
+                    part["checksum_xxhash128"] = copied["checksum_xxhash128"]
+            self._parts.append(part)
+            transferred = end + 1
+            yield Transferred(end + 1 - start, transferred, self.total_bytes)
+        self._all_parts_sent = True
+
+    async def __aexit__(self, exc_type: type[BaseException] | None, *_: object) -> None:
+        if self.upload_id is None:
+            return
+        completed = False
+        try:
+            if exc_type is None and self._all_parts_sent:
+                self.output = await self._client.complete_multipart_upload(
+                    bucket=self._bucket,
+                    key=self._key,
+                    upload_id=self.upload_id,
+                    multipart_upload={"parts": self._parts},
+                    config_overrides=self._config_overrides,
+                    if_match=self._if_match,
+                    if_none_match=self._if_none_match,
+                    sse_customer_algorithm=self._sse_customer_algorithm,
+                    sse_customer_key=self._sse_customer_key,
+                    sse_customer_key_md5=self._sse_customer_key_md5,
+                    request_payer=self._request_payer,
+                    expected_bucket_owner=self._expected_bucket_owner,
+                )
+                completed = True
+        finally:
+            if not completed:
+                with anyio.CancelScope(shield=True):
+                    await self._client.abort_multipart_upload(
+                        bucket=self._bucket,
+                        key=self._key,
+                        upload_id=self.upload_id,
+                        config_overrides=self._config_overrides,
+                        request_payer=self._request_payer,
+                        expected_bucket_owner=self._expected_bucket_owner,
+                    )
 
 
 class AsyncTransferManager:
@@ -1637,3 +2861,360 @@ class AsyncTransferManager:
             ):
                 await f.seek(event.offset)
                 await f.write(event.data)
+
+    def copy_iter(
+        self,
+        source_bucket: capo_s3.types.bucket_name.BucketName,
+        source_key: capo_s3.types.object_key.ObjectKey,
+        bucket: capo_s3.types.bucket_name.BucketName,
+        key: capo_s3.types.object_key.ObjectKey,
+        *,
+        source_version_id: Optional[
+            capo_s3.types.object_version_id.ObjectVersionId
+        ] = None,
+        config_overrides: Optional[AsyncS3ClientConfig] = None,
+        transfer_config_overrides: Optional[TransferConfig] = None,
+        acl: Optional[capo_s3.types.object_canned_acl.ObjectCannedACL] = None,
+        cache_control: Optional[capo_s3.types.cache_control.CacheControl] = None,
+        checksum_algorithm: Optional[
+            capo_s3.types.checksum_algorithm.ChecksumAlgorithm
+        ] = None,
+        content_disposition: Optional[
+            capo_s3.types.content_disposition.ContentDisposition
+        ] = None,
+        content_encoding: Optional[
+            capo_s3.types.content_encoding.ContentEncoding
+        ] = None,
+        content_language: Optional[
+            capo_s3.types.content_language.ContentLanguage
+        ] = None,
+        content_type: Optional[capo_s3.types.content_type.ContentType] = None,
+        copy_source_if_match: Optional[
+            capo_s3.types.copy_source_if_match.CopySourceIfMatch
+        ] = None,
+        copy_source_if_modified_since: Optional[
+            capo_s3.types.copy_source_if_modified_since.CopySourceIfModifiedSince
+        ] = None,
+        copy_source_if_none_match: Optional[
+            capo_s3.types.copy_source_if_none_match.CopySourceIfNoneMatch
+        ] = None,
+        copy_source_if_unmodified_since: Optional[
+            capo_s3.types.copy_source_if_unmodified_since.CopySourceIfUnmodifiedSince
+        ] = None,
+        expires: Optional[capo_s3.types.expires.Expires] = None,
+        grant_full_control: Optional[
+            capo_s3.types.grant_full_control.GrantFullControl
+        ] = None,
+        grant_read: Optional[capo_s3.types.grant_read.GrantRead] = None,
+        grant_read_acp: Optional[capo_s3.types.grant_read_acp.GrantReadACP] = None,
+        grant_write_acp: Optional[capo_s3.types.grant_write_acp.GrantWriteACP] = None,
+        if_match: Optional[capo_s3.types.if_match.IfMatch] = None,
+        if_none_match: Optional[capo_s3.types.if_none_match.IfNoneMatch] = None,
+        metadata: Optional[capo_s3.types.metadata.Metadata] = None,
+        metadata_directive: Optional[
+            capo_s3.types.metadata_directive.MetadataDirective
+        ] = None,
+        tagging_directive: Optional[
+            capo_s3.types.tagging_directive.TaggingDirective
+        ] = None,
+        server_side_encryption: Optional[
+            capo_s3.types.server_side_encryption.ServerSideEncryption
+        ] = None,
+        storage_class: Optional[capo_s3.types.storage_class.StorageClass] = None,
+        website_redirect_location: Optional[
+            capo_s3.types.website_redirect_location.WebsiteRedirectLocation
+        ] = None,
+        sse_customer_algorithm: Optional[
+            capo_s3.types.sse_customer_algorithm.SSECustomerAlgorithm
+        ] = None,
+        sse_customer_key: Optional[
+            capo_s3.types.sse_customer_key.SSECustomerKey
+        ] = None,
+        sse_customer_key_md5: Optional[
+            capo_s3.types.sse_customer_key_md5.SSECustomerKeyMD5
+        ] = None,
+        ssekms_key_id: Optional[capo_s3.types.ssekms_key_id.SSEKMSKeyId] = None,
+        ssekms_encryption_context: Optional[
+            capo_s3.types.ssekms_encryption_context.SSEKMSEncryptionContext
+        ] = None,
+        bucket_key_enabled: Optional[
+            capo_s3.types.bucket_key_enabled.BucketKeyEnabled
+        ] = None,
+        copy_source_sse_customer_algorithm: Optional[
+            capo_s3.types.copy_source_sse_customer_algorithm.CopySourceSSECustomerAlgorithm
+        ] = None,
+        copy_source_sse_customer_key: Optional[
+            capo_s3.types.copy_source_sse_customer_key.CopySourceSSECustomerKey
+        ] = None,
+        copy_source_sse_customer_key_md5: Optional[
+            capo_s3.types.copy_source_sse_customer_key_md5.CopySourceSSECustomerKeyMD5
+        ] = None,
+        request_payer: Optional[capo_s3.types.request_payer.RequestPayer] = None,
+        tagging: Optional[capo_s3.types.tagging_header.TaggingHeader] = None,
+        object_lock_mode: Optional[
+            capo_s3.types.object_lock_mode.ObjectLockMode
+        ] = None,
+        object_lock_retain_until_date: Optional[
+            capo_s3.types.object_lock_retain_until_date.ObjectLockRetainUntilDate
+        ] = None,
+        object_lock_legal_hold_status: Optional[
+            capo_s3.types.object_lock_legal_hold_status.ObjectLockLegalHoldStatus
+        ] = None,
+        object_lock_event_hold: Optional[
+            capo_s3.types.object_lock_event_hold.ObjectLockEventHold
+        ] = None,
+        object_lock_event_hold_duration_days: Optional[
+            capo_s3.types.object_lock_event_hold_duration_days.ObjectLockEventHoldDurationDays
+        ] = None,
+        object_lock_event_hold_duration_years: Optional[
+            capo_s3.types.object_lock_event_hold_duration_years.ObjectLockEventHoldDurationYears
+        ] = None,
+        expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
+        expected_source_bucket_owner: Optional[
+            capo_s3.types.account_id.AccountId
+        ] = None,
+    ) -> AsyncCopy:
+        """Copy an object within S3, in parts when it is large.
+
+        The metadata is copied too, unless ``metadata_directive`` is ``REPLACE``. The tags of an
+        object copied in parts are copied only when ``tagging_directive`` is ``COPY``, and its
+        annotations are not copied.
+        """
+        overrides: TransferConfig = transfer_config_overrides or {}
+        return AsyncCopy(
+            self.client,
+            source_bucket=source_bucket,
+            source_key=source_key,
+            bucket=bucket,
+            key=key,
+            part_size=overrides.get(
+                "target_part_size_bytes", self.target_part_size_bytes
+            ),
+            multipart_threshold=overrides.get(
+                "multipart_upload_threshold_bytes",
+                self.multipart_upload_threshold_bytes,
+            ),
+            source_version_id=source_version_id,
+            config_overrides=config_overrides,
+            acl=acl,
+            cache_control=cache_control,
+            checksum_algorithm=checksum_algorithm,
+            content_disposition=content_disposition,
+            content_encoding=content_encoding,
+            content_language=content_language,
+            content_type=content_type,
+            copy_source_if_match=copy_source_if_match,
+            copy_source_if_modified_since=copy_source_if_modified_since,
+            copy_source_if_none_match=copy_source_if_none_match,
+            copy_source_if_unmodified_since=copy_source_if_unmodified_since,
+            expires=expires,
+            grant_full_control=grant_full_control,
+            grant_read=grant_read,
+            grant_read_acp=grant_read_acp,
+            grant_write_acp=grant_write_acp,
+            if_match=if_match,
+            if_none_match=if_none_match,
+            metadata=metadata,
+            metadata_directive=metadata_directive,
+            tagging_directive=tagging_directive,
+            server_side_encryption=server_side_encryption,
+            storage_class=storage_class,
+            website_redirect_location=website_redirect_location,
+            sse_customer_algorithm=sse_customer_algorithm,
+            sse_customer_key=sse_customer_key,
+            sse_customer_key_md5=sse_customer_key_md5,
+            ssekms_key_id=ssekms_key_id,
+            ssekms_encryption_context=ssekms_encryption_context,
+            bucket_key_enabled=bucket_key_enabled,
+            copy_source_sse_customer_algorithm=copy_source_sse_customer_algorithm,
+            copy_source_sse_customer_key=copy_source_sse_customer_key,
+            copy_source_sse_customer_key_md5=copy_source_sse_customer_key_md5,
+            request_payer=request_payer,
+            tagging=tagging,
+            object_lock_mode=object_lock_mode,
+            object_lock_retain_until_date=object_lock_retain_until_date,
+            object_lock_legal_hold_status=object_lock_legal_hold_status,
+            object_lock_event_hold=object_lock_event_hold,
+            object_lock_event_hold_duration_days=object_lock_event_hold_duration_days,
+            object_lock_event_hold_duration_years=object_lock_event_hold_duration_years,
+            expected_bucket_owner=expected_bucket_owner,
+            expected_source_bucket_owner=expected_source_bucket_owner,
+        )
+
+    async def copy(
+        self,
+        source_bucket: capo_s3.types.bucket_name.BucketName,
+        source_key: capo_s3.types.object_key.ObjectKey,
+        bucket: capo_s3.types.bucket_name.BucketName,
+        key: capo_s3.types.object_key.ObjectKey,
+        *,
+        source_version_id: Optional[
+            capo_s3.types.object_version_id.ObjectVersionId
+        ] = None,
+        config_overrides: Optional[AsyncS3ClientConfig] = None,
+        transfer_config_overrides: Optional[TransferConfig] = None,
+        acl: Optional[capo_s3.types.object_canned_acl.ObjectCannedACL] = None,
+        cache_control: Optional[capo_s3.types.cache_control.CacheControl] = None,
+        checksum_algorithm: Optional[
+            capo_s3.types.checksum_algorithm.ChecksumAlgorithm
+        ] = None,
+        content_disposition: Optional[
+            capo_s3.types.content_disposition.ContentDisposition
+        ] = None,
+        content_encoding: Optional[
+            capo_s3.types.content_encoding.ContentEncoding
+        ] = None,
+        content_language: Optional[
+            capo_s3.types.content_language.ContentLanguage
+        ] = None,
+        content_type: Optional[capo_s3.types.content_type.ContentType] = None,
+        copy_source_if_match: Optional[
+            capo_s3.types.copy_source_if_match.CopySourceIfMatch
+        ] = None,
+        copy_source_if_modified_since: Optional[
+            capo_s3.types.copy_source_if_modified_since.CopySourceIfModifiedSince
+        ] = None,
+        copy_source_if_none_match: Optional[
+            capo_s3.types.copy_source_if_none_match.CopySourceIfNoneMatch
+        ] = None,
+        copy_source_if_unmodified_since: Optional[
+            capo_s3.types.copy_source_if_unmodified_since.CopySourceIfUnmodifiedSince
+        ] = None,
+        expires: Optional[capo_s3.types.expires.Expires] = None,
+        grant_full_control: Optional[
+            capo_s3.types.grant_full_control.GrantFullControl
+        ] = None,
+        grant_read: Optional[capo_s3.types.grant_read.GrantRead] = None,
+        grant_read_acp: Optional[capo_s3.types.grant_read_acp.GrantReadACP] = None,
+        grant_write_acp: Optional[capo_s3.types.grant_write_acp.GrantWriteACP] = None,
+        if_match: Optional[capo_s3.types.if_match.IfMatch] = None,
+        if_none_match: Optional[capo_s3.types.if_none_match.IfNoneMatch] = None,
+        metadata: Optional[capo_s3.types.metadata.Metadata] = None,
+        metadata_directive: Optional[
+            capo_s3.types.metadata_directive.MetadataDirective
+        ] = None,
+        tagging_directive: Optional[
+            capo_s3.types.tagging_directive.TaggingDirective
+        ] = None,
+        server_side_encryption: Optional[
+            capo_s3.types.server_side_encryption.ServerSideEncryption
+        ] = None,
+        storage_class: Optional[capo_s3.types.storage_class.StorageClass] = None,
+        website_redirect_location: Optional[
+            capo_s3.types.website_redirect_location.WebsiteRedirectLocation
+        ] = None,
+        sse_customer_algorithm: Optional[
+            capo_s3.types.sse_customer_algorithm.SSECustomerAlgorithm
+        ] = None,
+        sse_customer_key: Optional[
+            capo_s3.types.sse_customer_key.SSECustomerKey
+        ] = None,
+        sse_customer_key_md5: Optional[
+            capo_s3.types.sse_customer_key_md5.SSECustomerKeyMD5
+        ] = None,
+        ssekms_key_id: Optional[capo_s3.types.ssekms_key_id.SSEKMSKeyId] = None,
+        ssekms_encryption_context: Optional[
+            capo_s3.types.ssekms_encryption_context.SSEKMSEncryptionContext
+        ] = None,
+        bucket_key_enabled: Optional[
+            capo_s3.types.bucket_key_enabled.BucketKeyEnabled
+        ] = None,
+        copy_source_sse_customer_algorithm: Optional[
+            capo_s3.types.copy_source_sse_customer_algorithm.CopySourceSSECustomerAlgorithm
+        ] = None,
+        copy_source_sse_customer_key: Optional[
+            capo_s3.types.copy_source_sse_customer_key.CopySourceSSECustomerKey
+        ] = None,
+        copy_source_sse_customer_key_md5: Optional[
+            capo_s3.types.copy_source_sse_customer_key_md5.CopySourceSSECustomerKeyMD5
+        ] = None,
+        request_payer: Optional[capo_s3.types.request_payer.RequestPayer] = None,
+        tagging: Optional[capo_s3.types.tagging_header.TaggingHeader] = None,
+        object_lock_mode: Optional[
+            capo_s3.types.object_lock_mode.ObjectLockMode
+        ] = None,
+        object_lock_retain_until_date: Optional[
+            capo_s3.types.object_lock_retain_until_date.ObjectLockRetainUntilDate
+        ] = None,
+        object_lock_legal_hold_status: Optional[
+            capo_s3.types.object_lock_legal_hold_status.ObjectLockLegalHoldStatus
+        ] = None,
+        object_lock_event_hold: Optional[
+            capo_s3.types.object_lock_event_hold.ObjectLockEventHold
+        ] = None,
+        object_lock_event_hold_duration_days: Optional[
+            capo_s3.types.object_lock_event_hold_duration_days.ObjectLockEventHoldDurationDays
+        ] = None,
+        object_lock_event_hold_duration_years: Optional[
+            capo_s3.types.object_lock_event_hold_duration_years.ObjectLockEventHoldDurationYears
+        ] = None,
+        expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
+        expected_source_bucket_owner: Optional[
+            capo_s3.types.account_id.AccountId
+        ] = None,
+    ) -> (
+        capo_s3.types.copy_object_output.CopyObjectOutput
+        | capo_s3.types.complete_multipart_upload_output.CompleteMultipartUploadOutput
+    ):
+        """Copy an object within S3, in parts when it is large.
+
+        The metadata is copied too, unless ``metadata_directive`` is ``REPLACE``. The tags of an
+        object copied in parts are copied only when ``tagging_directive`` is ``COPY``, and its
+        annotations are not copied.
+        """
+        async with self.copy_iter(
+            source_bucket,
+            source_key,
+            bucket,
+            key,
+            source_version_id=source_version_id,
+            config_overrides=config_overrides,
+            transfer_config_overrides=transfer_config_overrides,
+            acl=acl,
+            cache_control=cache_control,
+            checksum_algorithm=checksum_algorithm,
+            content_disposition=content_disposition,
+            content_encoding=content_encoding,
+            content_language=content_language,
+            content_type=content_type,
+            copy_source_if_match=copy_source_if_match,
+            copy_source_if_modified_since=copy_source_if_modified_since,
+            copy_source_if_none_match=copy_source_if_none_match,
+            copy_source_if_unmodified_since=copy_source_if_unmodified_since,
+            expires=expires,
+            grant_full_control=grant_full_control,
+            grant_read=grant_read,
+            grant_read_acp=grant_read_acp,
+            grant_write_acp=grant_write_acp,
+            if_match=if_match,
+            if_none_match=if_none_match,
+            metadata=metadata,
+            metadata_directive=metadata_directive,
+            tagging_directive=tagging_directive,
+            server_side_encryption=server_side_encryption,
+            storage_class=storage_class,
+            website_redirect_location=website_redirect_location,
+            sse_customer_algorithm=sse_customer_algorithm,
+            sse_customer_key=sse_customer_key,
+            sse_customer_key_md5=sse_customer_key_md5,
+            ssekms_key_id=ssekms_key_id,
+            ssekms_encryption_context=ssekms_encryption_context,
+            bucket_key_enabled=bucket_key_enabled,
+            copy_source_sse_customer_algorithm=copy_source_sse_customer_algorithm,
+            copy_source_sse_customer_key=copy_source_sse_customer_key,
+            copy_source_sse_customer_key_md5=copy_source_sse_customer_key_md5,
+            request_payer=request_payer,
+            tagging=tagging,
+            object_lock_mode=object_lock_mode,
+            object_lock_retain_until_date=object_lock_retain_until_date,
+            object_lock_legal_hold_status=object_lock_legal_hold_status,
+            object_lock_event_hold=object_lock_event_hold,
+            object_lock_event_hold_duration_days=object_lock_event_hold_duration_days,
+            object_lock_event_hold_duration_years=object_lock_event_hold_duration_years,
+            expected_bucket_owner=expected_bucket_owner,
+            expected_source_bucket_owner=expected_source_bucket_owner,
+        ) as copy:
+            async for _ in copy:
+                pass
+        assert copy.output is not None
+        return copy.output
