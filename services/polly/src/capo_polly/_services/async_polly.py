@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
 import jmespath
 from typing_extensions import Self, TypedDict
-from zapros import AsyncBaseHandler, AsyncClient
+from zapros import AsyncBaseHandler, AsyncClient, Request
 
 import capo_polly._auth._signers
 import capo_polly._auth._sigv4
@@ -21,6 +21,12 @@ from capo_polly._auth._providers import (
     IdentityProvider,
     StaticAwsCredentialsProvider,
     default_aws_credentials_chain,
+)
+from capo_polly._auth._signers import SigV4Signer
+from capo_polly._auth._sigv4 import (
+    _EMPTY_PAYLOAD_SHA256,
+    SigV4AuthContext,
+    presign_sigv4,
 )
 from capo_polly._auth._zapros_handler import AuthMiddleware
 from capo_polly._iter import ensure_async_iterator
@@ -1405,6 +1411,84 @@ class AsyncPollyClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def presigned_synthesize_speech(
+        self,
+        output_format: "capo_polly.types.output_format.OutputFormat",
+        text: "capo_polly.types.text.Text",
+        voice_id: "capo_polly.types.voice_id.VoiceId",
+        expire_in: int = 3600,
+        *,
+        config_overrides: Optional[AsyncPollyClientConfig] = None,
+        engine: Optional["capo_polly.types.engine.Engine"] = None,
+        language_code: Optional["capo_polly.types.language_code.LanguageCode"] = None,
+        lexicon_names: Optional[
+            "capo_polly.types.lexicon_name_list.LexiconNameList"
+        ] = None,
+        sample_rate: Optional["capo_polly.types.sample_rate.SampleRate"] = None,
+        speech_mark_types: Optional[
+            "capo_polly.types.speech_mark_type_list.SpeechMarkTypeList"
+        ] = None,
+        text_type: Optional["capo_polly.types.text_type.TextType"] = None,
+    ) -> str:
+        """A URL that returns the speech when fetched with a GET, usable without credentials: in a browser or as the ``src`` of an ``<audio>`` tag. It is signed locally, so nothing is sent to AWS. The text is part of the URL. The other arguments are those of ``synthesize_speech``.
+
+        Args:
+            expire_in: How long the URL stays valid, in seconds.
+            config_overrides: Client settings for this call only, such as another ``region``.
+        """
+        _, options_ = self.operation_options(config_overrides)
+        input_: "capo_polly.types.synthesize_speech_input.SynthesizeSpeechInput" = {
+            "output_format": output_format,
+            "text": text,
+            "voice_id": voice_id,
+        }
+        if engine is not None:
+            input_["engine"] = engine
+        if language_code is not None:
+            input_["language_code"] = language_code
+        if lexicon_names is not None:
+            input_["lexicon_names"] = lexicon_names
+        if sample_rate is not None:
+            input_["sample_rate"] = sample_rate
+        if speech_mark_types is not None:
+            input_["speech_mark_types"] = speech_mark_types
+        if text_type is not None:
+            input_["text_type"] = text_type
+        import capo_polly._operations.parrot_v1.synthesize_speech
+        import capo_polly.types.synthesize_speech_input
+
+        request = capo_polly._operations.parrot_v1.synthesize_speech.build_request(
+            options_, input_
+        )
+        signer = (request.context or {}).get("signer")
+        if not isinstance(signer, SigV4Signer):
+            raise RuntimeError("presign requires SigV4 credentials")
+        creds = await signer.provider.aresolve_identity()
+        url = request.url
+        # The members move from the JSON body to the query string, a list as a repeated parameter
+        for name, value in capo_polly.types.synthesize_speech_input.serialize_json(
+            input_
+        ).items():
+            for item in value if isinstance(value, list) else [value]:
+                url.search_params.append(name, item)
+        ctx: SigV4AuthContext = {
+            "type": "sig_v4",
+            "access_key_id": creds["access_key"],
+            "secret_access_key": creds["secret_key"],
+            "session_token": creds.get("session_token"),
+            "signing_region": signer._auth_scheme["signingRegion"],
+            "signing_name": signer._auth_scheme["signingName"],
+            "disable_double_encoding": False,
+            "disable_normalize_path": False,
+        }
+        presigned = presign_sigv4(
+            Request(url, "GET"),
+            ctx,
+            expires_in=expire_in,
+            payload_hash=_EMPTY_PAYLOAD_SHA256,
+        )
+        return str(presigned.url)
 
     async def __aenter__(self) -> Self:
         return self
