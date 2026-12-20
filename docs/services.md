@@ -248,6 +248,7 @@ description: "Every service is a standalone package with its own documentation s
 | AWS Health | `capo-health` | [capo-sdk.dev/services/health](https://capo-sdk.dev/services/health/) |
 | AWS Healthlake | `capo-healthlake` | [capo-sdk.dev/services/healthlake](https://capo-sdk.dev/services/healthlake/) |
 | AWS IAM | `capo-iam` | [capo-sdk.dev/services/iam](https://capo-sdk.dev/services/iam/) |
+| AWS IAM policy documents | `capo-iam-policy-builder` | [capo-sdk.dev/services/iam-policy-builder](https://capo-sdk.dev/services/iam-policy-builder/) |
 | AWS IAM Toolbox | `capo-iam-toolbox` | [capo-sdk.dev/services/iam-toolbox](https://capo-sdk.dev/services/iam-toolbox/) |
 | AWS Identitystore | `capo-identitystore` | [capo-sdk.dev/services/identitystore](https://capo-sdk.dev/services/identitystore/) |
 | AWS Imagebuilder | `capo-imagebuilder` | [capo-sdk.dev/services/imagebuilder](https://capo-sdk.dev/services/imagebuilder/) |
