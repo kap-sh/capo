@@ -6640,6 +6640,75 @@ class S3Client:
         response.response.close()
         return response.output
 
+    def presigned_list_object_versions(
+        self,
+        bucket: "capo_s3.types.bucket_name.BucketName",
+        expire_in: int = 3600,
+        *,
+        config_overrides: Optional[S3ClientConfig] = None,
+        delimiter: Optional["capo_s3.types.delimiter.Delimiter"] = None,
+        encoding_type: Optional["capo_s3.types.encoding_type.EncodingType"] = None,
+        key_marker: Optional["capo_s3.types.key_marker.KeyMarker"] = None,
+        max_keys: Optional["capo_s3.types.max_keys.MaxKeys"] = None,
+        prefix: Optional["capo_s3.types.prefix.Prefix"] = None,
+        version_id_marker: Optional[
+            "capo_s3.types.version_id_marker.VersionIdMarker"
+        ] = None,
+        expected_bucket_owner: Optional["capo_s3.types.account_id.AccountId"] = None,
+        request_payer: Optional["capo_s3.types.request_payer.RequestPayer"] = None,
+        optional_object_attributes: Optional[
+            "capo_s3.types.optional_object_attributes_list.OptionalObjectAttributesList"
+        ] = None,
+    ) -> str:
+        _, options_ = self.operation_options(config_overrides)
+        input_: "capo_s3.types.list_object_versions_request.ListObjectVersionsRequest" = {
+            "bucket": bucket
+        }
+        if delimiter is not None:
+            input_["delimiter"] = delimiter
+        if encoding_type is not None:
+            input_["encoding_type"] = encoding_type
+        if key_marker is not None:
+            input_["key_marker"] = key_marker
+        if max_keys is not None:
+            input_["max_keys"] = max_keys
+        if prefix is not None:
+            input_["prefix"] = prefix
+        if version_id_marker is not None:
+            input_["version_id_marker"] = version_id_marker
+        if expected_bucket_owner is not None:
+            input_["expected_bucket_owner"] = expected_bucket_owner
+        if request_payer is not None:
+            input_["request_payer"] = request_payer
+        if optional_object_attributes is not None:
+            input_["optional_object_attributes"] = optional_object_attributes
+
+        import capo_s3._operations.amazon_s3.list_object_versions
+
+        request = capo_s3._operations.amazon_s3.list_object_versions.build_request(
+            options_, input_
+        )
+        request = strip_checksum_headers(request)
+        signer = (request.context or {}).get("signer")
+        if not isinstance(signer, SigV4Signer):
+            raise RuntimeError("presign requires SigV4 credentials")
+        creds = signer.provider.resolve_identity()
+        ctx: capo_s3._auth._sigv4.SigV4AuthContext = {
+            "type": "sig_v4",
+            "access_key_id": creds["access_key"],
+            "secret_access_key": creds["secret_key"],
+            "session_token": creds.get("session_token"),
+            "signing_region": signer._auth_scheme["signingRegion"],
+            "signing_name": signer._auth_scheme["signingName"],
+            "disable_double_encoding": signer._auth_scheme.get(
+                "disableDoubleEncoding", False
+            ),
+            "disable_normalize_path": signer._auth_scheme.get(
+                "disableNormalizePath", False
+            ),
+        }
+        return str(presign_sigv4(request, ctx, expires_in=expire_in).url)
+
     def list_parts(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
