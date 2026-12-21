@@ -94,6 +94,8 @@ from ._transfer import AsyncUpload as AsyncUpload
 from ._transfer import Copy as Copy
 from ._transfer import CopyRequest as CopyRequest
 from ._transfer import Download as Download
+from ._transfer import DownloadCheckpoint as DownloadCheckpoint
+from ._transfer import DownloadCheckpointRequest as DownloadCheckpointRequest
 from ._transfer import Downloaded as Downloaded
 from ._transfer import DownloadRequest as DownloadRequest
 from ._transfer import FileDownloadFailed as FileDownloadFailed
@@ -103,6 +105,8 @@ from ._transfer import TransferConfig as TransferConfig
 from ._transfer import TransferManager as TransferManager
 from ._transfer import Transferred as Transferred
 from ._transfer import Upload as Upload
+from ._transfer import UploadCheckpoint as UploadCheckpoint
+from ._transfer import UploadCheckpointRequest as UploadCheckpointRequest
 from ._transfer import UploadRequest as UploadRequest
 from .types._unknown import (
     UnknownEvent as UnknownEvent,

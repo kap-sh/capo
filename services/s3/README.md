@@ -215,6 +215,52 @@ async def main():
 ```
 
 ```python
+from capo_s3 import AsyncS3Client, AsyncTransferManager, DownloadCheckpoint, UploadCheckpoint
+import json
+
+
+async def main():
+    async with AsyncS3Client() as s3:
+        manager = AsyncTransferManager(
+            s3,
+            target_part_size_bytes=8 * 1024 * 1024,
+            multipart_upload_threshold_bytes=16 * 1024 * 1024,
+            multipart_download_type="part",
+        )
+
+        # A checkpoint records an upload's arguments and the parts that made it. With
+        # one, an upload that fails or is left early keeps its multipart upload open
+        checkpoint: UploadCheckpoint = {}
+        try:
+            await manager.upload(
+                "video.mp4",
+                "my-bucket",
+                "video.mp4",
+                content_type="video/mp4",
+                checkpoint=checkpoint,
+            )
+        except Exception:
+            # It holds plain values, so it can wait in a file for another process
+            saved = json.dumps(checkpoint)
+
+        # Later, maybe in another process: the checkpoint is all it takes, and only the
+        # missing parts go up. Pass sse_customer_key again if you used one: it is not saved
+        checkpoint = json.loads(saved)
+        await manager.resume_upload(checkpoint)
+
+        # Or give up: abort_upload stops S3 keeping, and billing for, the parts
+        await manager.abort_upload(checkpoint)
+
+        # A download picks up the same way, writing the missing parts into the file
+        # the first attempt left
+        download_checkpoint: DownloadCheckpoint = {}
+        try:
+            await manager.download("my-bucket", "video.mp4", "copy.mp4", checkpoint=download_checkpoint)
+        except Exception:
+            await manager.resume_download(download_checkpoint)
+```
+
+```python
 from capo_s3 import AsyncS3Client, AsyncTransferManager
 
 

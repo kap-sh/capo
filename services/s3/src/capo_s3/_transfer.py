@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime
 import os
 from collections.abc import AsyncIterator, Callable, Iterator
 from dataclasses import dataclass
@@ -99,6 +100,145 @@ class TransferConfig(TypedDict, total=False, closed=True):
     target_part_size_bytes: int
     multipart_upload_threshold_bytes: int
     multipart_download_type: Literal["part", "range"]
+
+
+class UploadCheckpointRequest(TypedDict, total=False, closed=True):
+    """The arguments an upload was started with, as its checkpoint keeps them."""
+
+    source: Required[str]
+    bucket: Required[capo_s3.types.bucket_name.BucketName]
+    key: Required[capo_s3.types.object_key.ObjectKey]
+    acl: Optional[capo_s3.types.object_canned_acl.ObjectCannedACL]
+    cache_control: Optional[capo_s3.types.cache_control.CacheControl]
+    content_disposition: Optional[capo_s3.types.content_disposition.ContentDisposition]
+    content_encoding: Optional[capo_s3.types.content_encoding.ContentEncoding]
+    content_language: Optional[capo_s3.types.content_language.ContentLanguage]
+    content_type: Optional[capo_s3.types.content_type.ContentType]
+    checksum_algorithm: Optional[capo_s3.types.checksum_algorithm.ChecksumAlgorithm]
+    expires: Optional[capo_s3.types.expires.Expires]
+    if_match: Optional[capo_s3.types.if_match.IfMatch]
+    if_none_match: Optional[capo_s3.types.if_none_match.IfNoneMatch]
+    grant_full_control: Optional[capo_s3.types.grant_full_control.GrantFullControl]
+    grant_read: Optional[capo_s3.types.grant_read.GrantRead]
+    grant_read_acp: Optional[capo_s3.types.grant_read_acp.GrantReadACP]
+    grant_write_acp: Optional[capo_s3.types.grant_write_acp.GrantWriteACP]
+    metadata: Optional[capo_s3.types.metadata.Metadata]
+    server_side_encryption: Optional[
+        capo_s3.types.server_side_encryption.ServerSideEncryption
+    ]
+    storage_class: Optional[capo_s3.types.storage_class.StorageClass]
+    website_redirect_location: Optional[
+        capo_s3.types.website_redirect_location.WebsiteRedirectLocation
+    ]
+    sse_customer_algorithm: Optional[
+        capo_s3.types.sse_customer_algorithm.SSECustomerAlgorithm
+    ]
+    sse_customer_key_md5: Optional[capo_s3.types.sse_customer_key_md5.SSECustomerKeyMD5]
+    ssekms_key_id: Optional[capo_s3.types.ssekms_key_id.SSEKMSKeyId]
+    ssekms_encryption_context: Optional[
+        capo_s3.types.ssekms_encryption_context.SSEKMSEncryptionContext
+    ]
+    bucket_key_enabled: Optional[capo_s3.types.bucket_key_enabled.BucketKeyEnabled]
+    request_payer: Optional[capo_s3.types.request_payer.RequestPayer]
+    tagging: Optional[capo_s3.types.tagging_header.TaggingHeader]
+    object_lock_mode: Optional[capo_s3.types.object_lock_mode.ObjectLockMode]
+    object_lock_retain_until_date: Optional[str]  # ISO 8601
+    object_lock_legal_hold_status: Optional[
+        capo_s3.types.object_lock_legal_hold_status.ObjectLockLegalHoldStatus
+    ]
+    object_lock_event_hold: Optional[
+        capo_s3.types.object_lock_event_hold.ObjectLockEventHold
+    ]
+    object_lock_event_hold_duration_days: Optional[
+        capo_s3.types.object_lock_event_hold_duration_days.ObjectLockEventHoldDurationDays
+    ]
+    object_lock_event_hold_duration_years: Optional[
+        capo_s3.types.object_lock_event_hold_duration_years.ObjectLockEventHoldDurationYears
+    ]
+    expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId]
+
+
+class DownloadCheckpointRequest(TypedDict, total=False, closed=True):
+    """The arguments a download was started with, as its checkpoint keeps them."""
+
+    bucket: Required[capo_s3.types.bucket_name.BucketName]
+    key: Required[capo_s3.types.object_key.ObjectKey]
+    if_match: Optional[capo_s3.types.if_match.IfMatch]
+    if_modified_since: Optional[str]  # ISO 8601
+    if_none_match: Optional[capo_s3.types.if_none_match.IfNoneMatch]
+    if_unmodified_since: Optional[str]  # ISO 8601
+    response_cache_control: Optional[
+        capo_s3.types.response_cache_control.ResponseCacheControl
+    ]
+    response_content_disposition: Optional[
+        capo_s3.types.response_content_disposition.ResponseContentDisposition
+    ]
+    response_content_encoding: Optional[
+        capo_s3.types.response_content_encoding.ResponseContentEncoding
+    ]
+    response_content_language: Optional[
+        capo_s3.types.response_content_language.ResponseContentLanguage
+    ]
+    response_content_type: Optional[
+        capo_s3.types.response_content_type.ResponseContentType
+    ]
+    response_expires: Optional[str]  # ISO 8601
+    version_id: Optional[capo_s3.types.object_version_id.ObjectVersionId]
+    sse_customer_algorithm: Optional[
+        capo_s3.types.sse_customer_algorithm.SSECustomerAlgorithm
+    ]
+    sse_customer_key_md5: Optional[capo_s3.types.sse_customer_key_md5.SSECustomerKeyMD5]
+    request_payer: Optional[capo_s3.types.request_payer.RequestPayer]
+    expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId]
+    checksum_mode: Optional[capo_s3.types.checksum_mode.ChecksumMode]
+
+
+class UploadCheckpoint(TypedDict, total=False, closed=True):
+    """Where an upload stands, for ``resume_upload`` to pick it up.
+
+    Pass an empty one to ``upload``: it records the upload's arguments, then
+    its parts as they reach S3. A checkpoint means you will resume, so an upload
+    that fails or is left early keeps its multipart upload open: S3 keeps, and
+    bills for, the parts until ``resume_upload`` completes it or ``abort_upload``
+    gives it up. A bucket lifecycle rule that aborts incomplete multipart uploads
+    catches the ones a crash leaves behind. The SSE-C key is not kept, so pass it
+    to the resume again. It holds plain values, so it can be saved as JSON.
+    Completing the upload empties it.
+    """
+
+    request: UploadCheckpointRequest
+    multipart_threshold: int
+    upload_id: str
+    part_size: int
+    # the source as its parts were read; a change starts the upload over
+    source_size: int
+    source_modified_ns: int
+    # the parts S3 has, in no particular order
+    parts: list[capo_s3.types.completed_part.CompletedPart]
+
+
+class DownloadCheckpoint(TypedDict, total=False, closed=True):
+    """Where a download stands, for ``resume_download`` to pick it up.
+
+    Pass an empty one to ``download``: it records the download's arguments and
+    file, then its parts as they arrive, and a resume fetches only the missing
+    ones into the file the first attempt left. One from ``download_iter`` has no
+    file and resumes with ``resume_download_iter``. Its requests are pinned to
+    the object's ETag, so if the object changed in between S3 refuses them;
+    start over with an empty checkpoint then. The SSE-C key is not kept, so pass
+    it to the resume again. It holds plain values, so it can be saved as JSON.
+    Completing the download empties it.
+    """
+
+    request: DownloadCheckpointRequest
+    destination: str  # set by download, not by download_iter
+    e_tag: str
+    total_bytes: int
+    download_type: Literal["part", "range"]
+    part_size: int
+    # part numbers, or in range mode the byte ranges of part_size, counted from 1
+    completed_parts: list[int]
+    transferred_bytes: int  # the bytes of completed_parts
 
 
 class UploadRequest(TypedDict, total=False, closed=True):
@@ -315,6 +455,15 @@ def _copy_source(bucket: str, key: str, version_id: str | None) -> str:
     return source if version_id is None else f"{source}?versionId={quote(version_id)}"
 
 
+def _saved_time(value: datetime.datetime | None) -> str | None:
+    """A timestamp as a checkpoint keeps it: ISO 8601, which JSON holds."""
+    return None if value is None else value.isoformat()
+
+
+def _restored_time(value: str | None) -> datetime.datetime | None:
+    return None if value is None else datetime.datetime.fromisoformat(value)
+
+
 def _files(
     directory: Path, follow_symbolic_links: bool, max_depth: int | None
 ) -> Iterator[Path]:
@@ -434,6 +583,7 @@ class Upload:
             capo_s3.types.object_lock_event_hold_duration_years.ObjectLockEventHoldDurationYears
         ] = None,
         expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
+        checkpoint: Optional[UploadCheckpoint] = None,
     ):
         self._client = client
         self._path = path
@@ -519,6 +669,48 @@ class Upload:
             "expected_bucket_owner": expected_bucket_owner,
         }
         self.total_bytes: int  # set on enter
+        self._checkpoint: UploadCheckpoint = {} if checkpoint is None else checkpoint
+        # a caller with a checkpoint means to resume, so a failure keeps the upload open
+        self._resumable = checkpoint is not None
+        # recorded before any request, so even an upload that fails at once can be resumed
+        self._checkpoint["request"] = {
+            "source": os.path.abspath(path),
+            "bucket": bucket,
+            "key": key,
+            "acl": acl,
+            "cache_control": cache_control,
+            "content_disposition": content_disposition,
+            "content_encoding": content_encoding,
+            "content_language": content_language,
+            "content_type": content_type,
+            "checksum_algorithm": checksum_algorithm,
+            "expires": expires,
+            "if_match": if_match,
+            "if_none_match": if_none_match,
+            "grant_full_control": grant_full_control,
+            "grant_read": grant_read,
+            "grant_read_acp": grant_read_acp,
+            "grant_write_acp": grant_write_acp,
+            "metadata": metadata,
+            "server_side_encryption": server_side_encryption,
+            "storage_class": storage_class,
+            "website_redirect_location": website_redirect_location,
+            "sse_customer_algorithm": sse_customer_algorithm,
+            "sse_customer_key_md5": sse_customer_key_md5,
+            "ssekms_key_id": ssekms_key_id,
+            "ssekms_encryption_context": ssekms_encryption_context,
+            "bucket_key_enabled": bucket_key_enabled,
+            "request_payer": request_payer,
+            "tagging": tagging,
+            "object_lock_mode": object_lock_mode,
+            "object_lock_retain_until_date": _saved_time(object_lock_retain_until_date),
+            "object_lock_legal_hold_status": object_lock_legal_hold_status,
+            "object_lock_event_hold": object_lock_event_hold,
+            "object_lock_event_hold_duration_days": object_lock_event_hold_duration_days,
+            "object_lock_event_hold_duration_years": object_lock_event_hold_duration_years,
+            "expected_bucket_owner": expected_bucket_owner,
+        }
+        self._checkpoint["multipart_threshold"] = multipart_threshold
         self._parts: list[capo_s3.types.completed_part.CompletedPart] = []
         self._all_parts_sent = False
         self.upload_id: str | None = None  # stays None for a single put_object
@@ -530,8 +722,36 @@ class Upload:
         ) = None
 
     def __enter__(self) -> Upload:
-        self.total_bytes = self._path.stat().st_size
-        if self.total_bytes >= self._multipart_threshold:
+        stat = self._path.stat()
+        self.total_bytes = stat.st_size
+        checkpoint = self._checkpoint
+        if "upload_id" in checkpoint:
+            self.upload_id = checkpoint["upload_id"]
+            if (
+                checkpoint.get("source_size"),
+                checkpoint.get("source_modified_ns"),
+            ) != (stat.st_size, stat.st_mtime_ns):
+                # the file changed since its parts were sent, so they are of no use;
+                # the saved request stays, for the restart to be resumed or aborted
+                self._client.abort_multipart_upload(
+                    bucket=self._bucket,
+                    key=self._key,
+                    upload_id=self.upload_id,
+                    config_overrides=self._config_overrides,
+                    request_payer=self._request_payer,
+                    expected_bucket_owner=self._expected_bucket_owner,
+                )
+                self.upload_id = None
+                checkpoint.pop("upload_id", None)
+                checkpoint.pop("part_size", None)
+                checkpoint.pop("source_size", None)
+                checkpoint.pop("source_modified_ns", None)
+                checkpoint.pop("parts", None)
+            else:
+                # the parts already sent fix the part size
+                self._part_size = checkpoint.get("part_size", self._part_size)
+                self._parts = checkpoint.get("parts", [])
+        if self.upload_id is None and self.total_bytes >= self._multipart_threshold:
             created = self._client.create_multipart_upload(
                 bucket=self._bucket,
                 key=self._key,
@@ -570,6 +790,15 @@ class Upload:
             )
             assert "upload_id" in created
             self.upload_id = created["upload_id"]
+            checkpoint.update(
+                {
+                    "upload_id": self.upload_id,
+                    "part_size": self._part_size,
+                    "source_size": stat.st_size,
+                    "source_modified_ns": stat.st_mtime_ns,
+                    "parts": self._parts,
+                }
+            )
         return self
 
     def __iter__(self) -> Iterator[Transferred]:
@@ -614,14 +843,24 @@ class Upload:
                 object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
                 expected_bucket_owner=self._expected_bucket_owner,
             )
+            self._checkpoint.clear()
             yield Transferred(self.total_bytes, self.total_bytes, self.total_bytes)
             return
 
-        number = 0
-        transferred = 0
+        numbers = range(1, -(-self.total_bytes // self._part_size) + 1)
+        # a resumed upload skips the parts S3 already has, and counts them as sent
+        sent = {part.get("part_number") for part in self._parts}
+        transferred = sum(
+            min(self._part_size, self.total_bytes - (n - 1) * self._part_size)
+            for n in numbers
+            if n in sent
+        )
         with self._path.open("rb") as f:
-            while chunk := f.read(self._part_size):
-                number += 1
+            for number in numbers:
+                if number in sent:
+                    continue
+                f.seek((number - 1) * self._part_size)
+                chunk = f.read(self._part_size)
                 out = self._client.upload_part(
                     bucket=self._bucket,
                     key=self._key,
@@ -679,7 +918,11 @@ class Upload:
                     bucket=self._bucket,
                     key=self._key,
                     upload_id=self.upload_id,
-                    multipart_upload={"parts": self._parts},
+                    multipart_upload={
+                        "parts": sorted(
+                            self._parts, key=lambda part: part.get("part_number", 0)
+                        )
+                    },
                     config_overrides=self._config_overrides,
                     if_match=self._if_match,
                     if_none_match=self._if_none_match,
@@ -689,9 +932,10 @@ class Upload:
                     request_payer=self._request_payer,
                     expected_bucket_owner=self._expected_bucket_owner,
                 )
+                self._checkpoint.clear()
                 completed = True
         finally:
-            if not completed:
+            if not completed and not self._resumable:
                 self._client.abort_multipart_upload(
                     bucket=self._bucket,
                     key=self._key,
@@ -1308,6 +1552,7 @@ class TransferManager:
             capo_s3.types.object_lock_event_hold_duration_years.ObjectLockEventHoldDurationYears
         ] = None,
         expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
+        checkpoint: Optional[UploadCheckpoint] = None,
     ) -> Upload:
         overrides: TransferConfig = transfer_config_overrides or {}
         return Upload(
@@ -1356,6 +1601,7 @@ class TransferManager:
             object_lock_event_hold_duration_days=object_lock_event_hold_duration_days,
             object_lock_event_hold_duration_years=object_lock_event_hold_duration_years,
             expected_bucket_owner=expected_bucket_owner,
+            checkpoint=checkpoint,
         )
 
     def upload(
@@ -1435,6 +1681,7 @@ class TransferManager:
             capo_s3.types.object_lock_event_hold_duration_years.ObjectLockEventHoldDurationYears
         ] = None,
         expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
+        checkpoint: Optional[UploadCheckpoint] = None,
     ) -> (
         capo_s3.types.put_object_output.PutObjectOutput
         | capo_s3.types.complete_multipart_upload_output.CompleteMultipartUploadOutput
@@ -1478,11 +1725,125 @@ class TransferManager:
             object_lock_event_hold_duration_days=object_lock_event_hold_duration_days,
             object_lock_event_hold_duration_years=object_lock_event_hold_duration_years,
             expected_bucket_owner=expected_bucket_owner,
+            checkpoint=checkpoint,
         ) as upload:
             for _ in upload:
                 pass
         assert upload.output is not None
         return upload.output
+
+    def resume_upload_iter(
+        self,
+        checkpoint: UploadCheckpoint,
+        *,
+        config_overrides: Optional[S3ClientConfig] = None,
+        sse_customer_key: Optional[
+            capo_s3.types.sse_customer_key.SSECustomerKey
+        ] = None,
+    ) -> Upload:
+        """The upload ``checkpoint`` records, with the arguments it was started with, to run
+        as one from ``upload_iter``. It sends only the parts S3 does not have yet; a source
+        that changed since starts over, after aborting the old multipart upload.
+        """
+        request = checkpoint["request"]
+        return self.upload_iter(
+            request["source"],
+            request["bucket"],
+            request["key"],
+            config_overrides=config_overrides,
+            acl=request.get("acl"),
+            cache_control=request.get("cache_control"),
+            content_disposition=request.get("content_disposition"),
+            content_encoding=request.get("content_encoding"),
+            content_language=request.get("content_language"),
+            content_type=request.get("content_type"),
+            checksum_algorithm=request.get("checksum_algorithm"),
+            expires=request.get("expires"),
+            if_match=request.get("if_match"),
+            if_none_match=request.get("if_none_match"),
+            grant_full_control=request.get("grant_full_control"),
+            grant_read=request.get("grant_read"),
+            grant_read_acp=request.get("grant_read_acp"),
+            grant_write_acp=request.get("grant_write_acp"),
+            metadata=request.get("metadata"),
+            server_side_encryption=request.get("server_side_encryption"),
+            storage_class=request.get("storage_class"),
+            website_redirect_location=request.get("website_redirect_location"),
+            sse_customer_algorithm=request.get("sse_customer_algorithm"),
+            sse_customer_key_md5=request.get("sse_customer_key_md5"),
+            ssekms_key_id=request.get("ssekms_key_id"),
+            ssekms_encryption_context=request.get("ssekms_encryption_context"),
+            bucket_key_enabled=request.get("bucket_key_enabled"),
+            request_payer=request.get("request_payer"),
+            tagging=request.get("tagging"),
+            object_lock_mode=request.get("object_lock_mode"),
+            object_lock_retain_until_date=_restored_time(
+                request.get("object_lock_retain_until_date")
+            ),
+            object_lock_legal_hold_status=request.get("object_lock_legal_hold_status"),
+            object_lock_event_hold=request.get("object_lock_event_hold"),
+            object_lock_event_hold_duration_days=request.get(
+                "object_lock_event_hold_duration_days"
+            ),
+            object_lock_event_hold_duration_years=request.get(
+                "object_lock_event_hold_duration_years"
+            ),
+            expected_bucket_owner=request.get("expected_bucket_owner"),
+            sse_customer_key=sse_customer_key,
+            transfer_config_overrides={
+                "target_part_size_bytes": checkpoint.get(
+                    "part_size", self.target_part_size_bytes
+                ),
+                "multipart_upload_threshold_bytes": checkpoint.get(
+                    "multipart_threshold", self.multipart_upload_threshold_bytes
+                ),
+            },
+            checkpoint=checkpoint,
+        )
+
+    def resume_upload(
+        self,
+        checkpoint: UploadCheckpoint,
+        *,
+        config_overrides: Optional[S3ClientConfig] = None,
+        sse_customer_key: Optional[
+            capo_s3.types.sse_customer_key.SSECustomerKey
+        ] = None,
+    ) -> (
+        capo_s3.types.put_object_output.PutObjectOutput
+        | capo_s3.types.complete_multipart_upload_output.CompleteMultipartUploadOutput
+    ):
+        """Finish the upload ``checkpoint`` records, as ``resume_upload_iter`` does."""
+        with self.resume_upload_iter(
+            checkpoint,
+            config_overrides=config_overrides,
+            sse_customer_key=sse_customer_key,
+        ) as upload:
+            for _ in upload:
+                pass
+        assert upload.output is not None
+        return upload.output
+
+    def abort_upload(
+        self,
+        checkpoint: UploadCheckpoint,
+        *,
+        config_overrides: Optional[S3ClientConfig] = None,
+    ) -> None:
+        """Give up on the upload ``checkpoint`` records: abort its multipart upload, so S3
+        stops keeping, and billing for, its parts, and empty the checkpoint.
+        """
+        if "upload_id" in checkpoint:
+            request = checkpoint["request"]
+            self.client.abort_multipart_upload(
+                bucket=request["bucket"],
+                key=request["key"],
+                upload_id=checkpoint["upload_id"],
+                config_overrides=config_overrides,
+                request_payer=request.get("request_payer"),
+                expected_bucket_owner=request.get("expected_bucket_owner"),
+            )
+        checkpoint.clear()
 
     def download_iter(
         self,
@@ -1530,18 +1891,56 @@ class TransferManager:
         request_payer: Optional[capo_s3.types.request_payer.RequestPayer] = None,
         expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
         checksum_mode: Optional[capo_s3.types.checksum_mode.ChecksumMode] = None,
+        checkpoint: Optional[DownloadCheckpoint] = None,
     ) -> Iterator[Downloaded]:
         overrides: TransferConfig = transfer_config_overrides or {}
-        part_size = overrides.get("target_part_size_bytes", self.target_part_size_bytes)
-        download_type = overrides.get(
-            "multipart_download_type", self.multipart_download_type
+        state: DownloadCheckpoint = {} if checkpoint is None else checkpoint
+        # a resumed download keeps the settings its parts were counted in
+        part_size = state.get(
+            "part_size",
+            overrides.get("target_part_size_bytes", self.target_part_size_bytes),
         )
-        total: int | None = None
-        e_tag = if_match
-        transferred = 0
+        download_type = state.get(
+            "download_type",
+            overrides.get("multipart_download_type", self.multipart_download_type),
+        )
+        completed = state.get("completed_parts", [])
+        state.update(
+            {
+                "request": {
+                    "bucket": bucket,
+                    "key": key,
+                    "if_match": if_match,
+                    "if_modified_since": _saved_time(if_modified_since),
+                    "if_none_match": if_none_match,
+                    "if_unmodified_since": _saved_time(if_unmodified_since),
+                    "response_cache_control": response_cache_control,
+                    "response_content_disposition": response_content_disposition,
+                    "response_content_encoding": response_content_encoding,
+                    "response_content_language": response_content_language,
+                    "response_content_type": response_content_type,
+                    "response_expires": _saved_time(response_expires),
+                    "version_id": version_id,
+                    "sse_customer_algorithm": sse_customer_algorithm,
+                    "sse_customer_key_md5": sse_customer_key_md5,
+                    "request_payer": request_payer,
+                    "expected_bucket_owner": expected_bucket_owner,
+                    "checksum_mode": checksum_mode,
+                },
+                "download_type": download_type,
+                "part_size": part_size,
+                "completed_parts": completed,
+            }
+        )
+        skipped = set(completed)
+        total = state.get("total_bytes")
+        e_tag = state.get("e_tag", if_match)
+        transferred = state.get("transferred_bytes", 0)
         number = 0
         while total is None or transferred < total:
             number += 1
+            if number in skipped:
+                continue
             if download_type == "part":
                 response = self.client.get_object(
                     bucket=bucket,
@@ -1567,11 +1966,11 @@ class TransferManager:
                     checksum_mode=checksum_mode,
                 )
             else:
-                end = transferred + part_size - 1
+                start = (number - 1) * part_size
                 response = self.client.get_object(
                     bucket=bucket,
                     key=key,
-                    range=f"bytes={transferred}-{end}",
+                    range=f"bytes={start}-{start + part_size - 1}",
                     if_match=e_tag,
                     config_overrides=config_overrides,
                     if_modified_since=if_modified_since,
@@ -1600,10 +1999,23 @@ class TransferManager:
                     else:
                         assert "content_range" in out
                         total = int(out["content_range"].rsplit("/", 1)[1])
+                    state["total_bytes"] = total
+                    if e_tag is not None:
+                        state["e_tag"] = e_tag
+                # where this part starts, as S3 says: bytes START-END/TOTAL
+                offset = (
+                    int(out["content_range"].removeprefix("bytes ").split("-", 1)[0])
+                    if "content_range" in out
+                    else 0
+                )
                 for chunk in out["body"]:
-                    offset = transferred
                     transferred += len(chunk)
                     yield Downloaded(chunk, offset, transferred, total)
+                    offset += len(chunk)
+            # the caller has taken every byte of the part by now
+            completed.append(number)
+            state["transferred_bytes"] = transferred
+        state.clear()
 
     def download(
         self,
@@ -1652,8 +2064,13 @@ class TransferManager:
         request_payer: Optional[capo_s3.types.request_payer.RequestPayer] = None,
         expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
         checksum_mode: Optional[capo_s3.types.checksum_mode.ChecksumMode] = None,
+        checkpoint: Optional[DownloadCheckpoint] = None,
     ) -> None:
-        with open(destination, "wb") as f:
+        if checkpoint is not None:
+            checkpoint["destination"] = os.path.abspath(destination)
+        # a resumed download writes its missing parts into the file the earlier one left
+        mode = "r+b" if checkpoint and checkpoint.get("completed_parts") else "wb"
+        with open(destination, mode) as f:
             for event in self.download_iter(
                 bucket,
                 key,
@@ -1676,9 +2093,85 @@ class TransferManager:
                 request_payer=request_payer,
                 expected_bucket_owner=expected_bucket_owner,
                 checksum_mode=checksum_mode,
+                checkpoint=checkpoint,
             ):
                 f.seek(event.offset)
                 f.write(event.data)
+
+    def resume_download_iter(
+        self,
+        checkpoint: DownloadCheckpoint,
+        *,
+        config_overrides: Optional[S3ClientConfig] = None,
+        sse_customer_key: Optional[
+            capo_s3.types.sse_customer_key.SSECustomerKey
+        ] = None,
+    ) -> Iterator[Downloaded]:
+        """The download ``checkpoint`` records, with the arguments it was started with, as
+        ``download_iter`` yields it: only the parts that had not arrived.
+        """
+        request = checkpoint["request"]
+        return self.download_iter(
+            request["bucket"],
+            request["key"],
+            config_overrides=config_overrides,
+            if_match=request.get("if_match"),
+            if_modified_since=_restored_time(request.get("if_modified_since")),
+            if_none_match=request.get("if_none_match"),
+            if_unmodified_since=_restored_time(request.get("if_unmodified_since")),
+            response_cache_control=request.get("response_cache_control"),
+            response_content_disposition=request.get("response_content_disposition"),
+            response_content_encoding=request.get("response_content_encoding"),
+            response_content_language=request.get("response_content_language"),
+            response_content_type=request.get("response_content_type"),
+            response_expires=_restored_time(request.get("response_expires")),
+            version_id=request.get("version_id"),
+            sse_customer_algorithm=request.get("sse_customer_algorithm"),
+            sse_customer_key_md5=request.get("sse_customer_key_md5"),
+            request_payer=request.get("request_payer"),
+            expected_bucket_owner=request.get("expected_bucket_owner"),
+            checksum_mode=request.get("checksum_mode"),
+            sse_customer_key=sse_customer_key,
+            checkpoint=checkpoint,
+        )
+
+    def resume_download(
+        self,
+        checkpoint: DownloadCheckpoint,
+        *,
+        config_overrides: Optional[S3ClientConfig] = None,
+        sse_customer_key: Optional[
+            capo_s3.types.sse_customer_key.SSECustomerKey
+        ] = None,
+    ) -> None:
+        """Finish the download ``checkpoint`` records, into the file it was started with:
+        only the parts that had not arrived are fetched.
+        """
+        request = checkpoint["request"]
+        self.download(
+            request["bucket"],
+            request["key"],
+            checkpoint["destination"],
+            config_overrides=config_overrides,
+            if_match=request.get("if_match"),
+            if_modified_since=_restored_time(request.get("if_modified_since")),
+            if_none_match=request.get("if_none_match"),
+            if_unmodified_since=_restored_time(request.get("if_unmodified_since")),
+            response_cache_control=request.get("response_cache_control"),
+            response_content_disposition=request.get("response_content_disposition"),
+            response_content_encoding=request.get("response_content_encoding"),
+            response_content_language=request.get("response_content_language"),
+            response_content_type=request.get("response_content_type"),
+            response_expires=_restored_time(request.get("response_expires")),
+            version_id=request.get("version_id"),
+            sse_customer_algorithm=request.get("sse_customer_algorithm"),
+            sse_customer_key_md5=request.get("sse_customer_key_md5"),
+            request_payer=request.get("request_payer"),
+            expected_bucket_owner=request.get("expected_bucket_owner"),
+            checksum_mode=request.get("checksum_mode"),
+            sse_customer_key=sse_customer_key,
+            checkpoint=checkpoint,
+        )
 
     def copy_iter(
         self,
@@ -2392,6 +2885,7 @@ class AsyncUpload:
             capo_s3.types.object_lock_event_hold_duration_years.ObjectLockEventHoldDurationYears
         ] = None,
         expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
+        checkpoint: Optional[UploadCheckpoint] = None,
     ):
         self._client = client
         self._path = path
@@ -2477,6 +2971,48 @@ class AsyncUpload:
             "expected_bucket_owner": expected_bucket_owner,
         }
         self.total_bytes: int  # set on enter
+        self._checkpoint: UploadCheckpoint = {} if checkpoint is None else checkpoint
+        # a caller with a checkpoint means to resume, so a failure keeps the upload open
+        self._resumable = checkpoint is not None
+        # recorded before any request, so even an upload that fails at once can be resumed
+        self._checkpoint["request"] = {
+            "source": os.path.abspath(path),
+            "bucket": bucket,
+            "key": key,
+            "acl": acl,
+            "cache_control": cache_control,
+            "content_disposition": content_disposition,
+            "content_encoding": content_encoding,
+            "content_language": content_language,
+            "content_type": content_type,
+            "checksum_algorithm": checksum_algorithm,
+            "expires": expires,
+            "if_match": if_match,
+            "if_none_match": if_none_match,
+            "grant_full_control": grant_full_control,
+            "grant_read": grant_read,
+            "grant_read_acp": grant_read_acp,
+            "grant_write_acp": grant_write_acp,
+            "metadata": metadata,
+            "server_side_encryption": server_side_encryption,
+            "storage_class": storage_class,
+            "website_redirect_location": website_redirect_location,
+            "sse_customer_algorithm": sse_customer_algorithm,
+            "sse_customer_key_md5": sse_customer_key_md5,
+            "ssekms_key_id": ssekms_key_id,
+            "ssekms_encryption_context": ssekms_encryption_context,
+            "bucket_key_enabled": bucket_key_enabled,
+            "request_payer": request_payer,
+            "tagging": tagging,
+            "object_lock_mode": object_lock_mode,
+            "object_lock_retain_until_date": _saved_time(object_lock_retain_until_date),
+            "object_lock_legal_hold_status": object_lock_legal_hold_status,
+            "object_lock_event_hold": object_lock_event_hold,
+            "object_lock_event_hold_duration_days": object_lock_event_hold_duration_days,
+            "object_lock_event_hold_duration_years": object_lock_event_hold_duration_years,
+            "expected_bucket_owner": expected_bucket_owner,
+        }
+        self._checkpoint["multipart_threshold"] = multipart_threshold
         self._parts: list[capo_s3.types.completed_part.CompletedPart] = []
         self._all_parts_sent = False
         self.upload_id: str | None = None  # stays None for a single put_object
@@ -2488,8 +3024,36 @@ class AsyncUpload:
         ) = None
 
     async def __aenter__(self) -> AsyncUpload:
-        self.total_bytes = (await self._path.stat()).st_size
-        if self.total_bytes >= self._multipart_threshold:
+        stat = await self._path.stat()
+        self.total_bytes = stat.st_size
+        checkpoint = self._checkpoint
+        if "upload_id" in checkpoint:
+            self.upload_id = checkpoint["upload_id"]
+            if (
+                checkpoint.get("source_size"),
+                checkpoint.get("source_modified_ns"),
+            ) != (stat.st_size, stat.st_mtime_ns):
+                # the file changed since its parts were sent, so they are of no use;
+                # the saved request stays, for the restart to be resumed or aborted
+                await self._client.abort_multipart_upload(
+                    bucket=self._bucket,
+                    key=self._key,
+                    upload_id=self.upload_id,
+                    config_overrides=self._config_overrides,
+                    request_payer=self._request_payer,
+                    expected_bucket_owner=self._expected_bucket_owner,
+                )
+                self.upload_id = None
+                checkpoint.pop("upload_id", None)
+                checkpoint.pop("part_size", None)
+                checkpoint.pop("source_size", None)
+                checkpoint.pop("source_modified_ns", None)
+                checkpoint.pop("parts", None)
+            else:
+                # the parts already sent fix the part size
+                self._part_size = checkpoint.get("part_size", self._part_size)
+                self._parts = checkpoint.get("parts", [])
+        if self.upload_id is None and self.total_bytes >= self._multipart_threshold:
             created = await self._client.create_multipart_upload(
                 bucket=self._bucket,
                 key=self._key,
@@ -2528,6 +3092,15 @@ class AsyncUpload:
             )
             assert "upload_id" in created
             self.upload_id = created["upload_id"]
+            checkpoint.update(
+                {
+                    "upload_id": self.upload_id,
+                    "part_size": self._part_size,
+                    "source_size": stat.st_size,
+                    "source_modified_ns": stat.st_mtime_ns,
+                    "parts": self._parts,
+                }
+            )
         return self
 
     async def __aiter__(self) -> AsyncIterator[Transferred]:
@@ -2572,14 +3145,24 @@ class AsyncUpload:
                 object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
                 expected_bucket_owner=self._expected_bucket_owner,
             )
+            self._checkpoint.clear()
             yield Transferred(self.total_bytes, self.total_bytes, self.total_bytes)
             return
 
-        number = 0
-        transferred = 0
+        numbers = range(1, -(-self.total_bytes // self._part_size) + 1)
+        # a resumed upload skips the parts S3 already has, and counts them as sent
+        sent = {part.get("part_number") for part in self._parts}
+        transferred = sum(
+            min(self._part_size, self.total_bytes - (n - 1) * self._part_size)
+            for n in numbers
+            if n in sent
+        )
         async with await self._path.open("rb") as f:
-            while chunk := await f.read(self._part_size):
-                number += 1
+            for number in numbers:
+                if number in sent:
+                    continue
+                await f.seek((number - 1) * self._part_size)
+                chunk = await f.read(self._part_size)
                 out = await self._client.upload_part(
                     bucket=self._bucket,
                     key=self._key,
@@ -2637,7 +3220,11 @@ class AsyncUpload:
                     bucket=self._bucket,
                     key=self._key,
                     upload_id=self.upload_id,
-                    multipart_upload={"parts": self._parts},
+                    multipart_upload={
+                        "parts": sorted(
+                            self._parts, key=lambda part: part.get("part_number", 0)
+                        )
+                    },
                     config_overrides=self._config_overrides,
                     if_match=self._if_match,
                     if_none_match=self._if_none_match,
@@ -2647,9 +3234,10 @@ class AsyncUpload:
                     request_payer=self._request_payer,
                     expected_bucket_owner=self._expected_bucket_owner,
                 )
+                self._checkpoint.clear()
                 completed = True
         finally:
-            if not completed:
+            if not completed and not self._resumable:
                 await self._client.abort_multipart_upload(
                     bucket=self._bucket,
                     key=self._key,
@@ -3268,6 +3856,7 @@ class AsyncTransferManager:
             capo_s3.types.object_lock_event_hold_duration_years.ObjectLockEventHoldDurationYears
         ] = None,
         expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
+        checkpoint: Optional[UploadCheckpoint] = None,
     ) -> AsyncUpload:
         overrides: TransferConfig = transfer_config_overrides or {}
         return AsyncUpload(
@@ -3316,6 +3905,7 @@ class AsyncTransferManager:
             object_lock_event_hold_duration_days=object_lock_event_hold_duration_days,
             object_lock_event_hold_duration_years=object_lock_event_hold_duration_years,
             expected_bucket_owner=expected_bucket_owner,
+            checkpoint=checkpoint,
         )
 
     async def upload(
@@ -3395,6 +3985,7 @@ class AsyncTransferManager:
             capo_s3.types.object_lock_event_hold_duration_years.ObjectLockEventHoldDurationYears
         ] = None,
         expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
+        checkpoint: Optional[UploadCheckpoint] = None,
     ) -> (
         capo_s3.types.put_object_output.PutObjectOutput
         | capo_s3.types.complete_multipart_upload_output.CompleteMultipartUploadOutput
@@ -3438,11 +4029,125 @@ class AsyncTransferManager:
             object_lock_event_hold_duration_days=object_lock_event_hold_duration_days,
             object_lock_event_hold_duration_years=object_lock_event_hold_duration_years,
             expected_bucket_owner=expected_bucket_owner,
+            checkpoint=checkpoint,
         ) as upload:
             async for _ in upload:
                 pass
         assert upload.output is not None
         return upload.output
+
+    def resume_upload_iter(
+        self,
+        checkpoint: UploadCheckpoint,
+        *,
+        config_overrides: Optional[AsyncS3ClientConfig] = None,
+        sse_customer_key: Optional[
+            capo_s3.types.sse_customer_key.SSECustomerKey
+        ] = None,
+    ) -> AsyncUpload:
+        """The upload ``checkpoint`` records, with the arguments it was started with, to run
+        as one from ``upload_iter``. It sends only the parts S3 does not have yet; a source
+        that changed since starts over, after aborting the old multipart upload.
+        """
+        request = checkpoint["request"]
+        return self.upload_iter(
+            request["source"],
+            request["bucket"],
+            request["key"],
+            config_overrides=config_overrides,
+            acl=request.get("acl"),
+            cache_control=request.get("cache_control"),
+            content_disposition=request.get("content_disposition"),
+            content_encoding=request.get("content_encoding"),
+            content_language=request.get("content_language"),
+            content_type=request.get("content_type"),
+            checksum_algorithm=request.get("checksum_algorithm"),
+            expires=request.get("expires"),
+            if_match=request.get("if_match"),
+            if_none_match=request.get("if_none_match"),
+            grant_full_control=request.get("grant_full_control"),
+            grant_read=request.get("grant_read"),
+            grant_read_acp=request.get("grant_read_acp"),
+            grant_write_acp=request.get("grant_write_acp"),
+            metadata=request.get("metadata"),
+            server_side_encryption=request.get("server_side_encryption"),
+            storage_class=request.get("storage_class"),
+            website_redirect_location=request.get("website_redirect_location"),
+            sse_customer_algorithm=request.get("sse_customer_algorithm"),
+            sse_customer_key_md5=request.get("sse_customer_key_md5"),
+            ssekms_key_id=request.get("ssekms_key_id"),
+            ssekms_encryption_context=request.get("ssekms_encryption_context"),
+            bucket_key_enabled=request.get("bucket_key_enabled"),
+            request_payer=request.get("request_payer"),
+            tagging=request.get("tagging"),
+            object_lock_mode=request.get("object_lock_mode"),
+            object_lock_retain_until_date=_restored_time(
+                request.get("object_lock_retain_until_date")
+            ),
+            object_lock_legal_hold_status=request.get("object_lock_legal_hold_status"),
+            object_lock_event_hold=request.get("object_lock_event_hold"),
+            object_lock_event_hold_duration_days=request.get(
+                "object_lock_event_hold_duration_days"
+            ),
+            object_lock_event_hold_duration_years=request.get(
+                "object_lock_event_hold_duration_years"
+            ),
+            expected_bucket_owner=request.get("expected_bucket_owner"),
+            sse_customer_key=sse_customer_key,
+            transfer_config_overrides={
+                "target_part_size_bytes": checkpoint.get(
+                    "part_size", self.target_part_size_bytes
+                ),
+                "multipart_upload_threshold_bytes": checkpoint.get(
+                    "multipart_threshold", self.multipart_upload_threshold_bytes
+                ),
+            },
+            checkpoint=checkpoint,
+        )
+
+    async def resume_upload(
+        self,
+        checkpoint: UploadCheckpoint,
+        *,
+        config_overrides: Optional[AsyncS3ClientConfig] = None,
+        sse_customer_key: Optional[
+            capo_s3.types.sse_customer_key.SSECustomerKey
+        ] = None,
+    ) -> (
+        capo_s3.types.put_object_output.PutObjectOutput
+        | capo_s3.types.complete_multipart_upload_output.CompleteMultipartUploadOutput
+    ):
+        """Finish the upload ``checkpoint`` records, as ``resume_upload_iter`` does."""
+        async with self.resume_upload_iter(
+            checkpoint,
+            config_overrides=config_overrides,
+            sse_customer_key=sse_customer_key,
+        ) as upload:
+            async for _ in upload:
+                pass
+        assert upload.output is not None
+        return upload.output
+
+    async def abort_upload(
+        self,
+        checkpoint: UploadCheckpoint,
+        *,
+        config_overrides: Optional[AsyncS3ClientConfig] = None,
+    ) -> None:
+        """Give up on the upload ``checkpoint`` records: abort its multipart upload, so S3
+        stops keeping, and billing for, its parts, and empty the checkpoint.
+        """
+        if "upload_id" in checkpoint:
+            request = checkpoint["request"]
+            await self.client.abort_multipart_upload(
+                bucket=request["bucket"],
+                key=request["key"],
+                upload_id=checkpoint["upload_id"],
+                config_overrides=config_overrides,
+                request_payer=request.get("request_payer"),
+                expected_bucket_owner=request.get("expected_bucket_owner"),
+            )
+        checkpoint.clear()
 
     async def download_iter(
         self,
@@ -3490,18 +4195,56 @@ class AsyncTransferManager:
         request_payer: Optional[capo_s3.types.request_payer.RequestPayer] = None,
         expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
         checksum_mode: Optional[capo_s3.types.checksum_mode.ChecksumMode] = None,
+        checkpoint: Optional[DownloadCheckpoint] = None,
     ) -> AsyncIterator[Downloaded]:
         overrides: TransferConfig = transfer_config_overrides or {}
-        part_size = overrides.get("target_part_size_bytes", self.target_part_size_bytes)
-        download_type = overrides.get(
-            "multipart_download_type", self.multipart_download_type
+        state: DownloadCheckpoint = {} if checkpoint is None else checkpoint
+        # a resumed download keeps the settings its parts were counted in
+        part_size = state.get(
+            "part_size",
+            overrides.get("target_part_size_bytes", self.target_part_size_bytes),
         )
-        total: int | None = None
-        e_tag = if_match
-        transferred = 0
+        download_type = state.get(
+            "download_type",
+            overrides.get("multipart_download_type", self.multipart_download_type),
+        )
+        completed = state.get("completed_parts", [])
+        state.update(
+            {
+                "request": {
+                    "bucket": bucket,
+                    "key": key,
+                    "if_match": if_match,
+                    "if_modified_since": _saved_time(if_modified_since),
+                    "if_none_match": if_none_match,
+                    "if_unmodified_since": _saved_time(if_unmodified_since),
+                    "response_cache_control": response_cache_control,
+                    "response_content_disposition": response_content_disposition,
+                    "response_content_encoding": response_content_encoding,
+                    "response_content_language": response_content_language,
+                    "response_content_type": response_content_type,
+                    "response_expires": _saved_time(response_expires),
+                    "version_id": version_id,
+                    "sse_customer_algorithm": sse_customer_algorithm,
+                    "sse_customer_key_md5": sse_customer_key_md5,
+                    "request_payer": request_payer,
+                    "expected_bucket_owner": expected_bucket_owner,
+                    "checksum_mode": checksum_mode,
+                },
+                "download_type": download_type,
+                "part_size": part_size,
+                "completed_parts": completed,
+            }
+        )
+        skipped = set(completed)
+        total = state.get("total_bytes")
+        e_tag = state.get("e_tag", if_match)
+        transferred = state.get("transferred_bytes", 0)
         number = 0
         while total is None or transferred < total:
             number += 1
+            if number in skipped:
+                continue
             if download_type == "part":
                 response = self.client.get_object(
                     bucket=bucket,
@@ -3527,11 +4270,11 @@ class AsyncTransferManager:
                     checksum_mode=checksum_mode,
                 )
             else:
-                end = transferred + part_size - 1
+                start = (number - 1) * part_size
                 response = self.client.get_object(
                     bucket=bucket,
                     key=key,
-                    range=f"bytes={transferred}-{end}",
+                    range=f"bytes={start}-{start + part_size - 1}",
                     if_match=e_tag,
                     config_overrides=config_overrides,
                     if_modified_since=if_modified_since,
@@ -3560,10 +4303,23 @@ class AsyncTransferManager:
                     else:
                         assert "content_range" in out
                         total = int(out["content_range"].rsplit("/", 1)[1])
+                    state["total_bytes"] = total
+                    if e_tag is not None:
+                        state["e_tag"] = e_tag
+                # where this part starts, as S3 says: bytes START-END/TOTAL
+                offset = (
+                    int(out["content_range"].removeprefix("bytes ").split("-", 1)[0])
+                    if "content_range" in out
+                    else 0
+                )
                 async for chunk in out["body"]:
-                    offset = transferred
                     transferred += len(chunk)
                     yield Downloaded(chunk, offset, transferred, total)
+                    offset += len(chunk)
+            # the caller has taken every byte of the part by now
+            completed.append(number)
+            state["transferred_bytes"] = transferred
+        state.clear()
 
     async def download(
         self,
@@ -3612,8 +4368,13 @@ class AsyncTransferManager:
         request_payer: Optional[capo_s3.types.request_payer.RequestPayer] = None,
         expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
         checksum_mode: Optional[capo_s3.types.checksum_mode.ChecksumMode] = None,
+        checkpoint: Optional[DownloadCheckpoint] = None,
     ) -> None:
-        async with await anyio.open_file(destination, "wb") as f:
+        if checkpoint is not None:
+            checkpoint["destination"] = os.path.abspath(destination)
+        # a resumed download writes its missing parts into the file the earlier one left
+        mode = "r+b" if checkpoint and checkpoint.get("completed_parts") else "wb"
+        async with await anyio.open_file(destination, mode) as f:
             async for event in self.download_iter(
                 bucket,
                 key,
@@ -3636,9 +4397,85 @@ class AsyncTransferManager:
                 request_payer=request_payer,
                 expected_bucket_owner=expected_bucket_owner,
                 checksum_mode=checksum_mode,
+                checkpoint=checkpoint,
             ):
                 await f.seek(event.offset)
                 await f.write(event.data)
+
+    def resume_download_iter(
+        self,
+        checkpoint: DownloadCheckpoint,
+        *,
+        config_overrides: Optional[AsyncS3ClientConfig] = None,
+        sse_customer_key: Optional[
+            capo_s3.types.sse_customer_key.SSECustomerKey
+        ] = None,
+    ) -> AsyncIterator[Downloaded]:
+        """The download ``checkpoint`` records, with the arguments it was started with, as
+        ``download_iter`` yields it: only the parts that had not arrived.
+        """
+        request = checkpoint["request"]
+        return self.download_iter(
+            request["bucket"],
+            request["key"],
+            config_overrides=config_overrides,
+            if_match=request.get("if_match"),
+            if_modified_since=_restored_time(request.get("if_modified_since")),
+            if_none_match=request.get("if_none_match"),
+            if_unmodified_since=_restored_time(request.get("if_unmodified_since")),
+            response_cache_control=request.get("response_cache_control"),
+            response_content_disposition=request.get("response_content_disposition"),
+            response_content_encoding=request.get("response_content_encoding"),
+            response_content_language=request.get("response_content_language"),
+            response_content_type=request.get("response_content_type"),
+            response_expires=_restored_time(request.get("response_expires")),
+            version_id=request.get("version_id"),
+            sse_customer_algorithm=request.get("sse_customer_algorithm"),
+            sse_customer_key_md5=request.get("sse_customer_key_md5"),
+            request_payer=request.get("request_payer"),
+            expected_bucket_owner=request.get("expected_bucket_owner"),
+            checksum_mode=request.get("checksum_mode"),
+            sse_customer_key=sse_customer_key,
+            checkpoint=checkpoint,
+        )
+
+    async def resume_download(
+        self,
+        checkpoint: DownloadCheckpoint,
+        *,
+        config_overrides: Optional[AsyncS3ClientConfig] = None,
+        sse_customer_key: Optional[
+            capo_s3.types.sse_customer_key.SSECustomerKey
+        ] = None,
+    ) -> None:
+        """Finish the download ``checkpoint`` records, into the file it was started with:
+        only the parts that had not arrived are fetched.
+        """
+        request = checkpoint["request"]
+        await self.download(
+            request["bucket"],
+            request["key"],
+            checkpoint["destination"],
+            config_overrides=config_overrides,
+            if_match=request.get("if_match"),
+            if_modified_since=_restored_time(request.get("if_modified_since")),
+            if_none_match=request.get("if_none_match"),
+            if_unmodified_since=_restored_time(request.get("if_unmodified_since")),
+            response_cache_control=request.get("response_cache_control"),
+            response_content_disposition=request.get("response_content_disposition"),
+            response_content_encoding=request.get("response_content_encoding"),
+            response_content_language=request.get("response_content_language"),
+            response_content_type=request.get("response_content_type"),
+            response_expires=_restored_time(request.get("response_expires")),
+            version_id=request.get("version_id"),
+            sse_customer_algorithm=request.get("sse_customer_algorithm"),
+            sse_customer_key_md5=request.get("sse_customer_key_md5"),
+            request_payer=request.get("request_payer"),
+            expected_bucket_owner=request.get("expected_bucket_owner"),
+            checksum_mode=request.get("checksum_mode"),
+            sse_customer_key=sse_customer_key,
+            checkpoint=checkpoint,
+        )
 
     def copy_iter(
         self,
