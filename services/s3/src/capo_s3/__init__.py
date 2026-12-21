@@ -88,14 +88,22 @@ from ._services._pipeline import (
 from ._services.async_s3 import AsyncS3Client as AsyncS3Client
 from ._services.s3 import S3Client as S3Client
 from ._transfer import AsyncCopy as AsyncCopy
+from ._transfer import AsyncDownload as AsyncDownload
 from ._transfer import AsyncTransferManager as AsyncTransferManager
 from ._transfer import AsyncUpload as AsyncUpload
 from ._transfer import Copy as Copy
+from ._transfer import CopyRequest as CopyRequest
+from ._transfer import Download as Download
 from ._transfer import Downloaded as Downloaded
+from ._transfer import DownloadRequest as DownloadRequest
+from ._transfer import FileDownloadFailed as FileDownloadFailed
+from ._transfer import FileUploadFailed as FileUploadFailed
+from ._transfer import ObjectCopyFailed as ObjectCopyFailed
 from ._transfer import TransferConfig as TransferConfig
 from ._transfer import TransferManager as TransferManager
 from ._transfer import Transferred as Transferred
 from ._transfer import Upload as Upload
+from ._transfer import UploadRequest as UploadRequest
 from .types._unknown import (
     UnknownEvent as UnknownEvent,
 )

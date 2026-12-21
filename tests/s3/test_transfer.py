@@ -1,5 +1,7 @@
 """The transfer manager's multipart upload and download against RustFS (free) and AWS (paid).
 
+Directories go up, are copied and come back down, a failed object leaving the others be.
+
 Files go up for real in parts of the smallest size S3 accepts, then come back
 by byte range and by part. The large file is checked by digest and never read
 into memory whole, which the manager must not do either. ``ry`` generates the
@@ -17,7 +19,14 @@ from pathlib import Path
 from typing import Literal
 
 import pytest
-from capo_s3 import AsyncS3Client, AsyncTransferManager, S3Client, TransferManager, Transferred
+from capo_s3 import (
+    AsyncS3Client,
+    AsyncTransferManager,
+    DownloadRequest,
+    S3Client,
+    TransferManager,
+    Transferred,
+)
 from capo_s3.errors import NotFound, ServiceError
 from capo_s3.types.checksum_algorithm import ChecksumAlgorithm
 
@@ -61,6 +70,11 @@ def composite_checksum(algorithm: str, data: bytes) -> str | None:
     else:
         return None
     return f"{base64.b64encode(combined).decode()}-{len(digests)}"
+
+
+def digests(root: Path) -> dict[str, str]:
+    """The digest of every file under ``root``, by its path below it."""
+    return {str(path.relative_to(root)): sha256_of(path) for path in sorted(root.rglob("*")) if path.is_file()}
 
 
 @pytest.fixture(scope="module")
@@ -293,6 +307,76 @@ class TestAsyncTransferManager:  # unasync: generate
                     await async_s3.put_object(bucket, "replaced.bin", body=b"x" * (PART + 1))
         assert info.value.code == "PreconditionFailed"
 
+    @needs_threads
+    async def test_directory_round_trips_through_upload_copy_and_download(
+        self, async_s3: AsyncS3Client, async_transfer_manager: AsyncTransferManager, bucket: str, tmp_path: Path
+    ):
+        source = tmp_path / "source"
+        (source / "photos" / "2026").mkdir(parents=True)
+        random_file(source / "notes.txt", 10)
+        random_file(source / "photos" / "cat.jpg", PART + 1)  # goes up and is copied in parts
+        random_file(source / "photos" / "2026" / "dog.jpg", 1)
+
+        assert await async_transfer_manager.upload_directory(source, bucket, prefix="backup") == []
+        copied = await async_transfer_manager.copy_directory(bucket, bucket, source_prefix="backup/", prefix="copy/")
+        assert copied == []
+        restored = tmp_path / "restored"
+        assert await async_transfer_manager.download_directory(bucket, restored, prefix="copy/") == []
+
+        listed = await async_s3.list_objects_v2(bucket)
+        assert sorted(item.get("key") for item in listed.get("contents", [])) == [
+            "backup/notes.txt",
+            "backup/photos/2026/dog.jpg",
+            "backup/photos/cat.jpg",
+            "copy/notes.txt",
+            "copy/photos/2026/dog.jpg",
+            "copy/photos/cat.jpg",
+        ]
+        assert digests(restored) == digests(source)
+
+    @needs_threads
+    async def test_directory_download_carries_on_past_a_failed_object(
+        self, async_s3: AsyncS3Client, async_transfer_manager: AsyncTransferManager, bucket: str, tmp_path: Path
+    ):
+        for key in ("a.txt", "b.txt", "c.txt"):
+            await async_s3.put_object(bucket, key, body=key.encode())
+
+        def stale(request: DownloadRequest) -> DownloadRequest:
+            if request["key"] == "b.txt":
+                request["if_match"] = '"stale"'
+            return request
+
+        out = tmp_path / "out"
+        failed = await async_transfer_manager.download_directory(bucket, out, transform=stale)
+
+        assert [failure.request["key"] for failure in failed] == ["b.txt"]
+        assert isinstance(failed[0].error, ServiceError)
+        assert failed[0].error.code == "PreconditionFailed"
+        # the failed file is not left behind half written
+        assert sorted(path.name for path in out.iterdir()) == ["a.txt", "c.txt"]
+
+    @needs_threads
+    async def test_directory_iter_hands_out_transfers_with_their_own_events(
+        self, async_transfer_manager: AsyncTransferManager, bucket: str, tmp_path: Path
+    ):
+        source = tmp_path / "source"
+        source.mkdir()
+        random_file(source / "big.bin", PART + 1)
+        random_file(source / "small.bin", 10)
+
+        sent: dict[str, list[int]] = {}
+        async for upload in async_transfer_manager.upload_directory_iter(source, bucket):
+            async with upload:
+                sent[upload.request["key"]] = [event.transferred_bytes async for event in upload]
+        received: dict[str, int] = {}
+        async for download in async_transfer_manager.download_directory_iter(bucket, tmp_path / "out"):
+            async with download:
+                received[download.request["key"]] = [event.transferred_bytes async for event in download][-1]
+
+        assert sent == {"big.bin": [PART, PART + 1], "small.bin": [10]}
+        assert received == {"big.bin": PART + 1, "small.bin": 10}
+        assert digests(tmp_path / "out") == digests(source)
+
 
 class TestTransferManager:  # unasync: generated
     @needs_threads
@@ -504,3 +588,73 @@ class TestTransferManager:  # unasync: generated
                 if event.offset == 0:
                     s3.put_object(bucket, "replaced.bin", body=b"x" * (PART + 1))
         assert info.value.code == "PreconditionFailed"
+
+    @needs_threads
+    def test_directory_round_trips_through_upload_copy_and_download(
+        self, s3: S3Client, transfer_manager: TransferManager, bucket: str, tmp_path: Path
+    ):
+        source = tmp_path / "source"
+        (source / "photos" / "2026").mkdir(parents=True)
+        random_file(source / "notes.txt", 10)
+        random_file(source / "photos" / "cat.jpg", PART + 1)  # goes up and is copied in parts
+        random_file(source / "photos" / "2026" / "dog.jpg", 1)
+
+        assert transfer_manager.upload_directory(source, bucket, prefix="backup") == []
+        copied = transfer_manager.copy_directory(bucket, bucket, source_prefix="backup/", prefix="copy/")
+        assert copied == []
+        restored = tmp_path / "restored"
+        assert transfer_manager.download_directory(bucket, restored, prefix="copy/") == []
+
+        listed = s3.list_objects_v2(bucket)
+        assert sorted(item.get("key") for item in listed.get("contents", [])) == [
+            "backup/notes.txt",
+            "backup/photos/2026/dog.jpg",
+            "backup/photos/cat.jpg",
+            "copy/notes.txt",
+            "copy/photos/2026/dog.jpg",
+            "copy/photos/cat.jpg",
+        ]
+        assert digests(restored) == digests(source)
+
+    @needs_threads
+    def test_directory_download_carries_on_past_a_failed_object(
+        self, s3: S3Client, transfer_manager: TransferManager, bucket: str, tmp_path: Path
+    ):
+        for key in ("a.txt", "b.txt", "c.txt"):
+            s3.put_object(bucket, key, body=key.encode())
+
+        def stale(request: DownloadRequest) -> DownloadRequest:
+            if request["key"] == "b.txt":
+                request["if_match"] = '"stale"'
+            return request
+
+        out = tmp_path / "out"
+        failed = transfer_manager.download_directory(bucket, out, transform=stale)
+
+        assert [failure.request["key"] for failure in failed] == ["b.txt"]
+        assert isinstance(failed[0].error, ServiceError)
+        assert failed[0].error.code == "PreconditionFailed"
+        # the failed file is not left behind half written
+        assert sorted(path.name for path in out.iterdir()) == ["a.txt", "c.txt"]
+
+    @needs_threads
+    def test_directory_iter_hands_out_transfers_with_their_own_events(
+        self, transfer_manager: TransferManager, bucket: str, tmp_path: Path
+    ):
+        source = tmp_path / "source"
+        source.mkdir()
+        random_file(source / "big.bin", PART + 1)
+        random_file(source / "small.bin", 10)
+
+        sent: dict[str, list[int]] = {}
+        for upload in transfer_manager.upload_directory_iter(source, bucket):
+            with upload:
+                sent[upload.request["key"]] = [event.transferred_bytes for event in upload]
+        received: dict[str, int] = {}
+        for download in transfer_manager.download_directory_iter(bucket, tmp_path / "out"):
+            with download:
+                received[download.request["key"]] = [event.transferred_bytes for event in download][-1]
+
+        assert sent == {"big.bin": [PART, PART + 1], "small.bin": [10]}
+        assert received == {"big.bin": PART + 1, "small.bin": 10}
+        assert digests(tmp_path / "out") == digests(source)

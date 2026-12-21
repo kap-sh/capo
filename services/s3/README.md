@@ -243,6 +243,51 @@ async def main():
 ```
 
 ```python
+from capo_s3 import AsyncS3Client, AsyncTransferManager, UploadRequest
+
+
+async def main():
+    async with AsyncS3Client() as s3:
+        manager = AsyncTransferManager(
+            s3,
+            target_part_size_bytes=8 * 1024 * 1024,
+            multipart_upload_threshold_bytes=16 * 1024 * 1024,
+            multipart_download_type="part",
+        )
+
+        # Every file under photos/ goes to a key under backup/, as in Java's transfer
+        # manager: a file that fails does not stop the others, and comes back in the list
+        failed = await manager.upload_directory("photos", "my-bucket", prefix="backup")
+        for failure in failed:
+            print(f"{failure.request['source']} failed: {failure.error}")
+
+        # Download every object under backup/ into restored/, and copy them
+        # to other-bucket under photos/
+        await manager.download_directory("my-bucket", "restored", prefix="backup/")
+        await manager.copy_directory("my-bucket", "other-bucket", source_prefix="backup/", prefix="photos/")
+
+        # filter picks the files; transform changes the arguments of each one,
+        # which take the keywords of upload
+        def with_checksum(request: UploadRequest) -> UploadRequest:
+            return {**request, "checksum_algorithm": "CRC32"}
+
+        await manager.upload_directory(
+            "photos",
+            "my-bucket",
+            filter=lambda path: path.suffix == ".jpg",
+            transform=with_checksum,
+        )
+
+        # The _iter variants hand out one transfer per file, to run as one from upload_iter:
+        # entering starts it, iterating yields its own progress, leaving after an error
+        # or before the end aborts it. Failures are yours to handle here
+        async for upload in manager.upload_directory_iter("photos", "my-bucket"):
+            async with upload:
+                async for event in upload:
+                    print(upload.request["key"], event.transferred_bytes, event.total_bytes)
+```
+
+```python
 from capo_s3 import S3Client, TransferManager
 
 
