@@ -248,21 +248,7 @@ class TestAsyncTransferManager:  # unasync: generate
             )
             assert (tmp_path / download_type).read_bytes() == data
 
-    @pytest.mark.parametrize(
-        "download_type",
-        [
-            pytest.param(
-                "range",
-                marks=pytest.mark.xfail(
-                    strict=True,
-                    raises=ServiceError,
-                    reason="the first request asks for bytes=0-N, which S3 answers with InvalidRange (416) "
-                    "for an object without bytes; the manager does not fall back",
-                ),
-            ),
-            "part",
-        ],
-    )
+    @pytest.mark.parametrize("download_type", DOWNLOAD_TYPES)
     @needs_threads
     async def test_empty_file(
         self,
@@ -937,21 +923,7 @@ class TestTransferManager:  # unasync: generated
             )
             assert (tmp_path / download_type).read_bytes() == data
 
-    @pytest.mark.parametrize(
-        "download_type",
-        [
-            pytest.param(
-                "range",
-                marks=pytest.mark.xfail(
-                    strict=True,
-                    raises=ServiceError,
-                    reason="the first request asks for bytes=0-N, which S3 answers with InvalidRange (416) "
-                    "for an object without bytes; the manager does not fall back",
-                ),
-            ),
-            "part",
-        ],
-    )
+    @pytest.mark.parametrize("download_type", DOWNLOAD_TYPES)
     @needs_threads
     def test_empty_file(
         self,

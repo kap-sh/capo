@@ -101,6 +101,13 @@ If an upload fails, the error is raised as it came from the client, and a multip
 is aborted first. Nothing is left in the bucket, and nothing is billed for. To be able to
 pick it up later instead, see [Resume a failed transfer](#resume-a-failed-transfer).
 
+S3 takes parts of at least 5 MiB, and at most 10,000 of them, so the manager raises
+`target_part_size_bytes` where it is too small for the file. An empty file always goes up
+in a single `put_object`, and a file over 5 GiB always in parts.
+
+A file that changes while it is uploaded fails the upload with `SourceFileChangedError`, an
+`OSError`, rather than leaving an object made of two versions of it.
+
 ## Download an object
 
 `download` takes the bucket, the key and the path to write to. Its other keywords are
@@ -122,8 +129,11 @@ Every request after the first is pinned to the ETag of the first response. If th
 is replaced while it downloads, S3 refuses the next part with `PreconditionFailed` and the
 download fails, rather than writing a file made of two versions.
 
-A download that fails leaves the file with whatever arrived before the error. Delete it,
-or download with a checkpoint to finish it later.
+The bytes are written to a hidden file next to the destination, which replaces it once
+the whole object has arrived. A download that fails leaves the destination as it was,
+whether it existed or not, and deletes the hidden file, unless you download with a
+checkpoint to finish it later. A destination such as `/dev/stdout` or `/dev/fd/3` is
+written to directly.
 
 ## Copy an object
 
@@ -146,12 +156,13 @@ of `copy_object`.
 `copy_object` alone stops at 5 GiB. The manager copies an object of
 `multipart_upload_threshold_bytes` or more, and any object over 5 GiB, in parts with
 `upload_part_copy`, raising the part size if that is what it takes to stay within 10,000
-parts.
+parts. An object of 5 MiB or less is always copied with a single `copy_object`: S3 takes
+no smaller part.
 
 A copy keeps the source's content type, metadata and other headers unless you pass
-`metadata_directive="REPLACE"` with new ones. S3 copies the tags of an object copied in one
-request by itself; for one copied in parts, ask for them with `tagging_directive="COPY"`.
-Annotations are not copied.
+`metadata_directive="REPLACE"` with new ones, and its tags unless you pass
+`tagging_directive="REPLACE"` with new ones, whether it is copied in one request or in
+parts. Annotations are not copied.
 
 === "Async"
 
@@ -161,7 +172,8 @@ Annotations are not copied.
         "videos/video.mp4",
         "archive-bucket",
         "2026/video.mp4",
-        tagging_directive="COPY",
+        tagging_directive="REPLACE",
+        tagging="team=media",
     )
     ```
 
@@ -173,7 +185,8 @@ Annotations are not copied.
         "videos/video.mp4",
         "archive-bucket",
         "2026/video.mp4",
-        tagging_directive="COPY",
+        tagging_directive="REPLACE",
+        tagging="team=media",
     )
     ```
 
@@ -278,6 +291,9 @@ into memory, another file, or a stream.
         print(f"{event.transferred_bytes} of {event.total_bytes} bytes received")
     ```
 
+If you stop before the last event, close the iterator, with `contextlib.aclosing` or
+`contextlib.closing`, so that the response it is reading is closed too.
+
 ## Upload, download and copy a directory
 
 `upload_directory` uploads every file under a directory. A file's key is its path below the
@@ -305,8 +321,9 @@ arguments it was uploaded with and the error, and an empty list means every file
 
 `download_directory` does the reverse: every object under `prefix` is written below the
 destination, at its key after the prefix. A key ending in `/` is the marker of a folder and
-is skipped. A key that would land outside the destination, such as one with `../` in it,
-fails instead of writing there, and a download that fails leaves no file behind.
+is skipped. A key that would land outside the destination, such as one with `../` in it
+or one that leads through a symbolic link, fails instead of writing there, and a download
+that fails leaves no file behind.
 `copy_directory` copies every object under `source_prefix` to a key under `prefix`.
 
 === "Async"
@@ -466,9 +483,11 @@ resume once more. The checkpoint is emptied once the transfer completes.
     [lifecycle rule](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html)
     that aborts incomplete multipart uploads after a few days.
 
-A download resumes the same way. `resume_download` fetches only the missing parts, into
-the file the first attempt wrote. A checkpoint from `download_iter` has no file, so resume
-it with `resume_download_iter`, which yields the missing parts as `download_iter` would.
+A download resumes the same way. With a checkpoint, a download that fails keeps the
+hidden file with the parts that arrived. `resume_download` checks that file against the
+checkpoint, fetches only the missing parts, and moves it into place. A checkpoint from
+`download_iter` has no file, so resume it with `resume_download_iter`, which yields the
+missing parts as `download_iter` would.
 
 === "Async"
 
@@ -492,4 +511,20 @@ it with `resume_download_iter`, which yields the missing parts as `download_iter
         manager.download("my-bucket", "videos/video.mp4", "video.mp4", checkpoint=checkpoint)
     except Exception:
         manager.resume_download(checkpoint)
+    ```
+
+`abort_download` gives a download up instead: it deletes the hidden file and empties the
+checkpoint. Call it too before you start over, if the object changed and S3 refuses the
+resume with `PreconditionFailed`.
+
+=== "Async"
+
+    ```python
+    await manager.abort_download(checkpoint)
+    ```
+
+=== "Sync"
+
+    ```python
+    manager.abort_download(checkpoint)
     ```

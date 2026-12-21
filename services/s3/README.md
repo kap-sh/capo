@@ -125,7 +125,8 @@ async def main():
         manager = AsyncTransferManager(
             s3,
             # A file of 16 MiB or more goes up as a multipart upload, in parts of 8 MiB.
-            # S3 needs every part but the last to be at least 5 MiB
+            # S3 needs every part but the last to be at least 5 MiB, so a smaller target
+            # is raised to that
             target_part_size_bytes=8 * 1024 * 1024,
             multipart_upload_threshold_bytes=16 * 1024 * 1024,
             # Download the parts the object was uploaded in; "range" downloads
@@ -251,13 +252,16 @@ async def main():
         # Or give up: abort_upload stops S3 keeping, and billing for, the parts
         await manager.abort_upload(checkpoint)
 
-        # A download picks up the same way, writing the missing parts into the file
-        # the first attempt left
+        # A download picks up the same way. What arrived waits in a hidden file next to
+        # copy.mp4, which replaces it once the object is whole
         download_checkpoint: DownloadCheckpoint = {}
         try:
             await manager.download("my-bucket", "video.mp4", "copy.mp4", checkpoint=download_checkpoint)
         except Exception:
             await manager.resume_download(download_checkpoint)
+
+        # Or give up: abort_download deletes the hidden file
+        await manager.abort_download(download_checkpoint)
 ```
 
 ```python
@@ -277,14 +281,15 @@ async def main():
         # a large object is copied in parts
         await manager.copy("my-bucket", "video.mp4", "other-bucket", "video.mp4")
 
-        # copy takes the keywords of copy_object. S3 copies the tags of a small object by
-        # itself; for one copied in parts, ask for them
+        # copy takes the keywords of copy_object. The metadata and tags come from the
+        # source, also for an object copied in parts, unless a directive replaces them
         await manager.copy(
             "my-bucket",
             "video.mp4",
             "other-bucket",
             "video.mp4",
-            tagging_directive="COPY",
+            tagging_directive="REPLACE",
+            tagging="team=media",
         )
 ```
 
