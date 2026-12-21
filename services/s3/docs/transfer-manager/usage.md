@@ -1,0 +1,495 @@
+---
+title: Transfer manager
+description: "Upload, download and copy large files with capo-s3's transfer manager: multipart transfers, progress, directories, and resuming a failed transfer."
+---
+
+# Transfer manager
+
+The transfer manager moves whole files and objects: it uploads a file to S3, downloads an
+object into a file, and copies an object from one place in S3 to another. You give it the
+file and the key, and it decides how many requests that takes.
+
+A small file goes up in a single `put_object`. A large one becomes a
+[multipart upload](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html):
+the manager creates it, sends the file in parts, and completes it, or aborts it if
+something goes wrong so that S3 does not keep the parts. Downloads and copies are split
+into parts the same way. A part is read from disk or written to it as it goes, so a large
+file is never held in memory.
+
+On top of that it reports progress, transfers whole directories, and can resume a transfer
+that failed halfway, even from another process.
+
+There are two managers with the same methods: `AsyncTransferManager` wraps an
+`AsyncS3Client` and works under asyncio and trio, `TransferManager` wraps an `S3Client`.
+Every example has an Async and a Sync tab.
+
+## Create a transfer manager
+
+A transfer manager wraps a client you already have, and sends every request through it,
+with its credentials, region, endpoint and retries. It does not open or close the client.
+
+=== "Async"
+
+    ```python
+    from capo_s3 import AsyncS3Client, AsyncTransferManager
+
+    async with AsyncS3Client(region="us-east-1") as s3:
+        manager = AsyncTransferManager(
+            s3,
+            target_part_size_bytes=8 * 1024 * 1024,
+            multipart_upload_threshold_bytes=16 * 1024 * 1024,
+            multipart_download_type="part",
+        )
+    ```
+
+=== "Sync"
+
+    ```python
+    from capo_s3 import S3Client, TransferManager
+
+    with S3Client(region="us-east-1") as s3:
+        manager = TransferManager(
+            s3,
+            target_part_size_bytes=8 * 1024 * 1024,
+            multipart_upload_threshold_bytes=16 * 1024 * 1024,
+            multipart_download_type="part",
+        )
+    ```
+
+Its settings control how transfers are split into parts; the
+[API reference](api/transfer-manager.md) describes each one.
+
+The examples below use this `manager`.
+
+## Upload a file
+
+`upload` takes the path of a file, the bucket and the key, and returns the output of the
+last request: `put_object` for a small file, `complete_multipart_upload` for a large one.
+Its other keywords are those of `put_object`, and are sent with the request that creates
+the object, so the content type, metadata, tags, encryption and checksum apply to a
+multipart upload too.
+
+=== "Async"
+
+    ```python
+    output = await manager.upload(
+        "video.mp4",
+        "my-bucket",
+        "videos/video.mp4",
+        content_type="video/mp4",
+        metadata={"team": "media"},
+        checksum_algorithm="CRC32",
+    )
+    print(output["e_tag"])
+    ```
+
+=== "Sync"
+
+    ```python
+    output = manager.upload(
+        "video.mp4",
+        "my-bucket",
+        "videos/video.mp4",
+        content_type="video/mp4",
+        metadata={"team": "media"},
+        checksum_algorithm="CRC32",
+    )
+    print(output["e_tag"])
+    ```
+
+If an upload fails, the error is raised as it came from the client, and a multipart upload
+is aborted first. Nothing is left in the bucket, and nothing is billed for. To be able to
+pick it up later instead, see [Resume a failed transfer](#resume-a-failed-transfer).
+
+## Download an object
+
+`download` takes the bucket, the key and the path to write to. Its other keywords are
+those of `get_object`, such as `version_id`, `if_match` or the SSE-C key.
+
+=== "Async"
+
+    ```python
+    await manager.download("my-bucket", "videos/video.mp4", "video.mp4")
+    ```
+
+=== "Sync"
+
+    ```python
+    manager.download("my-bucket", "videos/video.mp4", "video.mp4")
+    ```
+
+Every request after the first is pinned to the ETag of the first response. If the object
+is replaced while it downloads, S3 refuses the next part with `PreconditionFailed` and the
+download fails, rather than writing a file made of two versions.
+
+A download that fails leaves the file with whatever arrived before the error. Delete it,
+or download with a checkpoint to finish it later.
+
+## Copy an object
+
+`copy` copies an object inside S3, from a source bucket and key to a bucket and key. The
+bytes never pass through your machine: S3 copies them itself. Its other keywords are those
+of `copy_object`.
+
+=== "Async"
+
+    ```python
+    await manager.copy("my-bucket", "videos/video.mp4", "archive-bucket", "2026/video.mp4")
+    ```
+
+=== "Sync"
+
+    ```python
+    manager.copy("my-bucket", "videos/video.mp4", "archive-bucket", "2026/video.mp4")
+    ```
+
+`copy_object` alone stops at 5 GiB. The manager copies an object of
+`multipart_upload_threshold_bytes` or more, and any object over 5 GiB, in parts with
+`upload_part_copy`, raising the part size if that is what it takes to stay within 10,000
+parts.
+
+A copy keeps the source's content type, metadata and other headers unless you pass
+`metadata_directive="REPLACE"` with new ones. S3 copies the tags of an object copied in one
+request by itself; for one copied in parts, ask for them with `tagging_directive="COPY"`.
+Annotations are not copied.
+
+=== "Async"
+
+    ```python
+    await manager.copy(
+        "my-bucket",
+        "videos/video.mp4",
+        "archive-bucket",
+        "2026/video.mp4",
+        tagging_directive="COPY",
+    )
+    ```
+
+=== "Sync"
+
+    ```python
+    manager.copy(
+        "my-bucket",
+        "videos/video.mp4",
+        "archive-bucket",
+        "2026/video.mp4",
+        tagging_directive="COPY",
+    )
+    ```
+
+## Change the settings for one transfer
+
+The transfer methods take `transfer_config_overrides`, which replaces the manager's
+settings for that call only, and `config_overrides`, which does the same for the client's
+settings, such as retries. A resume takes no `transfer_config_overrides`: it keeps the
+settings its parts were counted in.
+
+=== "Async"
+
+    ```python
+    # bigger parts for one large file
+    await manager.upload(
+        "backup.tar",
+        "my-bucket",
+        "backup.tar",
+        transfer_config_overrides={"target_part_size_bytes": 64 * 1024 * 1024},
+    )
+
+    # byte ranges for one download
+    await manager.download(
+        "my-bucket",
+        "backup.tar",
+        "backup.tar",
+        transfer_config_overrides={"multipart_download_type": "range"},
+    )
+    ```
+
+=== "Sync"
+
+    ```python
+    # bigger parts for one large file
+    manager.upload(
+        "backup.tar",
+        "my-bucket",
+        "backup.tar",
+        transfer_config_overrides={"target_part_size_bytes": 64 * 1024 * 1024},
+    )
+
+    # byte ranges for one download
+    manager.download(
+        "my-bucket",
+        "backup.tar",
+        "backup.tar",
+        transfer_config_overrides={"multipart_download_type": "range"},
+    )
+    ```
+
+## Track progress
+
+`upload`, `download` and `copy` return once the transfer is done. Their `_iter` variants
+let you watch it instead.
+
+`upload_iter` and `copy_iter` return a transfer to use as a context manager. Entering it
+starts the transfer, iterating it sends the bytes and yields a `Transferred` event after
+each part (one event for a transfer done in a single request), and leaving the block
+completes it. Once the block is left, `output` holds what
+`upload` would have returned.
+
+=== "Async"
+
+    ```python
+    async with manager.upload_iter("video.mp4", "my-bucket", "videos/video.mp4") as upload:
+        async for event in upload:
+            print(f"{event.transferred_bytes} of {event.total_bytes} bytes sent")
+    print(upload.output)
+    ```
+
+=== "Sync"
+
+    ```python
+    with manager.upload_iter("video.mp4", "my-bucket", "videos/video.mp4") as upload:
+        for event in upload:
+            print(f"{event.transferred_bytes} of {event.total_bytes} bytes sent")
+    print(upload.output)
+    ```
+
+Leaving the block early, with `break` or an error, aborts the multipart upload, the same as
+a failed `upload`, unless the transfer has a [checkpoint](#resume-a-failed-transfer).
+
+`download_iter` does not write a file. It yields a `Downloaded` event for every chunk that
+arrives, with the bytes and their offset in the object, and you put them where you want:
+into memory, another file, or a stream.
+
+=== "Async"
+
+    ```python
+    data = bytearray()
+    async for event in manager.download_iter("my-bucket", "videos/video.mp4"):
+        data[event.offset : event.offset + len(event.data)] = event.data
+        print(f"{event.transferred_bytes} of {event.total_bytes} bytes received")
+    ```
+
+=== "Sync"
+
+    ```python
+    data = bytearray()
+    for event in manager.download_iter("my-bucket", "videos/video.mp4"):
+        data[event.offset : event.offset + len(event.data)] = event.data
+        print(f"{event.transferred_bytes} of {event.total_bytes} bytes received")
+    ```
+
+## Upload, download and copy a directory
+
+`upload_directory` uploads every file under a directory. A file's key is its path below the
+directory, after `prefix`: with `prefix="backup"`, `photos/2026/cat.jpg` goes up as
+`backup/2026/cat.jpg`.
+
+=== "Async"
+
+    ```python
+    failed = await manager.upload_directory("photos", "my-bucket", prefix="backup")
+    for failure in failed:
+        print(f"{failure.request['source']} failed: {failure.error}")
+    ```
+
+=== "Sync"
+
+    ```python
+    failed = manager.upload_directory("photos", "my-bucket", prefix="backup")
+    for failure in failed:
+        print(f"{failure.request['source']} failed: {failure.error}")
+    ```
+
+A file that fails does not stop the others. It comes back in the returned list, with the
+arguments it was uploaded with and the error, and an empty list means every file made it.
+
+`download_directory` does the reverse: every object under `prefix` is written below the
+destination, at its key after the prefix. A key ending in `/` is the marker of a folder and
+is skipped. A key that would land outside the destination, such as one with `../` in it,
+fails instead of writing there, and a download that fails leaves no file behind.
+`copy_directory` copies every object under `source_prefix` to a key under `prefix`.
+
+=== "Async"
+
+    ```python
+    await manager.download_directory("my-bucket", "restored", prefix="backup/")
+    await manager.copy_directory("my-bucket", "archive-bucket", source_prefix="backup/", prefix="photos/")
+    ```
+
+=== "Sync"
+
+    ```python
+    manager.download_directory("my-bucket", "restored", prefix="backup/")
+    manager.copy_directory("my-bucket", "archive-bucket", source_prefix="backup/", prefix="photos/")
+    ```
+
+All three take `filter`, which picks the files or objects, and `transform`, which changes
+the arguments of each transfer. The arguments are those of `upload`, `download` or `copy`.
+
+=== "Async"
+
+    ```python
+    from capo_s3 import UploadRequest
+
+
+    def with_checksum(request: UploadRequest) -> UploadRequest:
+        return {**request, "checksum_algorithm": "CRC32"}
+
+
+    await manager.upload_directory(
+        "photos",
+        "my-bucket",
+        filter=lambda path: path.suffix == ".jpg",
+        transform=with_checksum,
+    )
+    ```
+
+=== "Sync"
+
+    ```python
+    from capo_s3 import UploadRequest
+
+
+    def with_checksum(request: UploadRequest) -> UploadRequest:
+        return {**request, "checksum_algorithm": "CRC32"}
+
+
+    manager.upload_directory(
+        "photos",
+        "my-bucket",
+        filter=lambda path: path.suffix == ".jpg",
+        transform=with_checksum,
+    )
+    ```
+
+Their `_iter` variants hand out one transfer per file, to run like one from `upload_iter`.
+Here an error is yours to handle: it is raised, not collected.
+
+=== "Async"
+
+    ```python
+    async for upload in manager.upload_directory_iter("photos", "my-bucket"):
+        async with upload:
+            async for event in upload:
+                print(upload.request["key"], event.transferred_bytes, event.total_bytes)
+    ```
+
+=== "Sync"
+
+    ```python
+    for upload in manager.upload_directory_iter("photos", "my-bucket"):
+        with upload:
+            for event in upload:
+                print(upload.request["key"], event.transferred_bytes, event.total_bytes)
+    ```
+
+## Resume a failed transfer
+
+A large transfer that fails halfway, from a dropped connection, a crash or a deploy, does
+not have to start over. Pass an empty checkpoint as `checkpoint` to `upload`, `upload_iter`,
+`download` or `download_iter`. The transfer records its arguments in it before the first
+request, then each part as it is done.
+
+=== "Async"
+
+    ```python
+    import json
+
+    from capo_s3 import UploadCheckpoint
+
+    checkpoint: UploadCheckpoint = {}
+    try:
+        await manager.upload("video.mp4", "my-bucket", "videos/video.mp4", checkpoint=checkpoint)
+    except Exception:
+        with open("upload.json", "w") as f:
+            json.dump(checkpoint, f)
+        raise
+    ```
+
+=== "Sync"
+
+    ```python
+    import json
+
+    from capo_s3 import UploadCheckpoint
+
+    checkpoint: UploadCheckpoint = {}
+    try:
+        manager.upload("video.mp4", "my-bucket", "videos/video.mp4", checkpoint=checkpoint)
+    except Exception:
+        with open("upload.json", "w") as f:
+            json.dump(checkpoint, f)
+        raise
+    ```
+
+The checkpoint holds plain values, so it can be saved as JSON and resumed by another
+process. `resume_upload` needs nothing else: it reads the file, bucket, key and arguments
+from the checkpoint, and sends only the parts S3 does not have yet.
+
+=== "Async"
+
+    ```python
+    with open("upload.json") as f:
+        checkpoint = json.load(f)
+    await manager.resume_upload(checkpoint)
+    ```
+
+=== "Sync"
+
+    ```python
+    with open("upload.json") as f:
+        checkpoint = json.load(f)
+    manager.resume_upload(checkpoint)
+    ```
+
+A resume records into the checkpoint too, so if it fails, save the checkpoint again and
+resume once more. The checkpoint is emptied once the transfer completes.
+
+!!! warning "A kept upload is billed"
+    With a checkpoint, an upload that fails or is left early keeps its multipart upload
+    open, since that is what a resume continues. S3 keeps, and bills for, its parts until
+    `resume_upload` completes it or `abort_upload` gives it up:
+
+    === "Async"
+
+        ```python
+        await manager.abort_upload(checkpoint)
+        ```
+
+    === "Sync"
+
+        ```python
+        manager.abort_upload(checkpoint)
+        ```
+
+    A process that crashes never gets to either, so add a
+    [lifecycle rule](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html)
+    that aborts incomplete multipart uploads after a few days.
+
+A download resumes the same way. `resume_download` fetches only the missing parts, into
+the file the first attempt wrote. A checkpoint from `download_iter` has no file, so resume
+it with `resume_download_iter`, which yields the missing parts as `download_iter` would.
+
+=== "Async"
+
+    ```python
+    from capo_s3 import DownloadCheckpoint
+
+    checkpoint: DownloadCheckpoint = {}
+    try:
+        await manager.download("my-bucket", "videos/video.mp4", "video.mp4", checkpoint=checkpoint)
+    except Exception:
+        await manager.resume_download(checkpoint)
+    ```
+
+=== "Sync"
+
+    ```python
+    from capo_s3 import DownloadCheckpoint
+
+    checkpoint: DownloadCheckpoint = {}
+    try:
+        manager.download("my-bucket", "videos/video.mp4", "video.mp4", checkpoint=checkpoint)
+    except Exception:
+        manager.resume_download(checkpoint)
+    ```

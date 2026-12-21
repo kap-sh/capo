@@ -97,6 +97,8 @@ class Downloaded:
 
 
 class TransferConfig(TypedDict, total=False, closed=True):
+    """Settings that replace the manager's for one call, as ``transfer_config_overrides``: each key means what the transfer manager's argument of the same name does."""
+
     target_part_size_bytes: int
     multipart_upload_threshold_bytes: int
     multipart_download_type: Literal["part", "range"]
@@ -1462,6 +1464,15 @@ class Download:
 
 
 class TransferManager:
+    """Uploads, downloads and copies whole files and objects, in parts when they are large.
+
+    Args:
+        client: The client every request goes through, with its credentials, region and retries. The manager does not open or close it.
+        target_part_size_bytes: The size of each part of a multipart upload or copy, and of each byte range of a ``"range"`` download. S3 needs every part but the last to be at least 5 MiB, and takes at most 10,000 parts: a copy raises the part size to stay within that, an upload does not, so the largest file it uploads is 10,000 parts of this size. An upload reads one part into memory at a time.
+        multipart_upload_threshold_bytes: The size from which a file is uploaded, and an object copied, in parts. A smaller file goes up in a single ``put_object``, read into memory whole, and a smaller object is copied with a single ``copy_object``; an object over 5 GiB is always copied in parts.
+        multipart_download_type: ``"part"`` downloads an object in the parts it was uploaded in, one ``get_object`` with a ``part_number`` each, and an object uploaded in a single request in a single request. ``"range"`` downloads byte ranges of ``target_part_size_bytes``, whatever the object was uploaded in.
+    """
+
     def __init__(
         self,
         client: S3Client,
@@ -3766,6 +3777,15 @@ class AsyncDownload:
 
 
 class AsyncTransferManager:
+    """Uploads, downloads and copies whole files and objects, in parts when they are large.
+
+    Args:
+        client: The client every request goes through, with its credentials, region and retries. The manager does not open or close it.
+        target_part_size_bytes: The size of each part of a multipart upload or copy, and of each byte range of a ``"range"`` download. S3 needs every part but the last to be at least 5 MiB, and takes at most 10,000 parts: a copy raises the part size to stay within that, an upload does not, so the largest file it uploads is 10,000 parts of this size. An upload reads one part into memory at a time.
+        multipart_upload_threshold_bytes: The size from which a file is uploaded, and an object copied, in parts. A smaller file goes up in a single ``put_object``, read into memory whole, and a smaller object is copied with a single ``copy_object``; an object over 5 GiB is always copied in parts.
+        multipart_download_type: ``"part"`` downloads an object in the parts it was uploaded in, one ``get_object`` with a ``part_number`` each, and an object uploaded in a single request in a single request. ``"range"`` downloads byte ranges of ``target_part_size_bytes``, whatever the object was uploaded in.
+    """
+
     def __init__(
         self,
         client: AsyncS3Client,

@@ -332,6 +332,15 @@ nav = [
     "errors/WaiterFailedError.md",
     "errors/WaiterTimeoutError.md",
   ] },
+  { "TransferManager" = [
+    { "Usage" = "transfer-manager/usage.md" },
+    { "API" = [
+      { "TransferManager" = "transfer-manager/api/transfer-manager.md" },
+      { "AsyncTransferManager" = "transfer-manager/api/async-transfer-manager.md" },
+      { "Checkpoints" = "transfer-manager/api/checkpoints.md" },
+      { "Events and settings" = "transfer-manager/api/events-and-settings.md" },
+    ] },
+  ] },
 ]
 # `src` is deliberately not watched: it holds thousands of generated files and
 # watching it adds well over a minute to every build.
