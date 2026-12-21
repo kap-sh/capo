@@ -7,8 +7,6 @@ import os
 import re
 import secrets
 import stat as stat_mode
-import sys
-import traceback
 from binascii import crc32
 from collections.abc import AsyncIterator, Callable, Iterator
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
@@ -208,10 +206,11 @@ class UploadCheckpoint(TypedDict, total=False, closed=True):
     Pass an empty one to ``upload``: it records the upload's arguments, then
     its parts as they reach S3. A checkpoint means you will resume, so an upload
     that fails or is left early keeps its multipart upload open: S3 keeps, and
-    bills for, the parts until ``resume_upload`` completes it or ``abort_upload``
-    gives it up. A bucket lifecycle rule that aborts incomplete multipart uploads
-    catches the ones a crash leaves behind. The SSE-C key is not kept, so pass it
-    to the resume again. It holds plain values, so it can be saved as JSON.
+    bills for, the parts until ``resume_upload`` completes it or the client's
+    ``abort_multipart_upload`` gives up its ``upload_id``. A bucket lifecycle rule
+    that aborts incomplete multipart uploads catches the ones a crash leaves
+    behind. The SSE-C key is not kept, so pass it to the resume again. It holds
+    plain values, so it can be saved as JSON.
     Completing the upload empties it.
     """
 
@@ -239,9 +238,9 @@ class DownloadCheckpoint(TypedDict, total=False, closed=True):
     sibling of the destination while there are completed parts to reuse.
     Resume verifies the saved prefix if the file grew after the last save.
     An iterator checkpoint has no file and resumes with ``resume_download_iter``.
-    If S3 rejects the saved ETag, call ``manager.abort_download(checkpoint)``
-    before starting over. Await that call on the async manager. Both managers
-    accept the same JSON checkpoint. Supply any SSE-C key again on resume.
+    If S3 rejects the saved ETag, the object changed: delete ``temporary_file``
+    and start over with an empty checkpoint. Both managers accept the same JSON
+    checkpoint. Supply any SSE-C key again on resume.
     Completing the download empties it.
     """
 
@@ -359,89 +358,6 @@ class DownloadRequest(TypedDict, total=False, closed=True):
     checksum_mode: Optional[capo_s3.types.checksum_mode.ChecksumMode]
 
 
-class CopyRequest(TypedDict, total=False, closed=True):
-    """The arguments of one copy: those of ``copy``."""
-
-    source_bucket: Required[capo_s3.types.bucket_name.BucketName]
-    source_key: Required[capo_s3.types.object_key.ObjectKey]
-    bucket: Required[capo_s3.types.bucket_name.BucketName]
-    key: Required[capo_s3.types.object_key.ObjectKey]
-    source_version_id: Optional[capo_s3.types.object_version_id.ObjectVersionId]
-    acl: Optional[capo_s3.types.object_canned_acl.ObjectCannedACL]
-    cache_control: Optional[capo_s3.types.cache_control.CacheControl]
-    checksum_algorithm: Optional[capo_s3.types.checksum_algorithm.ChecksumAlgorithm]
-    content_disposition: Optional[capo_s3.types.content_disposition.ContentDisposition]
-    content_encoding: Optional[capo_s3.types.content_encoding.ContentEncoding]
-    content_language: Optional[capo_s3.types.content_language.ContentLanguage]
-    content_type: Optional[capo_s3.types.content_type.ContentType]
-    copy_source_if_match: Optional[capo_s3.types.copy_source_if_match.CopySourceIfMatch]
-    copy_source_if_modified_since: Optional[
-        capo_s3.types.copy_source_if_modified_since.CopySourceIfModifiedSince
-    ]
-    copy_source_if_none_match: Optional[
-        capo_s3.types.copy_source_if_none_match.CopySourceIfNoneMatch
-    ]
-    copy_source_if_unmodified_since: Optional[
-        capo_s3.types.copy_source_if_unmodified_since.CopySourceIfUnmodifiedSince
-    ]
-    expires: Optional[capo_s3.types.expires.Expires]
-    grant_full_control: Optional[capo_s3.types.grant_full_control.GrantFullControl]
-    grant_read: Optional[capo_s3.types.grant_read.GrantRead]
-    grant_read_acp: Optional[capo_s3.types.grant_read_acp.GrantReadACP]
-    grant_write_acp: Optional[capo_s3.types.grant_write_acp.GrantWriteACP]
-    if_match: Optional[capo_s3.types.if_match.IfMatch]
-    if_none_match: Optional[capo_s3.types.if_none_match.IfNoneMatch]
-    metadata: Optional[capo_s3.types.metadata.Metadata]
-    metadata_directive: Optional[capo_s3.types.metadata_directive.MetadataDirective]
-    tagging_directive: Optional[capo_s3.types.tagging_directive.TaggingDirective]
-    server_side_encryption: Optional[
-        capo_s3.types.server_side_encryption.ServerSideEncryption
-    ]
-    storage_class: Optional[capo_s3.types.storage_class.StorageClass]
-    website_redirect_location: Optional[
-        capo_s3.types.website_redirect_location.WebsiteRedirectLocation
-    ]
-    sse_customer_algorithm: Optional[
-        capo_s3.types.sse_customer_algorithm.SSECustomerAlgorithm
-    ]
-    sse_customer_key: Optional[capo_s3.types.sse_customer_key.SSECustomerKey]
-    sse_customer_key_md5: Optional[capo_s3.types.sse_customer_key_md5.SSECustomerKeyMD5]
-    ssekms_key_id: Optional[capo_s3.types.ssekms_key_id.SSEKMSKeyId]
-    ssekms_encryption_context: Optional[
-        capo_s3.types.ssekms_encryption_context.SSEKMSEncryptionContext
-    ]
-    bucket_key_enabled: Optional[capo_s3.types.bucket_key_enabled.BucketKeyEnabled]
-    copy_source_sse_customer_algorithm: Optional[
-        capo_s3.types.copy_source_sse_customer_algorithm.CopySourceSSECustomerAlgorithm
-    ]
-    copy_source_sse_customer_key: Optional[
-        capo_s3.types.copy_source_sse_customer_key.CopySourceSSECustomerKey
-    ]
-    copy_source_sse_customer_key_md5: Optional[
-        capo_s3.types.copy_source_sse_customer_key_md5.CopySourceSSECustomerKeyMD5
-    ]
-    request_payer: Optional[capo_s3.types.request_payer.RequestPayer]
-    tagging: Optional[capo_s3.types.tagging_header.TaggingHeader]
-    object_lock_mode: Optional[capo_s3.types.object_lock_mode.ObjectLockMode]
-    object_lock_retain_until_date: Optional[
-        capo_s3.types.object_lock_retain_until_date.ObjectLockRetainUntilDate
-    ]
-    object_lock_legal_hold_status: Optional[
-        capo_s3.types.object_lock_legal_hold_status.ObjectLockLegalHoldStatus
-    ]
-    object_lock_event_hold: Optional[
-        capo_s3.types.object_lock_event_hold.ObjectLockEventHold
-    ]
-    object_lock_event_hold_duration_days: Optional[
-        capo_s3.types.object_lock_event_hold_duration_days.ObjectLockEventHoldDurationDays
-    ]
-    object_lock_event_hold_duration_years: Optional[
-        capo_s3.types.object_lock_event_hold_duration_years.ObjectLockEventHoldDurationYears
-    ]
-    expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId]
-    expected_source_bucket_owner: Optional[capo_s3.types.account_id.AccountId]
-
-
 @dataclass(frozen=True, slots=True)
 class FileUploadFailed:
     """A file that did not upload."""
@@ -455,14 +371,6 @@ class FileDownloadFailed:
     """An object that did not download."""
 
     request: DownloadRequest = field(repr=False)  # may contain SSE-C keys
-    error: Exception
-
-
-@dataclass(frozen=True, slots=True)
-class ObjectCopyFailed:
-    """An object that was not copied."""
-
-    request: CopyRequest = field(repr=False)  # may contain SSE-C keys
     error: Exception
 
 
@@ -532,13 +440,6 @@ class SourceFileChangedError(OSError):
     """The source file changed between starting and finishing an upload."""
 
 
-def _validate_sizes(target: int, threshold: int) -> None:
-    if not 0 < target <= _MAX_PART_SIZE:
-        raise ValueError("target_part_size_bytes must be positive and at most 5 GiB")
-    if threshold < 0:
-        raise ValueError("multipart_upload_threshold_bytes cannot be negative")
-
-
 def _multipart_size(total: int, target: int) -> int:
     size = max(_MIN_PART_SIZE, target, -(-total // _MAX_PARTS))
     if size > _MAX_PART_SIZE:
@@ -555,56 +456,15 @@ def _is_invalid_range(error: Exception) -> bool:
 
 
 def _download_bounds(
-    content_range: str | None,
-    content_length: int | None,
-    *,
-    number: int,
-    transferred: int,
-    total: int | None,
-    range_size: int | None,
-) -> tuple[int, int, int]:
-    """Check the response before yielding bytes. The returned end is exclusive."""
-    if content_range is not None:
-        bounds, raw_total = content_range.removeprefix("bytes ").split("/")
-        first, last = bounds.split("-")
-        offset, end, reported = int(first), int(last) + 1, int(raw_total)
-    elif number == 1 and content_length is not None:
-        offset = 0
-        end = reported = content_length
-    else:
-        raise OSError("S3 response is missing its content range")
-    if (
-        offset != transferred
-        or end > reported
-        or (end <= offset and (reported != 0 or end != 0))
-        or (total is not None and reported != total)
-        or (content_length is not None and content_length != end - offset)
-        or (range_size is not None and end != min(offset + range_size, reported))
-    ):
-        raise OSError("Inconsistent S3 content range or length")
-    return offset, end, reported
-
-
-def _release_frames(error: Exception) -> None:
-    # Earlier Python versions can finalize a suspended generator or coroutine
-    # if its frame appears in a shared exception's traceback.
-    if sys.version_info < (3, 13):
-        return
-    # Keep the original exception and traceback locations for diagnosis, but
-    # release completed frames holding request bodies, buffers or responses.
-    pending: list[BaseException] = [error]
-    seen: set[int] = set()
-    while pending:
-        current = pending.pop()
-        if id(current) in seen:
-            continue
-        seen.add(id(current))
-        if current.__traceback__ is not None:
-            traceback.clear_frames(current.__traceback__)
-        if current.__cause__ is not None:
-            pending.append(current.__cause__)
-        if current.__context__ is not None:
-            pending.append(current.__context__)
+    content_range: str | None, content_length: int | None
+) -> tuple[int, int]:
+    """Where a response starts in the object, and the size of the object."""
+    if content_range is None:
+        # the whole object in one response
+        assert content_length is not None
+        return 0, content_length
+    bounds, total = content_range.removeprefix("bytes ").split("/")
+    return int(bounds.split("-")[0]), int(total)
 
 
 def _directory_parent(root: Path, destination: Path) -> tuple[Path, int | None]:
@@ -660,25 +520,6 @@ def _partial_path(state: DownloadCheckpoint) -> Path:
     ):
         raise ValueError("Invalid temporary path in download checkpoint")
     return candidate
-
-
-def _abort_download(state: DownloadCheckpoint) -> None:
-    if "temporary_file" in state:
-        candidate = _partial_path(state)
-        try:
-            info = candidate.lstat()
-        except FileNotFoundError:
-            pass
-        else:
-            if (
-                not stat_mode.S_ISREG(info.st_mode)
-                or info.st_nlink != 1
-                or info.st_dev != state.get("file_device")
-                or info.st_ino != state.get("file_inode")
-            ):
-                raise ValueError("Refusing to delete a different partial file")
-            candidate.unlink(missing_ok=True)
-    state.clear()
 
 
 def _prefix_crc32(fd: int, length: int) -> int:
@@ -1106,7 +947,6 @@ class Upload:
         expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
         checkpoint: Optional[UploadCheckpoint] = None,
     ):
-        _validate_sizes(part_size, multipart_threshold)
         self._source_stat: os.stat_result
         self._active = False
         self._requested_part_size = part_size
@@ -1307,7 +1147,6 @@ class Upload:
                 checkpoint.pop("source_device", None)
                 # the parts already sent fix the part size
                 self._part_size = checkpoint["part_size"]
-                _validate_sizes(self._part_size, self._multipart_threshold)
                 if self.total_bytes > self._part_size * _MAX_PARTS or (
                     self.total_bytes > self._part_size
                     and self._part_size < _MIN_PART_SIZE
@@ -1677,7 +1516,6 @@ class Copy:
             capo_s3.types.account_id.AccountId
         ] = None,
     ):
-        _validate_sizes(part_size, multipart_threshold)
         self._client = client
         self._source_bucket = source_bucket
         self._source_key = source_key
@@ -1735,57 +1573,6 @@ class Copy:
         self._expected_bucket_owner = expected_bucket_owner
         self._expected_source_bucket_owner = expected_source_bucket_owner
         self._copy_source = _copy_source(source_bucket, source_key, source_version_id)
-        # what the copy was asked for, as copy_directory hands it on
-        self.request: CopyRequest = {
-            "source_bucket": source_bucket,
-            "source_key": source_key,
-            "bucket": bucket,
-            "key": key,
-            "source_version_id": source_version_id,
-            "acl": acl,
-            "cache_control": cache_control,
-            "checksum_algorithm": checksum_algorithm,
-            "content_disposition": content_disposition,
-            "content_encoding": content_encoding,
-            "content_language": content_language,
-            "content_type": content_type,
-            "copy_source_if_match": copy_source_if_match,
-            "copy_source_if_modified_since": copy_source_if_modified_since,
-            "copy_source_if_none_match": copy_source_if_none_match,
-            "copy_source_if_unmodified_since": copy_source_if_unmodified_since,
-            "expires": expires,
-            "grant_full_control": grant_full_control,
-            "grant_read": grant_read,
-            "grant_read_acp": grant_read_acp,
-            "grant_write_acp": grant_write_acp,
-            "if_match": if_match,
-            "if_none_match": if_none_match,
-            "metadata": metadata,
-            "metadata_directive": metadata_directive,
-            "tagging_directive": tagging_directive,
-            "server_side_encryption": server_side_encryption,
-            "storage_class": storage_class,
-            "website_redirect_location": website_redirect_location,
-            "sse_customer_algorithm": sse_customer_algorithm,
-            "sse_customer_key": sse_customer_key,
-            "sse_customer_key_md5": sse_customer_key_md5,
-            "ssekms_key_id": ssekms_key_id,
-            "ssekms_encryption_context": ssekms_encryption_context,
-            "bucket_key_enabled": bucket_key_enabled,
-            "copy_source_sse_customer_algorithm": copy_source_sse_customer_algorithm,
-            "copy_source_sse_customer_key": copy_source_sse_customer_key,
-            "copy_source_sse_customer_key_md5": copy_source_sse_customer_key_md5,
-            "request_payer": request_payer,
-            "tagging": tagging,
-            "object_lock_mode": object_lock_mode,
-            "object_lock_retain_until_date": object_lock_retain_until_date,
-            "object_lock_legal_hold_status": object_lock_legal_hold_status,
-            "object_lock_event_hold": object_lock_event_hold,
-            "object_lock_event_hold_duration_days": object_lock_event_hold_duration_days,
-            "object_lock_event_hold_duration_years": object_lock_event_hold_duration_years,
-            "expected_bucket_owner": expected_bucket_owner,
-            "expected_source_bucket_owner": expected_source_bucket_owner,
-        }
         self._e_tag: str | None = None
         self.total_bytes: int  # set on enter
         self._parts: list[capo_s3.types.completed_part.CompletedPart] = []
@@ -2111,9 +1898,6 @@ class TransferManager:
         multipart_upload_threshold_bytes: int,
         multipart_download_type: Literal["part", "range"],
     ):
-        _validate_sizes(target_part_size_bytes, multipart_upload_threshold_bytes)
-        if multipart_download_type not in ("part", "range"):
-            raise ValueError("multipart_download_type must be 'part' or 'range'")
         self.client = client
         self.target_part_size_bytes = target_part_size_bytes
         self.multipart_upload_threshold_bytes = multipart_upload_threshold_bytes
@@ -2468,27 +2252,6 @@ class TransferManager:
         assert upload.output is not None
         return upload.output
 
-    def abort_upload(
-        self,
-        checkpoint: UploadCheckpoint,
-        *,
-        config_overrides: Optional[S3ClientConfig] = None,
-    ) -> None:
-        """Give up on the upload ``checkpoint`` records: abort its multipart upload, so S3
-        stops keeping, and billing for, its parts, and empty the checkpoint.
-        """
-        if "upload_id" in checkpoint:
-            request = checkpoint["request"]
-            self.client.abort_multipart_upload(
-                bucket=request["bucket"],
-                key=request["key"],
-                upload_id=checkpoint["upload_id"],
-                config_overrides=config_overrides,
-                request_payer=request.get("request_payer"),
-                expected_bucket_owner=request.get("expected_bucket_owner"),
-            )
-        checkpoint.clear()
-
     def download_iter(
         self,
         bucket: capo_s3.types.bucket_name.BucketName,
@@ -2549,9 +2312,6 @@ class TransferManager:
             "download_type",
             overrides.get("multipart_download_type", self.multipart_download_type),
         )
-        _validate_sizes(part_size, self.multipart_upload_threshold_bytes)
-        if download_type not in ("part", "range"):
-            raise ValueError("multipart_download_type must be 'part' or 'range'")
         completed = state.get("completed_parts", [])
         state.update(
             {
@@ -2644,13 +2404,8 @@ class TransferManager:
             try:
                 with response as out:
                     opened = True
-                    offset, end, reported = _download_bounds(
-                        out.get("content_range"),
-                        out.get("content_length"),
-                        number=number,
-                        transferred=transferred,
-                        total=total,
-                        range_size=part_size if download_type == "range" else None,
+                    offset, reported = _download_bounds(
+                        out.get("content_range"), out.get("content_length")
                     )
                     if total is None:
                         total = state["total_bytes"] = reported
@@ -2659,15 +2414,11 @@ class TransferManager:
                     elif e_tag is not None and out.get("e_tag", e_tag) != e_tag:
                         raise OSError("S3 object changed during download")
                     for chunk in out["body"]:
-                        if offset + len(chunk) > end:
-                            raise OSError("S3 response exceeds its declared length")
                         transferred += len(chunk)
                         yield Downloaded(chunk, offset, transferred, total)
                         if staged:
                             prefix_crc = crc32(chunk, prefix_crc)
                         offset += len(chunk)
-                    if offset != end:
-                        raise OSError("Incomplete S3 response body")
             except Exception as error:
                 # Only opening the first range can signal an empty object.
                 # Never retry a failed read, write or close as an empty GET.
@@ -2772,8 +2523,7 @@ class TransferManager:
         /dev/stdout and /dev/fd/N, and special files such as /dev/null, stream
         directly without atomic replacement or partial resume.
         Directory downloads still reject symlinks and special files.
-        New regular files respect the umask. Replacements keep basic POSIX mode
-        bits. Use abort_download() to discard completed partial data.
+        New regular files respect the umask. Replacements keep basic POSIX mode bits.
         """
         events = self.download_iter(
             bucket,
@@ -2845,14 +2595,6 @@ class TransferManager:
             sse_customer_key=sse_customer_key,
             checkpoint=checkpoint,
         )
-
-    def abort_download(self, checkpoint: DownloadCheckpoint) -> None:
-        """Discard a stopped download's partial file and clear its checkpoint.
-
-        No S3 request is made. An absent partial is fine. If a different file
-        occupies its path, raise ValueError and preserve the checkpoint.
-        """
-        _abort_download(checkpoint)
 
     def resume_download(
         self,
@@ -3256,7 +2998,6 @@ class TransferManager:
         delimiter: str = "/",
         follow_symbolic_links: bool = False,
         max_depth: Optional[int] = None,
-        filter: Optional[Callable[[Path], bool]] = None,
         transform: Optional[Callable[[UploadRequest], UploadRequest]] = None,
         config_overrides: Optional[S3ClientConfig] = None,
         transfer_config_overrides: Optional[TransferConfig] = None,
@@ -3266,14 +3007,12 @@ class TransferManager:
         A file's key is its path below ``source``, its parts joined by ``delimiter``, after
         ``prefix`` and a ``delimiter``. Symbolic links are skipped unless
         ``follow_symbolic_links``; ``max_depth`` 1 takes only the files directly in ``source``.
-        ``filter`` picks the files, ``transform`` changes the arguments of one.
+        ``transform`` changes the arguments of one.
         """
         root = Path(source)
         if prefix and not prefix.endswith(delimiter):
             prefix += delimiter
         for path in _files(Path(source), follow_symbolic_links, max_depth):
-            if filter is not None and not filter(path):
-                continue
             key = prefix + delimiter.join(path.relative_to(root).parts)
             request: UploadRequest = {"source": path, "bucket": bucket, "key": key}
             if transform is not None:
@@ -3293,7 +3032,6 @@ class TransferManager:
         delimiter: str = "/",
         follow_symbolic_links: bool = False,
         max_depth: Optional[int] = None,
-        filter: Optional[Callable[[Path], bool]] = None,
         transform: Optional[Callable[[UploadRequest], UploadRequest]] = None,
         config_overrides: Optional[S3ClientConfig] = None,
         transfer_config_overrides: Optional[TransferConfig] = None,
@@ -3303,7 +3041,7 @@ class TransferManager:
         A file's key is its path below ``source``, its parts joined by ``delimiter``, after
         ``prefix`` and a ``delimiter``. Symbolic links are skipped unless
         ``follow_symbolic_links``; ``max_depth`` 1 takes only the files directly in ``source``.
-        ``filter`` picks the files, ``transform`` changes the arguments of one.
+        ``transform`` changes the arguments of one.
 
         Carries on past one that fails, as Java does, and returns those.
         """
@@ -3315,7 +3053,6 @@ class TransferManager:
             delimiter=delimiter,
             follow_symbolic_links=follow_symbolic_links,
             max_depth=max_depth,
-            filter=filter,
             transform=transform,
             config_overrides=config_overrides,
             transfer_config_overrides=transfer_config_overrides,
@@ -3325,7 +3062,6 @@ class TransferManager:
                     for _ in upload:
                         pass
             except Exception as error:
-                _release_frames(error)
                 failed.append(FileUploadFailed(upload.request, error))
         return failed
 
@@ -3347,8 +3083,6 @@ class TransferManager:
         ``delimiter`` marks a folder and is skipped, and a path outside ``destination`` fails.
         ``filter`` picks the objects, ``transform`` changes the arguments of one.
         """
-        if not delimiter:
-            raise ValueError("delimiter cannot be empty")
         root = Path(os.path.abspath(destination))
         for page in self.client.iter_list_objects_v2(
             bucket=bucket, prefix=prefix or None, config_overrides=config_overrides
@@ -3440,88 +3174,7 @@ class TransferManager:
                     for _ in download:
                         pass
             except Exception as error:
-                _release_frames(error)
                 failed.append(FileDownloadFailed(download.request, error))
-        return failed
-
-    def copy_directory_iter(
-        self,
-        source_bucket: capo_s3.types.bucket_name.BucketName,
-        bucket: capo_s3.types.bucket_name.BucketName,
-        *,
-        source_prefix: str = "",
-        prefix: str = "",
-        filter: Optional[Callable[[capo_s3.types.object.Object], bool]] = None,
-        transform: Optional[Callable[[CopyRequest], CopyRequest]] = None,
-        config_overrides: Optional[S3ClientConfig] = None,
-        transfer_config_overrides: Optional[TransferConfig] = None,
-    ) -> Iterator[Copy]:
-        """A copy for each object of ``source_bucket`` under ``source_prefix``, to run as one
-        from ``copy_iter``.
-
-        A copy's key is the source key with ``source_prefix`` swapped for ``prefix``. ``filter``
-        picks the objects, ``transform`` changes the arguments of one.
-        """
-        for page in self.client.iter_list_objects_v2(
-            bucket=source_bucket,
-            prefix=source_prefix or None,
-            config_overrides=config_overrides,
-        ):
-            for listed in page.get("contents", []):
-                assert "key" in listed
-                if filter is not None and not filter(listed):
-                    continue
-                request: CopyRequest = {
-                    "source_bucket": source_bucket,
-                    "source_key": listed["key"],
-                    "bucket": bucket,
-                    "key": prefix + listed["key"].removeprefix(source_prefix),
-                }
-                if transform is not None:
-                    request = transform(request)
-                yield self.copy_iter(
-                    **request,
-                    config_overrides=config_overrides,
-                    transfer_config_overrides=transfer_config_overrides,
-                )
-
-    def copy_directory(
-        self,
-        source_bucket: capo_s3.types.bucket_name.BucketName,
-        bucket: capo_s3.types.bucket_name.BucketName,
-        *,
-        source_prefix: str = "",
-        prefix: str = "",
-        filter: Optional[Callable[[capo_s3.types.object.Object], bool]] = None,
-        transform: Optional[Callable[[CopyRequest], CopyRequest]] = None,
-        config_overrides: Optional[S3ClientConfig] = None,
-        transfer_config_overrides: Optional[TransferConfig] = None,
-    ) -> list[ObjectCopyFailed]:
-        """Copy every object of ``source_bucket`` under ``source_prefix`` to ``bucket``.
-
-        A copy's key is the source key with ``source_prefix`` swapped for ``prefix``. ``filter``
-        picks the objects, ``transform`` changes the arguments of one.
-
-        Carries on past one that fails, as Java does, and returns those.
-        """
-        failed: list[ObjectCopyFailed] = []
-        for copy in self.copy_directory_iter(
-            source_bucket,
-            bucket,
-            source_prefix=source_prefix,
-            prefix=prefix,
-            filter=filter,
-            transform=transform,
-            config_overrides=config_overrides,
-            transfer_config_overrides=transfer_config_overrides,
-        ):
-            try:
-                with copy:
-                    for _ in copy:
-                        pass
-            except Exception as error:
-                _release_frames(error)
-                failed.append(ObjectCopyFailed(copy.request, error))
         return failed
 
 
@@ -3658,7 +3311,6 @@ class AsyncUpload:
         expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
         checkpoint: Optional[UploadCheckpoint] = None,
     ):
-        _validate_sizes(part_size, multipart_threshold)
         self._source_stat: os.stat_result
         self._active = False
         self._requested_part_size = part_size
@@ -3859,7 +3511,6 @@ class AsyncUpload:
                 checkpoint.pop("source_device", None)
                 # the parts already sent fix the part size
                 self._part_size = checkpoint["part_size"]
-                _validate_sizes(self._part_size, self._multipart_threshold)
                 if self.total_bytes > self._part_size * _MAX_PARTS or (
                     self.total_bytes > self._part_size
                     and self._part_size < _MIN_PART_SIZE
@@ -4230,7 +3881,6 @@ class AsyncCopy:
             capo_s3.types.account_id.AccountId
         ] = None,
     ):
-        _validate_sizes(part_size, multipart_threshold)
         self._client = client
         self._source_bucket = source_bucket
         self._source_key = source_key
@@ -4288,57 +3938,6 @@ class AsyncCopy:
         self._expected_bucket_owner = expected_bucket_owner
         self._expected_source_bucket_owner = expected_source_bucket_owner
         self._copy_source = _copy_source(source_bucket, source_key, source_version_id)
-        # what the copy was asked for, as copy_directory hands it on
-        self.request: CopyRequest = {
-            "source_bucket": source_bucket,
-            "source_key": source_key,
-            "bucket": bucket,
-            "key": key,
-            "source_version_id": source_version_id,
-            "acl": acl,
-            "cache_control": cache_control,
-            "checksum_algorithm": checksum_algorithm,
-            "content_disposition": content_disposition,
-            "content_encoding": content_encoding,
-            "content_language": content_language,
-            "content_type": content_type,
-            "copy_source_if_match": copy_source_if_match,
-            "copy_source_if_modified_since": copy_source_if_modified_since,
-            "copy_source_if_none_match": copy_source_if_none_match,
-            "copy_source_if_unmodified_since": copy_source_if_unmodified_since,
-            "expires": expires,
-            "grant_full_control": grant_full_control,
-            "grant_read": grant_read,
-            "grant_read_acp": grant_read_acp,
-            "grant_write_acp": grant_write_acp,
-            "if_match": if_match,
-            "if_none_match": if_none_match,
-            "metadata": metadata,
-            "metadata_directive": metadata_directive,
-            "tagging_directive": tagging_directive,
-            "server_side_encryption": server_side_encryption,
-            "storage_class": storage_class,
-            "website_redirect_location": website_redirect_location,
-            "sse_customer_algorithm": sse_customer_algorithm,
-            "sse_customer_key": sse_customer_key,
-            "sse_customer_key_md5": sse_customer_key_md5,
-            "ssekms_key_id": ssekms_key_id,
-            "ssekms_encryption_context": ssekms_encryption_context,
-            "bucket_key_enabled": bucket_key_enabled,
-            "copy_source_sse_customer_algorithm": copy_source_sse_customer_algorithm,
-            "copy_source_sse_customer_key": copy_source_sse_customer_key,
-            "copy_source_sse_customer_key_md5": copy_source_sse_customer_key_md5,
-            "request_payer": request_payer,
-            "tagging": tagging,
-            "object_lock_mode": object_lock_mode,
-            "object_lock_retain_until_date": object_lock_retain_until_date,
-            "object_lock_legal_hold_status": object_lock_legal_hold_status,
-            "object_lock_event_hold": object_lock_event_hold,
-            "object_lock_event_hold_duration_days": object_lock_event_hold_duration_days,
-            "object_lock_event_hold_duration_years": object_lock_event_hold_duration_years,
-            "expected_bucket_owner": expected_bucket_owner,
-            "expected_source_bucket_owner": expected_source_bucket_owner,
-        }
         self._e_tag: str | None = None
         self.total_bytes: int  # set on enter
         self._parts: list[capo_s3.types.completed_part.CompletedPart] = []
@@ -4665,9 +4264,6 @@ class AsyncTransferManager:
         multipart_upload_threshold_bytes: int,
         multipart_download_type: Literal["part", "range"],
     ):
-        _validate_sizes(target_part_size_bytes, multipart_upload_threshold_bytes)
-        if multipart_download_type not in ("part", "range"):
-            raise ValueError("multipart_download_type must be 'part' or 'range'")
         self.client = client
         self.target_part_size_bytes = target_part_size_bytes
         self.multipart_upload_threshold_bytes = multipart_upload_threshold_bytes
@@ -5022,27 +4618,6 @@ class AsyncTransferManager:
         assert upload.output is not None
         return upload.output
 
-    async def abort_upload(
-        self,
-        checkpoint: UploadCheckpoint,
-        *,
-        config_overrides: Optional[AsyncS3ClientConfig] = None,
-    ) -> None:
-        """Give up on the upload ``checkpoint`` records: abort its multipart upload, so S3
-        stops keeping, and billing for, its parts, and empty the checkpoint.
-        """
-        if "upload_id" in checkpoint:
-            request = checkpoint["request"]
-            await self.client.abort_multipart_upload(
-                bucket=request["bucket"],
-                key=request["key"],
-                upload_id=checkpoint["upload_id"],
-                config_overrides=config_overrides,
-                request_payer=request.get("request_payer"),
-                expected_bucket_owner=request.get("expected_bucket_owner"),
-            )
-        checkpoint.clear()
-
     async def download_iter(
         self,
         bucket: capo_s3.types.bucket_name.BucketName,
@@ -5103,9 +4678,6 @@ class AsyncTransferManager:
             "download_type",
             overrides.get("multipart_download_type", self.multipart_download_type),
         )
-        _validate_sizes(part_size, self.multipart_upload_threshold_bytes)
-        if download_type not in ("part", "range"):
-            raise ValueError("multipart_download_type must be 'part' or 'range'")
         completed = state.get("completed_parts", [])
         state.update(
             {
@@ -5198,13 +4770,8 @@ class AsyncTransferManager:
             try:
                 async with _shielded_response(response) as out:
                     opened = True
-                    offset, end, reported = _download_bounds(
-                        out.get("content_range"),
-                        out.get("content_length"),
-                        number=number,
-                        transferred=transferred,
-                        total=total,
-                        range_size=part_size if download_type == "range" else None,
+                    offset, reported = _download_bounds(
+                        out.get("content_range"), out.get("content_length")
                     )
                     if total is None:
                         total = state["total_bytes"] = reported
@@ -5213,15 +4780,11 @@ class AsyncTransferManager:
                     elif e_tag is not None and out.get("e_tag", e_tag) != e_tag:
                         raise OSError("S3 object changed during download")
                     async for chunk in out["body"]:
-                        if offset + len(chunk) > end:
-                            raise OSError("S3 response exceeds its declared length")
                         transferred += len(chunk)
                         yield Downloaded(chunk, offset, transferred, total)
                         if staged:
                             prefix_crc = crc32(chunk, prefix_crc)
                         offset += len(chunk)
-                    if offset != end:
-                        raise OSError("Incomplete S3 response body")
             except Exception as error:
                 # Only opening the first range can signal an empty object.
                 # Never retry a failed read, write or close as an empty GET.
@@ -5326,8 +4889,7 @@ class AsyncTransferManager:
         /dev/stdout and /dev/fd/N, and special files such as /dev/null, stream
         directly without atomic replacement or partial resume.
         Directory downloads still reject symlinks and special files.
-        New regular files respect the umask. Replacements keep basic POSIX mode
-        bits. Use abort_download() to discard completed partial data.
+        New regular files respect the umask. Replacements keep basic POSIX mode bits.
         """
         events = self.download_iter(
             bucket,
@@ -5399,15 +4961,6 @@ class AsyncTransferManager:
             sse_customer_key=sse_customer_key,
             checkpoint=checkpoint,
         )
-
-    async def abort_download(self, checkpoint: DownloadCheckpoint) -> None:
-        """Discard a stopped download's partial file and clear its checkpoint.
-
-        No S3 request is made. An absent partial is fine. If a different file
-        occupies its path, raise ValueError and preserve the checkpoint.
-        """
-        with anyio.CancelScope(shield=True):
-            await anyio.to_thread.run_sync(_abort_download, checkpoint)
 
     async def resume_download(
         self,
@@ -5811,7 +5364,6 @@ class AsyncTransferManager:
         delimiter: str = "/",
         follow_symbolic_links: bool = False,
         max_depth: Optional[int] = None,
-        filter: Optional[Callable[[Path], bool]] = None,
         transform: Optional[Callable[[UploadRequest], UploadRequest]] = None,
         config_overrides: Optional[AsyncS3ClientConfig] = None,
         transfer_config_overrides: Optional[TransferConfig] = None,
@@ -5821,7 +5373,7 @@ class AsyncTransferManager:
         A file's key is its path below ``source``, its parts joined by ``delimiter``, after
         ``prefix`` and a ``delimiter``. Symbolic links are skipped unless
         ``follow_symbolic_links``; ``max_depth`` 1 takes only the files directly in ``source``.
-        ``filter`` picks the files, ``transform`` changes the arguments of one.
+        ``transform`` changes the arguments of one.
         """
         root = Path(source)
         if prefix and not prefix.endswith(delimiter):
@@ -5829,8 +5381,6 @@ class AsyncTransferManager:
         async for path in _async_files(
             anyio.Path(source), follow_symbolic_links, max_depth
         ):
-            if filter is not None and not filter(path):
-                continue
             key = prefix + delimiter.join(path.relative_to(root).parts)
             request: UploadRequest = {"source": path, "bucket": bucket, "key": key}
             if transform is not None:
@@ -5850,7 +5400,6 @@ class AsyncTransferManager:
         delimiter: str = "/",
         follow_symbolic_links: bool = False,
         max_depth: Optional[int] = None,
-        filter: Optional[Callable[[Path], bool]] = None,
         transform: Optional[Callable[[UploadRequest], UploadRequest]] = None,
         config_overrides: Optional[AsyncS3ClientConfig] = None,
         transfer_config_overrides: Optional[TransferConfig] = None,
@@ -5860,7 +5409,7 @@ class AsyncTransferManager:
         A file's key is its path below ``source``, its parts joined by ``delimiter``, after
         ``prefix`` and a ``delimiter``. Symbolic links are skipped unless
         ``follow_symbolic_links``; ``max_depth`` 1 takes only the files directly in ``source``.
-        ``filter`` picks the files, ``transform`` changes the arguments of one.
+        ``transform`` changes the arguments of one.
 
         Carries on past one that fails, as Java does, and returns those.
         """
@@ -5872,7 +5421,6 @@ class AsyncTransferManager:
             delimiter=delimiter,
             follow_symbolic_links=follow_symbolic_links,
             max_depth=max_depth,
-            filter=filter,
             transform=transform,
             config_overrides=config_overrides,
             transfer_config_overrides=transfer_config_overrides,
@@ -5882,7 +5430,6 @@ class AsyncTransferManager:
                     async for _ in upload:
                         pass
             except Exception as error:
-                _release_frames(error)
                 failed.append(FileUploadFailed(upload.request, error))
         return failed
 
@@ -5904,8 +5451,6 @@ class AsyncTransferManager:
         ``delimiter`` marks a folder and is skipped, and a path outside ``destination`` fails.
         ``filter`` picks the objects, ``transform`` changes the arguments of one.
         """
-        if not delimiter:
-            raise ValueError("delimiter cannot be empty")
         root = Path(os.path.abspath(destination))
         async for page in self.client.iter_list_objects_v2(
             bucket=bucket, prefix=prefix or None, config_overrides=config_overrides
@@ -5997,86 +5542,5 @@ class AsyncTransferManager:
                     async for _ in download:
                         pass
             except Exception as error:
-                _release_frames(error)
                 failed.append(FileDownloadFailed(download.request, error))
-        return failed
-
-    async def copy_directory_iter(
-        self,
-        source_bucket: capo_s3.types.bucket_name.BucketName,
-        bucket: capo_s3.types.bucket_name.BucketName,
-        *,
-        source_prefix: str = "",
-        prefix: str = "",
-        filter: Optional[Callable[[capo_s3.types.object.Object], bool]] = None,
-        transform: Optional[Callable[[CopyRequest], CopyRequest]] = None,
-        config_overrides: Optional[AsyncS3ClientConfig] = None,
-        transfer_config_overrides: Optional[TransferConfig] = None,
-    ) -> AsyncIterator[AsyncCopy]:
-        """A copy for each object of ``source_bucket`` under ``source_prefix``, to run as one
-        from ``copy_iter``.
-
-        A copy's key is the source key with ``source_prefix`` swapped for ``prefix``. ``filter``
-        picks the objects, ``transform`` changes the arguments of one.
-        """
-        async for page in self.client.iter_list_objects_v2(
-            bucket=source_bucket,
-            prefix=source_prefix or None,
-            config_overrides=config_overrides,
-        ):
-            for listed in page.get("contents", []):
-                assert "key" in listed
-                if filter is not None and not filter(listed):
-                    continue
-                request: CopyRequest = {
-                    "source_bucket": source_bucket,
-                    "source_key": listed["key"],
-                    "bucket": bucket,
-                    "key": prefix + listed["key"].removeprefix(source_prefix),
-                }
-                if transform is not None:
-                    request = transform(request)
-                yield self.copy_iter(
-                    **request,
-                    config_overrides=config_overrides,
-                    transfer_config_overrides=transfer_config_overrides,
-                )
-
-    async def copy_directory(
-        self,
-        source_bucket: capo_s3.types.bucket_name.BucketName,
-        bucket: capo_s3.types.bucket_name.BucketName,
-        *,
-        source_prefix: str = "",
-        prefix: str = "",
-        filter: Optional[Callable[[capo_s3.types.object.Object], bool]] = None,
-        transform: Optional[Callable[[CopyRequest], CopyRequest]] = None,
-        config_overrides: Optional[AsyncS3ClientConfig] = None,
-        transfer_config_overrides: Optional[TransferConfig] = None,
-    ) -> list[ObjectCopyFailed]:
-        """Copy every object of ``source_bucket`` under ``source_prefix`` to ``bucket``.
-
-        A copy's key is the source key with ``source_prefix`` swapped for ``prefix``. ``filter``
-        picks the objects, ``transform`` changes the arguments of one.
-
-        Carries on past one that fails, as Java does, and returns those.
-        """
-        failed: list[ObjectCopyFailed] = []
-        async for copy in self.copy_directory_iter(
-            source_bucket,
-            bucket,
-            source_prefix=source_prefix,
-            prefix=prefix,
-            filter=filter,
-            transform=transform,
-            config_overrides=config_overrides,
-            transfer_config_overrides=transfer_config_overrides,
-        ):
-            try:
-                async with copy:
-                    async for _ in copy:
-                        pass
-            except Exception as error:
-                _release_frames(error)
-                failed.append(ObjectCopyFailed(copy.request, error))
         return failed

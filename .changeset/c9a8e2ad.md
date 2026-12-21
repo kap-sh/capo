@@ -27,4 +27,4 @@ async with AsyncS3Client(region="us-east-1") as s3:
     await manager.download("my-bucket", "video.mp4", "copy.mp4")
 ```
 
-Uploads raise `target_part_size_bytes` to S3's minimum of 5 MiB, and to what keeps a file within 10,000 parts. An empty file always goes up in one `put_object`, and a file over 5 GiB always in parts. A setting S3 cannot take, such as a part size of 0, raises `ValueError`. An empty object now downloads in `"range"` mode too, where S3 answered `InvalidRange` before. A failed abort no longer replaces the error that failed the upload. A destination that is not a regular file, such as `/dev/stdout`, is still written to directly.
+Uploads raise `target_part_size_bytes` to S3's minimum of 5 MiB, and to what keeps a file within 10,000 parts. An empty file always goes up in one `put_object`, and a file over 5 GiB always in parts. An empty object now downloads in `"range"` mode too, where S3 answered `InvalidRange` before. A failed abort no longer replaces the error that failed the upload. A destination that is not a regular file, such as `/dev/stdout`, is still written to directly.

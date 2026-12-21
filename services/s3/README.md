@@ -249,8 +249,8 @@ async def main():
         checkpoint = json.loads(saved)
         await manager.resume_upload(checkpoint)
 
-        # Or give up: abort_upload stops S3 keeping, and billing for, the parts
-        await manager.abort_upload(checkpoint)
+        # Or give up: aborting the multipart upload stops S3 keeping, and billing for, the parts
+        await s3.abort_multipart_upload("my-bucket", "video.mp4", checkpoint["upload_id"])
 
         # A download picks up the same way. What arrived waits in a hidden file next to
         # copy.mp4, which replaces it once the object is whole
@@ -259,9 +259,6 @@ async def main():
             await manager.download("my-bucket", "video.mp4", "copy.mp4", checkpoint=download_checkpoint)
         except Exception:
             await manager.resume_download(download_checkpoint)
-
-        # Or give up: abort_download deletes the hidden file
-        await manager.abort_download(download_checkpoint)
 ```
 
 ```python
@@ -312,20 +309,16 @@ async def main():
         for failure in failed:
             print(f"{failure.request['source']} failed: {failure.error}")
 
-        # Download every object under backup/ into restored/, and copy them
-        # to other-bucket under photos/
+        # Download every object under backup/ into restored/
         await manager.download_directory("my-bucket", "restored", prefix="backup/")
-        await manager.copy_directory("my-bucket", "other-bucket", source_prefix="backup/", prefix="photos/")
 
-        # filter picks the files; transform changes the arguments of each one,
-        # which take the keywords of upload
+        # transform changes the arguments of each upload, which take the keywords of upload
         def with_checksum(request: UploadRequest) -> UploadRequest:
             return {**request, "checksum_algorithm": "CRC32"}
 
         await manager.upload_directory(
             "photos",
             "my-bucket",
-            filter=lambda path: path.suffix == ".jpg",
             transform=with_checksum,
         )
 

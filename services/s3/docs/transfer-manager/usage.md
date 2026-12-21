@@ -294,7 +294,7 @@ into memory, another file, or a stream.
 If you stop before the last event, close the iterator, with `contextlib.aclosing` or
 `contextlib.closing`, so that the response it is reading is closed too.
 
-## Upload, download and copy a directory
+## Upload and download a directory
 
 `upload_directory` uploads every file under a directory. A file's key is its path below the
 directory, after `prefix`: with `prefix="backup"`, `photos/2026/cat.jpg` goes up as
@@ -324,24 +324,22 @@ destination, at its key after the prefix. A key ending in `/` is the marker of a
 is skipped. A key that would land outside the destination, such as one with `../` in it
 or one that leads through a symbolic link, fails instead of writing there, and a download
 that fails leaves no file behind.
-`copy_directory` copies every object under `source_prefix` to a key under `prefix`.
 
 === "Async"
 
     ```python
     await manager.download_directory("my-bucket", "restored", prefix="backup/")
-    await manager.copy_directory("my-bucket", "archive-bucket", source_prefix="backup/", prefix="photos/")
     ```
 
 === "Sync"
 
     ```python
     manager.download_directory("my-bucket", "restored", prefix="backup/")
-    manager.copy_directory("my-bucket", "archive-bucket", source_prefix="backup/", prefix="photos/")
     ```
 
-All three take `filter`, which picks the files or objects, and `transform`, which changes
-the arguments of each transfer. The arguments are those of `upload`, `download` or `copy`.
+Both take `transform`, which changes the arguments of each transfer. The arguments are
+those of `upload` or `download`. `download_directory` also takes `filter`, which picks the
+objects.
 
 === "Async"
 
@@ -356,7 +354,6 @@ the arguments of each transfer. The arguments are those of `upload`, `download` 
     await manager.upload_directory(
         "photos",
         "my-bucket",
-        filter=lambda path: path.suffix == ".jpg",
         transform=with_checksum,
     )
     ```
@@ -374,7 +371,6 @@ the arguments of each transfer. The arguments are those of `upload`, `download` 
     manager.upload_directory(
         "photos",
         "my-bucket",
-        filter=lambda path: path.suffix == ".jpg",
         transform=with_checksum,
     )
     ```
@@ -465,18 +461,20 @@ resume once more. The checkpoint is emptied once the transfer completes.
 !!! warning "A kept upload is billed"
     With a checkpoint, an upload that fails or is left early keeps its multipart upload
     open, since that is what a resume continues. S3 keeps, and bills for, its parts until
-    `resume_upload` completes it or `abort_upload` gives it up:
+    `resume_upload` completes it or you abort it yourself:
 
     === "Async"
 
         ```python
-        await manager.abort_upload(checkpoint)
+        request = checkpoint["request"]
+        await s3.abort_multipart_upload(request["bucket"], request["key"], checkpoint["upload_id"])
         ```
 
     === "Sync"
 
         ```python
-        manager.abort_upload(checkpoint)
+        request = checkpoint["request"]
+        s3.abort_multipart_upload(request["bucket"], request["key"], checkpoint["upload_id"])
         ```
 
     A process that crashes never gets to either, so add a
@@ -513,18 +511,24 @@ missing parts as `download_iter` would.
         manager.resume_download(checkpoint)
     ```
 
-`abort_download` gives a download up instead: it deletes the hidden file and empties the
-checkpoint. Call it too before you start over, if the object changed and S3 refuses the
-resume with `PreconditionFailed`.
+To give a download up instead, delete the hidden file, which the checkpoint names as
+`temporary_file`. Do that too before you start over with an empty checkpoint, if the object
+changed and S3 refuses the resume with `PreconditionFailed`.
 
 === "Async"
 
     ```python
-    await manager.abort_download(checkpoint)
+    import os
+
+    if "temporary_file" in checkpoint:
+        os.remove(checkpoint["temporary_file"])
     ```
 
 === "Sync"
 
     ```python
-    manager.abort_download(checkpoint)
+    import os
+
+    if "temporary_file" in checkpoint:
+        os.remove(checkpoint["temporary_file"])
     ```

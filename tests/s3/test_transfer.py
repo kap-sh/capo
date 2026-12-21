@@ -353,24 +353,6 @@ class TestAsyncTransferManager:  # unasync: generate
         await async_transfer_manager.download(bucket, "resumed.bin", tmp_path / "destination")
         assert sha256_of(tmp_path / "destination") == sha256_of(source)
 
-    @needs_threads
-    async def test_abort_upload_gives_up_a_kept_upload(
-        self, async_s3: AsyncS3Client, async_transfer_manager: AsyncTransferManager, bucket: str, tmp_path: Path
-    ):
-        source = random_file(tmp_path / "source", PART + 1)
-        checkpoint: UploadCheckpoint = {}
-        upload = async_transfer_manager.upload_iter(source, bucket, "abandoned.bin", checkpoint=checkpoint)
-        async with upload:
-            async for _ in upload:
-                break
-        assert len((await async_s3.list_multipart_uploads(bucket)).get("uploads", [])) == 1
-
-        await async_transfer_manager.abort_upload(checkpoint)
-        assert checkpoint == {}
-        assert (await async_s3.list_multipart_uploads(bucket)).get("uploads", []) == []
-        with pytest.raises(NotFound):
-            await async_s3.head_object(bucket, "abandoned.bin")
-
     @pytest.mark.parametrize("download_type", DOWNLOAD_TYPES)
     @needs_threads
     async def test_paused_download_resumes_from_its_checkpoint_alone(
@@ -562,15 +544,10 @@ class TestAsyncTransferManager:  # unasync: generate
         resumed: UploadCheckpoint = json.loads(json.dumps(checkpoint))
         with pytest.raises(ConnectionError):
             await async_transfer_manager.resume_upload(resumed)
-        # the stale upload is gone and the restart's is kept, with the arguments to finish or abort it
+        # the stale upload is gone and the restart's is kept, with the arguments to finish it
         uploads = (await async_s3.list_multipart_uploads(bucket)).get("uploads", [])
         assert [u.get("upload_id") for u in uploads] == [resumed.get("upload_id")]
         assert resumed.get("upload_id") != stale
-
-        resumed = json.loads(json.dumps(resumed))
-        await async_transfer_manager.abort_upload(resumed)
-        assert resumed == {}
-        assert (await async_s3.list_multipart_uploads(bucket)).get("uploads", []) == []
 
     @pytest.mark.parametrize("algorithm", ["CRC32", "SHA256"])
     @needs_threads
@@ -616,37 +593,6 @@ class TestAsyncTransferManager:  # unasync: generate
         with pytest.raises(ServiceError) as info:
             await async_transfer_manager.resume_upload(checkpoint)
         assert info.value.code == "NoSuchUpload"
-
-    @needs_threads
-    async def test_abort_upload_of_an_upload_s3_no_longer_has_empties_the_checkpoint(
-        self,
-        async_s3: AsyncS3Client,
-        async_transfer_manager: AsyncTransferManager,
-        bucket: str,
-        tmp_path: Path,
-        s3_backend: str,
-        request: pytest.FixtureRequest,
-    ):
-        if s3_backend != "aws":
-            # AWS accepts aborting an upload it has already aborted
-            request.applymarker(
-                pytest.mark.xfail(
-                    strict=True,
-                    raises=ServiceError,
-                    reason=f"{s3_backend} answers NoSuchUpload, which abort_upload passes on, keeping the checkpoint, "
-                    "so a checkpoint whose upload a lifecycle rule aborted can never be given up",
-                )
-            )
-        source = random_file(tmp_path / "source", 2 * PART + 1)
-        checkpoint: UploadCheckpoint = {}
-        upload = async_transfer_manager.upload_iter(source, bucket, "expired.bin", checkpoint=checkpoint)
-        async with upload:
-            async for _ in upload:
-                break
-        await async_s3.abort_multipart_upload(bucket, "expired.bin", checkpoint["upload_id"])
-
-        await async_transfer_manager.abort_upload(checkpoint)
-        assert checkpoint == {}
 
     @pytest.mark.parametrize("fail_on", [1, 2], ids=["before-the-size-is-known", "after-part-1"])
     @pytest.mark.parametrize("download_type", DOWNLOAD_TYPES)
@@ -728,29 +674,24 @@ class TestAsyncTransferManager:  # unasync: generate
         assert info.value.code == "PreconditionFailed"
 
     @needs_threads
-    async def test_directory_round_trips_through_upload_copy_and_download(
+    async def test_directory_round_trips_through_upload_and_download(
         self, async_s3: AsyncS3Client, async_transfer_manager: AsyncTransferManager, bucket: str, tmp_path: Path
     ):
         source = tmp_path / "source"
         (source / "photos" / "2026").mkdir(parents=True)
         random_file(source / "notes.txt", 10)
-        random_file(source / "photos" / "cat.jpg", PART + 1)  # goes up and is copied in parts
+        random_file(source / "photos" / "cat.jpg", PART + 1)  # goes up in parts
         random_file(source / "photos" / "2026" / "dog.jpg", 1)
 
         assert await async_transfer_manager.upload_directory(source, bucket, prefix="backup") == []
-        copied = await async_transfer_manager.copy_directory(bucket, bucket, source_prefix="backup/", prefix="copy/")
-        assert copied == []
         restored = tmp_path / "restored"
-        assert await async_transfer_manager.download_directory(bucket, restored, prefix="copy/") == []
+        assert await async_transfer_manager.download_directory(bucket, restored, prefix="backup/") == []
 
         listed = await async_s3.list_objects_v2(bucket)
         assert sorted(item.get("key") for item in listed.get("contents", [])) == [
             "backup/notes.txt",
             "backup/photos/2026/dog.jpg",
             "backup/photos/cat.jpg",
-            "copy/notes.txt",
-            "copy/photos/2026/dog.jpg",
-            "copy/photos/cat.jpg",
         ]
         assert digests(restored) == digests(source)
 
@@ -1028,24 +969,6 @@ class TestTransferManager:  # unasync: generated
         transfer_manager.download(bucket, "resumed.bin", tmp_path / "destination")
         assert sha256_of(tmp_path / "destination") == sha256_of(source)
 
-    @needs_threads
-    def test_abort_upload_gives_up_a_kept_upload(
-        self, s3: S3Client, transfer_manager: TransferManager, bucket: str, tmp_path: Path
-    ):
-        source = random_file(tmp_path / "source", PART + 1)
-        checkpoint: UploadCheckpoint = {}
-        upload = transfer_manager.upload_iter(source, bucket, "abandoned.bin", checkpoint=checkpoint)
-        with upload:
-            for _ in upload:
-                break
-        assert len((s3.list_multipart_uploads(bucket)).get("uploads", [])) == 1
-
-        transfer_manager.abort_upload(checkpoint)
-        assert checkpoint == {}
-        assert (s3.list_multipart_uploads(bucket)).get("uploads", []) == []
-        with pytest.raises(NotFound):
-            s3.head_object(bucket, "abandoned.bin")
-
     @pytest.mark.parametrize("download_type", DOWNLOAD_TYPES)
     @needs_threads
     def test_paused_download_resumes_from_its_checkpoint_alone(
@@ -1237,15 +1160,10 @@ class TestTransferManager:  # unasync: generated
         resumed: UploadCheckpoint = json.loads(json.dumps(checkpoint))
         with pytest.raises(ConnectionError):
             transfer_manager.resume_upload(resumed)
-        # the stale upload is gone and the restart's is kept, with the arguments to finish or abort it
+        # the stale upload is gone and the restart's is kept, with the arguments to finish it
         uploads = (s3.list_multipart_uploads(bucket)).get("uploads", [])
         assert [u.get("upload_id") for u in uploads] == [resumed.get("upload_id")]
         assert resumed.get("upload_id") != stale
-
-        resumed = json.loads(json.dumps(resumed))
-        transfer_manager.abort_upload(resumed)
-        assert resumed == {}
-        assert (s3.list_multipart_uploads(bucket)).get("uploads", []) == []
 
     @pytest.mark.parametrize("algorithm", ["CRC32", "SHA256"])
     @needs_threads
@@ -1291,37 +1209,6 @@ class TestTransferManager:  # unasync: generated
         with pytest.raises(ServiceError) as info:
             transfer_manager.resume_upload(checkpoint)
         assert info.value.code == "NoSuchUpload"
-
-    @needs_threads
-    def test_abort_upload_of_an_upload_s3_no_longer_has_empties_the_checkpoint(
-        self,
-        s3: S3Client,
-        transfer_manager: TransferManager,
-        bucket: str,
-        tmp_path: Path,
-        s3_backend: str,
-        request: pytest.FixtureRequest,
-    ):
-        if s3_backend != "aws":
-            # AWS accepts aborting an upload it has already aborted
-            request.applymarker(
-                pytest.mark.xfail(
-                    strict=True,
-                    raises=ServiceError,
-                    reason=f"{s3_backend} answers NoSuchUpload, which abort_upload passes on, keeping the checkpoint, "
-                    "so a checkpoint whose upload a lifecycle rule aborted can never be given up",
-                )
-            )
-        source = random_file(tmp_path / "source", 2 * PART + 1)
-        checkpoint: UploadCheckpoint = {}
-        upload = transfer_manager.upload_iter(source, bucket, "expired.bin", checkpoint=checkpoint)
-        with upload:
-            for _ in upload:
-                break
-        s3.abort_multipart_upload(bucket, "expired.bin", checkpoint["upload_id"])
-
-        transfer_manager.abort_upload(checkpoint)
-        assert checkpoint == {}
 
     @pytest.mark.parametrize("fail_on", [1, 2], ids=["before-the-size-is-known", "after-part-1"])
     @pytest.mark.parametrize("download_type", DOWNLOAD_TYPES)
@@ -1403,29 +1290,24 @@ class TestTransferManager:  # unasync: generated
         assert info.value.code == "PreconditionFailed"
 
     @needs_threads
-    def test_directory_round_trips_through_upload_copy_and_download(
+    def test_directory_round_trips_through_upload_and_download(
         self, s3: S3Client, transfer_manager: TransferManager, bucket: str, tmp_path: Path
     ):
         source = tmp_path / "source"
         (source / "photos" / "2026").mkdir(parents=True)
         random_file(source / "notes.txt", 10)
-        random_file(source / "photos" / "cat.jpg", PART + 1)  # goes up and is copied in parts
+        random_file(source / "photos" / "cat.jpg", PART + 1)  # goes up in parts
         random_file(source / "photos" / "2026" / "dog.jpg", 1)
 
         assert transfer_manager.upload_directory(source, bucket, prefix="backup") == []
-        copied = transfer_manager.copy_directory(bucket, bucket, source_prefix="backup/", prefix="copy/")
-        assert copied == []
         restored = tmp_path / "restored"
-        assert transfer_manager.download_directory(bucket, restored, prefix="copy/") == []
+        assert transfer_manager.download_directory(bucket, restored, prefix="backup/") == []
 
         listed = s3.list_objects_v2(bucket)
         assert sorted(item.get("key") for item in listed.get("contents", [])) == [
             "backup/notes.txt",
             "backup/photos/2026/dog.jpg",
             "backup/photos/cat.jpg",
-            "copy/notes.txt",
-            "copy/photos/2026/dog.jpg",
-            "copy/photos/cat.jpg",
         ]
         assert digests(restored) == digests(source)
 

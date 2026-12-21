@@ -92,7 +92,6 @@ from ._transfer import AsyncDownload as AsyncDownload
 from ._transfer import AsyncTransferManager as AsyncTransferManager
 from ._transfer import AsyncUpload as AsyncUpload
 from ._transfer import Copy as Copy
-from ._transfer import CopyRequest as CopyRequest
 from ._transfer import Download as Download
 from ._transfer import DownloadCheckpoint as DownloadCheckpoint
 from ._transfer import DownloadCheckpointRequest as DownloadCheckpointRequest
@@ -100,7 +99,6 @@ from ._transfer import Downloaded as Downloaded
 from ._transfer import DownloadRequest as DownloadRequest
 from ._transfer import FileDownloadFailed as FileDownloadFailed
 from ._transfer import FileUploadFailed as FileUploadFailed
-from ._transfer import ObjectCopyFailed as ObjectCopyFailed
 from ._transfer import SourceFileChangedError as SourceFileChangedError
 from ._transfer import TransferConfig as TransferConfig
 from ._transfer import TransferManager as TransferManager

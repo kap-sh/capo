@@ -24,19 +24,11 @@ title: Events and settings
     options:
       heading_level: 2
 
-::: capo_s3._transfer.CopyRequest
-    options:
-      heading_level: 2
-
 ::: capo_s3._transfer.FileUploadFailed
     options:
       heading_level: 2
 
 ::: capo_s3._transfer.FileDownloadFailed
-    options:
-      heading_level: 2
-
-::: capo_s3._transfer.ObjectCopyFailed
     options:
       heading_level: 2
 
