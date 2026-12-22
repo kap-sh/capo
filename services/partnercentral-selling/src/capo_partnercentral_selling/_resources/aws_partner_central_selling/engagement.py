@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Any, Optional
 
 from capo_partnercentral_selling._services._pipeline import (
@@ -61,9 +62,11 @@ class Engagement:
     def create(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
         title: Optional[
             "capo_partnercentral_selling.types.engagement_title.EngagementTitle"
         ] = None,
@@ -123,7 +126,9 @@ class Engagement:
         )
         input_: capo_partnercentral_selling.types.create_engagement_request.CreateEngagementRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if title is not None:
             input_["title"] = title
@@ -511,9 +516,11 @@ class AsyncEngagement:
     async def create(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
         title: Optional[
             "capo_partnercentral_selling.types.engagement_title.EngagementTitle"
         ] = None,
@@ -574,7 +581,9 @@ class AsyncEngagement:
         )
         input_: capo_partnercentral_selling.types.create_engagement_request.CreateEngagementRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if title is not None:
             input_["title"] = title

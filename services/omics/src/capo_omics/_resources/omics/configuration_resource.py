@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Optional
 
 import capo_omics._auth._signers
@@ -44,13 +45,15 @@ class ConfigurationResource:
         self,
         name: "capo_omics.types.configuration_name.ConfigurationName",
         run_configurations: "capo_omics.types.run_configurations.RunConfigurations",
-        request_id: "capo_omics.types.configuration_request_id.ConfigurationRequestId",
         *,
         config_overrides: Optional[OmicsClientConfig] = None,
         description: Optional[
             "capo_omics.types.configuration_description.ConfigurationDescription"
         ] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
+        request_id: Optional[
+            "capo_omics.types.configuration_request_id.ConfigurationRequestId"
+        ] = None,
     ) -> "capo_omics.types.create_configuration_response.CreateConfigurationResponse":
         """<p>Create a new configuration.</p>
 
@@ -93,7 +96,7 @@ class ConfigurationResource:
         input_: capo_omics.types.create_configuration_request.CreateConfigurationRequest = {
             "name": name,
             "run_configurations": run_configurations,
-            "request_id": request_id,
+            "request_id": request_id if request_id is not None else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -277,13 +280,15 @@ class AsyncConfigurationResource:
         self,
         name: "capo_omics.types.configuration_name.ConfigurationName",
         run_configurations: "capo_omics.types.run_configurations.RunConfigurations",
-        request_id: "capo_omics.types.configuration_request_id.ConfigurationRequestId",
         *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         description: Optional[
             "capo_omics.types.configuration_description.ConfigurationDescription"
         ] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
+        request_id: Optional[
+            "capo_omics.types.configuration_request_id.ConfigurationRequestId"
+        ] = None,
     ) -> "capo_omics.types.create_configuration_response.CreateConfigurationResponse":
         """<p>Create a new configuration.</p>
 
@@ -327,7 +332,7 @@ class AsyncConfigurationResource:
         input_: capo_omics.types.create_configuration_request.CreateConfigurationRequest = {
             "name": name,
             "run_configurations": run_configurations,
-            "request_id": request_id,
+            "request_id": request_id if request_id is not None else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description

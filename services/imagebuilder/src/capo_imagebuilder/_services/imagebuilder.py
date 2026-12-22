@@ -2,6 +2,7 @@
 
 import random
 import time
+import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -418,9 +419,11 @@ class imagebuilderClient:
     def cancel_image_creation(
         self,
         image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_imagebuilder.types.cancel_image_creation_response.CancelImageCreationResponse":
         """<p>Cancels the creation of an image. This operation can only be used on images in a non-terminal state. Cancellation is asynchronous: the request returns immediately, then Image Builder stops the running build and moves the image to the <code>CANCELLED</code> state. Output resources that the build already created, such as AMIs and snapshots, aren't removed.</p>
 
@@ -465,7 +468,9 @@ class imagebuilderClient:
         )
         input_: capo_imagebuilder.types.cancel_image_creation_request.CancelImageCreationRequest = {
             "image_build_version_arn": image_build_version_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(
@@ -479,9 +484,11 @@ class imagebuilderClient:
     def cancel_lifecycle_execution(
         self,
         lifecycle_execution_id: "capo_imagebuilder.types.lifecycle_execution_id.LifecycleExecutionId",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_imagebuilder.types.cancel_lifecycle_execution_response.CancelLifecycleExecutionResponse":
         """<p>Cancels a lifecycle execution – a single run of lifecycle actions that a lifecycle policy or a <a>StartResourceStateUpdate</a> request started. You can only cancel an execution that hasn't reached a terminal state. Cancellation is asynchronous and doesn't undo completed lifecycle actions.</p>
 
@@ -526,7 +533,9 @@ class imagebuilderClient:
         )
         input_: capo_imagebuilder.types.cancel_lifecycle_execution_request.CancelLifecycleExecutionRequest = {
             "lifecycle_execution_id": lifecycle_execution_id,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(
@@ -542,7 +551,6 @@ class imagebuilderClient:
         name: "capo_imagebuilder.types.resource_name.ResourceName",
         semantic_version: "capo_imagebuilder.types.version_number.VersionNumber",
         platform: "capo_imagebuilder.types.platform.Platform",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
@@ -562,6 +570,9 @@ class imagebuilderClient:
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
         ] = None,
         tags: Optional["capo_imagebuilder.types.tag_map.TagMap"] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
+        ] = None,
         dry_run: Optional["capo_imagebuilder.types.boolean.Boolean"] = None,
     ) -> "capo_imagebuilder.types.create_component_response.CreateComponentResponse":
         r"""<p>Creates a new component that can be used to build, validate, test, and assess your image. The component is based on a YAML document that you specify using exactly one of the following methods:</p> <ul> <li> <p>Inline, using the <code>data</code> property in the request body.</p> </li> <li> <p>A URL that points to a YAML document file stored in Amazon S3, using the <code>uri</code> property in the request body.</p> </li> </ul> <p>Image Builder determines the component type from the document. If the document contains a single phase named <code>test</code>, the component type is <code>TEST</code>. Otherwise, the component type is <code>BUILD</code>.</p>
@@ -627,7 +638,9 @@ class imagebuilderClient:
             "name": name,
             "semantic_version": semantic_version,
             "platform": platform,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -661,7 +674,6 @@ class imagebuilderClient:
         semantic_version: "capo_imagebuilder.types.wildcard_version_number.WildcardVersionNumber",
         parent_image: "capo_imagebuilder.types.non_empty_string.NonEmptyString",
         target_repository: "capo_imagebuilder.types.target_container_repository.TargetContainerRepository",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
@@ -687,6 +699,9 @@ class imagebuilderClient:
         ] = None,
         kms_key_id: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
+        ] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
         ] = None,
         dry_run: Optional["capo_imagebuilder.types.boolean.Boolean"] = None,
     ) -> "capo_imagebuilder.types.create_container_recipe_response.CreateContainerRecipeResponse":
@@ -760,7 +775,9 @@ class imagebuilderClient:
             "semantic_version": semantic_version,
             "parent_image": parent_image,
             "target_repository": target_repository,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -797,13 +814,15 @@ class imagebuilderClient:
         self,
         name: "capo_imagebuilder.types.resource_name.ResourceName",
         distributions: "capo_imagebuilder.types.distribution_list.DistributionList",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
         ] = None,
         tags: Optional["capo_imagebuilder.types.tag_map.TagMap"] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
+        ] = None,
         dry_run: Optional["capo_imagebuilder.types.boolean.Boolean"] = None,
     ) -> "capo_imagebuilder.types.create_distribution_configuration_response.CreateDistributionConfigurationResponse":
         """<p>Creates a new distribution configuration. Distribution configurations define and configure the outputs for your images, including the target Regions, accounts, and settings for each Region.</p>
@@ -862,7 +881,9 @@ class imagebuilderClient:
         input_: capo_imagebuilder.types.create_distribution_configuration_request.CreateDistributionConfigurationRequest = {
             "name": name,
             "distributions": distributions,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -882,7 +903,6 @@ class imagebuilderClient:
     def create_image(
         self,
         infrastructure_configuration_arn: "capo_imagebuilder.types.infrastructure_configuration_arn.InfrastructureConfigurationArn",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         image_recipe_arn: Optional[
@@ -901,6 +921,9 @@ class imagebuilderClient:
             "capo_imagebuilder.types.nullable_boolean.NullableBoolean"
         ] = None,
         tags: Optional["capo_imagebuilder.types.tag_map.TagMap"] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
+        ] = None,
         image_scanning_configuration: Optional[
             "capo_imagebuilder.types.image_scanning_configuration.ImageScanningConfiguration"
         ] = None,
@@ -972,7 +995,9 @@ class imagebuilderClient:
         )
         input_: capo_imagebuilder.types.create_image_request.CreateImageRequest = {
             "infrastructure_configuration_arn": infrastructure_configuration_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if image_recipe_arn is not None:
             input_["image_recipe_arn"] = image_recipe_arn
@@ -1007,7 +1032,6 @@ class imagebuilderClient:
         self,
         name: "capo_imagebuilder.types.resource_name.ResourceName",
         infrastructure_configuration_arn: "capo_imagebuilder.types.infrastructure_configuration_arn.InfrastructureConfigurationArn",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
@@ -1034,6 +1058,9 @@ class imagebuilderClient:
         ] = None,
         tags: Optional["capo_imagebuilder.types.tag_map.TagMap"] = None,
         image_tags: Optional["capo_imagebuilder.types.tag_map.TagMap"] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
+        ] = None,
         image_scanning_configuration: Optional[
             "capo_imagebuilder.types.image_scanning_configuration.ImageScanningConfiguration"
         ] = None,
@@ -1115,7 +1142,9 @@ class imagebuilderClient:
         input_: capo_imagebuilder.types.create_image_pipeline_request.CreateImagePipelineRequest = {
             "name": name,
             "infrastructure_configuration_arn": infrastructure_configuration_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -1161,7 +1190,6 @@ class imagebuilderClient:
         name: "capo_imagebuilder.types.resource_name.ResourceName",
         semantic_version: "capo_imagebuilder.types.wildcard_version_number.WildcardVersionNumber",
         parent_image: "capo_imagebuilder.types.non_empty_string.NonEmptyString",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
@@ -1183,6 +1211,9 @@ class imagebuilderClient:
         ami_tags: Optional["capo_imagebuilder.types.tag_map.TagMap"] = None,
         ami_watermarks: Optional[
             "capo_imagebuilder.types.ami_watermarks_list.AmiWatermarksList"
+        ] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
         ] = None,
         dry_run: Optional["capo_imagebuilder.types.boolean.Boolean"] = None,
     ) -> (
@@ -1252,7 +1283,9 @@ class imagebuilderClient:
             "name": name,
             "semantic_version": semantic_version,
             "parent_image": parent_image,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -1287,7 +1320,6 @@ class imagebuilderClient:
         self,
         name: "capo_imagebuilder.types.resource_name.ResourceName",
         instance_profile_name: "capo_imagebuilder.types.instance_profile_name_type.InstanceProfileNameType",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
@@ -1325,6 +1357,9 @@ class imagebuilderClient:
         placement: Optional["capo_imagebuilder.types.placement.Placement"] = None,
         parent_instance: Optional[
             "capo_imagebuilder.types.parent_instance_configuration.ParentInstanceConfiguration"
+        ] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
         ] = None,
         dry_run: Optional["capo_imagebuilder.types.boolean.Boolean"] = None,
     ) -> "capo_imagebuilder.types.create_infrastructure_configuration_response.CreateInfrastructureConfigurationResponse":
@@ -1395,7 +1430,9 @@ class imagebuilderClient:
         input_: capo_imagebuilder.types.create_infrastructure_configuration_request.CreateInfrastructureConfigurationRequest = {
             "name": name,
             "instance_profile_name": instance_profile_name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -1445,7 +1482,6 @@ class imagebuilderClient:
         resource_type: "capo_imagebuilder.types.lifecycle_policy_resource_type.LifecyclePolicyResourceType",
         policy_details: "capo_imagebuilder.types.lifecycle_policy_details.LifecyclePolicyDetails",
         resource_selection: "capo_imagebuilder.types.lifecycle_policy_resource_selection.LifecyclePolicyResourceSelection",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
@@ -1455,6 +1491,9 @@ class imagebuilderClient:
             "capo_imagebuilder.types.lifecycle_policy_status.LifecyclePolicyStatus"
         ] = None,
         tags: Optional["capo_imagebuilder.types.tag_map.TagMap"] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
+        ] = None,
         dry_run: Optional["capo_imagebuilder.types.boolean.Boolean"] = None,
     ) -> "capo_imagebuilder.types.create_lifecycle_policy_response.CreateLifecyclePolicyResponse":
         """<p>Creates a lifecycle policy resource.</p>
@@ -1519,7 +1558,9 @@ class imagebuilderClient:
             "resource_type": resource_type,
             "policy_details": policy_details,
             "resource_selection": resource_selection,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -1542,7 +1583,6 @@ class imagebuilderClient:
         self,
         name: "capo_imagebuilder.types.resource_name.ResourceName",
         semantic_version: "capo_imagebuilder.types.version_number.VersionNumber",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         type: "capo_imagebuilder.types.workflow_type.WorkflowType",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
@@ -1560,6 +1600,9 @@ class imagebuilderClient:
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
         ] = None,
         tags: Optional["capo_imagebuilder.types.tag_map.TagMap"] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
+        ] = None,
         dry_run: Optional["capo_imagebuilder.types.boolean.Boolean"] = None,
     ) -> "capo_imagebuilder.types.create_workflow_response.CreateWorkflowResponse":
         r"""<p>Creates a new workflow or a new version of an existing workflow. If a workflow with the same name and semantic version already exists, and your request changes its configuration, Image Builder creates a new build version. If the configuration is identical to the latest build version, the request fails because that workflow configuration already exists.</p>
@@ -1619,7 +1662,9 @@ class imagebuilderClient:
         input_: capo_imagebuilder.types.create_workflow_request.CreateWorkflowRequest = {
             "name": name,
             "semantic_version": semantic_version,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "type": type,
         }
         if description is not None:
@@ -2165,10 +2210,12 @@ class imagebuilderClient:
         source_image: "capo_imagebuilder.types.non_empty_string.NonEmptyString",
         distribution_configuration_arn: "capo_imagebuilder.types.distribution_configuration_arn.DistributionConfigurationArn",
         execution_role: "capo_imagebuilder.types.role_name_or_arn.RoleNameOrArn",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         tags: Optional["capo_imagebuilder.types.tag_map.TagMap"] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
+        ] = None,
         logging_configuration: Optional[
             "capo_imagebuilder.types.image_logging_configuration.ImageLoggingConfiguration"
         ] = None,
@@ -2226,7 +2273,9 @@ class imagebuilderClient:
             "source_image": source_image,
             "distribution_configuration_arn": distribution_configuration_arn,
             "execution_role": execution_role,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if tags is not None:
             input_["tags"] = tags
@@ -3269,7 +3318,6 @@ class imagebuilderClient:
         type: "capo_imagebuilder.types.component_type.ComponentType",
         format: "capo_imagebuilder.types.component_format.ComponentFormat",
         platform: "capo_imagebuilder.types.platform.Platform",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
@@ -3286,6 +3334,9 @@ class imagebuilderClient:
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
         ] = None,
         tags: Optional["capo_imagebuilder.types.tag_map.TagMap"] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_imagebuilder.types.import_component_response.ImportComponentResponse":
         r"""<p>Imports a component and transforms its data into a component document. For the <code>SHELL</code> format, Image Builder wraps your script in a component document with a single step that runs the script.</p>
 
@@ -3346,7 +3397,9 @@ class imagebuilderClient:
             "type": type,
             "format": format,
             "platform": platform,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -3377,7 +3430,6 @@ class imagebuilderClient:
         os_version: "capo_imagebuilder.types.os_version.OsVersion",
         infrastructure_configuration_arn: "capo_imagebuilder.types.infrastructure_configuration_arn.InfrastructureConfigurationArn",
         uri: "capo_imagebuilder.types.uri.Uri",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
@@ -3395,6 +3447,9 @@ class imagebuilderClient:
         ] = None,
         windows_configuration: Optional[
             "capo_imagebuilder.types.windows_configuration.WindowsConfiguration"
+        ] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_imagebuilder.types.import_disk_image_response.ImportDiskImageResponse":
         """<p>Imports a Windows operating system image from a verified Microsoft ISO disk file. The following disk images are supported:</p> <ul> <li> <p>Windows 11 Enterprise</p> </li> </ul> <p>The response returns as soon as Image Builder creates the new image resource in the <code>PENDING</code> state. The conversion from ISO file to AMI then runs asynchronously on an EC2 instance that Image Builder launches with the specified infrastructure configuration.</p>
@@ -3453,7 +3508,9 @@ class imagebuilderClient:
             "os_version": os_version,
             "infrastructure_configuration_arn": infrastructure_configuration_arn,
             "uri": uri,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -3482,7 +3539,6 @@ class imagebuilderClient:
         semantic_version: "capo_imagebuilder.types.version_number.VersionNumber",
         platform: "capo_imagebuilder.types.platform.Platform",
         vm_import_task_id: "capo_imagebuilder.types.non_empty_string.NonEmptyString",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
@@ -3493,6 +3549,9 @@ class imagebuilderClient:
             "capo_imagebuilder.types.image_logging_configuration.ImageLoggingConfiguration"
         ] = None,
         tags: Optional["capo_imagebuilder.types.tag_map.TagMap"] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_imagebuilder.types.import_vm_image_response.ImportVmImageResponse":
         """<p>Creates an Image Builder image resource from an Amazon EC2 VM import task. The response returns as soon as Image Builder creates the image resource in the <code>PENDING</code> state. Image Builder then monitors the import task asynchronously. When the task completes, Image Builder records the AMI that it produced as the new image's output resource and marks the image <code>AVAILABLE</code>. You can then use the imported image as the base image for your recipes.</p> <p>To create the VM import task, use the Amazon EC2 API <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ImportImage.html">ImportImage</a> operation, or the <a href="https://docs.aws.amazon.com/cli/latest/reference/ec2/import-image.html">import-image</a> CLI command.</p>
 
@@ -3542,7 +3601,9 @@ class imagebuilderClient:
             "semantic_version": semantic_version,
             "platform": platform,
             "vm_import_task_id": vm_import_task_id,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -5988,9 +6049,11 @@ class imagebuilderClient:
     def retry_image(
         self,
         image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_imagebuilder.types.retry_image_response.RetryImageResponse":
         """<p>Retries a failed or canceled image build without rebuilding the phases that already completed. The image re-runs asynchronously in place: the same build version returns to the test or distribution phase where it failed and continues from there. No new image build version is created. Retry is only supported for AMI-based images.</p>
 
@@ -6035,7 +6098,9 @@ class imagebuilderClient:
         )
         input_: capo_imagebuilder.types.retry_image_request.RetryImageRequest = {
             "image_build_version_arn": image_build_version_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(
@@ -6051,11 +6116,13 @@ class imagebuilderClient:
         step_execution_id: "capo_imagebuilder.types.workflow_step_execution_id.WorkflowStepExecutionId",
         image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         action: "capo_imagebuilder.types.workflow_step_action_type.WorkflowStepActionType",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         reason: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
+        ] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_imagebuilder.types.send_workflow_step_action_response.SendWorkflowStepActionResponse":
         """<p>Sends an action to a workflow step that has paused at a <code>WaitForAction</code> step, so that image creation can continue. To find the steps that are waiting for an action, call <a>ListWaitingWorkflowSteps</a>.</p>
@@ -6108,7 +6175,9 @@ class imagebuilderClient:
             "step_execution_id": step_execution_id,
             "image_build_version_arn": image_build_version_arn,
             "action": action,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if reason is not None:
             input_["reason"] = reason
@@ -6124,9 +6193,11 @@ class imagebuilderClient:
     def start_image_pipeline_execution(
         self,
         image_pipeline_arn: "capo_imagebuilder.types.image_pipeline_arn.ImagePipelineArn",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
+        ] = None,
         tags: Optional["capo_imagebuilder.types.tag_map.TagMap"] = None,
     ) -> "capo_imagebuilder.types.start_image_pipeline_execution_response.StartImagePipelineExecutionResponse":
         """<p>Manually triggers a pipeline to create an image. You can start a build this way whether the pipeline is enabled or disabled. The response returns as soon as Image Builder creates the new image resource and queues the build. Use the returned <code>imageBuildVersionArn</code> with <a>GetImage</a> to track build progress.</p>
@@ -6174,7 +6245,9 @@ class imagebuilderClient:
         )
         input_: capo_imagebuilder.types.start_image_pipeline_execution_request.StartImagePipelineExecutionRequest = {
             "image_pipeline_arn": image_pipeline_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if tags is not None:
             input_["tags"] = tags
@@ -6191,7 +6264,6 @@ class imagebuilderClient:
         self,
         resource_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         state: "capo_imagebuilder.types.resource_state.ResourceState",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         execution_role: Optional[
@@ -6205,6 +6277,9 @@ class imagebuilderClient:
         ] = None,
         update_at: Optional[
             "capo_imagebuilder.types.date_time_timestamp.DateTimeTimestamp"
+        ] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_imagebuilder.types.start_resource_state_update_response.StartResourceStateUpdateResponse":
         """<p>Begins an ad-hoc state change for the specified image build version. This is a one-time operation - if you schedule the update, it runs only once. If the request includes underlying resources, or schedules the update far enough in the future, Image Builder runs the update as an asynchronous lifecycle execution and returns its identifier. Otherwise, for target states other than <code>DELETED</code>, the state change applies immediately. If a request that starts a lifecycle execution arrives while the image already has one in progress, Image Builder rejects it.</p>
@@ -6257,7 +6332,9 @@ class imagebuilderClient:
         input_: capo_imagebuilder.types.start_resource_state_update_request.StartResourceStateUpdateRequest = {
             "resource_arn": resource_arn,
             "state": state,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if execution_role is not None:
             input_["execution_role"] = execution_role
@@ -6392,11 +6469,13 @@ class imagebuilderClient:
         self,
         distribution_configuration_arn: "capo_imagebuilder.types.distribution_configuration_arn.DistributionConfigurationArn",
         distributions: "capo_imagebuilder.types.distribution_list.DistributionList",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
+        ] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_imagebuilder.types.update_distribution_configuration_response.UpdateDistributionConfigurationResponse":
         """<p>Updates a distribution configuration. Distribution configurations define and configure the outputs for your images, including the target Regions, accounts, and settings for each Region.</p> <note> <p>This operation doesn't support selective updates. The request replaces the entire distribution configuration, so include every setting that you want to keep. Any optional property that you omit is removed or reset to its default.</p> </note>
@@ -6446,7 +6525,9 @@ class imagebuilderClient:
         input_: capo_imagebuilder.types.update_distribution_configuration_request.UpdateDistributionConfigurationRequest = {
             "distribution_configuration_arn": distribution_configuration_arn,
             "distributions": distributions,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -6463,7 +6544,6 @@ class imagebuilderClient:
         self,
         image_pipeline_arn: "capo_imagebuilder.types.image_pipeline_arn.ImagePipelineArn",
         infrastructure_configuration_arn: "capo_imagebuilder.types.infrastructure_configuration_arn.InfrastructureConfigurationArn",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
@@ -6487,6 +6567,9 @@ class imagebuilderClient:
         schedule: Optional["capo_imagebuilder.types.schedule.Schedule"] = None,
         status: Optional[
             "capo_imagebuilder.types.pipeline_status.PipelineStatus"
+        ] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
         ] = None,
         image_scanning_configuration: Optional[
             "capo_imagebuilder.types.image_scanning_configuration.ImageScanningConfiguration"
@@ -6560,7 +6643,9 @@ class imagebuilderClient:
         input_: capo_imagebuilder.types.update_image_pipeline_request.UpdateImagePipelineRequest = {
             "image_pipeline_arn": image_pipeline_arn,
             "infrastructure_configuration_arn": infrastructure_configuration_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -6601,7 +6686,6 @@ class imagebuilderClient:
         self,
         infrastructure_configuration_arn: "capo_imagebuilder.types.infrastructure_configuration_arn.InfrastructureConfigurationArn",
         instance_profile_name: "capo_imagebuilder.types.instance_profile_name_type.InstanceProfileNameType",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
@@ -6638,6 +6722,9 @@ class imagebuilderClient:
         placement: Optional["capo_imagebuilder.types.placement.Placement"] = None,
         parent_instance: Optional[
             "capo_imagebuilder.types.parent_instance_configuration.ParentInstanceConfiguration"
+        ] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_imagebuilder.types.update_infrastructure_configuration_response.UpdateInfrastructureConfigurationResponse":
         """<p>Updates an infrastructure configuration. An infrastructure configuration defines the environment in which Image Builder builds and tests your image.</p> <note> <p>This operation doesn't support selective updates. The request replaces the entire infrastructure configuration, so include every setting that you want to keep. Any optional property that you omit is removed or reset to its default.</p> </note>
@@ -6698,7 +6785,9 @@ class imagebuilderClient:
         input_: capo_imagebuilder.types.update_infrastructure_configuration_request.UpdateInfrastructureConfigurationRequest = {
             "infrastructure_configuration_arn": infrastructure_configuration_arn,
             "instance_profile_name": instance_profile_name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -6744,7 +6833,6 @@ class imagebuilderClient:
         resource_type: "capo_imagebuilder.types.lifecycle_policy_resource_type.LifecyclePolicyResourceType",
         policy_details: "capo_imagebuilder.types.lifecycle_policy_details.LifecyclePolicyDetails",
         resource_selection: "capo_imagebuilder.types.lifecycle_policy_resource_selection.LifecyclePolicyResourceSelection",
-        client_token: "capo_imagebuilder.types.client_token.ClientToken",
         *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
@@ -6752,6 +6840,9 @@ class imagebuilderClient:
         ] = None,
         status: Optional[
             "capo_imagebuilder.types.lifecycle_policy_status.LifecyclePolicyStatus"
+        ] = None,
+        client_token: Optional[
+            "capo_imagebuilder.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_imagebuilder.types.update_lifecycle_policy_response.UpdateLifecyclePolicyResponse":
         """<p>Updates the specified lifecycle policy. The <code>resourceType</code> must match the existing policy's value.</p> <note> <p>This operation doesn't support selective updates. The request replaces the entire lifecycle policy configuration, so include every setting that you want to keep. Any optional property that you omit is removed or reset to its default.</p> </note>
@@ -6808,7 +6899,9 @@ class imagebuilderClient:
             "resource_type": resource_type,
             "policy_details": policy_details,
             "resource_selection": resource_selection,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description

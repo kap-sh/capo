@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Optional
 
 from capo_partnercentral_selling._services._pipeline import (
@@ -45,11 +46,13 @@ class EngagementFromOpportunityTask:
     def create(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         aws_submission: "capo_partnercentral_selling.types.aws_submission.AwsSubmission",
         *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
         tags: Optional["capo_partnercentral_selling.types.tag_list.TagList"] = None,
     ) -> "capo_partnercentral_selling.types.start_engagement_from_opportunity_task_response.StartEngagementFromOpportunityTaskResponse":
         """<p>Similar to <code>StartEngagementByAcceptingInvitationTask</code>, this action is asynchronous and performs multiple steps before completion. This action orchestrates a comprehensive workflow that combines multiple API operations into a single task to create and initiate an engagement from an existing opportunity. It automatically executes a sequence of operations including <code>GetOpportunity</code>, <code>CreateEngagement</code> (if it doesn't exist), <code>CreateResourceSnapshot</code>, <code>CreateResourceSnapshotJob</code>, <code>CreateEngagementInvitation</code> (if not already invited/accepted), and <code>SubmitOpportunity</code>. </p>
@@ -91,7 +94,9 @@ class EngagementFromOpportunityTask:
         )
         input_: capo_partnercentral_selling.types.start_engagement_from_opportunity_task_request.StartEngagementFromOpportunityTaskRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "identifier": identifier,
             "aws_submission": aws_submission,
         }
@@ -201,11 +206,13 @@ class AsyncEngagementFromOpportunityTask:
     async def create(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         aws_submission: "capo_partnercentral_selling.types.aws_submission.AwsSubmission",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
         tags: Optional["capo_partnercentral_selling.types.tag_list.TagList"] = None,
     ) -> "capo_partnercentral_selling.types.start_engagement_from_opportunity_task_response.StartEngagementFromOpportunityTaskResponse":
         """<p>Similar to <code>StartEngagementByAcceptingInvitationTask</code>, this action is asynchronous and performs multiple steps before completion. This action orchestrates a comprehensive workflow that combines multiple API operations into a single task to create and initiate an engagement from an existing opportunity. It automatically executes a sequence of operations including <code>GetOpportunity</code>, <code>CreateEngagement</code> (if it doesn't exist), <code>CreateResourceSnapshot</code>, <code>CreateResourceSnapshotJob</code>, <code>CreateEngagementInvitation</code> (if not already invited/accepted), and <code>SubmitOpportunity</code>. </p>
@@ -248,7 +255,9 @@ class AsyncEngagementFromOpportunityTask:
         )
         input_: capo_partnercentral_selling.types.start_engagement_from_opportunity_task_request.StartEngagementFromOpportunityTaskRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "identifier": identifier,
             "aws_submission": aws_submission,
         }

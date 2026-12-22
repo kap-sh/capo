@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Any, Optional
 
 from capo_partnercentral_selling._services._pipeline import (
@@ -51,10 +52,12 @@ class CustomerAccountBulkJob:
     def create(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         file_uri: "capo_partnercentral_selling.types.file_uri.FileUri",
         *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_selling.types.start_customer_account_bulk_job_response.StartCustomerAccountBulkJobResponse":
         """<p>Use <code>StartCustomerAccountBulkJob</code> to create many customer accounts from a single file. The job starts processing as soon as it is created.</p> <p>Use <code>GetCustomerAccountBulkJob</code> to track progress, <code>ListCustomerAccountBulkJobResults</code> to review the outcome of each record, and <code>GetCustomerAccountBulkJobReportUrl</code> to download a report when the job finishes.</p>
 
@@ -102,7 +105,9 @@ class CustomerAccountBulkJob:
         )
         input_: capo_partnercentral_selling.types.start_customer_account_bulk_job_request.StartCustomerAccountBulkJobRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "file_uri": file_uri,
         }
 
@@ -381,10 +386,12 @@ class AsyncCustomerAccountBulkJob:
     async def create(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         file_uri: "capo_partnercentral_selling.types.file_uri.FileUri",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_selling.types.start_customer_account_bulk_job_response.StartCustomerAccountBulkJobResponse":
         """<p>Use <code>StartCustomerAccountBulkJob</code> to create many customer accounts from a single file. The job starts processing as soon as it is created.</p> <p>Use <code>GetCustomerAccountBulkJob</code> to track progress, <code>ListCustomerAccountBulkJobResults</code> to review the outcome of each record, and <code>GetCustomerAccountBulkJobReportUrl</code> to download a report when the job finishes.</p>
 
@@ -433,7 +440,9 @@ class AsyncCustomerAccountBulkJob:
         )
         input_: capo_partnercentral_selling.types.start_customer_account_bulk_job_request.StartCustomerAccountBulkJobRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "file_uri": file_uri,
         }
 

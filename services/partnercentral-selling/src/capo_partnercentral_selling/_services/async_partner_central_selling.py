@@ -455,11 +455,13 @@ class AsyncPartnerCentralSellingClient:
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_arn_or_identifier.EngagementArnOrIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         type: "capo_partnercentral_selling.types.engagement_context_type.EngagementContextType",
         payload: "capo_partnercentral_selling.types.engagement_context_payload.EngagementContextPayload",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_selling.types.create_engagement_context_response.CreateEngagementContextResponse":
         """<p>Creates a new context within an existing engagement. This action allows you to add contextual information such as customer projects or documents to an engagement, providing additional details that help facilitate collaboration between engagement members.</p>
 
@@ -512,7 +514,9 @@ class AsyncPartnerCentralSellingClient:
         input_: capo_partnercentral_selling.types.create_engagement_context_request.CreateEngagementContextRequest = {
             "catalog": catalog,
             "engagement_identifier": engagement_identifier,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "type": type,
             "payload": payload,
         }
@@ -1319,10 +1323,12 @@ class AsyncPartnerCentralSellingClient:
     async def start_customer_account_bulk_job(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         file_uri: "capo_partnercentral_selling.types.file_uri.FileUri",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_selling.types.start_customer_account_bulk_job_response.StartCustomerAccountBulkJobResponse":
         """<p>Use <code>StartCustomerAccountBulkJob</code> to create many customer accounts from a single file. The job starts processing as soon as it is created.</p> <p>Use <code>GetCustomerAccountBulkJob</code> to track progress, <code>ListCustomerAccountBulkJobResults</code> to review the outcome of each record, and <code>GetCustomerAccountBulkJobReportUrl</code> to download a report when the job finishes.</p>
 
@@ -1371,7 +1377,9 @@ class AsyncPartnerCentralSellingClient:
         )
         input_: capo_partnercentral_selling.types.start_customer_account_bulk_job_request.StartCustomerAccountBulkJobRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "file_uri": file_uri,
         }
 
@@ -1717,9 +1725,11 @@ class AsyncPartnerCentralSellingClient:
     async def create_engagement(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
         title: Optional[
             "capo_partnercentral_selling.types.engagement_title.EngagementTitle"
         ] = None,
@@ -1780,7 +1790,9 @@ class AsyncPartnerCentralSellingClient:
         )
         input_: capo_partnercentral_selling.types.create_engagement_request.CreateEngagementRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if title is not None:
             input_["title"] = title
@@ -2287,10 +2299,12 @@ class AsyncPartnerCentralSellingClient:
     async def start_engagement_by_accepting_invitation_task(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         identifier: "capo_partnercentral_selling.types.engagement_invitation_arn_or_identifier.EngagementInvitationArnOrIdentifier",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
         tags: Optional["capo_partnercentral_selling.types.tag_list.TagList"] = None,
     ) -> "capo_partnercentral_selling.types.start_engagement_by_accepting_invitation_task_response.StartEngagementByAcceptingInvitationTaskResponse":
         """<p>This action starts the engagement by accepting an <code>EngagementInvitation</code>. The task is asynchronous and involves the following steps: accepting the invitation, creating an opportunity in the partner’s account from the AWS opportunity, and copying details for tracking. When completed, an <code>Opportunity Created</code> event is generated, indicating that the opportunity has been successfully created in the partner's account.</p>
@@ -2333,7 +2347,9 @@ class AsyncPartnerCentralSellingClient:
         )
         input_: capo_partnercentral_selling.types.start_engagement_by_accepting_invitation_task_request.StartEngagementByAcceptingInvitationTaskRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "identifier": identifier,
         }
         if tags is not None:
@@ -2485,11 +2501,13 @@ class AsyncPartnerCentralSellingClient:
     async def start_engagement_from_opportunity_task(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         aws_submission: "capo_partnercentral_selling.types.aws_submission.AwsSubmission",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
         tags: Optional["capo_partnercentral_selling.types.tag_list.TagList"] = None,
     ) -> "capo_partnercentral_selling.types.start_engagement_from_opportunity_task_response.StartEngagementFromOpportunityTaskResponse":
         """<p>Similar to <code>StartEngagementByAcceptingInvitationTask</code>, this action is asynchronous and performs multiple steps before completion. This action orchestrates a comprehensive workflow that combines multiple API operations into a single task to create and initiate an engagement from an existing opportunity. It automatically executes a sequence of operations including <code>GetOpportunity</code>, <code>CreateEngagement</code> (if it doesn't exist), <code>CreateResourceSnapshot</code>, <code>CreateResourceSnapshotJob</code>, <code>CreateEngagementInvitation</code> (if not already invited/accepted), and <code>SubmitOpportunity</code>. </p>
@@ -2532,7 +2550,9 @@ class AsyncPartnerCentralSellingClient:
         )
         input_: capo_partnercentral_selling.types.start_engagement_from_opportunity_task_request.StartEngagementFromOpportunityTaskRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "identifier": identifier,
             "aws_submission": aws_submission,
         }
@@ -2807,11 +2827,13 @@ class AsyncPartnerCentralSellingClient:
     async def create_engagement_invitation(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
         invitation: "capo_partnercentral_selling.types.invitation.Invitation",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_selling.types.create_engagement_invitation_response.CreateEngagementInvitationResponse":
         """<p>This action creates an invitation from a sender to a single receiver to join an engagement.</p>
 
@@ -2862,7 +2884,9 @@ class AsyncPartnerCentralSellingClient:
         )
         input_: capo_partnercentral_selling.types.create_engagement_invitation_request.CreateEngagementInvitationRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "engagement_identifier": engagement_identifier,
             "invitation": invitation,
         }
@@ -3215,7 +3239,6 @@ class AsyncPartnerCentralSellingClient:
     async def create_opportunity(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         primary_needs_from_aws: Optional[
@@ -3237,6 +3260,9 @@ class AsyncPartnerCentralSellingClient:
         ] = None,
         software_revenue: Optional[
             "capo_partnercentral_selling.types.software_revenue.SoftwareRevenue"
+        ] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
         ] = None,
         life_cycle: Optional[
             "capo_partnercentral_selling.types.life_cycle.LifeCycle"
@@ -3307,7 +3333,9 @@ class AsyncPartnerCentralSellingClient:
         )
         input_: capo_partnercentral_selling.types.create_opportunity_request.CreateOpportunityRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if primary_needs_from_aws is not None:
             input_["primary_needs_from_aws"] = primary_needs_from_aws
@@ -4425,11 +4453,13 @@ class AsyncPartnerCentralSellingClient:
     async def start_opportunity_bulk_job(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         file_uri: "capo_partnercentral_selling.types.file_uri.FileUri",
         file_format: "capo_partnercentral_selling.types.bulk_file_format.BulkFileFormat",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_selling.types.start_opportunity_bulk_job_response.StartOpportunityBulkJobResponse":
         """<p>The <code>StartOpportunityBulkJob</code> operation creates or updates many opportunities in AWS Partner Central (Partner Central) from a single CSV file. The column headers in the file determine whether the job creates or updates opportunities.</p> <p>Returns a <code>JobId</code> for the job. Use <code>ListOpportunityBulkJobs</code> to track the job, <code>ListOpportunityBulkJobResults</code> to review each record, and <code>GetOpportunityBulkJobReportUrl</code> to download a report of the failed records.</p>
 
@@ -4479,7 +4509,9 @@ class AsyncPartnerCentralSellingClient:
         )
         input_: capo_partnercentral_selling.types.start_opportunity_bulk_job_request.StartOpportunityBulkJobRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "file_uri": file_uri,
             "file_format": file_format,
         }
@@ -4495,11 +4527,13 @@ class AsyncPartnerCentralSellingClient:
     async def start_opportunity_from_engagement_task(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         identifier: "capo_partnercentral_selling.types.engagement_arn_or_identifier.EngagementArnOrIdentifier",
         context_identifier: "capo_partnercentral_selling.types.context_identifier.ContextIdentifier",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
         tags: Optional["capo_partnercentral_selling.types.tag_list.TagList"] = None,
     ) -> "capo_partnercentral_selling.types.start_opportunity_from_engagement_task_response.StartOpportunityFromEngagementTaskResponse":
         """<p>This action creates an opportunity from an existing engagement context. The task is asynchronous and orchestrates the process of converting engagement contextual information into a structured opportunity record within the partner's account.</p>
@@ -4542,7 +4576,9 @@ class AsyncPartnerCentralSellingClient:
         )
         input_: capo_partnercentral_selling.types.start_opportunity_from_engagement_task_request.StartOpportunityFromEngagementTaskRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "identifier": identifier,
             "context_identifier": context_identifier,
         }
@@ -4704,9 +4740,11 @@ class AsyncPartnerCentralSellingClient:
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifiers: "capo_partnercentral_selling.types.engagement_identifier_list.EngagementIdentifierList",
         task_name: "capo_partnercentral_selling.types.task_name.TaskName",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_selling.types.start_prospecting_from_engagement_task_response.StartProspectingFromEngagementTaskResponse":
         """<p>Starts a task to convert one or more engagement contexts into new prospecting leads. The task runs asynchronously. To poll for status, use <code>GetProspectingFromEngagementTask</code>, or use <code>ListProspectingFromEngagementTasks</code> to monitor multiple tasks.</p>
 
@@ -4748,7 +4786,9 @@ class AsyncPartnerCentralSellingClient:
             "catalog": catalog,
             "identifiers": identifiers,
             "task_name": task_name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = await aexecute_pipeline(
@@ -4954,9 +4994,11 @@ class AsyncPartnerCentralSellingClient:
         resource_type: "capo_partnercentral_selling.types.resource_type.ResourceType",
         resource_identifier: "capo_partnercentral_selling.types.resource_identifier.ResourceIdentifier",
         resource_snapshot_template_identifier: "capo_partnercentral_selling.types.resource_template_name.ResourceTemplateName",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_selling.types.create_resource_snapshot_response.CreateResourceSnapshotResponse":
         """<p>This action allows you to create an immutable snapshot of a specific resource, such as an opportunity, within the context of an engagement. The snapshot captures a subset of the resource's data based on the schema defined by the provided template.</p>
 
@@ -5003,7 +5045,9 @@ class AsyncPartnerCentralSellingClient:
             "resource_type": resource_type,
             "resource_identifier": resource_identifier,
             "resource_snapshot_template_identifier": resource_snapshot_template_identifier,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = await aexecute_pipeline(
@@ -5402,13 +5446,15 @@ class AsyncPartnerCentralSellingClient:
     async def create_resource_snapshot_job(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
         resource_type: "capo_partnercentral_selling.types.resource_type.ResourceType",
         resource_identifier: "capo_partnercentral_selling.types.resource_identifier.ResourceIdentifier",
         resource_snapshot_template_identifier: "capo_partnercentral_selling.types.resource_template_name.ResourceTemplateName",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
         tags: Optional["capo_partnercentral_selling.types.tag_list.TagList"] = None,
     ) -> "capo_partnercentral_selling.types.create_resource_snapshot_job_response.CreateResourceSnapshotJobResponse":
         """<p>Use this action to create a job to generate a snapshot of the specified resource within an engagement. It initiates an asynchronous process to create a resource snapshot. The job creates a new snapshot only if the resource state has changed, adhering to the same access control and immutability rules as direct snapshot creation.</p>
@@ -5453,7 +5499,9 @@ class AsyncPartnerCentralSellingClient:
         )
         input_: capo_partnercentral_selling.types.create_resource_snapshot_job_request.CreateResourceSnapshotJobRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "engagement_identifier": engagement_identifier,
             "resource_type": resource_type,
             "resource_identifier": resource_identifier,

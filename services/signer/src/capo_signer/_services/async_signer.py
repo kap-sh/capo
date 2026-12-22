@@ -2,6 +2,7 @@
 
 import random
 import time
+import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -1335,9 +1336,11 @@ class AsyncsignerClient:
         source: "capo_signer.types.source.Source",
         destination: "capo_signer.types.destination.Destination",
         profile_name: "capo_signer.types.profile_name.ProfileName",
-        client_request_token: "capo_signer.types.client_request_token.ClientRequestToken",
         *,
         config_overrides: Optional[AsyncsignerClientConfig] = None,
+        client_request_token: Optional[
+            "capo_signer.types.client_request_token.ClientRequestToken"
+        ] = None,
         profile_owner: Optional["capo_signer.types.account_id.AccountId"] = None,
     ) -> "capo_signer.types.start_signing_job_response.StartSigningJobResponse":
         """<p>Initiates a signing job to be performed on the code provided. Signing jobs are viewable by the <code>ListSigningJobs</code> operation. Note the following requirements: </p> <ul> <li> <p> You must create an Amazon S3 source bucket. For more information, see <a href="http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html">Creating a Bucket</a> in the <i>Amazon S3 Getting Started Guide</i>. </p> </li> <li> <p>Your S3 source bucket must be version enabled.</p> </li> <li> <p>You must create an S3 destination bucket. AWS Signer uses your S3 destination bucket to write your signed code.</p> </li> <li> <p>You specify the name of the source and destination buckets when calling the <code>StartSigningJob</code> operation.</p> </li> <li> <p>You must ensure the S3 buckets are from the same Region as the signing profile. Cross-Region signing isn't supported.</p> </li> <li> <p>You must also specify a request token that identifies your request to Signer.</p> </li> </ul> <p>You can call the <a>DescribeSigningJob</a> and the <a>ListSigningJobs</a> actions after you call <code>StartSigningJob</code>.</p> <p>For a Java example that shows how to use this action, see <a href="https://docs.aws.amazon.com/signer/latest/developerguide/api-startsigningjob.html">StartSigningJob</a>.</p>
@@ -1381,7 +1384,9 @@ class AsyncsignerClient:
             "source": source,
             "destination": destination,
             "profile_name": profile_name,
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
         }
         if profile_owner is not None:
             input_["profile_owner"] = profile_owner

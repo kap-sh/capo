@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Optional
 
 import capo_omics._auth._signers
@@ -47,7 +48,6 @@ class RunCacheResource:
     def create(
         self,
         cache_s3_location: "capo_omics.types.s3_uri_for_bucket_or_object.S3UriForBucketOrObject",
-        request_id: "capo_omics.types.run_cache_request_id.RunCacheRequestId",
         *,
         config_overrides: Optional[OmicsClientConfig] = None,
         cache_behavior: Optional[
@@ -57,6 +57,9 @@ class RunCacheResource:
             "capo_omics.types.user_custom_description.UserCustomDescription"
         ] = None,
         name: Optional["capo_omics.types.user_custom_name.UserCustomName"] = None,
+        request_id: Optional[
+            "capo_omics.types.run_cache_request_id.RunCacheRequestId"
+        ] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
         cache_bucket_owner_id: Optional[
             "capo_omics.types.aws_account_id.AwsAccountId"
@@ -104,7 +107,7 @@ class RunCacheResource:
         )
         input_: capo_omics.types.create_run_cache_request.CreateRunCacheRequest = {
             "cache_s3_location": cache_s3_location,
-            "request_id": request_id,
+            "request_id": request_id if request_id is not None else str(uuid.uuid4()),
         }
         if cache_behavior is not None:
             input_["cache_behavior"] = cache_behavior
@@ -355,7 +358,6 @@ class AsyncRunCacheResource:
     async def create(
         self,
         cache_s3_location: "capo_omics.types.s3_uri_for_bucket_or_object.S3UriForBucketOrObject",
-        request_id: "capo_omics.types.run_cache_request_id.RunCacheRequestId",
         *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         cache_behavior: Optional[
@@ -365,6 +367,9 @@ class AsyncRunCacheResource:
             "capo_omics.types.user_custom_description.UserCustomDescription"
         ] = None,
         name: Optional["capo_omics.types.user_custom_name.UserCustomName"] = None,
+        request_id: Optional[
+            "capo_omics.types.run_cache_request_id.RunCacheRequestId"
+        ] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
         cache_bucket_owner_id: Optional[
             "capo_omics.types.aws_account_id.AwsAccountId"
@@ -413,7 +418,7 @@ class AsyncRunCacheResource:
         )
         input_: capo_omics.types.create_run_cache_request.CreateRunCacheRequest = {
             "cache_s3_location": cache_s3_location,
-            "request_id": request_id,
+            "request_id": request_id if request_id is not None else str(uuid.uuid4()),
         }
         if cache_behavior is not None:
             input_["cache_behavior"] = cache_behavior

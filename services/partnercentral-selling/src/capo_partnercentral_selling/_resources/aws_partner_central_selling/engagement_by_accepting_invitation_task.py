@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Optional
 
 from capo_partnercentral_selling._services._pipeline import (
@@ -44,10 +45,12 @@ class EngagementByAcceptingInvitationTask:
     def create(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         identifier: "capo_partnercentral_selling.types.engagement_invitation_arn_or_identifier.EngagementInvitationArnOrIdentifier",
         *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
         tags: Optional["capo_partnercentral_selling.types.tag_list.TagList"] = None,
     ) -> "capo_partnercentral_selling.types.start_engagement_by_accepting_invitation_task_response.StartEngagementByAcceptingInvitationTaskResponse":
         """<p>This action starts the engagement by accepting an <code>EngagementInvitation</code>. The task is asynchronous and involves the following steps: accepting the invitation, creating an opportunity in the partner’s account from the AWS opportunity, and copying details for tracking. When completed, an <code>Opportunity Created</code> event is generated, indicating that the opportunity has been successfully created in the partner's account.</p>
@@ -89,7 +92,9 @@ class EngagementByAcceptingInvitationTask:
         )
         input_: capo_partnercentral_selling.types.start_engagement_by_accepting_invitation_task_request.StartEngagementByAcceptingInvitationTaskRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "identifier": identifier,
         }
         if tags is not None:
@@ -201,10 +206,12 @@ class AsyncEngagementByAcceptingInvitationTask:
     async def create(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         identifier: "capo_partnercentral_selling.types.engagement_invitation_arn_or_identifier.EngagementInvitationArnOrIdentifier",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
         tags: Optional["capo_partnercentral_selling.types.tag_list.TagList"] = None,
     ) -> "capo_partnercentral_selling.types.start_engagement_by_accepting_invitation_task_response.StartEngagementByAcceptingInvitationTaskResponse":
         """<p>This action starts the engagement by accepting an <code>EngagementInvitation</code>. The task is asynchronous and involves the following steps: accepting the invitation, creating an opportunity in the partner’s account from the AWS opportunity, and copying details for tracking. When completed, an <code>Opportunity Created</code> event is generated, indicating that the opportunity has been successfully created in the partner's account.</p>
@@ -247,7 +254,9 @@ class AsyncEngagementByAcceptingInvitationTask:
         )
         input_: capo_partnercentral_selling.types.start_engagement_by_accepting_invitation_task_request.StartEngagementByAcceptingInvitationTaskRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "identifier": identifier,
         }
         if tags is not None:

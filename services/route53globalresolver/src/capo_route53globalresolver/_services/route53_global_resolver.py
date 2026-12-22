@@ -2707,7 +2707,6 @@ class Route53GlobalResolverClient:
 
     def update_firewall_rule(
         self,
-        client_token: "capo_route53globalresolver.types.client_token.ClientToken",
         firewall_rule_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
@@ -2725,6 +2724,9 @@ class Route53GlobalResolverClient:
         ] = None,
         block_response: Optional[
             "capo_route53globalresolver.types.firewall_block_response.FirewallBlockResponse"
+        ] = None,
+        client_token: Optional[
+            "capo_route53globalresolver.types.client_token.ClientToken"
         ] = None,
         confidence_threshold: Optional[
             "capo_route53globalresolver.types.confidence_threshold.ConfidenceThreshold"
@@ -2787,7 +2789,9 @@ class Route53GlobalResolverClient:
             config_overrides, OperationLogging("UpdateFirewallRule")
         )
         input_: capo_route53globalresolver.types.update_firewall_rule_input.UpdateFirewallRuleInput = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "firewall_rule_id": firewall_rule_id,
         }
         if action is not None:

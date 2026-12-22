@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.route53resolver#Route53Resolver``."""
 
+import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -383,13 +384,15 @@ class AsyncRoute53ResolverClient:
 
     async def associate_firewall_rule_group(
         self,
-        creator_request_id: "capo_route53resolver.types.creator_request_id.CreatorRequestId",
         firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         vpc_id: "capo_route53resolver.types.resource_id.ResourceId",
         priority: "capo_route53resolver.types.priority.Priority",
         name: "capo_route53resolver.types.name.Name",
         *,
         config_overrides: Optional[AsyncRoute53ResolverClientConfig] = None,
+        creator_request_id: Optional[
+            "capo_route53resolver.types.creator_request_id.CreatorRequestId"
+        ] = None,
         mutation_protection: Optional[
             "capo_route53resolver.types.mutation_protection_status.MutationProtectionStatus"
         ] = None,
@@ -436,7 +439,9 @@ class AsyncRoute53ResolverClient:
             config_overrides, OperationLogging("AssociateFirewallRuleGroup")
         )
         input_: capo_route53resolver.types.associate_firewall_rule_group_request.AssociateFirewallRuleGroupRequest = {
-            "creator_request_id": creator_request_id,
+            "creator_request_id": creator_request_id
+            if creator_request_id is not None
+            else str(uuid.uuid4()),
             "firewall_rule_group_id": firewall_rule_group_id,
             "vpc_id": vpc_id,
             "priority": priority,
@@ -780,10 +785,12 @@ class AsyncRoute53ResolverClient:
 
     async def create_firewall_domain_list(
         self,
-        creator_request_id: "capo_route53resolver.types.creator_request_id.CreatorRequestId",
         name: "capo_route53resolver.types.name.Name",
         *,
         config_overrides: Optional[AsyncRoute53ResolverClientConfig] = None,
+        creator_request_id: Optional[
+            "capo_route53resolver.types.creator_request_id.CreatorRequestId"
+        ] = None,
         tags: Optional["capo_route53resolver.types.tag_list.TagList"] = None,
     ) -> "capo_route53resolver.types.create_firewall_domain_list_response.CreateFirewallDomainListResponse":
         """<p>Creates an empty firewall domain list for use in DNS Firewall rules. You can populate the domains for the new list with a file, using <a>ImportFirewallDomains</a>, or with domain strings, using <a>UpdateFirewallDomains</a>. </p>
@@ -821,7 +828,9 @@ class AsyncRoute53ResolverClient:
             config_overrides, OperationLogging("CreateFirewallDomainList")
         )
         input_: capo_route53resolver.types.create_firewall_domain_list_request.CreateFirewallDomainListRequest = {
-            "creator_request_id": creator_request_id,
+            "creator_request_id": creator_request_id
+            if creator_request_id is not None
+            else str(uuid.uuid4()),
             "name": name,
         }
         if tags is not None:
@@ -837,13 +846,15 @@ class AsyncRoute53ResolverClient:
 
     async def create_firewall_rule(
         self,
-        creator_request_id: "capo_route53resolver.types.creator_request_id.CreatorRequestId",
         firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         priority: "capo_route53resolver.types.priority.Priority",
         action: "capo_route53resolver.types.action.Action",
         name: "capo_route53resolver.types.name.Name",
         *,
         config_overrides: Optional[AsyncRoute53ResolverClientConfig] = None,
+        creator_request_id: Optional[
+            "capo_route53resolver.types.creator_request_id.CreatorRequestId"
+        ] = None,
         firewall_domain_list_id: Optional[
             "capo_route53resolver.types.resource_id.ResourceId"
         ] = None,
@@ -921,7 +932,9 @@ class AsyncRoute53ResolverClient:
             config_overrides, OperationLogging("CreateFirewallRule")
         )
         input_: capo_route53resolver.types.create_firewall_rule_request.CreateFirewallRuleRequest = {
-            "creator_request_id": creator_request_id,
+            "creator_request_id": creator_request_id
+            if creator_request_id is not None
+            else str(uuid.uuid4()),
             "firewall_rule_group_id": firewall_rule_group_id,
             "priority": priority,
             "action": action,
@@ -960,10 +973,12 @@ class AsyncRoute53ResolverClient:
 
     async def create_firewall_rule_group(
         self,
-        creator_request_id: "capo_route53resolver.types.creator_request_id.CreatorRequestId",
         name: "capo_route53resolver.types.name.Name",
         *,
         config_overrides: Optional[AsyncRoute53ResolverClientConfig] = None,
+        creator_request_id: Optional[
+            "capo_route53resolver.types.creator_request_id.CreatorRequestId"
+        ] = None,
         tags: Optional["capo_route53resolver.types.tag_list.TagList"] = None,
     ) -> "capo_route53resolver.types.create_firewall_rule_group_response.CreateFirewallRuleGroupResponse":
         """<p>Creates an empty DNS Firewall rule group for filtering DNS network traffic in a VPC. You can add rules to the new rule group by calling <a>CreateFirewallRule</a>. </p>
@@ -1001,7 +1016,9 @@ class AsyncRoute53ResolverClient:
             config_overrides, OperationLogging("CreateFirewallRuleGroup")
         )
         input_: capo_route53resolver.types.create_firewall_rule_group_request.CreateFirewallRuleGroupRequest = {
-            "creator_request_id": creator_request_id,
+            "creator_request_id": creator_request_id
+            if creator_request_id is not None
+            else str(uuid.uuid4()),
             "name": name,
         }
         if tags is not None:
@@ -1209,9 +1226,11 @@ class AsyncRoute53ResolverClient:
         self,
         name: "capo_route53resolver.types.resolver_query_log_config_name.ResolverQueryLogConfigName",
         destination_arn: "capo_route53resolver.types.destination_arn.DestinationArn",
-        creator_request_id: "capo_route53resolver.types.creator_request_id.CreatorRequestId",
         *,
         config_overrides: Optional[AsyncRoute53ResolverClientConfig] = None,
+        creator_request_id: Optional[
+            "capo_route53resolver.types.creator_request_id.CreatorRequestId"
+        ] = None,
         tags: Optional["capo_route53resolver.types.tag_list.TagList"] = None,
     ) -> "capo_route53resolver.types.create_resolver_query_log_config_response.CreateResolverQueryLogConfigResponse":
         """<p>Creates a Resolver query logging configuration, which defines where you want Resolver to save DNS query logs that originate in your VPCs. Resolver can log queries only for VPCs that are in the same Region as the query logging configuration.</p> <p>To specify which VPCs you want to log queries for, you use <code>AssociateResolverQueryLogConfig</code>. For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_AssociateResolverQueryLogConfig.html">AssociateResolverQueryLogConfig</a>. </p> <p>You can optionally use Resource Access Manager (RAM) to share a query logging configuration with other Amazon Web Services accounts. The other accounts can then associate VPCs with the configuration. The query logs that Resolver creates for a configuration include all DNS queries that originate in all VPCs that are associated with the configuration.</p>
@@ -1255,7 +1274,9 @@ class AsyncRoute53ResolverClient:
         input_: capo_route53resolver.types.create_resolver_query_log_config_request.CreateResolverQueryLogConfigRequest = {
             "name": name,
             "destination_arn": destination_arn,
-            "creator_request_id": creator_request_id,
+            "creator_request_id": creator_request_id
+            if creator_request_id is not None
+            else str(uuid.uuid4()),
         }
         if tags is not None:
             input_["tags"] = tags

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Any, Optional
 
 import capo_emr_serverless._auth._signers
@@ -64,10 +65,12 @@ class JobRunResource:
     def create(
         self,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
-        client_token: "capo_emr_serverless.types.client_token.ClientToken",
         execution_role_arn: "capo_emr_serverless.types.iam_role_arn.IAMRoleArn",
         *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
+        client_token: Optional[
+            "capo_emr_serverless.types.client_token.ClientToken"
+        ] = None,
         execution_iam_policy: Optional[
             "capo_emr_serverless.types.job_run_execution_iam_policy.JobRunExecutionIamPolicy"
         ] = None,
@@ -141,7 +144,9 @@ class JobRunResource:
         )
         input_: capo_emr_serverless.types.start_job_run_request.StartJobRunRequest = {
             "application_id": application_id,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "execution_role_arn": execution_role_arn,
         }
         if execution_iam_policy is not None:
@@ -493,10 +498,12 @@ class AsyncJobRunResource:
     async def create(
         self,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
-        client_token: "capo_emr_serverless.types.client_token.ClientToken",
         execution_role_arn: "capo_emr_serverless.types.iam_role_arn.IAMRoleArn",
         *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
+        client_token: Optional[
+            "capo_emr_serverless.types.client_token.ClientToken"
+        ] = None,
         execution_iam_policy: Optional[
             "capo_emr_serverless.types.job_run_execution_iam_policy.JobRunExecutionIamPolicy"
         ] = None,
@@ -571,7 +578,9 @@ class AsyncJobRunResource:
         )
         input_: capo_emr_serverless.types.start_job_run_request.StartJobRunRequest = {
             "application_id": application_id,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "execution_role_arn": execution_role_arn,
         }
         if execution_iam_policy is not None:

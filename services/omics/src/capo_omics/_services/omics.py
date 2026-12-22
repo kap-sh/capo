@@ -1947,13 +1947,15 @@ class OmicsClient:
         self,
         name: "capo_omics.types.configuration_name.ConfigurationName",
         run_configurations: "capo_omics.types.run_configurations.RunConfigurations",
-        request_id: "capo_omics.types.configuration_request_id.ConfigurationRequestId",
         *,
         config_overrides: Optional[OmicsClientConfig] = None,
         description: Optional[
             "capo_omics.types.configuration_description.ConfigurationDescription"
         ] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
+        request_id: Optional[
+            "capo_omics.types.configuration_request_id.ConfigurationRequestId"
+        ] = None,
     ) -> "capo_omics.types.create_configuration_response.CreateConfigurationResponse":
         """<p>Create a new configuration.</p>
 
@@ -1996,7 +1998,7 @@ class OmicsClient:
         input_: capo_omics.types.create_configuration_request.CreateConfigurationRequest = {
             "name": name,
             "run_configurations": run_configurations,
-            "request_id": request_id,
+            "request_id": request_id if request_id is not None else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -3020,12 +3022,12 @@ class OmicsClient:
 
     def start_run_batch(
         self,
-        request_id: "capo_omics.types.batch_request_id.BatchRequestId",
         default_run_setting: "capo_omics.types.default_run_setting.DefaultRunSetting",
         batch_run_settings: "capo_omics.types.batch_run_settings.BatchRunSettings",
         *,
         config_overrides: Optional[OmicsClientConfig] = None,
         batch_name: Optional["capo_omics.types.batch_name.BatchName"] = None,
+        request_id: Optional["capo_omics.types.batch_request_id.BatchRequestId"] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
     ) -> "capo_omics.types.start_run_batch_response.StartRunBatchResponse":
         """<p>Starts a batch of workflow runs. You can group up to 100,000 runs into a single batch that share a common configuration defined in <code>defaultRunSetting</code>. Per-run overrides can be provided either inline via <code>inlineSettings</code> (up to 100 runs) or via a JSON file stored in Amazon S3 via <code>s3UriSettings</code> (up to 100,000 runs).</p> <p> <code>StartRunBatch</code> validates common fields synchronously and returns immediately with a batch ID and status <code>CREATING</code>. The batch transitions to <code>PENDING</code> once initial setup completes. Runs are then submitted gradually and asynchronously at a rate governed by your <code>StartRun</code> throughput quota.</p>
@@ -3067,7 +3069,7 @@ class OmicsClient:
             config_overrides, OperationLogging("StartRunBatch")
         )
         input_: capo_omics.types.start_run_batch_request.StartRunBatchRequest = {
-            "request_id": request_id,
+            "request_id": request_id if request_id is not None else str(uuid.uuid4()),
             "default_run_setting": default_run_setting,
             "batch_run_settings": batch_run_settings,
         }
@@ -3484,7 +3486,6 @@ class OmicsClient:
     def create_run_cache(
         self,
         cache_s3_location: "capo_omics.types.s3_uri_for_bucket_or_object.S3UriForBucketOrObject",
-        request_id: "capo_omics.types.run_cache_request_id.RunCacheRequestId",
         *,
         config_overrides: Optional[OmicsClientConfig] = None,
         cache_behavior: Optional[
@@ -3494,6 +3495,9 @@ class OmicsClient:
             "capo_omics.types.user_custom_description.UserCustomDescription"
         ] = None,
         name: Optional["capo_omics.types.user_custom_name.UserCustomName"] = None,
+        request_id: Optional[
+            "capo_omics.types.run_cache_request_id.RunCacheRequestId"
+        ] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
         cache_bucket_owner_id: Optional[
             "capo_omics.types.aws_account_id.AwsAccountId"
@@ -3541,7 +3545,7 @@ class OmicsClient:
         )
         input_: capo_omics.types.create_run_cache_request.CreateRunCacheRequest = {
             "cache_s3_location": cache_s3_location,
-            "request_id": request_id,
+            "request_id": request_id if request_id is not None else str(uuid.uuid4()),
         }
         if cache_behavior is not None:
             input_["cache_behavior"] = cache_behavior
@@ -3808,7 +3812,6 @@ class OmicsClient:
 
     def create_run_group(
         self,
-        request_id: "capo_omics.types.run_group_request_id.RunGroupRequestId",
         *,
         config_overrides: Optional[OmicsClientConfig] = None,
         name: Optional["capo_omics.types.run_group_name.RunGroupName"] = None,
@@ -3816,6 +3819,9 @@ class OmicsClient:
         max_runs: Optional[int] = None,
         max_duration: Optional[int] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
+        request_id: Optional[
+            "capo_omics.types.run_group_request_id.RunGroupRequestId"
+        ] = None,
         max_gpus: Optional[int] = None,
     ) -> "capo_omics.types.create_run_group_response.CreateRunGroupResponse":
         """<p>Creates a run group to limit the compute resources for the runs that are added to the group. Returns an ARN, ID, and tags for the run group.</p>
@@ -3859,7 +3865,7 @@ class OmicsClient:
             config_overrides, OperationLogging("CreateRunGroup")
         )
         input_: capo_omics.types.create_run_group_request.CreateRunGroupRequest = {
-            "request_id": request_id
+            "request_id": request_id if request_id is not None else str(uuid.uuid4())
         }
         if name is not None:
             input_["name"] = name
@@ -4144,7 +4150,6 @@ class OmicsClient:
         self,
         role_arn: "capo_omics.types.run_role_arn.RunRoleArn",
         output_uri: "capo_omics.types.run_output_uri.RunOutputUri",
-        request_id: "capo_omics.types.run_request_id.RunRequestId",
         *,
         config_overrides: Optional[OmicsClientConfig] = None,
         workflow_id: Optional["capo_omics.types.workflow_id.WorkflowId"] = None,
@@ -4161,6 +4166,7 @@ class OmicsClient:
         storage_capacity: Optional[int] = None,
         log_level: Optional["capo_omics.types.run_log_level.RunLogLevel"] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
+        request_id: Optional["capo_omics.types.run_request_id.RunRequestId"] = None,
         retention_mode: Optional[
             "capo_omics.types.run_retention_mode.RunRetentionMode"
         ] = None,
@@ -4253,7 +4259,7 @@ class OmicsClient:
         input_: capo_omics.types.start_run_request.StartRunRequest = {
             "role_arn": role_arn,
             "output_uri": output_uri,
-            "request_id": request_id,
+            "request_id": request_id if request_id is not None else str(uuid.uuid4()),
         }
         if workflow_id is not None:
             input_["workflow_id"] = workflow_id
@@ -8142,7 +8148,6 @@ class OmicsClient:
 
     def create_workflow(
         self,
-        request_id: "capo_omics.types.workflow_request_id.WorkflowRequestId",
         *,
         config_overrides: Optional[OmicsClientConfig] = None,
         name: Optional["capo_omics.types.workflow_name.WorkflowName"] = None,
@@ -8160,6 +8165,9 @@ class OmicsClient:
         ] = None,
         storage_capacity: Optional[int] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
+        request_id: Optional[
+            "capo_omics.types.workflow_request_id.WorkflowRequestId"
+        ] = None,
         accelerators: Optional["capo_omics.types.accelerators.Accelerators"] = None,
         storage_type: Optional["capo_omics.types.storage_type.StorageType"] = None,
         container_registry_map: Optional[
@@ -8237,7 +8245,7 @@ class OmicsClient:
             config_overrides, OperationLogging("CreateWorkflow")
         )
         input_: capo_omics.types.create_workflow_request.CreateWorkflowRequest = {
-            "request_id": request_id
+            "request_id": request_id if request_id is not None else str(uuid.uuid4())
         }
         if name is not None:
             input_["name"] = name
@@ -8648,7 +8656,6 @@ class OmicsClient:
         self,
         workflow_id: "capo_omics.types.workflow_id.WorkflowId",
         version_name: "capo_omics.types.workflow_version_name.WorkflowVersionName",
-        request_id: "capo_omics.types.workflow_request_id.WorkflowRequestId",
         *,
         config_overrides: Optional[OmicsClientConfig] = None,
         definition_zip: Optional[bytes] = None,
@@ -8663,6 +8670,9 @@ class OmicsClient:
         main: Optional["capo_omics.types.workflow_main.WorkflowMain"] = None,
         parameter_template: Optional[
             "capo_omics.types.workflow_parameter_template.WorkflowParameterTemplate"
+        ] = None,
+        request_id: Optional[
+            "capo_omics.types.workflow_request_id.WorkflowRequestId"
         ] = None,
         storage_type: Optional["capo_omics.types.storage_type.StorageType"] = None,
         storage_capacity: Optional[int] = None,
@@ -8745,7 +8755,7 @@ class OmicsClient:
         input_: capo_omics.types.create_workflow_version_request.CreateWorkflowVersionRequest = {
             "workflow_id": workflow_id,
             "version_name": version_name,
-            "request_id": request_id,
+            "request_id": request_id if request_id is not None else str(uuid.uuid4()),
         }
         if definition_zip is not None:
             input_["definition_zip"] = definition_zip

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Any, Optional
 
 from capo_partnercentral_selling._services._pipeline import (
@@ -53,9 +54,11 @@ class ResourceSnapshot:
         resource_type: "capo_partnercentral_selling.types.resource_type.ResourceType",
         resource_identifier: "capo_partnercentral_selling.types.resource_identifier.ResourceIdentifier",
         resource_snapshot_template_identifier: "capo_partnercentral_selling.types.resource_template_name.ResourceTemplateName",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_selling.types.create_resource_snapshot_response.CreateResourceSnapshotResponse":
         """<p>This action allows you to create an immutable snapshot of a specific resource, such as an opportunity, within the context of an engagement. The snapshot captures a subset of the resource's data based on the schema defined by the provided template.</p>
 
@@ -101,7 +104,9 @@ class ResourceSnapshot:
             "resource_type": resource_type,
             "resource_identifier": resource_identifier,
             "resource_snapshot_template_identifier": resource_snapshot_template_identifier,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(
@@ -418,9 +423,11 @@ class AsyncResourceSnapshot:
         resource_type: "capo_partnercentral_selling.types.resource_type.ResourceType",
         resource_identifier: "capo_partnercentral_selling.types.resource_identifier.ResourceIdentifier",
         resource_snapshot_template_identifier: "capo_partnercentral_selling.types.resource_template_name.ResourceTemplateName",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_selling.types.create_resource_snapshot_response.CreateResourceSnapshotResponse":
         """<p>This action allows you to create an immutable snapshot of a specific resource, such as an opportunity, within the context of an engagement. The snapshot captures a subset of the resource's data based on the schema defined by the provided template.</p>
 
@@ -467,7 +474,9 @@ class AsyncResourceSnapshot:
             "resource_type": resource_type,
             "resource_identifier": resource_identifier,
             "resource_snapshot_template_identifier": resource_snapshot_template_identifier,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = await aexecute_pipeline(

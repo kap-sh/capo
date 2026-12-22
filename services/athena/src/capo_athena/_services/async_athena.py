@@ -1204,6 +1204,8 @@ class AsyncAthenaClient:
         )
         input_: capo_athena.types.delete_named_query_input.DeleteNamedQueryInput = {
             "named_query_id": named_query_id
+            if named_query_id is not None
+            else str(uuid.uuid4())
         }
 
         response = await aexecute_pipeline(
@@ -4441,6 +4443,8 @@ class AsyncAthenaClient:
         )
         input_: capo_athena.types.stop_query_execution_input.StopQueryExecutionInput = {
             "query_execution_id": query_execution_id
+            if query_execution_id is not None
+            else str(uuid.uuid4())
         }
 
         response = await aexecute_pipeline(

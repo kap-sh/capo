@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Optional
 
 import capo_medical_imaging._auth._signers
@@ -49,11 +50,13 @@ class DatastoreResource:
 
     def create(
         self,
-        client_token: "capo_medical_imaging.types.client_token.ClientToken",
         *,
         config_overrides: Optional[MedicalImagingClientConfig] = None,
         datastore_name: Optional[
             "capo_medical_imaging.types.datastore_name.DatastoreName"
+        ] = None,
+        client_token: Optional[
+            "capo_medical_imaging.types.client_token.ClientToken"
         ] = None,
         tags: Optional["capo_medical_imaging.types.tag_map.TagMap"] = None,
         kms_key_arn: Optional[
@@ -106,6 +109,8 @@ class DatastoreResource:
         )
         input_: capo_medical_imaging.types.create_datastore_request.CreateDatastoreRequest = {
             "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4())
         }
         if datastore_name is not None:
             input_["datastore_name"] = datastore_name
@@ -290,11 +295,13 @@ class AsyncDatastoreResource:
 
     async def create(
         self,
-        client_token: "capo_medical_imaging.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncMedicalImagingClientConfig] = None,
         datastore_name: Optional[
             "capo_medical_imaging.types.datastore_name.DatastoreName"
+        ] = None,
+        client_token: Optional[
+            "capo_medical_imaging.types.client_token.ClientToken"
         ] = None,
         tags: Optional["capo_medical_imaging.types.tag_map.TagMap"] = None,
         kms_key_arn: Optional[
@@ -348,6 +355,8 @@ class AsyncDatastoreResource:
         )
         input_: capo_medical_imaging.types.create_datastore_request.CreateDatastoreRequest = {
             "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4())
         }
         if datastore_name is not None:
             input_["datastore_name"] = datastore_name

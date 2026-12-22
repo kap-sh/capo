@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.lookoutequipment#AWSLookoutEquipmentFrontendService``."""
 
+import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -292,7 +293,6 @@ class LookoutEquipmentClient:
     def create_dataset(
         self,
         dataset_name: "capo_lookoutequipment.types.dataset_name.DatasetName",
-        client_token: "capo_lookoutequipment.types.idempotence_token.IdempotenceToken",
         *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         dataset_schema: Optional[
@@ -300,6 +300,9 @@ class LookoutEquipmentClient:
         ] = None,
         server_side_kms_key_id: Optional[
             "capo_lookoutequipment.types.name_or_arn.NameOrArn"
+        ] = None,
+        client_token: Optional[
+            "capo_lookoutequipment.types.idempotence_token.IdempotenceToken"
         ] = None,
         tags: Optional["capo_lookoutequipment.types.tag_list.TagList"] = None,
     ) -> "capo_lookoutequipment.types.create_dataset_response.CreateDatasetResponse":
@@ -341,7 +344,9 @@ class LookoutEquipmentClient:
         )
         input_: capo_lookoutequipment.types.create_dataset_request.CreateDatasetRequest = {
             "dataset_name": dataset_name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if dataset_schema is not None:
             input_["dataset_schema"] = dataset_schema
@@ -366,7 +371,6 @@ class LookoutEquipmentClient:
         data_input_configuration: "capo_lookoutequipment.types.inference_input_configuration.InferenceInputConfiguration",
         data_output_configuration: "capo_lookoutequipment.types.inference_output_configuration.InferenceOutputConfiguration",
         role_arn: "capo_lookoutequipment.types.iam_role_arn.IamRoleArn",
-        client_token: "capo_lookoutequipment.types.idempotence_token.IdempotenceToken",
         *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         data_delay_offset_in_minutes: Optional[
@@ -374,6 +378,9 @@ class LookoutEquipmentClient:
         ] = None,
         server_side_kms_key_id: Optional[
             "capo_lookoutequipment.types.name_or_arn.NameOrArn"
+        ] = None,
+        client_token: Optional[
+            "capo_lookoutequipment.types.idempotence_token.IdempotenceToken"
         ] = None,
         tags: Optional["capo_lookoutequipment.types.tag_list.TagList"] = None,
     ) -> "capo_lookoutequipment.types.create_inference_scheduler_response.CreateInferenceSchedulerResponse":
@@ -426,7 +433,9 @@ class LookoutEquipmentClient:
             "data_input_configuration": data_input_configuration,
             "data_output_configuration": data_output_configuration,
             "role_arn": role_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if data_delay_offset_in_minutes is not None:
             input_["data_delay_offset_in_minutes"] = data_delay_offset_in_minutes
@@ -449,12 +458,14 @@ class LookoutEquipmentClient:
         start_time: "capo_lookoutequipment.types.timestamp.Timestamp",
         end_time: "capo_lookoutequipment.types.timestamp.Timestamp",
         rating: "capo_lookoutequipment.types.label_rating.LabelRating",
-        client_token: "capo_lookoutequipment.types.idempotence_token.IdempotenceToken",
         *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         fault_code: Optional["capo_lookoutequipment.types.fault_code.FaultCode"] = None,
         notes: Optional["capo_lookoutequipment.types.comments.Comments"] = None,
         equipment: Optional["capo_lookoutequipment.types.equipment.Equipment"] = None,
+        client_token: Optional[
+            "capo_lookoutequipment.types.idempotence_token.IdempotenceToken"
+        ] = None,
     ) -> "capo_lookoutequipment.types.create_label_response.CreateLabelResponse":
         """<p> Creates a label for an event. </p>
 
@@ -501,7 +512,9 @@ class LookoutEquipmentClient:
             "start_time": start_time,
             "end_time": end_time,
             "rating": rating,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if fault_code is not None:
             input_["fault_code"] = fault_code
@@ -521,11 +534,13 @@ class LookoutEquipmentClient:
     def create_label_group(
         self,
         label_group_name: "capo_lookoutequipment.types.label_group_name.LabelGroupName",
-        client_token: "capo_lookoutequipment.types.idempotence_token.IdempotenceToken",
         *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         fault_codes: Optional[
             "capo_lookoutequipment.types.fault_codes.FaultCodes"
+        ] = None,
+        client_token: Optional[
+            "capo_lookoutequipment.types.idempotence_token.IdempotenceToken"
         ] = None,
         tags: Optional["capo_lookoutequipment.types.tag_list.TagList"] = None,
     ) -> "capo_lookoutequipment.types.create_label_group_response.CreateLabelGroupResponse":
@@ -566,7 +581,9 @@ class LookoutEquipmentClient:
         )
         input_: capo_lookoutequipment.types.create_label_group_request.CreateLabelGroupRequest = {
             "label_group_name": label_group_name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if fault_codes is not None:
             input_["fault_codes"] = fault_codes
@@ -585,7 +602,6 @@ class LookoutEquipmentClient:
         self,
         model_name: "capo_lookoutequipment.types.model_name.ModelName",
         dataset_name: "capo_lookoutequipment.types.dataset_identifier.DatasetIdentifier",
-        client_token: "capo_lookoutequipment.types.idempotence_token.IdempotenceToken",
         *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         dataset_schema: Optional[
@@ -593,6 +609,9 @@ class LookoutEquipmentClient:
         ] = None,
         labels_input_configuration: Optional[
             "capo_lookoutequipment.types.labels_input_configuration.LabelsInputConfiguration"
+        ] = None,
+        client_token: Optional[
+            "capo_lookoutequipment.types.idempotence_token.IdempotenceToken"
         ] = None,
         training_data_start_time: Optional[
             "capo_lookoutequipment.types.timestamp.Timestamp"
@@ -673,7 +692,9 @@ class LookoutEquipmentClient:
         input_: capo_lookoutequipment.types.create_model_request.CreateModelRequest = {
             "model_name": model_name,
             "dataset_name": dataset_name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if dataset_schema is not None:
             input_["dataset_schema"] = dataset_schema
@@ -717,7 +738,6 @@ class LookoutEquipmentClient:
         model_name: "capo_lookoutequipment.types.model_name.ModelName",
         retraining_frequency: "capo_lookoutequipment.types.retraining_frequency.RetrainingFrequency",
         lookback_window: "capo_lookoutequipment.types.lookback_window.LookbackWindow",
-        client_token: "capo_lookoutequipment.types.idempotence_token.IdempotenceToken",
         *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         retraining_start_date: Optional[
@@ -725,6 +745,9 @@ class LookoutEquipmentClient:
         ] = None,
         promote_mode: Optional[
             "capo_lookoutequipment.types.model_promote_mode.ModelPromoteMode"
+        ] = None,
+        client_token: Optional[
+            "capo_lookoutequipment.types.idempotence_token.IdempotenceToken"
         ] = None,
     ) -> "capo_lookoutequipment.types.create_retraining_scheduler_response.CreateRetrainingSchedulerResponse":
         """<p>Creates a retraining scheduler on the specified model. </p>
@@ -776,7 +799,9 @@ class LookoutEquipmentClient:
             "model_name": model_name,
             "retraining_frequency": retraining_frequency,
             "lookback_window": lookback_window,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if retraining_start_date is not None:
             input_["retraining_start_date"] = retraining_start_date
@@ -1592,11 +1617,13 @@ class LookoutEquipmentClient:
     def import_dataset(
         self,
         source_dataset_arn: "capo_lookoutequipment.types.dataset_arn.DatasetArn",
-        client_token: "capo_lookoutequipment.types.idempotence_token.IdempotenceToken",
         *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         dataset_name: Optional[
             "capo_lookoutequipment.types.dataset_name.DatasetName"
+        ] = None,
+        client_token: Optional[
+            "capo_lookoutequipment.types.idempotence_token.IdempotenceToken"
         ] = None,
         server_side_kms_key_id: Optional[
             "capo_lookoutequipment.types.name_or_arn.NameOrArn"
@@ -1642,7 +1669,9 @@ class LookoutEquipmentClient:
         )
         input_: capo_lookoutequipment.types.import_dataset_request.ImportDatasetRequest = {
             "source_dataset_arn": source_dataset_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if dataset_name is not None:
             input_["dataset_name"] = dataset_name
@@ -1663,12 +1692,14 @@ class LookoutEquipmentClient:
         self,
         source_model_version_arn: "capo_lookoutequipment.types.model_version_arn.ModelVersionArn",
         dataset_name: "capo_lookoutequipment.types.dataset_identifier.DatasetIdentifier",
-        client_token: "capo_lookoutequipment.types.idempotence_token.IdempotenceToken",
         *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         model_name: Optional["capo_lookoutequipment.types.model_name.ModelName"] = None,
         labels_input_configuration: Optional[
             "capo_lookoutequipment.types.labels_input_configuration.LabelsInputConfiguration"
+        ] = None,
+        client_token: Optional[
+            "capo_lookoutequipment.types.idempotence_token.IdempotenceToken"
         ] = None,
         role_arn: Optional[
             "capo_lookoutequipment.types.iam_role_arn.IamRoleArn"
@@ -1724,7 +1755,9 @@ class LookoutEquipmentClient:
         input_: capo_lookoutequipment.types.import_model_version_request.ImportModelVersionRequest = {
             "source_model_version_arn": source_model_version_arn,
             "dataset_name": dataset_name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if model_name is not None:
             input_["model_name"] = model_name
@@ -2937,11 +2970,13 @@ class LookoutEquipmentClient:
         self,
         resource_arn: "capo_lookoutequipment.types.resource_arn.ResourceArn",
         resource_policy: "capo_lookoutequipment.types.policy.Policy",
-        client_token: "capo_lookoutequipment.types.idempotence_token.IdempotenceToken",
         *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         policy_revision_id: Optional[
             "capo_lookoutequipment.types.policy_revision_id.PolicyRevisionId"
+        ] = None,
+        client_token: Optional[
+            "capo_lookoutequipment.types.idempotence_token.IdempotenceToken"
         ] = None,
     ) -> "capo_lookoutequipment.types.put_resource_policy_response.PutResourcePolicyResponse":
         """<p>Creates a resource control policy for a given resource.</p>
@@ -2983,7 +3018,9 @@ class LookoutEquipmentClient:
         input_: capo_lookoutequipment.types.put_resource_policy_request.PutResourcePolicyRequest = {
             "resource_arn": resource_arn,
             "resource_policy": resource_policy,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if policy_revision_id is not None:
             input_["policy_revision_id"] = policy_revision_id
@@ -3001,9 +3038,11 @@ class LookoutEquipmentClient:
         dataset_name: "capo_lookoutequipment.types.dataset_identifier.DatasetIdentifier",
         ingestion_input_configuration: "capo_lookoutequipment.types.ingestion_input_configuration.IngestionInputConfiguration",
         role_arn: "capo_lookoutequipment.types.iam_role_arn.IamRoleArn",
-        client_token: "capo_lookoutequipment.types.idempotence_token.IdempotenceToken",
         *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
+        client_token: Optional[
+            "capo_lookoutequipment.types.idempotence_token.IdempotenceToken"
+        ] = None,
     ) -> "capo_lookoutequipment.types.start_data_ingestion_job_response.StartDataIngestionJobResponse":
         """<p>Starts a data ingestion job. Amazon Lookout for Equipment returns the job status. </p>
 
@@ -3045,7 +3084,9 @@ class LookoutEquipmentClient:
             "dataset_name": dataset_name,
             "ingestion_input_configuration": ingestion_input_configuration,
             "role_arn": role_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Optional
 
 import capo_omics._auth._signers
@@ -42,7 +43,6 @@ class RunGroupResource:
 
     def create(
         self,
-        request_id: "capo_omics.types.run_group_request_id.RunGroupRequestId",
         *,
         config_overrides: Optional[OmicsClientConfig] = None,
         name: Optional["capo_omics.types.run_group_name.RunGroupName"] = None,
@@ -50,6 +50,9 @@ class RunGroupResource:
         max_runs: Optional[int] = None,
         max_duration: Optional[int] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
+        request_id: Optional[
+            "capo_omics.types.run_group_request_id.RunGroupRequestId"
+        ] = None,
         max_gpus: Optional[int] = None,
     ) -> "capo_omics.types.create_run_group_response.CreateRunGroupResponse":
         """<p>Creates a run group to limit the compute resources for the runs that are added to the group. Returns an ARN, ID, and tags for the run group.</p>
@@ -93,7 +96,7 @@ class RunGroupResource:
             config_overrides, OperationLogging("CreateRunGroup")
         )
         input_: capo_omics.types.create_run_group_request.CreateRunGroupRequest = {
-            "request_id": request_id
+            "request_id": request_id if request_id is not None else str(uuid.uuid4())
         }
         if name is not None:
             input_["name"] = name
@@ -355,7 +358,6 @@ class AsyncRunGroupResource:
 
     async def create(
         self,
-        request_id: "capo_omics.types.run_group_request_id.RunGroupRequestId",
         *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         name: Optional["capo_omics.types.run_group_name.RunGroupName"] = None,
@@ -363,6 +365,9 @@ class AsyncRunGroupResource:
         max_runs: Optional[int] = None,
         max_duration: Optional[int] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
+        request_id: Optional[
+            "capo_omics.types.run_group_request_id.RunGroupRequestId"
+        ] = None,
         max_gpus: Optional[int] = None,
     ) -> "capo_omics.types.create_run_group_response.CreateRunGroupResponse":
         """<p>Creates a run group to limit the compute resources for the runs that are added to the group. Returns an ARN, ID, and tags for the run group.</p>
@@ -407,7 +412,7 @@ class AsyncRunGroupResource:
             config_overrides, OperationLogging("CreateRunGroup")
         )
         input_: capo_omics.types.create_run_group_request.CreateRunGroupRequest = {
-            "request_id": request_id
+            "request_id": request_id if request_id is not None else str(uuid.uuid4())
         }
         if name is not None:
             input_["name"] = name

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Optional
 
 import capo_rtbfabric._auth._signers
@@ -47,9 +48,9 @@ class RequesterGateway:
         vpc_id: "capo_rtbfabric.types.vpc_id.VpcId",
         subnet_ids: "capo_rtbfabric.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_rtbfabric.types.security_group_id_list.SecurityGroupIdList",
-        client_token: str,
         *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
+        client_token: Optional[str] = None,
         description: Optional[str] = None,
         tags: Optional["capo_rtbfabric.types.tags_map.TagsMap"] = None,
     ) -> "capo_rtbfabric.types.create_requester_gateway_response.CreateRequesterGatewayResponse":
@@ -100,7 +101,9 @@ class RequesterGateway:
             "vpc_id": vpc_id,
             "subnet_ids": subnet_ids,
             "security_group_ids": security_group_ids,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -228,10 +231,10 @@ class RequesterGateway:
 
     def update_requester_gateway(
         self,
-        client_token: str,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
+        client_token: Optional[str] = None,
         description: Optional[str] = None,
     ) -> "capo_rtbfabric.types.update_requester_gateway_response.UpdateRequesterGatewayResponse":
         """<p>Updates a requester gateway.</p>
@@ -275,7 +278,9 @@ class RequesterGateway:
             config_overrides, OperationLogging("UpdateRequesterGateway")
         )
         input_: capo_rtbfabric.types.update_requester_gateway_request.UpdateRequesterGatewayRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "gateway_id": gateway_id,
         }
         if description is not None:
@@ -299,9 +304,9 @@ class AsyncRequesterGateway:
         vpc_id: "capo_rtbfabric.types.vpc_id.VpcId",
         subnet_ids: "capo_rtbfabric.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_rtbfabric.types.security_group_id_list.SecurityGroupIdList",
-        client_token: str,
         *,
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
+        client_token: Optional[str] = None,
         description: Optional[str] = None,
         tags: Optional["capo_rtbfabric.types.tags_map.TagsMap"] = None,
     ) -> "capo_rtbfabric.types.create_requester_gateway_response.CreateRequesterGatewayResponse":
@@ -353,7 +358,9 @@ class AsyncRequesterGateway:
             "vpc_id": vpc_id,
             "subnet_ids": subnet_ids,
             "security_group_ids": security_group_ids,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -483,10 +490,10 @@ class AsyncRequesterGateway:
 
     async def update_requester_gateway(
         self,
-        client_token: str,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
+        client_token: Optional[str] = None,
         description: Optional[str] = None,
     ) -> "capo_rtbfabric.types.update_requester_gateway_response.UpdateRequesterGatewayResponse":
         """<p>Updates a requester gateway.</p>
@@ -531,7 +538,9 @@ class AsyncRequesterGateway:
             config_overrides, OperationLogging("UpdateRequesterGateway")
         )
         input_: capo_rtbfabric.types.update_requester_gateway_request.UpdateRequesterGatewayRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "gateway_id": gateway_id,
         }
         if description is not None:

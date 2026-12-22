@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Any, Optional
 
 from capo_partnercentral_account._services._pipeline import (
@@ -182,9 +183,11 @@ class ConnectionResource:
         identifier: "capo_partnercentral_account.types.connection_id.ConnectionId",
         connection_type: "capo_partnercentral_account.types.connection_type.ConnectionType",
         reason: str,
-        client_token: "capo_partnercentral_account.types.client_token.ClientToken",
         *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_account.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_account.types.cancel_connection_response.CancelConnectionResponse":
         """<p>Cancels an existing connection between partners, terminating the partnership relationship.</p>
 
@@ -237,7 +240,9 @@ class ConnectionResource:
             "identifier": identifier,
             "connection_type": connection_type,
             "reason": reason,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(
@@ -395,9 +400,11 @@ class AsyncConnectionResource:
         identifier: "capo_partnercentral_account.types.connection_id.ConnectionId",
         connection_type: "capo_partnercentral_account.types.connection_type.ConnectionType",
         reason: str,
-        client_token: "capo_partnercentral_account.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_account.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_account.types.cancel_connection_response.CancelConnectionResponse":
         """<p>Cancels an existing connection between partners, terminating the partnership relationship.</p>
 
@@ -451,7 +458,9 @@ class AsyncConnectionResource:
             "identifier": identifier,
             "connection_type": connection_type,
             "reason": reason,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = await aexecute_pipeline(

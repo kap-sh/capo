@@ -294,10 +294,12 @@ class EMRcontainersClient:
     def create_job_template(
         self,
         name: "capo_emr_containers.types.resource_name_string.ResourceNameString",
-        client_token: "capo_emr_containers.types.client_token.ClientToken",
         job_template_data: "capo_emr_containers.types.job_template_data.JobTemplateData",
         *,
         config_overrides: Optional[EMRcontainersClientConfig] = None,
+        client_token: Optional[
+            "capo_emr_containers.types.client_token.ClientToken"
+        ] = None,
         tags: Optional["capo_emr_containers.types.tag_map.TagMap"] = None,
         kms_key_arn: Optional["capo_emr_containers.types.kms_key_arn.KmsKeyArn"] = None,
     ) -> "capo_emr_containers.types.create_job_template_response.CreateJobTemplateResponse":
@@ -348,7 +350,9 @@ class EMRcontainersClient:
         )
         input_: capo_emr_containers.types.create_job_template_request.CreateJobTemplateRequest = {
             "name": name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "job_template_data": job_template_data,
         }
         if tags is not None:
@@ -371,7 +375,6 @@ class EMRcontainersClient:
         type: "capo_emr_containers.types.endpoint_type.EndpointType",
         release_label: "capo_emr_containers.types.release_label.ReleaseLabel",
         execution_role_arn: "capo_emr_containers.types.iam_role_arn.IAMRoleArn",
-        client_token: "capo_emr_containers.types.client_token.ClientToken",
         *,
         config_overrides: Optional[EMRcontainersClientConfig] = None,
         certificate_arn: Optional[
@@ -379,6 +382,9 @@ class EMRcontainersClient:
         ] = None,
         configuration_overrides: Optional[
             "capo_emr_containers.types.configuration_overrides.ConfigurationOverrides"
+        ] = None,
+        client_token: Optional[
+            "capo_emr_containers.types.client_token.ClientToken"
         ] = None,
         tags: Optional["capo_emr_containers.types.tag_map.TagMap"] = None,
         session_idle_timeout_in_minutes: Optional[
@@ -439,7 +445,9 @@ class EMRcontainersClient:
             "type": type,
             "release_label": release_label,
             "execution_role_arn": execution_role_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if certificate_arn is not None:
             input_["certificate_arn"] = certificate_arn
@@ -460,11 +468,13 @@ class EMRcontainersClient:
 
     def create_security_configuration(
         self,
-        client_token: "capo_emr_containers.types.client_token.ClientToken",
         name: "capo_emr_containers.types.resource_name_string.ResourceNameString",
         security_configuration_data: "capo_emr_containers.types.security_configuration_data.SecurityConfigurationData",
         *,
         config_overrides: Optional[EMRcontainersClientConfig] = None,
+        client_token: Optional[
+            "capo_emr_containers.types.client_token.ClientToken"
+        ] = None,
         container_provider: Optional[
             "capo_emr_containers.types.container_provider.ContainerProvider"
         ] = None,
@@ -503,7 +513,9 @@ class EMRcontainersClient:
             config_overrides, OperationLogging("CreateSecurityConfiguration")
         )
         input_: capo_emr_containers.types.create_security_configuration_request.CreateSecurityConfigurationRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "name": name,
             "security_configuration_data": security_configuration_data,
         }
@@ -524,9 +536,11 @@ class EMRcontainersClient:
         self,
         name: "capo_emr_containers.types.resource_name_string.ResourceNameString",
         container_provider: "capo_emr_containers.types.container_provider.ContainerProvider",
-        client_token: "capo_emr_containers.types.client_token.ClientToken",
         *,
         config_overrides: Optional[EMRcontainersClientConfig] = None,
+        client_token: Optional[
+            "capo_emr_containers.types.client_token.ClientToken"
+        ] = None,
         tags: Optional["capo_emr_containers.types.tag_map.TagMap"] = None,
         security_configuration_id: Optional[
             "capo_emr_containers.types.resource_id_string.ResourceIdString"
@@ -575,7 +589,9 @@ class EMRcontainersClient:
         input_: capo_emr_containers.types.create_virtual_cluster_request.CreateVirtualClusterRequest = {
             "name": name,
             "container_provider": container_provider,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if tags is not None:
             input_["tags"] = tags
@@ -1756,11 +1772,13 @@ class EMRcontainersClient:
     def start_job_run(
         self,
         virtual_cluster_id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
-        client_token: "capo_emr_containers.types.client_token.ClientToken",
         *,
         config_overrides: Optional[EMRcontainersClientConfig] = None,
         name: Optional[
             "capo_emr_containers.types.resource_name_string.ResourceNameString"
+        ] = None,
+        client_token: Optional[
+            "capo_emr_containers.types.client_token.ClientToken"
         ] = None,
         execution_role_arn: Optional[
             "capo_emr_containers.types.iam_role_arn.IAMRoleArn"
@@ -1834,7 +1852,9 @@ class EMRcontainersClient:
         )
         input_: capo_emr_containers.types.start_job_run_request.StartJobRunRequest = {
             "virtual_cluster_id": virtual_cluster_id,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if name is not None:
             input_["name"] = name
@@ -1966,11 +1986,13 @@ class EMRcontainersClient:
     def update_virtual_cluster(
         self,
         id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
-        client_token: "capo_emr_containers.types.client_token.ClientToken",
         *,
         config_overrides: Optional[EMRcontainersClientConfig] = None,
         scheduler_configuration: Optional[
             "capo_emr_containers.types.scheduler_configuration.SchedulerConfiguration"
+        ] = None,
+        client_token: Optional[
+            "capo_emr_containers.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_emr_containers.types.update_virtual_cluster_response.UpdateVirtualClusterResponse":
         """<p>Updates a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements.</p>
@@ -2006,7 +2028,9 @@ class EMRcontainersClient:
         )
         input_: capo_emr_containers.types.update_virtual_cluster_request.UpdateVirtualClusterRequest = {
             "id": id,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if scheduler_configuration is not None:
             input_["scheduler_configuration"] = scheduler_configuration

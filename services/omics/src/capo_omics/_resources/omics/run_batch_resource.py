@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Optional
 
 import capo_omics._auth._signers
@@ -53,12 +54,12 @@ class RunBatchResource:
 
     def create(
         self,
-        request_id: "capo_omics.types.batch_request_id.BatchRequestId",
         default_run_setting: "capo_omics.types.default_run_setting.DefaultRunSetting",
         batch_run_settings: "capo_omics.types.batch_run_settings.BatchRunSettings",
         *,
         config_overrides: Optional[OmicsClientConfig] = None,
         batch_name: Optional["capo_omics.types.batch_name.BatchName"] = None,
+        request_id: Optional["capo_omics.types.batch_request_id.BatchRequestId"] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
     ) -> "capo_omics.types.start_run_batch_response.StartRunBatchResponse":
         """<p>Starts a batch of workflow runs. You can group up to 100,000 runs into a single batch that share a common configuration defined in <code>defaultRunSetting</code>. Per-run overrides can be provided either inline via <code>inlineSettings</code> (up to 100 runs) or via a JSON file stored in Amazon S3 via <code>s3UriSettings</code> (up to 100,000 runs).</p> <p> <code>StartRunBatch</code> validates common fields synchronously and returns immediately with a batch ID and status <code>CREATING</code>. The batch transitions to <code>PENDING</code> once initial setup completes. Runs are then submitted gradually and asynchronously at a rate governed by your <code>StartRun</code> throughput quota.</p>
@@ -100,7 +101,7 @@ class RunBatchResource:
             config_overrides, OperationLogging("StartRunBatch")
         )
         input_: capo_omics.types.start_run_batch_request.StartRunBatchRequest = {
-            "request_id": request_id,
+            "request_id": request_id if request_id is not None else str(uuid.uuid4()),
             "default_run_setting": default_run_setting,
             "batch_run_settings": batch_run_settings,
         }
@@ -461,12 +462,12 @@ class AsyncRunBatchResource:
 
     async def create(
         self,
-        request_id: "capo_omics.types.batch_request_id.BatchRequestId",
         default_run_setting: "capo_omics.types.default_run_setting.DefaultRunSetting",
         batch_run_settings: "capo_omics.types.batch_run_settings.BatchRunSettings",
         *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         batch_name: Optional["capo_omics.types.batch_name.BatchName"] = None,
+        request_id: Optional["capo_omics.types.batch_request_id.BatchRequestId"] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
     ) -> "capo_omics.types.start_run_batch_response.StartRunBatchResponse":
         """<p>Starts a batch of workflow runs. You can group up to 100,000 runs into a single batch that share a common configuration defined in <code>defaultRunSetting</code>. Per-run overrides can be provided either inline via <code>inlineSettings</code> (up to 100 runs) or via a JSON file stored in Amazon S3 via <code>s3UriSettings</code> (up to 100,000 runs).</p> <p> <code>StartRunBatch</code> validates common fields synchronously and returns immediately with a batch ID and status <code>CREATING</code>. The batch transitions to <code>PENDING</code> once initial setup completes. Runs are then submitted gradually and asynchronously at a rate governed by your <code>StartRun</code> throughput quota.</p>
@@ -509,7 +510,7 @@ class AsyncRunBatchResource:
             config_overrides, OperationLogging("StartRunBatch")
         )
         input_: capo_omics.types.start_run_batch_request.StartRunBatchRequest = {
-            "request_id": request_id,
+            "request_id": request_id if request_id is not None else str(uuid.uuid4()),
             "default_run_setting": default_run_setting,
             "batch_run_settings": batch_run_settings,
         }

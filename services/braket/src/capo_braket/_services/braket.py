@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.braket#Braket``."""
 
+import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -508,7 +509,6 @@ class BraketClient:
 
     def create_job(
         self,
-        client_token: "capo_braket.types.string64.String64",
         algorithm_specification: "capo_braket.types.algorithm_specification.AlgorithmSpecification",
         output_data_config: "capo_braket.types.job_output_data_config.JobOutputDataConfig",
         job_name: str,
@@ -517,6 +517,7 @@ class BraketClient:
         device_config: "capo_braket.types.device_config.DeviceConfig",
         *,
         config_overrides: Optional[BraketClientConfig] = None,
+        client_token: Optional["capo_braket.types.string64.String64"] = None,
         input_data_config: Optional[
             "capo_braket.types.input_config_list.InputConfigList"
         ] = None,
@@ -579,7 +580,9 @@ class BraketClient:
             config_overrides, OperationLogging("CreateJob")
         )
         input_: capo_braket.types.create_job_request.CreateJobRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "algorithm_specification": algorithm_specification,
             "output_data_config": output_data_config,
             "job_name": job_name,
@@ -789,7 +792,6 @@ class BraketClient:
 
     def create_quantum_task(
         self,
-        client_token: "capo_braket.types.string64.String64",
         device_arn: "capo_braket.types.device_arn.DeviceArn",
         shots: int,
         output_s3_bucket: str,
@@ -797,6 +799,7 @@ class BraketClient:
         action: "capo_braket.types.json_value.JsonValue",
         *,
         config_overrides: Optional[BraketClientConfig] = None,
+        client_token: Optional["capo_braket.types.string64.String64"] = None,
         device_parameters: Optional["capo_braket.types.json_value.JsonValue"] = None,
         tags: Optional["capo_braket.types.tags_map.TagsMap"] = None,
         job_token: Optional["capo_braket.types.job_token.JobToken"] = None,
@@ -849,7 +852,9 @@ class BraketClient:
             config_overrides, OperationLogging("CreateQuantumTask")
         )
         input_: capo_braket.types.create_quantum_task_request.CreateQuantumTaskRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "device_arn": device_arn,
             "shots": shots,
             "output_s3_bucket": output_s3_bucket,
@@ -933,9 +938,9 @@ class BraketClient:
     def cancel_quantum_task(
         self,
         quantum_task_arn: "capo_braket.types.quantum_task_arn.QuantumTaskArn",
-        client_token: "capo_braket.types.string64.String64",
         *,
         config_overrides: Optional[BraketClientConfig] = None,
+        client_token: Optional["capo_braket.types.string64.String64"] = None,
     ) -> "capo_braket.types.cancel_quantum_task_response.CancelQuantumTaskResponse":
         """<p>Cancels the specified task.</p>
 
@@ -972,7 +977,9 @@ class BraketClient:
         )
         input_: capo_braket.types.cancel_quantum_task_request.CancelQuantumTaskRequest = {
             "quantum_task_arn": quantum_task_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(
@@ -1065,11 +1072,11 @@ class BraketClient:
 
     def create_spending_limit(
         self,
-        client_token: "capo_braket.types.string64.String64",
         device_arn: "capo_braket.types.device_arn.DeviceArn",
         spending_limit: str,
         *,
         config_overrides: Optional[BraketClientConfig] = None,
+        client_token: Optional["capo_braket.types.string64.String64"] = None,
         time_period: Optional["capo_braket.types.time_period.TimePeriod"] = None,
         tags: Optional["capo_braket.types.tags_map.TagsMap"] = None,
     ) -> "capo_braket.types.create_spending_limit_response.CreateSpendingLimitResponse":
@@ -1109,7 +1116,9 @@ class BraketClient:
             config_overrides, OperationLogging("CreateSpendingLimit")
         )
         input_: capo_braket.types.create_spending_limit_request.CreateSpendingLimitRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "device_arn": device_arn,
             "spending_limit": spending_limit,
         }
@@ -1129,9 +1138,9 @@ class BraketClient:
     def update_spending_limit(
         self,
         spending_limit_arn: "capo_braket.types.spending_limit_arn.SpendingLimitArn",
-        client_token: "capo_braket.types.string64.String64",
         *,
         config_overrides: Optional[BraketClientConfig] = None,
+        client_token: Optional["capo_braket.types.string64.String64"] = None,
         spending_limit: Optional[str] = None,
         time_period: Optional["capo_braket.types.time_period.TimePeriod"] = None,
     ) -> "capo_braket.types.update_spending_limit_response.UpdateSpendingLimitResponse":
@@ -1171,7 +1180,9 @@ class BraketClient:
         )
         input_: capo_braket.types.update_spending_limit_request.UpdateSpendingLimitRequest = {
             "spending_limit_arn": spending_limit_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if spending_limit is not None:
             input_["spending_limit"] = spending_limit

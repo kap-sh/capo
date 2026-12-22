@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Any, Optional
 
 from capo_partnercentral_account._services._pipeline import (
@@ -56,7 +57,6 @@ class ConnectionInvitation:
     def create(
         self,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
-        client_token: "capo_partnercentral_account.types.client_token.ClientToken",
         connection_type: "capo_partnercentral_account.types.connection_type.ConnectionType",
         email: "capo_partnercentral_account.types.email.Email",
         message: "capo_partnercentral_account.types.unicode_string_including_new_line.UnicodeStringIncludingNewLine",
@@ -64,6 +64,9 @@ class ConnectionInvitation:
         receiver_identifier: "capo_partnercentral_account.types.participant_identifier.ParticipantIdentifier",
         *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_account.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_account.types.create_connection_invitation_response.CreateConnectionInvitationResponse":
         """<p>Creates a new connection invitation to establish a partnership with another organization.</p>
 
@@ -129,7 +132,9 @@ class ConnectionInvitation:
         )
         input_: capo_partnercentral_account.types.create_connection_invitation_request.CreateConnectionInvitationRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "connection_type": connection_type,
             "email": email,
             "message": message,
@@ -295,9 +300,11 @@ class ConnectionInvitation:
         self,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        client_token: "capo_partnercentral_account.types.client_token.ClientToken",
         *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_account.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_account.types.accept_connection_invitation_response.AcceptConnectionInvitationResponse":
         """<p>Accepts a connection invitation from another partner, establishing a formal partnership connection between the two parties.</p>
 
@@ -349,7 +356,9 @@ class ConnectionInvitation:
         input_: capo_partnercentral_account.types.accept_connection_invitation_request.AcceptConnectionInvitationRequest = {
             "catalog": catalog,
             "identifier": identifier,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(
@@ -364,9 +373,11 @@ class ConnectionInvitation:
         self,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        client_token: "capo_partnercentral_account.types.client_token.ClientToken",
         *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_account.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_account.types.cancel_connection_invitation_response.CancelConnectionInvitationResponse":
         """<p>Cancels a pending connection invitation before it has been accepted or rejected.</p>
 
@@ -417,7 +428,9 @@ class ConnectionInvitation:
         input_: capo_partnercentral_account.types.cancel_connection_invitation_request.CancelConnectionInvitationRequest = {
             "catalog": catalog,
             "identifier": identifier,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(
@@ -432,9 +445,11 @@ class ConnectionInvitation:
         self,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        client_token: "capo_partnercentral_account.types.client_token.ClientToken",
         *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_account.types.client_token.ClientToken"
+        ] = None,
         reason: Optional[str] = None,
     ) -> "capo_partnercentral_account.types.reject_connection_invitation_response.RejectConnectionInvitationResponse":
         """<p>Rejects a connection invitation from another partner, declining the partnership request.</p>
@@ -487,7 +502,9 @@ class ConnectionInvitation:
         input_: capo_partnercentral_account.types.reject_connection_invitation_request.RejectConnectionInvitationRequest = {
             "catalog": catalog,
             "identifier": identifier,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if reason is not None:
             input_["reason"] = reason
@@ -508,7 +525,6 @@ class AsyncConnectionInvitation:
     async def create(
         self,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
-        client_token: "capo_partnercentral_account.types.client_token.ClientToken",
         connection_type: "capo_partnercentral_account.types.connection_type.ConnectionType",
         email: "capo_partnercentral_account.types.email.Email",
         message: "capo_partnercentral_account.types.unicode_string_including_new_line.UnicodeStringIncludingNewLine",
@@ -516,6 +532,9 @@ class AsyncConnectionInvitation:
         receiver_identifier: "capo_partnercentral_account.types.participant_identifier.ParticipantIdentifier",
         *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_account.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_account.types.create_connection_invitation_response.CreateConnectionInvitationResponse":
         """<p>Creates a new connection invitation to establish a partnership with another organization.</p>
 
@@ -582,7 +601,9 @@ class AsyncConnectionInvitation:
         )
         input_: capo_partnercentral_account.types.create_connection_invitation_request.CreateConnectionInvitationRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "connection_type": connection_type,
             "email": email,
             "message": message,
@@ -750,9 +771,11 @@ class AsyncConnectionInvitation:
         self,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        client_token: "capo_partnercentral_account.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_account.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_account.types.accept_connection_invitation_response.AcceptConnectionInvitationResponse":
         """<p>Accepts a connection invitation from another partner, establishing a formal partnership connection between the two parties.</p>
 
@@ -805,7 +828,9 @@ class AsyncConnectionInvitation:
         input_: capo_partnercentral_account.types.accept_connection_invitation_request.AcceptConnectionInvitationRequest = {
             "catalog": catalog,
             "identifier": identifier,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = await aexecute_pipeline(
@@ -820,9 +845,11 @@ class AsyncConnectionInvitation:
         self,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        client_token: "capo_partnercentral_account.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_account.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_account.types.cancel_connection_invitation_response.CancelConnectionInvitationResponse":
         """<p>Cancels a pending connection invitation before it has been accepted or rejected.</p>
 
@@ -874,7 +901,9 @@ class AsyncConnectionInvitation:
         input_: capo_partnercentral_account.types.cancel_connection_invitation_request.CancelConnectionInvitationRequest = {
             "catalog": catalog,
             "identifier": identifier,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = await aexecute_pipeline(
@@ -889,9 +918,11 @@ class AsyncConnectionInvitation:
         self,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        client_token: "capo_partnercentral_account.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_account.types.client_token.ClientToken"
+        ] = None,
         reason: Optional[str] = None,
     ) -> "capo_partnercentral_account.types.reject_connection_invitation_response.RejectConnectionInvitationResponse":
         """<p>Rejects a connection invitation from another partner, declining the partnership request.</p>
@@ -945,7 +976,9 @@ class AsyncConnectionInvitation:
         input_: capo_partnercentral_account.types.reject_connection_invitation_request.RejectConnectionInvitationRequest = {
             "catalog": catalog,
             "identifier": identifier,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if reason is not None:
             input_["reason"] = reason

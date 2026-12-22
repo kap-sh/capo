@@ -20,7 +20,6 @@ import hmac
 from collections.abc import AsyncIterator, Iterator
 
 import pytest
-
 from pywhatwgurl import URL
 from zapros import Headers, Request
 
@@ -28,7 +27,6 @@ from capo_connect_contact_lens._auth import _sigv4
 from capo_connect_contact_lens._auth._sigv4 import (
     EventStreamIterator,
     SigV4AuthContext,
-    build_sigv4_auth_scheme,
     _build_canonical_request,
     _canonical_headers,
     _canonical_path,
@@ -36,11 +34,11 @@ from capo_connect_contact_lens._auth._sigv4 import (
     _derive_signing_key,
     _trim_header_value,
     _uri_encode,
+    build_sigv4_auth_scheme,
     presign_sigv4,
     sign_sigv4,
 )
 from capo_connect_contact_lens._protocol.eventstream import Message, MessageDecoder, encode_headers
-
 
 # ---------------------------------------------------------------------------
 # Helper-level tests
@@ -522,7 +520,10 @@ def test_unsigned_payload_sends_header_for_non_s3():
     )
     signed = sign_sigv4(req, ctx, unsigned_payload=True)
     assert signed.headers["X-Amz-Content-SHA256"] == "UNSIGNED-PAYLOAD"
-    assert "x-amz-content-sha256" in signed.headers["Authorization"].split("SignedHeaders=")[1]
+    assert (
+        "x-amz-content-sha256"
+        in signed.headers["Authorization"].split("SignedHeaders=")[1]
+    )
 
 
 def test_streamed_body_rejected_without_unsigned_payload():
@@ -639,8 +640,12 @@ def test_async_event_stream_matches_sync(monkeypatch):
         ]
 
     frames = asyncio.run(main())
-    assert frames == list(EventStreamIterator(iter(events), _EVENT_CTX, _SEED_SIGNATURE))
-    assert [_chunk_signature(m) for m in _decode_frames(frames)] == _EXPECTED_CHUNK_SIGNATURES
+    assert frames == list(
+        EventStreamIterator(iter(events), _EVENT_CTX, _SEED_SIGNATURE)
+    )
+    assert [
+        _chunk_signature(m) for m in _decode_frames(frames)
+    ] == _EXPECTED_CHUNK_SIGNATURES
 
 
 def test_event_stream_request_signs_marker_and_wraps_body(monkeypatch):
@@ -660,7 +665,10 @@ def test_event_stream_request_signs_marker_and_wraps_body(monkeypatch):
     )
     signed = sign_sigv4(req, _EVENT_CTX, event_stream=True)
     assert signed.headers["X-Amz-Content-SHA256"] == "STREAMING-AWS4-HMAC-SHA256-EVENTS"
-    assert "x-amz-content-sha256" in signed.headers["Authorization"].split("SignedHeaders=")[1]
+    assert (
+        "x-amz-content-sha256"
+        in signed.headers["Authorization"].split("SignedHeaders=")[1]
+    )
     seed = signed.headers["Authorization"].rsplit("Signature=", 1)[1]
 
     assert isinstance(signed.body, EventStreamIterator)
@@ -786,7 +794,9 @@ def test_build_sigv4_auth_scheme_overlays_endpoint_entry_on_defaults():
     """The rule set's entry only modifies the properties it carries; IAM's
     global endpoint names just signingRegion, so signingName must still be the
     operation default."""
-    assert build_sigv4_auth_scheme("iam", "eu-west-1", {"name": "sigv4", "signingRegion": "us-east-1"}) == {
+    assert build_sigv4_auth_scheme(
+        "iam", "eu-west-1", {"name": "sigv4", "signingRegion": "us-east-1"}
+    ) == {
         "name": "sigv4",
         "signingName": "iam",
         "signingRegion": "us-east-1",
@@ -794,7 +804,11 @@ def test_build_sigv4_auth_scheme_overlays_endpoint_entry_on_defaults():
         "disableNormalizePath": False,
     }
     # endpoint-carried flags win over the defaults (S3 sets disableDoubleEncoding)
-    assert build_sigv4_auth_scheme("s3", None, {"name": "sigv4", "signingRegion": "us-west-2", "disableDoubleEncoding": True}) == {
+    assert build_sigv4_auth_scheme(
+        "s3",
+        None,
+        {"name": "sigv4", "signingRegion": "us-west-2", "disableDoubleEncoding": True},
+    ) == {
         "name": "sigv4",
         "signingName": "s3",
         "signingRegion": "us-west-2",

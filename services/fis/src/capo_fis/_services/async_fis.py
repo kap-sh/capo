@@ -249,13 +249,13 @@ class AsyncfisClient:
 
     async def create_experiment_template(
         self,
-        client_token: "capo_fis.types.client_token.ClientToken",
         description: "capo_fis.types.experiment_template_description.ExperimentTemplateDescription",
         stop_conditions: "capo_fis.types.create_experiment_template_stop_condition_input_list.CreateExperimentTemplateStopConditionInputList",
         actions: "capo_fis.types.create_experiment_template_action_input_map.CreateExperimentTemplateActionInputMap",
         role_arn: "capo_fis.types.role_arn.RoleArn",
         *,
         config_overrides: Optional[AsyncfisClientConfig] = None,
+        client_token: Optional["capo_fis.types.client_token.ClientToken"] = None,
         targets: Optional[
             "capo_fis.types.create_experiment_template_target_input_map.CreateExperimentTemplateTargetInputMap"
         ] = None,
@@ -311,7 +311,9 @@ class AsyncfisClient:
             config_overrides, OperationLogging("CreateExperimentTemplate")
         )
         input_: capo_fis.types.create_experiment_template_request.CreateExperimentTemplateRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "description": description,
             "stop_conditions": stop_conditions,
             "actions": actions,
@@ -1419,10 +1421,10 @@ class AsyncfisClient:
 
     async def start_experiment(
         self,
-        client_token: "capo_fis.types.client_token.ClientToken",
         experiment_template_id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         *,
         config_overrides: Optional[AsyncfisClientConfig] = None,
+        client_token: Optional["capo_fis.types.client_token.ClientToken"] = None,
         experiment_options: Optional[
             "capo_fis.types.start_experiment_experiment_options_input.StartExperimentExperimentOptionsInput"
         ] = None,
@@ -1463,7 +1465,9 @@ class AsyncfisClient:
             config_overrides, OperationLogging("StartExperiment")
         )
         input_: capo_fis.types.start_experiment_request.StartExperimentRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "experiment_template_id": experiment_template_id,
         }
         if experiment_options is not None:

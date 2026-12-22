@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Optional
 
 import capo_braket._auth._signers
@@ -43,11 +44,11 @@ class SpendingLimitResource:
 
     def create(
         self,
-        client_token: "capo_braket.types.string64.String64",
         device_arn: "capo_braket.types.device_arn.DeviceArn",
         spending_limit: str,
         *,
         config_overrides: Optional[BraketClientConfig] = None,
+        client_token: Optional["capo_braket.types.string64.String64"] = None,
         time_period: Optional["capo_braket.types.time_period.TimePeriod"] = None,
         tags: Optional["capo_braket.types.tags_map.TagsMap"] = None,
     ) -> "capo_braket.types.create_spending_limit_response.CreateSpendingLimitResponse":
@@ -87,7 +88,9 @@ class SpendingLimitResource:
             config_overrides, OperationLogging("CreateSpendingLimit")
         )
         input_: capo_braket.types.create_spending_limit_request.CreateSpendingLimitRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "device_arn": device_arn,
             "spending_limit": spending_limit,
         }
@@ -107,9 +110,9 @@ class SpendingLimitResource:
     def update(
         self,
         spending_limit_arn: "capo_braket.types.spending_limit_arn.SpendingLimitArn",
-        client_token: "capo_braket.types.string64.String64",
         *,
         config_overrides: Optional[BraketClientConfig] = None,
+        client_token: Optional["capo_braket.types.string64.String64"] = None,
         spending_limit: Optional[str] = None,
         time_period: Optional["capo_braket.types.time_period.TimePeriod"] = None,
     ) -> "capo_braket.types.update_spending_limit_response.UpdateSpendingLimitResponse":
@@ -149,7 +152,9 @@ class SpendingLimitResource:
         )
         input_: capo_braket.types.update_spending_limit_request.UpdateSpendingLimitRequest = {
             "spending_limit_arn": spending_limit_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if spending_limit is not None:
             input_["spending_limit"] = spending_limit
@@ -280,11 +285,11 @@ class AsyncSpendingLimitResource:
 
     async def create(
         self,
-        client_token: "capo_braket.types.string64.String64",
         device_arn: "capo_braket.types.device_arn.DeviceArn",
         spending_limit: str,
         *,
         config_overrides: Optional[AsyncBraketClientConfig] = None,
+        client_token: Optional["capo_braket.types.string64.String64"] = None,
         time_period: Optional["capo_braket.types.time_period.TimePeriod"] = None,
         tags: Optional["capo_braket.types.tags_map.TagsMap"] = None,
     ) -> "capo_braket.types.create_spending_limit_response.CreateSpendingLimitResponse":
@@ -325,7 +330,9 @@ class AsyncSpendingLimitResource:
             config_overrides, OperationLogging("CreateSpendingLimit")
         )
         input_: capo_braket.types.create_spending_limit_request.CreateSpendingLimitRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "device_arn": device_arn,
             "spending_limit": spending_limit,
         }
@@ -345,9 +352,9 @@ class AsyncSpendingLimitResource:
     async def update(
         self,
         spending_limit_arn: "capo_braket.types.spending_limit_arn.SpendingLimitArn",
-        client_token: "capo_braket.types.string64.String64",
         *,
         config_overrides: Optional[AsyncBraketClientConfig] = None,
+        client_token: Optional["capo_braket.types.string64.String64"] = None,
         spending_limit: Optional[str] = None,
         time_period: Optional["capo_braket.types.time_period.TimePeriod"] = None,
     ) -> "capo_braket.types.update_spending_limit_response.UpdateSpendingLimitResponse":
@@ -388,7 +395,9 @@ class AsyncSpendingLimitResource:
         )
         input_: capo_braket.types.update_spending_limit_request.UpdateSpendingLimitRequest = {
             "spending_limit_arn": spending_limit_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if spending_limit is not None:
             input_["spending_limit"] = spending_limit

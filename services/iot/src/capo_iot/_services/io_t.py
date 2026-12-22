@@ -1938,7 +1938,6 @@ class IoTClient:
         self,
         check_name: "capo_iot.types.audit_check_name.AuditCheckName",
         resource_identifier: "capo_iot.types.resource_identifier.ResourceIdentifier",
-        client_request_token: "capo_iot.types.client_request_token.ClientRequestToken",
         *,
         config_overrides: Optional[IoTClientConfig] = None,
         expiration_date: Optional["capo_iot.types.timestamp.Timestamp"] = None,
@@ -1947,6 +1946,9 @@ class IoTClient:
         ] = None,
         description: Optional[
             "capo_iot.types.audit_description.AuditDescription"
+        ] = None,
+        client_request_token: Optional[
+            "capo_iot.types.client_request_token.ClientRequestToken"
         ] = None,
     ) -> "capo_iot.types.create_audit_suppression_response.CreateAuditSuppressionResponse":
         """<p> Creates a Device Defender audit suppression. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateAuditSuppression</a> action.</p>
@@ -1986,7 +1988,9 @@ class IoTClient:
         input_: capo_iot.types.create_audit_suppression_request.CreateAuditSuppressionRequest = {
             "check_name": check_name,
             "resource_identifier": resource_identifier,
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
         }
         if expiration_date is not None:
             input_["expiration_date"] = expiration_date
@@ -2359,13 +2363,15 @@ class IoTClient:
         self,
         metric_name: "capo_iot.types.metric_name.MetricName",
         metric_type: "capo_iot.types.custom_metric_type.CustomMetricType",
-        client_request_token: "capo_iot.types.client_request_token.ClientRequestToken",
         *,
         config_overrides: Optional[IoTClientConfig] = None,
         display_name: Optional[
             "capo_iot.types.custom_metric_display_name.CustomMetricDisplayName"
         ] = None,
         tags: Optional["capo_iot.types.tag_list.TagList"] = None,
+        client_request_token: Optional[
+            "capo_iot.types.client_request_token.ClientRequestToken"
+        ] = None,
     ) -> "capo_iot.types.create_custom_metric_response.CreateCustomMetricResponse":
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p> Use this API to define a Custom Metric published by your devices to Device Defender. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateCustomMetric</a> action.</p>
 
@@ -2405,7 +2411,9 @@ class IoTClient:
         input_: capo_iot.types.create_custom_metric_request.CreateCustomMetricRequest = {
             "metric_name": metric_name,
             "metric_type": metric_type,
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
         }
         if display_name is not None:
             input_["display_name"] = display_name
@@ -2425,10 +2433,12 @@ class IoTClient:
         name: "capo_iot.types.dimension_name.DimensionName",
         type: "capo_iot.types.dimension_type.DimensionType",
         string_values: "capo_iot.types.dimension_string_values.DimensionStringValues",
-        client_request_token: "capo_iot.types.client_request_token.ClientRequestToken",
         *,
         config_overrides: Optional[IoTClientConfig] = None,
         tags: Optional["capo_iot.types.tag_list.TagList"] = None,
+        client_request_token: Optional[
+            "capo_iot.types.client_request_token.ClientRequestToken"
+        ] = None,
     ) -> "capo_iot.types.create_dimension_response.CreateDimensionResponse":
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Create a dimension that you can use to limit the scope of a metric used in a security profile for IoT Device Defender. For example, using a <code>TOPIC_FILTER</code> dimension, you can narrow down the scope of the metric only to MQTT topics whose name match the pattern specified in the dimension.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateDimension</a> action.</p>
 
@@ -2469,7 +2479,9 @@ class IoTClient:
             "name": name,
             "type": type,
             "string_values": string_values,
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
         }
         if tags is not None:
             input_["tags"] = tags
@@ -16221,9 +16233,11 @@ class IoTClient:
         task_id: "capo_iot.types.mitigation_actions_task_id.MitigationActionsTaskId",
         target: "capo_iot.types.audit_mitigation_actions_task_target.AuditMitigationActionsTaskTarget",
         audit_check_to_actions_mapping: "capo_iot.types.audit_check_to_actions_mapping.AuditCheckToActionsMapping",
-        client_request_token: "capo_iot.types.client_request_token.ClientRequestToken",
         *,
         config_overrides: Optional[IoTClientConfig] = None,
+        client_request_token: Optional[
+            "capo_iot.types.client_request_token.ClientRequestToken"
+        ] = None,
     ) -> "capo_iot.types.start_audit_mitigation_actions_task_response.StartAuditMitigationActionsTaskResponse":
         """<p>Starts a task that applies a set of mitigation actions to the specified target.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">StartAuditMitigationActionsTask</a> action.</p>
 
@@ -16263,7 +16277,9 @@ class IoTClient:
             "task_id": task_id,
             "target": target,
             "audit_check_to_actions_mapping": audit_check_to_actions_mapping,
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(
@@ -16279,7 +16295,6 @@ class IoTClient:
         task_id: "capo_iot.types.mitigation_actions_task_id.MitigationActionsTaskId",
         target: "capo_iot.types.detect_mitigation_actions_task_target.DetectMitigationActionsTaskTarget",
         actions: "capo_iot.types.detect_mitigation_actions_to_execute_list.DetectMitigationActionsToExecuteList",
-        client_request_token: "capo_iot.types.client_request_token.ClientRequestToken",
         *,
         config_overrides: Optional[IoTClientConfig] = None,
         violation_event_occurrence_range: Optional[
@@ -16290,6 +16305,9 @@ class IoTClient:
         ] = None,
         include_suppressed_alerts: Optional[
             "capo_iot.types.nullable_boolean.NullableBoolean"
+        ] = None,
+        client_request_token: Optional[
+            "capo_iot.types.client_request_token.ClientRequestToken"
         ] = None,
     ) -> "capo_iot.types.start_detect_mitigation_actions_task_response.StartDetectMitigationActionsTaskResponse":
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p> Starts a Device Defender ML Detect mitigation actions task. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">StartDetectMitigationActionsTask</a> action.</p>
@@ -16333,7 +16351,9 @@ class IoTClient:
             "task_id": task_id,
             "target": target,
             "actions": actions,
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
         }
         if violation_event_occurrence_range is not None:
             input_["violation_event_occurrence_range"] = (

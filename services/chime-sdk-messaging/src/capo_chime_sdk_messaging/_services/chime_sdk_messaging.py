@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.chimesdkmessaging#ChimeMessagingService``."""
 
+import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -420,11 +421,13 @@ class ChimeSDKMessagingClient:
 
     def channel_flow_callback(
         self,
-        callback_id: "capo_chime_sdk_messaging.types.callback_id_type.CallbackIdType",
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         channel_message: "capo_chime_sdk_messaging.types.channel_message_callback.ChannelMessageCallback",
         *,
         config_overrides: Optional[ChimeSDKMessagingClientConfig] = None,
+        callback_id: Optional[
+            "capo_chime_sdk_messaging.types.callback_id_type.CallbackIdType"
+        ] = None,
         delete_resource: Optional[
             "capo_chime_sdk_messaging.types.non_nullable_boolean.NonNullableBoolean"
         ] = None,
@@ -476,7 +479,9 @@ class ChimeSDKMessagingClient:
             OperationLogging("ChannelFlowCallback", redact_input=_redact_input),
         )
         input_: capo_chime_sdk_messaging.types.channel_flow_callback_request.ChannelFlowCallbackRequest = {
-            "callback_id": callback_id,
+            "callback_id": callback_id
+            if callback_id is not None
+            else str(uuid.uuid4()),
             "channel_arn": channel_arn,
             "channel_message": channel_message,
         }
@@ -495,7 +500,6 @@ class ChimeSDKMessagingClient:
         self,
         app_instance_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         name: "capo_chime_sdk_messaging.types.non_empty_resource_name.NonEmptyResourceName",
-        client_request_token: "capo_chime_sdk_messaging.types.client_request_token.ClientRequestToken",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         *,
         config_overrides: Optional[ChimeSDKMessagingClientConfig] = None,
@@ -506,6 +510,9 @@ class ChimeSDKMessagingClient:
             "capo_chime_sdk_messaging.types.channel_privacy.ChannelPrivacy"
         ] = None,
         metadata: Optional["capo_chime_sdk_messaging.types.metadata.Metadata"] = None,
+        client_request_token: Optional[
+            "capo_chime_sdk_messaging.types.client_request_token.ClientRequestToken"
+        ] = None,
         tags: Optional["capo_chime_sdk_messaging.types.tag_list.TagList"] = None,
         channel_id: Optional[
             "capo_chime_sdk_messaging.types.channel_id.ChannelId"
@@ -584,7 +591,9 @@ class ChimeSDKMessagingClient:
         input_: capo_chime_sdk_messaging.types.create_channel_request.CreateChannelRequest = {
             "app_instance_arn": app_instance_arn,
             "name": name,
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
             "chime_bearer": chime_bearer,
         }
         if mode is not None:
@@ -687,10 +696,12 @@ class ChimeSDKMessagingClient:
         app_instance_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         processors: "capo_chime_sdk_messaging.types.processor_list.ProcessorList",
         name: "capo_chime_sdk_messaging.types.non_empty_resource_name.NonEmptyResourceName",
-        client_request_token: "capo_chime_sdk_messaging.types.client_request_token.ClientRequestToken",
         *,
         config_overrides: Optional[ChimeSDKMessagingClientConfig] = None,
         tags: Optional["capo_chime_sdk_messaging.types.tag_list.TagList"] = None,
+        client_request_token: Optional[
+            "capo_chime_sdk_messaging.types.client_request_token.ClientRequestToken"
+        ] = None,
     ) -> "capo_chime_sdk_messaging.types.create_channel_flow_response.CreateChannelFlowResponse":
         """<p>Creates a channel flow, a container for processors. Processors are AWS Lambda functions that perform actions on chat messages, such as stripping out profanity. You can associate channel flows with channels, and the processors in the channel flow then take action on all messages sent to that channel. This is a developer API.</p> <p>Channel flows process the following items:</p> <ol> <li> <p>New and updated messages</p> </li> <li> <p>Persistent and non-persistent messages</p> </li> <li> <p>The Standard message type</p> </li> </ol> <note> <p>Channel flows don't process Control or System messages. For more information about the message types provided by Chime SDK messaging, refer to <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/using-the-messaging-sdk.html#msg-types">Message types</a> in the <i>Amazon Chime developer guide</i>.</p> </note>
 
@@ -744,7 +755,9 @@ class ChimeSDKMessagingClient:
             "app_instance_arn": app_instance_arn,
             "processors": processors,
             "name": name,
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
         }
         if tags is not None:
             input_["tags"] = tags
@@ -3797,11 +3810,13 @@ class ChimeSDKMessagingClient:
         content: "capo_chime_sdk_messaging.types.non_empty_content.NonEmptyContent",
         type: "capo_chime_sdk_messaging.types.channel_message_type.ChannelMessageType",
         persistence: "capo_chime_sdk_messaging.types.channel_message_persistence_type.ChannelMessagePersistenceType",
-        client_request_token: "capo_chime_sdk_messaging.types.client_request_token.ClientRequestToken",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         *,
         config_overrides: Optional[ChimeSDKMessagingClientConfig] = None,
         metadata: Optional["capo_chime_sdk_messaging.types.metadata.Metadata"] = None,
+        client_request_token: Optional[
+            "capo_chime_sdk_messaging.types.client_request_token.ClientRequestToken"
+        ] = None,
         push_notification: Optional[
             "capo_chime_sdk_messaging.types.push_notification_configuration.PushNotificationConfiguration"
         ] = None,
@@ -3877,7 +3892,9 @@ class ChimeSDKMessagingClient:
             "content": content,
             "type": type,
             "persistence": persistence,
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
             "chime_bearer": chime_bearer,
         }
         if metadata is not None:

@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.servicecatalogappregistry#AWS242AppRegistry``."""
 
+import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -339,13 +340,15 @@ class AsyncServiceCatalogAppRegistryClient:
     async def create_application(
         self,
         name: "capo_service_catalog_appregistry.types.name.Name",
-        client_token: "capo_service_catalog_appregistry.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogAppRegistryClientConfig] = None,
         description: Optional[
             "capo_service_catalog_appregistry.types.description.Description"
         ] = None,
         tags: Optional["capo_service_catalog_appregistry.types.tags.Tags"] = None,
+        client_token: Optional[
+            "capo_service_catalog_appregistry.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_service_catalog_appregistry.types.create_application_response.CreateApplicationResponse":
         """<p>Creates a new application that is the top-level node in a hierarchy of related cloud resource abstractions.</p>
 
@@ -384,7 +387,9 @@ class AsyncServiceCatalogAppRegistryClient:
         )
         input_: capo_service_catalog_appregistry.types.create_application_request.CreateApplicationRequest = {
             "name": name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -403,13 +408,15 @@ class AsyncServiceCatalogAppRegistryClient:
         self,
         name: "capo_service_catalog_appregistry.types.name.Name",
         attributes: "capo_service_catalog_appregistry.types.attributes.Attributes",
-        client_token: "capo_service_catalog_appregistry.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogAppRegistryClientConfig] = None,
         description: Optional[
             "capo_service_catalog_appregistry.types.description.Description"
         ] = None,
         tags: Optional["capo_service_catalog_appregistry.types.tags.Tags"] = None,
+        client_token: Optional[
+            "capo_service_catalog_appregistry.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_service_catalog_appregistry.types.create_attribute_group_response.CreateAttributeGroupResponse":
         """<p>Creates a new attribute group as a container for user-defined attributes. This feature enables users to have full control over their cloud application's metadata in a rich machine-readable format to facilitate integration with automated workflows and third-party tools.</p>
 
@@ -449,7 +456,9 @@ class AsyncServiceCatalogAppRegistryClient:
         input_: capo_service_catalog_appregistry.types.create_attribute_group_request.CreateAttributeGroupRequest = {
             "name": name,
             "attributes": attributes,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description

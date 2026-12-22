@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.translate#AWSShineFrontendService_20170701``."""
 
+import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -227,12 +228,14 @@ class TranslateClient:
         self,
         name: "capo_translate.types.resource_name.ResourceName",
         parallel_data_config: "capo_translate.types.parallel_data_config.ParallelDataConfig",
-        client_token: "capo_translate.types.client_token_string.ClientTokenString",
         *,
         config_overrides: Optional[TranslateClientConfig] = None,
         description: Optional["capo_translate.types.description.Description"] = None,
         encryption_key: Optional[
             "capo_translate.types.encryption_key.EncryptionKey"
+        ] = None,
+        client_token: Optional[
+            "capo_translate.types.client_token_string.ClientTokenString"
         ] = None,
         tags: Optional["capo_translate.types.tag_list.TagList"] = None,
     ) -> (
@@ -290,7 +293,9 @@ class TranslateClient:
         input_: capo_translate.types.create_parallel_data_request.CreateParallelDataRequest = {
             "name": name,
             "parallel_data_config": parallel_data_config,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -1129,7 +1134,6 @@ class TranslateClient:
         data_access_role_arn: "capo_translate.types.iam_role_arn.IamRoleArn",
         source_language_code: "capo_translate.types.language_code_string.LanguageCodeString",
         target_language_codes: "capo_translate.types.target_language_code_string_list.TargetLanguageCodeStringList",
-        client_token: "capo_translate.types.client_token_string.ClientTokenString",
         *,
         config_overrides: Optional[TranslateClientConfig] = None,
         job_name: Optional["capo_translate.types.job_name.JobName"] = None,
@@ -1138,6 +1142,9 @@ class TranslateClient:
         ] = None,
         parallel_data_names: Optional[
             "capo_translate.types.resource_name_list.ResourceNameList"
+        ] = None,
+        client_token: Optional[
+            "capo_translate.types.client_token_string.ClientTokenString"
         ] = None,
         settings: Optional[
             "capo_translate.types.translation_settings.TranslationSettings"
@@ -1201,7 +1208,9 @@ class TranslateClient:
             "data_access_role_arn": data_access_role_arn,
             "source_language_code": source_language_code,
             "target_language_codes": target_language_codes,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if job_name is not None:
             input_["job_name"] = job_name
@@ -1591,10 +1600,12 @@ class TranslateClient:
         self,
         name: "capo_translate.types.resource_name.ResourceName",
         parallel_data_config: "capo_translate.types.parallel_data_config.ParallelDataConfig",
-        client_token: "capo_translate.types.client_token_string.ClientTokenString",
         *,
         config_overrides: Optional[TranslateClientConfig] = None,
         description: Optional["capo_translate.types.description.Description"] = None,
+        client_token: Optional[
+            "capo_translate.types.client_token_string.ClientTokenString"
+        ] = None,
     ) -> (
         "capo_translate.types.update_parallel_data_response.UpdateParallelDataResponse"
     ):
@@ -1649,7 +1660,9 @@ class TranslateClient:
         input_: capo_translate.types.update_parallel_data_request.UpdateParallelDataRequest = {
             "name": name,
             "parallel_data_config": parallel_data_config,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description

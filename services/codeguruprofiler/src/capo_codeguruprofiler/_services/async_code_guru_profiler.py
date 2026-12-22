@@ -472,11 +472,13 @@ class AsyncCodeGuruProfilerClient:
     async def create_profiling_group(
         self,
         profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
-        client_token: "capo_codeguruprofiler.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
         compute_platform: Optional[
             "capo_codeguruprofiler.types.compute_platform.ComputePlatform"
+        ] = None,
+        client_token: Optional[
+            "capo_codeguruprofiler.types.client_token.ClientToken"
         ] = None,
         agent_orchestration_config: Optional[
             "capo_codeguruprofiler.types.agent_orchestration_config.AgentOrchestrationConfig"
@@ -521,7 +523,9 @@ class AsyncCodeGuruProfilerClient:
         )
         input_: capo_codeguruprofiler.types.create_profiling_group_request.CreateProfilingGroupRequest = {
             "profiling_group_name": profiling_group_name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if compute_platform is not None:
             input_["compute_platform"] = compute_platform

@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.medicalimaging#AHIGatewayService``."""
 
+import uuid
 import warnings
 from collections.abc import Generator, Iterator
 from contextlib import contextmanager
@@ -969,13 +970,15 @@ class MedicalImagingClient:
     def start_dicom_import_job(
         self,
         data_access_role_arn: "capo_medical_imaging.types.role_arn.RoleArn",
-        client_token: "capo_medical_imaging.types.client_token.ClientToken",
         datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         input_s3_uri: "capo_medical_imaging.types.s3_uri.S3Uri",
         output_s3_uri: "capo_medical_imaging.types.s3_uri.S3Uri",
         *,
         config_overrides: Optional[MedicalImagingClientConfig] = None,
         job_name: Optional["capo_medical_imaging.types.job_name.JobName"] = None,
+        client_token: Optional[
+            "capo_medical_imaging.types.client_token.ClientToken"
+        ] = None,
         input_owner_account_id: Optional[
             "capo_medical_imaging.types.aws_account_id.AwsAccountId"
         ] = None,
@@ -1035,7 +1038,9 @@ class MedicalImagingClient:
         )
         input_: capo_medical_imaging.types.start_dicom_import_job_request.StartDICOMImportJobRequest = {
             "data_access_role_arn": data_access_role_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "datastore_id": datastore_id,
             "input_s3_uri": input_s3_uri,
             "output_s3_uri": output_s3_uri,
@@ -1239,11 +1244,13 @@ class MedicalImagingClient:
 
     def create_datastore(
         self,
-        client_token: "capo_medical_imaging.types.client_token.ClientToken",
         *,
         config_overrides: Optional[MedicalImagingClientConfig] = None,
         datastore_name: Optional[
             "capo_medical_imaging.types.datastore_name.DatastoreName"
+        ] = None,
+        client_token: Optional[
+            "capo_medical_imaging.types.client_token.ClientToken"
         ] = None,
         tags: Optional["capo_medical_imaging.types.tag_map.TagMap"] = None,
         kms_key_arn: Optional[
@@ -1296,6 +1303,8 @@ class MedicalImagingClient:
         )
         input_: capo_medical_imaging.types.create_datastore_request.CreateDatastoreRequest = {
             "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4())
         }
         if datastore_name is not None:
             input_["datastore_name"] = datastore_name

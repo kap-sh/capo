@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Optional
 
 import capo_braket._auth._signers
@@ -52,7 +53,6 @@ class JobResource:
 
     def create(
         self,
-        client_token: "capo_braket.types.string64.String64",
         algorithm_specification: "capo_braket.types.algorithm_specification.AlgorithmSpecification",
         output_data_config: "capo_braket.types.job_output_data_config.JobOutputDataConfig",
         job_name: str,
@@ -61,6 +61,7 @@ class JobResource:
         device_config: "capo_braket.types.device_config.DeviceConfig",
         *,
         config_overrides: Optional[BraketClientConfig] = None,
+        client_token: Optional["capo_braket.types.string64.String64"] = None,
         input_data_config: Optional[
             "capo_braket.types.input_config_list.InputConfigList"
         ] = None,
@@ -123,7 +124,9 @@ class JobResource:
             config_overrides, OperationLogging("CreateJob")
         )
         input_: capo_braket.types.create_job_request.CreateJobRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "algorithm_specification": algorithm_specification,
             "output_data_config": output_data_config,
             "job_name": job_name,
@@ -314,7 +317,6 @@ class AsyncJobResource:
 
     async def create(
         self,
-        client_token: "capo_braket.types.string64.String64",
         algorithm_specification: "capo_braket.types.algorithm_specification.AlgorithmSpecification",
         output_data_config: "capo_braket.types.job_output_data_config.JobOutputDataConfig",
         job_name: str,
@@ -323,6 +325,7 @@ class AsyncJobResource:
         device_config: "capo_braket.types.device_config.DeviceConfig",
         *,
         config_overrides: Optional[AsyncBraketClientConfig] = None,
+        client_token: Optional["capo_braket.types.string64.String64"] = None,
         input_data_config: Optional[
             "capo_braket.types.input_config_list.InputConfigList"
         ] = None,
@@ -386,7 +389,9 @@ class AsyncJobResource:
             config_overrides, OperationLogging("CreateJob")
         )
         input_: capo_braket.types.create_job_request.CreateJobRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "algorithm_specification": algorithm_specification,
             "output_data_config": output_data_config,
             "job_name": job_name,

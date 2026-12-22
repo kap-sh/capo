@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Any, Optional
 
 from capo_partnercentral_selling._services._pipeline import (
@@ -79,7 +80,6 @@ class Opportunity:
     def create(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         primary_needs_from_aws: Optional[
@@ -101,6 +101,9 @@ class Opportunity:
         ] = None,
         software_revenue: Optional[
             "capo_partnercentral_selling.types.software_revenue.SoftwareRevenue"
+        ] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
         ] = None,
         life_cycle: Optional[
             "capo_partnercentral_selling.types.life_cycle.LifeCycle"
@@ -170,7 +173,9 @@ class Opportunity:
         )
         input_: capo_partnercentral_selling.types.create_opportunity_request.CreateOpportunityRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if primary_needs_from_aws is not None:
             input_["primary_needs_from_aws"] = primary_needs_from_aws
@@ -904,7 +909,6 @@ class AsyncOpportunity:
     async def create(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         primary_needs_from_aws: Optional[
@@ -926,6 +930,9 @@ class AsyncOpportunity:
         ] = None,
         software_revenue: Optional[
             "capo_partnercentral_selling.types.software_revenue.SoftwareRevenue"
+        ] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
         ] = None,
         life_cycle: Optional[
             "capo_partnercentral_selling.types.life_cycle.LifeCycle"
@@ -996,7 +1003,9 @@ class AsyncOpportunity:
         )
         input_: capo_partnercentral_selling.types.create_opportunity_request.CreateOpportunityRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if primary_needs_from_aws is not None:
             input_["primary_needs_from_aws"] = primary_needs_from_aws

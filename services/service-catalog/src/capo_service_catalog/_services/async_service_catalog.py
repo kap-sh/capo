@@ -989,7 +989,6 @@ class AsyncServiceCatalogClient:
     async def copy_product(
         self,
         source_product_arn: "capo_service_catalog.types.product_arn.ProductArn",
-        idempotency_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
         accept_language: Optional[
@@ -1004,6 +1003,9 @@ class AsyncServiceCatalogClient:
         ] = None,
         copy_options: Optional[
             "capo_service_catalog.types.copy_options.CopyOptions"
+        ] = None,
+        idempotency_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
         ] = None,
     ) -> "capo_service_catalog.types.copy_product_output.CopyProductOutput":
         """<p>Copies the specified source product to the specified target product or a new product.</p> <p>You can copy a product to the same account or another account. You can copy a product to the same Region or another Region. If you copy a product to another account, you must first share the product in a portfolio using <a>CreatePortfolioShare</a>.</p> <p>This operation is performed asynchronously. To track the progress of the operation, use <a>DescribeCopyProductStatus</a>.</p>
@@ -1055,7 +1057,9 @@ class AsyncServiceCatalogClient:
         )
         input_: capo_service_catalog.types.copy_product_input.CopyProductInput = {
             "source_product_arn": source_product_arn,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if accept_language is not None:
             input_["accept_language"] = accept_language
@@ -1084,7 +1088,6 @@ class AsyncServiceCatalogClient:
         product_id: "capo_service_catalog.types.id.Id",
         parameters: "capo_service_catalog.types.constraint_parameters.ConstraintParameters",
         type: "capo_service_catalog.types.constraint_type.ConstraintType",
-        idempotency_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
         accept_language: Optional[
@@ -1092,6 +1095,9 @@ class AsyncServiceCatalogClient:
         ] = None,
         description: Optional[
             "capo_service_catalog.types.constraint_description.ConstraintDescription"
+        ] = None,
+        idempotency_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
         ] = None,
     ) -> "capo_service_catalog.types.create_constraint_output.CreateConstraintOutput":
         """<p>Creates a constraint.</p> <p>A delegated admin is authorized to invoke this command.</p>
@@ -1148,7 +1154,9 @@ class AsyncServiceCatalogClient:
             "product_id": product_id,
             "parameters": parameters,
             "type": type,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if accept_language is not None:
             input_["accept_language"] = accept_language
@@ -1167,7 +1175,6 @@ class AsyncServiceCatalogClient:
         self,
         display_name: "capo_service_catalog.types.portfolio_display_name.PortfolioDisplayName",
         provider_name: "capo_service_catalog.types.provider_name.ProviderName",
-        idempotency_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
         accept_language: Optional[
@@ -1177,6 +1184,9 @@ class AsyncServiceCatalogClient:
             "capo_service_catalog.types.portfolio_description.PortfolioDescription"
         ] = None,
         tags: Optional["capo_service_catalog.types.add_tags.AddTags"] = None,
+        idempotency_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
+        ] = None,
     ) -> "capo_service_catalog.types.create_portfolio_output.CreatePortfolioOutput":
         """<p>Creates a portfolio.</p> <p>A delegated admin is authorized to invoke this command.</p>
 
@@ -1228,7 +1238,9 @@ class AsyncServiceCatalogClient:
         input_: capo_service_catalog.types.create_portfolio_input.CreatePortfolioInput = {
             "display_name": display_name,
             "provider_name": provider_name,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if accept_language is not None:
             input_["accept_language"] = accept_language
@@ -1338,7 +1350,6 @@ class AsyncServiceCatalogClient:
         name: "capo_service_catalog.types.product_view_name.ProductViewName",
         owner: "capo_service_catalog.types.product_view_owner.ProductViewOwner",
         product_type: "capo_service_catalog.types.product_type.ProductType",
-        idempotency_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
         accept_language: Optional[
@@ -1362,6 +1373,9 @@ class AsyncServiceCatalogClient:
         tags: Optional["capo_service_catalog.types.add_tags.AddTags"] = None,
         provisioning_artifact_parameters: Optional[
             "capo_service_catalog.types.provisioning_artifact_properties.ProvisioningArtifactProperties"
+        ] = None,
+        idempotency_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
         ] = None,
         source_connection: Optional[
             "capo_service_catalog.types.source_connection.SourceConnection"
@@ -1425,7 +1439,9 @@ class AsyncServiceCatalogClient:
             "name": name,
             "owner": owner,
             "product_type": product_type,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if accept_language is not None:
             input_["accept_language"] = accept_language
@@ -1463,7 +1479,6 @@ class AsyncServiceCatalogClient:
         product_id: "capo_service_catalog.types.id.Id",
         provisioned_product_name: "capo_service_catalog.types.provisioned_product_name.ProvisionedProductName",
         provisioning_artifact_id: "capo_service_catalog.types.id.Id",
-        idempotency_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
         accept_language: Optional[
@@ -1475,6 +1490,9 @@ class AsyncServiceCatalogClient:
         path_id: Optional["capo_service_catalog.types.id.Id"] = None,
         provisioning_parameters: Optional[
             "capo_service_catalog.types.update_provisioning_parameters.UpdateProvisioningParameters"
+        ] = None,
+        idempotency_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
         ] = None,
         tags: Optional["capo_service_catalog.types.tags.Tags"] = None,
     ) -> "capo_service_catalog.types.create_provisioned_product_plan_output.CreateProvisionedProductPlanOutput":
@@ -1536,7 +1554,9 @@ class AsyncServiceCatalogClient:
             "product_id": product_id,
             "provisioned_product_name": provisioned_product_name,
             "provisioning_artifact_id": provisioning_artifact_id,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if accept_language is not None:
             input_["accept_language"] = accept_language
@@ -1561,11 +1581,13 @@ class AsyncServiceCatalogClient:
         self,
         product_id: "capo_service_catalog.types.id.Id",
         parameters: "capo_service_catalog.types.provisioning_artifact_properties.ProvisioningArtifactProperties",
-        idempotency_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
         accept_language: Optional[
             "capo_service_catalog.types.accept_language.AcceptLanguage"
+        ] = None,
+        idempotency_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
         ] = None,
     ) -> "capo_service_catalog.types.create_provisioning_artifact_output.CreateProvisioningArtifactOutput":
         """<p>Creates a provisioning artifact (also known as a version) for the specified product.</p> <p>You cannot create a provisioning artifact for a product that was shared with you.</p> <p>The user or role that performs this operation must have the <code>cloudformation:GetTemplate</code> IAM policy permission. This policy permission is required when using the <code>ImportFromPhysicalId</code> template source in the information data section.</p>
@@ -1616,7 +1638,9 @@ class AsyncServiceCatalogClient:
         input_: capo_service_catalog.types.create_provisioning_artifact_input.CreateProvisioningArtifactInput = {
             "product_id": product_id,
             "parameters": parameters,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if accept_language is not None:
             input_["accept_language"] = accept_language
@@ -1634,7 +1658,6 @@ class AsyncServiceCatalogClient:
         name: "capo_service_catalog.types.service_action_name.ServiceActionName",
         definition_type: "capo_service_catalog.types.service_action_definition_type.ServiceActionDefinitionType",
         definition: "capo_service_catalog.types.service_action_definition_map.ServiceActionDefinitionMap",
-        idempotency_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
         description: Optional[
@@ -1642,6 +1665,9 @@ class AsyncServiceCatalogClient:
         ] = None,
         accept_language: Optional[
             "capo_service_catalog.types.accept_language.AcceptLanguage"
+        ] = None,
+        idempotency_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
         ] = None,
     ) -> "capo_service_catalog.types.create_service_action_output.CreateServiceActionOutput":
         r"""<p>Creates a self-service action.</p>
@@ -1694,7 +1720,9 @@ class AsyncServiceCatalogClient:
             "name": name,
             "definition_type": definition_type,
             "definition": definition,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -3930,11 +3958,13 @@ class AsyncServiceCatalogClient:
     async def execute_provisioned_product_plan(
         self,
         plan_id: "capo_service_catalog.types.id.Id",
-        idempotency_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
         accept_language: Optional[
             "capo_service_catalog.types.accept_language.AcceptLanguage"
+        ] = None,
+        idempotency_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
         ] = None,
     ) -> "capo_service_catalog.types.execute_provisioned_product_plan_output.ExecuteProvisionedProductPlanOutput":
         """<p>Provisions or modifies a product based on the resource changes for the specified plan.</p>
@@ -3983,7 +4013,9 @@ class AsyncServiceCatalogClient:
         )
         input_: capo_service_catalog.types.execute_provisioned_product_plan_input.ExecuteProvisionedProductPlanInput = {
             "plan_id": plan_id,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if accept_language is not None:
             input_["accept_language"] = accept_language
@@ -4000,9 +4032,11 @@ class AsyncServiceCatalogClient:
         self,
         provisioned_product_id: "capo_service_catalog.types.id.Id",
         service_action_id: "capo_service_catalog.types.id.Id",
-        execute_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
+        execute_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
+        ] = None,
         accept_language: Optional[
             "capo_service_catalog.types.accept_language.AcceptLanguage"
         ] = None,
@@ -4059,7 +4093,9 @@ class AsyncServiceCatalogClient:
         input_: capo_service_catalog.types.execute_provisioned_product_service_action_input.ExecuteProvisionedProductServiceActionInput = {
             "provisioned_product_id": provisioned_product_id,
             "service_action_id": service_action_id,
-            "execute_token": execute_token,
+            "execute_token": execute_token
+            if execute_token is not None
+            else str(uuid.uuid4()),
         }
         if accept_language is not None:
             input_["accept_language"] = accept_language
@@ -4250,11 +4286,13 @@ class AsyncServiceCatalogClient:
         provisioning_artifact_id: "capo_service_catalog.types.id.Id",
         provisioned_product_name: "capo_service_catalog.types.provisioned_product_name.ProvisionedProductName",
         physical_id: "capo_service_catalog.types.physical_id.PhysicalId",
-        idempotency_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
         accept_language: Optional[
             "capo_service_catalog.types.accept_language.AcceptLanguage"
+        ] = None,
+        idempotency_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
         ] = None,
     ) -> "capo_service_catalog.types.import_as_provisioned_product_output.ImportAsProvisionedProductOutput":
         """<p> Requests the import of a resource as an Service Catalog provisioned product that is associated to an Service Catalog product and provisioning artifact. Once imported, all supported governance actions are supported on the provisioned product. </p> <p> Resource import only supports CloudFormation stack ARNs. CloudFormation StackSets, and non-root nested stacks, are not supported. </p> <p> The CloudFormation stack must have one of the following statuses to be imported: <code>CREATE_COMPLETE</code>, <code>UPDATE_COMPLETE</code>, <code>UPDATE_ROLLBACK_COMPLETE</code>, <code>IMPORT_COMPLETE</code>, and <code>IMPORT_ROLLBACK_COMPLETE</code>. </p> <p> Import of the resource requires that the CloudFormation stack template matches the associated Service Catalog product provisioning artifact. </p> <note> <p> When you import an existing CloudFormation stack into a portfolio, Service Catalog does not apply the product's associated constraints during the import process. Service Catalog applies the constraints after you call <code>UpdateProvisionedProduct</code> for the provisioned product. </p> </note> <p> The user or role that performs this operation must have the <code>cloudformation:GetTemplate</code> and <code>cloudformation:DescribeStacks</code> IAM policy permissions. </p> <p>You can only import one provisioned product at a time. The product's CloudFormation stack must have the <code>IMPORT_COMPLETE</code> status before you import another. </p>
@@ -4310,7 +4348,9 @@ class AsyncServiceCatalogClient:
             "provisioning_artifact_id": provisioning_artifact_id,
             "provisioned_product_name": provisioned_product_name,
             "physical_id": physical_id,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if accept_language is not None:
             input_["accept_language"] = accept_language
@@ -6134,7 +6174,6 @@ class AsyncServiceCatalogClient:
         workflow_token: "capo_service_catalog.types.engine_workflow_token.EngineWorkflowToken",
         record_id: "capo_service_catalog.types.id.Id",
         status: "capo_service_catalog.types.engine_workflow_status.EngineWorkflowStatus",
-        idempotency_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
         failure_reason: Optional[
@@ -6145,6 +6184,9 @@ class AsyncServiceCatalogClient:
         ] = None,
         outputs: Optional[
             "capo_service_catalog.types.record_outputs.RecordOutputs"
+        ] = None,
+        idempotency_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
         ] = None,
     ) -> "capo_service_catalog.types.notify_provision_product_engine_workflow_result_output.NotifyProvisionProductEngineWorkflowResultOutput":
         """<p> Notifies the result of the provisioning engine execution. </p>
@@ -6199,7 +6241,9 @@ class AsyncServiceCatalogClient:
             "workflow_token": workflow_token,
             "record_id": record_id,
             "status": status,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if failure_reason is not None:
             input_["failure_reason"] = failure_reason
@@ -6221,11 +6265,13 @@ class AsyncServiceCatalogClient:
         workflow_token: "capo_service_catalog.types.engine_workflow_token.EngineWorkflowToken",
         record_id: "capo_service_catalog.types.id.Id",
         status: "capo_service_catalog.types.engine_workflow_status.EngineWorkflowStatus",
-        idempotency_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
         failure_reason: Optional[
             "capo_service_catalog.types.engine_workflow_failure_reason.EngineWorkflowFailureReason"
+        ] = None,
+        idempotency_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
         ] = None,
     ) -> "capo_service_catalog.types.notify_terminate_provisioned_product_engine_workflow_result_output.NotifyTerminateProvisionedProductEngineWorkflowResultOutput":
         """<p> Notifies the result of the terminate engine execution. </p>
@@ -6278,7 +6324,9 @@ class AsyncServiceCatalogClient:
             "workflow_token": workflow_token,
             "record_id": record_id,
             "status": status,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if failure_reason is not None:
             input_["failure_reason"] = failure_reason
@@ -6296,7 +6344,6 @@ class AsyncServiceCatalogClient:
         workflow_token: "capo_service_catalog.types.engine_workflow_token.EngineWorkflowToken",
         record_id: "capo_service_catalog.types.id.Id",
         status: "capo_service_catalog.types.engine_workflow_status.EngineWorkflowStatus",
-        idempotency_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
         failure_reason: Optional[
@@ -6304,6 +6351,9 @@ class AsyncServiceCatalogClient:
         ] = None,
         outputs: Optional[
             "capo_service_catalog.types.record_outputs.RecordOutputs"
+        ] = None,
+        idempotency_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
         ] = None,
     ) -> "capo_service_catalog.types.notify_update_provisioned_product_engine_workflow_result_output.NotifyUpdateProvisionedProductEngineWorkflowResultOutput":
         """<p> Notifies the result of the update engine execution. </p>
@@ -6357,7 +6407,9 @@ class AsyncServiceCatalogClient:
             "workflow_token": workflow_token,
             "record_id": record_id,
             "status": status,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if failure_reason is not None:
             input_["failure_reason"] = failure_reason
@@ -6375,7 +6427,6 @@ class AsyncServiceCatalogClient:
     async def provision_product(
         self,
         provisioned_product_name: "capo_service_catalog.types.provisioned_product_name.ProvisionedProductName",
-        provision_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
         accept_language: Optional[
@@ -6402,6 +6453,9 @@ class AsyncServiceCatalogClient:
         tags: Optional["capo_service_catalog.types.tags.Tags"] = None,
         notification_arns: Optional[
             "capo_service_catalog.types.notification_arns.NotificationArns"
+        ] = None,
+        provision_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
         ] = None,
     ) -> "capo_service_catalog.types.provision_product_output.ProvisionProductOutput":
         """<p> Provisions the specified product. </p> <p> A provisioned product is a resourced instance of a product. For example, provisioning a product that's based on an CloudFormation template launches an CloudFormation stack and its underlying resources. You can check the status of this request using <a>DescribeRecord</a>. </p> <p> If the request contains a tag key with an empty list of values, there's a tag conflict for that key. Don't include conflicted keys as tags, or this will cause the error "Parameter validation failed: Missing required parameter in Tags[<i>N</i>]:<i>Value</i>". </p> <note> <p> When provisioning a product that's been added to a portfolio, you must grant your user, group, or role access to the portfolio. For more information, see <a href="https://docs.aws.amazon.com/servicecatalog/latest/adminguide/catalogs_portfolios_users.html">Granting users access</a> in the <i>Service Catalog User Guide</i>. </p> </note>
@@ -6460,7 +6514,9 @@ class AsyncServiceCatalogClient:
         )
         input_: capo_service_catalog.types.provision_product_input.ProvisionProductInput = {
             "provisioned_product_name": provisioned_product_name,
-            "provision_token": provision_token,
+            "provision_token": provision_token
+            if provision_token is not None
+            else str(uuid.uuid4()),
         }
         if accept_language is not None:
             input_["accept_language"] = accept_language
@@ -7054,13 +7110,15 @@ class AsyncServiceCatalogClient:
 
     async def terminate_provisioned_product(
         self,
-        terminate_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
         provisioned_product_name: Optional[
             "capo_service_catalog.types.provisioned_product_name_or_arn.ProvisionedProductNameOrArn"
         ] = None,
         provisioned_product_id: Optional["capo_service_catalog.types.id.Id"] = None,
+        terminate_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
+        ] = None,
         ignore_errors: Optional[
             "capo_service_catalog.types.ignore_errors.IgnoreErrors"
         ] = None,
@@ -7118,6 +7176,8 @@ class AsyncServiceCatalogClient:
         )
         input_: capo_service_catalog.types.terminate_provisioned_product_input.TerminateProvisionedProductInput = {
             "terminate_token": terminate_token
+            if terminate_token is not None
+            else str(uuid.uuid4())
         }
         if provisioned_product_name is not None:
             input_["provisioned_product_name"] = provisioned_product_name
@@ -7520,7 +7580,6 @@ class AsyncServiceCatalogClient:
 
     async def update_provisioned_product(
         self,
-        update_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
         accept_language: Optional[
@@ -7549,6 +7608,9 @@ class AsyncServiceCatalogClient:
             "capo_service_catalog.types.update_provisioning_preferences.UpdateProvisioningPreferences"
         ] = None,
         tags: Optional["capo_service_catalog.types.tags.Tags"] = None,
+        update_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
+        ] = None,
     ) -> "capo_service_catalog.types.update_provisioned_product_output.UpdateProvisionedProductOutput":
         """<p>Requests updates to the configuration of the specified provisioned product.</p> <p>If there are tags associated with the object, they cannot be updated or added. Depending on the specific updates requested, this operation can update with no interruption, with some interruption, or replace the provisioned product entirely.</p> <p>You can check the status of this request using <a>DescribeRecord</a>.</p>
 
@@ -7605,6 +7667,8 @@ class AsyncServiceCatalogClient:
         )
         input_: capo_service_catalog.types.update_provisioned_product_input.UpdateProvisionedProductInput = {
             "update_token": update_token
+            if update_token is not None
+            else str(uuid.uuid4())
         }
         if accept_language is not None:
             input_["accept_language"] = accept_language
@@ -7643,11 +7707,13 @@ class AsyncServiceCatalogClient:
         self,
         provisioned_product_id: "capo_service_catalog.types.id.Id",
         provisioned_product_properties: "capo_service_catalog.types.provisioned_product_properties.ProvisionedProductProperties",
-        idempotency_token: "capo_service_catalog.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncServiceCatalogClientConfig] = None,
         accept_language: Optional[
             "capo_service_catalog.types.accept_language.AcceptLanguage"
+        ] = None,
+        idempotency_token: Optional[
+            "capo_service_catalog.types.idempotency_token.IdempotencyToken"
         ] = None,
     ) -> "capo_service_catalog.types.update_provisioned_product_properties_output.UpdateProvisionedProductPropertiesOutput":
         """<p>Requests updates to the properties of the specified provisioned product.</p>
@@ -7698,7 +7764,9 @@ class AsyncServiceCatalogClient:
         input_: capo_service_catalog.types.update_provisioned_product_properties_input.UpdateProvisionedProductPropertiesInput = {
             "provisioned_product_id": provisioned_product_id,
             "provisioned_product_properties": provisioned_product_properties,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if accept_language is not None:
             input_["accept_language"] = accept_language

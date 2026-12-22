@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Optional
 
 import capo_omics._auth._signers
@@ -67,7 +68,6 @@ class RunResource:
         self,
         role_arn: "capo_omics.types.run_role_arn.RunRoleArn",
         output_uri: "capo_omics.types.run_output_uri.RunOutputUri",
-        request_id: "capo_omics.types.run_request_id.RunRequestId",
         *,
         config_overrides: Optional[OmicsClientConfig] = None,
         workflow_id: Optional["capo_omics.types.workflow_id.WorkflowId"] = None,
@@ -84,6 +84,7 @@ class RunResource:
         storage_capacity: Optional[int] = None,
         log_level: Optional["capo_omics.types.run_log_level.RunLogLevel"] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
+        request_id: Optional["capo_omics.types.run_request_id.RunRequestId"] = None,
         retention_mode: Optional[
             "capo_omics.types.run_retention_mode.RunRetentionMode"
         ] = None,
@@ -176,7 +177,7 @@ class RunResource:
         input_: capo_omics.types.start_run_request.StartRunRequest = {
             "role_arn": role_arn,
             "output_uri": output_uri,
-            "request_id": request_id,
+            "request_id": request_id if request_id is not None else str(uuid.uuid4()),
         }
         if workflow_id is not None:
             input_["workflow_id"] = workflow_id
@@ -454,7 +455,6 @@ class AsyncRunResource:
         self,
         role_arn: "capo_omics.types.run_role_arn.RunRoleArn",
         output_uri: "capo_omics.types.run_output_uri.RunOutputUri",
-        request_id: "capo_omics.types.run_request_id.RunRequestId",
         *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         workflow_id: Optional["capo_omics.types.workflow_id.WorkflowId"] = None,
@@ -471,6 +471,7 @@ class AsyncRunResource:
         storage_capacity: Optional[int] = None,
         log_level: Optional["capo_omics.types.run_log_level.RunLogLevel"] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
+        request_id: Optional["capo_omics.types.run_request_id.RunRequestId"] = None,
         retention_mode: Optional[
             "capo_omics.types.run_retention_mode.RunRetentionMode"
         ] = None,
@@ -568,7 +569,7 @@ class AsyncRunResource:
         input_: capo_omics.types.start_run_request.StartRunRequest = {
             "role_arn": role_arn,
             "output_uri": output_uri,
-            "request_id": request_id,
+            "request_id": request_id if request_id is not None else str(uuid.uuid4()),
         }
         if workflow_id is not None:
             input_["workflow_id"] = workflow_id

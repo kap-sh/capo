@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.globalaccelerator#GlobalAccelerator_V20180706``."""
 
+import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -526,7 +527,6 @@ class AsyncGlobalAcceleratorClient:
     async def create_accelerator(
         self,
         name: "capo_global_accelerator.types.generic_string.GenericString",
-        idempotency_token: "capo_global_accelerator.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncGlobalAcceleratorClientConfig] = None,
         ip_address_type: Optional[
@@ -537,6 +537,9 @@ class AsyncGlobalAcceleratorClient:
         ] = None,
         enabled: Optional[
             "capo_global_accelerator.types.generic_boolean.GenericBoolean"
+        ] = None,
+        idempotency_token: Optional[
+            "capo_global_accelerator.types.idempotency_token.IdempotencyToken"
         ] = None,
         tags: Optional["capo_global_accelerator.types.tags.Tags"] = None,
     ) -> "capo_global_accelerator.types.create_accelerator_response.CreateAcceleratorResponse":
@@ -579,7 +582,9 @@ class AsyncGlobalAcceleratorClient:
         )
         input_: capo_global_accelerator.types.create_accelerator_request.CreateAcceleratorRequest = {
             "name": name,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if ip_address_type is not None:
             input_["ip_address_type"] = ip_address_type
@@ -601,13 +606,15 @@ class AsyncGlobalAcceleratorClient:
     async def create_cross_account_attachment(
         self,
         name: "capo_global_accelerator.types.attachment_name.AttachmentName",
-        idempotency_token: "capo_global_accelerator.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncGlobalAcceleratorClientConfig] = None,
         principals: Optional[
             "capo_global_accelerator.types.principals.Principals"
         ] = None,
         resources: Optional["capo_global_accelerator.types.resources.Resources"] = None,
+        idempotency_token: Optional[
+            "capo_global_accelerator.types.idempotency_token.IdempotencyToken"
+        ] = None,
         tags: Optional["capo_global_accelerator.types.tags.Tags"] = None,
     ) -> "capo_global_accelerator.types.create_cross_account_attachment_response.CreateCrossAccountAttachmentResponse":
         """<p>Create a cross-account attachment in Global Accelerator. You create a cross-account attachment to specify the <i>principals</i> who have permission to work with <i>resources</i> in accelerators in their own account. You specify, in the same attachment, the resources that are shared.</p> <p>A principal can be an Amazon Web Services account number or the Amazon Resource Name (ARN) for an accelerator. For account numbers that are listed as principals, to work with a resource listed in the attachment, you must sign in to an account specified as a principal. Then, you can work with resources that are listed, with any of your accelerators. If an accelerator ARN is listed in the cross-account attachment as a principal, anyone with permission to make updates to the accelerator can work with resources that are listed in the attachment. </p> <p>Specify each principal and resource separately. To specify two CIDR address pools, list them individually under <code>Resources</code>, and so on. For a command line operation, for example, you might use a statement like the following:</p> <p> <code> "Resources": [{"Cidr": "169.254.60.0/24"},{"Cidr": "169.254.59.0/24"}]</code> </p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/cross-account-resources.html"> Working with cross-account attachments and resources in Global Accelerator</a> in the <i> Global Accelerator Developer Guide</i>.</p>
@@ -648,7 +655,9 @@ class AsyncGlobalAcceleratorClient:
         )
         input_: capo_global_accelerator.types.create_cross_account_attachment_request.CreateCrossAccountAttachmentRequest = {
             "name": name,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if principals is not None:
             input_["principals"] = principals
@@ -668,7 +677,6 @@ class AsyncGlobalAcceleratorClient:
     async def create_custom_routing_accelerator(
         self,
         name: "capo_global_accelerator.types.generic_string.GenericString",
-        idempotency_token: "capo_global_accelerator.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncGlobalAcceleratorClientConfig] = None,
         ip_address_type: Optional[
@@ -679,6 +687,9 @@ class AsyncGlobalAcceleratorClient:
         ] = None,
         enabled: Optional[
             "capo_global_accelerator.types.generic_boolean.GenericBoolean"
+        ] = None,
+        idempotency_token: Optional[
+            "capo_global_accelerator.types.idempotency_token.IdempotencyToken"
         ] = None,
         tags: Optional["capo_global_accelerator.types.tags.Tags"] = None,
     ) -> "capo_global_accelerator.types.create_custom_routing_accelerator_response.CreateCustomRoutingAcceleratorResponse":
@@ -721,7 +732,9 @@ class AsyncGlobalAcceleratorClient:
         )
         input_: capo_global_accelerator.types.create_custom_routing_accelerator_request.CreateCustomRoutingAcceleratorRequest = {
             "name": name,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if ip_address_type is not None:
             input_["ip_address_type"] = ip_address_type
@@ -745,9 +758,11 @@ class AsyncGlobalAcceleratorClient:
         listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         endpoint_group_region: "capo_global_accelerator.types.generic_string.GenericString",
         destination_configurations: "capo_global_accelerator.types.custom_routing_destination_configurations.CustomRoutingDestinationConfigurations",
-        idempotency_token: "capo_global_accelerator.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncGlobalAcceleratorClientConfig] = None,
+        idempotency_token: Optional[
+            "capo_global_accelerator.types.idempotency_token.IdempotencyToken"
+        ] = None,
     ) -> "capo_global_accelerator.types.create_custom_routing_endpoint_group_response.CreateCustomRoutingEndpointGroupResponse":
         """<p>Create an endpoint group for the specified listener for a custom routing accelerator. An endpoint group is a collection of endpoints in one Amazon Web Services Region. </p>
 
@@ -791,7 +806,9 @@ class AsyncGlobalAcceleratorClient:
             "listener_arn": listener_arn,
             "endpoint_group_region": endpoint_group_region,
             "destination_configurations": destination_configurations,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = await aexecute_pipeline(
@@ -806,9 +823,11 @@ class AsyncGlobalAcceleratorClient:
         self,
         accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         port_ranges: "capo_global_accelerator.types.port_ranges.PortRanges",
-        idempotency_token: "capo_global_accelerator.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncGlobalAcceleratorClientConfig] = None,
+        idempotency_token: Optional[
+            "capo_global_accelerator.types.idempotency_token.IdempotencyToken"
+        ] = None,
     ) -> "capo_global_accelerator.types.create_custom_routing_listener_response.CreateCustomRoutingListenerResponse":
         """<p>Create a listener to process inbound connections from clients to a custom routing accelerator. Connections arrive to assigned static IP addresses on the port range that you specify. </p>
 
@@ -847,7 +866,9 @@ class AsyncGlobalAcceleratorClient:
         input_: capo_global_accelerator.types.create_custom_routing_listener_request.CreateCustomRoutingListenerRequest = {
             "accelerator_arn": accelerator_arn,
             "port_ranges": port_ranges,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = await aexecute_pipeline(
@@ -862,7 +883,6 @@ class AsyncGlobalAcceleratorClient:
         self,
         listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         endpoint_group_region: "capo_global_accelerator.types.generic_string.GenericString",
-        idempotency_token: "capo_global_accelerator.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncGlobalAcceleratorClientConfig] = None,
         endpoint_configurations: Optional[
@@ -885,6 +905,9 @@ class AsyncGlobalAcceleratorClient:
         ] = None,
         threshold_count: Optional[
             "capo_global_accelerator.types.threshold_count.ThresholdCount"
+        ] = None,
+        idempotency_token: Optional[
+            "capo_global_accelerator.types.idempotency_token.IdempotencyToken"
         ] = None,
         port_overrides: Optional[
             "capo_global_accelerator.types.port_overrides.PortOverrides"
@@ -937,7 +960,9 @@ class AsyncGlobalAcceleratorClient:
         input_: capo_global_accelerator.types.create_endpoint_group_request.CreateEndpointGroupRequest = {
             "listener_arn": listener_arn,
             "endpoint_group_region": endpoint_group_region,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if endpoint_configurations is not None:
             input_["endpoint_configurations"] = endpoint_configurations
@@ -969,11 +994,13 @@ class AsyncGlobalAcceleratorClient:
         accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         port_ranges: "capo_global_accelerator.types.port_ranges.PortRanges",
         protocol: "capo_global_accelerator.types.protocol.Protocol",
-        idempotency_token: "capo_global_accelerator.types.idempotency_token.IdempotencyToken",
         *,
         config_overrides: Optional[AsyncGlobalAcceleratorClientConfig] = None,
         client_affinity: Optional[
             "capo_global_accelerator.types.client_affinity.ClientAffinity"
+        ] = None,
+        idempotency_token: Optional[
+            "capo_global_accelerator.types.idempotency_token.IdempotencyToken"
         ] = None,
     ) -> (
         "capo_global_accelerator.types.create_listener_response.CreateListenerResponse"
@@ -1018,7 +1045,9 @@ class AsyncGlobalAcceleratorClient:
             "accelerator_arn": accelerator_arn,
             "port_ranges": port_ranges,
             "protocol": protocol,
-            "idempotency_token": idempotency_token,
+            "idempotency_token": idempotency_token
+            if idempotency_token is not None
+            else str(uuid.uuid4()),
         }
         if client_affinity is not None:
             input_["client_affinity"] = client_affinity

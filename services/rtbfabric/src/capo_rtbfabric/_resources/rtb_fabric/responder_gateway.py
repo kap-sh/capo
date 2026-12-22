@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Any, Optional
 
 import capo_rtbfabric._auth._signers
@@ -66,7 +67,6 @@ class ResponderGateway:
         security_group_ids: "capo_rtbfabric.types.security_group_id_list.SecurityGroupIdList",
         port: int,
         protocol: "capo_rtbfabric.types.protocol.Protocol",
-        client_token: str,
         *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         domain_name: Optional["capo_rtbfabric.types.domain_name.DomainName"] = None,
@@ -79,6 +79,7 @@ class ResponderGateway:
         managed_endpoint_configuration: Optional[
             "capo_rtbfabric.types.managed_endpoint_configuration.ManagedEndpointConfiguration"
         ] = None,
+        client_token: Optional[str] = None,
         description: Optional[str] = None,
         tags: Optional["capo_rtbfabric.types.tags_map.TagsMap"] = None,
         gateway_type: Optional["capo_rtbfabric.types.gateway_type.GatewayType"] = None,
@@ -154,7 +155,9 @@ class ResponderGateway:
             "security_group_ids": security_group_ids,
             "port": port,
             "protocol": protocol,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if domain_name is not None:
             input_["domain_name"] = domain_name
@@ -306,9 +309,9 @@ class ResponderGateway:
         self,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         acm_certificate_arn: "capo_rtbfabric.types.acm_certificate_arn.AcmCertificateArn",
-        client_token: str,
         *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
+        client_token: Optional[str] = None,
     ) -> "capo_rtbfabric.types.associate_certificate_response.AssociateCertificateResponse":
         """<p>Associates an ACM certificate with a responder gateway.</p>
 
@@ -354,7 +357,9 @@ class ResponderGateway:
         input_: capo_rtbfabric.types.associate_certificate_request.AssociateCertificateRequest = {
             "gateway_id": gateway_id,
             "acm_certificate_arn": acm_certificate_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(
@@ -550,7 +555,6 @@ class ResponderGateway:
         self,
         port: int,
         protocol: "capo_rtbfabric.types.protocol.Protocol",
-        client_token: str,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
@@ -564,6 +568,7 @@ class ResponderGateway:
         managed_endpoint_configuration: Optional[
             "capo_rtbfabric.types.managed_endpoint_configuration.ManagedEndpointConfiguration"
         ] = None,
+        client_token: Optional[str] = None,
         description: Optional[str] = None,
         client_routing_policy: Optional[
             "capo_rtbfabric.types.client_routing_policy.ClientRoutingPolicy"
@@ -631,7 +636,9 @@ class ResponderGateway:
         input_: capo_rtbfabric.types.update_responder_gateway_request.UpdateResponderGatewayRequest = {
             "port": port,
             "protocol": protocol,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "gateway_id": gateway_id,
         }
         if domain_name is not None:
@@ -667,7 +674,6 @@ class AsyncResponderGateway:
         security_group_ids: "capo_rtbfabric.types.security_group_id_list.SecurityGroupIdList",
         port: int,
         protocol: "capo_rtbfabric.types.protocol.Protocol",
-        client_token: str,
         *,
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
         domain_name: Optional["capo_rtbfabric.types.domain_name.DomainName"] = None,
@@ -680,6 +686,7 @@ class AsyncResponderGateway:
         managed_endpoint_configuration: Optional[
             "capo_rtbfabric.types.managed_endpoint_configuration.ManagedEndpointConfiguration"
         ] = None,
+        client_token: Optional[str] = None,
         description: Optional[str] = None,
         tags: Optional["capo_rtbfabric.types.tags_map.TagsMap"] = None,
         gateway_type: Optional["capo_rtbfabric.types.gateway_type.GatewayType"] = None,
@@ -756,7 +763,9 @@ class AsyncResponderGateway:
             "security_group_ids": security_group_ids,
             "port": port,
             "protocol": protocol,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if domain_name is not None:
             input_["domain_name"] = domain_name
@@ -910,9 +919,9 @@ class AsyncResponderGateway:
         self,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         acm_certificate_arn: "capo_rtbfabric.types.acm_certificate_arn.AcmCertificateArn",
-        client_token: str,
         *,
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
+        client_token: Optional[str] = None,
     ) -> "capo_rtbfabric.types.associate_certificate_response.AssociateCertificateResponse":
         """<p>Associates an ACM certificate with a responder gateway.</p>
 
@@ -959,7 +968,9 @@ class AsyncResponderGateway:
         input_: capo_rtbfabric.types.associate_certificate_request.AssociateCertificateRequest = {
             "gateway_id": gateway_id,
             "acm_certificate_arn": acm_certificate_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = await aexecute_pipeline(
@@ -1158,7 +1169,6 @@ class AsyncResponderGateway:
         self,
         port: int,
         protocol: "capo_rtbfabric.types.protocol.Protocol",
-        client_token: str,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
@@ -1172,6 +1182,7 @@ class AsyncResponderGateway:
         managed_endpoint_configuration: Optional[
             "capo_rtbfabric.types.managed_endpoint_configuration.ManagedEndpointConfiguration"
         ] = None,
+        client_token: Optional[str] = None,
         description: Optional[str] = None,
         client_routing_policy: Optional[
             "capo_rtbfabric.types.client_routing_policy.ClientRoutingPolicy"
@@ -1240,7 +1251,9 @@ class AsyncResponderGateway:
         input_: capo_rtbfabric.types.update_responder_gateway_request.UpdateResponderGatewayRequest = {
             "port": port,
             "protocol": protocol,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "gateway_id": gateway_id,
         }
         if domain_name is not None:

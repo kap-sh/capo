@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.efs#MagnolioAPIService_v20150201``."""
 
+import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -242,10 +243,10 @@ class EFSClient:
 
     def create_access_point(
         self,
-        client_token: "capo_efs.types.client_token.ClientToken",
         file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         *,
         config_overrides: Optional[EFSClientConfig] = None,
+        client_token: Optional["capo_efs.types.client_token.ClientToken"] = None,
         tags: Optional["capo_efs.types.tags.Tags"] = None,
         posix_user: Optional["capo_efs.types.posix_user.PosixUser"] = None,
         root_directory: Optional["capo_efs.types.root_directory.RootDirectory"] = None,
@@ -288,7 +289,9 @@ class EFSClient:
             config_overrides, OperationLogging("CreateAccessPoint")
         )
         input_: capo_efs.types.create_access_point_request.CreateAccessPointRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "file_system_id": file_system_id,
         }
         if tags is not None:
@@ -308,9 +311,9 @@ class EFSClient:
 
     def create_file_system(
         self,
-        creation_token: "capo_efs.types.creation_token.CreationToken",
         *,
         config_overrides: Optional[EFSClientConfig] = None,
+        creation_token: Optional["capo_efs.types.creation_token.CreationToken"] = None,
         performance_mode: Optional[
             "capo_efs.types.performance_mode.PerformanceMode"
         ] = None,
@@ -372,6 +375,8 @@ class EFSClient:
         )
         input_: capo_efs.types.create_file_system_request.CreateFileSystemRequest = {
             "creation_token": creation_token
+            if creation_token is not None
+            else str(uuid.uuid4())
         }
         if performance_mode is not None:
             input_["performance_mode"] = performance_mode

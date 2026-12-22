@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Optional
 
 import capo_elementalinference._auth._signers
@@ -346,10 +347,12 @@ class FeedResource:
     def associate_feed(
         self,
         id: "capo_elementalinference.types.feed_id.FeedId",
-        associated_resource_name: "capo_elementalinference.types.associated_resource_name.AssociatedResourceName",
         outputs: "capo_elementalinference.types.create_output_list.CreateOutputList",
         *,
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
+        associated_resource_name: Optional[
+            "capo_elementalinference.types.associated_resource_name.AssociatedResourceName"
+        ] = None,
         dry_run: Optional[bool] = None,
     ) -> "capo_elementalinference.types.associate_feed_response.AssociateFeedResponse":
         """<p>Associates a resource with the feed. The resource provides the input that Elemental Inference needs in order to perform an Elemental Inference feature, such as cropping video. You always provide the resource by associating it with a feed. You can associate only one resource with each feed. With an association, a specific source media is claiming ownership of the feed. </p> <p>AssociateFeed is a PATCH operation, which means that you can include only parameters that you want to change. Parameters that you don't include will not be affected by the operation. </p> <p>Specifically:</p> <ul> <li> <p>You can add more outputs to the existing outputs. New outputs will be appended.</p> </li> <li> <p>You can't modify an existing output (for example to change its name). Instead, use UpdateFeed. </p> </li> <li> <p>You can't delete an existing output. Instead, use UpdateFeed.</p> </li> </ul> <p>Also note that you can't change the feed name with AssociateFeed. Instead, use UpdateFeed. </p>
@@ -390,7 +393,9 @@ class FeedResource:
         )
         input_: capo_elementalinference.types.associate_feed_request.AssociateFeedRequest = {
             "id": id,
-            "associated_resource_name": associated_resource_name,
+            "associated_resource_name": associated_resource_name
+            if associated_resource_name is not None
+            else str(uuid.uuid4()),
             "outputs": outputs,
         }
         if dry_run is not None:
@@ -568,9 +573,11 @@ class FeedResource:
     def disassociate_feed(
         self,
         id: "capo_elementalinference.types.feed_id.FeedId",
-        associated_resource_name: "capo_elementalinference.types.associated_resource_name.AssociatedResourceName",
         *,
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
+        associated_resource_name: Optional[
+            "capo_elementalinference.types.associated_resource_name.AssociatedResourceName"
+        ] = None,
         dry_run: Optional[bool] = None,
     ) -> "capo_elementalinference.types.disassociate_feed_response.DisassociateFeedResponse":
         """<p>Releases the resource (the source media) that is associated with this feed. The outputs in the feed become DISABLED. </p>
@@ -609,7 +616,9 @@ class FeedResource:
         )
         input_: capo_elementalinference.types.disassociate_feed_request.DisassociateFeedRequest = {
             "id": id,
-            "associated_resource_name": associated_resource_name,
+            "associated_resource_name": associated_resource_name
+            if associated_resource_name is not None
+            else str(uuid.uuid4()),
         }
         if dry_run is not None:
             input_["dry_run"] = dry_run
@@ -1071,10 +1080,12 @@ class AsyncFeedResource:
     async def associate_feed(
         self,
         id: "capo_elementalinference.types.feed_id.FeedId",
-        associated_resource_name: "capo_elementalinference.types.associated_resource_name.AssociatedResourceName",
         outputs: "capo_elementalinference.types.create_output_list.CreateOutputList",
         *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
+        associated_resource_name: Optional[
+            "capo_elementalinference.types.associated_resource_name.AssociatedResourceName"
+        ] = None,
         dry_run: Optional[bool] = None,
     ) -> "capo_elementalinference.types.associate_feed_response.AssociateFeedResponse":
         """<p>Associates a resource with the feed. The resource provides the input that Elemental Inference needs in order to perform an Elemental Inference feature, such as cropping video. You always provide the resource by associating it with a feed. You can associate only one resource with each feed. With an association, a specific source media is claiming ownership of the feed. </p> <p>AssociateFeed is a PATCH operation, which means that you can include only parameters that you want to change. Parameters that you don't include will not be affected by the operation. </p> <p>Specifically:</p> <ul> <li> <p>You can add more outputs to the existing outputs. New outputs will be appended.</p> </li> <li> <p>You can't modify an existing output (for example to change its name). Instead, use UpdateFeed. </p> </li> <li> <p>You can't delete an existing output. Instead, use UpdateFeed.</p> </li> </ul> <p>Also note that you can't change the feed name with AssociateFeed. Instead, use UpdateFeed. </p>
@@ -1116,7 +1127,9 @@ class AsyncFeedResource:
         )
         input_: capo_elementalinference.types.associate_feed_request.AssociateFeedRequest = {
             "id": id,
-            "associated_resource_name": associated_resource_name,
+            "associated_resource_name": associated_resource_name
+            if associated_resource_name is not None
+            else str(uuid.uuid4()),
             "outputs": outputs,
         }
         if dry_run is not None:
@@ -1297,9 +1310,11 @@ class AsyncFeedResource:
     async def disassociate_feed(
         self,
         id: "capo_elementalinference.types.feed_id.FeedId",
-        associated_resource_name: "capo_elementalinference.types.associated_resource_name.AssociatedResourceName",
         *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
+        associated_resource_name: Optional[
+            "capo_elementalinference.types.associated_resource_name.AssociatedResourceName"
+        ] = None,
         dry_run: Optional[bool] = None,
     ) -> "capo_elementalinference.types.disassociate_feed_response.DisassociateFeedResponse":
         """<p>Releases the resource (the source media) that is associated with this feed. The outputs in the feed become DISABLED. </p>
@@ -1339,7 +1354,9 @@ class AsyncFeedResource:
         )
         input_: capo_elementalinference.types.disassociate_feed_request.DisassociateFeedRequest = {
             "id": id,
-            "associated_resource_name": associated_resource_name,
+            "associated_resource_name": associated_resource_name
+            if associated_resource_name is not None
+            else str(uuid.uuid4()),
         }
         if dry_run is not None:
             input_["dry_run"] = dry_run

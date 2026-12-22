@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Optional
 
 from capo_partnercentral_selling._services._pipeline import (
@@ -49,9 +50,11 @@ class ProspectingFromEngagementTask:
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifiers: "capo_partnercentral_selling.types.engagement_identifier_list.EngagementIdentifierList",
         task_name: "capo_partnercentral_selling.types.task_name.TaskName",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_selling.types.start_prospecting_from_engagement_task_response.StartProspectingFromEngagementTaskResponse":
         """<p>Starts a task to convert one or more engagement contexts into new prospecting leads. The task runs asynchronously. To poll for status, use <code>GetProspectingFromEngagementTask</code>, or use <code>ListProspectingFromEngagementTasks</code> to monitor multiple tasks.</p>
 
@@ -92,7 +95,9 @@ class ProspectingFromEngagementTask:
             "catalog": catalog,
             "identifiers": identifiers,
             "task_name": task_name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(
@@ -253,9 +258,11 @@ class AsyncProspectingFromEngagementTask:
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifiers: "capo_partnercentral_selling.types.engagement_identifier_list.EngagementIdentifierList",
         task_name: "capo_partnercentral_selling.types.task_name.TaskName",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_selling.types.start_prospecting_from_engagement_task_response.StartProspectingFromEngagementTaskResponse":
         """<p>Starts a task to convert one or more engagement contexts into new prospecting leads. The task runs asynchronously. To poll for status, use <code>GetProspectingFromEngagementTask</code>, or use <code>ListProspectingFromEngagementTasks</code> to monitor multiple tasks.</p>
 
@@ -297,7 +304,9 @@ class AsyncProspectingFromEngagementTask:
             "catalog": catalog,
             "identifiers": identifiers,
             "task_name": task_name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = await aexecute_pipeline(

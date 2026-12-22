@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.emrserverless#AwsToledoWebService``."""
 
+import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -413,11 +414,13 @@ class AsyncEMRServerlessClient:
         self,
         release_label: "capo_emr_serverless.types.release_label.ReleaseLabel",
         type: "capo_emr_serverless.types.engine_type.EngineType",
-        client_token: "capo_emr_serverless.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
         name: Optional[
             "capo_emr_serverless.types.application_name.ApplicationName"
+        ] = None,
+        client_token: Optional[
+            "capo_emr_serverless.types.client_token.ClientToken"
         ] = None,
         initial_capacity: Optional[
             "capo_emr_serverless.types.initial_capacity_config_map.InitialCapacityConfigMap"
@@ -531,7 +534,9 @@ class AsyncEMRServerlessClient:
         input_: capo_emr_serverless.types.create_application_request.CreateApplicationRequest = {
             "release_label": release_label,
             "type": type,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if name is not None:
             input_["name"] = name
@@ -639,9 +644,11 @@ class AsyncEMRServerlessClient:
     async def update_application(
         self,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
-        client_token: "capo_emr_serverless.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
+        client_token: Optional[
+            "capo_emr_serverless.types.client_token.ClientToken"
+        ] = None,
         initial_capacity: Optional[
             "capo_emr_serverless.types.initial_capacity_config_map.InitialCapacityConfigMap"
         ] = None,
@@ -766,7 +773,9 @@ class AsyncEMRServerlessClient:
         )
         input_: capo_emr_serverless.types.update_application_request.UpdateApplicationRequest = {
             "application_id": application_id,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if initial_capacity is not None:
             input_["initial_capacity"] = initial_capacity
@@ -1104,10 +1113,12 @@ class AsyncEMRServerlessClient:
     async def start_job_run(
         self,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
-        client_token: "capo_emr_serverless.types.client_token.ClientToken",
         execution_role_arn: "capo_emr_serverless.types.iam_role_arn.IAMRoleArn",
         *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
+        client_token: Optional[
+            "capo_emr_serverless.types.client_token.ClientToken"
+        ] = None,
         execution_iam_policy: Optional[
             "capo_emr_serverless.types.job_run_execution_iam_policy.JobRunExecutionIamPolicy"
         ] = None,
@@ -1182,7 +1193,9 @@ class AsyncEMRServerlessClient:
         )
         input_: capo_emr_serverless.types.start_job_run_request.StartJobRunRequest = {
             "application_id": application_id,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "execution_role_arn": execution_role_arn,
         }
         if execution_iam_policy is not None:
@@ -1594,10 +1607,12 @@ class AsyncEMRServerlessClient:
     async def start_session(
         self,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
-        client_token: "capo_emr_serverless.types.client_token.ClientToken",
         execution_role_arn: "capo_emr_serverless.types.iam_role_arn.IAMRoleArn",
         *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
+        client_token: Optional[
+            "capo_emr_serverless.types.client_token.ClientToken"
+        ] = None,
         configuration_overrides: Optional[
             "capo_emr_serverless.types.session_configuration_overrides.SessionConfigurationOverrides"
         ] = None,
@@ -1657,7 +1672,9 @@ class AsyncEMRServerlessClient:
         )
         input_: capo_emr_serverless.types.start_session_request.StartSessionRequest = {
             "application_id": application_id,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "execution_role_arn": execution_role_arn,
         }
         if configuration_overrides is not None:

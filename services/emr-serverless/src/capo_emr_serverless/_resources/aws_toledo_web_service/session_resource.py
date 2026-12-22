@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Any, Optional
 
 import capo_emr_serverless._auth._signers
@@ -54,10 +55,12 @@ class SessionResource:
     def create(
         self,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
-        client_token: "capo_emr_serverless.types.client_token.ClientToken",
         execution_role_arn: "capo_emr_serverless.types.iam_role_arn.IAMRoleArn",
         *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
+        client_token: Optional[
+            "capo_emr_serverless.types.client_token.ClientToken"
+        ] = None,
         configuration_overrides: Optional[
             "capo_emr_serverless.types.session_configuration_overrides.SessionConfigurationOverrides"
         ] = None,
@@ -116,7 +119,9 @@ class SessionResource:
         )
         input_: capo_emr_serverless.types.start_session_request.StartSessionRequest = {
             "application_id": application_id,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "execution_role_arn": execution_role_arn,
         }
         if configuration_overrides is not None:
@@ -385,10 +390,12 @@ class AsyncSessionResource:
     async def create(
         self,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
-        client_token: "capo_emr_serverless.types.client_token.ClientToken",
         execution_role_arn: "capo_emr_serverless.types.iam_role_arn.IAMRoleArn",
         *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
+        client_token: Optional[
+            "capo_emr_serverless.types.client_token.ClientToken"
+        ] = None,
         configuration_overrides: Optional[
             "capo_emr_serverless.types.session_configuration_overrides.SessionConfigurationOverrides"
         ] = None,
@@ -448,7 +455,9 @@ class AsyncSessionResource:
         )
         input_: capo_emr_serverless.types.start_session_request.StartSessionRequest = {
             "application_id": application_id,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "execution_role_arn": execution_role_arn,
         }
         if configuration_overrides is not None:

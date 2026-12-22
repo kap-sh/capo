@@ -415,9 +415,11 @@ class finspaceClient:
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
         change_requests: "capo_finspace.types.change_requests.ChangeRequests",
-        client_token: "capo_finspace.types.client_token_string.ClientTokenString",
         *,
         config_overrides: Optional[finspaceClientConfig] = None,
+        client_token: Optional[
+            "capo_finspace.types.client_token_string.ClientTokenString"
+        ] = None,
     ) -> "capo_finspace.types.create_kx_changeset_response.CreateKxChangesetResponse":
         """<p> Creates a changeset for a kdb database. A changeset allows you to add and delete existing files by using an ordered list of change requests. </p>
 
@@ -459,7 +461,9 @@ class finspaceClient:
             "environment_id": environment_id,
             "database_name": database_name,
             "change_requests": change_requests,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(
@@ -627,11 +631,13 @@ class finspaceClient:
         self,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
-        client_token: "capo_finspace.types.client_token_string.ClientTokenString",
         *,
         config_overrides: Optional[finspaceClientConfig] = None,
         description: Optional["capo_finspace.types.description.Description"] = None,
         tags: Optional["capo_finspace.types.tag_map.TagMap"] = None,
+        client_token: Optional[
+            "capo_finspace.types.client_token_string.ClientTokenString"
+        ] = None,
     ) -> "capo_finspace.types.create_kx_database_response.CreateKxDatabaseResponse":
         """<p>Creates a new kdb database in the environment.</p>
 
@@ -674,7 +680,9 @@ class finspaceClient:
         input_: capo_finspace.types.create_kx_database_request.CreateKxDatabaseRequest = {
             "environment_id": environment_id,
             "database_name": database_name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -695,7 +703,6 @@ class finspaceClient:
         database_name: "capo_finspace.types.database_name.DatabaseName",
         dataview_name: "capo_finspace.types.kx_dataview_name.KxDataviewName",
         az_mode: "capo_finspace.types.kx_az_mode.KxAzMode",
-        client_token: "capo_finspace.types.client_token_string.ClientTokenString",
         *,
         config_overrides: Optional[finspaceClientConfig] = None,
         availability_zone_id: Optional[
@@ -709,6 +716,9 @@ class finspaceClient:
         read_write: Optional["capo_finspace.types.boolean_value.booleanValue"] = None,
         description: Optional["capo_finspace.types.description.Description"] = None,
         tags: Optional["capo_finspace.types.tag_map.TagMap"] = None,
+        client_token: Optional[
+            "capo_finspace.types.client_token_string.ClientTokenString"
+        ] = None,
     ) -> "capo_finspace.types.create_kx_dataview_response.CreateKxDataviewResponse":
         """<p> Creates a snapshot of kdb database with tiered storage capabilities and a pre-warmed cache, ready for mounting on kdb clusters. Dataviews are only available for clusters running on a scaling group. They are not supported on dedicated clusters. </p>
 
@@ -760,7 +770,9 @@ class finspaceClient:
             "database_name": database_name,
             "dataview_name": dataview_name,
             "az_mode": az_mode,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if availability_zone_id is not None:
             input_["availability_zone_id"] = availability_zone_id
@@ -856,13 +868,13 @@ class finspaceClient:
 
     def create_kx_scaling_group(
         self,
-        client_token: "capo_finspace.types.client_token.ClientToken",
         environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         scaling_group_name: "capo_finspace.types.kx_scaling_group_name.KxScalingGroupName",
         host_type: "capo_finspace.types.kx_host_type.KxHostType",
         availability_zone_id: "capo_finspace.types.availability_zone_id.AvailabilityZoneId",
         *,
         config_overrides: Optional[finspaceClientConfig] = None,
+        client_token: Optional["capo_finspace.types.client_token.ClientToken"] = None,
         tags: Optional["capo_finspace.types.tag_map.TagMap"] = None,
     ) -> "capo_finspace.types.create_kx_scaling_group_response.CreateKxScalingGroupResponse":
         """<p>Creates a new scaling group. </p>
@@ -904,7 +916,9 @@ class finspaceClient:
             config_overrides, OperationLogging("CreateKxScalingGroup")
         )
         input_: capo_finspace.types.create_kx_scaling_group_request.CreateKxScalingGroupRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "environment_id": environment_id,
             "scaling_group_name": scaling_group_name,
             "host_type": host_type,
@@ -1240,9 +1254,11 @@ class finspaceClient:
         self,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
-        client_token: "capo_finspace.types.client_token_string.ClientTokenString",
         *,
         config_overrides: Optional[finspaceClientConfig] = None,
+        client_token: Optional[
+            "capo_finspace.types.client_token_string.ClientTokenString"
+        ] = None,
     ) -> "capo_finspace.types.delete_kx_database_response.DeleteKxDatabaseResponse":
         """<p>Deletes the specified database and all of its associated data. This action is irreversible. You must copy any data out of the database before deleting it if the data is to be retained.</p>
 
@@ -1281,7 +1297,9 @@ class finspaceClient:
         input_: capo_finspace.types.delete_kx_database_request.DeleteKxDatabaseRequest = {
             "environment_id": environment_id,
             "database_name": database_name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(
@@ -1297,9 +1315,11 @@ class finspaceClient:
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
         dataview_name: "capo_finspace.types.kx_dataview_name.KxDataviewName",
-        client_token: "capo_finspace.types.client_token_string.ClientTokenString",
         *,
         config_overrides: Optional[finspaceClientConfig] = None,
+        client_token: Optional[
+            "capo_finspace.types.client_token_string.ClientTokenString"
+        ] = None,
     ) -> "capo_finspace.types.delete_kx_dataview_response.DeleteKxDataviewResponse":
         """<p> Deletes the specified dataview. Before deleting a dataview, make sure that it is not in use by any cluster. </p>
 
@@ -1340,7 +1360,9 @@ class finspaceClient:
             "environment_id": environment_id,
             "database_name": database_name,
             "dataview_name": dataview_name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(
@@ -3254,10 +3276,12 @@ class finspaceClient:
         self,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
-        client_token: "capo_finspace.types.client_token_string.ClientTokenString",
         *,
         config_overrides: Optional[finspaceClientConfig] = None,
         description: Optional["capo_finspace.types.description.Description"] = None,
+        client_token: Optional[
+            "capo_finspace.types.client_token_string.ClientTokenString"
+        ] = None,
     ) -> "capo_finspace.types.update_kx_database_response.UpdateKxDatabaseResponse":
         """<p>Updates information for the given kdb database.</p>
 
@@ -3297,7 +3321,9 @@ class finspaceClient:
         input_: capo_finspace.types.update_kx_database_request.UpdateKxDatabaseRequest = {
             "environment_id": environment_id,
             "database_name": database_name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -3315,13 +3341,15 @@ class finspaceClient:
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
         dataview_name: "capo_finspace.types.kx_dataview_name.KxDataviewName",
-        client_token: "capo_finspace.types.client_token_string.ClientTokenString",
         *,
         config_overrides: Optional[finspaceClientConfig] = None,
         description: Optional["capo_finspace.types.description.Description"] = None,
         changeset_id: Optional["capo_finspace.types.changeset_id.ChangesetId"] = None,
         segment_configurations: Optional[
             "capo_finspace.types.kx_dataview_segment_configuration_list.KxDataviewSegmentConfigurationList"
+        ] = None,
+        client_token: Optional[
+            "capo_finspace.types.client_token_string.ClientTokenString"
         ] = None,
     ) -> "capo_finspace.types.update_kx_dataview_response.UpdateKxDataviewResponse":
         """<p> Updates the specified dataview. The dataviews get automatically updated when any new changesets are ingested. Each update of the dataview creates a new version, including changeset details and cache configurations</p>
@@ -3367,7 +3395,9 @@ class finspaceClient:
             "environment_id": environment_id,
             "database_name": database_name,
             "dataview_name": dataview_name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description

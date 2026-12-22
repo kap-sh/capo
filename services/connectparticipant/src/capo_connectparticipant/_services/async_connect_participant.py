@@ -254,10 +254,12 @@ class AsyncConnectParticipantClient:
     async def complete_attachment_upload(
         self,
         attachment_ids: "capo_connectparticipant.types.attachment_id_list.AttachmentIdList",
-        client_token: "capo_connectparticipant.types.non_empty_client_token.NonEmptyClientToken",
         connection_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
         *,
         config_overrides: Optional[AsyncConnectParticipantClientConfig] = None,
+        client_token: Optional[
+            "capo_connectparticipant.types.non_empty_client_token.NonEmptyClientToken"
+        ] = None,
     ) -> "capo_connectparticipant.types.complete_attachment_upload_response.CompleteAttachmentUploadResponse":
         """<p>Allows you to confirm that the attachment has been uploaded using the pre-signed URL provided in StartAttachmentUpload API. A conflict exception is thrown when an attachment with that identifier is already being uploaded.</p> <p>For security recommendations, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/security-best-practices.html#bp-security-chat">Connect Customer Chat security best practices</a>. </p> <note> <p> <code>ConnectionToken</code> is used for invoking this API instead of <code>ParticipantToken</code>.</p> </note> <p>The Amazon Connect Participant Service APIs do not use <a href="https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html">Signature Version 4 authentication</a>.</p>
 
@@ -296,7 +298,9 @@ class AsyncConnectParticipantClient:
         )
         input_: capo_connectparticipant.types.complete_attachment_upload_request.CompleteAttachmentUploadRequest = {
             "attachment_ids": attachment_ids,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "connection_token": connection_token,
         }
 
@@ -875,10 +879,12 @@ class AsyncConnectParticipantClient:
         content_type: "capo_connectparticipant.types.content_type.ContentType",
         attachment_size_in_bytes: "capo_connectparticipant.types.attachment_size_in_bytes.AttachmentSizeInBytes",
         attachment_name: "capo_connectparticipant.types.attachment_name.AttachmentName",
-        client_token: "capo_connectparticipant.types.non_empty_client_token.NonEmptyClientToken",
         connection_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
         *,
         config_overrides: Optional[AsyncConnectParticipantClientConfig] = None,
+        client_token: Optional[
+            "capo_connectparticipant.types.non_empty_client_token.NonEmptyClientToken"
+        ] = None,
     ) -> "capo_connectparticipant.types.start_attachment_upload_response.StartAttachmentUploadResponse":
         """<p>Provides a pre-signed Amazon S3 URL in response for uploading the file directly to S3.</p> <p>For security recommendations, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/security-best-practices.html#bp-security-chat">Connect Customer Chat security best practices</a>. </p> <note> <p> <code>ConnectionToken</code> is used for invoking this API instead of <code>ParticipantToken</code>.</p> </note> <p>The Amazon Connect Participant Service APIs do not use <a href="https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html">Signature Version 4 authentication</a>.</p>
 
@@ -920,7 +926,9 @@ class AsyncConnectParticipantClient:
             "content_type": content_type,
             "attachment_size_in_bytes": attachment_size_in_bytes,
             "attachment_name": attachment_name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "connection_token": connection_token,
         }
 

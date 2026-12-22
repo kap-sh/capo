@@ -591,11 +591,13 @@ class AsyncWorkMailClient:
 
     async def cancel_mailbox_export_job(
         self,
-        client_token: "capo_workmail.types.idempotency_client_token.IdempotencyClientToken",
         job_id: "capo_workmail.types.mailbox_export_job_id.MailboxExportJobId",
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
         config_overrides: Optional[AsyncWorkMailClientConfig] = None,
+        client_token: Optional[
+            "capo_workmail.types.idempotency_client_token.IdempotencyClientToken"
+        ] = None,
     ) -> "capo_workmail.types.cancel_mailbox_export_job_response.CancelMailboxExportJobResponse":
         """<p>Cancels a mailbox export job.</p> <note> <p>If the mailbox export job is near completion, it might not be possible to cancel it.</p> </note>
 
@@ -631,7 +633,9 @@ class AsyncWorkMailClient:
             config_overrides, OperationLogging("CancelMailboxExportJob")
         )
         input_: capo_workmail.types.cancel_mailbox_export_job_request.CancelMailboxExportJobRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "job_id": job_id,
             "organization_id": organization_id,
         }
@@ -5472,7 +5476,6 @@ class AsyncWorkMailClient:
 
     async def start_mailbox_export_job(
         self,
-        client_token: "capo_workmail.types.idempotency_client_token.IdempotencyClientToken",
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         entity_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
         role_arn: "capo_workmail.types.role_arn.RoleArn",
@@ -5481,6 +5484,9 @@ class AsyncWorkMailClient:
         s3_prefix: "capo_workmail.types.s3_object_key.S3ObjectKey",
         *,
         config_overrides: Optional[AsyncWorkMailClientConfig] = None,
+        client_token: Optional[
+            "capo_workmail.types.idempotency_client_token.IdempotencyClientToken"
+        ] = None,
         description: Optional["capo_workmail.types.description.Description"] = None,
     ) -> "capo_workmail.types.start_mailbox_export_job_response.StartMailboxExportJobResponse":
         """<p>Starts a mailbox export job to export MIME-format email messages and calendar items from the specified mailbox to the specified Amazon Simple Storage Service (Amazon S3) bucket. For more information, see <a href="https://docs.aws.amazon.com/workmail/latest/adminguide/mail-export.html">Exporting mailbox content</a> in the <i>WorkMail Administrator Guide</i>.</p>
@@ -5523,7 +5529,9 @@ class AsyncWorkMailClient:
             config_overrides, OperationLogging("StartMailboxExportJob")
         )
         input_: capo_workmail.types.start_mailbox_export_job_request.StartMailboxExportJobRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "organization_id": organization_id,
             "entity_id": entity_id,
             "role_arn": role_arn,

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Any, Optional
 
 import capo_emr_serverless._auth._signers
@@ -75,11 +76,13 @@ class ApplicationResource:
         self,
         release_label: "capo_emr_serverless.types.release_label.ReleaseLabel",
         type: "capo_emr_serverless.types.engine_type.EngineType",
-        client_token: "capo_emr_serverless.types.client_token.ClientToken",
         *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         name: Optional[
             "capo_emr_serverless.types.application_name.ApplicationName"
+        ] = None,
+        client_token: Optional[
+            "capo_emr_serverless.types.client_token.ClientToken"
         ] = None,
         initial_capacity: Optional[
             "capo_emr_serverless.types.initial_capacity_config_map.InitialCapacityConfigMap"
@@ -192,7 +195,9 @@ class ApplicationResource:
         input_: capo_emr_serverless.types.create_application_request.CreateApplicationRequest = {
             "release_label": release_label,
             "type": type,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if name is not None:
             input_["name"] = name
@@ -299,9 +304,11 @@ class ApplicationResource:
     def update(
         self,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
-        client_token: "capo_emr_serverless.types.client_token.ClientToken",
         *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
+        client_token: Optional[
+            "capo_emr_serverless.types.client_token.ClientToken"
+        ] = None,
         initial_capacity: Optional[
             "capo_emr_serverless.types.initial_capacity_config_map.InitialCapacityConfigMap"
         ] = None,
@@ -425,7 +432,9 @@ class ApplicationResource:
         )
         input_: capo_emr_serverless.types.update_application_request.UpdateApplicationRequest = {
             "application_id": application_id,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if initial_capacity is not None:
             input_["initial_capacity"] = initial_capacity
@@ -738,11 +747,13 @@ class AsyncApplicationResource:
         self,
         release_label: "capo_emr_serverless.types.release_label.ReleaseLabel",
         type: "capo_emr_serverless.types.engine_type.EngineType",
-        client_token: "capo_emr_serverless.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
         name: Optional[
             "capo_emr_serverless.types.application_name.ApplicationName"
+        ] = None,
+        client_token: Optional[
+            "capo_emr_serverless.types.client_token.ClientToken"
         ] = None,
         initial_capacity: Optional[
             "capo_emr_serverless.types.initial_capacity_config_map.InitialCapacityConfigMap"
@@ -856,7 +867,9 @@ class AsyncApplicationResource:
         input_: capo_emr_serverless.types.create_application_request.CreateApplicationRequest = {
             "release_label": release_label,
             "type": type,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if name is not None:
             input_["name"] = name
@@ -964,9 +977,11 @@ class AsyncApplicationResource:
     async def update(
         self,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
-        client_token: "capo_emr_serverless.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
+        client_token: Optional[
+            "capo_emr_serverless.types.client_token.ClientToken"
+        ] = None,
         initial_capacity: Optional[
             "capo_emr_serverless.types.initial_capacity_config_map.InitialCapacityConfigMap"
         ] = None,
@@ -1091,7 +1106,9 @@ class AsyncApplicationResource:
         )
         input_: capo_emr_serverless.types.update_application_request.UpdateApplicationRequest = {
             "application_id": application_id,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if initial_capacity is not None:
             input_["initial_capacity"] = initial_capacity

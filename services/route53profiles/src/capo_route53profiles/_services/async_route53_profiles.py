@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.route53profiles#Route53Profiles``."""
 
+import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -339,9 +340,11 @@ class AsyncRoute53ProfilesClient:
     async def create_profile(
         self,
         name: "capo_route53profiles.types.name.Name",
-        client_token: "capo_route53profiles.types.creator_request_id.CreatorRequestId",
         *,
         config_overrides: Optional[AsyncRoute53ProfilesClientConfig] = None,
+        client_token: Optional[
+            "capo_route53profiles.types.creator_request_id.CreatorRequestId"
+        ] = None,
         tags: Optional["capo_route53profiles.types.tag_list.TagList"] = None,
     ) -> "capo_route53profiles.types.create_profile_response.CreateProfileResponse":
         """<p> Creates an empty Route 53 Profile. </p>
@@ -380,7 +383,9 @@ class AsyncRoute53ProfilesClient:
         )
         input_: capo_route53profiles.types.create_profile_request.CreateProfileRequest = {
             "name": name,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if tags is not None:
             input_["tags"] = tags

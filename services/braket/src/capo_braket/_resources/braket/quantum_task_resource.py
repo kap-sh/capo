@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Optional
 
 import capo_braket._auth._signers
@@ -47,7 +48,6 @@ class QuantumTaskResource:
 
     def create(
         self,
-        client_token: "capo_braket.types.string64.String64",
         device_arn: "capo_braket.types.device_arn.DeviceArn",
         shots: int,
         output_s3_bucket: str,
@@ -55,6 +55,7 @@ class QuantumTaskResource:
         action: "capo_braket.types.json_value.JsonValue",
         *,
         config_overrides: Optional[BraketClientConfig] = None,
+        client_token: Optional["capo_braket.types.string64.String64"] = None,
         device_parameters: Optional["capo_braket.types.json_value.JsonValue"] = None,
         tags: Optional["capo_braket.types.tags_map.TagsMap"] = None,
         job_token: Optional["capo_braket.types.job_token.JobToken"] = None,
@@ -107,7 +108,9 @@ class QuantumTaskResource:
             config_overrides, OperationLogging("CreateQuantumTask")
         )
         input_: capo_braket.types.create_quantum_task_request.CreateQuantumTaskRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "device_arn": device_arn,
             "shots": shots,
             "output_s3_bucket": output_s3_bucket,
@@ -191,9 +194,9 @@ class QuantumTaskResource:
     def update(
         self,
         quantum_task_arn: "capo_braket.types.quantum_task_arn.QuantumTaskArn",
-        client_token: "capo_braket.types.string64.String64",
         *,
         config_overrides: Optional[BraketClientConfig] = None,
+        client_token: Optional["capo_braket.types.string64.String64"] = None,
     ) -> "capo_braket.types.cancel_quantum_task_response.CancelQuantumTaskResponse":
         """<p>Cancels the specified task.</p>
 
@@ -230,7 +233,9 @@ class QuantumTaskResource:
         )
         input_: capo_braket.types.cancel_quantum_task_request.CancelQuantumTaskRequest = {
             "quantum_task_arn": quantum_task_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(
@@ -304,7 +309,6 @@ class AsyncQuantumTaskResource:
 
     async def create(
         self,
-        client_token: "capo_braket.types.string64.String64",
         device_arn: "capo_braket.types.device_arn.DeviceArn",
         shots: int,
         output_s3_bucket: str,
@@ -312,6 +316,7 @@ class AsyncQuantumTaskResource:
         action: "capo_braket.types.json_value.JsonValue",
         *,
         config_overrides: Optional[AsyncBraketClientConfig] = None,
+        client_token: Optional["capo_braket.types.string64.String64"] = None,
         device_parameters: Optional["capo_braket.types.json_value.JsonValue"] = None,
         tags: Optional["capo_braket.types.tags_map.TagsMap"] = None,
         job_token: Optional["capo_braket.types.job_token.JobToken"] = None,
@@ -365,7 +370,9 @@ class AsyncQuantumTaskResource:
             config_overrides, OperationLogging("CreateQuantumTask")
         )
         input_: capo_braket.types.create_quantum_task_request.CreateQuantumTaskRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "device_arn": device_arn,
             "shots": shots,
             "output_s3_bucket": output_s3_bucket,
@@ -450,9 +457,9 @@ class AsyncQuantumTaskResource:
     async def update(
         self,
         quantum_task_arn: "capo_braket.types.quantum_task_arn.QuantumTaskArn",
-        client_token: "capo_braket.types.string64.String64",
         *,
         config_overrides: Optional[AsyncBraketClientConfig] = None,
+        client_token: Optional["capo_braket.types.string64.String64"] = None,
     ) -> "capo_braket.types.cancel_quantum_task_response.CancelQuantumTaskResponse":
         """<p>Cancels the specified task.</p>
 
@@ -490,7 +497,9 @@ class AsyncQuantumTaskResource:
         )
         input_: capo_braket.types.cancel_quantum_task_request.CancelQuantumTaskRequest = {
             "quantum_task_arn": quantum_task_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = await aexecute_pipeline(

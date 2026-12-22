@@ -24006,9 +24006,9 @@ class AsyncConnectClient:
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         chat_streaming_configuration: "capo_connect.types.chat_streaming_configuration.ChatStreamingConfiguration",
-        client_token: "capo_connect.types.client_token.ClientToken",
         *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
+        client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.start_contact_streaming_response.StartContactStreamingResponse":
         """<p> Initiates real-time message streaming for a new chat contact.</p> <p> For more information about message streaming, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/chat-message-streaming.html">Enable real-time chat message streaming</a> in the <i>Connect Customer Administrator Guide</i>.</p> <p>For more information about chat, see the following topics in the <i>Connect Customer Administrator Guide</i>: </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/adminguide/web-and-mobile-chat.html">Concepts: Web and mobile messaging capabilities in Connect Customer</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/adminguide/security-best-practices.html#bp-security-chat">Connect Customer Chat security best practices</a> </p> </li> </ul>
 
@@ -24049,7 +24049,9 @@ class AsyncConnectClient:
             "instance_id": instance_id,
             "contact_id": contact_id,
             "chat_streaming_configuration": chat_streaming_configuration,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = await aexecute_pipeline(

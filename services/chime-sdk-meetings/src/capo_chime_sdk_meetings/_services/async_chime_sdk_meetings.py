@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.chimesdkmeetings#ChimeMeetingsSDKService``."""
 
+import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -431,11 +432,13 @@ class AsyncChimeSDKMeetingsClient:
 
     async def create_meeting(
         self,
-        client_request_token: "capo_chime_sdk_meetings.types.client_request_token.ClientRequestToken",
         media_region: "capo_chime_sdk_meetings.types.media_region.MediaRegion",
         external_meeting_id: "capo_chime_sdk_meetings.types.external_meeting_id.ExternalMeetingId",
         *,
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
+        client_request_token: Optional[
+            "capo_chime_sdk_meetings.types.client_request_token.ClientRequestToken"
+        ] = None,
         meeting_host_id: Optional[
             "capo_chime_sdk_meetings.types.external_user_id.ExternalUserId"
         ] = None,
@@ -528,7 +531,9 @@ class AsyncChimeSDKMeetingsClient:
             ),
         )
         input_: capo_chime_sdk_meetings.types.create_meeting_request.CreateMeetingRequest = {
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
             "media_region": media_region,
             "external_meeting_id": external_meeting_id,
         }
@@ -557,12 +562,14 @@ class AsyncChimeSDKMeetingsClient:
 
     async def create_meeting_with_attendees(
         self,
-        client_request_token: "capo_chime_sdk_meetings.types.client_request_token.ClientRequestToken",
         media_region: "capo_chime_sdk_meetings.types.media_region.MediaRegion",
         external_meeting_id: "capo_chime_sdk_meetings.types.external_meeting_id.ExternalMeetingId",
         attendees: "capo_chime_sdk_meetings.types.create_meeting_with_attendees_request_item_list.CreateMeetingWithAttendeesRequestItemList",
         *,
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
+        client_request_token: Optional[
+            "capo_chime_sdk_meetings.types.client_request_token.ClientRequestToken"
+        ] = None,
         meeting_host_id: Optional[
             "capo_chime_sdk_meetings.types.external_user_id.ExternalUserId"
         ] = None,
@@ -652,7 +659,9 @@ class AsyncChimeSDKMeetingsClient:
             ),
         )
         input_: capo_chime_sdk_meetings.types.create_meeting_with_attendees_request.CreateMeetingWithAttendeesRequest = {
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
             "media_region": media_region,
             "external_meeting_id": external_meeting_id,
             "attendees": attendees,

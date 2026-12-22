@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.managedblockchain#TaigaWebService``."""
 
+import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -240,10 +241,12 @@ class AsyncManagedBlockchainClient:
 
     async def create_accessor(
         self,
-        client_request_token: "capo_managedblockchain.types.client_request_token_string.ClientRequestTokenString",
         accessor_type: "capo_managedblockchain.types.accessor_type.AccessorType",
         *,
         config_overrides: Optional[AsyncManagedBlockchainClientConfig] = None,
+        client_request_token: Optional[
+            "capo_managedblockchain.types.client_request_token_string.ClientRequestTokenString"
+        ] = None,
         tags: Optional["capo_managedblockchain.types.input_tag_map.InputTagMap"] = None,
         network_type: Optional[
             "capo_managedblockchain.types.accessor_network_type.AccessorNetworkType"
@@ -287,7 +290,9 @@ class AsyncManagedBlockchainClient:
             config_overrides, OperationLogging("CreateAccessor")
         )
         input_: capo_managedblockchain.types.create_accessor_input.CreateAccessorInput = {
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
             "accessor_type": accessor_type,
         }
         if tags is not None:
@@ -305,12 +310,14 @@ class AsyncManagedBlockchainClient:
 
     async def create_member(
         self,
-        client_request_token: "capo_managedblockchain.types.client_request_token_string.ClientRequestTokenString",
         invitation_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         member_configuration: "capo_managedblockchain.types.member_configuration.MemberConfiguration",
         *,
         config_overrides: Optional[AsyncManagedBlockchainClientConfig] = None,
+        client_request_token: Optional[
+            "capo_managedblockchain.types.client_request_token_string.ClientRequestTokenString"
+        ] = None,
     ) -> "capo_managedblockchain.types.create_member_output.CreateMemberOutput":
         """<p>Creates a member within a Managed Blockchain network.</p> <p>Applies only to Hyperledger Fabric.</p>
 
@@ -362,7 +369,9 @@ class AsyncManagedBlockchainClient:
             OperationLogging("CreateMember", redact_input=_redact_input),
         )
         input_: capo_managedblockchain.types.create_member_input.CreateMemberInput = {
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
             "invitation_id": invitation_id,
             "network_id": network_id,
             "member_configuration": member_configuration,
@@ -378,7 +387,6 @@ class AsyncManagedBlockchainClient:
 
     async def create_network(
         self,
-        client_request_token: "capo_managedblockchain.types.client_request_token_string.ClientRequestTokenString",
         name: "capo_managedblockchain.types.name_string.NameString",
         framework: "capo_managedblockchain.types.framework.Framework",
         framework_version: "capo_managedblockchain.types.framework_version_string.FrameworkVersionString",
@@ -386,6 +394,9 @@ class AsyncManagedBlockchainClient:
         member_configuration: "capo_managedblockchain.types.member_configuration.MemberConfiguration",
         *,
         config_overrides: Optional[AsyncManagedBlockchainClientConfig] = None,
+        client_request_token: Optional[
+            "capo_managedblockchain.types.client_request_token_string.ClientRequestTokenString"
+        ] = None,
         description: Optional[
             "capo_managedblockchain.types.description_string.DescriptionString"
         ] = None,
@@ -447,7 +458,9 @@ class AsyncManagedBlockchainClient:
             OperationLogging("CreateNetwork", redact_input=_redact_input),
         )
         input_: capo_managedblockchain.types.create_network_input.CreateNetworkInput = {
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
             "name": name,
             "framework": framework,
             "framework_version": framework_version,
@@ -471,11 +484,13 @@ class AsyncManagedBlockchainClient:
 
     async def create_node(
         self,
-        client_request_token: "capo_managedblockchain.types.client_request_token_string.ClientRequestTokenString",
         network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         node_configuration: "capo_managedblockchain.types.node_configuration.NodeConfiguration",
         *,
         config_overrides: Optional[AsyncManagedBlockchainClientConfig] = None,
+        client_request_token: Optional[
+            "capo_managedblockchain.types.client_request_token_string.ClientRequestTokenString"
+        ] = None,
         member_id: Optional[
             "capo_managedblockchain.types.resource_id_string.ResourceIdString"
         ] = None,
@@ -522,7 +537,9 @@ class AsyncManagedBlockchainClient:
             config_overrides, OperationLogging("CreateNode")
         )
         input_: capo_managedblockchain.types.create_node_input.CreateNodeInput = {
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
             "network_id": network_id,
             "node_configuration": node_configuration,
         }
@@ -541,12 +558,14 @@ class AsyncManagedBlockchainClient:
 
     async def create_proposal(
         self,
-        client_request_token: "capo_managedblockchain.types.client_request_token_string.ClientRequestTokenString",
         network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         member_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         actions: "capo_managedblockchain.types.proposal_actions.ProposalActions",
         *,
         config_overrides: Optional[AsyncManagedBlockchainClientConfig] = None,
+        client_request_token: Optional[
+            "capo_managedblockchain.types.client_request_token_string.ClientRequestTokenString"
+        ] = None,
         description: Optional[
             "capo_managedblockchain.types.description_string.DescriptionString"
         ] = None,
@@ -592,7 +611,9 @@ class AsyncManagedBlockchainClient:
             config_overrides, OperationLogging("CreateProposal")
         )
         input_: capo_managedblockchain.types.create_proposal_input.CreateProposalInput = {
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
             "network_id": network_id,
             "member_id": member_id,
             "actions": actions,

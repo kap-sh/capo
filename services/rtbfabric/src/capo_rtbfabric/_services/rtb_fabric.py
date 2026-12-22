@@ -1728,12 +1728,12 @@ class RTBFabricClient:
 
     def update_link_module_flow(
         self,
-        client_token: str,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
         modules: "capo_rtbfabric.types.module_configuration_list.ModuleConfigurationList",
         *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
+        client_token: Optional[str] = None,
     ) -> "capo_rtbfabric.types.update_link_module_flow_response.UpdateLinkModuleFlowResponse":
         """<p>Updates a link module flow.</p>
 
@@ -1778,7 +1778,9 @@ class RTBFabricClient:
             config_overrides, OperationLogging("UpdateLinkModuleFlow")
         )
         input_: capo_rtbfabric.types.update_link_module_flow_request.UpdateLinkModuleFlowRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "gateway_id": gateway_id,
             "link_id": link_id,
             "modules": modules,
@@ -1794,13 +1796,13 @@ class RTBFabricClient:
 
     def create_link_routing_rule(
         self,
-        client_token: str,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
         priority: "capo_rtbfabric.types.rule_priority.RulePriority",
         conditions: "capo_rtbfabric.types.rule_condition.RuleCondition",
         *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
+        client_token: Optional[str] = None,
         tags: Optional["capo_rtbfabric.types.tags_map.TagsMap"] = None,
     ) -> "capo_rtbfabric.types.create_link_routing_rule_response.CreateLinkRoutingRuleResponse":
         """<p>Creates a routing rule for a link.</p> <p>Routing rules use priority-based evaluation where lower priority numbers are evaluated first. Each rule specifies conditions that must all match for the rule to apply.</p>
@@ -1848,7 +1850,9 @@ class RTBFabricClient:
             config_overrides, OperationLogging("CreateLinkRoutingRule")
         )
         input_: capo_rtbfabric.types.create_link_routing_rule_request.CreateLinkRoutingRuleRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "gateway_id": gateway_id,
             "link_id": link_id,
             "priority": priority,
@@ -2480,9 +2484,9 @@ class RTBFabricClient:
         vpc_id: "capo_rtbfabric.types.vpc_id.VpcId",
         subnet_ids: "capo_rtbfabric.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_rtbfabric.types.security_group_id_list.SecurityGroupIdList",
-        client_token: str,
         *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
+        client_token: Optional[str] = None,
         description: Optional[str] = None,
         tags: Optional["capo_rtbfabric.types.tags_map.TagsMap"] = None,
     ) -> "capo_rtbfabric.types.create_requester_gateway_response.CreateRequesterGatewayResponse":
@@ -2533,7 +2537,9 @@ class RTBFabricClient:
             "vpc_id": vpc_id,
             "subnet_ids": subnet_ids,
             "security_group_ids": security_group_ids,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if description is not None:
             input_["description"] = description
@@ -2788,10 +2794,10 @@ class RTBFabricClient:
 
     def update_requester_gateway(
         self,
-        client_token: str,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
+        client_token: Optional[str] = None,
         description: Optional[str] = None,
     ) -> "capo_rtbfabric.types.update_requester_gateway_response.UpdateRequesterGatewayResponse":
         """<p>Updates a requester gateway.</p>
@@ -2835,7 +2841,9 @@ class RTBFabricClient:
             config_overrides, OperationLogging("UpdateRequesterGateway")
         )
         input_: capo_rtbfabric.types.update_requester_gateway_request.UpdateRequesterGatewayRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "gateway_id": gateway_id,
         }
         if description is not None:
@@ -2851,12 +2859,12 @@ class RTBFabricClient:
 
     def create_outbound_external_link(
         self,
-        client_token: str,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         public_endpoint: "capo_rtbfabric.types.url.URL",
         log_settings: "capo_rtbfabric.types.link_log_settings.LinkLogSettings",
         *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
+        client_token: Optional[str] = None,
         attributes: Optional[
             "capo_rtbfabric.types.link_attributes.LinkAttributes"
         ] = None,
@@ -2907,7 +2915,9 @@ class RTBFabricClient:
             config_overrides, OperationLogging("CreateOutboundExternalLink")
         )
         input_: capo_rtbfabric.types.create_outbound_external_link_request.CreateOutboundExternalLinkRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "gateway_id": gateway_id,
             "public_endpoint": public_endpoint,
             "log_settings": log_settings,
@@ -3205,7 +3215,6 @@ class RTBFabricClient:
         security_group_ids: "capo_rtbfabric.types.security_group_id_list.SecurityGroupIdList",
         port: int,
         protocol: "capo_rtbfabric.types.protocol.Protocol",
-        client_token: str,
         *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         domain_name: Optional["capo_rtbfabric.types.domain_name.DomainName"] = None,
@@ -3218,6 +3227,7 @@ class RTBFabricClient:
         managed_endpoint_configuration: Optional[
             "capo_rtbfabric.types.managed_endpoint_configuration.ManagedEndpointConfiguration"
         ] = None,
+        client_token: Optional[str] = None,
         description: Optional[str] = None,
         tags: Optional["capo_rtbfabric.types.tags_map.TagsMap"] = None,
         gateway_type: Optional["capo_rtbfabric.types.gateway_type.GatewayType"] = None,
@@ -3293,7 +3303,9 @@ class RTBFabricClient:
             "security_group_ids": security_group_ids,
             "port": port,
             "protocol": protocol,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
         if domain_name is not None:
             input_["domain_name"] = domain_name
@@ -3572,9 +3584,9 @@ class RTBFabricClient:
         self,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         acm_certificate_arn: "capo_rtbfabric.types.acm_certificate_arn.AcmCertificateArn",
-        client_token: str,
         *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
+        client_token: Optional[str] = None,
     ) -> "capo_rtbfabric.types.associate_certificate_response.AssociateCertificateResponse":
         """<p>Associates an ACM certificate with a responder gateway.</p>
 
@@ -3620,7 +3632,9 @@ class RTBFabricClient:
         input_: capo_rtbfabric.types.associate_certificate_request.AssociateCertificateRequest = {
             "gateway_id": gateway_id,
             "acm_certificate_arn": acm_certificate_arn,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
         }
 
         response = execute_pipeline(
@@ -3984,7 +3998,6 @@ class RTBFabricClient:
         self,
         port: int,
         protocol: "capo_rtbfabric.types.protocol.Protocol",
-        client_token: str,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
@@ -3998,6 +4011,7 @@ class RTBFabricClient:
         managed_endpoint_configuration: Optional[
             "capo_rtbfabric.types.managed_endpoint_configuration.ManagedEndpointConfiguration"
         ] = None,
+        client_token: Optional[str] = None,
         description: Optional[str] = None,
         client_routing_policy: Optional[
             "capo_rtbfabric.types.client_routing_policy.ClientRoutingPolicy"
@@ -4065,7 +4079,9 @@ class RTBFabricClient:
         input_: capo_rtbfabric.types.update_responder_gateway_request.UpdateResponderGatewayRequest = {
             "port": port,
             "protocol": protocol,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "gateway_id": gateway_id,
         }
         if domain_name is not None:
@@ -4091,11 +4107,11 @@ class RTBFabricClient:
 
     def create_inbound_external_link(
         self,
-        client_token: str,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         log_settings: "capo_rtbfabric.types.link_log_settings.LinkLogSettings",
         *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
+        client_token: Optional[str] = None,
         attributes: Optional[
             "capo_rtbfabric.types.link_attributes.LinkAttributes"
         ] = None,
@@ -4145,7 +4161,9 @@ class RTBFabricClient:
             config_overrides, OperationLogging("CreateInboundExternalLink")
         )
         input_: capo_rtbfabric.types.create_inbound_external_link_request.CreateInboundExternalLinkRequest = {
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "gateway_id": gateway_id,
             "log_settings": log_settings,
         }

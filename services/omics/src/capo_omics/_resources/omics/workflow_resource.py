@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Optional
 
 import capo_omics._auth._signers
@@ -60,7 +61,6 @@ class WorkflowResource:
 
     def create(
         self,
-        request_id: "capo_omics.types.workflow_request_id.WorkflowRequestId",
         *,
         config_overrides: Optional[OmicsClientConfig] = None,
         name: Optional["capo_omics.types.workflow_name.WorkflowName"] = None,
@@ -78,6 +78,9 @@ class WorkflowResource:
         ] = None,
         storage_capacity: Optional[int] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
+        request_id: Optional[
+            "capo_omics.types.workflow_request_id.WorkflowRequestId"
+        ] = None,
         accelerators: Optional["capo_omics.types.accelerators.Accelerators"] = None,
         storage_type: Optional["capo_omics.types.storage_type.StorageType"] = None,
         container_registry_map: Optional[
@@ -155,7 +158,7 @@ class WorkflowResource:
             config_overrides, OperationLogging("CreateWorkflow")
         )
         input_: capo_omics.types.create_workflow_request.CreateWorkflowRequest = {
-            "request_id": request_id
+            "request_id": request_id if request_id is not None else str(uuid.uuid4())
         }
         if name is not None:
             input_["name"] = name
@@ -467,7 +470,6 @@ class AsyncWorkflowResource:
 
     async def create(
         self,
-        request_id: "capo_omics.types.workflow_request_id.WorkflowRequestId",
         *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         name: Optional["capo_omics.types.workflow_name.WorkflowName"] = None,
@@ -485,6 +487,9 @@ class AsyncWorkflowResource:
         ] = None,
         storage_capacity: Optional[int] = None,
         tags: Optional["capo_omics.types.tag_map.TagMap"] = None,
+        request_id: Optional[
+            "capo_omics.types.workflow_request_id.WorkflowRequestId"
+        ] = None,
         accelerators: Optional["capo_omics.types.accelerators.Accelerators"] = None,
         storage_type: Optional["capo_omics.types.storage_type.StorageType"] = None,
         container_registry_map: Optional[
@@ -563,7 +568,7 @@ class AsyncWorkflowResource:
             config_overrides, OperationLogging("CreateWorkflow")
         )
         input_: capo_omics.types.create_workflow_request.CreateWorkflowRequest = {
-            "request_id": request_id
+            "request_id": request_id if request_id is not None else str(uuid.uuid4())
         }
         if name is not None:
             input_["name"] = name

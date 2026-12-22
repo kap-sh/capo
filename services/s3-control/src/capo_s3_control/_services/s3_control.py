@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.s3control#AWSS3ControlServiceV20180820``."""
 
+import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -860,13 +861,15 @@ class S3ControlClient:
         account_id: "capo_s3_control.types.account_id.AccountId",
         operation: "capo_s3_control.types.job_operation.JobOperation",
         report: "capo_s3_control.types.job_report.JobReport",
-        client_request_token: "capo_s3_control.types.non_empty_max_length64_string.NonEmptyMaxLength64String",
         priority: "capo_s3_control.types.job_priority.JobPriority",
         role_arn: "capo_s3_control.types.iam_role_arn.IAMRoleArn",
         *,
         config_overrides: Optional[S3ControlClientConfig] = None,
         confirmation_required: Optional[
             "capo_s3_control.types.confirmation_required.ConfirmationRequired"
+        ] = None,
+        client_request_token: Optional[
+            "capo_s3_control.types.non_empty_max_length64_string.NonEmptyMaxLength64String"
         ] = None,
         manifest: Optional["capo_s3_control.types.job_manifest.JobManifest"] = None,
         description: Optional[
@@ -921,7 +924,9 @@ class S3ControlClient:
             "account_id": account_id,
             "operation": operation,
             "report": report,
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
             "priority": priority,
             "role_arn": role_arn,
         }
@@ -947,10 +952,12 @@ class S3ControlClient:
     def create_multi_region_access_point(
         self,
         account_id: "capo_s3_control.types.account_id.AccountId",
-        client_token: "capo_s3_control.types.multi_region_access_point_client_token.MultiRegionAccessPointClientToken",
         details: "capo_s3_control.types.create_multi_region_access_point_input.CreateMultiRegionAccessPointInput",
         *,
         config_overrides: Optional[S3ControlClientConfig] = None,
+        client_token: Optional[
+            "capo_s3_control.types.multi_region_access_point_client_token.MultiRegionAccessPointClientToken"
+        ] = None,
     ) -> "capo_s3_control.types.create_multi_region_access_point_result.CreateMultiRegionAccessPointResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Creates a Multi-Region Access Point and associates it with the specified buckets. For more information about creating Multi-Region Access Points, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/CreatingMultiRegionAccessPoints.html">Creating Multi-Region Access Points</a> in the <i>Amazon S3 User Guide</i>.</p> <p>This action will always be routed to the US West (Oregon) Region. For more information about the restrictions around working with Multi-Region Access Points, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRestrictions.html">Multi-Region Access Point restrictions and limitations</a> in the <i>Amazon S3 User Guide</i>.</p> <p>This request is asynchronous, meaning that you might receive a response before the command has completed. When this request provides a response, it provides a token that you can use to monitor the status of the request with <code>DescribeMultiRegionAccessPointOperation</code>.</p> <p>The following actions are related to <code>CreateMultiRegionAccessPoint</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteMultiRegionAccessPoint.html">DeleteMultiRegionAccessPoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeMultiRegionAccessPointOperation.html">DescribeMultiRegionAccessPointOperation</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPoint.html">GetMultiRegionAccessPoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListMultiRegionAccessPoints.html">ListMultiRegionAccessPoints</a> </p> </li> </ul>
 
@@ -982,7 +989,9 @@ class S3ControlClient:
         )
         input_: capo_s3_control.types.create_multi_region_access_point_request.CreateMultiRegionAccessPointRequest = {
             "account_id": account_id,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "details": details,
         }
 
@@ -1721,10 +1730,12 @@ class S3ControlClient:
     def delete_multi_region_access_point(
         self,
         account_id: "capo_s3_control.types.account_id.AccountId",
-        client_token: "capo_s3_control.types.multi_region_access_point_client_token.MultiRegionAccessPointClientToken",
         details: "capo_s3_control.types.delete_multi_region_access_point_input.DeleteMultiRegionAccessPointInput",
         *,
         config_overrides: Optional[S3ControlClientConfig] = None,
+        client_token: Optional[
+            "capo_s3_control.types.multi_region_access_point_client_token.MultiRegionAccessPointClientToken"
+        ] = None,
     ) -> "capo_s3_control.types.delete_multi_region_access_point_result.DeleteMultiRegionAccessPointResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Deletes a Multi-Region Access Point. This action does not delete the buckets associated with the Multi-Region Access Point, only the Multi-Region Access Point itself.</p> <p>This action will always be routed to the US West (Oregon) Region. For more information about the restrictions around working with Multi-Region Access Points, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRestrictions.html">Multi-Region Access Point restrictions and limitations</a> in the <i>Amazon S3 User Guide</i>.</p> <p>This request is asynchronous, meaning that you might receive a response before the command has completed. When this request provides a response, it provides a token that you can use to monitor the status of the request with <code>DescribeMultiRegionAccessPointOperation</code>.</p> <p>The following actions are related to <code>DeleteMultiRegionAccessPoint</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateMultiRegionAccessPoint.html">CreateMultiRegionAccessPoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeMultiRegionAccessPointOperation.html">DescribeMultiRegionAccessPointOperation</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPoint.html">GetMultiRegionAccessPoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListMultiRegionAccessPoints.html">ListMultiRegionAccessPoints</a> </p> </li> </ul>
 
@@ -1756,7 +1767,9 @@ class S3ControlClient:
         )
         input_: capo_s3_control.types.delete_multi_region_access_point_request.DeleteMultiRegionAccessPointRequest = {
             "account_id": account_id,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "details": details,
         }
 
@@ -5157,10 +5170,12 @@ class S3ControlClient:
     def put_multi_region_access_point_policy(
         self,
         account_id: "capo_s3_control.types.account_id.AccountId",
-        client_token: "capo_s3_control.types.multi_region_access_point_client_token.MultiRegionAccessPointClientToken",
         details: "capo_s3_control.types.put_multi_region_access_point_policy_input.PutMultiRegionAccessPointPolicyInput",
         *,
         config_overrides: Optional[S3ControlClientConfig] = None,
+        client_token: Optional[
+            "capo_s3_control.types.multi_region_access_point_client_token.MultiRegionAccessPointClientToken"
+        ] = None,
     ) -> "capo_s3_control.types.put_multi_region_access_point_policy_result.PutMultiRegionAccessPointPolicyResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Associates an access control policy with the specified Multi-Region Access Point. Each Multi-Region Access Point can have only one policy, so a request made to this action replaces any existing policy that is associated with the specified Multi-Region Access Point.</p> <p>This action will always be routed to the US West (Oregon) Region. For more information about the restrictions around working with Multi-Region Access Points, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRestrictions.html">Multi-Region Access Point restrictions and limitations</a> in the <i>Amazon S3 User Guide</i>.</p> <p>The following actions are related to <code>PutMultiRegionAccessPointPolicy</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPointPolicy.html">GetMultiRegionAccessPointPolicy</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPointPolicyStatus.html">GetMultiRegionAccessPointPolicyStatus</a> </p> </li> </ul>
 
@@ -5192,7 +5207,9 @@ class S3ControlClient:
         )
         input_: capo_s3_control.types.put_multi_region_access_point_policy_request.PutMultiRegionAccessPointPolicyRequest = {
             "account_id": account_id,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "details": details,
         }
 

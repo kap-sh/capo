@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.chimesdkidentity#ChimeIdentityService``."""
 
+import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -230,10 +231,12 @@ class AsyncChimeSDKIdentityClient:
     async def create_app_instance(
         self,
         name: "capo_chime_sdk_identity.types.non_empty_resource_name.NonEmptyResourceName",
-        client_request_token: "capo_chime_sdk_identity.types.client_request_token.ClientRequestToken",
         *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         metadata: Optional["capo_chime_sdk_identity.types.metadata.Metadata"] = None,
+        client_request_token: Optional[
+            "capo_chime_sdk_identity.types.client_request_token.ClientRequestToken"
+        ] = None,
         tags: Optional["capo_chime_sdk_identity.types.tag_list.TagList"] = None,
     ) -> "capo_chime_sdk_identity.types.create_app_instance_response.CreateAppInstanceResponse":
         """<p>Creates an Amazon Chime SDK messaging <code>AppInstance</code> under an AWS account. Only SDK messaging customers use this API. <code>CreateAppInstance</code> supports idempotency behavior as described in the AWS API Standard.</p> <p>identity</p>
@@ -286,7 +289,9 @@ class AsyncChimeSDKIdentityClient:
         )
         input_: capo_chime_sdk_identity.types.create_app_instance_request.CreateAppInstanceRequest = {
             "name": name,
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
         }
         if metadata is not None:
             input_["metadata"] = metadata
@@ -370,7 +375,6 @@ class AsyncChimeSDKIdentityClient:
     async def create_app_instance_bot(
         self,
         app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
-        client_request_token: "capo_chime_sdk_identity.types.client_request_token.ClientRequestToken",
         configuration: "capo_chime_sdk_identity.types.configuration.Configuration",
         *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
@@ -378,6 +382,9 @@ class AsyncChimeSDKIdentityClient:
             "capo_chime_sdk_identity.types.resource_name.ResourceName"
         ] = None,
         metadata: Optional["capo_chime_sdk_identity.types.metadata.Metadata"] = None,
+        client_request_token: Optional[
+            "capo_chime_sdk_identity.types.client_request_token.ClientRequestToken"
+        ] = None,
         tags: Optional["capo_chime_sdk_identity.types.tag_list.TagList"] = None,
     ) -> "capo_chime_sdk_identity.types.create_app_instance_bot_response.CreateAppInstanceBotResponse":
         """<p>Creates a bot under an Amazon Chime <code>AppInstance</code>. The request consists of a unique <code>Configuration</code> and <code>Name</code> for that bot.</p>
@@ -432,7 +439,9 @@ class AsyncChimeSDKIdentityClient:
         )
         input_: capo_chime_sdk_identity.types.create_app_instance_bot_request.CreateAppInstanceBotRequest = {
             "app_instance_arn": app_instance_arn,
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
             "configuration": configuration,
         }
         if name is not None:
@@ -455,10 +464,12 @@ class AsyncChimeSDKIdentityClient:
         app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         app_instance_user_id: "capo_chime_sdk_identity.types.user_id.UserId",
         name: "capo_chime_sdk_identity.types.user_name.UserName",
-        client_request_token: "capo_chime_sdk_identity.types.client_request_token.ClientRequestToken",
         *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         metadata: Optional["capo_chime_sdk_identity.types.metadata.Metadata"] = None,
+        client_request_token: Optional[
+            "capo_chime_sdk_identity.types.client_request_token.ClientRequestToken"
+        ] = None,
         tags: Optional["capo_chime_sdk_identity.types.tag_list.TagList"] = None,
         expiration_settings: Optional[
             "capo_chime_sdk_identity.types.expiration_settings.ExpirationSettings"
@@ -519,7 +530,9 @@ class AsyncChimeSDKIdentityClient:
             "app_instance_arn": app_instance_arn,
             "app_instance_user_id": app_instance_user_id,
             "name": name,
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
         }
         if metadata is not None:
             input_["metadata"] = metadata
@@ -1894,11 +1907,13 @@ class AsyncChimeSDKIdentityClient:
         type: "capo_chime_sdk_identity.types.app_instance_user_endpoint_type.AppInstanceUserEndpointType",
         resource_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         endpoint_attributes: "capo_chime_sdk_identity.types.endpoint_attributes.EndpointAttributes",
-        client_request_token: "capo_chime_sdk_identity.types.client_request_token.ClientRequestToken",
         *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         name: Optional[
             "capo_chime_sdk_identity.types.sensitive_string1600.SensitiveString1600"
+        ] = None,
+        client_request_token: Optional[
+            "capo_chime_sdk_identity.types.client_request_token.ClientRequestToken"
         ] = None,
         allow_messages: Optional[
             "capo_chime_sdk_identity.types.allow_messages.AllowMessages"
@@ -1962,7 +1977,9 @@ class AsyncChimeSDKIdentityClient:
             "type": type,
             "resource_arn": resource_arn,
             "endpoint_attributes": endpoint_attributes,
-            "client_request_token": client_request_token,
+            "client_request_token": client_request_token
+            if client_request_token is not None
+            else str(uuid.uuid4()),
         }
         if name is not None:
             input_["name"] = name

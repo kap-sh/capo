@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING, Any, Optional
 
 from capo_partnercentral_selling._services._pipeline import (
@@ -262,11 +263,13 @@ class OpportunityBulkJob:
     def start_opportunity_bulk_job(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         file_uri: "capo_partnercentral_selling.types.file_uri.FileUri",
         file_format: "capo_partnercentral_selling.types.bulk_file_format.BulkFileFormat",
         *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_selling.types.start_opportunity_bulk_job_response.StartOpportunityBulkJobResponse":
         """<p>The <code>StartOpportunityBulkJob</code> operation creates or updates many opportunities in AWS Partner Central (Partner Central) from a single CSV file. The column headers in the file determine whether the job creates or updates opportunities.</p> <p>Returns a <code>JobId</code> for the job. Use <code>ListOpportunityBulkJobs</code> to track the job, <code>ListOpportunityBulkJobResults</code> to review each record, and <code>GetOpportunityBulkJobReportUrl</code> to download a report of the failed records.</p>
 
@@ -315,7 +318,9 @@ class OpportunityBulkJob:
         )
         input_: capo_partnercentral_selling.types.start_opportunity_bulk_job_request.StartOpportunityBulkJobRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "file_uri": file_uri,
             "file_format": file_format,
         }
@@ -552,11 +557,13 @@ class AsyncOpportunityBulkJob:
     async def start_opportunity_bulk_job(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
-        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
         file_uri: "capo_partnercentral_selling.types.file_uri.FileUri",
         file_format: "capo_partnercentral_selling.types.bulk_file_format.BulkFileFormat",
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
     ) -> "capo_partnercentral_selling.types.start_opportunity_bulk_job_response.StartOpportunityBulkJobResponse":
         """<p>The <code>StartOpportunityBulkJob</code> operation creates or updates many opportunities in AWS Partner Central (Partner Central) from a single CSV file. The column headers in the file determine whether the job creates or updates opportunities.</p> <p>Returns a <code>JobId</code> for the job. Use <code>ListOpportunityBulkJobs</code> to track the job, <code>ListOpportunityBulkJobResults</code> to review each record, and <code>GetOpportunityBulkJobReportUrl</code> to download a report of the failed records.</p>
 
@@ -606,7 +613,9 @@ class AsyncOpportunityBulkJob:
         )
         input_: capo_partnercentral_selling.types.start_opportunity_bulk_job_request.StartOpportunityBulkJobRequest = {
             "catalog": catalog,
-            "client_token": client_token,
+            "client_token": client_token
+            if client_token is not None
+            else str(uuid.uuid4()),
             "file_uri": file_uri,
             "file_format": file_format,
         }
