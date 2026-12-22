@@ -1,5 +1,697 @@
 # AWS SDK for Python - Releases
 
+## 2026-12-22
+
+### Highlights
+
+- feat(polly): presign `SynthesizeSpeech` (1 package)
+
+  `presigned_synthesize_speech` returns a URL that plays the speech, so a browser or an `<audio>` tag can fetch it from Polly directly, without AWS credentials. It takes the same arguments as `synthesize_speech`, plus `expire_in`, the number of seconds the URL stays valid (3600 by default).
+
+  ```python
+  from capo_polly import AsyncPollyClient
+
+  async with AsyncPollyClient(region="us-east-1") as polly:
+      url = await polly.presigned_synthesize_speech(
+          text="Hello", output_format="mp3", voice_id="Joanna", expire_in=900
+      )
+      # https://polly.us-east-1.amazonaws.com/v1/speech?OutputFormat=mp3&Text=Hello&VoiceId=Joanna&X-Amz-...
+
+  html = f'<audio controls src="{url}"></audio>'
+  ```
+
+  The text is part of the URL, so anyone who has the URL can read it.
+- feat(iam-policy-builder): write and read IAM policies as typed dicts (1 package)
+
+  A new package, `capo-iam-policy-builder`, for the policies that S3, IAM, KMS, SQS and other services take as a JSON string. A policy is a plain dict in the shape of its JSON, so the examples in the AWS docs work as they are, and your editor and type checker find a misspelled element or condition operator.
+
+  ```python
+  from capo_iam_policy_builder import policy_from_json, policy_to_json
+  from capo_s3 import AsyncS3Client
+
+  policy = policy_to_json(
+      {
+          "Version": "2012-10-17",
+          "Statement": {
+              "Effect": "Allow",
+              "Principal": {"Service": "cloudtrail.amazonaws.com"},
+              "Action": "s3:PutObject",
+              "Resource": "arn:aws:s3:::my-bucket/*",
+              "Condition": {"StringEquals": {"aws:SourceAccount": "123456789012"}},
+          },
+      }
+  )
+
+  async with AsyncS3Client() as s3:
+      await s3.put_bucket_policy("my-bucket", policy)
+
+      response = await s3.get_bucket_policy("my-bucket")
+      for statement in policy_from_json(response.get("policy", ""))["Statement"]:
+          print(statement["Effect"], statement.get("Action"))  # Allow ['s3:PutObject']
+  ```
+
+  `policy_from_json` always returns lists, even where the JSON has a single value, and decodes the URL-encoded policies that IAM returns. Only the types check a policy: neither function validates it when your program runs.
+- feat(s3): presign `ListObjectVersions` (1 package)
+
+  `presigned_list_object_versions` returns a URL that lists the versions of the objects in a bucket, usable without AWS credentials. It takes the same arguments as `list_object_versions`, plus `expire_in`, the number of seconds the URL stays valid (3600 by default).
+
+  ```python
+  from capo_s3 import AsyncS3Client
+
+  async with AsyncS3Client(region="us-east-1") as s3:
+      url = await s3.presigned_list_object_versions("my-bucket", prefix="logs/", expire_in=900)
+      # https://my-bucket.s3.us-east-1.amazonaws.com/?...&prefix=logs%2F&versions=&X-Amz-Signature=...
+  ```
+
+  A GET to the URL returns the XML that S3 sends, not a parsed response. `request_payer`, `expected_bucket_owner` and `optional_object_attributes` are signed as headers, so whoever uses the URL has to send the same headers with it.
+- feat(s3): copy objects of any size with `TransferManager.copy` (1 package)
+
+  `copy_object` stops at 5 GiB. `TransferManager.copy` copies an object inside S3 at any size: below `multipart_upload_threshold_bytes` it sends one `copy_object`, above it a multipart upload whose parts are copied with `upload_part_copy`. It takes the same keywords as `copy_object`. `copy_iter` gives the same copy as a context manager you iterate for progress, as `upload_iter` does for uploads.
+
+  ```python
+  from capo_s3 import AsyncS3Client, AsyncTransferManager
+
+  async with AsyncS3Client(region="us-east-1") as s3:
+      manager = AsyncTransferManager(
+          s3,
+          target_part_size_bytes=8 * 1024 * 1024,
+          multipart_upload_threshold_bytes=16 * 1024 * 1024,
+          multipart_download_type="part",
+      )
+
+      await manager.copy("my-bucket", "video.mp4", "other-bucket", "video.mp4")
+
+      async with manager.copy_iter("my-bucket", "video.mp4", "other-bucket", "video.mp4") as copy:
+          async for event in copy:
+              print(f"{event.transferred_bytes} of {event.total_bytes} bytes copied")
+  ```
+
+  A copy in parts keeps the source's content type, other content headers and metadata, unless you pass `metadata_directive="REPLACE"`, and its tags, unless you pass `tagging_directive="REPLACE"`, so it needs `s3:GetObjectTagging` on the source. Every part is pinned to the source's ETag, so the copy fails rather than mixing two versions if the source changes partway, and a failed or abandoned copy aborts its multipart upload. An object that fits in one part is copied with a single `copy_object` whatever the threshold. Parts are copied one after another, and the source must be in the client's region.
+- feat(s3): upload and download whole directories with `TransferManager` (1 package)
+
+  `upload_directory` sends every file under a local folder to keys under a prefix, and `download_directory` writes every object under a prefix into a folder. As in the Java SDK's transfer manager, a file that fails does not stop the others, and each method returns the failures. `transform` changes the arguments a file or object is transferred with, and `download_directory` also takes `filter`, which picks the objects.
+
+  ```python
+  from capo_s3 import AsyncS3Client, AsyncTransferManager
+
+  async with AsyncS3Client(region="us-east-1") as s3:
+      manager = AsyncTransferManager(
+          s3,
+          target_part_size_bytes=8 * 1024 * 1024,
+          multipart_upload_threshold_bytes=16 * 1024 * 1024,
+          multipart_download_type="part",
+      )
+      failed = await manager.upload_directory("photos", "my-bucket", prefix="backup")
+      for failure in failed:
+          print(failure.request["source"], failure.error)
+
+      await manager.download_directory("my-bucket", "restored", prefix="backup/")
+
+      # Or run each file yourself, with its own progress events
+      async for upload in manager.upload_directory_iter("photos", "my-bucket"):
+          async with upload:
+              async for event in upload:
+                  print(upload.request["key"], event.transferred_bytes, event.total_bytes)
+  ```
+
+  Files go one after another. Symbolic links are skipped unless `follow_symbolic_links=True`, keys ending in `/` are taken for folders and not downloaded, and a key that would land outside the destination folder fails. A download that fails leaves no file behind. With a `delimiter` other than `/`, two files can end up with the same key: only the first is uploaded, and the others are returned as failed. `Upload` now carries the arguments it was made with as `request`.
+- feat(s3): resume a failed or interrupted transfer from a checkpoint (1 package)
+
+  A large upload or download that fails partway no longer has to start over. Pass an empty `UploadCheckpoint` or `DownloadCheckpoint` as `checkpoint` to `upload`, `upload_iter`, `download` or `download_iter`. The checkpoint records the transfer's arguments and each part as it is done. `resume_upload` and `resume_download` then finish the transfer from the checkpoint alone, sending or fetching only the missing parts, and `resume_upload_iter` and `resume_download_iter` do the same with progress. The checkpoint holds plain values, so it can be saved as JSON and resumed by another process.
+
+  ```python
+  import json
+
+  from capo_s3 import AsyncS3Client, AsyncTransferManager, UploadCheckpoint
+
+  async with AsyncS3Client(region="us-east-1") as s3:
+      manager = AsyncTransferManager(
+          s3,
+          target_part_size_bytes=8 * 1024 * 1024,
+          multipart_upload_threshold_bytes=16 * 1024 * 1024,
+          multipart_download_type="part",
+      )
+
+      checkpoint: UploadCheckpoint = {}
+      try:
+          await manager.upload("video.mp4", "my-bucket", "video.mp4", content_type="video/mp4", checkpoint=checkpoint)
+      except Exception:
+          with open("upload.json", "w") as f:
+              json.dump(checkpoint, f)
+          raise
+
+      # later, maybe in another process: only the missing parts go up. A resume
+      # records into the checkpoint too, so save it again if this one fails
+      with open("upload.json") as f:
+          checkpoint = json.load(f)
+      await manager.resume_upload(checkpoint)
+  ```
+
+  With a checkpoint, an upload that fails or is left early keeps its multipart upload open instead of aborting it. S3 keeps, and bills for, its parts until `resume_upload` completes it or the client's `abort_multipart_upload` gives up the checkpoint's `upload_id`. A bucket lifecycle rule that aborts incomplete multipart uploads catches the ones a crash leaves behind. Without a checkpoint, a failed upload is still aborted as before. The SSE-C key is never saved, so pass `sse_customer_key` to the resume again, along with any `config_overrides`. An upload whose source file changed since starts over with its saved arguments. With a checkpoint, a download that fails keeps what arrived in a hidden file next to the destination, until `resume_download` finishes it. The checkpoint names that file as `temporary_file`. A download's requests are pinned to the object's ETag, so if the object changed in between S3 refuses them with `PreconditionFailed`: delete `temporary_file`, then start over with an empty checkpoint. A checkpoint is emptied once its transfer completes.
+- fix(s3): harden TransferManager against failures, cancellation and changed files (1 package)
+
+  A transfer that failed, was cancelled, or raced with a change to its file could leave broken data behind: a half-written destination file, an object made of two versions of a file, or a multipart upload nobody aborted. `download` now writes to a hidden file next to the destination and moves it into place once the whole object has arrived, an upload whose file changes while it is sent fails with the new `SourceFileChangedError`, and a cancelled async upload aborts its multipart upload.
+
+  ```python
+  from capo_s3 import AsyncS3Client, AsyncTransferManager
+  from capo_s3.errors import SourceFileChangedError
+
+  async with AsyncS3Client(region="us-east-1") as s3:
+      manager = AsyncTransferManager(
+          s3,
+          target_part_size_bytes=8 * 1024 * 1024,
+          multipart_upload_threshold_bytes=16 * 1024 * 1024,
+          multipart_download_type="part",
+      )
+
+      try:
+          await manager.upload("video.mp4", "my-bucket", "video.mp4")
+      except SourceFileChangedError:
+          ...  # video.mp4 changed while it was being sent, and nothing was stored
+
+      # copy.mp4 is replaced once the whole object has arrived. If the download
+      # fails, the file is as it was before, or still missing
+      await manager.download("my-bucket", "video.mp4", "copy.mp4")
+  ```
+
+  Uploads raise `target_part_size_bytes` to S3's minimum of 5 MiB, and to what keeps a file within 10,000 parts. An empty file always goes up in one `put_object`, and a file over 5 GiB always in parts. An empty object now downloads in `"range"` mode too, where S3 answered `InvalidRange` before. A failed abort no longer replaces the error that failed the upload. `SourceFileChangedError` is a `TransferError`, the base of the errors the transfer manager raises itself; both are in `capo_s3.errors`. A destination that is not a regular file, such as `/dev/stdout`, is still written to directly.
+- feat!: require Python 3.11, drop Python 3.10 (468 packages)
+
+  Python 3.10 reached its end of life in October 2026, so every package now declares `requires-python = ">=3.11"`. On Python 3.10, `pip` and `uv` keep resolving to the last release that supported it; upgrade to Python 3.11 or newer to get this release and the ones after it.
+- feat!: make required idempotency tokens optional keyword arguments (33 packages)
+
+  Some operations model their idempotency token as required, so you had to make up a UUID and pass it as a positional argument on every call. The token is now an optional keyword argument everywhere: leave it out and the client sends a fresh UUID, pass it to choose your own. This applies to every operation with a required token in the packages listed here, including their `iter_*` and `wait_until_*` methods.
+
+  ```python
+  from capo_efs import AsyncEFSClient
+
+  async with AsyncEFSClient(region="us-east-1") as efs:
+      # before: the token was a required positional argument
+      # await efs.create_file_system(str(uuid.uuid4()))
+
+      # after: the client generates it
+      await efs.create_file_system()
+
+      # or pass your own, by keyword
+      await efs.create_file_system(creation_token="backups-2026")
+  ```
+
+  Calls that pass the token positionally must switch to the keyword. Where other required arguments follow the token, they each move one position to the left, so a positional call can bind the token to the wrong parameter instead of raising: check those calls when upgrading.
+- docs: add argument types to operation and waiter docstrings (464 packages)
+
+  Each argument in a docstring now carries its type and whether it is optional, so help text, editor hovers and tools that read docstrings show it without opening the signature. An alias is written as the Python type behind it, and a structure, union or enum by its full import path.
+
+  ```python
+  from capo_sqs import SQSClient
+
+  help(SQSClient.send_message)
+  # Args:
+  #     queue_url (str): ...
+  #     delay_seconds (int, optional): ...
+  #     message_attributes (dict[str, capo_sqs.types.message_attribute_value.MessageAttributeValue], optional): ...
+  ```
+- feat: add a `capo` skill for coding agents
+
+  Claude Code, Codex and other agents can now look up capo's client methods, arguments, return fields, errors and types in the packages your project has installed, so they write calls against the version you run. It also carries guides for the helpers that are not plain AWS operations: the S3 transfer manager and presigning, DynamoDB marshalling, IAM database tokens for RDS and Aurora DSQL, Polly speech URLs and IAM policy documents. The lookup is a standard-library script that makes no AWS requests.
+
+  ```
+  /plugin marketplace add kap-sh/capo
+  /plugin install capo@capo
+  ```
+
+  For agents other than Claude Code, run `npx skills add kap-sh/capo --skill capo` in your project. See the [guide](https://capo-sdk.dev/agent-skill/).
+
+### Packages
+
+- [aws-sdk-abuse-signal v0.6.0](services/abuse-signal/CHANGELOG.md)
+- [aws-sdk-accessanalyzer v0.20.0](services/accessanalyzer/CHANGELOG.md)
+- [aws-sdk-account v0.20.0](services/account/CHANGELOG.md)
+- [aws-sdk-account-access v0.16.0](services/account-access/CHANGELOG.md)
+- [aws-sdk-account-access-runtime v0.6.0](services/account-access-runtime/CHANGELOG.md)
+- [aws-sdk-acm v0.23.0](services/acm/CHANGELOG.md)
+- [aws-sdk-acm-pca v0.21.0](services/acm-pca/CHANGELOG.md)
+- [aws-sdk-agent-discovery v0.5.0](services/agent-discovery/CHANGELOG.md)
+- [aws-sdk-agent-registry v0.17.0](services/agent-registry/CHANGELOG.md)
+- [aws-sdk-agent-registry-control v0.19.0](services/agent-registry-control/CHANGELOG.md)
+- [aws-sdk-aiops v0.19.0](services/aiops/CHANGELOG.md)
+- [aws-sdk-amp v0.21.0](services/amp/CHANGELOG.md)
+- [aws-sdk-amplify v0.18.0](services/amplify/CHANGELOG.md)
+- [aws-sdk-amplifybackend v0.17.0](services/amplifybackend/CHANGELOG.md)
+- [aws-sdk-amplifygen3 v0.5.0](services/amplifygen3/CHANGELOG.md)
+- [aws-sdk-amplifyuibuilder v0.20.0](services/amplifyuibuilder/CHANGELOG.md)
+- [aws-sdk-api-gateway v0.20.0](services/api-gateway/CHANGELOG.md)
+- [aws-sdk-apigatewaymanagementapi v0.17.0](services/apigatewaymanagementapi/CHANGELOG.md)
+- [aws-sdk-apigatewayv2 v0.18.0](services/apigatewayv2/CHANGELOG.md)
+- [aws-sdk-apiportal v0.5.0](services/apiportal/CHANGELOG.md)
+- [aws-sdk-app-mesh v0.20.0](services/app-mesh/CHANGELOG.md)
+- [aws-sdk-appconfig v0.20.0](services/appconfig/CHANGELOG.md)
+- [aws-sdk-appconfigcloudextension v0.5.0](services/appconfigcloudextension/CHANGELOG.md)
+- [aws-sdk-appconfigdata v0.20.0](services/appconfigdata/CHANGELOG.md)
+- [aws-sdk-appfabric v0.19.0](services/appfabric/CHANGELOG.md)
+- [aws-sdk-appflow v0.19.0](services/appflow/CHANGELOG.md)
+- [aws-sdk-appintegrations v0.20.0](services/appintegrations/CHANGELOG.md)
+- [aws-sdk-application-auto-scaling v0.19.0](services/application-auto-scaling/CHANGELOG.md)
+- [aws-sdk-application-discovery-service v0.19.0](services/application-discovery-service/CHANGELOG.md)
+- [aws-sdk-application-insights v0.19.0](services/application-insights/CHANGELOG.md)
+- [aws-sdk-application-signals v0.21.0](services/application-signals/CHANGELOG.md)
+- [aws-sdk-applicationcostprofiler v0.18.0](services/applicationcostprofiler/CHANGELOG.md)
+- [aws-sdk-appmonetization v0.5.0](services/appmonetization/CHANGELOG.md)
+- [aws-sdk-apprunner v0.18.0](services/apprunner/CHANGELOG.md)
+- [aws-sdk-appstream v0.23.0](services/appstream/CHANGELOG.md)
+- [aws-sdk-appsync v0.18.0](services/appsync/CHANGELOG.md)
+- [aws-sdk-arc-region-switch v0.22.0](services/arc-region-switch/CHANGELOG.md)
+- [aws-sdk-arc-zonal-shift v0.19.0](services/arc-zonal-shift/CHANGELOG.md)
+- [aws-sdk-artifact v0.21.0](services/artifact/CHANGELOG.md)
+- [aws-sdk-assurance v0.4.0](services/assurance/CHANGELOG.md)
+- [aws-sdk-athena v0.20.0](services/athena/CHANGELOG.md)
+- [aws-sdk-auditmanager v0.18.0](services/auditmanager/CHANGELOG.md)
+- [aws-sdk-auto-scaling v0.19.0](services/auto-scaling/CHANGELOG.md)
+- [aws-sdk-auto-scaling-plans v0.18.0](services/auto-scaling-plans/CHANGELOG.md)
+- [aws-sdk-b2bi v0.20.0](services/b2bi/CHANGELOG.md)
+- [aws-sdk-backup v0.21.0](services/backup/CHANGELOG.md)
+- [aws-sdk-backup-external v0.5.0](services/backup-external/CHANGELOG.md)
+- [aws-sdk-backup-gateway v0.20.0](services/backup-gateway/CHANGELOG.md)
+- [aws-sdk-backupsearch v0.16.0](services/backupsearch/CHANGELOG.md)
+- [aws-sdk-batch v0.20.0](services/batch/CHANGELOG.md)
+- [aws-sdk-bcm-dashboards v0.18.0](services/bcm-dashboards/CHANGELOG.md)
+- [aws-sdk-bcm-data-exports v0.20.0](services/bcm-data-exports/CHANGELOG.md)
+- [aws-sdk-bcm-pricing-calculator v0.21.0](services/bcm-pricing-calculator/CHANGELOG.md)
+- [aws-sdk-bcm-recommended-actions v0.17.0](services/bcm-recommended-actions/CHANGELOG.md)
+- [aws-sdk-bedrock v0.24.0](services/bedrock/CHANGELOG.md)
+- [aws-sdk-bedrock-agent v0.24.0](services/bedrock-agent/CHANGELOG.md)
+- [aws-sdk-bedrock-agent-runtime v0.23.0](services/bedrock-agent-runtime/CHANGELOG.md)
+- [aws-sdk-bedrock-agentcore v0.26.0](services/bedrock-agentcore/CHANGELOG.md)
+- [aws-sdk-bedrock-agentcore-control v0.26.0](services/bedrock-agentcore-control/CHANGELOG.md)
+- [aws-sdk-bedrock-data-automation v0.20.0](services/bedrock-data-automation/CHANGELOG.md)
+- [aws-sdk-bedrock-data-automation-runtime v0.20.0](services/bedrock-data-automation-runtime/CHANGELOG.md)
+- [aws-sdk-bedrock-runtime v0.27.0](services/bedrock-runtime/CHANGELOG.md)
+- [aws-sdk-billing v0.22.0](services/billing/CHANGELOG.md)
+- [aws-sdk-billingconductor v0.20.0](services/billingconductor/CHANGELOG.md)
+- [aws-sdk-braket v0.21.0](services/braket/CHANGELOG.md)
+- [aws-sdk-budgets v0.19.0](services/budgets/CHANGELOG.md)
+- [aws-sdk-chatbot v0.19.0](services/chatbot/CHANGELOG.md)
+- [aws-sdk-chime v0.18.0](services/chime/CHANGELOG.md)
+- [aws-sdk-chime-sdk-identity v0.18.0](services/chime-sdk-identity/CHANGELOG.md)
+- [aws-sdk-chime-sdk-media-pipelines v0.18.0](services/chime-sdk-media-pipelines/CHANGELOG.md)
+- [aws-sdk-chime-sdk-meetings v0.18.0](services/chime-sdk-meetings/CHANGELOG.md)
+- [aws-sdk-chime-sdk-messaging v0.18.0](services/chime-sdk-messaging/CHANGELOG.md)
+- [aws-sdk-chime-sdk-voice v0.19.0](services/chime-sdk-voice/CHANGELOG.md)
+- [aws-sdk-cleanrooms v0.24.0](services/cleanrooms/CHANGELOG.md)
+- [aws-sdk-cleanroomsml v0.21.0](services/cleanroomsml/CHANGELOG.md)
+- [aws-sdk-cloud9 v0.19.0](services/cloud9/CHANGELOG.md)
+- [aws-sdk-cloudcontrol v0.18.0](services/cloudcontrol/CHANGELOG.md)
+- [aws-sdk-clouddirectory v0.19.0](services/clouddirectory/CHANGELOG.md)
+- [aws-sdk-cloudextensions v0.5.0](services/cloudextensions/CHANGELOG.md)
+- [aws-sdk-cloudformation v0.21.0](services/cloudformation/CHANGELOG.md)
+- [aws-sdk-cloudfront v0.30.0](services/cloudfront/CHANGELOG.md)
+- [aws-sdk-cloudfront-keyvaluestore v0.18.0](services/cloudfront-keyvaluestore/CHANGELOG.md)
+- [aws-sdk-cloudhsm v0.16.0](services/cloudhsm/CHANGELOG.md)
+- [aws-sdk-cloudhsm-v2 v0.19.0](services/cloudhsm-v2/CHANGELOG.md)
+- [aws-sdk-cloudsearch v0.17.0](services/cloudsearch/CHANGELOG.md)
+- [aws-sdk-cloudsearch-domain v0.18.0](services/cloudsearch-domain/CHANGELOG.md)
+- [aws-sdk-cloudtrail v0.19.0](services/cloudtrail/CHANGELOG.md)
+- [aws-sdk-cloudtrail-data v0.17.0](services/cloudtrail-data/CHANGELOG.md)
+- [aws-sdk-cloudwatch v0.32.0](services/cloudwatch/CHANGELOG.md)
+- [aws-sdk-cloudwatch-events v0.16.0](services/cloudwatch-events/CHANGELOG.md)
+- [aws-sdk-cloudwatch-logs v0.27.0](services/cloudwatch-logs/CHANGELOG.md)
+- [aws-sdk-cloudwatchomni v0.18.0](services/cloudwatchomni/CHANGELOG.md)
+- [aws-sdk-coda v0.2.0](services/coda/CHANGELOG.md)
+- [aws-sdk-coda-access v0.2.0](services/coda-access/CHANGELOG.md)
+- [aws-sdk-codeartifact v0.18.0](services/codeartifact/CHANGELOG.md)
+- [aws-sdk-codebuild v0.21.0](services/codebuild/CHANGELOG.md)
+- [aws-sdk-codecatalyst v0.18.0](services/codecatalyst/CHANGELOG.md)
+- [aws-sdk-codecommit v0.19.0](services/codecommit/CHANGELOG.md)
+- [aws-sdk-codeconnections v0.19.0](services/codeconnections/CHANGELOG.md)
+- [aws-sdk-codedeploy v0.21.0](services/codedeploy/CHANGELOG.md)
+- [aws-sdk-codeguru-reviewer v0.18.0](services/codeguru-reviewer/CHANGELOG.md)
+- [aws-sdk-codeguru-security v0.19.0](services/codeguru-security/CHANGELOG.md)
+- [aws-sdk-codeguruprofiler v0.19.0](services/codeguruprofiler/CHANGELOG.md)
+- [aws-sdk-codepipeline v0.19.0](services/codepipeline/CHANGELOG.md)
+- [aws-sdk-codestar-connections v0.17.0](services/codestar-connections/CHANGELOG.md)
+- [aws-sdk-codestar-notifications v0.18.0](services/codestar-notifications/CHANGELOG.md)
+- [aws-sdk-cognito-identity v0.16.0](services/cognito-identity/CHANGELOG.md)
+- [aws-sdk-cognito-identity-provider v0.21.0](services/cognito-identity-provider/CHANGELOG.md)
+- [aws-sdk-cognito-sync v0.18.0](services/cognito-sync/CHANGELOG.md)
+- [aws-sdk-comprehend v0.19.0](services/comprehend/CHANGELOG.md)
+- [aws-sdk-comprehendmedical v0.19.0](services/comprehendmedical/CHANGELOG.md)
+- [aws-sdk-compute-optimizer v0.21.0](services/compute-optimizer/CHANGELOG.md)
+- [aws-sdk-compute-optimizer-automation v0.22.0](services/compute-optimizer-automation/CHANGELOG.md)
+- [aws-sdk-config-service v0.20.0](services/config-service/CHANGELOG.md)
+- [aws-sdk-connect v0.24.0](services/connect/CHANGELOG.md)
+- [aws-sdk-connect-contact-lens v0.20.0](services/connect-contact-lens/CHANGELOG.md)
+- [aws-sdk-connectcampaigns v0.18.0](services/connectcampaigns/CHANGELOG.md)
+- [aws-sdk-connectcampaignsv2 v0.20.0](services/connectcampaignsv2/CHANGELOG.md)
+- [aws-sdk-connectcases v0.23.0](services/connectcases/CHANGELOG.md)
+- [aws-sdk-connecthealth v0.17.0](services/connecthealth/CHANGELOG.md)
+- [aws-sdk-connectparticipant v0.18.0](services/connectparticipant/CHANGELOG.md)
+- [aws-sdk-connectscheduling v0.6.0](services/connectscheduling/CHANGELOG.md)
+- [aws-sdk-context v0.4.0](services/context/CHANGELOG.md)
+- [aws-sdk-continuum v0.9.0](services/continuum/CHANGELOG.md)
+- [aws-sdk-controlcatalog v0.18.0](services/controlcatalog/CHANGELOG.md)
+- [aws-sdk-controltower v0.18.0](services/controltower/CHANGELOG.md)
+- [aws-sdk-cost-and-usage-report-service v0.16.0](services/cost-and-usage-report-service/CHANGELOG.md)
+- [aws-sdk-cost-explorer v0.19.0](services/cost-explorer/CHANGELOG.md)
+- [aws-sdk-cost-optimization-hub v0.18.0](services/cost-optimization-hub/CHANGELOG.md)
+- [aws-sdk-credentialbroker v0.5.0](services/credentialbroker/CHANGELOG.md)
+- [aws-sdk-credentialbroker-control v0.5.0](services/credentialbroker-control/CHANGELOG.md)
+- [aws-sdk-customer-profiles v0.19.0](services/customer-profiles/CHANGELOG.md)
+- [aws-sdk-data-pipeline v0.17.0](services/data-pipeline/CHANGELOG.md)
+- [aws-sdk-database-migration-service v0.18.0](services/database-migration-service/CHANGELOG.md)
+- [aws-sdk-databrew v0.17.0](services/databrew/CHANGELOG.md)
+- [aws-sdk-dataexchange v0.17.0](services/dataexchange/CHANGELOG.md)
+- [aws-sdk-datasync v0.18.0](services/datasync/CHANGELOG.md)
+- [aws-sdk-datazone v0.19.0](services/datazone/CHANGELOG.md)
+- [aws-sdk-dax v0.17.0](services/dax/CHANGELOG.md)
+- [aws-sdk-deadline v0.20.0](services/deadline/CHANGELOG.md)
+- [aws-sdk-detective v0.18.0](services/detective/CHANGELOG.md)
+- [aws-sdk-device-farm v0.19.0](services/device-farm/CHANGELOG.md)
+- [aws-sdk-devops-agent v0.21.0](services/devops-agent/CHANGELOG.md)
+- [aws-sdk-devops-guru v0.17.0](services/devops-guru/CHANGELOG.md)
+- [aws-sdk-direct-connect v0.18.0](services/direct-connect/CHANGELOG.md)
+- [aws-sdk-directory-service v0.18.0](services/directory-service/CHANGELOG.md)
+- [aws-sdk-directory-service-data v0.18.0](services/directory-service-data/CHANGELOG.md)
+- [aws-sdk-dlm v0.18.0](services/dlm/CHANGELOG.md)
+- [aws-sdk-docdb v0.17.0](services/docdb/CHANGELOG.md)
+- [aws-sdk-docdb-elastic v0.17.0](services/docdb-elastic/CHANGELOG.md)
+- [aws-sdk-drs v0.19.0](services/drs/CHANGELOG.md)
+- [aws-sdk-dsql v0.19.0](services/dsql/CHANGELOG.md)
+- [aws-sdk-dynamodb v0.25.0](services/dynamodb/CHANGELOG.md)
+- [aws-sdk-dynamodb-streams v0.19.0](services/dynamodb-streams/CHANGELOG.md)
+- [aws-sdk-ebs v0.16.0](services/ebs/CHANGELOG.md)
+- [aws-sdk-ec2 v0.38.0](services/ec2/CHANGELOG.md)
+- [aws-sdk-ec2-instance-connect v0.17.0](services/ec2-instance-connect/CHANGELOG.md)
+- [aws-sdk-ecr v0.28.0](services/ecr/CHANGELOG.md)
+- [aws-sdk-ecr-public v0.18.0](services/ecr-public/CHANGELOG.md)
+- [aws-sdk-ecs v0.36.0](services/ecs/CHANGELOG.md)
+- [aws-sdk-efs v0.18.0](services/efs/CHANGELOG.md)
+- [aws-sdk-eks v0.20.0](services/eks/CHANGELOG.md)
+- [aws-sdk-eks-auth v0.18.0](services/eks-auth/CHANGELOG.md)
+- [aws-sdk-elastic-beanstalk v0.16.0](services/elastic-beanstalk/CHANGELOG.md)
+- [aws-sdk-elastic-load-balancing v0.25.0](services/elastic-load-balancing/CHANGELOG.md)
+- [aws-sdk-elastic-load-balancing-v2 v0.18.0](services/elastic-load-balancing-v2/CHANGELOG.md)
+- [aws-sdk-elastic-transcoder v0.17.0](services/elastic-transcoder/CHANGELOG.md)
+- [aws-sdk-elasticache v0.17.0](services/elasticache/CHANGELOG.md)
+- [aws-sdk-elasticsearch-service v0.19.0](services/elasticsearch-service/CHANGELOG.md)
+- [aws-sdk-elb-proxy v0.4.0](services/elb-proxy/CHANGELOG.md)
+- [aws-sdk-elementalinference v0.20.0](services/elementalinference/CHANGELOG.md)
+- [aws-sdk-emr v0.19.0](services/emr/CHANGELOG.md)
+- [aws-sdk-emr-containers v0.19.0](services/emr-containers/CHANGELOG.md)
+- [aws-sdk-emr-serverless v0.19.0](services/emr-serverless/CHANGELOG.md)
+- [aws-sdk-endusermessaging v0.15.0](services/endusermessaging/CHANGELOG.md)
+- [aws-sdk-entityresolution v0.18.0](services/entityresolution/CHANGELOG.md)
+- [aws-sdk-eventbridge v0.24.0](services/eventbridge/CHANGELOG.md)
+- [aws-sdk-eventbridgev2 v0.17.0](services/eventbridgev2/CHANGELOG.md)
+- [aws-sdk-evs v0.18.0](services/evs/CHANGELOG.md)
+- [aws-sdk-finspace v0.17.0](services/finspace/CHANGELOG.md)
+- [aws-sdk-finspace-data v0.17.0](services/finspace-data/CHANGELOG.md)
+- [aws-sdk-firehose v0.17.0](services/firehose/CHANGELOG.md)
+- [aws-sdk-fis v0.17.0](services/fis/CHANGELOG.md)
+- [aws-sdk-fms v0.18.0](services/fms/CHANGELOG.md)
+- [aws-sdk-forecast v0.17.0](services/forecast/CHANGELOG.md)
+- [aws-sdk-forecastquery v0.17.0](services/forecastquery/CHANGELOG.md)
+- [aws-sdk-frauddetector v0.17.0](services/frauddetector/CHANGELOG.md)
+- [aws-sdk-freetier v0.18.0](services/freetier/CHANGELOG.md)
+- [aws-sdk-fsx v0.18.0](services/fsx/CHANGELOG.md)
+- [aws-sdk-gamelift v0.19.0](services/gamelift/CHANGELOG.md)
+- [aws-sdk-gameliftstreams v0.18.0](services/gameliftstreams/CHANGELOG.md)
+- [aws-sdk-geo-maps v0.17.0](services/geo-maps/CHANGELOG.md)
+- [aws-sdk-geo-places v0.17.0](services/geo-places/CHANGELOG.md)
+- [aws-sdk-geo-routes v0.17.0](services/geo-routes/CHANGELOG.md)
+- [aws-sdk-glacier v0.17.0](services/glacier/CHANGELOG.md)
+- [aws-sdk-global-accelerator v0.18.0](services/global-accelerator/CHANGELOG.md)
+- [aws-sdk-glue v0.21.0](services/glue/CHANGELOG.md)
+- [aws-sdk-grafana v0.18.0](services/grafana/CHANGELOG.md)
+- [aws-sdk-greengrass v0.16.0](services/greengrass/CHANGELOG.md)
+- [aws-sdk-greengrassv2 v0.17.0](services/greengrassv2/CHANGELOG.md)
+- [aws-sdk-groundstation v0.18.0](services/groundstation/CHANGELOG.md)
+- [aws-sdk-guardduty v0.18.0](services/guardduty/CHANGELOG.md)
+- [aws-sdk-health v0.18.0](services/health/CHANGELOG.md)
+- [aws-sdk-healthlake v0.18.0](services/healthlake/CHANGELOG.md)
+- [aws-sdk-iam v0.33.0](services/iam/CHANGELOG.md)
+- [aws-sdk-iam-policy-builder v0.1.0](services/iam-policy-builder/CHANGELOG.md)
+- [aws-sdk-iam-toolbox v0.17.0](services/iam-toolbox/CHANGELOG.md)
+- [aws-sdk-identitystore v0.19.0](services/identitystore/CHANGELOG.md)
+- [aws-sdk-imagebuilder v0.19.0](services/imagebuilder/CHANGELOG.md)
+- [aws-sdk-inspector v0.17.0](services/inspector/CHANGELOG.md)
+- [aws-sdk-inspector-scan v0.18.0](services/inspector-scan/CHANGELOG.md)
+- [aws-sdk-inspector2 v0.21.0](services/inspector2/CHANGELOG.md)
+- [aws-sdk-interconnect v0.19.0](services/interconnect/CHANGELOG.md)
+- [aws-sdk-internetmonitor v0.17.0](services/internetmonitor/CHANGELOG.md)
+- [aws-sdk-invoicing v0.18.0](services/invoicing/CHANGELOG.md)
+- [aws-sdk-iot v0.18.0](services/iot/CHANGELOG.md)
+- [aws-sdk-iot-data-plane v0.17.0](services/iot-data-plane/CHANGELOG.md)
+- [aws-sdk-iot-events v0.17.0](services/iot-events/CHANGELOG.md)
+- [aws-sdk-iot-events-data v0.17.0](services/iot-events-data/CHANGELOG.md)
+- [aws-sdk-iot-jobs-data-plane v0.17.0](services/iot-jobs-data-plane/CHANGELOG.md)
+- [aws-sdk-iot-managed-integrations v0.17.0](services/iot-managed-integrations/CHANGELOG.md)
+- [aws-sdk-iot-wireless v0.17.0](services/iot-wireless/CHANGELOG.md)
+- [aws-sdk-iotdeviceadvisor v0.17.0](services/iotdeviceadvisor/CHANGELOG.md)
+- [aws-sdk-iotfleetwise v0.18.0](services/iotfleetwise/CHANGELOG.md)
+- [aws-sdk-iotsecuretunneling v0.17.0](services/iotsecuretunneling/CHANGELOG.md)
+- [aws-sdk-iotsitewise v0.18.0](services/iotsitewise/CHANGELOG.md)
+- [aws-sdk-iotthingsgraph v0.17.0](services/iotthingsgraph/CHANGELOG.md)
+- [aws-sdk-iottwinmaker v0.18.0](services/iottwinmaker/CHANGELOG.md)
+- [aws-sdk-ivs v0.19.0](services/ivs/CHANGELOG.md)
+- [aws-sdk-ivs-realtime v0.18.0](services/ivs-realtime/CHANGELOG.md)
+- [aws-sdk-ivschat v0.19.0](services/ivschat/CHANGELOG.md)
+- [aws-sdk-kafka v0.18.0](services/kafka/CHANGELOG.md)
+- [aws-sdk-kafkaconnect v0.18.0](services/kafkaconnect/CHANGELOG.md)
+- [aws-sdk-kendra v0.17.0](services/kendra/CHANGELOG.md)
+- [aws-sdk-kendra-ranking v0.18.0](services/kendra-ranking/CHANGELOG.md)
+- [aws-sdk-keyspaces v0.18.0](services/keyspaces/CHANGELOG.md)
+- [aws-sdk-keyspacesstreams v0.17.0](services/keyspacesstreams/CHANGELOG.md)
+- [aws-sdk-kinesis v0.19.0](services/kinesis/CHANGELOG.md)
+- [aws-sdk-kinesis-analytics v0.17.0](services/kinesis-analytics/CHANGELOG.md)
+- [aws-sdk-kinesis-analytics-v2 v0.19.0](services/kinesis-analytics-v2/CHANGELOG.md)
+- [aws-sdk-kinesis-video v0.17.0](services/kinesis-video/CHANGELOG.md)
+- [aws-sdk-kinesis-video-archived-media v0.17.0](services/kinesis-video-archived-media/CHANGELOG.md)
+- [aws-sdk-kinesis-video-media v0.16.0](services/kinesis-video-media/CHANGELOG.md)
+- [aws-sdk-kinesis-video-signaling v0.17.0](services/kinesis-video-signaling/CHANGELOG.md)
+- [aws-sdk-kinesis-video-webrtc-storage v0.16.0](services/kinesis-video-webrtc-storage/CHANGELOG.md)
+- [aws-sdk-kms v0.25.0](services/kms/CHANGELOG.md)
+- [aws-sdk-lakeformation v0.20.0](services/lakeformation/CHANGELOG.md)
+- [aws-sdk-lambda v0.35.0](services/lambda/CHANGELOG.md)
+- [aws-sdk-lambda-core v0.17.0](services/lambda-core/CHANGELOG.md)
+- [aws-sdk-lambda-microvms v0.19.0](services/lambda-microvms/CHANGELOG.md)
+- [aws-sdk-lambda-web v0.15.0](services/lambda-web/CHANGELOG.md)
+- [aws-sdk-launch-wizard v0.18.0](services/launch-wizard/CHANGELOG.md)
+- [aws-sdk-lex-model-building-service v0.17.0](services/lex-model-building-service/CHANGELOG.md)
+- [aws-sdk-lex-models-v2 v0.17.0](services/lex-models-v2/CHANGELOG.md)
+- [aws-sdk-lex-runtime-service v0.17.0](services/lex-runtime-service/CHANGELOG.md)
+- [aws-sdk-lex-runtime-v2 v0.19.0](services/lex-runtime-v2/CHANGELOG.md)
+- [aws-sdk-license-manager v0.19.0](services/license-manager/CHANGELOG.md)
+- [aws-sdk-license-manager-linux-subscriptions v0.18.0](services/license-manager-linux-subscriptions/CHANGELOG.md)
+- [aws-sdk-license-manager-user-subscriptions v0.18.0](services/license-manager-user-subscriptions/CHANGELOG.md)
+- [aws-sdk-lightsail v0.20.0](services/lightsail/CHANGELOG.md)
+- [aws-sdk-location v0.17.0](services/location/CHANGELOG.md)
+- [aws-sdk-lookoutequipment v0.17.0](services/lookoutequipment/CHANGELOG.md)
+- [aws-sdk-m2 v0.18.0](services/m2/CHANGELOG.md)
+- [aws-sdk-machine-learning v0.17.0](services/machine-learning/CHANGELOG.md)
+- [aws-sdk-macie2 v0.17.0](services/macie2/CHANGELOG.md)
+- [aws-sdk-mailmanager v0.19.0](services/mailmanager/CHANGELOG.md)
+- [aws-sdk-managedblockchain v0.17.0](services/managedblockchain/CHANGELOG.md)
+- [aws-sdk-managedblockchain-query v0.17.0](services/managedblockchain-query/CHANGELOG.md)
+- [aws-sdk-marketplace-agreement v0.20.0](services/marketplace-agreement/CHANGELOG.md)
+- [aws-sdk-marketplace-catalog v0.20.0](services/marketplace-catalog/CHANGELOG.md)
+- [aws-sdk-marketplace-commerce-analytics v0.17.0](services/marketplace-commerce-analytics/CHANGELOG.md)
+- [aws-sdk-marketplace-deployment v0.17.0](services/marketplace-deployment/CHANGELOG.md)
+- [aws-sdk-marketplace-discovery v0.19.0](services/marketplace-discovery/CHANGELOG.md)
+- [aws-sdk-marketplace-entitlement-service v0.18.0](services/marketplace-entitlement-service/CHANGELOG.md)
+- [aws-sdk-marketplace-metering v0.18.0](services/marketplace-metering/CHANGELOG.md)
+- [aws-sdk-marketplace-reporting v0.16.0](services/marketplace-reporting/CHANGELOG.md)
+- [aws-sdk-mediaconnect v0.19.0](services/mediaconnect/CHANGELOG.md)
+- [aws-sdk-mediaconvert v0.19.0](services/mediaconvert/CHANGELOG.md)
+- [aws-sdk-medialive v0.21.0](services/medialive/CHANGELOG.md)
+- [aws-sdk-mediapackage v0.17.0](services/mediapackage/CHANGELOG.md)
+- [aws-sdk-mediapackage-vod v0.17.0](services/mediapackage-vod/CHANGELOG.md)
+- [aws-sdk-mediapackagev2 v0.19.0](services/mediapackagev2/CHANGELOG.md)
+- [aws-sdk-mediastore v0.17.0](services/mediastore/CHANGELOG.md)
+- [aws-sdk-mediastore-data v0.17.0](services/mediastore-data/CHANGELOG.md)
+- [aws-sdk-mediatailor v0.18.0](services/mediatailor/CHANGELOG.md)
+- [aws-sdk-medical-imaging v0.17.0](services/medical-imaging/CHANGELOG.md)
+- [aws-sdk-memorydb v0.18.0](services/memorydb/CHANGELOG.md)
+- [aws-sdk-mgn v0.19.0](services/mgn/CHANGELOG.md)
+- [aws-sdk-migration-hub v0.17.0](services/migration-hub/CHANGELOG.md)
+- [aws-sdk-migration-hub-refactor-spaces v0.17.0](services/migration-hub-refactor-spaces/CHANGELOG.md)
+- [aws-sdk-migrationhub-config v0.17.0](services/migrationhub-config/CHANGELOG.md)
+- [aws-sdk-migrationhuborchestrator v0.18.0](services/migrationhuborchestrator/CHANGELOG.md)
+- [aws-sdk-migrationhubstrategy v0.17.0](services/migrationhubstrategy/CHANGELOG.md)
+- [aws-sdk-mpa v0.18.0](services/mpa/CHANGELOG.md)
+- [aws-sdk-mq v0.17.0](services/mq/CHANGELOG.md)
+- [aws-sdk-mturk v0.17.0](services/mturk/CHANGELOG.md)
+- [aws-sdk-mwaa v0.18.0](services/mwaa/CHANGELOG.md)
+- [aws-sdk-mwaa-serverless v0.19.0](services/mwaa-serverless/CHANGELOG.md)
+- [aws-sdk-neptune v0.17.0](services/neptune/CHANGELOG.md)
+- [aws-sdk-neptune-graph v0.19.0](services/neptune-graph/CHANGELOG.md)
+- [aws-sdk-neptunedata v0.18.0](services/neptunedata/CHANGELOG.md)
+- [aws-sdk-network-firewall v0.20.0](services/network-firewall/CHANGELOG.md)
+- [aws-sdk-network-security-manager v0.18.0](services/network-security-manager/CHANGELOG.md)
+- [aws-sdk-networkflowmonitor v0.19.0](services/networkflowmonitor/CHANGELOG.md)
+- [aws-sdk-networkmanager v0.20.0](services/networkmanager/CHANGELOG.md)
+- [aws-sdk-networkmonitor v0.16.0](services/networkmonitor/CHANGELOG.md)
+- [aws-sdk-notifications v0.17.0](services/notifications/CHANGELOG.md)
+- [aws-sdk-notificationscontacts v0.17.0](services/notificationscontacts/CHANGELOG.md)
+- [aws-sdk-nova-act v0.17.0](services/nova-act/CHANGELOG.md)
+- [aws-sdk-oam v0.17.0](services/oam/CHANGELOG.md)
+- [aws-sdk-observabilityadmin v0.20.0](services/observabilityadmin/CHANGELOG.md)
+- [aws-sdk-odb v0.20.0](services/odb/CHANGELOG.md)
+- [aws-sdk-omics v0.20.0](services/omics/CHANGELOG.md)
+- [aws-sdk-opensearch v0.21.0](services/opensearch/CHANGELOG.md)
+- [aws-sdk-opensearchmemory v0.6.0](services/opensearchmemory/CHANGELOG.md)
+- [aws-sdk-opensearchserverless v0.18.0](services/opensearchserverless/CHANGELOG.md)
+- [aws-sdk-organizations v0.18.0](services/organizations/CHANGELOG.md)
+- [aws-sdk-osis v0.17.0](services/osis/CHANGELOG.md)
+- [aws-sdk-outposts v0.17.0](services/outposts/CHANGELOG.md)
+- [aws-sdk-panorama v0.17.0](services/panorama/CHANGELOG.md)
+- [aws-sdk-partnercentral-account v0.17.0](services/partnercentral-account/CHANGELOG.md)
+- [aws-sdk-partnercentral-analytics v0.3.0](services/partnercentral-analytics/CHANGELOG.md)
+- [aws-sdk-partnercentral-benefits v0.17.0](services/partnercentral-benefits/CHANGELOG.md)
+- [aws-sdk-partnercentral-channel v0.18.0](services/partnercentral-channel/CHANGELOG.md)
+- [aws-sdk-partnercentral-marketing v0.5.0](services/partnercentral-marketing/CHANGELOG.md)
+- [aws-sdk-partnercentral-revenue-measurement v0.15.0](services/partnercentral-revenue-measurement/CHANGELOG.md)
+- [aws-sdk-partnercentral-selling v0.19.0](services/partnercentral-selling/CHANGELOG.md)
+- [aws-sdk-payment-cryptography v0.19.0](services/payment-cryptography/CHANGELOG.md)
+- [aws-sdk-payment-cryptography-data v0.19.0](services/payment-cryptography-data/CHANGELOG.md)
+- [aws-sdk-payments v0.5.0](services/payments/CHANGELOG.md)
+- [aws-sdk-pca-connector-ad v0.18.0](services/pca-connector-ad/CHANGELOG.md)
+- [aws-sdk-pca-connector-scep v0.18.0](services/pca-connector-scep/CHANGELOG.md)
+- [aws-sdk-pcs v0.19.0](services/pcs/CHANGELOG.md)
+- [aws-sdk-personalize v0.17.0](services/personalize/CHANGELOG.md)
+- [aws-sdk-personalize-events v0.16.0](services/personalize-events/CHANGELOG.md)
+- [aws-sdk-personalize-runtime v0.17.0](services/personalize-runtime/CHANGELOG.md)
+- [aws-sdk-pi v0.18.0](services/pi/CHANGELOG.md)
+- [aws-sdk-pinpoint v0.17.0](services/pinpoint/CHANGELOG.md)
+- [aws-sdk-pinpoint-email v0.17.0](services/pinpoint-email/CHANGELOG.md)
+- [aws-sdk-pinpoint-sms-voice v0.16.0](services/pinpoint-sms-voice/CHANGELOG.md)
+- [aws-sdk-pinpoint-sms-voice-v2 v0.19.0](services/pinpoint-sms-voice-v2/CHANGELOG.md)
+- [aws-sdk-pipes v0.18.0](services/pipes/CHANGELOG.md)
+- [aws-sdk-polly v0.20.0](services/polly/CHANGELOG.md)
+- [aws-sdk-pricing v0.17.0](services/pricing/CHANGELOG.md)
+- [aws-sdk-pricing-plan-manager v0.15.0](services/pricing-plan-manager/CHANGELOG.md)
+- [aws-sdk-proton v0.18.0](services/proton/CHANGELOG.md)
+- [aws-sdk-qapps v0.18.0](services/qapps/CHANGELOG.md)
+- [aws-sdk-qbusiness v0.18.0](services/qbusiness/CHANGELOG.md)
+- [aws-sdk-qconnect v0.20.0](services/qconnect/CHANGELOG.md)
+- [aws-sdk-quicksight v0.20.0](services/quicksight/CHANGELOG.md)
+- [aws-sdk-ram v0.18.0](services/ram/CHANGELOG.md)
+- [aws-sdk-rbin v0.17.0](services/rbin/CHANGELOG.md)
+- [aws-sdk-rds v0.30.0](services/rds/CHANGELOG.md)
+- [aws-sdk-rds-data v0.18.0](services/rds-data/CHANGELOG.md)
+- [aws-sdk-redshift v0.18.0](services/redshift/CHANGELOG.md)
+- [aws-sdk-redshift-data v0.18.0](services/redshift-data/CHANGELOG.md)
+- [aws-sdk-redshift-serverless v0.19.0](services/redshift-serverless/CHANGELOG.md)
+- [aws-sdk-rekognition v0.17.0](services/rekognition/CHANGELOG.md)
+- [aws-sdk-repostspace v0.16.0](services/repostspace/CHANGELOG.md)
+- [aws-sdk-resiliencehub v0.17.0](services/resiliencehub/CHANGELOG.md)
+- [aws-sdk-resiliencehubv2 v0.20.0](services/resiliencehubv2/CHANGELOG.md)
+- [aws-sdk-resource-explorer-2 v0.17.0](services/resource-explorer-2/CHANGELOG.md)
+- [aws-sdk-resource-groups v0.17.0](services/resource-groups/CHANGELOG.md)
+- [aws-sdk-resource-groups-tagging-api v0.18.0](services/resource-groups-tagging-api/CHANGELOG.md)
+- [aws-sdk-rolesanywhere v0.20.0](services/rolesanywhere/CHANGELOG.md)
+- [aws-sdk-route-53 v0.29.0](services/route-53/CHANGELOG.md)
+- [aws-sdk-route-53-domains v0.18.0](services/route-53-domains/CHANGELOG.md)
+- [aws-sdk-route53-recovery-cluster v0.17.0](services/route53-recovery-cluster/CHANGELOG.md)
+- [aws-sdk-route53-recovery-control-config v0.17.0](services/route53-recovery-control-config/CHANGELOG.md)
+- [aws-sdk-route53-recovery-readiness v0.16.0](services/route53-recovery-readiness/CHANGELOG.md)
+- [aws-sdk-route53globalresolver v0.17.0](services/route53globalresolver/CHANGELOG.md)
+- [aws-sdk-route53profiles v0.18.0](services/route53profiles/CHANGELOG.md)
+- [aws-sdk-route53resolver v0.18.0](services/route53resolver/CHANGELOG.md)
+- [aws-sdk-rtbfabric v0.19.0](services/rtbfabric/CHANGELOG.md)
+- [aws-sdk-rum v0.18.0](services/rum/CHANGELOG.md)
+- [aws-sdk-s3 v0.39.0](services/s3/CHANGELOG.md)
+- [aws-sdk-s3-control v0.20.0](services/s3-control/CHANGELOG.md)
+- [aws-sdk-s3files v0.17.0](services/s3files/CHANGELOG.md)
+- [aws-sdk-s3outposts v0.17.0](services/s3outposts/CHANGELOG.md)
+- [aws-sdk-s3tables v0.20.0](services/s3tables/CHANGELOG.md)
+- [aws-sdk-s3vectors v0.19.0](services/s3vectors/CHANGELOG.md)
+- [aws-sdk-sagemaker v0.21.0](services/sagemaker/CHANGELOG.md)
+- [aws-sdk-sagemaker-a2i-runtime v0.17.0](services/sagemaker-a2i-runtime/CHANGELOG.md)
+- [aws-sdk-sagemaker-edge v0.16.0](services/sagemaker-edge/CHANGELOG.md)
+- [aws-sdk-sagemaker-featurestore-runtime v0.17.0](services/sagemaker-featurestore-runtime/CHANGELOG.md)
+- [aws-sdk-sagemaker-gateway-runtime v0.5.0](services/sagemaker-gateway-runtime/CHANGELOG.md)
+- [aws-sdk-sagemaker-geospatial v0.18.0](services/sagemaker-geospatial/CHANGELOG.md)
+- [aws-sdk-sagemaker-inference-router-runtime v0.6.0](services/sagemaker-inference-router-runtime/CHANGELOG.md)
+- [aws-sdk-sagemaker-metrics v0.16.0](services/sagemaker-metrics/CHANGELOG.md)
+- [aws-sdk-sagemaker-runtime v0.18.0](services/sagemaker-runtime/CHANGELOG.md)
+- [aws-sdk-sagemaker-runtime-http2 v0.17.0](services/sagemaker-runtime-http2/CHANGELOG.md)
+- [aws-sdk-sagemakerjobruntime v0.15.0](services/sagemakerjobruntime/CHANGELOG.md)
+- [aws-sdk-sagemakertrainingsessionruntime v0.7.0](services/sagemakertrainingsessionruntime/CHANGELOG.md)
+- [aws-sdk-savingsplans v0.17.0](services/savingsplans/CHANGELOG.md)
+- [aws-sdk-scheduler v0.28.0](services/scheduler/CHANGELOG.md)
+- [aws-sdk-schemas v0.16.0](services/schemas/CHANGELOG.md)
+- [aws-sdk-secrets-manager v0.24.0](services/secrets-manager/CHANGELOG.md)
+- [aws-sdk-security-ir v0.17.0](services/security-ir/CHANGELOG.md)
+- [aws-sdk-securityagent v0.21.0](services/securityagent/CHANGELOG.md)
+- [aws-sdk-securityhub v0.20.0](services/securityhub/CHANGELOG.md)
+- [aws-sdk-securitylake v0.18.0](services/securitylake/CHANGELOG.md)
+- [aws-sdk-serverlessapplicationrepository v0.17.0](services/serverlessapplicationrepository/CHANGELOG.md)
+- [aws-sdk-service-catalog v0.18.0](services/service-catalog/CHANGELOG.md)
+- [aws-sdk-service-catalog-appregistry v0.17.0](services/service-catalog-appregistry/CHANGELOG.md)
+- [aws-sdk-service-quotas v0.17.0](services/service-quotas/CHANGELOG.md)
+- [aws-sdk-servicediscovery v0.18.0](services/servicediscovery/CHANGELOG.md)
+- [aws-sdk-ses v0.16.0](services/ses/CHANGELOG.md)
+- [aws-sdk-sesv2 v0.20.0](services/sesv2/CHANGELOG.md)
+- [aws-sdk-sfn v0.24.0](services/sfn/CHANGELOG.md)
+- [aws-sdk-shield v0.18.0](services/shield/CHANGELOG.md)
+- [aws-sdk-signer v0.17.0](services/signer/CHANGELOG.md)
+- [aws-sdk-signer-data v0.16.0](services/signer-data/CHANGELOG.md)
+- [aws-sdk-signin v0.19.0](services/signin/CHANGELOG.md)
+- [aws-sdk-simpledbv2 v0.16.0](services/simpledbv2/CHANGELOG.md)
+- [aws-sdk-simspaceweaver v0.17.0](services/simspaceweaver/CHANGELOG.md)
+- [aws-sdk-snow-device-management v0.17.0](services/snow-device-management/CHANGELOG.md)
+- [aws-sdk-snowball v0.18.0](services/snowball/CHANGELOG.md)
+- [aws-sdk-sns v0.23.0](services/sns/CHANGELOG.md)
+- [aws-sdk-socialmessaging v0.17.0](services/socialmessaging/CHANGELOG.md)
+- [aws-sdk-sqs v0.23.0](services/sqs/CHANGELOG.md)
+- [aws-sdk-ssm v0.27.0](services/ssm/CHANGELOG.md)
+- [aws-sdk-ssm-contacts v0.17.0](services/ssm-contacts/CHANGELOG.md)
+- [aws-sdk-ssm-guiconnect v0.16.0](services/ssm-guiconnect/CHANGELOG.md)
+- [aws-sdk-ssm-incidents v0.18.0](services/ssm-incidents/CHANGELOG.md)
+- [aws-sdk-ssm-quicksetup v0.17.0](services/ssm-quicksetup/CHANGELOG.md)
+- [aws-sdk-ssm-sap v0.18.0](services/ssm-sap/CHANGELOG.md)
+- [aws-sdk-sso v0.25.0](services/sso/CHANGELOG.md)
+- [aws-sdk-sso-admin v0.20.0](services/sso-admin/CHANGELOG.md)
+- [aws-sdk-sso-oidc v0.25.0](services/sso-oidc/CHANGELOG.md)
+- [aws-sdk-startups v0.2.0](services/startups/CHANGELOG.md)
+- [aws-sdk-storage-gateway v0.17.0](services/storage-gateway/CHANGELOG.md)
+- [aws-sdk-sts v0.27.0](services/sts/CHANGELOG.md)
+- [aws-sdk-supplychain v0.17.0](services/supplychain/CHANGELOG.md)
+- [aws-sdk-support v0.18.0](services/support/CHANGELOG.md)
+- [aws-sdk-support-app v0.17.0](services/support-app/CHANGELOG.md)
+- [aws-sdk-supportauthz v0.16.0](services/supportauthz/CHANGELOG.md)
+- [aws-sdk-sustainability v0.17.0](services/sustainability/CHANGELOG.md)
+- [aws-sdk-swf v0.17.0](services/swf/CHANGELOG.md)
+- [aws-sdk-synthetics v0.17.0](services/synthetics/CHANGELOG.md)
+- [aws-sdk-taxsettings v0.19.0](services/taxsettings/CHANGELOG.md)
+- [aws-sdk-textract v0.19.0](services/textract/CHANGELOG.md)
+- [aws-sdk-timestream-influxdb v0.18.0](services/timestream-influxdb/CHANGELOG.md)
+- [aws-sdk-timestream-query v0.17.0](services/timestream-query/CHANGELOG.md)
+- [aws-sdk-timestream-write v0.17.0](services/timestream-write/CHANGELOG.md)
+- [aws-sdk-tnb v0.17.0](services/tnb/CHANGELOG.md)
+- [aws-sdk-transcribe v0.20.0](services/transcribe/CHANGELOG.md)
+- [aws-sdk-transcribe-streaming v0.18.0](services/transcribe-streaming/CHANGELOG.md)
+- [aws-sdk-transfer v0.18.0](services/transfer/CHANGELOG.md)
+- [aws-sdk-translate v0.18.0](services/translate/CHANGELOG.md)
+- [aws-sdk-trustedadvisor v0.16.0](services/trustedadvisor/CHANGELOG.md)
+- [aws-sdk-uxc v0.17.0](services/uxc/CHANGELOG.md)
+- [aws-sdk-verifiedpermissions v0.18.0](services/verifiedpermissions/CHANGELOG.md)
+- [aws-sdk-voice-id v0.17.0](services/voice-id/CHANGELOG.md)
+- [aws-sdk-vpc-lattice v0.20.0](services/vpc-lattice/CHANGELOG.md)
+- [aws-sdk-waf v0.17.0](services/waf/CHANGELOG.md)
+- [aws-sdk-waf-regional v0.17.0](services/waf-regional/CHANGELOG.md)
+- [aws-sdk-wafv2 v0.20.0](services/wafv2/CHANGELOG.md)
+- [aws-sdk-wellarchitected v0.18.0](services/wellarchitected/CHANGELOG.md)
+- [aws-sdk-wickr v0.17.0](services/wickr/CHANGELOG.md)
+- [aws-sdk-wisdom v0.18.0](services/wisdom/CHANGELOG.md)
+- [aws-sdk-workdocs v0.17.0](services/workdocs/CHANGELOG.md)
+- [aws-sdk-workmail v0.17.0](services/workmail/CHANGELOG.md)
+- [aws-sdk-workmailmessageflow v0.17.0](services/workmailmessageflow/CHANGELOG.md)
+- [aws-sdk-workspaces v0.20.0](services/workspaces/CHANGELOG.md)
+- [aws-sdk-workspaces-instances v0.17.0](services/workspaces-instances/CHANGELOG.md)
+- [aws-sdk-workspaces-thin-client v0.17.0](services/workspaces-thin-client/CHANGELOG.md)
+- [aws-sdk-workspaces-web v0.18.0](services/workspaces-web/CHANGELOG.md)
+- [aws-sdk-xray v0.18.0](services/xray/CHANGELOG.md)
+
 ## 2026-12-19
 
 ### Highlights

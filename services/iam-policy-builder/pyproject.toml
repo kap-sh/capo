@@ -1,6 +1,6 @@
 [project]
 name = "capo-iam-policy-builder"
-version = "0.0.0"
+version = "0.1.0"
 description = "Typed Python SDK for AWS IAM policy documents."
 readme = "README.md"
 requires-python = ">=3.11"

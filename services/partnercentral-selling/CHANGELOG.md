@@ -1,5 +1,47 @@
 # aws-sdk-partnercentral-selling
 
+## 0.19.0
+
+### Minor Changes
+
+- 9463a54: feat!: require Python 3.11, drop Python 3.10
+
+  Python 3.10 reached its end of life in October 2026, so every package now declares `requires-python = ">=3.11"`. On Python 3.10, `pip` and `uv` keep resolving to the last release that supported it; upgrade to Python 3.11 or newer to get this release and the ones after it.
+
+- ee42584: docs: add argument types to operation and waiter docstrings
+
+  Each argument in a docstring now carries its type and whether it is optional, so help text, editor hovers and tools that read docstrings show it without opening the signature. An alias is written as the Python type behind it, and a structure, union or enum by its full import path.
+
+  ```python
+  from capo_sqs import SQSClient
+
+  help(SQSClient.send_message)
+  # Args:
+  #     queue_url (str): ...
+  #     delay_seconds (int, optional): ...
+  #     message_attributes (dict[str, capo_sqs.types.message_attribute_value.MessageAttributeValue], optional): ...
+  ```
+
+- b36334f: feat!: make required idempotency tokens optional keyword arguments
+
+  Some operations model their idempotency token as required, so you had to make up a UUID and pass it as a positional argument on every call. The token is now an optional keyword argument everywhere: leave it out and the client sends a fresh UUID, pass it to choose your own. This applies to every operation with a required token in the packages listed here, including their `iter_*` and `wait_until_*` methods.
+
+  ```python
+  from capo_efs import AsyncEFSClient
+
+  async with AsyncEFSClient(region="us-east-1") as efs:
+      # before: the token was a required positional argument
+      # await efs.create_file_system(str(uuid.uuid4()))
+
+      # after: the client generates it
+      await efs.create_file_system()
+
+      # or pass your own, by keyword
+      await efs.create_file_system(creation_token="backups-2026")
+  ```
+
+  Calls that pass the token positionally must switch to the keyword. Where other required arguments follow the token, they each move one position to the left, so a positional call can bind the token to the wrong parameter instead of raising: check those calls when upgrading.
+
 ## 0.18.0
 
 ### Minor Changes

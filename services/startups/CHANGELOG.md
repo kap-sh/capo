@@ -1,5 +1,13 @@
 # aws-sdk-startups
 
+## 0.2.0
+
+### Minor Changes
+
+- 9463a54: feat!: require Python 3.11, drop Python 3.10
+
+  Python 3.10 reached its end of life in October 2026, so every package now declares `requires-python = ">=3.11"`. On Python 3.10, `pip` and `uv` keep resolving to the last release that supported it; upgrade to Python 3.11 or newer to get this release and the ones after it.
+
 ## 0.1.0
 
 ### Minor Changes

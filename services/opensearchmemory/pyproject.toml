@@ -1,6 +1,6 @@
 [project]
 name = "capo-opensearchmemory"
-version = "0.5.0"
+version = "0.6.0"
 description = "Typed, async Python SDK for AWS Opensearchmemory."
 readme = "README.md"
 requires-python = ">=3.11"
