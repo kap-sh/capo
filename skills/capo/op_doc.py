@@ -42,25 +42,17 @@ def short(tp: object, *, full: bool = False) -> str:
         return f"{short(origin)}[{', '.join(short(arg, full=full) for arg in args)}]"
     name = getattr(tp, "__name__", None)
     module = getattr(tp, "__module__", "")
-    if (
-        name
-        and module
-        and module not in ("builtins", "typing", "typing_extensions", "collections.abc")
-    ):
+    if name and module and module not in ("builtins", "typing", "typing_extensions", "collections.abc"):
         if not re.match(r"capo_\w+\.types\.", module):
             return f"{module}.{name}"
     return name or str(tp)
 
 
-def typed(
-    name: str, declared: object, resolved: object, *, optional_key: bool = False
-) -> str:
+def typed(name: str, declared: object, resolved: object, *, optional_key: bool = False) -> str:
     left, right = short(declared), short(resolved)
     if optional_key and not left.startswith("NotRequired["):
         left = f"NotRequired[{left}]"
-    return f"{name}: {left}" + (
-        "" if left in (right, f"NotRequired[{right}]") else f" = {right}"
-    )
+    return f"{name}: {left}" + ("" if left in (right, f"NotRequired[{right}]") else f" = {right}")
 
 
 def print_structures(tp: typing.Any, ns: dict) -> None:
@@ -123,7 +115,7 @@ def field_doc(mod: object, type_name: str, field: str) -> str | None:
 
 def show_type(query: str, prefix: str, ns: dict, field: str | None = None) -> None:
     path, _, name = query.rpartition(".")
-    if not name.isidentifier() or name.startswith("_") or query.startswith("."):
+    if not name.isidentifier() or name.startswith("__") or query.startswith("."):
         raise ValueError(f"invalid type name {query!r}")
     types = importlib.import_module(prefix)
     found = []
@@ -135,17 +127,12 @@ def show_type(query: str, prefix: str, ns: dict, field: str | None = None) -> No
             continue
         value = vars(mod)[name]
         # Generated TypeAlias declarations and locally defined classes, never incidental imports.
-        if name in getattr(mod, "__annotations__", {}) or (
-            inspect.isclass(value) and value.__module__ == mod.__name__
-        ):
+        if name in getattr(mod, "__annotations__", {}) or (inspect.isclass(value) and value.__module__ == mod.__name__):
             found.append(mod)
     if not found:
         raise ValueError(f"no type {query!r} in {prefix}")
     if len(found) > 1:
-        raise ValueError(
-            "ambiguous type, use one of "
-            + ", ".join(f"{m.__name__}.{name}" for m in found)
-        )
+        raise ValueError("ambiguous type, use one of " + ", ".join(f"{m.__name__}.{name}" for m in found))
     mod = found[0]
     resolved = resolve({"value": vars(mod)[name]}, vars(mod), ns)["value"]
     if field is not None:
@@ -165,9 +152,7 @@ def show_type(query: str, prefix: str, ns: dict, field: str | None = None) -> No
     print_structures(resolved, ns)
 
 
-def split(
-    doc: str, parameters: Container[str]
-) -> tuple[str, dict[str, str], dict[str, str]]:
+def split(doc: str, parameters: Container[str]) -> tuple[str, dict[str, str], dict[str, str]]:
     """Read Capo's Google-style entries with or without a parenthesized type."""
     description, docs, errors = [], {}, {}
     section = last = ""
@@ -180,9 +165,7 @@ def split(
             entries = docs if section == "Args:" else errors
             entry = re.fullmatch(r"    ([\w.]+)(?: \(.*?\))?(?::[ \t]*(.*))?", line)
             if entry and (
-                entry[1] in parameters
-                if section == "Args:"
-                else "." in entry[1] or entry[1].endswith("Error")
+                entry[1] in parameters if section == "Args:" else "." in entry[1] or entry[1].endswith("Error")
             ):
                 last = entry[1]
                 entries[last] = entry[2] or ""
@@ -193,9 +176,7 @@ def split(
 
 def summary(text: str) -> str:
     main = re.sub(r"<(important|note)>.*?</\1>", " ", text, flags=re.DOTALL)
-    plain = " ".join(
-        html.unescape(re.sub(r"<[^>]+>", " ", main.strip() or text)).split()
-    )
+    plain = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", main.strip() or text)).split())
     sentence = re.match(r".*?[.!?](?= |$)", plain)
     line = sentence[0] if sentence else plain
     return line if len(line) <= 300 else line[:299] + "…"
@@ -205,9 +186,7 @@ def check_name(kind: str, name: str, choices: Iterable[str]) -> None:
     choices = list(choices)
     if name not in choices:
         near = get_close_matches(name, choices, n=3)
-        raise ValueError(
-            f"unknown {kind} {name!r}" + (f". Try {', '.join(near)}" if near else "")
-        )
+        raise ValueError(f"unknown {kind} {name!r}" + (f". Try {', '.join(near)}" if near else ""))
 
 
 def run(opts: argparse.Namespace) -> None:
@@ -249,20 +228,12 @@ def run(opts: argparse.Namespace) -> None:
     clients = [
         cls
         for name, cls in vars(module).items()
-        if name.endswith("Client")
-        and name.startswith("Async") == opts.use_async
-        and inspect.isclass(cls)
+        if name.endswith("Client") and name.startswith("Async") == opts.use_async and inspect.isclass(cls)
     ]
     if len(clients) != 1:
-        raise ValueError(
-            f"expected one {'async' if opts.use_async else 'sync'} client in {package}"
-        )
+        raise ValueError(f"expected one {'async' if opts.use_async else 'sync'} client in {package}")
     client = clients[0]
-    methods = {
-        n: m
-        for n, m in vars(client).items()
-        if not n.startswith("_") and inspect.isfunction(m)
-    }
+    methods = {n: m for n, m in vars(client).items() if not n.startswith("_") and inspect.isfunction(m)}
     if not opts.operation:
         print(client.__name__)
         for name in methods:
@@ -272,9 +243,7 @@ def run(opts: argparse.Namespace) -> None:
     try:
         check_name("method", opts.operation, methods)
     except ValueError as exc:
-        raise ValueError(
-            f"{exc}. Looked in {client.__name__} from {module.__file__}, with {sys.executable}"
-        ) from None
+        raise ValueError(f"{exc}. Looked in {client.__name__} from {module.__file__}, with {sys.executable}") from None
     method = methods[opts.operation]
     doc = inspect.getdoc(method) or ""
     if opts.full:
@@ -366,9 +335,7 @@ def main() -> None:
         nargs="?",
         help="service name, e.g. s3 or route-53; omit to list the installed ones",
     )
-    parser.add_argument(
-        "operation", nargs="?", help="client method, omit to list methods"
-    )
+    parser.add_argument("operation", nargs="?", help="client method, omit to list methods")
     parser.add_argument(
         "--async",
         dest="use_async",
@@ -376,35 +343,23 @@ def main() -> None:
         help="inspect the async client",
     )
     part = parser.add_mutually_exclusive_group()
-    part.add_argument(
-        "--type", metavar="NAME", help="service type name or fully qualified path"
-    )
-    parser.add_argument(
-        "--field", metavar="NAME", help="with --type: one field's type and documentation"
-    )
-    part.add_argument(
-        "--arg", metavar="NAME", help="argument type, documentation and fields"
-    )
+    part.add_argument("--type", metavar="NAME", help="service type name or fully qualified path")
+    part.add_argument("--arg", metavar="NAME", help="argument type, documentation and fields")
     part.add_argument("--returns", action="store_true", help="return type and fields")
     part.add_argument("--raises", action="store_true", help="documented errors")
-    part.add_argument(
-        "--description", action="store_true", help="full operation description"
-    )
-    part.add_argument("--full", action="store_true", help="complete cleaned docstring")
+    part.add_argument("--description", action="store_true", help="full operation description")
+    part.add_argument("--full", action="store_true", help="the whole docstring")
+    parser.add_argument("--field", metavar="NAME", help="with --type: one field's type and documentation")
     opts = parser.parse_args()
     if not opts.service and (opts.type is not None or opts.use_async):
         parser.error("this option requires a service")
-    if opts.type is not None and (
-        not opts.type or opts.operation is not None or opts.use_async
-    ):
+    if opts.type is not None and (not opts.type or opts.operation is not None or opts.use_async):
         parser.error("use SERVICE --type NAME on its own")
     if opts.field is not None and (not opts.field or opts.type is None):
         parser.error("use --field NAME together with --type NAME")
     if opts.arg == "" or opts.operation == "":
         parser.error("provide a nonempty name")
-    if not opts.operation and (
-        opts.arg or opts.returns or opts.raises or opts.description or opts.full
-    ):
+    if not opts.operation and (opts.arg or opts.returns or opts.raises or opts.description or opts.full):
         parser.error("this option requires an operation")
     try:
         run(opts)

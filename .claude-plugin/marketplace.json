@@ -1,5 +1,6 @@
 {
   "name": "capo",
+  "description": "Agent skills for Capo, the community AWS SDK for Python.",
   "owner": {
     "name": "Karen Petrosyan"
   },
