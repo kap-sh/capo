@@ -1,4 +1,7 @@
-"""Inspect one generated Capo client or service type without making AWS requests."""
+"""Inspect one generated Capo client or service type without making AWS requests.
+
+It reads the capo-<service> package installed in the Python that runs it.
+"""
 
 import argparse
 import html
@@ -10,7 +13,7 @@ import sys
 import typing
 from collections.abc import Container, Iterable
 from difflib import get_close_matches
-from pathlib import Path
+from importlib import metadata
 from types import SimpleNamespace, UnionType
 
 
@@ -176,18 +179,31 @@ def check_name(kind: str, name: str, choices: Iterable[str]) -> None:
 
 
 def run(opts: argparse.Namespace) -> None:
-    if not re.fullmatch(r"[a-zA-Z0-9][\w-]*", opts.service):
-        raise ValueError("use a service folder name, e.g. s3 or route-53")
-    root = Path(__file__).resolve().parent.parent.parent.parent
-    src = root / "services" / opts.service / "src"
-    packages = [
-        p.name for p in src.glob("capo_*") if p.is_dir() and p.name.isidentifier()
-    ]
-    if len(packages) != 1:
-        raise ValueError(f"expected one capo_* package in {src}")
-    package = packages[0]
-    sys.path.insert(0, str(src))
-    module = importlib.import_module(package)
+    if not opts.service:
+        names = sorted(
+            dist.metadata["Name"].removeprefix("capo-")
+            for dist in metadata.distributions()
+            if (dist.metadata["Name"] or "").startswith("capo-")
+        )
+        print(f"capo services installed in {sys.executable}:")
+        for name in names:
+            print(" ", name)
+        if not names:
+            print("  (none)")
+        return
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", opts.service):
+        raise ValueError("use a service name, e.g. s3 or route-53")
+    # The service s3-tables is the distribution capo-s3-tables and the package capo_s3_tables.
+    package = "capo_" + opts.service.replace("-", "_")
+    try:
+        module = importlib.import_module(package)
+    except ModuleNotFoundError as exc:
+        if exc.name != package:
+            raise
+        raise ValueError(
+            f"{package} is not installed in {sys.executable}. Install capo-{opts.service}"
+            " there, or run this script with the Python of the environment that has it"
+        ) from None
     prefix = package + ".types"
     scope = SimpleNamespace(**vars(module))
     scope.types = TypeModules(prefix)
@@ -293,7 +309,11 @@ def run(opts: argparse.Namespace) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("service", help="folder under services/")
+    parser.add_argument(
+        "service",
+        nargs="?",
+        help="service name, e.g. s3 or route-53; omit to list the installed ones",
+    )
     parser.add_argument(
         "operation", nargs="?", help="client method, omit to list methods"
     )
@@ -317,6 +337,8 @@ def main() -> None:
     )
     part.add_argument("--full", action="store_true", help="complete cleaned docstring")
     opts = parser.parse_args()
+    if not opts.service and (opts.type is not None or opts.use_async):
+        parser.error("this option requires a service")
     if opts.type is not None and (
         not opts.type or opts.operation is not None or opts.use_async
     ):
