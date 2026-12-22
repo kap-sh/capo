@@ -1,12 +1,15 @@
 ---
-description: "Give Claude Code, Codex and other coding agents a skill that looks up capo's clients, arguments and types from the packages you have installed."
+description: "Give Claude Code, Codex and other coding agents a skill that looks up capo clients in the packages you have installed and knows how to use the helpers."
 ---
 
 ## What it does
 
-A coding agent that writes capo code has to know the exact method names, argument types and return fields of the service it calls. The `capo` skill gives it a way to look them up in the packages installed in your project, so it reads the version you actually run and does not guess from memory.
+A coding agent that writes capo code has to know the exact method names, argument types and return fields of the service it calls. The `capo` skill gives it two things:
 
-The skill has two parts: instructions for the agent, and a small script, `op_doc.py`, that the agent runs. The script uses the Python standard library only and makes no AWS requests.
+- **A lookup** in the packages installed in your project, so it reads the version you actually run and does not guess from memory.
+- **Guides for the helpers** that are not plain AWS operations, such as the S3 transfer manager or DynamoDB marshalling. The agent opens a guide only when the task needs it.
+
+The lookup is a small script, `op_doc.py`, that the agent runs. It uses the Python standard library only and makes no AWS requests.
 
 ## Install
 
@@ -37,11 +40,28 @@ The skill is the [`skills/capo`](https://github.com/kap-sh/capo/tree/main/skills
 
 Ask about a capo service as you would ask a colleague:
 
-- "Upload this file to S3 with capo."
 - "What does `send_message` in capo-sqs return?"
 - "Which errors can `get_item` raise?"
+- "Upload this folder to S3 with capo and show progress."
+- "Let the browser upload images of up to 1 MB straight to this bucket."
+- "Connect to our Aurora DSQL cluster with an IAM token."
 
 The agent runs the script with your project's Python, the one that has the `capo-*` packages installed. If a package is missing, the script says so and names the interpreter it ran with.
+
+## Helper guides
+
+The first two requests above are answered by the lookup. The last three use helpers that capo adds on top of the AWS operations, and for those the skill carries a guide each:
+
+| Task | Package | The guide covers |
+| --- | --- | --- |
+| Upload, download or copy files and directories | `capo-s3` | The transfer manager: its settings, progress, resuming an upload or download, directory transfers |
+| Share an object or accept a browser upload | `capo-s3` | Presigned URLs, presigned POST forms and their policy conditions |
+| Read and write DynamoDB items as plain Python values | `capo-dynamodb` | `marshal_item` and `unmarshal_item`, expression values, how Python types map and which ones fail |
+| Log in to a database with IAM | `capo-rds`, `capo-dsql` | Tokens for RDS, Aurora and Aurora DSQL, and keeping a connection pool authenticated |
+| Play speech without credentials | `capo-polly` | Presigned speech URLs |
+| Write or edit an IAM policy | `capo-iam-policy-builder` | Identity, trust and bucket policies as typed dicts, and what changes when a policy is read back |
+
+Each guide is a short file inside the skill. It is not loaded until a task calls for it, so the skill stays small in the agent's context.
 
 ## What the agent sees
 
@@ -50,6 +70,7 @@ Each lookup is small, and the agent asks again to go deeper. An overview of one 
 ```
 $ python op_doc.py sqs send_message
 SQSClient.send_message
+Call: plain call
 Delivers a message to the specified queue.
 
 Args:
@@ -63,6 +84,8 @@ Args:
 Returns: SendMessageResult
 Raises: InvalidAddress, InvalidMessageContents, ..., UnknownServiceError
 ```
+
+The `Call` line says how to use the method: `plain call` or `await`, `with` or `async with` for a streamed response such as `get_object`, `for` or `async for` for a paginator.
 
 One type:
 
@@ -82,12 +105,13 @@ You can run the script yourself the same way:
 
 | Arguments | Prints |
 | --- | --- |
-| (none) | The capo services installed in this Python |
+| (none) | The capo packages this Python can import |
 | `sqs` | The client's methods |
-| `sqs send_message` | Summary, arguments, return type and error names |
+| `sqs send_message` | How to call it, summary, arguments, return type and error names |
 | `sqs send_message --arg delay_seconds` | One argument and its documentation |
 | `sqs send_message --returns` | The return type and its fields |
 | `sqs send_message --raises` | The documented errors |
 | `sqs --type MessageAttributeValue` | A structure, union, enum or alias |
+| `s3 --type Tag --field key` | One field's type and documentation |
 
 Add `--async` to look at the async client.

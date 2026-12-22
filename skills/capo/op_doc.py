@@ -4,6 +4,7 @@ It reads the capo-<service> package installed in the Python that runs it.
 """
 
 import argparse
+import ast
 import html
 import importlib
 import inspect
@@ -13,7 +14,6 @@ import sys
 import typing
 from collections.abc import Container, Iterable
 from difflib import get_close_matches
-from importlib import metadata
 from types import SimpleNamespace, UnionType
 
 
@@ -100,7 +100,28 @@ def resolve(annotations: dict, globals_: dict, ns: dict) -> dict:
     return typing.get_type_hints(holder, globalns=globals_, localns=ns)
 
 
-def show_type(query: str, prefix: str, ns: dict) -> None:
+def field_doc(mod: object, type_name: str, field: str) -> str | None:
+    """A field's documentation: the string that follows it in the class body."""
+    try:
+        tree = ast.parse(inspect.getsource(mod))
+    except (OSError, TypeError, SyntaxError):
+        return None
+    for node in tree.body:
+        if isinstance(node, ast.ClassDef) and node.name == type_name:
+            for stmt, after in zip(node.body, node.body[1:]):
+                if (
+                    isinstance(stmt, ast.AnnAssign)
+                    and isinstance(stmt.target, ast.Name)
+                    and stmt.target.id == field
+                    and isinstance(after, ast.Expr)
+                    and isinstance(after.value, ast.Constant)
+                    and isinstance(after.value.value, str)
+                ):
+                    return after.value.value.strip()
+    return None
+
+
+def show_type(query: str, prefix: str, ns: dict, field: str | None = None) -> None:
     path, _, name = query.rpartition(".")
     if not name.isidentifier() or name.startswith("_") or query.startswith("."):
         raise ValueError(f"invalid type name {query!r}")
@@ -127,7 +148,18 @@ def show_type(query: str, prefix: str, ns: dict) -> None:
         )
     mod = found[0]
     resolved = resolve({"value": vars(mod)[name]}, vars(mod), ns)["value"]
+    if field is not None:
+        if not hasattr(resolved, "__required_keys__"):
+            raise ValueError(f"{name} is not a structure, so it has no fields")
+        check_name("field", field, resolved.__annotations__)
     print(f"{mod.__name__}.{name}")
+    if field is not None:
+        hints = typing.get_type_hints(resolved, localns=ns)
+        optional = field in resolved.__optional_keys__
+        print(typed(field, resolved.__annotations__[field], hints[field], optional_key=optional))
+        print()
+        print(field_doc(mod, name, field) or "(not documented, or the source is not available)")
+        return
     if not hasattr(resolved, "__required_keys__"):
         print(f"{name} = {short(resolved, full=True)}")
     print_structures(resolved, ns)
@@ -180,12 +212,15 @@ def check_name(kind: str, name: str, choices: Iterable[str]) -> None:
 
 def run(opts: argparse.Namespace) -> None:
     if not opts.service:
+        # Importable packages, so a checkout on PYTHONPATH counts like an installed one.
         names = sorted(
-            dist.metadata["Name"].removeprefix("capo-")
-            for dist in metadata.distributions()
-            if (dist.metadata["Name"] or "").startswith("capo-")
+            {
+                info.name.removeprefix("capo_").replace("_", "-")
+                for info in pkgutil.iter_modules()
+                if info.ispkg and info.name.startswith("capo_")
+            }
         )
-        print(f"capo services installed in {sys.executable}:")
+        print(f"capo packages available to {sys.executable}:")
         for name in names:
             print(" ", name)
         if not names:
@@ -209,7 +244,7 @@ def run(opts: argparse.Namespace) -> None:
     scope.types = TypeModules(prefix)
     ns = {package: scope}
     if opts.type:
-        return show_type(opts.type, prefix, ns)
+        return show_type(opts.type, prefix, ns, opts.field)
 
     clients = [
         cls
@@ -234,7 +269,12 @@ def run(opts: argparse.Namespace) -> None:
             print(" ", name)
         return
 
-    check_name("method", opts.operation, methods)
+    try:
+        check_name("method", opts.operation, methods)
+    except ValueError as exc:
+        raise ValueError(
+            f"{exc}. Looked in {client.__name__} from {module.__file__}, with {sys.executable}"
+        ) from None
     method = methods[opts.operation]
     doc = inspect.getdoc(method) or ""
     if opts.full:
@@ -285,11 +325,23 @@ def run(opts: argparse.Namespace) -> None:
     result = "Returns: (unannotated)"
     if "return" in hints:
         result = typed("Returns", sig.return_annotation, hints["return"])
+    # How to call it, which a Generator return annotation alone does not say.
+    inner = inspect.unwrap(method)
+    is_async = inspect.iscoroutinefunction(inner) or inspect.isasyncgenfunction(inner)
+    if not (inspect.isgeneratorfunction(inner) or inspect.isasyncgenfunction(inner)):
+        style = "await" if is_async else "plain call"
+    elif inner is not method:  # wrapped by contextmanager or asynccontextmanager
+        style = "async with" if is_async else "with"
+    else:
+        style = "async for" if is_async else "for"
+    call = f"Call: {style}"
     if opts.returns:
+        print(call)
         print(result)
         print_structures(hints.get("return"), ns)
         return
     print(f"{client.__name__}.{opts.operation}")
+    print(call)
     print(summary(description) or "(no description)")
     print("\nArgs:")
     keyword_only = False
@@ -327,6 +379,9 @@ def main() -> None:
     part.add_argument(
         "--type", metavar="NAME", help="service type name or fully qualified path"
     )
+    parser.add_argument(
+        "--field", metavar="NAME", help="with --type: one field's type and documentation"
+    )
     part.add_argument(
         "--arg", metavar="NAME", help="argument type, documentation and fields"
     )
@@ -343,6 +398,8 @@ def main() -> None:
         not opts.type or opts.operation is not None or opts.use_async
     ):
         parser.error("use SERVICE --type NAME on its own")
+    if opts.field is not None and (not opts.field or opts.type is None):
+        parser.error("use --field NAME together with --type NAME")
     if opts.arg == "" or opts.operation == "":
         parser.error("provide a nonempty name")
     if not opts.operation and (
