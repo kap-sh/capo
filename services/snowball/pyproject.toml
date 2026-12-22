@@ -1,6 +1,6 @@
 [project]
 name = "capo-snowball"
-version = "0.17.0"
+version = "0.18.0"
 description = "Typed, async Python SDK for AWS Snowball."
 readme = "README.md"
 requires-python = ">=3.11"

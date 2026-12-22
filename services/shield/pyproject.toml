@@ -1,6 +1,6 @@
 [project]
 name = "capo-shield"
-version = "0.17.0"
+version = "0.18.0"
 description = "Typed, async Python SDK for AWS Shield."
 readme = "README.md"
 requires-python = ">=3.11"

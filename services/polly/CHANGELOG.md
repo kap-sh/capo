@@ -1,5 +1,45 @@
 # aws-sdk-polly
 
+## 0.20.0
+
+### Minor Changes
+
+- 9463a54: feat!: require Python 3.11, drop Python 3.10
+
+  Python 3.10 reached its end of life in October 2026, so every package now declares `requires-python = ">=3.11"`. On Python 3.10, `pip` and `uv` keep resolving to the last release that supported it; upgrade to Python 3.11 or newer to get this release and the ones after it.
+
+- f512a8f: feat(polly): presign `SynthesizeSpeech`
+
+  `presigned_synthesize_speech` returns a URL that plays the speech, so a browser or an `<audio>` tag can fetch it from Polly directly, without AWS credentials. It takes the same arguments as `synthesize_speech`, plus `expire_in`, the number of seconds the URL stays valid (3600 by default).
+
+  ```python
+  from capo_polly import AsyncPollyClient
+
+  async with AsyncPollyClient(region="us-east-1") as polly:
+      url = await polly.presigned_synthesize_speech(
+          text="Hello", output_format="mp3", voice_id="Joanna", expire_in=900
+      )
+      # https://polly.us-east-1.amazonaws.com/v1/speech?OutputFormat=mp3&Text=Hello&VoiceId=Joanna&X-Amz-...
+
+  html = f'<audio controls src="{url}"></audio>'
+  ```
+
+  The text is part of the URL, so anyone who has the URL can read it.
+
+- ee42584: docs: add argument types to operation and waiter docstrings
+
+  Each argument in a docstring now carries its type and whether it is optional, so help text, editor hovers and tools that read docstrings show it without opening the signature. An alias is written as the Python type behind it, and a structure, union or enum by its full import path.
+
+  ```python
+  from capo_sqs import SQSClient
+
+  help(SQSClient.send_message)
+  # Args:
+  #     queue_url (str): ...
+  #     delay_seconds (int, optional): ...
+  #     message_attributes (dict[str, capo_sqs.types.message_attribute_value.MessageAttributeValue], optional): ...
+  ```
+
 ## 0.19.0
 
 ### Minor Changes

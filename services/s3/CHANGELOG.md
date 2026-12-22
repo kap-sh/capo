@@ -1,5 +1,156 @@
 # aws-sdk-s3
 
+## 0.39.0
+
+### Minor Changes
+
+- 65745d7: feat(s3): upload and download whole directories with `TransferManager`
+
+  `upload_directory` sends every file under a local folder to keys under a prefix, and `download_directory` writes every object under a prefix into a folder. As in the Java SDK's transfer manager, a file that fails does not stop the others, and each method returns the failures. `transform` changes the arguments a file or object is transferred with, and `download_directory` also takes `filter`, which picks the objects.
+
+  ```python
+  from capo_s3 import AsyncS3Client, AsyncTransferManager
+
+  async with AsyncS3Client(region="us-east-1") as s3:
+      manager = AsyncTransferManager(
+          s3,
+          target_part_size_bytes=8 * 1024 * 1024,
+          multipart_upload_threshold_bytes=16 * 1024 * 1024,
+          multipart_download_type="part",
+      )
+      failed = await manager.upload_directory("photos", "my-bucket", prefix="backup")
+      for failure in failed:
+          print(failure.request["source"], failure.error)
+
+      await manager.download_directory("my-bucket", "restored", prefix="backup/")
+
+      # Or run each file yourself, with its own progress events
+      async for upload in manager.upload_directory_iter("photos", "my-bucket"):
+          async with upload:
+              async for event in upload:
+                  print(upload.request["key"], event.transferred_bytes, event.total_bytes)
+  ```
+
+  Files go one after another. Symbolic links are skipped unless `follow_symbolic_links=True`, keys ending in `/` are taken for folders and not downloaded, and a key that would land outside the destination folder fails. A download that fails leaves no file behind. With a `delimiter` other than `/`, two files can end up with the same key: only the first is uploaded, and the others are returned as failed. `Upload` now carries the arguments it was made with as `request`.
+
+- 9463a54: feat!: require Python 3.11, drop Python 3.10
+
+  Python 3.10 reached its end of life in October 2026, so every package now declares `requires-python = ">=3.11"`. On Python 3.10, `pip` and `uv` keep resolving to the last release that supported it; upgrade to Python 3.11 or newer to get this release and the ones after it.
+
+- 08db8b6: feat(s3): resume a failed or interrupted transfer from a checkpoint
+
+  A large upload or download that fails partway no longer has to start over. Pass an empty `UploadCheckpoint` or `DownloadCheckpoint` as `checkpoint` to `upload`, `upload_iter`, `download` or `download_iter`. The checkpoint records the transfer's arguments and each part as it is done. `resume_upload` and `resume_download` then finish the transfer from the checkpoint alone, sending or fetching only the missing parts, and `resume_upload_iter` and `resume_download_iter` do the same with progress. The checkpoint holds plain values, so it can be saved as JSON and resumed by another process.
+
+  ```python
+  import json
+
+  from capo_s3 import AsyncS3Client, AsyncTransferManager, UploadCheckpoint
+
+  async with AsyncS3Client(region="us-east-1") as s3:
+      manager = AsyncTransferManager(
+          s3,
+          target_part_size_bytes=8 * 1024 * 1024,
+          multipart_upload_threshold_bytes=16 * 1024 * 1024,
+          multipart_download_type="part",
+      )
+
+      checkpoint: UploadCheckpoint = {}
+      try:
+          await manager.upload("video.mp4", "my-bucket", "video.mp4", content_type="video/mp4", checkpoint=checkpoint)
+      except Exception:
+          with open("upload.json", "w") as f:
+              json.dump(checkpoint, f)
+          raise
+
+      # later, maybe in another process: only the missing parts go up. A resume
+      # records into the checkpoint too, so save it again if this one fails
+      with open("upload.json") as f:
+          checkpoint = json.load(f)
+      await manager.resume_upload(checkpoint)
+  ```
+
+  With a checkpoint, an upload that fails or is left early keeps its multipart upload open instead of aborting it. S3 keeps, and bills for, its parts until `resume_upload` completes it or the client's `abort_multipart_upload` gives up the checkpoint's `upload_id`. A bucket lifecycle rule that aborts incomplete multipart uploads catches the ones a crash leaves behind. Without a checkpoint, a failed upload is still aborted as before. The SSE-C key is never saved, so pass `sse_customer_key` to the resume again, along with any `config_overrides`. An upload whose source file changed since starts over with its saved arguments. With a checkpoint, a download that fails keeps what arrived in a hidden file next to the destination, until `resume_download` finishes it. The checkpoint names that file as `temporary_file`. A download's requests are pinned to the object's ETag, so if the object changed in between S3 refuses them with `PreconditionFailed`: delete `temporary_file`, then start over with an empty checkpoint. A checkpoint is emptied once its transfer completes.
+
+- e6d1408: feat(s3): copy objects of any size with `TransferManager.copy`
+
+  `copy_object` stops at 5 GiB. `TransferManager.copy` copies an object inside S3 at any size: below `multipart_upload_threshold_bytes` it sends one `copy_object`, above it a multipart upload whose parts are copied with `upload_part_copy`. It takes the same keywords as `copy_object`. `copy_iter` gives the same copy as a context manager you iterate for progress, as `upload_iter` does for uploads.
+
+  ```python
+  from capo_s3 import AsyncS3Client, AsyncTransferManager
+
+  async with AsyncS3Client(region="us-east-1") as s3:
+      manager = AsyncTransferManager(
+          s3,
+          target_part_size_bytes=8 * 1024 * 1024,
+          multipart_upload_threshold_bytes=16 * 1024 * 1024,
+          multipart_download_type="part",
+      )
+
+      await manager.copy("my-bucket", "video.mp4", "other-bucket", "video.mp4")
+
+      async with manager.copy_iter("my-bucket", "video.mp4", "other-bucket", "video.mp4") as copy:
+          async for event in copy:
+              print(f"{event.transferred_bytes} of {event.total_bytes} bytes copied")
+  ```
+
+  A copy in parts keeps the source's content type, other content headers and metadata, unless you pass `metadata_directive="REPLACE"`, and its tags, unless you pass `tagging_directive="REPLACE"`, so it needs `s3:GetObjectTagging` on the source. Every part is pinned to the source's ETag, so the copy fails rather than mixing two versions if the source changes partway, and a failed or abandoned copy aborts its multipart upload. An object that fits in one part is copied with a single `copy_object` whatever the threshold. Parts are copied one after another, and the source must be in the client's region.
+
+- efc44cf: fix(s3): harden TransferManager against failures, cancellation and changed files
+
+  A transfer that failed, was cancelled, or raced with a change to its file could leave broken data behind: a half-written destination file, an object made of two versions of a file, or a multipart upload nobody aborted. `download` now writes to a hidden file next to the destination and moves it into place once the whole object has arrived, an upload whose file changes while it is sent fails with the new `SourceFileChangedError`, and a cancelled async upload aborts its multipart upload.
+
+  ```python
+  from capo_s3 import AsyncS3Client, AsyncTransferManager
+  from capo_s3.errors import SourceFileChangedError
+
+  async with AsyncS3Client(region="us-east-1") as s3:
+      manager = AsyncTransferManager(
+          s3,
+          target_part_size_bytes=8 * 1024 * 1024,
+          multipart_upload_threshold_bytes=16 * 1024 * 1024,
+          multipart_download_type="part",
+      )
+
+      try:
+          await manager.upload("video.mp4", "my-bucket", "video.mp4")
+      except SourceFileChangedError:
+          ...  # video.mp4 changed while it was being sent, and nothing was stored
+
+      # copy.mp4 is replaced once the whole object has arrived. If the download
+      # fails, the file is as it was before, or still missing
+      await manager.download("my-bucket", "video.mp4", "copy.mp4")
+  ```
+
+  Uploads raise `target_part_size_bytes` to S3's minimum of 5 MiB, and to what keeps a file within 10,000 parts. An empty file always goes up in one `put_object`, and a file over 5 GiB always in parts. An empty object now downloads in `"range"` mode too, where S3 answered `InvalidRange` before. A failed abort no longer replaces the error that failed the upload. `SourceFileChangedError` is a `TransferError`, the base of the errors the transfer manager raises itself; both are in `capo_s3.errors`. A destination that is not a regular file, such as `/dev/stdout`, is still written to directly.
+
+- ee42584: docs: add argument types to operation and waiter docstrings
+
+  Each argument in a docstring now carries its type and whether it is optional, so help text, editor hovers and tools that read docstrings show it without opening the signature. An alias is written as the Python type behind it, and a structure, union or enum by its full import path.
+
+  ```python
+  from capo_sqs import SQSClient
+
+  help(SQSClient.send_message)
+  # Args:
+  #     queue_url (str): ...
+  #     delay_seconds (int, optional): ...
+  #     message_attributes (dict[str, capo_sqs.types.message_attribute_value.MessageAttributeValue], optional): ...
+  ```
+
+- e36fc20: feat(s3): presign `ListObjectVersions`
+
+  `presigned_list_object_versions` returns a URL that lists the versions of the objects in a bucket, usable without AWS credentials. It takes the same arguments as `list_object_versions`, plus `expire_in`, the number of seconds the URL stays valid (3600 by default).
+
+  ```python
+  from capo_s3 import AsyncS3Client
+
+  async with AsyncS3Client(region="us-east-1") as s3:
+      url = await s3.presigned_list_object_versions("my-bucket", prefix="logs/", expire_in=900)
+      # https://my-bucket.s3.us-east-1.amazonaws.com/?...&prefix=logs%2F&versions=&X-Amz-Signature=...
+  ```
+
+  A GET to the URL returns the XML that S3 sends, not a parsed response. `request_payer`, `expected_bucket_owner` and `optional_object_attributes` are signed as headers, so whoever uses the URL has to send the same headers with it.
+
 ## 0.38.0
 
 ### Minor Changes
